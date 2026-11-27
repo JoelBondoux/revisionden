@@ -21,6 +21,8 @@ async function pagesOf(source) {
  */
 export async function checkCitation(citation, store) {
   const base = { url: citation.url, page: null, sha256: null };
+  // Decision 0019: a location citation has no quote and its document is never fetched.
+  if (citation.source_type === 'location') return { ...base, result: 'location' };
   if (!citation.quote) return { ...base, result: 'fail', reason: 'the citation has no quote yet' };
   let source;
   let text;
@@ -51,7 +53,12 @@ function describe(results) {
     .map((r, i) => {
       const where = r.page ? `found on page ${r.page}` : 'found';
       const near = `near match (${r.match}, confidence ${r.confidence?.toFixed(2)}): a reviewer must confirm it`;
-      const what = { pass: where, near: `${where}; ${near}`, fail: r.reason }[r.result];
+      const what = {
+        pass: where,
+        near: `${where}; ${near}`,
+        fail: r.reason,
+        location: 'location only, not fetched',
+      }[r.result];
       return `citation ${i + 1}: ${what}${r.sha256 ? ` (sha256 ${r.sha256})` : ''}`;
     })
     .join('; ');
@@ -67,7 +74,9 @@ export async function quoteCheckContent(content, { store, now = () => new Date()
     const checked = [];
     for (const c of citations) checked.push(await checkCitation(c, store));
     // A near match never passes on its own: a reviewer confirms it (docs/VERIFICATION.md).
-    const result = checked.length && checked.every((r) => r.result === 'pass') ? 'pass' : 'fail';
+    // Location citations are not checked, but an entry needs at least one quote that passes.
+    const quotes = checked.filter((r) => r.result !== 'location');
+    const result = quotes.length && quotes.every((r) => r.result === 'pass') ? 'pass' : 'fail';
     results.push({
       id: data.id,
       kind,

@@ -344,6 +344,75 @@ test('an item cited only by other authoritative sources needs human approval', a
   assert.deepEqual(await check([{ ...other, needs_human_approval: true }]), []);
 });
 
+// Owner decision (docs/VERIFICATION.md section 2): Pearson's terms reserve text and data mining,
+// so its documents are cited by location only and never quoted.
+const pearsonLocation = (overrides = {}) =>
+  citation({
+    source_type: 'location',
+    publisher: 'Pearson Edexcel',
+    title: 'GCSE (9-1) Mathematics specification',
+    document_ref: '1MA1 Issue 2',
+    url: 'https://qualifications.pearson.com/spec.pdf',
+    location: '1MA1 A17',
+    ...overrides,
+  });
+
+test('a Pearson citation by location only, beside a quoted official source, passes', async () => {
+  const item = { ...numericItem, citations: [pearsonLocation(), quotedCitation()] };
+  assert.deepEqual(await check([item]), []);
+});
+
+test('a Pearson citation that quotes Pearson text fails', async () => {
+  const quotedPearson = pearsonLocation({
+    source_type: 'specification',
+    quote: 'solve linear equations',
+    retrieved_at: '2026-11-24',
+  });
+  const errors = await check([{ ...numericItem, citations: [quotedPearson, quotedCitation()] }]);
+  assert.match(messages(errors), /Pearson sources are cited by location only, with no quote/);
+});
+
+test('a Pearson citation that is not of type location fails, even without a quote', async () => {
+  const spec = pearsonLocation({ source_type: 'specification' });
+  const errors = await check([{ ...numericItem, citations: [spec, quotedCitation()] }]);
+  assert.match(messages(errors), /Pearson sources are cited by location only/);
+});
+
+test('a citation on a Pearson web address counts as Pearson whatever the publisher says', async () => {
+  const hidden = quotedCitation({
+    publisher: 'Exam board',
+    url: 'https://qualifications.pearson.com/x.pdf',
+  });
+  const errors = await check([{ ...numericItem, citations: [hidden] }]);
+  assert.match(messages(errors), /Pearson sources are cited by location only/);
+});
+
+test('a location citation may not carry a quote', async () => {
+  const bad = citation({
+    source_type: 'location',
+    quote: 'some words',
+    retrieved_at: '2026-11-24',
+  });
+  const errors = await check([{ ...numericItem, citations: [bad, quotedCitation()] }]);
+  // The schema refuses it (a location citation has no quote, retrieved_at or sha256).
+  assert.match(messages(errors), /\/citations\/0 must NOT be valid/);
+});
+
+test('an item cited only by location needs human approval', async () => {
+  const only = { ...numericItem, citations: [pearsonLocation()] };
+  assert.match(messages(await check([only])), /needs_human_approval: true/);
+  assert.deepEqual(await check([{ ...only, needs_human_approval: true }]), []);
+});
+
+test('verified content may keep a location citation without a quote', async () => {
+  const item = {
+    ...numericItem,
+    citations: [pearsonLocation(), quotedCitation()],
+    verification: verified({ maths: true }),
+  };
+  assert.deepEqual(await check([item]), []);
+});
+
 test('a distractor citation must point at a wrong option', async () => {
   const ok = { ...mc, citations: [citation({ supports: ['question', 'distractor:0'] })] };
   assert.deepEqual(await check([ok]), []);
@@ -486,7 +555,7 @@ test('the audit report lists every piece of content with its sources and status'
     quoted: 0,
     needs_sourcing: true,
     needs_human_approval: false,
-    sources: ['Pearson Edexcel 1MA1 Content reference A17'],
+    sources: ['DfE DFE-00233-2013 Content reference A17'],
   });
   assert.ok(report.some((r) => r.kind === 'topic' && r.id === 'gcse-maths-h-a17'));
   assert.ok(report.some((r) => r.kind === 'topic-tree'));

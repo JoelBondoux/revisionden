@@ -10,7 +10,7 @@ import {
 import { buildPdf } from './test-pdf.mjs';
 import { draftItem, quoted, verifiedRecord } from './test-content.mjs';
 
-const SPEC_URL = 'https://qualifications.pearson.com/fixture-spec.pdf';
+const SPEC_URL = 'https://assets.publishing.service.gov.uk/fixture-spec.pdf';
 const PAGE_URL = 'https://www.gov.uk/fixture-subject-content';
 const SPEC = buildPdf([
   ['Fixture specification', 'Contents'],
@@ -76,6 +76,51 @@ test('a citation without a quote fails without downloading anything', async () =
   assert.equal(r.result, 'fail');
   assert.equal(r.reason, 'the citation has no quote yet');
   assert.equal(store.calls.length, 0);
+});
+
+test('a location-only citation is never downloaded and is reported as not quoted', async () => {
+  const store = fakeStore();
+  const c = {
+    ...quoted({ url: 'https://qualifications.pearson.com/spec.pdf', location: '1MA1 A17' }),
+    source_type: 'location',
+    quote: undefined,
+    retrieved_at: undefined,
+  };
+  const r = await checkCitation(c, store);
+  assert.equal(r.result, 'location');
+  assert.equal(store.calls.length, 0);
+});
+
+test('an item passes with a location citation when its quoted citations pass', async () => {
+  const good = quoted({ url: SPEC_URL, location: 'page 2', quote: 'solve linear equations' });
+  const loc = {
+    ...quoted({ url: SPEC_URL }),
+    source_type: 'location',
+    quote: undefined,
+    retrieved_at: undefined,
+  };
+  const item = draftItem('fixture-item', [loc, good]);
+  const [r] = await quoteCheckContent(
+    { items: [{ file: 'a.json', data: item }] },
+    { store: fakeStore(), now: () => AT },
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /citation 1: location only, not fetched/);
+});
+
+test('an item cited only by location fails the quote check, so it goes to individual review', async () => {
+  const loc = {
+    ...quoted({ url: SPEC_URL }),
+    source_type: 'location',
+    quote: undefined,
+    retrieved_at: undefined,
+  };
+  const item = draftItem('fixture-item', [loc]);
+  const [r] = await quoteCheckContent(
+    { items: [{ file: 'a.json', data: item }] },
+    { store: fakeStore(), now: () => AT },
+  );
+  assert.equal(r.result, 'fail');
 });
 
 test('a source that cannot be downloaded fails the citation with the reason', async () => {

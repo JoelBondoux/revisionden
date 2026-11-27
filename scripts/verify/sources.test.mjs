@@ -23,7 +23,7 @@ function fakeFetch(responses) {
   return { fetch, calls };
 }
 
-const URL_A = 'https://qualifications.pearson.com/spec.pdf';
+const URL_A = 'https://www.ocr.org.uk/spec.pdf';
 
 test('allows only the official exam board and government hosts over https', () => {
   assert.ok(ALLOWED_HOSTS.includes('www.aqa.org.uk'));
@@ -33,6 +33,14 @@ test('allows only the official exam board and government hosts over https', () =
   assert.equal(isAllowedSource('https://www.revision-site.example/a'), false);
   assert.equal(isAllowedSource('https://aqa.org.uk.evil.example/a'), false);
   assert.equal(isAllowedSource('not a url'), false);
+});
+
+test('never fetches Pearson documents, because its terms reserve text and data mining', () => {
+  assert.equal(
+    ALLOWED_HOSTS.some((h) => h.endsWith('pearson.com')),
+    false,
+  );
+  assert.equal(isAllowedSource('https://qualifications.pearson.com/spec.pdf'), false);
 });
 
 test('fetches a source once and then serves it from the cache', async () => {
