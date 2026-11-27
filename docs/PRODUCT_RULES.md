@@ -319,11 +319,16 @@ Product owner decision, 2026-11-25: **parent view only**.
   unicode minus as `-`, `×`, `·`, `*` (and `x` between two numbers) as one multiply, `÷` as `/`,
   superscripts as `^`, `≤`/`≥` as `<=`/`>=`, `√` as `sqrt`, and "and" or `;` in a list like `,`.
   A multiply sign is kept between two numbers and before a sign (`3n × -2` is not `3n - 2`).
-  When the item sets `answer.any_order`, products and sums may be in any order (signs stay with
-  their terms, and up to 4 letters on their own such as `pq` count as a product), a list of
-  values in any order, and an equation either way round; coordinates and
-  inequalities are never reordered. `answer.units` lists units the answer may end with or leave
-  off. Different forms of a value (`√32` and `4√2`, `three` and `3`) still need listing.
+  When the item sets `answer.any_order`, a list's items may be in any order but each item must be
+  exactly as written (F23: in `HH, HT, TH, TT`, `HT` is not `TH`); a single answer may write
+  products and sums in any order (signs stay with their terms, and up to 4 letters on their own
+  such as `pq` count as a product) and an equation either way round; coordinates and
+  inequalities are never reordered. Outer set braces around a whole list are optional
+  (`{4, 5, 6}` is `4, 5, 6`; F23). `answer.units` lists units the answer may end with or leave
+  off, in any of their spellings as numeric answers accept them (F25: `60 degrees` for `°`).
+  `answer.kind: "hex"` (F24, opt-in per item) compares a hexadecimal value: case, a `0x` prefix
+  and leading zeros are ignored (`0x2F`, `2f` and `02F` all match `2F`); ordinary answers are
+  unchanged. Different forms of a value (`√32` and `4√2`, `three` and `3`) still need listing.
 - **Numeric answers** accept a UK thousands separator (`withoutThousands` in
   `packages/core/src/answer-format.ts`): a space (also a thin or non-breaking space) or a comma
   between groups of exactly three digits, the same one throughout, so `38 700` and `38,700` are
@@ -333,7 +338,10 @@ Product owner decision, 2026-11-25: **parent view only**.
   number (`1 1/3` is 4/3, never 11/3; `withoutUnit`, `withMinus` in
   `packages/core/src/answer-format.ts`), and an answer typed with the item's own `answer.unit`:
   the unit as written (with `^2` or `²`), its words and symbols (`m` or `metres`, `£9600` or
-  `9600 pounds` for pounds, `100p` for pence, `4 h` for hours). A different unit (`15 cm` when the
+  `9600 pounds` for pounds, `100p` for pence, `4 h` for hours; F25 adds `°` as degrees or deg,
+  ml (mL, millilitres), mg, `%` (percent, per cent), days, N/m² (N/m^2, newtons per square
+  metre), m/s², kg/m³, g/cm³, litres per minute (l/min) and km per minute (km/min) in words; one
+  list, `unitSpellings`, serves numeric and short answers). A different unit (`15 cm` when the
   unit is m) or a unit on an item without one stays wrong.
 - **Answer form**: when the question asks for the answer in a form, the numeric item sets
   `answer.form` (`inForm` and `indexForm` in `packages/core/src/answer-format.ts`; the maths
@@ -385,8 +393,12 @@ Product owner decision, 2026-11-25: **parent view only**.
 - **Command-word lessons** (exam technique basics) are items tagged `command-word` in `content/`.
   None are verified yet, so the lesson says nothing is ready.
 - **Topic map (F2):** units are the top-level topics of a subject's tree; each shows its leaf
-  topics in specification order. A topic is locked while none of its items may be served,
-  mastered at 80% or more, a weak spot when tried and below 60%, otherwise in progress. Unit
+  topics in specification order. A topic is locked while a lesson on it would find no question
+  (UX-3: none of its items may be served, or the only ones are typed working without the maths
+  engine or interactive pilot steps; the same rule, `lessonReadyItem`, filters the subject's topic
+  list). Tapping a locked topic says "<topic> is coming soon: its questions are still being
+  checked." If a lesson still finds nothing, it offers "Try a topic that's ready" (the map's next
+  mission) above Back. Otherwise a topic is mastered at 80% or more, a weak spot when tried and below 60%, otherwise in progress. Unit
   mastery is the average of its open topics and its challenge unlocks at 80% (the challenge lesson
   draws on every topic in the unit). The next mission is the weakest weak spot, else the first
   topic not yet mastered, else a review of the weakest mastered topic. Implemented in
@@ -837,7 +849,13 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   never a student's own card), so the content team can find it. It also says how the screen
   looked (F16): look, light or dark, pattern, pixel density, pinch zoom and text size against
   16px (never the reading tint, dyslexia-friendly font or colour-blind colours: L ruling, notice
-  1.11), so a layout or touch bug can be reproduced. Never IP
+  1.11), so a layout or touch bug can be reproduced. If a screen showed a problem code in the last 15 minutes (F18: an error's "RD-…" from any
+  `<ErrorRef>`, or a passkey or phone sign-in code), the form shows it as its own item, "Problem
+  code: …", apart from device details (owner, 2026-11-27: "Parents auto, kids one tap"; notice
+  9.2a): a parent's report includes it unless they tap Remove; a student sees an "Include it" tick,
+  off until they tap it, and ticking it sends only `{ lastProblem }`, never the device details with
+  it. A newer code replaces it, and signing out forgets it. Sending the bug report does not send the
+  error report: that still needs the "Send error report" tap (owner, 2026-11-27). Never IP
   address, location or contacts.
 - Students can send feedback; the form tells them their parent can see it. Parents see their
   family's feedback and its status in the parent portal.
