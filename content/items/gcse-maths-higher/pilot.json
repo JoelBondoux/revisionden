@@ -2,6 +2,7 @@
   {
     "id": "gcse-maths-h-n7-0001",
     "topic": "gcse-maths-h-n7",
+    "learning_point": "gcse-maths-h-n7-lp-fractional-indices",
     "type": "numeric",
     "difficulty": 2,
     "prompt": "Work out 8^(2/3).",
@@ -93,6 +94,7 @@
   {
     "id": "gcse-maths-h-r9-0001",
     "topic": "gcse-maths-h-r9",
+    "learning_point": "gcse-maths-h-r9-lp-multiplier",
     "type": "numeric",
     "difficulty": 2,
     "prompt": "A coat costs £80. The price goes up by 15%. Work out the new price.",
@@ -184,6 +186,7 @@
   {
     "id": "gcse-maths-h-g17-0001",
     "topic": "gcse-maths-h-g17",
+    "learning_point": "gcse-maths-h-g17-lp-circle",
     "type": "numeric",
     "difficulty": 2,
     "prompt": "A circle has radius 3 cm. Work out its area. Give your answer correct to 2 decimal places.",
@@ -275,6 +278,7 @@
   {
     "id": "gcse-maths-h-a18-0001",
     "topic": "gcse-maths-h-a18",
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
     "type": "worked_maths",
     "difficulty": 3,
     "prompt": "Solve 3x^2 + 5x - 2 = 0",
@@ -367,6 +371,7 @@
   {
     "id": "gcse-maths-h-a17-0001",
     "topic": "gcse-maths-h-a17",
+    "learning_point": "gcse-maths-h-a17-lp-solve-linear",
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Solve 5(x - 3) = 2x + 6",
@@ -463,6 +468,7 @@
   {
     "id": "gcse-maths-h-a4-0001",
     "topic": "gcse-maths-h-a4",
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Factorise fully 6x^2 + 9x",
@@ -558,6 +564,7 @@
   {
     "id": "gcse-maths-h-a4-0002",
     "topic": "gcse-maths-h-a4",
+    "learning_point": "gcse-maths-h-a4-lp-expand",
     "type": "worked_maths",
     "difficulty": 2,
     "prompt": "Expand and simplify (2x - 1)(x + 4)",
@@ -650,6 +657,7 @@
   {
     "id": "gcse-maths-h-n4-0001",
     "topic": "gcse-maths-h-n4",
+    "learning_point": "gcse-maths-h-n4-lp-quick-facts",
     "type": "multiple_choice",
     "difficulty": 1,
     "prompt": "Which of these numbers is prime?",
@@ -733,6 +741,7 @@
   {
     "id": "gcse-maths-h-g9-0001",
     "topic": "gcse-maths-h-g9",
+    "learning_point": "gcse-maths-h-g9-lp-circle-parts",
     "type": "short_answer",
     "difficulty": 1,
     "prompt": "What is the name of a straight line that touches a circle at exactly one point?",
@@ -816,6 +825,7 @@
   {
     "id": "gcse-maths-h-a18-0002",
     "topic": "gcse-maths-h-a18",
+    "learning_point": "gcse-maths-h-a18-lp-formula",
     "type": "flashcard",
     "difficulty": 2,
     "front": "The quadratic formula for ax^2 + bx + c = 0",
@@ -909,6 +919,7 @@
   {
     "id": "gcse-maths-h-a6-0001",
     "topic": "gcse-maths-h-a6",
+    "learning_point": "gcse-maths-h-a6-lp-proof",
     "type": "extended_answer",
     "difficulty": 4,
     "prompt": "Prove that the sum of any three consecutive integers is a multiple of 3.",
@@ -962,11 +973,19 @@
           "at": "2026-11-25T16:02:20Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-marking",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T16:41:04Z",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:17Z",
           "notes": "top: intended 3 marks, marked 3 marks; middle: intended 2 marks, marked 2 marks; low: intended 1 marks, marked 1 marks"
         },
         {
@@ -974,16 +993,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:16:24Z",
+          "at": "2026-12-01T07:45:18Z",
           "notes": "no problems found"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:46Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     },

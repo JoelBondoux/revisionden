@@ -345,28 +345,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:24Z",
-          "notes": "model answered \"15\"; expected \"15\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:27Z",
-          "notes": "unsupported_claim (hint): The hint states that a pentagonal prism has 'two ends' and 'joining edges'. These are factual claims about the structure of a prism, but no quoted source is provided to support them. The instruction says new factual claims in the hint need a quoted source like any other.; unsupported_claim (explanation): The explanation states factual properties of a pentagonal prism: that it has two pentagon ends, each with 5 edges, and 5 edges joining the ends. The cited source only says students should identify properties of prisms; it does not itself provide these specific facts, so these claims are unsupported by the quoted source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:13:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:26Z",
+          "notes": "model answered \"15\"; expected \"15\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:27Z",
+          "notes": "no problems found"
         }
       ]
     }
