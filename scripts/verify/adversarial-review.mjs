@@ -37,8 +37,13 @@ export const REVIEW_SCHEMA = {
             description:
               'What in this item backs the claim the problem is about: a declared fact, a declared definition, the engine record, a quoted source, or nothing.',
           },
+          backed_ref: {
+            type: 'integer',
+            description:
+              'For declared_fact, the number of the declared fact; for quoted_source, the number of the official source. 0 otherwise.',
+          },
         },
-        required: ['kind', 'part', 'description', 'backed_by'],
+        required: ['kind', 'part', 'description', 'backed_by', 'backed_ref'],
         additionalProperties: false,
       },
     },
@@ -65,7 +70,7 @@ const SYSTEM = [
   '- unsupported_claim: a claim that the quoted sources do not back up;',
   '- wording: unclear, misleading or unsuitable wording for the age group.',
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report unsupported_claim only when backed_by is "nothing". A backed claim that is false or misapplied is a factual_error.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report unsupported_claim only when backed_by is "nothing". A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
 
@@ -245,6 +250,39 @@ function relied(item, numbers) {
     .map((n) => `relied on declared fact ${n} (${facts[n - 1].statement})`);
 }
 
+/**
+ * What a problem's backed_by points at on this item, as an audit label ("declared_fact 2"), or
+ * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
+ * citation by location only never backs a claim.
+ */
+export function backing(item, problem) {
+  const ref = problem.backed_ref;
+  const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
+  switch (problem.backed_by) {
+    case 'declared_fact': {
+      const facts = Array.isArray(item.facts) ? item.facts : [];
+      return inRange(facts) ? `declared_fact ${ref}` : null;
+    }
+    case 'definition':
+      return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
+    case 'engine_record':
+      return (item.verification?.checks ?? []).some(
+        (c) => c.name === 'maths-engine' && c.result === 'pass',
+      )
+        ? 'engine_record'
+        : null;
+    case 'quoted_source': {
+      const citations = item.citations ?? [];
+      if (!inRange(citations)) return null;
+      const c = citations[ref - 1];
+      const quote = typeof c.quote === 'string' ? c.quote.trim() : '';
+      return c.source_type !== 'location' && quote !== '' ? `quoted_source ${ref}` : null;
+    }
+    default:
+      return null;
+  }
+}
+
 /** Runs the adversarial review for one item: { id, result, problems, check }. */
 export async function runAdversarialReview(item, provider, { now = () => new Date() } = {}) {
   const { output, modelVersion } = await provider.complete({
@@ -253,13 +291,15 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     schemaName: 'adversarial_review',
   });
   const { problems: listed, confidence, facts_relied_on: reliedOn = [] } = output;
-  // An unsupported_claim the reviewer itself maps to a backing is not counted; every other
-  // problem is. A missing backed_by counts as "nothing" (older outputs, other providers).
-  const backed = (p) => p.kind === 'unsupported_claim' && (p.backed_by ?? 'nothing') !== 'nothing';
+  // An unsupported_claim is not counted only when its backed_by points at something this item
+  // really has (lead ruling 2026-12-01, #532); a missing or unresolved pointer counts as unbacked.
+  const backed = (p) => p.kind === 'unsupported_claim' && backing(item, p) !== null;
   const problems = listed.filter((p) => !backed(p));
   const notCounted = listed
     .filter(backed)
-    .map((p) => `not counted: ${p.kind} (${p.part}) backed by ${p.backed_by}: ${p.description}`);
+    .map(
+      (p) => `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p)}: ${p.description}`,
+    );
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.
   const result = problems.length === 0 ? 'pass' : 'fail';

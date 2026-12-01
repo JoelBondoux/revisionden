@@ -108,6 +108,8 @@ test('a review with no problems passes at any stated confidence, and records the
 test('the review schema makes every problem say what backs the claim, or that nothing does', () => {
   const problem = REVIEW_SCHEMA.properties.problems.items;
   assert.ok(problem.required.includes('backed_by'));
+  assert.ok(problem.required.includes('backed_ref'));
+  assert.equal(problem.properties.backed_ref.type, 'integer');
   assert.deepEqual(problem.properties.backed_by.enum, [
     'nothing',
     'declared_fact',
@@ -121,49 +123,6 @@ test('the reviewer is told an unsupported claim is one that nothing in the item 
   const { system } = reviewPrompt(item);
   assert.match(system, /backed_by/);
   assert.match(system, /unsupported_claim only when backed_by is "nothing"/);
-});
-
-const backed = (backed_by, kind = 'unsupported_claim') => ({
-  kind,
-  part: 'explanation',
-  description: `Fixture claim (${backed_by}).`,
-  backed_by,
-});
-
-test('a claim the reviewer itself says is backed is not counted as unsupported', async () => {
-  for (const by of ['declared_fact', 'definition', 'engine_record', 'quoted_source']) {
-    const r = await runAdversarialReview(
-      item,
-      fake({ problems: [backed(by)], confidence: 'high' }),
-      { now: AT },
-    );
-    assert.equal(r.result, 'pass', by);
-    assert.equal(
-      r.check.notes,
-      `no problems found; not counted: unsupported_claim (explanation) backed by ${by}: Fixture claim (${by}).`,
-    );
-  }
-});
-
-test('a claim that nothing backs still fails as unsupported', async () => {
-  const r = await runAdversarialReview(
-    item,
-    fake({ problems: [backed('nothing'), backed('declared_fact')], confidence: 'high' }),
-    { now: AT },
-  );
-  assert.equal(r.result, 'fail');
-  assert.deepEqual(r.problems, [backed('nothing')]);
-  assert.match(r.check.notes, /^unsupported_claim \(explanation\): Fixture claim \(nothing\)\./);
-});
-
-test('any other problem fails even when it names what backs the claim', async () => {
-  // A declared fact that is false or misapplied is a factual_error, not a reason to pass.
-  const r = await runAdversarialReview(
-    item,
-    fake({ problems: [backed('declared_fact', 'factual_error')], confidence: 'high' }),
-    { now: AT },
-  );
-  assert.equal(r.result, 'fail');
 });
 
 test('the reviewer is told when order does not matter, and what that covers', () => {
@@ -496,4 +455,81 @@ test('a claim the engine checked is not unsupported, alongside declared facts', 
   assert.match(prompt, /A citation by location only does not count as citing a claim\./);
   const factsOnly = reviewPrompt(withFacts).prompt;
   assert.doesNotMatch(factsOnly, /or is what the engine established/);
+});
+
+// Lead ruling 2026-12-01 (#532): backed_by is the model's claim, so it must point at something the
+// code can check on the item. If the pointer is missing or does not resolve, the claim is unbacked.
+const claim = (backed_by, backed_ref, kind = 'unsupported_claim') => ({
+  kind,
+  part: 'explanation',
+  description: 'Fixture claim.',
+  backed_by,
+  backed_ref,
+});
+const verdict = async (target, problem) =>
+  runAdversarialReview(target, fake({ problems: [problem], confidence: 'high' }), { now: AT });
+const definitionItem = noted(
+  'Question scope cited (spec A3). The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval.',
+);
+
+test('the reviewer is told to point at the declared fact or quoted source by its number', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /backed_ref/);
+  assert.match(system, /never a source cited by location only/);
+});
+
+test('a claim backed by something the item really has is not counted', async () => {
+  const cases = [
+    [withFacts, claim('declared_fact', 2), 'declared_fact 2'],
+    [definitionItem, claim('definition', 0), 'definition'],
+    [csChecked('pass'), claim('engine_record', 0), 'engine_record'],
+    [item, claim('quoted_source', 1), 'quoted_source 1'],
+  ];
+  for (const [target, problem, label] of cases) {
+    const r = await verdict(target, problem);
+    assert.equal(r.result, 'pass', label);
+    assert.match(
+      r.check.notes,
+      new RegExp(
+        `not counted: unsupported_claim \\(explanation\\) backed by ${label}: Fixture claim\\.`,
+      ),
+    );
+  }
+});
+
+test('a pointer that does not resolve leaves the claim unbacked, so it fails', async () => {
+  const withoutQuote = draftItem('fixture-no-quote', [quoted(), quoted({ quote: undefined })]);
+  const cases = [
+    [withFacts, claim('declared_fact', 3), 'no declared fact 3'],
+    [withFacts, claim('declared_fact', 0), 'no fact number'],
+    [item, claim('declared_fact', 1), 'no declared facts at all'],
+    [item, claim('definition', 0), 'no declared definition'],
+    [csChecked('fail'), claim('engine_record', 0), 'engine record failed'],
+    [item, claim('engine_record', 0), 'no engine record'],
+    [csChecked('pass'), claim('quoted_source', 1), 'citation 1 is location only'],
+    [item, claim('quoted_source', 5), 'no citation 5'],
+    [withoutQuote, claim('quoted_source', 2), 'citation 2 has no quote'],
+    [
+      item,
+      { kind: 'unsupported_claim', part: 'explanation', description: 'Old output.' },
+      'no backed_by',
+    ],
+  ];
+  for (const [target, problem, label] of cases) {
+    const r = await verdict(target, problem);
+    assert.equal(r.result, 'fail', label);
+    assert.doesNotMatch(r.check.notes, /not counted/, label);
+  }
+});
+
+test('a claim the reviewer says nothing backs fails', async () => {
+  const r = await verdict(withFacts, claim('nothing', 0));
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /^unsupported_claim \(explanation\): Fixture claim\./);
+});
+
+test('any other problem fails even when it points at a real backing', async () => {
+  // A declared fact that is false or misapplied is a factual_error, not a reason to pass.
+  const r = await verdict(withFacts, claim('declared_fact', 1, 'factual_error'));
+  assert.equal(r.result, 'fail');
 });

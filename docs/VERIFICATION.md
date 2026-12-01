@@ -308,8 +308,13 @@ quoted sources (and, for typed answers, a note of the marking normaliser's rules
 option, content outside the specification, unsupported claims or poor wording. The verdict comes
 from structured fields, not the reviewer's free text (lead ruling 2026-12-01): every problem says
 in `backed_by` what in the item backs its claim (`declared_fact`, `definition`, `engine_record`,
-`quoted_source` or `nothing`); an `unsupported_claim` the reviewer itself says is backed is not
-counted (it is kept in the notes as "not counted"), and any other problem fails. A review with no
+`quoted_source` or `nothing`) and in `backed_ref` which fact or source it means. The code checks
+the pointer on the item: a declared fact must exist at that number, a definition must be declared
+(decision 0008), the engine record must be present and passing, and a quoted source must exist at
+that number with quoted text (never a citation by location only). An `unsupported_claim` whose
+pointer resolves is not counted (it is kept in the notes as "not counted: … backed by
+declared_fact 2"); a missing or unresolved pointer counts as unbacked and fails, and any other
+problem fails. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 

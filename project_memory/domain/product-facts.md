@@ -797,8 +797,10 @@ Tags: #product #rules #limits #defaults
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem it counts fails the item. The verdict comes
-  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose own `backed_by`
-  names a declared fact, definition, engine record or quoted source is not counted, and a review
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
+  `backed_ref` point at something the item really has (a declared fact by number, a declared
+  definition, a passing engine record, or a quoted, not location-only, source by number) is not
+  counted; an unresolved pointer counts as unbacked. A review
   with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
