@@ -43,7 +43,7 @@ from sympy import (
 )
 from sympy.calculus.util import continuous_domain, function_range, periodicity
 
-from app.equivalence import is_zero, parse, same_value
+from app.equivalence import is_zero, parse, restricted_parts, same_value
 
 MAX_ORDER = 10
 
@@ -91,26 +91,6 @@ def read(text: str, evaluate: bool = True) -> Expr:
     writes (2.675 is 2675/1000, never a binary float), so rounding half up is right.
     """
     return parse(text, evaluate=evaluate, exact=True, euler=True, functions=REAL_LETTERS)
-
-
-def _evaluated(tree: Expr) -> Expr:
-    """An unevaluated tree, evaluated in the ordinary way."""
-    return tree.func(*[_evaluated(arg) for arg in tree.args]) if tree.args else tree
-
-
-def restricted_parts(tree: Expr):
-    """The parts of an unevaluated expression that limit where it is defined, each evaluated.
-
-    The one list of what "restricted as written" means: every power with a negative or
-    fractional (or non-numeric) exponent, so every denominator and root, and every function
-    applied to something (ln, tan, an inverse trig function). Whether a part would cancel when
-    the whole expression is read makes no difference.
-    """
-    for part in preorder_traversal(tree):
-        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
-            continue
-        if part.is_Pow or isinstance(part, Function):
-            yield part.func(*[_evaluated(arg) for arg in part.args])
 
 
 def piece_domain(piece: Expr, x: Symbol, within=S.Reals):

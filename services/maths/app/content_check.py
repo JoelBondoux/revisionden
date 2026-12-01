@@ -23,6 +23,8 @@ Each check has an ``id`` and a ``kind``:
   relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
+- Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
+  ``complex_solve``. Only these read ``i`` as the imaginary unit.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -38,7 +40,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import calculus, equation, facts, functions, partial_fractions
+from app import calculus, complex_numbers, equation, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import FORMS, in_form
@@ -204,6 +206,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **cs_facts.KINDS,
     **A_LEVEL,
     **equation.KINDS,
+    **complex_numbers.KINDS,
 }
 
 

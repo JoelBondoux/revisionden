@@ -91,6 +91,11 @@ only proves the check given, so reviewers check that it captures the fact.
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
 
+**Complex-number fact proofs (S7).** A fact's `engine` can also be `complex_value`,
+`complex_expression` or `complex_solve` (fields as for the item checks of the same names, under
+"Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
+`{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -119,7 +124,7 @@ methods the letter e is Euler's number.
 | `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`)                                                                                                                                                                                                                                                                                                                                                                              |
 
 A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
 `form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
@@ -517,6 +522,20 @@ jsonb, so one such character fails the whole content sync (22P05).
 **Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
 may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
+**Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
+`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+stays an ordinary letter). Methods:
+
+| Item                               | Engine check         | Confirms                                                                                        |
+| ---------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------- |
+| numeric                            | `complex_value`      | `answer.value` is the value of `verify.expression` (`abs`, `arg`, `re`, `im`, `conj` allowed)   |
+| worked maths, `method: expression` | `complex_expression` | `answer.expression` is the same complex number, in `verify.form` if set                         |
+| worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
+
+`verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
+-π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
+`steps`. The blind-answer step does not compare complex answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they

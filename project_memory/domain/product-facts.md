@@ -572,7 +572,8 @@ Tags: #product #rules #limits #defaults
   `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
-  point or with one arbitrary constant). The letter e is Euler's number in them. Model solution
+  point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
+  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -601,6 +602,17 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+  the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
+  equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
+  complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
+  modulus_argument, exponential). Used by content validation only: live marking of a typed
+  complex answer and the blind-answer comparison are not wired up yet, so complex items stay
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
