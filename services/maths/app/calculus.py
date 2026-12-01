@@ -11,9 +11,10 @@ Bad input raises ``ValueError``. No AI involved.
   derivative is the function, so any antiderivative passes; it must end in a constant of
   integration (a letter added on its own) unless ``constant`` is false.
 
-- ``derivative_roots``: ``function``, ``solutions``; optional ``variable``, ``order``. The
-  solutions must be exactly the real values where that derivative is zero (stationary points
-  for order 1).
+- ``derivative_roots``: ``function``, ``solutions``; optional ``variable``, ``order`` and
+  ``interval`` ([lower, upper]). The solutions must be exactly the real values, or the values in
+  the interval, where that derivative is zero (stationary points for order 1). A derivative that
+  is zero endlessly often (sin x) is an error without an interval: a partial set never passes.
 
 - ``tangent``: ``function``, ``at``, ``answer`` (the line, as the right-hand side of y = ...);
   optional ``variable``, ``subject`` and ``normal`` (true: the normal instead).
@@ -31,7 +32,9 @@ Bad input raises ``ValueError``. No AI involved.
 In these checks the letter e is Euler's number.
 """
 
-from sympy import Expr, Integral, Symbol, diff, idiff, integrate, simplify, solve
+from sympy import (
+    Expr, Integral, Interval, S, Symbol, diff, idiff, integrate, simplify, solve, solveset,
+)
 
 from app.equivalence import parse
 
@@ -131,11 +134,29 @@ def integral(check: dict) -> str | None:
     return None
 
 
+def _interval(check: dict):
+    """The reals, or the closed interval the check declares as [lower, upper]."""
+    ends = check.get("interval")
+    if ends is None:
+        return S.Reals
+    if not isinstance(ends, list) or len(ends) != 2:
+        raise ValueError("interval must be two ends: [lower, upper]")
+    lower, upper = (read(end) for end in ends)
+    if not (lower < upper) == True:  # noqa: E712  (a SymPy relation, not a bool)
+        raise ValueError("interval must run from a lower end to a larger upper end")
+    return Interval(lower, upper)
+
+
 def derivative_roots(check: dict) -> str | None:
+    """The solutions are every real value, or every value in ``interval``, where it is zero."""
     x = variable_of(check)
     order = _order(check)
-    found = solve(diff(read(check["function"]), x, order), x)
-    expected = {simplify(s) for s in found if s.is_real is not False}
+    found = solveset(diff(read(check["function"]), x, order), x, domain=_interval(check))
+    if not found.is_FiniteSet:
+        # A periodic derivative is zero endlessly often: never accept part of the set.
+        raise ValueError("the derivative is not zero at a finite set of values: give an interval "
+                         "on which it is")
+    expected = {simplify(s) for s in found}
     given = {simplify(read(s)) for s in check["solutions"]}
     if expected == given:
         return None
@@ -185,22 +206,32 @@ def implicit_value(check: dict) -> Expr:
     return slope.subs(at)
 
 
+def _on_the_curve(check: dict, value: Expr, answer: Expr) -> bool:
+    """Two forms of dy/dx can differ off the curve yet agree on it: compare on each branch."""
+    x = variable_of(check)
+    y = _letter(check, "dependent", "y")
+    left, _, right = check["equation"].partition("=")
+    curve = read(left) - (read(right) if right else 0)
+    try:
+        branches = solve(curve, y)
+    except NotImplementedError:
+        branches = []
+    if not branches:
+        raise ValueError(f"could not compare {check['answer']} with dy/dx on {check['equation']}: "
+                         "the curve cannot be solved for the dependent letter")
+    return all(same(value.subs(y, branch), answer.subs(y, branch)) for branch in branches)
+
+
 def implicit_derivative(check: dict) -> str | None:
     value = implicit_value(check)
     answer = answer_of(check)
-    where = f" at {tuple(check['point'])}" if "point" in check else ""
-    if "point" not in check:
-        # Two forms of dy/dx can differ off the curve yet agree on it: compare on the curve.
-        x = variable_of(check)
-        y = _letter(check, "dependent", "y")
-        left, _, right = check["equation"].partition("=")
-        curve = read(left) - (read(right) if right else 0)
-        branches = solve(curve, y)
-        if branches and all(same(value.subs(y, b), answer.subs(y, b)) for b in branches):
-            return None
-    elif same(value, answer):
+    if same(value, answer):
         return None
-    return f"{check['answer']} is not dy/dx on {check['equation']}{where}"
+    if "point" in check:
+        return f"{check['answer']} is not dy/dx on {check['equation']} at {tuple(check['point'])}"
+    if _on_the_curve(check, value, answer):
+        return None
+    return f"{check['answer']} is not dy/dx on {check['equation']}"
 
 
 def parametric_value(check: dict) -> Expr:
