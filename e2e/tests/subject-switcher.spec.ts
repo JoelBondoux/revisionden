@@ -135,7 +135,10 @@ test.describe('at 320px with text at 200%', () => {
       );
       await page.goto(path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-      const button = page.getByRole('button', { name: /^Computer Science ?, change subject$/ });
+      const button = page.getByRole('button', {
+        // On /map the chip also shows the level (UX-2): "Computer Science · Higher".
+        name: /^Computer Science( · \w+)? ?, change subject$/,
+      });
       await expect(button).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await expect
