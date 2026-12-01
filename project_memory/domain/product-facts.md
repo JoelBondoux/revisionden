@@ -154,6 +154,15 @@ Tags: #product #rules #limits #defaults
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
+  one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
+  similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
+  out of their topic list. An item is Higher-only when its own `tier`, its learning point's
+  `tier` or its topic (or a topic above it) `higher_only` says so, stored as `items.higher_only`
+  at content sync. The pupil's tier is per subject (`enrolments.tier`: foundation, higher, none,
+  not_sure; a parent can change it, a pupil only from Not sure). Not sure counts as Foundation
+  until a tier is chosen (`NOT_SURE_SEES_HIGHER = false` in `packages/core/src/tier.ts`).
+  Flashcards the pupil already holds from Higher-only items are hidden, not deleted, while their tier excludes them.
 - Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
   50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
   365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only
@@ -200,11 +209,12 @@ Tags: #product #rules #limits #defaults
   two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
 - 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
 - Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
-  development (never staging or production), marked by one slim line at the very bottom of
+  development or staging (never production; staging since the owner's decision of 2026-12-01 that
+  the family tests there), marked by one slim line at the very bottom of
   lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
   `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
-  CONTENT" banner at the top); the dev Worker has it on
-  so the family can try the pilot on dev.revisionden.com; quarantined and
+  CONTENT" banner at the top); the dev and staging Workers have it on
+  so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
   Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
@@ -900,8 +910,11 @@ Tags: #product #rules #limits #defaults
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
   `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
   Items name results in `relies_on`. A result counts as verified only with every check its route needs plus the owner's one-batch sign-off (`human-approval`) of the list in `docs/STANDARD_RESULTS_SIGNOFF.md`; a quote also needs a two-run `quote-states-result` pass (`pnpm content:results`), an engine proof replaces that; a verified item may only rely on verified results and stores each statement's SHA-256 in
-  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer change that
-  shows results as declared facts is S5's. First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
+  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
+  verified relied-on result after the item's own declared facts ("N. <statement> (standard result
+  <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
+  unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
+  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
@@ -1072,7 +1085,7 @@ Tags: #product #rules #limits #defaults
 - Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
   (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
   60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the
-  normal A4 questions; item type `area_model`; draft until verified, so dev only for now. The
+  normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
