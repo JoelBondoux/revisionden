@@ -212,7 +212,8 @@
                   "tangent",
                   "implicit_derivative",
                   "parametric_derivative",
-                  "differential_equation"
+                  "differential_equation",
+                  "equation"
                 ]
               }
             }
