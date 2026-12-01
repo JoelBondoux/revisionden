@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g20-0101",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 2,
@@ -359,6 +360,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0104",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
@@ -985,6 +987,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0110",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,

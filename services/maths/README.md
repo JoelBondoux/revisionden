@@ -20,6 +20,11 @@ first line that does not follow from the line before (`null` when every step is 
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
 
+`expected` can also say how the item reads what is typed, both false by default: `euler: true`
+(the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
+are content-checked with both, so live marking must send both for them
+(`docs/VERIFICATION.md`, "Live marking reads the item the way content checking did").
+
 - `form` can also be an answer form (`app/forms.py`): `fraction`, `simplest_fraction`,
   `improper_fraction` (lowest terms, never a mixed number), `standard_form` (1 ≤ A < 10) or `index_form` (different primes with powers). The answer must
   then have the right value and be written that way: `360` is not index form.
@@ -46,7 +51,7 @@ fail if a second reader or a second equality rule appears.
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan`, `+ - * / ^ ( ) |`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan sec cosec cot`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
@@ -61,6 +66,54 @@ the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a
 modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
 treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
 `packages/core` does not rewrite them.
+
+## Complex mode (opt-in)
+
+`app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
+change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
+the imaginary unit and `e` as Euler's number, and an item asks for them with
+`verify.domain: "complex"`:
+
+| Kind                 | Item                                 | Passes when                                                                                         |
+| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `complex_value`      | numeric                              | the answer is the value of the expression (rounded as usual if asked; a rounded value must be real) |
+| `complex_expression` | worked maths, `method: "expression"` | the answer is the same complex number, written in `verify.form` if one is set                       |
+| `complex_solve`      | worked maths, `method: "solve"`      | the solutions are exactly the distinct complex roots, in any order (each in `verify.form` if set)   |
+
+In complex mode an expression may use `abs(z)` or `|z|`, `arg(z)` (principal value,
+-π < arg z ≤ π), `re(z)`, `im(z)` and `conj(z)`. Forms: `cartesian` (a + bi: a real part and a real
+multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i sin t)`) and
+`exponential` (`r e^(i t)`), the last two with r > 0 and -π < t ≤ π, so
+`3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
+with a space or `*` between letters (`i y`, `i pi/2`). Complex mode has no reader or
+equality rule of its own: it is the ordinary reader (`parse`) with these names added, and values
+are compared by the one exact rule (`is_zero`), so nothing is equal because it is close (a long
+decimal is never `pi` or `sqrt(2)`). A root set is checked without a
+solver: the equation must be a polynomial in the unknown once fractions are cleared, its roots
+are the roots of one polynomial (each once, leaving out any value where a written denominator is
+0), and their number is that polynomial's degree. The answers are right when there are that many,
+each is proved to be a root, and they are proved different from one another. An equation that is
+not a polynomial (`exp(z) = 1` has infinitely many roots) is refused. That is decided from the
+equation as written: a function of the unknown makes it not a polynomial even when it would
+cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
+zeros, cancelled or not. The list of what counts as restricted as written is one function,
+`restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
+out. Model-solution `steps` are not checked in complex mode yet, so the schema
+refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
+used by content validation only.
+
+## sec, cosec and cot
+
+`sec(x)`, `cosec(x)` and `cot(x)` are read under those names only (`csc`, `sech`, `arcsec` and so
+on are refused), and always with brackets. They are not functions of their own: before anything
+is read the text is rewritten to the reciprocal, `(1/cos(x))`, `(1/sin(x))` and
+`(cos(x)/sin(x))`. So no check can treat `sec(x)` and `1/cos(x)` differently, evaluated or as
+written; where the reciprocal is not defined (`sec(pi/2)`) the name is not a number either; and a
+routine that looks at what was written sees the division by `cos(x)`. Names may sit inside names
+(`sec(cot(x))`); a tower that would write out to more than 2,000 characters is refused. Write a
+power after the bracket, `sec(x)^2` (as for `sin(x)^2`). A formula check keeps the names whole
+too: `is_name` in `app/equivalence.py` is the one rule for which runs of letters are names. An
+error message quotes what was typed, never the rewritten text.
 
 ## Hyperbolic and inverse functions
 
@@ -77,6 +130,13 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
 `pnpm content:validate` uses it to verify every maths answer in `content/`.
 
+A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
+`integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`compose`, `inverse` and `partial_fractions`. The engine works the
+answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
+`real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
+rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the
@@ -85,9 +145,15 @@ cross-checked by the content checks and an independent recheck before it is writ
 `pnpm content:templates` builds them; `python -m app.templates.build --check` fails if the
 committed items are stale. How to add one: `docs/TEMPLATES.md`.
 
+## Computer Science templates
+
+`app/templates/alevel_cs.py` (strand 1, data representation) and `alevel_cs_boolean.py`
+(strand 2, Boolean algebra) write A-Level Computer Science items from the CS engine; each
+template's recheck confirms the answer by a second method. See `docs/TEMPLATES.md`.
+
 ## Computer Science engine
 
-`app/cs/` (workstream S5, A-Level Computer Science, OCR H446, board provisional) computes CS
+`app/cs/` (workstream S5, A-Level Computer Science, OCR H446) computes CS
 answers by code, with no AI:
 
 - `bases.py`: binary and hexadecimal conversion, sign and magnitude, two's complement, column

@@ -3,8 +3,8 @@
  * status: what students may see is decided when items are served (see `servableItem`), so a
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
-import { sql } from 'drizzle-orm';
-import { ItemTypeSchema } from '@revisionden/core';
+import { inArray, sql } from 'drizzle-orm';
+import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
 import { items, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
 
@@ -13,6 +13,10 @@ export interface ContentTopic {
   title: string;
   spec_ref?: string[];
   children?: ContentTopic[];
+  /** S4: the whole topic is assessed only at Higher tier. */
+  higher_only?: boolean;
+  /** S4: finer skills; a point with tier "higher" is Higher tier only. */
+  learning_points?: { id: string; tier?: string }[];
   [key: string]: unknown;
 }
 
@@ -37,6 +41,8 @@ export interface ContentItem {
   learning_point?: string;
   /** Optional expected answer time in seconds (F5); without it a rough time per type is used. */
   expected_seconds?: number;
+  /** S4: narrows the item to Higher tier ("higher" is the only value). */
+  tier?: string;
   prompt?: string;
   options?: string[];
   front?: string;
@@ -49,6 +55,9 @@ export interface ContentItem {
   mark_scheme?: string[];
   /** Maths flashcards: the back as a formula, with the conditions it needs. */
   back_formula?: { formula: string; conditions?: string[] };
+  /** A-Level Computer Science program tracing: the program, shown under the prompt (W29). */
+  code?: string;
+  code_language?: string;
   [key: string]: unknown;
 }
 
@@ -69,6 +78,10 @@ export interface ItemBody {
   mode?: 'explore' | 'guided';
   quadratic?: { b: number; c: number };
   askHelped?: true;
+  /** W29: a program to trace, shown under the prompt (newlines and indentation kept). */
+  code?: string;
+  /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
+  codeLanguage?: 'pseudocode' | 'lmc';
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -98,6 +111,11 @@ export function itemBody(item: ContentItem): ItemBody {
     mode: item.type === 'area_model' ? (item.mode as ItemBody['mode']) : undefined,
     quadratic: item.type === 'area_model' ? (item.quadratic as ItemBody['quadratic']) : undefined,
     askHelped: item.type === 'area_model' && item.ask_helped === true ? true : undefined,
+    code: item.code,
+    codeLanguage:
+      item.code_language === 'pseudocode' || item.code_language === 'lmc'
+        ? item.code_language
+        : undefined,
   });
 }
 
@@ -132,6 +150,33 @@ function flattenTopics(tree: ContentTopicTree) {
   return rows;
 }
 
+/**
+ * Tier marks from the topic trees (F30): which topics are Higher-only (a topic under a
+ * Higher-only topic is too) and each learning point's tier.
+ */
+export function tierMarks(trees: readonly ContentTopicTree[]) {
+  const higherTopics = new Set<string>();
+  const pointTiers = new Map<string, string>();
+  const walk = (nodes: ContentTopic[], parentHigher: boolean) => {
+    for (const node of nodes) {
+      const higher = parentHigher || node.higher_only === true;
+      if (higher) higherTopics.add(node.id);
+      for (const point of node.learning_points ?? [])
+        if (point.tier) pointTiers.set(point.id, point.tier);
+      walk(node.children ?? [], higher);
+    }
+  };
+  for (const tree of trees) walk(tree.topics, false);
+  return {
+    higherOnly: (item: ContentItem) =>
+      itemIsHigherOnly({
+        itemTier: item.tier,
+        learningPointTier: item.learning_point ? pointTiers.get(item.learning_point) : undefined,
+        topicHigherOnly: higherTopics.has(item.topic),
+      }),
+  };
+}
+
 const excluded = (column: string) => sql.raw(`excluded.${column}`);
 
 /** A mark scheme from content/mark-schemes/ (points or levels). */
@@ -163,6 +208,7 @@ export async function syncContent(
 ): Promise<{ topics: number; items: number }> {
   const schemes = new Map((content.markSchemes ?? []).map((m) => [m.id, m]));
   const topicRows = content.topicTrees.flatMap(flattenTopics);
+  const tiers = tierMarks(content.topicTrees);
   // Parents come before children in the flattened list, so foreign keys hold row by row.
   for (const row of topicRows) {
     await db
@@ -197,6 +243,7 @@ export async function syncContent(
     learningPoint: item.learning_point ?? null,
     expectedSeconds: item.expected_seconds ?? null,
     reviewSnapshot: reviewSnapshot(item, schemes),
+    higherOnly: tiers.higherOnly(item),
   }));
   if (itemRows.length > 0) {
     await db
@@ -218,10 +265,43 @@ export async function syncContent(
           learningPoint: excluded('learning_point'),
           expectedSeconds: excluded('expected_seconds'),
           reviewSnapshot: excluded('review_snapshot'),
+          higherOnly: excluded('higher_only'),
         },
       });
   }
   // Reports and confirmed errors (workstream V) outrank the status copied from content/.
   await reapplyQuarantine(db);
+  // Fail closed (F32): never leave a Higher-only item marked as for both tiers.
+  await assertTierFlags(db, content);
   return { topics: topicRows.length, items: itemRows.length };
+}
+
+type SyncedContent = { topicTrees: ContentTopicTree[]; items: ContentItem[] };
+
+/**
+ * Tier audit (F32): the content ids of synced items that content/ marks Higher-only but the
+ * database stores as for both tiers, so the tier filter would let a Foundation pupil see them.
+ */
+export async function auditTierFlags(db: Database, content: SyncedContent): Promise<string[]> {
+  const tiers = tierMarks(content.topicTrees);
+  const higher = content.items.filter((item) => tiers.higherOnly(item)).map((item) => item.id);
+  if (higher.length === 0) return [];
+  const rows = await db
+    .select({ contentId: items.contentId, higherOnly: items.higherOnly })
+    .from(items)
+    .where(inArray(items.contentId, higher));
+  return rows
+    .filter((r) => !r.higherOnly)
+    .map((r) => r.contentId!)
+    .sort();
+}
+
+/** Throws, naming the items, when the tier audit finds any (run by every content sync). */
+export async function assertTierFlags(db: Database, content: SyncedContent): Promise<void> {
+  const wrong = await auditTierFlags(db, content);
+  if (wrong.length > 0) {
+    throw new Error(
+      `Tier audit failed: ${wrong.length} Higher-only item(s) stored as for both tiers: ${wrong.join(', ')}`,
+    );
+  }
 }

@@ -300,6 +300,7 @@
   },
   {
     "id": "gcse-maths-h-g11-0104",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g11",
     "type": "numeric",
     "difficulty": 3,
@@ -812,6 +813,7 @@
   },
   {
     "id": "gcse-maths-h-g11-0109",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g11",
     "type": "flashcard",
     "difficulty": 1,
@@ -1092,6 +1094,7 @@
   },
   {
     "id": "gcse-maths-h-g11-0112",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g11",
     "type": "numeric",
     "difficulty": 2,

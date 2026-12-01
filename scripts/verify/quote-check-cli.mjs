@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadContent } from '../content/validate.mjs';
 import { replaceInFile } from './content-files.mjs';
+import { entriesOf } from './record.mjs';
 import { applyQuoteCheck, quoteCheckContent } from './quote-check.mjs';
 import { createSourceStore, REPO_ROOT } from './sources.mjs';
 
@@ -17,6 +18,7 @@ const LABEL = {
   topicTrees: 'topic-tree',
   markSchemes: 'mark-scheme',
   diagrams: 'diagram',
+  standardResults: 'standard-result',
 };
 
 export async function run(argv, deps = {}) {
@@ -68,7 +70,7 @@ export async function run(argv, deps = {}) {
   if (values.write) {
     const content = await loadContent(root);
     for (const r of results) {
-      const data = content[r.kind].find((e) => e.data.id === r.id).data;
+      const data = [...entriesOf(content, { only: r.id })].find((e) => e.kind === r.kind).data;
       try {
         await replaceInFile(root, r.file, applyQuoteCheck(data, r));
       } catch (e) {

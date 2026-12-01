@@ -1,6 +1,11 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { mockNextRewards } from '../../apps/web/src/features/learn/mocks';
+import {
+  clearProgramMocks,
+  mockNextRewards,
+  mockProgramCard,
+  mockProgramQuestion,
+} from '../../apps/web/src/features/learn/mocks';
 import { computedContrastFailures } from './support/contrastStyles';
 import { isDecorativeEmoji, paintedTextFindings } from './support/contrastFilter';
 import {
@@ -240,6 +245,27 @@ const OVERLAYS: Overlay[] = [
       const box = page.getByRole('dialog');
       await box.getByRole('button', { name: 'Open the prize box' }).click();
       await box.getByRole('button', { name: 'Collect' }).waitFor();
+    },
+  },
+  {
+    // W29: a program-tracing question's code block (A-Level Computer Science).
+    name: 'Program in a question',
+    visit: '/learn/topic/demo',
+    open: async (page) => {
+      mockProgramQuestion();
+      await page.reload();
+      await page.getByRole('region', { name: /^Program \(OCR pseudocode\), \d+ lines$/ }).waitFor();
+      clearProgramMocks();
+    },
+  },
+  {
+    name: 'Program on a card',
+    visit: '/cards',
+    open: async (page) => {
+      mockProgramCard();
+      await page.reload();
+      await page.getByRole('region', { name: /^Program \(OCR pseudocode\), \d+ lines$/ }).waitFor();
+      clearProgramMocks();
     },
   },
   {
