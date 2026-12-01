@@ -553,6 +553,23 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
 - Implemented in `selectableItem` and `markItem` (`apps/api/src/learning/items.ts`),
   `UnmarkedAttemptResponseSchema` in core and `LessonPlayer.tsx`.
 
+## A line of typed working the engine cannot read (F27, owner ruling 2026-12-01)
+
+- A line the maths engine cannot read (a stray symbol, a slip) is **not a wrong answer**. The API
+  returns `{ unreadable: true, itemId, line }` (`line` 0-based) and saves nothing: no attempt,
+  score, XP, streak, combo, mastery, review or flashcard change, and no helped flag.
+- The lesson and the starting test stay on the question with the working kept, and say: "We
+  couldn't read line N of your working, so it's not marked. Check it for typing slips: powers
+  like x^2, square roots like √5 or sqrt(5), times as * or ×. Then press Check again." N counts
+  the rows of the working box, blank rows included.
+- Only working the engine can read is marked, right or wrong.
+- The engine reads phone-keyboard notation: `√5`, `2√2` and `√(x + 1)` are square roots, and one
+  `±` in an equation is its two solutions (`x = ±√5` is `x = √5 or x = -√5`).
+- Implemented in `services/maths/app/notation.py` and `working.py` (`UnreadableLine`, 400 with
+  `unreadable_line`), `UnreadableLineError` and `markItem` in the API,
+  `UnreadableAttemptResponseSchema` in core, and `unreadable.tsx`, `LessonPlayer.tsx` and
+  `StartingTestPage.tsx`.
+
 ## Clues and help (F10, owner 2026-11-26)
 
 - **Need a clue?** shows the item's verified hint, with no penalty. It is offered only when a
