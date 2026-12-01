@@ -6,6 +6,7 @@ step 4b, never used on its own.
 import pytest
 
 from app.content_check import run_check
+from app.cs import facts as cs_facts
 
 
 def ok(check):
@@ -171,3 +172,39 @@ def test_the_largest_allowed_width_is_proved_quickly():
     start = time.monotonic()
     assert ok({"kind": "cs_signed", "representation": "twos_complement", "width": 16})["ok"]
     assert time.monotonic() - start < 10
+
+
+# Copilot review on #440 (high): a power has no size limit, so 2^2^32 would build a huge integer.
+# The proof refuses any power whose result would pass the size budget, before computing it.
+def test_an_oversized_power_is_refused_before_any_work():
+    import time
+    start = time.perf_counter()
+    for expression in ("2^2^32", "10^100000", "(2^64)^(2^20)"):
+        result = ok({"kind": "cs_arithmetic", "expression": expression, "value": 0})
+        assert not result["ok"] and "too large" in str(result), expression
+    assert time.perf_counter() - start < 1
+
+
+def test_a_power_within_the_budget_still_works():
+    assert ok({"kind": "cs_arithmetic", "expression": "2^10 + 2^0", "value": 1025})["ok"]
+    assert ok({"kind": "cs_arithmetic", "expression": "0^5000 + 1^99999", "value": 1})["ok"]
+
+
+# Copilot review on #440 (medium): the most negative pattern (10000000 for 8 bits) has no positive
+# partner, and inverting then adding 1 gives the same pattern back. The rule is proved, and stated,
+# for every pattern except that one, and the exception itself is checked.
+def test_the_most_negative_pattern_negates_to_itself():
+    assert cs_facts.negate_twos("10000000") == "10000000"
+    assert cs_facts.negate_twos("00000101") == "11111011"
+
+
+def test_the_negation_claim_names_its_exception():
+    assert "except the most negative" in cs_facts.TWOS_NEGATION_CLAIM
+    assert "except the most negative" in cs_facts.__doc__
+
+
+def test_the_proof_fails_if_the_most_negative_pattern_did_not_map_to_itself(monkeypatch):
+    real = cs_facts.negate_twos
+    monkeypatch.setattr(cs_facts, "negate_twos",
+                        lambda p: "0" * len(p) if p == "1" + "0" * (len(p) - 1) else real(p))
+    assert "most negative" in cs_facts._twos_rule(8)

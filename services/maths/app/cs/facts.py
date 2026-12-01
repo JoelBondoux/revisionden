@@ -5,13 +5,17 @@ the item's ``engine`` block states; the adversarial review and the human reviewe
 block really captures the fact, and a third provider's blind statement is still required.
 
 - ``cs_arithmetic``: whole-number ``expression`` (+, -, *, ^, DIV, MOD, brackets) equals ``value``.
+  A power whose result would need more than ``MAX_POWER_BITS`` bits is refused before it is
+  worked out, so ``2^2^32`` fails at once instead of exhausting memory.
 - ``cs_base``: ``value`` written in ``from_base`` (2, 10 or 16) is ``result`` in ``to_base``,
   checked two ways (Python's own conversion and repeated division).
 - ``cs_signed``: with ``bits`` and ``value``, the bits mean that value in ``representation``
   (``twos_complement`` or ``sign_magnitude``). With ``width`` only, the general rule is proved
-  for every pattern of that width (2 to 16 bits): in two's complement the leftmost bit is worth -2^(n-1) and the
-  rest their usual place values, and inverting every bit then adding 1 negates; in sign and
-  magnitude the leftmost bit is the sign and the rest the size.
+  for every pattern of that width (2 to 16 bits): in two's complement the leftmost bit is worth
+  -2^(n-1) and the rest their usual place values, and inverting every bit then adding 1 negates
+  every pattern except the most negative (10000000 in 8 bits), which has no positive partner and
+  maps to itself, as the proof also checks; in sign and magnitude the leftmost bit is the sign and
+  the rest the size.
 - ``cs_logic_equivalence``: ``left`` and ``right`` are (or, with ``equivalent: false``, are not)
   equivalent, by truth table over all their letters.
 """
@@ -22,6 +26,9 @@ from app.cs import bases, logic
 _TOKEN = re.compile(r"\s*(\d+|DIV|MOD|[-+*^()])")
 _DIGITS = {2: "01", 10: "0123456789", 16: "0123456789ABCDEF"}
 MAX_WIDTH = 16
+MAX_POWER_BITS = 4096  # far beyond any A-Level value, far below a slow or memory-hungry power
+TWOS_NEGATION_CLAIM = ("Inverting every bit and then adding 1 negates every pattern except the most "
+                       "negative, which has no positive partner and maps to itself.")
 
 
 def _tokens(text: str) -> list[str]:
@@ -81,6 +88,8 @@ def _evaluate(tokens: list[str]) -> int:
             exponent = unary()
             if exponent < 0:
                 raise ValueError("a negative power is not a whole number")
+            if abs(value) > 1 and (abs(value).bit_length() - 1) * exponent > MAX_POWER_BITS:
+                raise ValueError(f"the power {value}^{exponent} is too large to check")
             return value ** exponent
         return value
 
@@ -145,18 +154,28 @@ def _place_value_reading(pattern: str) -> int:
         int(b) * 2 ** i for i, b in enumerate(reversed(pattern[1:])))
 
 
+def negate_twos(pattern: str) -> str:
+    """Invert every bit, then add 1, keeping the same number of bits."""
+    width = len(pattern)
+    inverted = "".join("1" if b == "0" else "0" for b in pattern)
+    return format((int(inverted, 2) + 1) % 2 ** width, f"0{width}b")
+
+
 def _twos_rule(width: int) -> str | None:
+    """Proves the place values for every pattern, and ``TWOS_NEGATION_CLAIM``: negation works for
+    every pattern except the most negative, which maps to itself."""
     half = 2 ** (width - 1)
     for n in range(2 ** width):
         pattern = format(n, f"0{width}b")
         reading = _place_value_reading(pattern)
         if not (-half <= reading < half and reading % 2 ** width == n):
             return f"{pattern}: the place-value reading {reading} is not its two's complement value"
-        if reading != -half:
-            inverted = "".join("1" if b == "0" else "0" for b in pattern)
-            negated = format((int(inverted, 2) + 1) % 2 ** width, f"0{width}b")
-            if _place_value_reading(negated) != -reading:
-                return f"{pattern}: inverting and adding 1 does not give {-reading}"
+        negated = negate_twos(pattern)
+        if reading == -half:
+            if negated != pattern:
+                return f"{pattern}: the most negative pattern does not map to itself"
+        elif _place_value_reading(negated) != -reading:
+            return f"{pattern}: inverting and adding 1 does not give {-reading}"
     return None
 
 
