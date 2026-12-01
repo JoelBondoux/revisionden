@@ -206,7 +206,8 @@
                   "complex_value",
                   "complex_expression",
                   "complex_solve",
-                  "matrix_value"
+                  "matrix_value",
+                  "matrix_choice"
                 ]
               }
             }

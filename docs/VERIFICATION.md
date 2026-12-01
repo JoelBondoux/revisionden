@@ -98,7 +98,8 @@ only proves the check given, so reviewers check that it captures the fact.
 
 **Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
 check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
-"answer": "0"}`.
+"answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
+match), but a fact is one statement, so prove it with `matrix_value`.
 
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
