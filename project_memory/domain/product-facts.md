@@ -1284,6 +1284,9 @@ Tags: #product #rules #limits #defaults
   Normal / Large (112.5%) / Larger (125%), more spacing (line height 1.8, letter 0.12em, word
   0.16em), tint none / cream / blue. Defaults: all off. Applied app-wide by `data-reading-*`
   attributes on `<html>` (`apps/web/src/features/reading/`).
+  Code (`pre`, `code`, `kbd`, `samp`) is set in `--font-mono` (a system monospace stack) and keeps it
+  under the dyslexia-friendly font, because its indentation and columns carry meaning for program
+  tracing (J18, W29).
 - Appearance (J8, built): Settings → Appearance, per device in `localStorage` key
   `revisionden.appearance` (`{theme, palette, pattern}`). Theme `system` (default) / `light` /
   `dark`; palette `standard` (default) / `colourblind`; pattern `on` (default) / `off`. Applied as

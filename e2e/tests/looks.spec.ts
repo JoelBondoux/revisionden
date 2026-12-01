@@ -148,6 +148,26 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+// J18 (W29, program tracing): code keeps a monospace font, even with the dyslexia-friendly font on.
+test('code stays monospace with the dyslexia-friendly font on', async ({ page }) => {
+  await asStudent(page);
+  await page.goto('/settings');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const fonts = await page.evaluate(() => {
+    const root = document.documentElement;
+    root.dataset.readingFont = 'dyslexic';
+    const pre = document.createElement('pre');
+    pre.innerHTML = '<code>total = <span>0</span></code>';
+    const p = document.createElement('p');
+    p.textContent = 'Plain words';
+    document.querySelector('main')!.append(pre, p);
+    const font = (el: Element) => getComputedStyle(el).fontFamily;
+    return { code: font(pre.querySelector('span')!), words: font(p) };
+  });
+  expect(fonts.code).toMatch(/^ui-monospace/);
+  expect(fonts.words).toMatch(/^"?OpenDyslexic/);
+});
+
 test('high contrast drops the page art in every look', async ({ page }) => {
   await page.emulateMedia({ contrast: 'more' });
   await asStudent(page);
