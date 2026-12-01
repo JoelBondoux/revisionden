@@ -7,7 +7,8 @@
  * next to anything is joined by an explicit "*". A converted answer is then compared only by the
  * maths engine, never as text (blind-answer.mjs), so a conversion cannot make a textual match.
  * It fails closed: anything it does not understand (a cube root, a subscript, a matrix,
- * unbalanced braces) gives null, and a null answer is a mismatch. The square-root sign and "±" in
+ * unbalanced braces, or \pm, which is two answers that the expression check would read as one
+ * minus; Codex on #510) gives null, and a null answer is a mismatch. The square-root sign and "±" in
  * plain text are left to the maths engine's own notation rules (F27), not rewritten here.
  */
 
@@ -16,7 +17,6 @@ const SYMBOLS = new Map([
   ['times', '*'],
   ['cdot', '*'],
   ['div', '/'],
-  ['pm', '+-'],
   ['le', '<='],
   ['leq', '<='],
   ['ge', '>='],

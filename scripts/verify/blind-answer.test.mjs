@@ -1020,3 +1020,23 @@ test('a LaTeX answer on an item the engine cannot compare goes to a person (lead
   assert.equal(r.result, 'fail');
   assert.match(r.check.notes, /written in LaTeX/);
 });
+
+test('a LaTeX plus-minus never passes against one branch of it (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-pm', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x-1' },
+    verify: { method: 'expression', expression: 'x-1' },
+  });
+  const r = await runBlindAnswer(item, said('x\\pm1'), { now: AT, maths: evaluatingMaths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /LaTeX the check cannot read/);
+  const negated = draftItem('fixture-latex-negated', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '-x/2+1' },
+    verify: { method: 'expression', expression: '-x/2+1' },
+  });
+  const n = await runBlindAnswer(negated, said('$-(x/2+1)$'), { now: AT, maths: evaluatingMaths });
+  assert.equal(n.result, 'fail');
+});

@@ -43,7 +43,6 @@ test('roots, powers, signs and constants become calculator notation', () => {
   assert.equal(plainNotation('3 \\times 10^{-4}'), '3 * 10^(-4)');
   assert.equal(plainNotation('2^{n+1}'), '2^(n+1)');
   assert.equal(plainNotation('3 \\times 4 \\cdot 2 \\div 6'), '3 * 4 * 2 / 6');
-  assert.equal(plainNotation('x = 2 \\pm \\sqrt{3}'), 'x = 2 +- sqrt(3)');
   assert.equal(plainNotation('2\\pi r'), '2*pi*r');
   assert.equal(plainNotation('x \\leq 3, y \\geq 1, z \\neq 0'), 'x <= 3, y >= 1, z != 0');
   assert.equal(plainNotation('\\left(x+1\\right)^{2}'), '(x+1)^(2)');
@@ -61,6 +60,9 @@ test('anything it does not understand is null, so the answer is a mismatch (fail
     '\\sqrt[3]{8}',
     'x_{1} = 2',
     '\\mp 3',
+    // \pm is two answers, but the expression check reads +- as minus (Codex on #510).
+    'x = 2 \\pm \\sqrt{3}',
+    'x\\pm1',
     '\\begin{pmatrix}1\\\\2\\end{pmatrix}',
     '\\frac{1}{2',
     '\\binom{5}{2}',
@@ -96,4 +98,9 @@ test('converting LaTeX keeps the value: each case evaluates to its intended valu
       );
     }
   }
+});
+
+test('brackets the model wrote are kept as written, so a leading minus keeps its scope (Codex on #510)', () => {
+  assert.equal(plainNotation('$-(x/2+1)$'), '-(x/2+1)');
+  assert.equal(plainNotation('-\\left(\\frac{x}{2}+1\\right)'), '-(((x)/(2))+1)');
 });
