@@ -139,9 +139,9 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
         if "decimal_places" in check or "significant_figures" in check:
             ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
         elif tolerance is None:
-            ok = simplify(value - parse(check["answer"], euler=True)) == 0
+            ok = simplify(value - parse(check["answer"], exact=True, euler=True)) == 0
         else:
-            ok = abs(N(value - parse(check["answer"], euler=True))) <= tolerance
+            ok = abs(N(value - parse(check["answer"], exact=True, euler=True))) <= tolerance
         if not ok:
             return f"{check['answer']} is not the value of this {kind}"
         form = check.get("form")
