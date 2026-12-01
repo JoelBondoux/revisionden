@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isTwoRunReviewPass,
   missingChecks,
   needsIndividualReview,
   readyForHumanReview,
   recheckedSince,
+  TWO_RUN_PASS,
 } from './review-readiness';
 
-const check = (name: string, result = 'pass') => ({ name, result });
+// A passing adversarial review is recorded as a two-run pass (lead ruling 2026-12-01).
+const check = (name: string, result = 'pass') =>
+  name === 'adversarial-review'
+    ? { name, result, notes: `${TWO_RUN_PASS} | run 1 (r1): ok` }
+    : { name, result };
 const automated = [
   'grounded-writing',
   'quote-check',
@@ -143,5 +149,51 @@ describe('rechecked since a failed batch', () => {
       false,
     );
     expect(recheckedSince(record([at('blind-answer', 'not a time')]), failedAt)).toBe(false);
+  });
+});
+
+// Lead ruling 2026-12-01 (#568 follow-up): only a two-run review pass makes an item ready for a
+// person; a pass recorded from one run is checked again first. One definition, shared with
+// scripts/verify (which re-exports it).
+describe('the two-run review rule', () => {
+  const draftWith = (review: Record<string, unknown>) => ({
+    type: 'short_answer',
+    verification: {
+      status: 'draft',
+      checks: [
+        ...automated.filter((n) => n !== 'adversarial-review').map((n) => check(n)),
+        { name: 'adversarial-review', ...review },
+      ],
+    },
+  });
+
+  it('reads a two-run pass by its fixed prefix only', () => {
+    expect(TWO_RUN_PASS).toBe('2 of 2 runs passed.');
+    const base = { name: 'adversarial-review', result: 'pass' };
+    expect(isTwoRunReviewPass({ ...base, notes: `${TWO_RUN_PASS} | run 1 (r1): ok` })).toBe(true);
+    expect(isTwoRunReviewPass({ ...base, notes: 'no problems found' })).toBe(false);
+    expect(isTwoRunReviewPass(base)).toBe(false);
+    expect(isTwoRunReviewPass({ ...base, result: 'fail', notes: TWO_RUN_PASS })).toBe(false);
+    expect(isTwoRunReviewPass({ ...base, name: 'blind-answer', notes: TWO_RUN_PASS })).toBe(false);
+    expect(isTwoRunReviewPass(undefined)).toBe(false);
+  });
+
+  it('is ready for a person with a two-run review pass', () => {
+    const item = draftWith({ result: 'pass', notes: `${TWO_RUN_PASS} | run 1 (r1): ok` });
+    expect(readyForHumanReview(item)).toBe(true);
+  });
+
+  it('is not ready with a single-run review pass, which counts as a missing review', () => {
+    const item = draftWith({ result: 'pass', notes: 'no problems found' });
+    expect(readyForHumanReview(item)).toBe(false);
+    expect(missingChecks(item)).toEqual(['adversarial-review']);
+  });
+
+  it('is not ready when the runs disagreed', () => {
+    const item = draftWith({
+      result: 'fail',
+      notes: 'reviewer unstable — individual review: 1 of 2 runs passed.',
+    });
+    expect(readyForHumanReview(item)).toBe(false);
   });
 });

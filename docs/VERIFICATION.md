@@ -335,9 +335,11 @@ calls and passes only if both runs pass. If they disagree, the check fails with 
 "reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
 both runs' notes, each with the provider's own response id ("run 1 (chatcmpl-…): …"), so a later
 reader can see they were separate draws. A two-run pass is the only review whose notes start with
-the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS` in `scripts/verify/record.mjs`), and code
+the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS`, defined once in
+`packages/core/src/review-readiness.ts` and re-exported by `scripts/verify/record.mjs`), and code
 reads it with `isTwoRunReviewPass(check)`, never by parsing the rest of the notes. The content
-validator uses it: a verified item needs a two-run review pass. No call pins its sampling
+validator uses it (a verified item needs a two-run review pass), and so does the review queue: a
+draft is ready for a person only with a two-run review pass (`readyForHumanReview`). No call pins its sampling
 (temperature or seed).
 `--single-run` runs the review once for cheap exploration: that run is printed and never recorded,
 so it can never mark an item as passed review. The reason is a variance study on a fixed sample of
@@ -493,8 +495,8 @@ linked mark scheme as `mark_scheme_detail`, in `items.review_snapshot` (never se
 `/review`, a `content-lead` sees how many drafts are ready and can **Create batch from draft
 items** (`GET, POST /v1/review/batches/from-drafts`): only drafts whose snapshot has every
 automated check passed (grounded writing, quote check, blind answer or blind marking, adversarial
-review, schema, and the maths engine for maths items; `readyForHumanReview` in
-`packages/core`), and not already in a batch under review or passed at that version. An item with
+review as a two-run pass, schema, and the maths engine for maths items; `readyForHumanReview` in
+`packages/core`; a single-run review pass counts as missing), and not already in a batch under review or passed at that version. An item with
 `facts` also needs a fact-check record; if it failed, the item is batched for individual review
 (`needsIndividualReview`), never sampling. Exact checks the item names (units, chemical equation, equation
 sheet) must pass too. After a batch fails, its items stay out of new batches until the batch's

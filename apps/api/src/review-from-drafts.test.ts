@@ -2,12 +2,23 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { items, reviewerRoles } from '@revisionden/db';
 import { syncContent, type ContentItem } from './learning/content-sync';
+import { TWO_RUN_PASS } from '@revisionden/core';
 import { testTopicTree } from './test/learning-fixtures';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 
 // Made-up content: not educational, every question and citation is fake on purpose.
+// A passing adversarial review is a two-run pass (lead ruling 2026-12-01).
+const reviewNotes = (name: string) =>
+  name === 'adversarial-review' ? { notes: `${TWO_RUN_PASS} | run 1 (r1): ok` } : {};
 const passed = (names: string[]) =>
-  names.map((name) => ({ name, result: 'pass', tool: 't', tool_version: '1', at: 'x' }));
+  names.map((name) => ({
+    name,
+    result: 'pass',
+    tool: 't',
+    tool_version: '1',
+    at: 'x',
+    ...reviewNotes(name),
+  }));
 const automated = [
   'grounded-writing',
   'quote-check',
@@ -167,6 +178,7 @@ describe('after a batch fails', () => {
         tool: 't',
         tool_version: '1',
         at: '2099-01-01T00:00:00Z',
+        ...reviewNotes(name),
       }));
     const rechecked = {
       ...proof,

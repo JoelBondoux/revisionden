@@ -12,6 +12,25 @@ interface CheckRecord {
   name?: unknown;
   result?: unknown;
   at?: unknown;
+  notes?: unknown;
+}
+
+/**
+ * The fixed start of a two-run adversarial review pass (lead ruling 2026-12-01). Code reads this,
+ * never the rest of the notes, to tell a two-run pass from an older single-run pass. This is the
+ * one definition: scripts/verify/record.mjs re-exports it.
+ */
+export const TWO_RUN_PASS = '2 of 2 runs passed.';
+
+/** True only for an adversarial-review check that passed under the two-run rule. */
+export function isTwoRunReviewPass(check: unknown): boolean {
+  const c = (check ?? {}) as CheckRecord;
+  return (
+    c.name === 'adversarial-review' &&
+    c.result === 'pass' &&
+    typeof c.notes === 'string' &&
+    c.notes.startsWith(TWO_RUN_PASS)
+  );
 }
 
 interface ItemRecord {
@@ -74,7 +93,14 @@ export function recheckedSince(item: unknown, time: Date): boolean {
 export function missingChecks(item: unknown): string[] {
   const record = (item ?? {}) as ItemRecord;
   const checks = checksOf(record);
-  const passed = new Set(checks.filter((c) => c.result === 'pass').map((c) => c.name));
+  // The review counts only as a two-run pass; a single-run pass is checked again first.
+  const passed = new Set(
+    checks
+      .filter(
+        (c) => c.result === 'pass' && (c.name !== 'adversarial-review' || isTwoRunReviewPass(c)),
+      )
+      .map((c) => c.name),
+  );
   const missing = requiredChecks(record).filter((name) => !passed.has(name));
   // Items with facts need a fact-check record; a failed one still allows individual review.
   if (hasFacts(record) && !checks.some((c) => c.name === 'fact-check')) missing.push('fact-check');
