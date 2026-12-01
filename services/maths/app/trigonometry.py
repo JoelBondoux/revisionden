@@ -1,0 +1,536 @@
+"""Trigonometry checks for content: the engine solves the triangle or the sector itself.
+
+Each check takes a dict and returns ``None`` when the answer is right, or the reason it is not.
+Bad input, and anything the engine cannot decide, raises ``ValueError``: it never passes. No AI
+involved. Everything is read by ``calculus.read`` (decimals are exact fractions).
+
+- ``triangle``: sides ``a``, ``b``, ``c`` and the angles opposite them ``A``, ``B``, ``C``. Give
+  exactly three, at least one a side, and the ``unit`` of the angles (``degrees`` or ``radians``).
+  ``find`` is one of the other three, or ``area``. The engine chooses the cosine rule, the sine
+  rule or (1/2)ab sin C itself. Lengths that make no triangle, or angles that reach 180 degrees,
+  are errors. Two sides and an angle that is not between them can fit two triangles: that is an
+  error unless ``case`` says whether the unknown angle opposite the other given side is ``acute``
+  or ``obtuse``.
+- ``trig_graph``: ``function`` of the form a + b sin(cx + d) (or cos or tan) in x, and the ``unit``
+  x is measured in. ``find``: ``period``, ``amplitude``, ``maximum`` or ``minimum`` (the last three
+  not for tan). Anything that is not one plain wave is an error.
+- ``trig_solve``: ``equation`` in one letter, ``interval`` ([lower, upper]) and ``unit``; optional
+  ``ends`` (``closed``, the default, ``open``, ``left_open``, ``right_open``) and
+  ``decimal_places`` or ``significant_figures``. ``solutions`` must be exactly the solutions in
+  the interval. Each must satisfy the equation as written; the exact set is cross-checked against
+  a fine numeric scan, and a mismatch is an error. A rounded solution within rounding of an end
+  is an error unless ``ends`` is stated.
+- ``harmonic_form``: ``expression`` a cos x + b sin x (plus a constant), the ``target`` form
+  (``cos_minus`` for R cos(x - alpha), ``cos_plus``, ``sin_plus``, ``sin_minus``) and ``unit``.
+  ``find``: ``R``, ``alpha`` (between 0 and a right angle, else an error), ``maximum``, ``minimum``.
+- ``small_angle``: ``expression`` in sin, cos and tan of multiples of x. The engine replaces
+  sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; the answer is the result.
+- ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
+  of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
+  must be more than zero and at most a full turn.
+"""
+
+import math
+
+from sympy import (
+    Abs, Expr, Interval, Poly, S, Symbol, acos, asin, atan, cancel, cos, diff, lambdify, nan, oo, pi,
+    factor_list, fraction, simplify, sin, solveset, sqrt, tan, together, zoo,
+)
+from sympy.polys.polyerrors import BasePolynomialError
+
+from app.calculus import letter, read, real_here, restricted_parts, written_here
+from app.equivalence import same_value
+
+SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
+UNITS = ("degrees", "radians")
+
+
+def _is(relation) -> bool:
+    """A SymPy comparison that is known to hold."""
+    return relation == True  # noqa: E712  (a SymPy relation, not a Python bool)
+
+
+def _number(check: dict, name: str) -> Expr:
+    text = check[name]
+    if not isinstance(text, str):
+        raise ValueError(f"{name} must be a number written as text")
+    number = read(text)
+    if number.free_symbols:
+        raise ValueError(f"{name} must be a real number")
+    try:
+        written_here(text, {}, name)
+        return real_here(number, what=name)
+    except ValueError as err:
+        raise ValueError(f"{name} must be a real number") from err
+
+
+def _positive(check: dict, name: str) -> Expr:
+    number = _number(check, name)
+    if not _is(number > 0):
+        raise ValueError(f"{name} must be more than zero")
+    return number
+
+
+def _unit(check: dict) -> str:
+    if check.get("unit") not in UNITS:
+        raise ValueError("unit must be degrees or radians")
+    return check["unit"]
+
+
+def _radians(value: Expr, unit: str) -> Expr:
+    return value * pi / 180 if unit == "degrees" else value
+
+
+def _in_unit(value: Expr, unit: str) -> Expr:
+    return simplify(value * 180 / pi) if unit == "degrees" else simplify(value)
+
+
+def _compare(check: dict, value: Expr, what: str) -> str | None:
+    if same_value(value, read(check["answer"])):
+        return None
+    return f"{check['answer']} is not {what}"
+
+
+# --- triangles --------------------------------------------------------------------------------
+
+def _other(names: tuple[str, ...], *known: str) -> list[str]:
+    return [name for name in names if name not in known]
+
+
+def _angle_from_sides(opposite: Expr, first: Expr, second: Expr) -> Expr:
+    return acos((first**2 + second**2 - opposite**2) / (2 * first * second))
+
+
+def _solve_triangle(check: dict) -> tuple[dict, dict]:
+    """Every side and every angle (in radians) of the triangle the check gives."""
+    given_sides = [name for name in SIDES if name in check]
+    given_angles = [name for name in ANGLES if name in check]
+    if len(given_sides) + len(given_angles) != 3 or not given_sides:
+        raise ValueError("a triangle needs exactly three of its sides and angles, "
+                         "at least one of them a side")
+    case = check.get("case")
+    if case not in (None, "acute", "obtuse"):
+        raise ValueError("case must be acute or obtuse")
+    sides = {name: _positive(check, name) for name in given_sides}
+    angles = {}
+    if given_angles:
+        unit = _unit(check)
+        for name in given_angles:
+            angles[name] = _radians(_positive(check, name), unit)
+            if not _is(angles[name] < pi):
+                raise ValueError(f"angle {name} must be less than 180 degrees")
+    ambiguous = False
+    if len(sides) == 3:
+        a, b, c = (sides[name] for name in SIDES)
+        if not (_is(a + b > c) and _is(a + c > b) and _is(b + c > a)):
+            raise ValueError("these three lengths do not make a triangle")
+    elif len(sides) == 2:
+        [angle_name] = given_angles
+        [missing] = _other(SIDES, *given_sides)
+        first, second = (sides[name] for name in given_sides)
+        if angle_name.lower() == missing:      # the angle between the two sides: cosine rule
+            sides[missing] = sqrt(first**2 + second**2 - 2 * first * second * cos(
+                angles[angle_name]))
+        else:                                   # an angle opposite one of them: sine rule
+            opposite = sides[angle_name.lower()]
+            [other_side] = _other(tuple(given_sides), angle_name.lower())
+            sine = sides[other_side] * sin(angles[angle_name]) / opposite
+            if _is(sine > 1):
+                raise ValueError("no triangle has these two sides and this angle")
+            if not _is(sine <= 1):
+                raise ValueError("could not tell whether these make a triangle")
+            acute = asin(sine)
+            fits = [candidate for candidate in ([acute] if _is(sine >= 1) else [acute, pi - acute])
+                    if _is(angles[angle_name] + candidate < pi)]
+            if not fits:
+                raise ValueError("no triangle has these two sides and this angle")
+            if len(fits) == 2:
+                ambiguous = True
+                if case is None:
+                    raise ValueError("two triangles fit these two sides and this angle: say "
+                                     "which with case (acute or obtuse)")
+                chosen = fits[0] if case == "acute" else fits[1]
+            else:
+                chosen = fits[0]
+            angles[other_side.upper()] = chosen
+            last = pi - angles[angle_name] - chosen
+            sides[missing] = opposite * sin(last) / sin(angles[angle_name])
+    else:
+        [side_name] = given_sides
+        [missing_angle] = _other(ANGLES, *given_angles)
+        last = pi - sum(angles.values())
+        if not _is(last > 0):
+            raise ValueError("the two angles reach 180 degrees, so there is no triangle")
+        angles[missing_angle] = last
+        ratio = sides[side_name] / sin(angles[side_name.upper()])
+        for name in _other(SIDES, side_name):
+            sides[name] = ratio * sin(angles[name.upper()])
+    if case is not None and not ambiguous:
+        raise ValueError("case is only for two sides and an angle that fit two triangles")
+    for name in ANGLES:
+        if name not in angles:
+            others = _other(SIDES, name.lower())
+            angles[name] = _angle_from_sides(sides[name.lower()], sides[others[0]], sides[others[1]])
+    return sides, angles
+
+
+def triangle_value(check: dict) -> Expr:
+    find = check.get("find")
+    if find not in (*SIDES, *ANGLES, "area"):
+        raise ValueError("find must be a side (a, b, c), an angle (A, B, C) or area")
+    if find in check:
+        raise ValueError(f"{find} is given, so it cannot be what the question asks for")
+    unit = _unit(check) if find in ANGLES else None
+    sides, angles = _solve_triangle(check)
+    if find == "area":
+        return simplify(sides["a"] * sides["b"] * sin(angles["C"]) / 2)
+    if find in SIDES:
+        return simplify(sides[find])
+    return _in_unit(angles[find], unit)
+
+
+def triangle(check: dict) -> str | None:
+    return _compare(check, triangle_value(check), f"{check['find']} for this triangle")
+
+
+# --- sectors ----------------------------------------------------------------------------------
+
+SECTOR_GIVEN = ("radius", "angle", "arc_length", "area")
+
+
+def sector_value(check: dict) -> Expr:
+    given = [name for name in SECTOR_GIVEN if name in check]
+    if len(given) != 2:
+        raise ValueError("a sector needs exactly two of radius, angle, arc_length and area")
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in (*SECTOR_GIVEN, "perimeter", "segment_area"):
+        raise ValueError("find must be radius, angle, arc_length, area, perimeter or segment_area")
+    if find in given:
+        raise ValueError(f"{find} is given, so it cannot be what the question asks for")
+    known = {name: _positive(check, name) for name in given}
+    if "angle" in known:
+        known["angle"] = _radians(known["angle"], unit)
+    if "radius" in known and "angle" in known:
+        radius, angle = known["radius"], known["angle"]
+    elif "radius" in known:
+        radius = known["radius"]
+        angle = known["arc_length"] / radius if "arc_length" in known else 2 * known["area"] / radius**2
+    elif "angle" in known:
+        angle = known["angle"]
+        radius = known["arc_length"] / angle if "arc_length" in known else sqrt(2 * known["area"] / angle)
+    else:
+        radius = 2 * known["area"] / known["arc_length"]
+        angle = known["arc_length"] / radius
+    if not _is(angle <= 2 * pi):
+        raise ValueError("the angle of a sector must be at most a full turn")
+    answers = {
+        "radius": radius,
+        "angle": _in_unit(angle, unit),
+        "arc_length": radius * angle,
+        "area": radius**2 * angle / 2,
+        "perimeter": 2 * radius + radius * angle,
+        "segment_area": radius**2 * (angle - sin(angle)) / 2,
+    }
+    return simplify(answers[find])
+
+
+def sector(check: dict) -> str | None:
+    return _compare(check, sector_value(check), f"the {check['find'].replace('_', ' ')}")
+
+
+# --- graphs of sine, cosine and tangent ---------------------------------------------------------
+
+def trig_graph_value(check: dict) -> Expr:
+    """Period, amplitude, greatest or least value of a + b f(cx + d), f one of sin, cos, tan."""
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in ("period", "amplitude", "maximum", "minimum"):
+        raise ValueError("find must be period, amplitude, maximum or minimum")
+    x = letter("x")
+    function = read(check["function"])
+    if not function.free_symbols <= {x}:
+        raise ValueError("the function must be written in x only")
+    waves = function.atoms(sin, cos, tan)
+    if len(waves) != 1:
+        raise ValueError("the function must have exactly one sin, cos or tan in it")
+    [wave] = waves
+    stand_in = Symbol("w_")
+    try:
+        outside = Poly(function.subs(wave, stand_in), stand_in)
+        inside = Poly(wave.args[0], x)
+    except BasePolynomialError as err:
+        raise ValueError("the function must have the form a + b sin(cx + d)") from err
+    if outside.degree() != 1 or inside.degree() != 1 or outside.free_symbols_in_domain:
+        raise ValueError("the function must have the form a + b sin(cx + d), or with cos or tan")
+    b, a = outside.all_coeffs()
+    rate = inside.all_coeffs()[0]
+    full_turn = (360 if unit == "degrees" else 2 * pi) / (2 if wave.func == tan else 1)
+    if find == "period":
+        return simplify(full_turn / Abs(rate))
+    if wave.func == tan:
+        raise ValueError("a tangent graph has no amplitude, greatest value or least value")
+    return simplify({"amplitude": Abs(b), "maximum": a + Abs(b), "minimum": a - Abs(b)}[find])
+
+
+def trig_graph(check: dict) -> str | None:
+    return _compare(check, trig_graph_value(check), f"the {check['find']} of the graph")
+
+
+# --- trigonometric equations in an interval ---------------------------------------------------
+
+TRIG = (sin, cos, tan)
+ENDS = {"closed": (False, False), "open": (True, True), "left_open": (True, False),
+        "right_open": (False, True)}
+GRID = 3600
+
+
+def _letter(check: dict) -> Symbol:
+    name = check.get("variable", "x")
+    if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name == "e":
+        raise ValueError("variable must be one letter, not e")
+    return letter(name)
+
+
+def _in_radians(expr: Expr, unit: str) -> Expr:
+    """The expression with every angle turned into radians, when the item works in degrees."""
+    if unit == "radians":
+        return expr
+    return expr.replace(lambda part: isinstance(part, TRIG),
+                        lambda part: part.func(part.args[0] * pi / 180))
+
+
+def _safe(function, at: float):
+    try:
+        value = function(at)
+    except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+        return None
+    return value if isinstance(value, (int, float)) and math.isfinite(value) else None
+
+
+def _bisect(function, low: float, high: float):
+    f_low = _safe(function, low)
+    for _ in range(80):
+        middle = (low + high) / 2
+        f_middle = _safe(function, middle)
+        if f_low is None or f_middle is None:
+            return None
+        if (f_low < 0) == (f_middle < 0):
+            low, f_low = middle, f_middle
+        else:
+            high = middle
+    return (low + high) / 2
+
+
+def _numeric_roots(equation: Expr, x: Symbol, low: float, high: float) -> list[float]:
+    """Roots found by scanning: crossings, and places where the curve only touches zero."""
+    function = lambdify(x, equation, "math")
+    slope = lambdify(x, diff(equation, x), "math")
+    step = (high - low) / GRID
+    roots: list[float] = []
+
+    def add(root):
+        if root is None:
+            return
+        value = _safe(function, root)
+        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in roots):
+            roots.append(root)
+    for k in range(GRID + 1):
+        a = low + k * step
+        f_a = _safe(function, a)
+        if f_a is not None and abs(f_a) < 1e-12:
+            add(a)
+        if k == GRID:
+            break
+        b = a + step
+        f_b, g_a, g_b = _safe(function, b), _safe(slope, a), _safe(slope, b)
+        if f_a is not None and f_b is not None and (f_a < 0) != (f_b < 0):
+            add(_bisect(function, a, b))
+        if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
+            add(_bisect(slope, a, b))
+    return sorted(roots)
+
+
+def trig_solutions(check: dict) -> list[Expr]:
+    """Exactly the solutions of the equation in the interval, proved complete or an error."""
+    unit, x = _unit(check), _letter(check)
+    text = check["equation"]
+    if not isinstance(text, str) or text.count("=") != 1:
+        raise ValueError("equation must have exactly one = sign")
+    left, _, right = text.partition("=")
+    equation = read(left) - read(right)
+    if not equation.free_symbols <= {x} or not equation.has(*TRIG):
+        raise ValueError(f"equation must be a trigonometric equation in {x} only")
+    stand_ins = {wave: Symbol(f"w{n}_") for n, wave in enumerate(equation.atoms(*TRIG))}
+    if unit == "degrees" and x in equation.subs(stand_ins).free_symbols:
+        raise ValueError("with degrees, the unknown may only appear inside sin, cos and tan")
+    if same_value(equation, read("0")):
+        raise ValueError("the equation is true for every value, so it has no set of solutions")
+    ends = check.get("interval")
+    if not isinstance(ends, list) or len(ends) != 2:
+        raise ValueError("interval must be two ends: [lower, upper]")
+    low, high = (_number({"end": end}, "end") for end in ends)
+    if not _is(low < high):
+        raise ValueError("interval must run from a lower end to a higher end")
+    if check.get("ends", "closed") not in ENDS:
+        raise ValueError("ends must be closed, open, left_open or right_open")
+    left_open, right_open = ENDS[check.get("ends", "closed")]
+    span = Interval(low, high, left_open, right_open)
+    in_radians = _in_radians(equation, unit)
+    # Solve factor by factor: (2 sin x + 1)(sin x - 1) = 0 is two plain equations, each of which
+    # the solver settles completely. The scan below proves the union is the whole set.
+    top = fraction(together(in_radians))[0]
+    found = S.EmptySet
+    for factor, _power in factor_list(top)[1]:
+        if x not in factor.free_symbols:
+            continue
+        part = solveset(factor, x, span)
+        if part is not S.EmptySet and not part.is_FiniteSet:
+            raise ValueError("the engine could not solve this equation completely on the "
+                             "interval")
+        found = found | part
+    # A solution must satisfy the equation as written: every part real and finite there.
+    parts = [_in_radians(piece, unit) for side in (left, right)
+             for piece in restricted_parts(read(side, evaluate=False))]
+    kept = []
+    for solution in found:
+        values = [part.subs(x, solution) for part in parts]
+        if all(value.is_real is not False and not value.has(zoo, nan, oo, -oo) for value in values):
+            kept.append(simplify(solution))
+    # Cross-check by scanning: the exact set must be the whole set, or it is an error.
+    low_f, high_f = float(low), float(high)
+    tolerance = (high_f - low_f) / GRID
+    scanned = [root for root in _numeric_roots(in_radians, x, low_f, high_f)
+               if not (left_open and abs(root - low_f) < tolerance / 10)
+               and not (right_open and abs(root - high_f) < tolerance / 10)]
+    exact = [float(solution) for solution in kept]
+    if len(scanned) != len(exact) or any(
+            min((abs(root - value) for value in exact), default=1) > tolerance for root in scanned):
+        raise ValueError("could not prove that the set of solutions is complete on the interval")
+    return sorted(kept, key=float)
+
+
+def _near_an_end(check: dict, solutions: list[Expr], steps: list) -> bool:
+    low, high = (float(_number({"end": end}, "end")) for end in check["interval"])
+    return any(abs(float(s) - low) < step or abs(float(s) - high) < step
+               for s, step in zip(solutions, steps))
+
+
+def trig_solve(check: dict) -> str | None:
+    solutions = trig_solutions(check)
+    given = [read(text) for text in check["solutions"]]
+    wrong = f"{check['solutions']} are not the solutions of {check['equation']} in the interval"
+    rounding = [key for key in ("decimal_places", "significant_figures") if key in check]
+    if len(rounding) > 1:
+        raise ValueError("give decimal_places or significant_figures, not both")
+    if not rounding:
+        if len(given) == len(solutions) and all(
+                any(same_value(g, s) for s in solutions) for g in given) and all(
+                any(same_value(s, g) for g in given) for s in solutions):
+            return None
+        return wrong
+    from app.content_check import _exact_decimal, _rounded     # the one rounding rule
+
+    rounded = [_rounded(solution, check) for solution in solutions]
+    steps = [abs(float(r.as_tuple().exponent and 10 ** r.as_tuple().exponent or 1)) for r in rounded]
+    if "ends" not in check and _near_an_end(check, solutions, steps):
+        raise ValueError("a solution is within rounding of an end of the interval: say with "
+                         "ends whether the ends are included")
+    if sorted(rounded) == sorted(_exact_decimal(g) for g in given):
+        return None
+    return wrong
+
+
+# --- a cos x + b sin x as R cos(x - alpha) ----------------------------------------------------
+
+TARGETS = {
+    # target: (sign of the cos coefficient, sign of the sin coefficient, alpha from (p, q))
+    "cos_minus": (1, 1, lambda p, q: atan(q / p)),       # R cos(x - alpha)
+    "cos_plus": (1, -1, lambda p, q: atan(-q / p)),      # R cos(x + alpha)
+    "sin_plus": (1, 1, lambda p, q: atan(p / q)),        # R sin(x + alpha)
+    "sin_minus": (-1, 1, lambda p, q: atan(-p / q)),     # R sin(x - alpha)
+}
+
+
+def harmonic_form_value(check: dict) -> Expr:
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in ("R", "alpha", "maximum", "minimum"):
+        raise ValueError("find must be R, alpha, maximum or minimum")
+    if check.get("target") not in TARGETS:
+        raise ValueError("target must be cos_minus, cos_plus, sin_plus or sin_minus")
+    x = _letter(check)
+    expression = read(check["expression"])
+    if not expression.atoms(*TRIG) == {cos(x), sin(x)}:
+        raise ValueError(f"expression must have the form a cos({x}) + b sin({x})")
+    c, s_ = Symbol("c_"), Symbol("s_")
+    try:
+        poly = Poly(expression.subs({cos(x): c, sin(x): s_}), c, s_)
+    except BasePolynomialError as err:
+        raise ValueError("expression must have the form a cos(x) + b sin(x)") from err
+    p, q, constant = poly.coeff_monomial(c), poly.coeff_monomial(s_), poly.coeff_monomial(1)
+    if poly.total_degree() != 1 or any(v.free_symbols or v.is_real is not True
+                                       for v in (p, q, constant)):
+        raise ValueError("expression must have the form a cos(x) + b sin(x), with numbers a and b")
+    sign_p, sign_q, alpha_of = TARGETS[check["target"]]
+    if not (_is(p * sign_p > 0) and _is(q * sign_q > 0)):
+        raise ValueError("this target does not give alpha between 0 and a right angle for "
+                         "this expression: choose the one that does")
+    size = sqrt(p**2 + q**2)
+    answers = {"R": size, "alpha": _in_unit(alpha_of(p, q), unit), "maximum": constant + size,
+               "minimum": constant - size}
+    return simplify(answers[find])
+
+
+def harmonic_form(check: dict) -> str | None:
+    return _compare(check, harmonic_form_value(check), f"{check['find']} for this form")
+
+
+# --- small-angle approximations ---------------------------------------------------------------
+
+def small_angle_approximation(check: dict) -> Expr:
+    """The expression with sin kx and tan kx replaced by kx, and cos kx by 1 - (kx)^2/2."""
+    x = _letter(check)
+    expression = read(check["expression"])
+    waves = expression.atoms(*TRIG)
+    if not expression.free_symbols <= {x} or not waves:
+        raise ValueError(f"expression must contain sin, cos or tan of a multiple of {x}")
+    swaps = {}
+    for wave in waves:
+        angle = wave.args[0]
+        multiple = cancel(angle / x)
+        if multiple.free_symbols or multiple.is_real is not True or multiple == 0:
+            raise ValueError(f"each angle must be a multiple of {x}")
+        swaps[wave] = 1 - angle**2 / 2 if wave.func == cos else angle
+    result = cancel(together(expression.subs(swaps)))
+    if result.has(zoo, nan, oo, -oo):
+        raise ValueError("the approximation is not defined")
+    return result
+
+
+def small_angle_value(check: dict) -> Expr:
+    value = small_angle_approximation(check)
+    if value.free_symbols:
+        raise ValueError("the approximation is not a number, so it cannot be rounded")
+    return value
+
+
+def small_angle(check: dict) -> str | None:
+    return _compare(check, small_angle_approximation(check), "the small-angle approximation")
+
+
+KINDS = {
+    "triangle": triangle,
+    "sector": sector,
+    "trig_graph": trig_graph,
+    "trig_solve": trig_solve,
+    "harmonic_form": harmonic_form,
+    "small_angle": small_angle,
+}
+VALUES = {
+    "triangle": triangle_value,
+    "sector": sector_value,
+    "trig_graph": trig_graph_value,
+    "harmonic_form": harmonic_form_value,
+    "small_angle": small_angle_value,
+}
