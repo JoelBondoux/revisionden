@@ -181,7 +181,9 @@ function linkErrors(content) {
     else if (!topic.leaf) fail(`topic ${item.topic} must be a leaf topic`);
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
-    if (declared && item.learning_point && !declared.has(item.learning_point)) {
+    if (declared && !item.learning_point) {
+      fail(`topic ${item.topic} declares learning points, so the item needs one`);
+    } else if (declared && !declared.has(item.learning_point)) {
       fail(`learning point ${item.learning_point} is not declared on topic ${item.topic}`);
     }
     if (item.mark_scheme_ref && !markSchemes.has(item.mark_scheme_ref)) {

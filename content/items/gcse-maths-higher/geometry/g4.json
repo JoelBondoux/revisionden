@@ -92,11 +92,11 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-g4-lp-quad-properties",
     "expected_seconds": 35,
-    "prompt": "Which quadrilateral has four equal sides and diagonals that cross at right angles, but does not have to have right angles at its corners?",
+    "prompt": "Which quadrilateral always has four equal sides and diagonals that cross at right angles, but does not have to have right angles at its corners?",
     "options": ["Rhombus", "Rectangle", "Trapezium", "Kite"],
     "answer": { "option": 0 },
     "marks": 1,
-    "explanation": "A rhombus has four equal sides and its diagonals cross at right angles. Its corners need not be right angles (a square is a special rhombus).",
+    "explanation": "A rhombus always has four equal sides and its diagonals cross at right angles. Its corners need not be right angles (a square is a special rhombus). A kite also has diagonals that cross at right angles, but its four sides are not always equal.",
     "hint": "Which shape is like a square that has been pushed over?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G4",
     "checked_by": ["author"],
@@ -145,11 +145,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:39Z",
+          "at": "2026-12-01T07:50:56Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -157,16 +165,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:43Z",
-          "notes": "second_correct_option (option 3): Kite is also a reasonable correct choice from the wording. A kite has diagonals that cross at right angles, and it does not have to have right angles at its corners. The prompt says 'has four equal sides and diagonals that cross at right angles' without saying all four sides are equal in the formal rhombus sense clearly enough to exclude a kite for some students, since a kite can be seen as having equal sides in pairs and also matches the diagonal condition.; unsupported_claim (explanation): The explanation states as facts that 'A rhombus has four equal sides' and 'its diagonals cross at right angles' and that 'a square is a special rhombus', but the only quoted source is the specification line saying students should 'derive and apply the properties and definitions' of these quadrilaterals. That source does not itself state these properties, so these factual claims are not backed up by a quoted source.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:40Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:51:00Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific properties: 'A rhombus always has four equal sides and its diagonals cross at right angles', 'Its corners need not be right angles', 'a square is a special rhombus', and 'A kite also has diagonals that cross at right angles, but its four sides are not always equal.' The quoted source only says students should derive and apply properties and definitions of these quadrilaterals; it does not quote these particular properties, and no declared standard definition text is provided beyond a general note.; unsupported_claim (hint): The hint says 'Which shape is like a square that has been pushed over?' This introduces a factual characterisation of a rhombus/square relationship that is not backed by any quoted source or declared definition text.; confidence medium"
         }
       ]
     }
@@ -231,28 +231,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:44Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:46Z",
-          "notes": "unsupported_claim (explanation): The explanation states that a kite has 'one line of symmetry' and specifies it as 'the diagonal joining the two vertices where the pairs of equal sides meet.' The quoted source only says students should know properties and definitions of special quadrilaterals, but it does not itself state this symmetry property, so this factual claim is not backed by the provided source.; confidence medium"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:41Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:01Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:02Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -422,28 +422,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:32Z",
-          "notes": "model answered \"108°\"; expected \"108\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:34Z",
-          "notes": "unsupported_claim (hint): The hint states that co-interior angles add up to 180°, but the only quoted source given is about deriving and applying properties of parallelograms and does not explicitly support this separate angle fact. Under the instructions, this new factual claim needs a quoted source.; unsupported_claim (explanation): The explanation says adjacent angles in a parallelogram are co-interior angles between parallel sides and therefore add up to 180°. That angle fact is not backed by the quoted source provided, which only cites properties of special quadrilaterals including parallelograms."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:43Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:03Z",
+          "notes": "model answered \"108°\"; expected \"108\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:04Z",
+          "notes": "no problems found; relied on declared fact 1 (Co-interior angles on parallel lines add up to 180°.)"
         }
       ]
     }
@@ -722,28 +722,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:43Z",
-          "notes": "model answered \"110° each\"; expected \"110\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:46Z",
-          "notes": "unsupported_claim (hint): The hint states 'The other two angles are equal.' This is a factual property of an isosceles trapezium, but the only quoted source is a broad specification point about deriving and applying properties of special quadrilaterals. It does not itself quote or state this specific property, so this claim is not backed by the provided source.; unsupported_claim (explanation): The explanation relies on the claim that the remaining two angles are equal ('shared between the other two equal angles'). Although mathematically correct, this specific property is not explicitly supported by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:46Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:06Z",
+          "notes": "model answered \"110° each\"; expected \"110\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:07Z",
+          "notes": "no problems found; relied on declared fact 1 (The angles in a quadrilateral add up to 360°.)"
         }
       ]
     }
@@ -806,11 +806,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:47Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:48Z",
+          "at": "2026-12-01T07:45:08Z",
           "notes": "model answered \"square\"; expected \"square\""
         },
         {
@@ -818,16 +826,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:52Z",
-          "notes": "unsupported_claim (hint): The hint adds the factual claim that the shape is 'a special rectangle and a special rhombus'. While this is mathematically correct, the quoted source only supports deriving and applying properties and definitions of special quadrilaterals and does not itself provide this classification claim. Under the stated rule, new factual claims in the hint need quoted source support.; unsupported_claim (explanation): The explanation states that 'Four equal sides and four right angles describe a square.' This factual definition is likely correct, but the quoted source is only a broad specification statement about deriving and applying properties and definitions of quadrilaterals; it does not quote the definition itself. Under the stated rule, factual claims in the explanation need quoted source support."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:47Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:11Z",
+          "notes": "unsupported_claim (hint): The hint says, \"It is a special rectangle and a special rhombus.\" This is a new factual claim about class inclusion relationships between quadrilaterals. The quoted source supports deriving and applying properties and definitions of special quadrilaterals, but does not itself quote this claim, and no declared fact explicitly states it.; unsupported_claim (explanation): The explanation says, \"Four equal sides and four right angles describe a square.\" This relies on the definition of a square, but no quoted source gives that definition. This is only acceptable if covered by the declared standard definition approval.; confidence medium"
         }
       ]
     }
@@ -974,28 +974,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:56Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:59Z",
-          "notes": "unsupported_claim (hint): The hint says 'Try folding along the diagonals.' This introduces the factual claim that the diagonals are the relevant folds/lines to test symmetry, but the only quoted source is the broad specification point about deriving and applying properties of a rhombus. No quoted source is provided to support this specific claim.; unsupported_claim (explanation): The explanation states 'A rhombus has a line of symmetry along each diagonal: 2.' The quoted source only generally mentions deriving and applying properties and definitions of a rhombus; it does not itself state this property. Since every factual claim in the explanation needs support from a quoted source, this claim is unsupported by the source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:49Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:12Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:13Z",
+          "notes": "no problems found"
         }
       ]
     }

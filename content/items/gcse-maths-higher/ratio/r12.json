@@ -921,28 +921,28 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:33Z",
-          "notes": "model answered \"27\"; expected \"27\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:36Z",
-          "notes": "unsupported_claim (hint): The hint states a new factual claim: that volume is made by multiplying together lengths (in effect, three lengths). The only quoted source supports comparing lengths, areas and volumes and linking them to scale factors, but it does not state this construction of volume, and no quoted source is provided to support the claim.; unsupported_claim (explanation): The explanation gives the factual rule that the volume scale factor is found by cubing the length scale factor (3³ = 27). The quoted source supports making links between lengths, areas, volumes and scale factors, but it does not explicitly state this rule, so this factual claim is not backed by the provided source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:01Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:25Z",
+          "notes": "model answered \"27\"; expected \"27\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:26Z",
+          "notes": "no problems found; relied on declared fact 1 (If two solids are similar with lengths in the ratio 1 : k, their volumes are in the ratio 1 : k³.)"
         }
       ]
     }

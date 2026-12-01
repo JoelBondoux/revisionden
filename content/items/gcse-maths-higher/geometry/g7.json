@@ -740,11 +740,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:42Z",
+          "at": "2026-12-01T07:45:06Z",
           "notes": "model answered \"4 cm\"; expected \"4\""
         },
         {
@@ -752,16 +760,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:46Z",
-          "notes": "unsupported_claim (hint): The hint says, \"The minus sign changes the position, not the size.\" The cited source supports using negative scale factors in enlargement, but it does not state this property explicitly. As a new factual claim, it needs support from a quoted source.; unsupported_claim (explanation): The explanation claims, \"The length is multiplied by the size of the scale factor, 1/2.\" The cited source does not explicitly state this rule, so this factual claim is unsupported by the quoted source.; unsupported_claim (explanation): The explanation claims, \"The minus sign only turns the image upside down through the centre; lengths are never negative.\" The cited source does not explicitly support this description of the effect of a negative scale factor, so this is an unsupported claim."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:15Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:08Z",
+          "notes": "unsupported_claim (hint): \"The minus sign changes the position, not the size.\" makes a new factual claim about the effect of a negative scale factor. The checked answer only confirms 4 cm, and the quoted source lists negative scale factors as content but does not support this specific claim.; unsupported_claim (explanation): \"The minus sign only turns the image upside down through the centre\" is a specific factual claim about the geometric effect of a negative scale factor. The quoted sources provided do not support this statement."
         }
       ]
     }
@@ -990,11 +990,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:53Z",
+          "at": "2026-12-01T07:45:09Z",
           "notes": "model answered \"Rotation\"; expected \"rotation\""
         },
         {
@@ -1002,16 +1010,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:55Z",
-          "notes": "unsupported_claim (explanation): The explanation states, \"A rotation turns a shape about a centre of rotation. The shape stays the same size.\" The specification source only supports identifying and describing rotation as a transformation; it does not explicitly support the factual claim that a rotation is about a centre of rotation or that the shape stays the same size. These claims need quoted source support."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:18Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:12Z",
+          "notes": "unsupported_claim (explanation): The sentence 'The shape stays the same size.' is a factual claim about rotations preserving size. The provided quoted source mentions rotation as a transformation but does not state this property, and the declared definition only covers that a rotation turns a shape about a fixed centre."
         }
       ]
     }

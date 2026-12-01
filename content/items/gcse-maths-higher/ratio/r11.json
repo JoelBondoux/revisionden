@@ -989,28 +989,28 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:37Z",
-          "notes": "model answered \"time\"; expected \"time\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:39Z",
-          "notes": "unsupported_claim (hint): The hint introduces a new factual claim about the units of speed: 'km/h: kilometres per hour'. The only quoted source supports using compound units such as speed, but does not specifically support this unit example or wording, so this claim is not backed by the provided source.; unsupported_claim (explanation): The explanation states 'Speed is distance travelled per unit of time, so speed = distance ÷ time.' The quoted source only says students should 'use compound units such as speed' and does not explicitly define speed or give the formula, so this factual claim is not supported by the provided source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:00Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:22Z",
+          "notes": "model answered \"time\"; expected \"time\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:24Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1073,11 +1073,19 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:00Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:40Z",
+          "at": "2026-12-01T07:45:25Z",
           "notes": "model answered \"volume\"; expected \"volume\""
         },
         {
@@ -1085,16 +1093,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:42Z",
-          "notes": "unsupported_claim (hint): The hint says 'Think of the units g/cm³.' The only quoted source supports using compound units such as density, but it does not support the specific factual claim that density may be measured in g/cm³.; unsupported_claim (explanation): The explanation states 'Density is mass per unit volume' and gives 'for example g/cm³'. The quoted source only supports use of compound units such as density; it does not support the formula or the specific example unit g/cm³."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:00Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:27Z",
+          "notes": "unsupported_claim (hint): The hint says \"Think of the units g/cm³.\" This introduces a factual claim about a unit for density. The declared fact covers the definition density = mass ÷ volume, but not specific example units. Source 2 mentions density as a compound unit topic but does not support the specific unit claim g/cm³.; unsupported_claim (explanation): The explanation adds the example \"(for example g/cm³)\". This is a factual claim about a unit for density that is not supported by the quoted sources or the declared definition, which only covers density = mass ÷ volume."
         }
       ]
     }
@@ -1157,11 +1157,19 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:00Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:43Z",
+          "at": "2026-12-01T07:45:28Z",
           "notes": "model answered \"area\"; expected \"area\""
         },
         {
@@ -1169,16 +1177,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:45Z",
-          "notes": "unsupported_claim (hint): The hint says 'Think of the units N/m².' The only quoted source supports using compound units such as pressure, but does not state that pressure is measured in N/m².; unsupported_claim (explanation): The explanation states 'Pressure is force per unit area' and gives 'N/m²' as an example. The quoted source does not support this formula or these units; it only says students should 'use compound units such as ... pressure'."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:00Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:31Z",
+          "notes": "unsupported_claim (hint): The hint says \"Think of the units N/m².\" This introduces the factual claim that pressure can be expressed in N/m². The quoted sources do not support that claim, and decision 0008 only declares the definition pressure = force ÷ area, not the specific unit N/m².; unsupported_claim (explanation): The explanation says \"for example N/m²\". This is a factual claim about the unit of pressure that is not supported by the quoted sources, and is not covered by the declared definition in decision 0008."
         }
       ]
     }
