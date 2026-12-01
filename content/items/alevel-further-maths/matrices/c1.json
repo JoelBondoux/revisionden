@@ -256,11 +256,25 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(2, 3)",
+        "C": "zero(3, 2)"
+      },
+      "options": [
+        ["defined(A + C)", "not defined(A + B)"],
+        ["defined(A + B)", "not defined(A + C)", "not defined(B + C)"],
+        ["defined(A + B)", "defined(A + C)"],
+        ["not defined(A + B)", "not defined(A + C)", "not defined(B + C)"]
+      ]
+    },
     "marks": 1,
     "explanation": "Matrices are added entry by entry, so they must be the same size. A and B are both 2 × 3, so A + B works. C is 3 × 2, a different size, so A + C cannot be worked out.",
     "hint": "Two matrices can be added only when they have the same number of rows and the same number of columns.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -284,7 +298,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked: a 2 × 3 and a 3 × 2 matrix have different shapes, so only A + B is conformable for addition. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked: a 2 × 3 and a 3 × 2 matrix have different shapes, so only A + B is conformable for addition. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -302,6 +316,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -817,11 +839,24 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(3, 4)"
+      },
+      "options": [
+        ["rows(A * B) = 3", "cols(A * B) = 3"],
+        ["rows(A * B) = 4", "cols(A * B) = 2"],
+        ["not defined(A * B)"],
+        ["rows(A * B) = 2", "cols(A * B) = 4"]
+      ]
+    },
     "marks": 1,
     "explanation": "A has 3 columns and B has 3 rows, so AB can be worked out. It has as many rows as A (2) and as many columns as B (4): it is 2 × 4.",
     "hint": "AB works when the number of columns of A equals the number of rows of B. The answer takes its rows from A and its columns from B.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -845,7 +880,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: a 2 × 3 matrix times a 3 × 4 matrix has shape 2 × 4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: a 2 × 3 matrix times a 3 × 4 matrix has shape 2 × 4. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -863,6 +898,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -887,11 +930,24 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "zero(2, 3)",
+        "B": "zero(2, 2)"
+      },
+      "options": [
+        ["defined(A * B)", "not defined(B * A)"],
+        ["defined(A * B)", "defined(B * A)"],
+        ["not defined(A * B)", "not defined(B * A)"],
+        ["defined(B * A)", "not defined(A * B)"]
+      ]
+    },
     "marks": 1,
     "explanation": "For AB: A has 3 columns but B has 2 rows, so AB cannot be worked out. For BA: B has 2 columns and A has 2 rows, so BA works (and is 2 × 3).",
     "hint": "A product XY works only when the number of columns of X equals the number of rows of Y. Test AB and BA separately.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -915,7 +971,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: BA has shape 2 × 3; for AB the 3 columns of A do not match the 2 rows of B. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: BA has shape 2 × 3; for AB the 3 columns of A do not match the 2 rows of B. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -933,6 +989,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -962,6 +1026,19 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[1, 1], [0, 1]]",
+        "B": "[[1, 0], [1, 1]]"
+      },
+      "options": [
+        ["A * B = B * A", "A * B = [[2, 1], [1, 1]]"],
+        ["A * B = B * A", "A * B = [[1, 1], [1, 2]]"],
+        ["A * B != B * A", "A * B = [[2, 1], [1, 1]]", "B * A = [[1, 1], [1, 2]]"],
+        ["A * B != B * A", "A * B = [[1, 1], [1, 2]]", "B * A = [[2, 1], [1, 1]]"]
+      ]
+    },
     "marks": 2,
     "mark_scheme": [
       "M1 for working out AB or BA correctly",
@@ -970,7 +1047,7 @@
     "explanation": "AB: row 1 gives 1 × 1 + 1 × 1 = 2 and 1 × 0 + 1 × 1 = 1; row 2 gives 1 and 1. BA: row 1 gives 1 and 1; row 2 gives 1 × 1 + 1 × 0 = 1 and 1 × 1 + 1 × 1 = 2. They are different, so the order of multiplication matters.",
     "hint": "Work out AB and BA separately, row by column. Do not assume the order of multiplying makes no difference.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C1 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -994,7 +1071,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: AB = rows (2, 1) and (1, 1); BA = rows (1, 1) and (1, 2). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C1). Checked with SymPy: AB = rows (2, 1) and (1, 1); BA = rows (1, 1) and (1, 2). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -1012,6 +1089,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",

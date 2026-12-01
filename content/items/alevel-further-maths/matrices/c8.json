@@ -44,7 +44,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on a sample system with det M = 2: exactly one solution. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on a sample system with det M = 2: exactly one solution. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -119,7 +119,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on two sample systems with det M = 0: one has no solution, the other a one-parameter family of solutions. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy on two sample systems with det M = 0: one has no solution, the other a one-parameter family of solutions. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -166,11 +166,25 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[1, 1, 1], [1, 1, 1], [1, -1, 0]]",
+        "u": "[[1], [2], [0]]",
+        "P": "[[1, 1, 1, 1], [1, 1, 1, 2]]"
+      },
+      "options": [
+        ["det(M) != 0"],
+        ["consistent(M, u)", "rank(M) = 2"],
+        ["parallel(row(M, 1)^T, row(M, 2)^T)", "rank(P) = 2", "not consistent(M, u)"],
+        ["rank(P) = 1"]
+      ]
+    },
     "marks": 1,
     "explanation": "The first two equations have the same left-hand side but different right-hand sides, so they are parallel planes that never meet. No point can satisfy both, so the three equations have no solution.",
     "hint": "Compare the first two equations. Can x + y + z equal two different numbers at once?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -194,7 +208,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the system has no solution. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the system has no solution. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -212,6 +226,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -241,11 +263,25 @@
     "answer": {
       "option": 0
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]",
+        "u": "[[3], [6], [0]]",
+        "P": "[[1, 1, 1, 3], [2, 2, 2, 6]]"
+      },
+      "options": [
+        ["rank(P) = 1", "consistent(M, u)", "rank(M) = 2"],
+        ["det(M) != 0"],
+        ["not consistent(M, u)", "rank(P) = 2"],
+        ["not consistent(M, u)", "not parallel(row(M, 1)^T, row(M, 2)^T)"]
+      ]
+    },
     "marks": 1,
     "explanation": "The second equation is the first multiplied by 2, so they are the same plane. The third plane, x = y, cuts that plane in a line. Every point on the line is a solution, so there are infinitely many.",
     "hint": "Compare the first two equations. Is one of them just a multiple of the other?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -269,7 +305,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = y = (3 - z)/2 for any z, a line of points. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = y = (3 - z)/2 for any z, a line of points. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -287,6 +323,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -316,11 +360,30 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]",
+        "u": "[[1], [1], [1]]"
+      },
+      "options": [
+        ["det(M) != 0"],
+        [
+          "det(M) = 0",
+          "not consistent(M, u)",
+          "not parallel(row(M, 1)^T, row(M, 2)^T)",
+          "not parallel(row(M, 1)^T, row(M, 3)^T)",
+          "not parallel(row(M, 2)^T, row(M, 3)^T)"
+        ],
+        ["consistent(M, u)", "rank(M) = 2"],
+        ["rank(M) = 1"]
+      ]
+    },
     "marks": 1,
     "explanation": "Subtracting the second equation from the first gives x - z = 0, but the third says x - z = 1. That is a contradiction, so no point lies on all three planes. No two are parallel, so each pair meets in a line and the three lines are parallel: a triangular prism.",
     "hint": "Subtract the second equation from the first and compare the result with the third equation.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -344,7 +407,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: no solution, det M = 0, and no two normal vectors are parallel (each pair has rank 2). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: no solution, det M = 0, and no two normal vectors are parallel (each pair has rank 2). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -362,6 +425,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -391,11 +462,32 @@
     "answer": {
       "option": 0
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]",
+        "u": "[[1], [1], [0]]"
+      },
+      "options": [
+        [
+          "consistent(M, u)",
+          "rank(M) = 2",
+          "not parallel(row(M, 1)^T, row(M, 2)^T)",
+          "not parallel(row(M, 1)^T, row(M, 3)^T)",
+          "not parallel(row(M, 2)^T, row(M, 3)^T)"
+        ],
+        ["det(M) != 0"],
+        ["not consistent(M, u)"],
+        [
+          "parallel(row(M, 1)^T, row(M, 2)^T) or parallel(row(M, 1)^T, row(M, 3)^T) or parallel(row(M, 2)^T, row(M, 3)^T)"
+        ]
+      ]
+    },
     "marks": 1,
     "explanation": "Subtracting the second equation from the first gives x - z = 0, which is exactly the third equation. So the third plane contains the line where the first two meet. All three planes pass through that one line (a sheaf), and every point on it is a solution.",
     "hint": "Subtract the second equation from the first and compare the result with the third equation.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -419,7 +511,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = z, y = 1 - z for any z, a line of points; det M = 0. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C8). Checked with SymPy: the solutions are x = z, y = 1 - z for any z, a line of points; det M = 0. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -437,6 +529,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",

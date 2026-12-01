@@ -790,7 +790,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy on two sample matrices with determinant -4 (each a stretch of factor 4 combined with a reflection). The meaning of the sign is a standard fact the DfE statement names (\"the effect on orientation\") but does not spell out. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy on two sample matrices with determinant -4 (each a stretch of factor 4 combined with a reflection). The meaning of the sign is a standard fact the DfE statement names (\"the effect on orientation\") but does not spell out. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -945,7 +945,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: the determinant is -1. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C5). Checked with SymPy: the determinant is -1. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {

@@ -16,11 +16,20 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "options": [
+        ["det([[2, 4], [1, 3]]) = 0"],
+        ["det([[1, 0], [0, 1]]) = 0"],
+        ["det([[2, 4], [1, 2]]) = 0"],
+        ["det([[3, 1], [1, 3]]) = 0"]
+      ]
+    },
     "marks": 1,
     "explanation": "A singular matrix has determinant 0. For rows (2, 4) and (1, 2): 2 × 2 - 4 × 1 = 0, so it is singular. The others have determinants 2, 1 and 8.",
     "hint": "A matrix is singular when its determinant is 0. Work out ad - bc for each one.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -44,7 +53,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the determinants are 0, 2, 1 and 8. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy: the determinants are 0, 2, 1 and 8. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -62,6 +71,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -290,7 +307,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on the example rows (2, 4) and (1, 2): determinant 0 and not invertible (rank 1). 'Singular' is a standard definition the DfE statement names but does not define, so the item is listed for individual approval. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on the example rows (2, 4) and (1, 2): determinant 0 and not invertible (rank 1). 'Singular' is a standard definition the DfE statement names but does not define, so the item is listed for individual approval. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -720,11 +737,23 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * A^-1 = A"],
+        ["A * A^-1 = identity(2)"],
+        ["A * A^-1 = zero(2)"],
+        ["A * A^-1 = A^2"]
+      ]
+    },
     "marks": 1,
     "explanation": "The inverse of A is the matrix that undoes A: multiplying A by its inverse, in either order, gives the identity matrix. So AA^-1 = I.",
     "hint": "The inverse 'undoes' A. Which matrix represents doing nothing?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -760,7 +789,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: AA^-1 = A^-1 A = I. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: AA^-1 = A^-1 A = I. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -778,6 +807,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -802,11 +839,20 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]",
+        "B": "[[p, q], [r, s]]",
+        "P": "(A * B)^-1"
+      },
+      "options": [["A^-1 * B^-1 = P"], ["A * B = P"], ["B^-1 * A^-1 = P"], ["A^-1 + B^-1 = P"]]
+    },
     "marks": 1,
     "explanation": "Multiply AB by B^-1 A^-1: (AB)(B^-1 A^-1) = A(BB^-1)A^-1 = AIA^-1 = AA^-1 = I. So the inverse of AB is B^-1 A^-1: the order reverses.",
     "hint": "To undo 'B then A' you must undo A first and then undo B. Think about the order that puts the matrices in.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -842,7 +888,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on sample matrices: (AB)^-1 = B^-1 A^-1, and it differs from A^-1 B^-1. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on sample matrices: (AB)^-1 = B^-1 A^-1, and it differs from A^-1 B^-1. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -860,6 +906,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -884,11 +938,23 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["(A^-1)^-1 = A^-1"],
+        ["(A^-1)^-1 = A"],
+        ["(A^-1)^-1 = identity(2)"],
+        ["(A^-1)^-1 = -A"]
+      ]
+    },
     "marks": 1,
     "explanation": "A^-1 undoes A, and A undoes A^-1, because AA^-1 = A^-1 A = I. So the inverse of A^-1 is A itself.",
     "hint": "The inverse of a matrix is the matrix that undoes it. What undoes A^-1?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C6 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -924,7 +990,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: the inverse of A^-1 is A. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on four sample matrices: the inverse of A^-1 is A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -942,6 +1008,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -1290,7 +1364,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on a sample 3 × 3 matrix with determinant 0: it has rank 2 and no inverse. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C6). Checked with SymPy on a sample 3 × 3 matrix with determinant 0: it has rank 2 and no inverse. Not engine-worked: the question asks what a fact means, which the maths engine cannot derive, so the answer rests on the SymPy check made when the item was written and goes to individual review. Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {

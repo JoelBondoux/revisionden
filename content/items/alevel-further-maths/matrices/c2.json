@@ -16,11 +16,23 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "identity(2)"
+      },
+      "options": [
+        ["[[1, 1], [1, 1]] = M"],
+        ["[[0, 1], [1, 0]] = M"],
+        ["[[1, 0], [0, 1]] = M"],
+        ["[[0, 0], [0, 0]] = M"]
+      ]
+    },
     "marks": 1,
     "explanation": "The identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0) and (0, 1). Multiplying by it leaves a matrix unchanged.",
     "hint": "The identity matrix leaves any matrix unchanged when you multiply by it. It has 1s down one diagonal and 0s elsewhere.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -56,7 +68,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: rows (1, 0) and (0, 1) leave sample matrices unchanged on both sides; the other options do not. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: rows (1, 0) and (0, 1) leave sample matrices unchanged on both sides; the other options do not. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -74,6 +86,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -98,11 +118,23 @@
     "answer": {
       "option": 0
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * identity(2) = A"],
+        ["A * identity(2) = identity(2)"],
+        ["A * identity(2) = zero(2)"],
+        ["A * identity(2) = 2 * A"]
+      ]
+    },
     "marks": 1,
     "explanation": "Multiplying by the identity matrix leaves a matrix unchanged, just as multiplying a number by 1 does. So AI = A (and IA = A too).",
     "hint": "The identity matrix does for matrix multiplication what the number 1 does for ordinary multiplication.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -138,7 +170,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: AI = A. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: AI = A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -156,6 +188,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -278,11 +318,23 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "identity(3)"
+      },
+      "options": [
+        ["[[1, 1, 1], [1, 1, 1], [1, 1, 1]] = M"],
+        ["[[1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
+        ["[[0, 0, 1], [0, 1, 0], [1, 0, 0]] = M"],
+        ["[[0, 0, 0], [0, 0, 0], [0, 0, 0]] = M"]
+      ]
+    },
     "marks": 1,
     "explanation": "The 3 × 3 identity matrix has 1s on the leading diagonal (top left to bottom right) and 0s everywhere else: rows (1, 0, 0), (0, 1, 0) and (0, 0, 1).",
     "hint": "It has the same pattern as the 2 × 2 identity matrix: 1s down the leading diagonal and 0s elsewhere.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -318,7 +370,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: the 3 × 3 matrix with 1s on the leading diagonal leaves a sample matrix unchanged; the anti-diagonal option does not. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: the 3 × 3 matrix with 1s on the leading diagonal leaves a sample matrix unchanged; the anti-diagonal option does not. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -336,6 +388,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -360,11 +420,23 @@
     "answer": {
       "option": 0
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A + zero(2) = A"],
+        ["A + zero(2) = zero(2)"],
+        ["A + zero(2) = identity(2)"],
+        ["A + zero(2) = 2 * A"]
+      ]
+    },
     "marks": 1,
     "explanation": "Every entry of the zero matrix is 0, and matrices are added entry by entry. Adding 0 to each entry of A changes nothing, so A + 0 = A.",
     "hint": "Every entry of the zero matrix is 0. What happens when you add 0 to each entry of A?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -400,7 +472,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A + 0 = A. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A + 0 = A. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -418,6 +490,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -442,11 +522,23 @@
     "answer": {
       "option": 0
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["A * zero(2) = zero(2)"],
+        ["A * zero(2) = A"],
+        ["A * zero(2) = identity(2)"],
+        ["not defined(A * zero(2))"]
+      ]
+    },
     "marks": 1,
     "explanation": "Each entry of the product is a row of A times a column of the zero matrix. Every term is something times 0, so every entry is 0: the product is the zero matrix.",
     "hint": "Each entry of the product is a row of A times a column whose entries are all 0. What does every term come to?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -482,7 +574,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A0 = 0. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy on four sample matrices: A0 = 0. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -500,6 +592,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -529,11 +629,24 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "A": "[[2, 4], [1, 2]]",
+        "B": "[[2, -4], [-1, 2]]"
+      },
+      "options": [
+        ["A * B = identity(2)"],
+        ["A * B != zero(2)"],
+        ["A * B = [[4, -16], [-1, 4]]"],
+        ["A * B = zero(2)", "A != zero(2)", "B != zero(2)"]
+      ]
+    },
     "marks": 1,
     "explanation": "Row 1 of A: 2 × 2 + 4 × (-1) = 0 and 2 × (-4) + 4 × 2 = 0. Row 2 of A: 1 × 2 + 2 × (-1) = 0 and 1 × (-4) + 2 × 2 = 0. So AB is the zero matrix, although neither A nor B is zero.",
     "hint": "Work out AB row by column. With matrices, a product can be zero in a way that never happens with ordinary numbers.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C2 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -569,7 +682,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: AB = 0 with A and B both non-zero. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C2). Checked with SymPy: AB = 0 with A and B both non-zero. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -587,6 +700,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",

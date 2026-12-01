@@ -16,11 +16,23 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[a, b], [c, d]]"
+      },
+      "options": [
+        ["M * [[1], [1]] = [[1], [1]]"],
+        ["M * [[1], [0]] = [[1], [0]]"],
+        ["M * [[0], [0]] != [[0], [0]]"],
+        ["M * [[0], [0]] = [[0], [0]]"]
+      ]
+    },
     "marks": 1,
     "explanation": "An invariant point is mapped to itself. Any 2 × 2 matrix times the column vector (0, 0) gives (0, 0), because every term is something times 0. So the origin is always invariant.",
     "hint": "An invariant point is a point that the transformation maps to itself. Try multiplying any matrix by the column vector with both entries 0.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -44,7 +56,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy on five sample matrices: M(0, 0) = (0, 0). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy on five sample matrices: M(0, 0) = (0, 0). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -62,6 +74,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -91,6 +111,18 @@
     "answer": {
       "option": 1
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[2, 1], [0, 1]]"
+      },
+      "options": [
+        ["det(M - identity(2)) != 0"],
+        ["M * [[x], [-x]] = [[x], [-x]]", "rank(M - identity(2)) = 1"],
+        ["M * [[x], [x]] = [[x], [x]]"],
+        ["M * [[x], [0]] = [[x], [0]]"]
+      ]
+    },
     "marks": 3,
     "mark_scheme": [
       "M1 for setting the image of (x, y) equal to (x, y)",
@@ -100,7 +132,7 @@
     "explanation": "The image of (x, y) is (2x + y, y). For an invariant point, 2x + y = x and y = y. The first equation gives y = -x and the second is always true. So every point on the line y = -x is invariant.",
     "hint": "An invariant point (x, y) is mapped to itself. Multiply the matrix by (x, y), set the result equal to (x, y) and solve the equations.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -124,7 +156,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, -x) = (x, -x) for every x; (1, 1) and (1, 0) are not invariant. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, -x) = (x, -x) for every x; (1, 1) and (1, 0) are not invariant. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -142,6 +174,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -171,11 +211,23 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[0, 1], [1, 0]]"
+      },
+      "options": [
+        ["det(M - identity(2)) != 0"],
+        ["M * [[x], [-x]] = [[x], [-x]]"],
+        ["M * [[x], [x]] = [[x], [x]]", "rank(M - identity(2)) = 1"],
+        ["M = identity(2)"]
+      ]
+    },
     "marks": 1,
     "explanation": "The image of (x, y) is (y, x). For an invariant point, y = x. So every point on the mirror line y = x is invariant, as expected for a reflection.",
     "hint": "An invariant point is mapped to itself. Which points does a reflection leave where they are?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -199,7 +251,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, x) = (x, x) for every x; (1, -1) is not invariant. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, x) = (x, x) for every x; (1, -1) is not invariant. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -217,6 +269,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -328,11 +388,27 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[2, 0], [0, 3]]"
+      },
+      "options": [
+        ["parallel(M * [[1], [1]], [[1], [1]])"],
+        ["parallel(M * [[1], [m]], [[1], [m]])"],
+        ["not parallel(M * [[1], [0]], [[1], [0]])"],
+        [
+          "parallel(M * [[1], [0]], [[1], [0]])",
+          "parallel(M * [[0], [1]], [[0], [1]])",
+          "not parallel(M * [[1], [m]], [[1], [m]])"
+        ]
+      ]
+    },
     "marks": 1,
     "explanation": "The image of (x, y) is (2x, 3y). A point (x, 0) on the x-axis goes to (2x, 0), still on the x-axis, and (0, y) goes to (0, 3y), still on the y-axis. But a point on y = mx (m not 0) goes to (2x, 3mx), which is on y = (3m/2)x, a different line.",
     "hint": "A line is invariant if every point on it is mapped to a point on the same line. Test a point on each candidate line.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -356,7 +432,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: the only eigenvector directions are (1, 0) and (0, 1), so the only invariant lines through the origin are the two axes. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: the only eigenvector directions are (1, 0) and (0, 1), so the only invariant lines through the origin are the two axes. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -374,6 +450,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -403,6 +487,18 @@
     "answer": {
       "option": 2
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[1, 2], [2, 1]]"
+      },
+      "options": [
+        ["parallel(M * [[1], [1]], [[1], [1]])", "not parallel(M * [[1], [-1]], [[1], [-1]])"],
+        ["parallel(M * [[1], [0]], [[1], [0]])", "parallel(M * [[0], [1]], [[0], [1]])"],
+        ["parallel(M * [[1], [1]], [[1], [1]])", "parallel(M * [[1], [-1]], [[1], [-1]])"],
+        ["parallel(M * [[1], [2]], [[1], [2]])", "parallel(M * [[1], [-2]], [[1], [-2]])"]
+      ]
+    },
     "marks": 4,
     "mark_scheme": [
       "M1 for the image of (x, mx)",
@@ -413,7 +509,7 @@
     "explanation": "The image of (x, mx) is (x + 2mx, 2x + mx). For it to lie on y = mx: 2 + m = m(1 + 2m), so 2m^2 = 2 and m = 1 or m = -1. The invariant lines through the origin are y = x and y = -x.",
     "hint": "Take a point (x, mx) on the line y = mx. Find its image and make the image lie on y = mx too. Solve for m.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -437,7 +533,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(1, 1) = 3(1, 1) and M(1, -1) = -(1, -1), and these are the only two eigenvector directions; (1, 0) and (1, 2) are not mapped onto their own lines. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(1, 1) = 3(1, 1) and M(1, -1) = -(1, -1), and these are the only two eigenvector directions; (1, 0) and (1, 2) are not mapped onto their own lines. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -455,6 +551,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -484,11 +588,27 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "enlargement(2)"
+      },
+      "options": [
+        [
+          "parallel(M * [[1], [0]], [[1], [0]])",
+          "parallel(M * [[0], [1]], [[0], [1]])",
+          "not parallel(M * [[1], [m]], [[1], [m]])"
+        ],
+        ["parallel(M * [[1], [1]], [[1], [1]])", "not parallel(M * [[1], [0]], [[1], [0]])"],
+        ["not parallel(M * [[1], [0]], [[1], [0]])"],
+        ["parallel(M * [[1], [m]], [[1], [m]])", "parallel(M * [[0], [1]], [[0], [1]])"]
+      ]
+    },
     "marks": 1,
     "explanation": "The image of (x, y) is (2x, 2y). A point (x, mx) on the line y = mx goes to (2x, 2mx), which is still on y = mx, and points on the y-axis stay on the y-axis. So every line through the origin is invariant.",
     "hint": "A line is invariant if every point on it is mapped to a point on the same line. Where does a point (x, mx) go?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -512,7 +632,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: every vector is mapped to twice itself, so every line through the origin is mapped to itself. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: every vector is mapped to twice itself, so every line through the origin is mapped to itself. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -530,6 +650,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",
@@ -559,11 +687,27 @@
     "answer": {
       "option": 3
     },
+    "verify": {
+      "domain": "matrix",
+      "where": {
+        "M": "[[2, 0], [0, 1]]"
+      },
+      "options": [
+        ["M * [[x], [0]] = [[x], [0]]"],
+        ["not parallel(M * [[1], [0]], [[1], [0]])"],
+        ["M * [[1], [0]] = [[1], [0]]"],
+        [
+          "parallel(M * [[1], [0]], [[1], [0]])",
+          "M * [[x], [0]] != [[x], [0]]",
+          "M * [[x], [0]] = [[2x], [0]]"
+        ]
+      ]
+    },
     "marks": 1,
     "explanation": "The image of (x, 0) is (2x, 0). That is still on the x-axis, so the x-axis is an invariant line. But (x, 0) has moved to (2x, 0) unless x = 0, so the points themselves are not invariant.",
     "hint": "An invariant line is mapped to itself as a whole; its points may still move along it. A line of invariant points has every point fixed.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -587,7 +731,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: (x, 0) maps to (2x, 0): on the x-axis but moved. (By contrast (0, y) maps to itself.) Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: (x, 0) maps to (2x, 0): on the x-axis but moved. (By contrast (0, y) maps to itself.) The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -605,6 +749,14 @@
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T06:17:26Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: the keyed option is proved and every other option is proved wrong (matrix_choice)",
+          "at": "2026-12-01T07:40:00Z"
         },
         {
           "name": "blind-answer",

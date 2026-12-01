@@ -508,14 +508,16 @@ Tags: #product #rules #limits #defaults
   on the 68 that changed. Fact check not run.
 - A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
   `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
-  with a hint and an explanation. 38 are checked by the maths engine: 11 worked maths whose answer
-  is a matrix typed by rows (matrix mode) and 27 numeric (a determinant or one entry worked out in
-  matrix mode, or plain arithmetic). 47 stay multiple choice because the engine cannot check them
-  (which products exist, recalled standard matrices, descriptions of transformations, invariant
-  points and lines, how three planes meet) and are listed in the sourcing record for individual
-  review. All 111 quotes exact. Blind answer (OpenAI only): 78 agree, 7 do not and each keyed
-  answer was recomputed. Adversarial review and fact check not run. The blind-answer step compares
-  a matrix answer with the maths engine and fails closed if it cannot be read.
+  with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
+  answer is a matrix typed by rows (matrix mode), 27 numeric (a determinant or one entry worked
+  out in matrix mode, or plain arithmetic), and 41 multiple choice whose options carry engine
+  claims (the engine proves the key and disproves every other option). 6 multiple-choice items
+  ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
+  how planes meet); the engine cannot derive those, and they are listed in the sourcing record
+  for individual review. All 111 quotes exact. Blind answer (OpenAI only): 78 agree, 7 do not and
+  each keyed answer is engine-worked and was recomputed. Adversarial review and fact check not
+  run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and

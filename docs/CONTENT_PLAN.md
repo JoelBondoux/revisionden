@@ -237,9 +237,9 @@ diagram, "in terms of" identities) and are listed in the sourcing record for ind
 
 Items, strand C (matrices, C1 to C8): 85 draft items in
 `content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
-38 are engine-checked: 11 worked-maths items with a matrix answer and 27 numeric items
-(`verify.domain: "matrix"` where the number comes from a matrix). 47 multiple-choice items cannot
-be engine-checked (recalled matrices, descriptions, invariant lines, planes) and are listed in the
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.domain: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
 sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)
