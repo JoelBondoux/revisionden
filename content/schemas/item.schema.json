@@ -223,7 +223,10 @@
                   "sequence",
                   "series_sum",
                   "arithmetic",
-                  "geometric"
+                  "geometric",
+                  "triangle",
+                  "sector",
+                  "trig_graph"
                 ]
               }
             }
@@ -1057,6 +1060,93 @@
               },
               "additionalProperties": false,
               "description": "A geometric sequence given by first and ratio, or by two of its terms (with ratio_sign when two ratios are possible). answer.value is the number named by find; sum_to_infinity is an error unless the ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "triangle"
+                },
+                "a": {
+                  "$ref": "#/$defs/maths"
+                },
+                "b": {
+                  "$ref": "#/$defs/maths"
+                },
+                "c": {
+                  "$ref": "#/$defs/maths"
+                },
+                "A": {
+                  "$ref": "#/$defs/maths"
+                },
+                "B": {
+                  "$ref": "#/$defs/maths"
+                },
+                "C": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "case": {
+                  "enum": ["acute", "obtuse"]
+                },
+                "find": {
+                  "enum": ["a", "b", "c", "A", "B", "C", "area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A triangle with sides a, b, c opposite angles A, B, C: give exactly three, at least one a side, and the unit of the angles. The engine chooses the sine rule, the cosine rule or (1/2)ab sin C; answer.value is the side, angle or area named by find. Two sides and an angle not between them that fit two triangles need case (acute or obtuse)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "sector"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "angle": {
+                  "$ref": "#/$defs/maths"
+                },
+                "arc_length": {
+                  "$ref": "#/$defs/maths"
+                },
+                "area": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["radius", "angle", "arc_length", "area", "perimeter", "segment_area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sector given by exactly two of radius, angle, arc_length and area, with the unit of the angle; answer.value is what find names."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "trig_graph"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["period", "amplitude", "maximum", "minimum"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A graph a + b sin(cx + d) (or cos or tan) in x, with the unit x is measured in; answer.value is its period, amplitude, greatest or least value."
             }
           ]
         },

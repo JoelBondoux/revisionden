@@ -24,6 +24,7 @@ Each check has an ``id`` and a ``kind``:
   question; a number asked of one (``find``) takes rounding as ``value`` does.
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
@@ -41,7 +42,10 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import calculus, coordinate, facts, functions, partial_fractions, sequences
+from app import (
+    calculus, coordinate, facts, functions, partial_fractions, sequences,
+    trigonometry,
+)
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -133,6 +137,7 @@ COMPUTED_VALUES = {
     "parametric_derivative": calculus.parametric_value,
     **coordinate.VALUES,
     **sequences.VALUES,
+    **trigonometry.VALUES,
 }
 
 
@@ -172,8 +177,9 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **partial_fractions.KINDS,
     **coordinate.KINDS,
     **sequences.KINDS,
+    **trigonometry.KINDS,
     **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS, **coordinate.KINDS,
-                              **sequences.KINDS}[kind])
+                              **sequences.KINDS, **trigonometry.KINDS}[kind])
        for kind in COMPUTED_VALUES},
 }
 

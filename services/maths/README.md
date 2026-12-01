@@ -96,6 +96,11 @@ Sequences and series kinds (`app/sequences.py`): `binomial`, `choose`, `sequence
 fractions, adds a sum term by term and finds the terms of an arithmetic or geometric sequence. A
 sum to infinity or a binomial approximation outside its condition is an error.
 
+Trigonometry kinds (`app/trigonometry.py`): `triangle` (the engine chooses the sine rule, cosine
+rule or area formula; the ambiguous case must say which triangle), `sector` (arc length, area,
+perimeter, segment) and `trig_graph` (period, amplitude, greatest and least value of one wave).
+Angles carry their unit, degrees or radians.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the

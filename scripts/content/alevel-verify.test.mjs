@@ -820,3 +820,46 @@ test('a fact can be proved by a sequence check, including how a sequence behaves
   ];
   assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
 });
+
+// Trigonometry, part A (services/maths/app/trigonometry.py): triangles, sectors and graphs.
+test('triangle, sector and graph items send what the question gives and what to find', () => {
+  const cases = [
+    [{ method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'c' }, 'sqrt(39)'],
+    [{ method: 'triangle', a: '3', b: '4', c: '5', find: 'area' }, '6'],
+    [
+      { method: 'triangle', a: '7', b: '10', A: '30', unit: 'degrees', case: 'obtuse', find: 'B' },
+      '134.4',
+    ],
+    [{ method: 'sector', radius: '6', angle: 'pi/3', unit: 'radians', find: 'arc_length' }, '2pi'],
+    [{ method: 'sector', radius: '5', arc_length: '6', unit: 'radians', find: 'angle' }, '1.2'],
+    [{ method: 'trig_graph', function: '3 + 2sin(4x)', unit: 'degrees', find: 'period' }, '90'],
+  ];
+  for (const [verify, value] of cases) {
+    const item = numeric(verify, { value });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    const { method, ...fields } = verify;
+    assert.deepEqual(check(item), [{ id: 'n-1', kind: method, ...fields, answer: value }]);
+  }
+  const rounded = numeric(
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'A' },
+    { value: '43.9', decimal_places: 1 },
+  );
+  assert.ok(schemaOk(rounded), JSON.stringify(validators.item.errors));
+  assert.equal(check(rounded)[0].decimal_places, 1);
+  const wrong = [
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'turns', find: 'c' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'd' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', case: 'wide', find: 'c' },
+    { method: 'sector', radius: '6', angle: 'pi/3', find: 'area' },
+    { method: 'sector', radius: '6', angle: 'pi/3', unit: 'radians', find: 'volume' },
+    { method: 'trig_graph', function: 'sin(x)', unit: 'degrees', find: 'wavelength' },
+    { method: 'trig_graph', function: 'sin(x)', find: 'period' },
+  ];
+  for (const verify of wrong) {
+    assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
+  }
+});

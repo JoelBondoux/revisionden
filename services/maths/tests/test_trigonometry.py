@@ -164,3 +164,64 @@ def test_property_a_sector_is_the_same_fraction_of_the_circle_in_arc_and_in_area
         arc = value("sector", **given, find="arc_length")
         assert value("sector", radius=str(radius), arc_length=repr(arc), unit="degrees",
                      find="angle") == pytest.approx(degrees)
+
+
+# --- trig_graph -------------------------------------------------------------------------------
+
+def test_period_amplitude_and_greatest_and_least_values():
+    wave = {"function": "3 + 2sin(4x)", "unit": "degrees"}
+    assert ok("trig_graph", **wave, find="period", answer="90")
+    assert ok("trig_graph", **wave, find="amplitude", answer="2")
+    assert ok("trig_graph", **wave, find="maximum", answer="5")
+    assert ok("trig_graph", **wave, find="minimum", answer="1")
+    assert not ok("trig_graph", **wave, find="period", answer="1440")
+    assert ok("trig_graph", function="5cos(x/2 + pi/3) - 1", unit="radians", find="period",
+              answer="4pi")
+    assert ok("trig_graph", function="-3cos(2x)", unit="radians", find="amplitude", answer="3")
+    assert ok("trig_graph", function="-3cos(2x)", unit="radians", find="maximum", answer="3")
+    assert ok("trig_graph", function="tan(3x)", unit="degrees", find="period", answer="60")
+    assert ok("trig_graph", function="tan(x)", unit="radians", find="period", answer="pi")
+    assert ok("trig_graph", function="sin(x - 30)", unit="degrees", find="period", answer="360")
+
+
+@pytest.mark.parametrize("bad", [
+    {"function": "sin(x) + cos(x)", "unit": "degrees", "find": "period"},
+    {"function": "sin(x)^2", "unit": "degrees", "find": "period"},
+    {"function": "sin(x^2)", "unit": "degrees", "find": "period"},
+    {"function": "x sin(x)", "unit": "degrees", "find": "period"},
+    {"function": "3x + 1", "unit": "degrees", "find": "period"},
+    {"function": "sin(x)", "find": "period"},
+    {"function": "sin(x)", "unit": "degrees", "find": "wavelength"},
+    {"function": "tan(x)", "unit": "degrees", "find": "amplitude"},
+    {"function": "tan(x)", "unit": "degrees", "find": "maximum"},
+    {"function": "0sin(x) + 2", "unit": "degrees", "find": "period"},
+    {"function": "sin(k x)", "unit": "degrees", "find": "period"},
+    {"function": "sin(x)/x", "unit": "degrees", "find": "period"},
+])
+def test_a_graph_that_is_not_one_plain_wave_is_an_error(bad):
+    error("trig_graph", answer="1", **bad)
+
+
+def test_property_the_period_is_the_least_shift_that_repeats_the_graph():
+    rng = random.Random(20261213)
+    for _ in range(60):
+        a, b = rng.randint(-5, 5), rng.choice([-4, -1, 2, 3])
+        c, d = rng.choice([1, 2, 3, 5, 0.5]), rng.choice([0, 30, 45])
+        name = rng.choice(["sin", "cos", "tan"])
+        function = f"{a} + {b}*{name}({c}*x + {d})"
+        period = value("trig_graph", function=function, unit="degrees", find="period")
+        def f(x_value):
+            return a + b * getattr(math, name)(math.radians(c * x_value + d))
+        points = [7.3, 61.9, 111.1, 203.7]
+        assert all(f(p + period) == pytest.approx(f(p), abs=1e-6) for p in points), function
+        for part in (2, 3, 4, 5):          # no shorter shift repeats it
+            assert not all(f(p + period / part) == pytest.approx(f(p), abs=1e-6) for p in points)
+        if name != "tan":
+            samples = [f(k / 10) for k in range(0, 7200)]
+            assert value("trig_graph", function=function, unit="degrees",
+                         find="maximum") == pytest.approx(max(samples), abs=1e-3)
+            assert value("trig_graph", function=function, unit="degrees",
+                         find="minimum") == pytest.approx(min(samples), abs=1e-3)
+            assert value("trig_graph", function=function, unit="degrees",
+                         find="amplitude") == pytest.approx((max(samples) - min(samples)) / 2,
+                                                             abs=1e-3)

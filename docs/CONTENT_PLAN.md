@@ -121,7 +121,9 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `circle`, `circle_tangent`, `intersection` and `cartesian` take how the line, circle or curve is
   given in the question, never its equation. Sequences and series: `binomial`, `choose`, `sequence`,
   `series_sum`, `arithmetic` and `geometric` take the expression, rule or terms from the question
-  and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
+  and the engine expands, steps through or adds up itself. Trigonometry: `triangle`, `sector` and
+  `trig_graph` take the sides, angles, radius or function from the question, with the unit of
+  the angles stated. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.

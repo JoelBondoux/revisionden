@@ -11,12 +11,16 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   are errors. Two sides and an angle that is not between them can fit two triangles: that is an
   error unless ``case`` says whether the unknown angle opposite the other given side is ``acute``
   or ``obtuse``.
+- ``trig_graph``: ``function`` of the form a + b sin(cx + d) (or cos or tan) in x, and the ``unit``
+  x is measured in. ``find``: ``period``, ``amplitude``, ``maximum`` or ``minimum`` (the last three
+  not for tan). Anything that is not one plain wave is an error.
 - ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
   of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
   must be more than zero and at most a full turn.
 """
 
-from sympy import Expr, acos, asin, cos, pi, simplify, sin, sqrt
+from sympy import Abs, Expr, Poly, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
+from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import read, real_here, written_here
 from app.equivalence import same_value
@@ -219,5 +223,43 @@ def sector(check: dict) -> str | None:
     return _compare(check, sector_value(check), f"the {check['find'].replace('_', ' ')}")
 
 
-KINDS = {"triangle": triangle, "sector": sector}
-VALUES = {"triangle": triangle_value, "sector": sector_value}
+# --- graphs of sine, cosine and tangent ---------------------------------------------------------
+
+def trig_graph_value(check: dict) -> Expr:
+    """Period, amplitude, greatest or least value of a + b f(cx + d), f one of sin, cos, tan."""
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in ("period", "amplitude", "maximum", "minimum"):
+        raise ValueError("find must be period, amplitude, maximum or minimum")
+    x = Symbol("x")
+    function = read(check["function"])
+    if not function.free_symbols <= {x}:
+        raise ValueError("the function must be written in x only")
+    waves = function.atoms(sin, cos, tan)
+    if len(waves) != 1:
+        raise ValueError("the function must have exactly one sin, cos or tan in it")
+    [wave] = waves
+    stand_in = Symbol("w_")
+    try:
+        outside = Poly(function.subs(wave, stand_in), stand_in)
+        inside = Poly(wave.args[0], x)
+    except BasePolynomialError as err:
+        raise ValueError("the function must have the form a + b sin(cx + d)") from err
+    if outside.degree() != 1 or inside.degree() != 1 or outside.free_symbols_in_domain:
+        raise ValueError("the function must have the form a + b sin(cx + d), or with cos or tan")
+    b, a = outside.all_coeffs()
+    rate = inside.all_coeffs()[0]
+    full_turn = (360 if unit == "degrees" else 2 * pi) / (2 if wave.func == tan else 1)
+    if find == "period":
+        return simplify(full_turn / Abs(rate))
+    if wave.func == tan:
+        raise ValueError("a tangent graph has no amplitude, greatest value or least value")
+    return simplify({"amplitude": Abs(b), "maximum": a + Abs(b), "minimum": a - Abs(b)}[find])
+
+
+def trig_graph(check: dict) -> str | None:
+    return _compare(check, trig_graph_value(check), f"the {check['find']} of the graph")
+
+
+KINDS = {"triangle": triangle, "sector": sector, "trig_graph": trig_graph}
+VALUES = {"triangle": triangle_value, "sector": sector_value, "trig_graph": trig_graph_value}
