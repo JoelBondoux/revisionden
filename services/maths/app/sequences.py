@@ -14,8 +14,10 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 - ``sequence``: ``nth_term`` (a formula in n), or ``first`` and ``next`` (x_(n+1) in terms of x).
   ``find``: ``term`` (the ``n``-th) or ``period`` (the least number of terms after which it
   repeats; a sequence that never repeats, or is constant, is an error). Or ``behaviour``
-  (``increasing``, ``decreasing``, ``periodic``) with no answer: proved for every term from
-  ``from_term`` (default 1), for an nth-term formula.
+  (``increasing``, ``decreasing``, ``periodic``, ``neither``) with no answer. Increasing and
+  decreasing are proved for every term from ``from_term`` (default 1), for an nth-term formula.
+  ``neither`` passes only when the engine finds a pair of terms that does not rise and a pair
+  that does not fall; it never passes for want of a proof.
 - ``series_sum``: ``term`` in an ``index`` letter (default r), ``lower`` and ``upper`` (whole
   numbers): added up term by term. ``upper`` may be ``"infinity"`` only for a geometric term whose
   ratio is between -1 and 1.
@@ -215,6 +217,31 @@ def _period(check: dict) -> int:
     raise ValueError(f"the sequence is not periodic within {MAX_PERIOD} terms")
 
 
+def _neither(term) -> str | None:
+    """Neither increasing nor decreasing, shown by two pairs of terms the engine finds itself.
+
+    One pair that does not rise rules out increasing; one that does not fall rules out
+    decreasing. It is never passed for want of a proof: no such pairs is an error or a fail.
+    """
+    no_rise = no_fall = None
+    before = term(1)
+    for k in range(1, 201):
+        after = term(k + 1)
+        step = after - before
+        if no_rise is None and (step <= 0) == True:  # noqa: E712
+            no_rise = k
+        if no_fall is None and (step >= 0) == True:  # noqa: E712
+            no_fall = k
+        if no_rise and no_fall:
+            return None
+        before = after
+    if no_rise is None and no_fall is None:
+        raise ValueError("could not compare the terms of the sequence")
+    seen = "rise" if no_rise is None else "fall"
+    raise ValueError(f"could not find a pair of terms that does not {seen} in the first 200: "
+                     "the sequence is not shown to be neither")
+
+
 def _behaves(check: dict) -> str | None:
     behaviour = check["behaviour"]
     if behaviour == "periodic":
@@ -223,9 +250,11 @@ def _behaves(check: dict) -> str | None:
         except ValueError as err:
             return str(err)
         return None
-    if behaviour not in ("increasing", "decreasing"):
-        raise ValueError("behaviour must be increasing, decreasing or periodic")
+    if behaviour not in ("increasing", "decreasing", "neither"):
+        raise ValueError("behaviour must be increasing, decreasing, periodic or neither")
     formula, term = _rule(check)
+    if behaviour == "neither":
+        return _neither(term)
     if formula is None:
         raise ValueError("increasing and decreasing are only proved for an nth-term formula")
     start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
@@ -297,6 +326,8 @@ def _two_terms(check: dict) -> tuple[int, Expr, int, Expr]:
             raise ValueError("each position in terms must be a whole number from 1")
         places.append((int(place), _real(value, "a term")))
     (i, vi), (j, vj) = sorted(places)
+    if i == j:
+        raise ValueError("terms must be at two different positions")
     return i, vi, j, vj
 
 

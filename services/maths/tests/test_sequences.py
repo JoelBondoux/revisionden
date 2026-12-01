@@ -368,3 +368,72 @@ def test_one_bad_check_does_not_stop_the_batch():
         {"id": "c", "kind": "binomial", "expression": "(1 + x)^n", "answer": "1"},
     ])
     assert [r["ok"] for r in results] == [False, True, False]
+
+
+# --- the lead's five additions ----------------------------------------------------------------
+
+def test_the_validity_bound_comes_from_the_form_as_written():
+    assert ok("binomial", expression="(2 + 5x)^(1/2)", find="valid_below", answer="2/5")
+    assert ok("binomial", expression="(3 - x)^(-2)", find="valid_below", answer="3")
+    assert ok("binomial", expression="(1 - x/4)^(-1)", find="valid_below", answer="4")
+    assert not ok("binomial", expression="(2 + 5x)^(1/2)", find="valid_below", answer="5/2")
+    assert not ok("binomial", expression="(2 + 5x)^(1/2)", find="valid_below", answer="1")
+
+
+def test_an_approximation_says_how_many_terms_and_stays_strictly_inside_the_range():
+    root = {"expression": "(4 + x)^(1/2)", "find": "approximation"}
+    assert ok("binomial", **root, terms=3, at="0.1", answer="2.02484375")
+    assert not ok("binomial", **root, terms=2, at="0.1", answer="2.02484375")
+    assert "terms" in error("binomial", **root, at="0.1", answer="2.02484375")
+    for edge in ("4", "-4", "4.0"):         # exactly on the boundary |x| = 4
+        assert "not valid" in error("binomial", **root, terms=3, at=edge, answer="2")
+
+
+def test_neither_increasing_nor_decreasing_needs_a_rise_and_a_fall_that_the_engine_finds():
+    assert ok("sequence", nth_term="(-1)^n", behaviour="neither")
+    assert ok("sequence", nth_term="n^2 - 4n", behaviour="neither")
+    assert ok("sequence", first="3", next="5 - x", behaviour="neither")
+    assert ok("sequence", first="2", next="x", behaviour="neither")       # equal terms: no rise
+    assert not ok("sequence", nth_term="3n + 2", behaviour="neither")
+    assert not ok("sequence", nth_term="1/n", behaviour="neither")
+    # Never passed for want of a proof: an increasing recurrence is an error, not "neither".
+    assert "could not find" in error("sequence", first="1", next="x + 2", behaviour="neither")
+
+
+def test_recurrences_and_periods_are_worked_in_exact_fractions():
+    assert ok("sequence", first=0.1, next="x + 0.1", find="term", n=4, answer="0.4")
+    assert ok("sequence", first="0.1", next="x + 0.2", find="term", n=3, answer="1/2")
+    assert ok("sequence", first="1/3", next="1 - x", find="period", answer="2")
+    assert ok("sequence", first="0.3", next="1 - x", find="period", answer="2")
+    assert ok("sequence", first="1/7", next="1/(1 - x)", find="period", answer="3")
+    assert "at most" in error("sequence", first="1", next="x + 1", find="term", n=1001,
+                              answer="1001")
+
+
+def test_two_named_terms_must_pin_the_sequence_down():
+    for kind in ("arithmetic", "geometric"):
+        error(kind, terms={"3": "11", "03": "11"}, find="first", answer="1")
+        error(kind, terms={"3": "11"}, find="first", answer="1")
+        error(kind, terms={"3": "11", "7": "27", "9": "35"}, find="first", answer="1")
+        error(kind, terms={"3": "11", "x": "27"}, find="first", answer="1")
+        error(kind, terms=[["3", "11"], ["7", "27"]], find="first", answer="1")
+    assert "zero" in error("geometric", terms={"2": "6", "5": "0"}, find="ratio", answer="0")
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("sequence", {"nth_term": "3n", "find": "term", "n": 2.0}),
+    ("sequence", {"nth_term": "3n", "find": "term", "n": "2"}),
+    ("sequence", {"nth_term": "3n", "behaviour": "increasing", "from_term": 1.5}),
+    ("arithmetic", {"first": "1", "difference": "2", "find": "term", "n": 2.5}),
+    ("arithmetic", {"first": "1", "difference": "2", "find": "sum", "n": "10"}),
+    ("arithmetic", {"first": "1", "difference": "2", "find": "sum", "n": 0}),
+    ("geometric", {"first": "1", "ratio": "2", "find": "term", "n": 3.0}),
+    ("geometric", {"first": "1", "ratio": "2", "find": "sum", "n": -2}),
+    ("geometric", {"terms": {"1.5": "3", "3": "12"}, "find": "ratio"}),
+    ("series_sum", {"term": "r", "lower": 1, "upper": 4.0}),
+    ("binomial", {"expression": "(1 + x)^5", "terms": 2.0}),
+    ("binomial", {"expression": "(1 + x)^5", "find": "coefficient", "power": 1.0}),
+    ("choose", {"n": 5.0, "r": 2}),
+])
+def test_a_count_of_terms_must_be_a_whole_number(kind, check):
+    assert "whole number" in error(kind, answer="1", **check)
