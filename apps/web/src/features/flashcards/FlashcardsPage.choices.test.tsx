@@ -17,7 +17,10 @@ function watchRatings(): string[] {
   return ratings;
 }
 
-afterEach(() => server.events.removeAllListeners());
+afterEach(() => {
+  server.events.removeAllListeners();
+  vi.restoreAllMocks();
+});
 
 describe('multiple choice flashcards (F20)', () => {
   it('shows the choices on the card front, with no Show answer button', async () => {
@@ -28,9 +31,30 @@ describe('multiple choice flashcards (F20)', () => {
     expect(
       within(choices)
         .getAllByRole('button')
-        .map((b) => b.textContent),
+        .map((b) => b.textContent)
+        .sort(),
     ).toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
     expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument();
+  });
+
+  it('shuffles the choices, as multiple choice questions are (F22b)', async () => {
+    // Pinned randomness that moves every choice from where it was stored.
+    vi.spyOn(Math, 'random').mockReturnValue(0);
+    mockChoiceCard();
+    const ratings = watchRatings();
+    renderRoute('/cards');
+    await screen.findByText('Demo choice question');
+    const shown = within(screen.getByRole('group', { name: 'Choose an answer' }))
+      .getAllByRole('button')
+      .map((b) => b.textContent);
+    expect(shown).not.toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
+    expect([...shown].sort()).toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
+    // Marked by the option, not the place it is shown in.
+    await click('Demo option B');
+    expect(screen.getByText('Right!')).toBeInTheDocument();
+    await click('Next card');
+    await screen.findByText('Demo front 1');
+    expect(ratings).toEqual(['good']);
   });
 
   it('turns over on a right choice, says so, and rates it Good', async () => {
