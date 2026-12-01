@@ -620,6 +620,15 @@ Tags: #product #rules #limits #defaults
   procedure it depends on; list answers are written with commas. Citations: OCR by location only,
   plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
   2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
+- Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
+  program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
+  of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
