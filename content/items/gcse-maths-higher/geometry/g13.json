@@ -245,19 +245,19 @@
         },
         {
           "name": "blind-answer",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:31Z",
-          "notes": "model answered \"2\"; expected \"3\""
+          "at": "2026-12-01T07:51:02Z",
+          "notes": "model answered \"3\"; expected \"3\""
         },
         {
           "name": "adversarial-review",
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:37Z",
-          "notes": "unsupported_claim (answer): The marked answer claims the plan view of a square-based pyramid is 'A square with both diagonals drawn'. The quoted sources only support that students should construct and interpret plans and elevations of 3D shapes, and the declared fact only defines plan as view from above. No quoted source or declared fact supports the specific convention that the apex and sloping edges are shown in plan as both diagonals.; unsupported_claim (explanation): The explanation states that from above the four sloping edges 'appear as the diagonals of the square'. This is a specific factual claim about how a square-based pyramid is represented in plan, but no quoted source or declared fact provided supports that claim.; unsupported_claim (hint): The hint assumes that in plan view the top point appears and the sloping edges are shown, leading toward the diagonals. This is a specific factual claim about the representation of a square-based pyramid in plan, not supported by the quoted sources or declared facts.; ambiguity (question): The question asks what the plan view 'looks like' without stating whether hidden/internal edges should be shown. A student could reasonably interpret a plan view as just the outline seen from above, which would make 'A rectangle with no lines inside' intended as a square outline, though inaccurately named, or more generally could reject the diagonals if internal lines are not expected.; wording (option 2): 'A rectangle with no lines inside' is poor wording because the top view of a square-based pyramid would have a square outline if only the outline were shown; calling this option a rectangle is misleading since a square is a special rectangle, which may confuse students.; confidence medium"
+          "at": "2026-12-01T07:51:05Z",
+          "notes": "unsupported_claim (explanation): The explanation claims that in the plan view, 'the four sloping edges meeting at the top in the middle ... appear as the diagonals of the square.' The cited sources support interpreting plans of 3D shapes and the declared definition of plan view, but they do not quote or declare this specific geometric fact about a square-based pyramid's visible edges in plan. This factual claim therefore lacks quoted source support.; confidence medium"
         }
       ]
     }

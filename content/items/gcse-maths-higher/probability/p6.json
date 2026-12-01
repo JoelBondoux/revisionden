@@ -1054,7 +1054,7 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:27Z",
+          "at": "2026-12-01T07:51:07Z",
           "notes": "model answered \"The complement of A\"; expected \"not A\""
         },
         {
@@ -1062,8 +1062,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:29Z",
-          "notes": "wording (hint): The hint effectively gives the answer away: saying \"The dash means 'not'\" directly maps A′ to \"not A\", which is the full answer on the back.; unsupported_claim (explanation): \"A′ is the complement of A\" introduces the term \"complement\". This claim is not supported by the quoted sources, but only by location-only specification references; only the declared definition supports that A′ means \"not in A\"."
+          "at": "2026-12-01T07:51:10Z",
+          "notes": "unsupported_claim (hint): The hint refers to 'the part of the Venn diagram outside the circle for A'. This introduces a factual claim linking A′ specifically to a Venn-diagram region outside circle A, but that claim is not supported by a quoted source or a declared definition. Source 2 mentions using Venn diagrams generally, but does not define A′ this way.; unsupported_claim (explanation): The explanation says 'A′ is the complement of A'. The declared definition supports 'A′ (not in A)', but does not declare the term 'complement'. No quoted source provided defines A′ as 'the complement of A', so this wording adds an unsupported factual claim."
         }
       ]
     }
