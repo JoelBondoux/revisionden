@@ -253,3 +253,14 @@ test('the sign-off list does not call a result ready on a pass that is not a two
   const md = signOffList(content(result([pass('quote-check'), pass('quote-states-result')])));
   assert.match(md, /Ready for sign-off: no \(needs quote-states-result\)/);
 });
+
+test('the sign-off list does not call a result ready while any of its checks has failed', () => {
+  const r = {
+    ...result([
+      pass('maths-engine', { notes: 'identity proved: x' }),
+      { ...pass('quote-check'), result: 'fail' },
+    ]),
+    route: 'engine',
+  };
+  assert.match(signOffList(content(r)), /Ready for sign-off: no \(quote-check failed\)/);
+});

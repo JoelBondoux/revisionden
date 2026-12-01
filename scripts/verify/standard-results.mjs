@@ -168,7 +168,17 @@ export function signOffList(content) {
           c.name === 'quote-states-result' ? isTwoRunPass(c, c.name) : c.result === 'pass',
         )
         .map((c) => c.name);
-      const missing = (BEFORE_SIGN_OFF[r.route] ?? []).filter((n) => !checks.includes(n));
+      // Not ready while a check the route needs is missing, or any check has failed: the
+      // validator refuses a verified result with a failed check of any name.
+      const failedNames = (r.verification?.checks ?? [])
+        .filter((c) => c.result === 'fail')
+        .map((c) => c.name);
+      const missing = [
+        ...new Set([
+          ...(BEFORE_SIGN_OFF[r.route] ?? []).filter((n) => !checks.includes(n)),
+          ...failedNames,
+        ]),
+      ];
       const items = relying.get(r.id) ?? [];
       const failed = (n) =>
         r.verification?.checks?.some((c) => c.name === n && c.result === 'fail');
