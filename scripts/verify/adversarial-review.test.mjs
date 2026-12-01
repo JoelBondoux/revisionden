@@ -343,3 +343,17 @@ test('every 0008 note format in the bank is shown to the reviewer (Codex on #433
     /Declared standard definitions[\s\S]*plus a standard definition \(decision 0008\)/,
   );
 });
+
+test('the reviewer sees a program shown in code, with its language (S5 strand 4)', () => {
+  const withCode = {
+    ...item,
+    type: 'short_answer',
+    options: undefined,
+    answer: { accepted: ['6'] },
+    code: 'total = 0\nfor i = 1 to 3\n    total = total + i\nnext i\nprint(total)',
+    code_language: 'pseudocode',
+  };
+  const { prompt } = reviewPrompt(withCode);
+  assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
+  assert.match(prompt, /"code_language": "pseudocode"/);
+});

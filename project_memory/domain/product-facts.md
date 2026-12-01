@@ -735,6 +735,10 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
+  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
