@@ -152,6 +152,26 @@ export async function refundHidingAllowance(db: Database, familyId: string, day:
     );
 }
 
+/**
+ * F34 (Codex on #598): a duplicate that claimed a slot and hid the item lost the insert race to
+ * the family's other report. If that winner hid only for the family, it takes over the hide for
+ * everyone and the slot stays used, so the hide is always backed by a counted report. Otherwise
+ * the winner already owns a hide and slot, and the loser gives its slot back. One atomic update.
+ */
+export async function settleLostDuplicate(
+  db: Database,
+  winnerId: string,
+  familyId: string,
+  day: string,
+) {
+  const adopted = await db
+    .update(itemReports)
+    .set({ hidesGlobally: true })
+    .where(and(eq(itemReports.id, winnerId), eq(itemReports.hidesGlobally, false)))
+    .returning({ id: itemReports.id });
+  if (adopted.length === 0) await refundHidingAllowance(db, familyId, day);
+}
+
 /** POST /items/:itemId/reports for a student (under /v1/student) or a parent (under /v1). */
 export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clock: Clock) {
   const app = new Hono<AppEnv>();
@@ -201,10 +221,10 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
       .onConflictDoNothing()
       .returning({ id: itemReports.id });
     if (!report) {
-      // Two taps at once: the other one recorded it, so this one gives its slot back (a repeat
-      // adds nothing, Codex on #598).
-      if (hides) await refundHidingAllowance(db, familyId, day);
+      // Two taps at once: the other one recorded it. A repeat adds nothing, but a hide this one
+      // made must stay backed by a counted report (Codex on #598).
       const [other] = await db.select({ id: itemReports.id }).from(itemReports).where(sameReport);
+      if (hides) await settleLostDuplicate(db, other!.id, familyId, day);
       return c.json({ reportId: other!.id, quarantined: await isQuarantined(db, itemId) }, 200);
     }
     return c.json({ reportId: report.id, quarantined: hides }, 201);

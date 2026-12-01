@@ -6,6 +6,7 @@ import {
   claimHidingAllowance,
   quarantinedItemIds,
   refundHidingAllowance,
+  settleLostDuplicate,
 } from './routes/quarantine';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 import { TEST_SUBJECT, testItems, testTopicTree } from './test/learning-fixtures';
@@ -34,6 +35,8 @@ const REPORTABLE = [
   'double-tap-item',
   'cap-item-later',
   'shared-item',
+  'race-item-a',
+  'race-item-b',
   ...Array.from({ length: 20 }, (_, i) => `cap-item-${i + 1}`),
   ...Array.from({ length: 25 }, (_, i) => `burst-item-${i + 1}`),
   ...Array.from({ length: 20 }, (_, i) => `fill-item-${i + 1}`),
@@ -205,5 +208,51 @@ describe('a duplicate that loses a race gives its allowance back (F34, Codex on 
     await refundHidingAllowance(t.db, familyId, day);
     await refundHidingAllowance(t.db, familyId, day);
     expect(await used()).toBe(0);
+  });
+});
+
+describe('a duplicate that hid the item takes over a family-only winner (F34, Codex on #598)', () => {
+  const setUp = async (nickname: string, itemId: string, winnerHides: boolean) => {
+    const kid = await t.familyStudent(nickname, [TEST_SUBJECT]);
+    const [{ familyId }] = (await t.db
+      .select({ familyId: students.familyId })
+      .from(students)
+      .where(eq(students.id, kid.studentId))) as [{ familyId: string }];
+    const day = t.clock.now().toISOString().slice(0, 10);
+    // The losing request claimed the family's 20th slot; the winner was recorded first.
+    await t.db.insert(reportAllowances).values({ familyId, day, used: 20 });
+    const [winner] = await t.db
+      .insert(itemReports)
+      .values({
+        itemId,
+        itemVersion: 1,
+        reason: 'wrong_answer',
+        reportedBy: 'student',
+        familyId,
+        hidesGlobally: winnerHides,
+      })
+      .returning({ id: itemReports.id });
+    const used = async () =>
+      (
+        await t.db.select().from(reportAllowances).where(eq(reportAllowances.familyId, familyId))
+      )[0]!.used;
+    const hides = async () =>
+      (await t.db.select().from(itemReports).where(eq(itemReports.id, winner!.id)))[0]!
+        .hidesGlobally;
+    return { familyId, day, winner: winner!.id, used, hides };
+  };
+
+  it('a winner that hid only for the family now owns the hide for everyone, and the slot stays used', async () => {
+    const s = await setUp('race_kid_a', 'race-item-a', false);
+    await settleLostDuplicate(t.db, s.winner, s.familyId, s.day);
+    expect(await s.hides()).toBe(true);
+    expect(await s.used()).toBe(20);
+  });
+
+  it('a winner that already hid for everyone keeps it, and the loser gives its slot back', async () => {
+    const s = await setUp('race_kid_b', 'race-item-b', true);
+    await settleLostDuplicate(t.db, s.winner, s.familyId, s.day);
+    expect(await s.hides()).toBe(true);
+    expect(await s.used()).toBe(19);
   });
 });
