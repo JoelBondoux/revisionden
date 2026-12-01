@@ -80,6 +80,15 @@ body {
   font-family: var(--font-family) !important;
 }
 
+/*
+ * J18 (W29, program tracing): code keeps its monospace font under the dyslexia-friendly font,
+ * because its indentation and columns carry meaning.
+ */
+:root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp),
+:root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp) * {
+  font-family: var(--font-mono) !important;
+}
+
 h1,
 h2,
 h3 {
@@ -116,6 +125,13 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
 }
 
 /*
