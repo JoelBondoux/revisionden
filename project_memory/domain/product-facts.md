@@ -105,6 +105,11 @@ Tags: #product #rules #limits #defaults
   training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
+  and data mining on OCR's copyright policy, website terms, H446 specification or robots.txt; but
+  no permission to republish specification text outside OCR centres ("All rights reserved";
+  centres' internal use only; publishers must ask). Until the owner decides, no new OCR quotes
+  beyond those in review. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
