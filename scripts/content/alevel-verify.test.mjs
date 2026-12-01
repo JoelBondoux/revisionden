@@ -411,3 +411,20 @@ test('the answer form is sent with every computed method, and the model answer i
   const [live] = liveAnswerChecks([plain]);
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
 });
+
+test('an indefinite integral can state the domain it is meant on, open at either end', () => {
+  const item = worked(
+    { method: 'integral', function: '1/x', domain: ['0', null] },
+    { expression: 'ln(x) + c' },
+  );
+  assert.equal(schemaOk(item), true);
+  assert.deepEqual(check(item), [
+    { id: 'w-1', kind: 'integral', function: '1/x', domain: ['0', null], answer: 'ln(x) + c' },
+  ]);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'integral', function: '1/x', domain: ['0'] }, { expression: 'ln(x) + c' }),
+    ),
+    false,
+  );
+});

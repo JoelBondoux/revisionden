@@ -22,7 +22,10 @@ from sympy import (
 )
 from sympy.calculus.util import function_range
 
-from app.calculus import answer_of, differentiate, read, same, value_at, variable_of, written_domain
+from app.calculus import (
+    answer_of, breaks_in, differentiate, piece_domain, read, restricted_parts, roots_in,
+    same, value_at, variable_of, written_domain,
+)
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -80,14 +83,15 @@ def _intervals(domain) -> list:
 def _turning_points(function: Expr, x: Symbol, stretch: Interval):
     """Where the function changes direction on the stretch: only these end a branch.
 
-    A stationary point of inflection (x = 0 for x^3) is not one: the gradient is zero there but
-    has the same sign on both sides, so the function is still one to one across it.
+    The candidates are every point where the gradient is zero (found completely, or an error:
+    ``calculus.roots_in``) and every point where it is not defined: a corner (|x - 1| at 1) or a
+    cusp. Between two neighbouring candidates the gradient is continuous and never zero, so it
+    keeps one sign there and a single value settles that sign: this is a proof, not a sample. A
+    candidate with the same sign on both sides (x = 0 for x^3) is not a change of direction.
     """
     gradient = differentiate(function, x)
-    flat = solveset(gradient, x, domain=stretch)
-    if flat != S.EmptySet and not flat.is_FiniteSet:
-        raise ValueError("the function turns endlessly often: declare a domain it is one to one on")
-    inside = sorted(point for point in flat if point not in (stretch.start, stretch.end))
+    candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    inside = sorted(point for point in candidates if point not in (stretch.start, stretch.end))
     marks = [stretch.start, *inside, stretch.end]
     turning = []
     for place, point in enumerate(inside, start=1):
@@ -214,14 +218,50 @@ def inverse(check: dict) -> str | None:
     fed = _in_image(function, x, branch)
     if not same(function.subs(x, answer.subs(x, fed)), fed):
         return f"{check['answer']} is not the inverse of {check['function']}"
-    # And g must land back on the branch: g(f(a)) = a for values a across it.
+    # And g must land back on the branch: g(f(a)) = a for values a across it. These samples can
+    # only refuse; the proof follows.
     back = _real_roots(answer)
     start = [read(check["domain_point"])] if "domain_point" in check else []
     for value in start + _samples(branch):
         if not same(back.subs(x, function.subs(x, value)), value):
             return (f"{check['answer']} is the wrong branch: "
                     f"f^-1(f({value})) is not {value}")
+    # The proof that g's values all lie on the branch. With f one to one on the branch and
+    # f(g(b)) = b on its image, g is then the inverse.
+    image = function_range(function, x, branch)
+    whole = written_domain(check["function"], x)
+    try:
+        if branch == whole:
+            # The branch is all of f's domain: g only has to be real on the image, since
+            # f(g(b)) = b in the reals already puts g(b) where f is defined.
+            lands = image.is_subset(_real_domain(answer_text(check), x, image))
+        else:
+            lands = function_range(back, x, image).is_subset(branch.closure)
+    except (NotImplementedError, ValueError, TypeError):
+        lands = None
+    if lands is False:
+        return f"{check['answer']} is the wrong branch: its values are not all on the branch"
+    if lands is not True:
+        raise ValueError("could not prove that the inverse's values all lie on the branch")
     return None
+
+
+def answer_text(check: dict) -> str:
+    """The answer as typed, past ``<subject> =`` when the check declares that subject."""
+    text = check["answer"]
+    return text.partition("=")[2] if check.get("subject") and "=" in text else text
+
+
+def _real_domain(text: str, x: Symbol, within):
+    """Where an answer is real, reading an odd root as the real root (defined for every real)."""
+    domain = within
+    for piece in restricted_parts(read(text, evaluate=False)):
+        if x not in piece.free_symbols:
+            continue
+        if piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1:
+            piece = piece.base if piece.exp > 0 else 1 / piece.base
+        domain = domain & piece_domain(piece, x, within)
+    return domain
 
 
 KINDS = {"compose": compose, "inverse": inverse}

@@ -257,6 +257,8 @@ def solutions_match(
         found = solve(equation.subs(x, real_x), real_x)
     else:
         found = solve(equation, x)
+    if real and any(s.is_real is None for s in found):
+        raise ValueError("could not tell whether every root is real")
     expected = [s for s in found if not (real and s.is_real is False)]
     given = [parse(s, euler=euler) for s in answers]
     # Compared as sets, by value: every solution is given and every given value is a solution.
