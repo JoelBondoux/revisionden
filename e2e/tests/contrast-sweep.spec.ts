@@ -110,6 +110,11 @@ const SCREENS: Screen[] = [
   { route: '/home', who: 'pupil', visit: '/home' },
   { route: '/map', who: 'pupil', visit: '/map' },
   { route: '/learn/subject/:subjectId', who: 'pupil', visit: '/learn/subject/gcse-maths' },
+  {
+    route: '/learn/subject/:subjectId/past-papers',
+    who: 'pupil',
+    visit: '/learn/subject/gcse-maths/past-papers',
+  },
   { route: '/cards', who: 'pupil', visit: '/cards' },
   { route: '/rewards', who: 'pupil', visit: '/rewards' },
   { route: '/league', who: 'pupil', visit: '/league' },
@@ -197,6 +202,16 @@ const OVERLAYS: Overlay[] = [
     open: async (page) => {
       await page.getByRole('button', { name: /^Your subject .* Change$/ }).click();
       await page.getByRole('region', { name: 'Pick a subject' }).waitFor();
+    },
+  },
+  {
+    // UX-1: the top bar's subject switcher.
+    name: 'Your subjects',
+    visit: '/home',
+    within: '.sheet',
+    open: async (page) => {
+      await page.getByRole('button', { name: /, change subject$/ }).click();
+      await page.getByRole('dialog', { name: 'Your subjects' }).waitFor();
     },
   },
   {

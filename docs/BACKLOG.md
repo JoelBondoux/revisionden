@@ -247,6 +247,7 @@ Spec: `docs/LEGAL.md` and `PRODUCT_RULES.md` (About page, policies and feedback)
 - [x] L7 Bug button on every screen (hidden in Test mode and timed papers, can be switched off), operator Confirm bug / Duplicate of…, Bug Hunter XP and caps, confirmed-bug count for the rewards track.
 - [x] L8 Friendly "Before you start" acceptance page: the terms and privacy notice as cards built from their plain-English bullets, full text behind "Show the details", links to the full text; acceptance and stored versions unchanged.
 - [x] L10 The About page content reflows at 320px with 200% text (version facts and support email wrap).
+- [ ] L17 About page "Content credits": the OGL v3.0 default attribution for quoted DfE subject content, with the licence linked, and the note that exam board specifications are referred to by section number only (decision 0013).
 - [ ] L14 Lead's triage token: scoped machine credential (`TRIAGE_TOKEN_HASH`) for confirm, duplicate and Not a bug at `/v1/triage`, audited as `triage-bot` with a reason; operator undo within 7 days; dev and staging first (owner ruling 2026-11-27).
 - [ ] L13 Bug button rest: operator Not a bug; 3 in 14 days rests the bug button for 7 days, the 3rd rest in 90 days removes it; server-enforced; parent and operator can switch it back on (owner request 2026-11-27).
 - [x] L9 The "We've updated" notice stops reappearing: "I've read the changes" stores the versions; closing hides it on the device for 24 hours (those versions only). It shows only the changes since the parent's accepted version, per policy.
@@ -279,6 +280,7 @@ Spec: `docs/GAME_FEEL.md`. Mockup 22.
 - [ ] X2 Board-style paper builder from verified items, matching structure and marks.
 - [ ] X3 Exam player: exam conditions or practice, countdown, per-question timing, review and finish, no feedback until the end.
 - [ ] X4 Results: marks, grade against latest boundaries, pacing chart (time vs target per question), rule-based pacing advice, per-question improvement notes, AI commentary for long answers (double-marked, labelled).
+- [x] X5a Past paper links (lead task "Q7", owner request 2026-11-27): a Past papers page per subject with each board's public past-paper finder, own board first. Self-marking (the rest of X5) still to do.
 - [ ] X5 Official past papers as links: guided self-marking with the board's mark scheme, or per-answer photo marking via Mark my homework; legal review first.
 - [ ] X6 Parent dashboard and study plan integration; "Full past papers" milestones.
 - Tests: timing per question with going back, extra time, time running out, pacing flags (1.5× slow, 0.5× rushed with marks lost), grade from boundaries, no feedback before the end, citations present for every duration and total.
