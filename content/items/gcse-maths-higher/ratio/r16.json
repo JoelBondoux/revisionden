@@ -1101,6 +1101,7 @@
     "topic": "gcse-maths-h-r16",
     "type": "flashcard",
     "difficulty": 2,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-r16-lp-growth-recall",
     "expected_seconds": 15,
     "front": "x_(n+1) = 2x_n and x_0 = 3. What is x_2?",

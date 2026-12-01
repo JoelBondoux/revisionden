@@ -4003,9 +4003,7 @@
             {
               "id": "gcse-maths-h-s4-lp-grouped"
             },
-            {
-              "id": "gcse-maths-h-s4-lp-spread"
-            },
+            { "id": "gcse-maths-h-s4-lp-spread", "tier": "higher" },
             {
               "id": "gcse-maths-h-s4-lp-choose"
             },

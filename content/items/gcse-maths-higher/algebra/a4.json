@@ -213,6 +213,7 @@
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 4,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a4-lp-expand",
     "expected_seconds": 150,
     "prompt": "Expand and simplify (x + 2)(x + 3)(x - 1). Use the Power key (^) for powers.",
