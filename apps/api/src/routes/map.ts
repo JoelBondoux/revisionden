@@ -18,6 +18,7 @@ import { flashcardStore } from '../learning/flashcard-store';
 import { lessonReadyItem, servableItem } from '../learning/items';
 import { getProgress } from '../learning/progress';
 import type { LearnDeps } from './learn';
+import { pickableFor } from '../learning/tier-filter';
 
 const noSubject = () =>
   new ApiError(404, 'no_subject', 'Choose a subject first: the student has none yet');
@@ -31,6 +32,8 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
 
   app.get('/map', async (c) => {
     const studentId = c.var.student.studentId;
+    // Tier filter (F30): a Higher-only topic never opens for a Foundation pupil.
+    const pickable = await pickableFor(db, studentId, ready);
     const enrolled = await db
       .select()
       .from(enrolments)
@@ -44,7 +47,7 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
         : await db
             .select({ subjectId: topics.subjectId, n: sql<number>`count(${items.id})::int` })
             .from(topics)
-            .innerJoin(items, and(eq(items.topicId, topics.id), ready))
+            .innerJoin(items, and(eq(items.topicId, topics.id), pickable))
             .where(
               inArray(
                 topics.subjectId,
@@ -98,7 +101,7 @@ export function studentMapRoutes({ db, clock, config, mathsEngine }: LearnDeps) 
         servableItems: sql<number>`count(${items.id})::int`,
       })
       .from(topics)
-      .leftJoin(items, and(eq(items.topicId, topics.id), ready))
+      .leftJoin(items, and(eq(items.topicId, topics.id), pickable))
       .where(eq(topics.subjectId, subjectId))
       .groupBy(topics.id);
     // An unknown subject (no topics and not one the student takes) is still "choose a subject".
