@@ -729,6 +729,9 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
+  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
+  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
