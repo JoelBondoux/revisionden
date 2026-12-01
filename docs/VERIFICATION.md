@@ -175,6 +175,15 @@ Two rules hold for every one of these methods:
   ln|2x + 1|/2 and -ln|cos x| for their functions. An indefinite integral must be defined
   wherever the function is: ln x + c is an integral of 1/x only for x > 0, so it is accepted only
   when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
+- **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
+  input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
+  domain or interval. Infinity and nan cannot be typed at all.
+- **What bounds the work.** Oversized input is refused from what is written, before anything is
+  expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
+  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  and its powers multiplied together stay within 50 and its size within 200 operations; a
+  definite integral of anything but a polynomial is refused above the 12th power (it would be
+  integrated by parts once per power); a numeric scan is always 3600 steps.
 - **Proved, not sampled.** A finite set of test values can show an answer is wrong; it never
   shows one is right. So: every root set is proved complete (algebra for polynomials, factor by
   factor; anything with sin, ln or e^x needs a bounded interval, and a numeric scan can only

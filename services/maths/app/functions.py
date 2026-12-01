@@ -17,15 +17,21 @@ Each check returns ``None`` when the answer is right, or the reason it is not. B
 """
 
 from sympy import (
-    Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root, sign,
+    count_ops, Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root,
+    sign,
     solveset,
 )
 from sympy.calculus.util import function_range
 
 from app.calculus import (
-    answer_of, breaks_in, differentiate, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
+    answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
     same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
+
+
+MAX_COMPOSED = 6
+MAX_COMPOSED_POWER = 50      # the reader's own limit on an exponent
+MAX_COMPOSED_SIZE = 200
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -35,11 +41,21 @@ def _composite(check: dict, x: Symbol) -> Expr:
         raise ValueError("composite must name the functions in order, for example fg")
     if str(x) in functions:
         raise ValueError("a function cannot have the same name as the variable")
+    if len(order) > MAX_COMPOSED:
+        raise ValueError(f"composite names at most {MAX_COMPOSED} functions")
     result: Expr = x
+    power = 1
     for name in reversed(order):
         if name not in functions:
             raise ValueError(f"{name} is not defined in functions")
-        result = read(functions[name]).subs(x, result)
+        function = read(functions[name])
+        # What bounds the work: functions put inside each other multiply their powers and their
+        # size. Both are refused from what is written, before anything is expanded or compared.
+        power *= highest_power(function)
+        result = function.subs(x, result)
+        if power > MAX_COMPOSED_POWER or count_ops(result) > MAX_COMPOSED_SIZE:
+            raise ValueError(f"the composite {order} is too large to check: powers above "
+                             f"{MAX_COMPOSED_POWER} or more than {MAX_COMPOSED_SIZE} operations")
     return result
 
 

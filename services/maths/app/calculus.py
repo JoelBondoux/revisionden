@@ -83,7 +83,11 @@ def read(text: str, evaluate: bool = True) -> Expr:
     The letter e is Euler's number, as A-Level writes it, and a decimal is the exact fraction it
     writes (2.675 is 2675/1000, never a binary float), so rounding half up is right.
     """
-    return _READ(text, evaluate)
+    value = _READ(text)
+    # Refused in every input of every method: a value that is not a number (1/0, 0/0).
+    if value.has(zoo, nan, oo, -oo):
+        raise ValueError(f"{text} is not a number: it divides by zero")
+    return value if evaluate else _READ(text, False)
 
 
 _READ = reader(euler=True, real=True)
@@ -343,6 +347,16 @@ def derivative_value(check: dict) -> Expr:
     return value_at(differentiate(function, x, _order(check)), x, point, "the derivative")
 
 
+MAX_INTEGRAL_POWER = 12
+
+
+def highest_power(expr: Expr) -> int:
+    """The largest whole-number power written anywhere in the expression (1 when there is none)."""
+    powers = [abs(int(part.exp)) for part in preorder_traversal(expr)
+              if part.is_Pow and part.exp.is_Integer]
+    return max(powers, default=1)
+
+
 def integral_value(check: dict) -> Expr:
     """The value of the definite integral from ``lower`` to ``upper``."""
     x = variable_of(check)
@@ -352,6 +366,11 @@ def integral_value(check: dict) -> Expr:
     if Interval(Min(lower, upper), Max(lower, upper)).is_subset(written_domain(check["function"], x)) is not True:
         raise ValueError(f"{check['function']} is not defined all the way from "
                          f"{check['lower']} to {check['upper']}")
+    # What bounds the work: integrating by parts once per power. High powers of x times sin, e^x
+    # and the like are refused before any integrating is tried.
+    if not function.is_polynomial(x) and highest_power(function) > MAX_INTEGRAL_POWER:
+        raise ValueError(f"{check['function']} is too large to integrate: powers above "
+                         f"{MAX_INTEGRAL_POWER} with a function that is not a polynomial")
     value = integrate(function, (x, lower, upper))
     if value.has(Integral):
         raise ValueError(f"could not integrate {check['function']}")

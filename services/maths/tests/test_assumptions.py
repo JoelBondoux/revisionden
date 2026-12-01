@@ -219,3 +219,65 @@ def test_a_composite_that_is_defined_nowhere_is_an_error_not_a_pass():
 ])
 def test_a_constant_part_that_is_not_real_is_never_dropped(kind, check):
     assert "not defined in the real numbers" in error(kind, **check)
+
+
+# --- a non-number in any input is refused everywhere (standing rule, 2026-12-01) ----------------
+
+Z = "1/0"
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("derivative", {"function": "x^2 + 1/0", "answer": "2x"}),
+    ("derivative", {"function": "x^2", "answer": "2x + 1/0"}),
+    ("derivative", {"function": "x^2", "at": Z, "answer": "1"}),
+    ("derivative", {"function": "x^2", "at": "1", "answer": Z}),
+    ("derivative", {"function": "x^2", "at": "0/0", "answer": "0"}),
+    ("integral", {"function": "x", "lower": Z, "upper": "1", "answer": "1"}),
+    ("integral", {"function": "x", "lower": "0", "upper": Z, "answer": "1"}),
+    ("integral", {"function": "2x", "answer": "x^2 + c", "domain": [Z, None]}),
+    ("integral", {"function": "2x", "answer": "x^2 + c + 0/0"}),
+    ("compose", {"functions": {"f": "x + 1", "g": Z}, "composite": "fg", "answer": "1"}),
+    ("compose", {"functions": {"f": "x + 1", "g": "x"}, "composite": "fg", "at": Z, "answer": "1"}),
+    ("inverse", {"function": "x^3", "answer": "x^(1/3)", "domain": [Z, "2"]}),
+    ("inverse", {"function": "x^3", "answer": "x^(1/3)", "domain_point": Z}),
+    ("inverse", {"function": "x^3", "at": Z, "answer": "1"}),
+    ("partial_fractions", {"expression": "1/((x - 1)(x + 2)) + 1/0", "answer": "1/(x - 1)"}),
+    ("derivative_roots", {"function": "x^2", "solutions": [Z]}),
+    ("derivative_roots", {"function": "x^2", "solutions": ["0"], "interval": [Z, "1"]}),
+    ("tangent", {"function": "x^2", "at": Z, "answer": "2x - 1"}),
+    ("implicit_derivative", {"equation": "x^2 + y^2 = 25", "point": [Z, "4"], "answer": "1"}),
+    ("implicit_derivative", {"equation": "x^2 + y^2 = 25 + 1/0", "answer": "-x/y"}),
+    ("parametric_derivative", {"x": "t^2", "y": "t^3", "at": Z, "answer": "0"}),
+    ("parametric_derivative", {"x": "t^2 + 1/0", "y": "t^3", "answer": "3t/2"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_input(kind, check):
+    assert "not a number" in error(kind, **check)
+
+
+def test_infinity_and_nan_cannot_be_typed_at_all():
+    assert "Unknown name" in error("derivative", function="x^2", at="oo", answer="1")
+    assert "Unknown name" in error("derivative", function="x^2", at="nan", answer="1")
+
+
+# --- what bounds the work? (standing rule, 2026-12-01) ------------------------------------------
+
+def test_oversized_input_is_refused_before_any_work_is_done():
+    import time
+    start = time.monotonic()
+    assert "longer than" in error("derivative", function=" + ".join(["x^2"] * 60), answer="1")
+    assert "Exponents larger" in error("derivative", function="(x + 1)^999", answer="1")
+    assert "order must be" in error("derivative", function="x^2", order=11, answer="0")
+    # Functions put inside each other multiply their powers: refused from the powers alone.
+    assert "too large" in error("compose", functions={"f": "x^9 + 1"}, composite="fff",
+                                answer="x")
+    assert "too large" in error("compose", functions={"f": "x^2 + x + 1/x"},
+                                composite="ffffff", answer="x")
+    assert "at most" in error("compose", functions={"f": "x + 1"}, composite="fffffff",
+                              answer="x + 7")
+    # An integral by parts fifty times over is not attempted.
+    assert "too large" in error("integral", function="x^50*sin(x)", lower="0", upper="1",
+                                answer="1")
+    assert time.monotonic() - start < 5
+    assert ok("compose", functions={"f": "x^3", "g": "x^2 + 1"}, composite="fg",
+              answer="(x^2 + 1)^3")
+    assert ok("integral", function="x^2*sin(x)", lower="0", upper="pi", answer="pi^2 - 4")
