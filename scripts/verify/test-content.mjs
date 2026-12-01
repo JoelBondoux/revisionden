@@ -1,5 +1,6 @@
 // Builders for synthetic test content. Fixture text is generic and made up for tests; it is not
 // RevisionDen educational content.
+import { TWO_RUN_PASS } from './record.mjs';
 
 export function quoted(overrides = {}) {
   return {
@@ -50,7 +51,11 @@ export function verifiedRecord({ version = 1 } = {}) {
       check('grounded-writing', 'writer-model'),
       check('quote-check', 'revisionden-quote-check'),
       check('blind-answer', 'second-provider-model'),
-      check('adversarial-review', 'review-model'),
+      // A two-run review pass (docs/VERIFICATION.md); a single-run pass cannot be verified.
+      {
+        ...check('adversarial-review', 'review-model'),
+        notes: `${TWO_RUN_PASS} | run 1 (r1): no problems found | run 2 (r2): no problems found`,
+      },
       check('schema', 'revisionden-content-validate'),
       check('human-approval', 'subject-specialist'),
     ],
