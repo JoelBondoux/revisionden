@@ -803,6 +803,10 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   The technical changelog stays on GitHub.
 - Links to every policy in `docs/LEGAL.md`, the open-source licences used by the app (generated
   at build) and "Report a bug" / "Send an idea".
+- **Content credits** (decision 0013, L17): "Contains public sector information licensed under the
+  Open Government Licence v3.0.", word for word, with the licence linked (new tab), for the quoted
+  DfE subject content; and "Exam board specifications are referred to by section number only.
+  Their text is not copied."
 
 ### Policies
 
