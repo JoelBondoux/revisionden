@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-s3-lp-histogram",
     "expected_seconds": 35,
     "prompt": "A class 10 < t ≤ 20 has a frequency of 30. Work out its frequency density (frequency density = frequency ÷ class width).",
-    "answer": {
-      "value": "3"
-    },
-    "verify": {
-      "expression": "30 / 10"
-    },
+    "answer": { "value": "3" },
+    "verify": { "expression": "30 / 10" },
     "marks": 1,
     "explanation": "The class width is 20 - 10 = 10. Frequency density = 30 ÷ 10 = 3.",
     "hint": "Find the class width first.",
@@ -20,16 +16,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -43,14 +48,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:28Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -83,6 +80,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:07Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -95,12 +100,8 @@
     "learning_point": "gcse-maths-h-s3-lp-histogram",
     "expected_seconds": 40,
     "prompt": "On a histogram, the bar for 20 < t ≤ 50 has a frequency density of 1.2. Work out the frequency of this class (frequency density = frequency ÷ class width).",
-    "answer": {
-      "value": "36"
-    },
-    "verify": {
-      "expression": "1.2 * 30"
-    },
+    "answer": { "value": "36" },
+    "verify": { "expression": "1.2 * 30" },
     "marks": 1,
     "explanation": "The class width is 50 - 20 = 30. Frequency = frequency density × width = 1.2 × 30 = 36.",
     "hint": "Rearrange the formula to find the frequency.",
@@ -108,16 +109,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -131,14 +141,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:28Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -171,6 +173,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:09Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -183,12 +193,8 @@
     "learning_point": "gcse-maths-h-s3-lp-histogram",
     "expected_seconds": 40,
     "prompt": "On a histogram, a bar is 5 units wide and has a frequency density of 4.4. Work out the frequency it represents (frequency density = frequency ÷ class width).",
-    "answer": {
-      "value": "22"
-    },
-    "verify": {
-      "expression": "4.4 * 5"
-    },
+    "answer": { "value": "22" },
+    "verify": { "expression": "4.4 * 5" },
     "marks": 1,
     "explanation": "Frequency = frequency density × class width = 4.4 × 5 = 22.",
     "hint": "Multiply the height by the width.",
@@ -196,16 +202,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -219,14 +234,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:28Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -259,6 +266,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:12Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -271,12 +286,8 @@
     "learning_point": "gcse-maths-h-s3-lp-cumulative",
     "expected_seconds": 40,
     "prompt": "A table shows cumulative frequencies: up to 10 is 6, up to 20 is 19, up to 30 is 34, up to 40 is 40. How many values are more than 20 and at most 30?",
-    "answer": {
-      "value": "15"
-    },
-    "verify": {
-      "expression": "34 - 19"
-    },
+    "answer": { "value": "15" },
+    "verify": { "expression": "34 - 19" },
     "marks": 1,
     "explanation": "The cumulative frequency goes from 19 to 34, so 34 - 19 = 15 values are in that class.",
     "hint": "Subtract the cumulative frequencies at each end of the class.",
@@ -284,16 +295,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -307,14 +327,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:28Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -347,6 +359,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:14Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -359,12 +379,8 @@
     "learning_point": "gcse-maths-h-s3-lp-cumulative",
     "expected_seconds": 40,
     "prompt": "A table shows cumulative frequencies: up to 10 is 6, up to 20 is 19, up to 30 is 34, up to 40 is 40. How many values are more than 30?",
-    "answer": {
-      "value": "6"
-    },
-    "verify": {
-      "expression": "40 - 34"
-    },
+    "answer": { "value": "6" },
+    "verify": { "expression": "40 - 34" },
     "marks": 1,
     "explanation": "All 40 values are at most 40, and 34 are at most 30, so 40 - 34 = 6 are more than 30.",
     "hint": "Subtract from the total.",
@@ -372,16 +388,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -395,14 +420,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:28Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -435,6 +452,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:17Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -447,12 +472,8 @@
     "learning_point": "gcse-maths-h-s3-lp-cumulative",
     "expected_seconds": 40,
     "prompt": "A cumulative frequency graph shows the marks of 80 students. It passes through the point (35, 40), meaning 40 students scored 35 or less. Estimate the median mark.",
-    "answer": {
-      "value": "35"
-    },
-    "verify": {
-      "expression": "35"
-    },
+    "answer": { "value": "35" },
+    "verify": { "expression": "35" },
     "marks": 1,
     "explanation": "The median is the middle value. With 80 students, read the graph at a cumulative frequency of 80 ÷ 2 = 40, which gives 35 marks.",
     "hint": "Read the graph halfway up the total frequency.",
@@ -460,16 +481,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -489,14 +519,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:29Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -529,6 +551,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:20Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -541,13 +571,8 @@
     "learning_point": "gcse-maths-h-s3-lp-cumulative",
     "expected_seconds": 40,
     "prompt": "From a cumulative frequency graph, the lower quartile is 14 minutes and the upper quartile is 31 minutes. Work out the interquartile range.",
-    "answer": {
-      "value": "17",
-      "unit": "minutes"
-    },
-    "verify": {
-      "expression": "31 - 14"
-    },
+    "answer": { "value": "17", "unit": "minutes" },
+    "verify": { "expression": "31 - 14" },
     "marks": 1,
     "explanation": "Interquartile range = upper quartile - lower quartile = 31 - 14 = 17 minutes.",
     "hint": "Subtract the lower quartile from the upper quartile.",
@@ -555,28 +580,46 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
-        "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
-        "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 S3",
+        "supports": ["question"]
       },
       {
-        "source_type": "specification",
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
+        "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      },
+      {
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S4 (page 20; PDF page 32)",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
         "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -596,14 +639,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:29Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b); citation 2: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -636,6 +671,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:22Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -649,9 +692,7 @@
     "expected_seconds": 30,
     "prompt": "Which diagram is best for continuous data grouped into classes of different widths?",
     "options": ["A pictogram", "A bar chart with gaps", "A histogram", "A pie chart"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "A histogram uses frequency density, so classes of different widths are shown fairly by the area of each bar.",
     "hint": "Which diagram copes with unequal class widths?",
@@ -659,16 +700,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -682,14 +732,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:09:46Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -714,6 +756,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:10:09Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -733,16 +783,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -756,14 +815,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:29Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -788,6 +839,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:26Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -807,16 +866,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -830,14 +898,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:29Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -862,6 +922,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:28Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -881,16 +949,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -910,14 +987,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:31:29Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -942,6 +1011,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:32:31Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -955,9 +1032,7 @@
     "expected_seconds": 30,
     "prompt": "Which graph is used to estimate the median and quartiles of grouped continuous data?",
     "options": ["A bar chart", "A cumulative frequency graph", "A pie chart", "A pictogram"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "A cumulative frequency graph shows running totals, so the median and quartiles can be read off at a quarter, half and three quarters of the total.",
     "hint": "Which graph shows running totals?",
@@ -965,16 +1040,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -994,14 +1078,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:09:47Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -1026,6 +1102,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:10:12Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -1044,9 +1128,7 @@
       "The frequency of the class",
       "The mean of the class"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "Area = width × height = class width × (frequency ÷ class width) = frequency.",
     "hint": "Multiply the width by the height.",
@@ -1054,16 +1136,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 6. Statistics, content reference S3 (page 20; PDF page 32)",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
         "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1077,14 +1168,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec S3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:09:48Z",
-          "notes": "citation 1: found on page 32 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -1109,6 +1192,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:10:14Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

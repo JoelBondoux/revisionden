@@ -561,6 +561,17 @@ test('the audit report lists every piece of content with its sources and status'
   assert.ok(report.some((r) => r.kind === 'topic-tree'));
 });
 
+test('the audit report does not count a location citation as a missing quote (decision 0019)', () => {
+  const located = {
+    ...numericItem,
+    citations: [pearsonLocation(), quotedCitation()],
+  };
+  const report = auditReport(content({ items: [at('items/a.json', located)] }));
+  const row = report.find((r) => r.id === numericItem.id);
+  assert.equal(row.needs_sourcing, false);
+  assert.equal(row.quoted, 1);
+});
+
 test('copies of documents and raster images in the content folder are refused', async () => {
   const root = mkdtempSync(join(tmpdir(), 'content-'));
   mkdirSync(join(root, 'items'));

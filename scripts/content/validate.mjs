@@ -476,7 +476,8 @@ export function auditReport(content, { filter, detail = false } = {}) {
       version: verification.version,
       citations: citations.length,
       quoted,
-      needs_sourcing: quoted < citations.length,
+      // A location citation never has a quote (decision 0019), so it is never missing one.
+      needs_sourcing: quoted < citations.filter((c) => !isLocation(c)).length,
       needs_human_approval: extra.needs_human_approval === true,
       sources: citations.map((c) => `${c.publisher} ${c.document_ref} ${c.location}`),
       ...(detail && {
