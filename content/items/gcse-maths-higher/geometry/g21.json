@@ -847,7 +847,7 @@
     "id": "gcse-maths-h-g21-0109",
     "topic": "gcse-maths-h-g21",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-g21-lp-use-exact",
     "expected_seconds": 30,
     "prompt": "Work out the exact value of 4 sin 90° - 2 cos 0°.",
