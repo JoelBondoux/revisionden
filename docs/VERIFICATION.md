@@ -95,7 +95,7 @@ item's review passes, the tool stores the SHA-256 of each relied-on statement in
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm verify:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until a verification decision; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled.
 
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:

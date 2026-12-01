@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g6-0101",
+    "relies_on": ["gcse-maths-result-isosceles-base-angles"],
     "topic": "gcse-maths-h-g6",
     "type": "numeric",
     "difficulty": 2,
@@ -100,6 +101,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0102",
+    "relies_on": ["gcse-maths-result-isosceles-base-angles"],
     "topic": "gcse-maths-h-g6",
     "type": "numeric",
     "difficulty": 2,
@@ -199,6 +201,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0103",
+    "relies_on": ["gcse-maths-result-isosceles-base-angles"],
     "topic": "gcse-maths-h-g6",
     "type": "numeric",
     "difficulty": 3,
@@ -697,6 +700,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0108",
+    "relies_on": ["gcse-maths-result-isosceles-base-angles"],
     "topic": "gcse-maths-h-g6",
     "type": "worked_maths",
     "difficulty": 4,
@@ -792,6 +796,7 @@
   },
   {
     "id": "gcse-maths-h-g6-0109",
+    "relies_on": ["gcse-maths-result-isosceles-base-angles"],
     "topic": "gcse-maths-h-g6",
     "type": "flashcard",
     "difficulty": 1,

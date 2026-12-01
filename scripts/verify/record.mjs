@@ -26,6 +26,13 @@ export function* entriesOf(content, { only } = {}) {
       yield { kind, file, data, citations: citationsOf(kind, data) };
     }
   }
+  // Shared standard results (S4): each result in a results file is its own entry.
+  for (const { file, data } of content.standardResults ?? []) {
+    for (const result of data.results ?? []) {
+      if (only && result.id !== only) continue;
+      yield { kind: 'standardResults', file, data: result, citations: result.citations ?? [] };
+    }
+  }
 }
 
 /** Timestamp in the record format (seconds, UTC). */

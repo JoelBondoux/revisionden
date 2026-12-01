@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanText, isTwoRunReviewPass, TWO_RUN_PASS, withCheck } from './record.mjs';
+import { cleanText, entriesOf, isTwoRunReviewPass, TWO_RUN_PASS, withCheck } from './record.mjs';
 
 const draft = { id: 'x', verification: { status: 'draft', version: 1, checks: [] } };
 
@@ -58,4 +58,33 @@ test('a single-run pass, a failed or unstable review, or another check is not a 
     false,
   );
   assert.equal(isTwoRunReviewPass(undefined), false);
+});
+
+test('entriesOf lists each standard result with its own citations (S4)', () => {
+  const cite = { source_type: 'dfe_subject_content', quote: 'q' };
+  const content = {
+    items: [{ file: 'items/a.json', data: { id: 'i1', citations: [] } }],
+    standardResults: [
+      {
+        file: 'standard-results/gcse-maths.json',
+        data: {
+          subject: 'gcse-maths',
+          results: [
+            { id: 'gcse-maths-result-a', citations: [cite] },
+            { id: 'gcse-maths-result-b' },
+          ],
+        },
+      },
+    ],
+  };
+  const got = [...entriesOf(content)].map((e) => [e.kind, e.file, e.data.id, e.citations.length]);
+  assert.deepEqual(got, [
+    ['items', 'items/a.json', 'i1', 0],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-a', 1],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-b', 0],
+  ]);
+  assert.deepEqual(
+    [...entriesOf(content, { only: 'gcse-maths-result-b' })].map((e) => e.data.id),
+    ['gcse-maths-result-b'],
+  );
 });
