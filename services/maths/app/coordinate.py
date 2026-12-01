@@ -46,7 +46,7 @@ from sympy import (
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
-from app.calculus import read, real_here
+from app.calculus import read, real_here, written_domain
 from app.equivalence import is_zero
 
 X, Y = Symbol("x"), Symbol("y")
@@ -413,6 +413,9 @@ def _plain(image) -> bool:
 def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     """(axis name, the values the parametrisation reaches on it), or None for the whole curve."""
     domain = _parameter_domain(check)
+    # Traced only where both parametric equations are defined as written.
+    for text in (check["x"], check["y"]):
+        domain = written_domain(text, t, domain)
     if degree(curve, Y) == 1:
         axis, reach = "x", read(check["x"])
     elif degree(curve, X) == 1:
@@ -420,7 +423,9 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     else:
         # Not a graph. Each point comes from one parameter value only when the curve is traced
         # once, and then an unrestricted parameter reaches all of it (bar a few single points).
-        if "parameter_range" in check or traced != 1:
+        missing = S.Reals - domain
+        if "parameter_range" in check or traced != 1 or not (
+                missing.is_empty or missing.is_FiniteSet):
             raise ValueError("the engine cannot decide whether this traces the whole curve")
         return None
     image = function_range(reach, t, domain)

@@ -553,3 +553,20 @@ def test_a_coordinate_is_accepted_only_when_every_part_of_it_is_real():
         assert error("circle", centre=[0, bad], radius=3,
                      answer="x^2 + y^2 = 9").startswith("could not check"), bad
     assert ok("line", through=["sqrt(4)", "ln(e)"], gradient=2, answer="y = 2x - 3")
+
+
+def test_a_parametrisation_is_traced_only_where_it_is_written_to_be_defined():
+    # sqrt(t)*sqrt(t) reads as t, but is only defined for t >= 0: the curve y = x^2 is traced
+    # for x >= 0 only, and the engine asks for that.
+    half = {"x": "sqrt(t)*sqrt(t)", "y": "t^2", "answer": "y = x^2"}
+    assert "only part" in error("cartesian", **half)
+    assert ok("cartesian", **half, x_range=[[0, None]])
+    assert ok("cartesian", x="t^2/t", y="t^2", answer="y = x^2")      # one missing point only
+    assert "only part" in error("cartesian", x="t + ln(t) - ln(t)", y="2t", answer="y = 2x")
+
+
+def test_a_closed_curve_is_whole_only_if_its_written_form_is_defined_for_every_parameter():
+    circle_ = {"y": "3sin(t)", "answer": "x^2 + y^2 = 9"}
+    assert ok("cartesian", x="3cos(t)", **circle_)
+    assert "cannot decide" in error("cartesian", x="3cos(t) + sqrt(t) - sqrt(t)", **circle_)
+    assert "cannot decide" in error("cartesian", x="3cos(t) + ln(t) - ln(t)", **circle_)
