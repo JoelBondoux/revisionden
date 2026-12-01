@@ -201,9 +201,21 @@ export const UnmarkedAttemptResponseSchema = z.object({
 });
 export type UnmarkedAttemptResponse = z.infer<typeof UnmarkedAttemptResponseSchema>;
 
-/** What answering a question returns: marked, or unmarked (F12). */
+/**
+ * A line of typed working the maths engine could not read (F27), for example a stray symbol. It
+ * is not a wrong answer: nothing is recorded, and the student is asked to retype `line` (0-based).
+ */
+export const UnreadableAttemptResponseSchema = z.object({
+  unreadable: z.literal(true),
+  itemId: IdSchema,
+  line: z.number().int().min(0),
+});
+export type UnreadableAttemptResponse = z.infer<typeof UnreadableAttemptResponseSchema>;
+
+/** What answering a question returns: marked, unmarked (F12) or unreadable (F27). */
 export const LearnAttemptResultSchema = z.union([
   UnmarkedAttemptResponseSchema,
+  UnreadableAttemptResponseSchema,
   LearnAttemptResponseSchema,
 ]);
 export type LearnAttemptResult = z.infer<typeof LearnAttemptResultSchema>;
