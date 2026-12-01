@@ -523,6 +523,14 @@ Tags: #product #rules #limits #defaults
   measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
   formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
+- What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
+  lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
+  one-topic lesson serves the first N, and `selectNextItems` takes each topic's pool in that order,
+  so a pupil is served a topic's easiest items first); the starting test (per topic, the item
+  closest to difficulty 3, `pickStartingTest`); and mistakes (a similar question closest in
+  difficulty, and after a second miss a step down to a lower difficulty on the same topic). It does
+  not feed mastery or XP. The 2026-12-01 re-pitch (most items to 1 or 2) therefore changes what
+  pupils see first in a lesson, not their scores.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
