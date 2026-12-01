@@ -6,3 +6,4 @@
 ### Fixed
 
 - S6 (maths engine, A-Level methods): every method now reads decimals as exact fractions through one reader, so a value ending in 5 rounds half up (2.675 to 2 decimal places is 2.68); and every method works only where the function itself is defined, so a stationary point, value, tangent or definite integral outside the function's domain is refused instead of passing.
+- S6 (maths engine, `inverse`): a stationary point of inflection no longer splits a function into branches (x^3 is one to one everywhere), and an inverse expression is compared on the branch and its image, so x^2 is accepted as the inverse of sqrt(x) and the real cube root as the inverse of x^3.
