@@ -81,6 +81,18 @@ FUNCTIONS = {
     "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
+# Reciprocal trigonometric functions (S7, for A-Level Maths). They are not functions of their own
+# here: the text is rewritten to the reciprocal before it is read, so sec(x) and 1/cos(x) are the
+# same thing to every check, evaluated or as written, and the division is there to be seen.
+RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
+MAX_REWRITTEN = 2000
+
+
+def is_name(word: str, extra=()) -> bool:
+    """True when a run of letters is a name the reader knows (a function, pi, or sec, cosec, cot),
+    or one of the ``extra`` names an opt-in mode adds for this reading (complex mode: ``arg``).
+    The one rule for this: anything that splits or checks runs of letters asks here."""
+    return word in FUNCTIONS or word in RECIPROCALS or word in extra
 
 
 def _names() -> dict:
@@ -89,7 +101,7 @@ def _names() -> dict:
     return names
 
 
-def _check_text(text: str, words=FUNCTIONS) -> None:
+def _check_text(text: str, extra=()) -> None:
     if not text.strip():
         raise ValueError("Expression is empty")
     if len(text) > MAX_LENGTH:
@@ -99,8 +111,43 @@ def _check_text(text: str, words=FUNCTIONS) -> None:
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
     for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in words:
+        if len(word) > 1 and not is_name(word, extra):
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
+
+
+def _reciprocals(text: str) -> str:
+    """Rewrite ``sec(...)``, ``cosec(...)`` and ``cot(...)`` as the reciprocals they are."""
+    out, index = "", 0
+    while index < len(text):
+        word = re.match(r"[a-zA-Z]+", text[index:])
+        if not word:
+            out += text[index]
+            index += 1
+            continue
+        name, after = word.group(0), index + len(word.group(0))
+        if name not in RECIPROCALS:
+            out += name
+            index = after
+            continue
+        opening = after + len(text[after:]) - len(text[after:].lstrip())
+        if opening >= len(text) or text[opening] != "(":
+            raise ValueError(f"Write {name} with brackets: {name}(x)")
+        depth, closing = 0, opening
+        while closing < len(text):
+            depth += {"(": 1, ")": -1}.get(text[closing], 0)
+            if depth == 0:
+                break
+            closing += 1
+        if depth != 0:
+            raise ValueError(f"Unmatched bracket after {name} in {text!r}")
+        inside = _reciprocals(text[opening + 1:closing])
+        if not inside.strip():
+            raise ValueError(f"{name}() needs something inside its brackets")
+        out += RECIPROCALS[name].format(inside)
+        if len(out) > MAX_REWRITTEN:
+            raise ValueError("Expression is too long once sec, cosec and cot are written out")
+        index = closing + 1
+    return out
 
 
 def _bars(text: str) -> str:
@@ -169,9 +216,10 @@ def parse(
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
-    text = normalise(text)
-    _check_text(text, {**FUNCTIONS, **(names or {})})
-    text = _bars(text)
+    typed = normalise(text)
+    _check_text(typed, names or ())
+    # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
+    text = _reciprocals(_bars(typed))
     names = {**_names(), **(functions or {}), **(names or {})}
     try:
         unevaluated = parse_expr(
@@ -182,7 +230,7 @@ def parse(
             evaluate=False,
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
-            raise ValueError(f"Could not read expression: {text!r}")
+            raise ValueError(f"Could not read expression: {typed!r}")
         _check_powers(unevaluated)
         if not evaluate:
             return unevaluated
@@ -196,7 +244,7 @@ def parse(
     except ValueError:
         raise
     except Exception as err:  # SymPy raises many error types for malformed input
-        raise ValueError(f"Could not read expression: {text!r}") from err
+        raise ValueError(f"Could not read expression: {typed!r}") from err
 
 
 def _sympy_core() -> dict:
