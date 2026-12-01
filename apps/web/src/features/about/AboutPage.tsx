@@ -8,6 +8,8 @@ import { buildInfo, type BuildInfo } from './buildInfo';
 import { parseWhatsNew } from './whatsNew';
 import './about.css';
 
+const OGL_URL = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
+
 interface AboutPageProps {
   info?: BuildInfo;
   changelog?: string;
@@ -93,6 +95,21 @@ export function AboutPage({ info = buildInfo, changelog = changelogText }: About
             <LinkTile to="/legal" icon={<ShieldIcon />} title="All policies" />
           </li>
         </ul>
+      </Card>
+
+      <Card title="Content credits">
+        {/* Decision 0013: the OGL v3.0 default attribution, word for word, for quoted DfE text. */}
+        <p>
+          Contains public sector information licensed under the{' '}
+          <TextLink href={OGL_URL} newTab>
+            Open Government Licence v3.0
+          </TextLink>
+          .
+        </p>
+        <p className="secondary-text">
+          Exam board specifications are referred to by section number only. Their text is not
+          copied.
+        </p>
       </Card>
 
       <Card title="Open-source licences">
