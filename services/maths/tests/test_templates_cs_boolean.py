@@ -181,3 +181,98 @@ def test_an_item_that_uses_the_symbols_lists_the_notation_as_a_fact():
         text = item["prompt"] + " ".join(item.get("options", []))
         if re.search(r"[∧∨¬⊕]", text):
             assert any("∧ means AND" in f["statement"] for f in item.get("facts", [])), item["id"]
+
+
+# Lead ruling 2026-12-01: the reviewer is shown each item's engine record word for word, so the
+# record must state exactly what the template's recheck establishes, and each statement is tied to
+# the check that backs it: break the item the way the statement rules out and the recheck fails.
+ONLY_ONE = {"define-a-problem", "simplify-expression", "karnaugh-map-three-letters",
+            "karnaugh-map-four-letters", "de-morgan"}
+ESTABLISHED = {
+    "define-a-problem": "the marked option, and no other option, is 1 for exactly the inputs the "
+                        "sentence describes.",
+    "simplify-expression": "the marked option, and no other option, has the same truth table as "
+                           "the given expression.",
+    "karnaugh-map-three-letters": "the marked option, and no other option, is 1 in exactly the "
+                                  "cells of the map that hold 1.",
+    "karnaugh-map-four-letters": "the marked option, and no other option, is 1 in exactly the "
+                                 "cells of the map that hold 1.",
+    "de-morgan": "the marked option, and no other option, has the same truth table as the given "
+                 "expression.",
+    "name-the-rule": "the two expressions have the same truth table, and the step from one to the "
+                     "other has the shape of the marked rule.",
+    "truth-table": "each bit of the answer is the expression's value on that row, with the rows "
+                   "in the stated order.",
+    "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
+    "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
+}
+
+
+def _engine_check(item):
+    [check] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+    return check
+
+
+@pytest.mark.parametrize("template", BOOLEAN, ids=lambda t: t.id)
+def test_each_engine_record_says_exactly_what_its_recheck_established(template):
+    for item in generate(template, 7, NOW):
+        notes = _engine_check(item)["notes"]
+        assert notes.endswith("The recheck established that " + ESTABLISHED[_slug(template)])
+        assert "CS engine" in notes and "second method" in notes
+
+
+def _recheck(template, seed, change):
+    from app.templates.core import cross_check, draw_params
+    params = draw_params(template, seed)
+    item = change(make_item(template, seed, NOW))
+    return cross_check(template, params, item)
+
+
+@pytest.mark.parametrize("template", [t for t in BOOLEAN if _slug(t) in ONLY_ONE],
+                         ids=lambda t: t.id)
+def test_no_other_option_is_backed_by_the_recheck(template):
+    def equivalent_wrong_option(item):
+        item = dict(item)
+        right = item["options"][item["answer"]["option"]]
+        wrong = next(i for i in range(len(item["options"])) if i != item["answer"]["option"])
+        item["options"] = list(item["options"])
+        item["options"][wrong] = f"¬¬({right})"
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, equivalent_wrong_option), seed
+
+
+@pytest.mark.parametrize("template", [t for t in BOOLEAN if t.type == "multiple_choice"],
+                         ids=lambda t: t.id)
+def test_the_marked_option_is_backed_by_the_recheck(template):
+    def other_option(item):
+        item = dict(item)
+        item["answer"] = {"option": (item["answer"]["option"] + 1) % len(item["options"])}
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, other_option), seed
+
+
+def test_name_the_rule_needs_the_same_truth_table():
+    template = next(t for t in BOOLEAN if _slug(t) == "name-the-rule")
+
+    def not_equivalent(item):
+        item = dict(item)
+        item["prompt"] = re.sub(r" into (.+)\?$", lambda m: f" into ¬({m.group(1)})?",
+                                item["prompt"])
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, not_equivalent), seed
+
+
+@pytest.mark.parametrize("template", [t for t in BOOLEAN if t.type == "short_answer"],
+                         ids=lambda t: t.id)
+def test_a_short_answer_is_backed_by_the_recheck(template):
+    def wrong(item):
+        item = dict(item)
+        first = item["answer"]["accepted"][0]
+        item["answer"] = {"accepted": [first[:-1] + ("1" if first[-1] == "0" else "0")]
+                          if first[-1] in "01" else [str(int(first) + 1)]}
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, wrong), seed

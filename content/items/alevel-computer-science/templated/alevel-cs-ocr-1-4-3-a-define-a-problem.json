@@ -44,50 +44,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:25Z",
+          "at": "2026-12-01T06:05:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:27Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:30Z",
-          "notes": "factual_error (hint): The hint says to identify 'which letters must be 1, which must be 0'. In the given statement, no input is required to be 0. Carrying out the hint literally on this question would incorrectly suggest some variables need to be 0, which is not part of the condition being translated.; unsupported_claim (explanation): The explanation claims '(B ∧ A) ∨ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.' Only the correctness of the marked answer was engine-checked. The additional claim about every other option being true for a different set of inputs is not supported by the quoted sources, declared facts, or the engine check.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -137,50 +121,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:25Z",
+          "at": "2026-12-01T06:05:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:48Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:50Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that \"each other option is 1 for a different set of inputs.\" While the marked answer itself has been engine-checked, this broader claim about all the distractors' truth sets has not been supported by a quoted source or declared fact, and the explanation has not been separately checked.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -230,50 +198,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:26Z",
+          "at": "2026-12-01T06:05:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:52Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:54Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that each other option is 1 for a different set of inputs. While the marked answer has been engine-checked, this additional claim about all distractors is a new factual claim and is not supported by the quoted sources or a declared checked fact.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -328,50 +280,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:26Z",
+          "at": "2026-12-01T06:05:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:56Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:58Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that \"each other option is 1 for a different set of inputs.\" Although this is true, it is a new factual claim about all distractors that is neither covered by the declared fact nor by the engine check, which only checked the answer. No quoted source is provided for that claim.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -421,50 +357,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:27Z",
+          "at": "2026-12-01T06:05:55Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:48:59Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:01Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that 'A ∧ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.' Only the correctness of the marked answer was checked by the engine. The statement about each other option being 1 for a different set of inputs is an additional factual claim not supported by a quoted source or a declared fact.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -514,50 +434,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:27Z",
+          "at": "2026-12-01T06:05:55Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:03Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:04Z",
-          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }
@@ -607,50 +511,34 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-4-3-a-define-a-problem", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-a-define-a-problem v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-a-define-a-problem (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 for exactly the inputs the sentence describes."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:28Z",
+          "at": "2026-12-01T06:05:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:05Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:07Z",
-          "notes": "unsupported_claim (explanation): The statement \"¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs\" makes factual claims about the truth sets of all four expressions. Only the marked answer itself was checked by the engine, and no quoted source supports these additional claims.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
         }
       ]
     }

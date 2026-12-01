@@ -185,6 +185,11 @@ preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
   Karnaugh map rows and columns in the order 00, 01, 11, 10; when a D type flip-flop changes.
 - Citations: the leaf's location citation plus the DfE subject content line "Boolean algebra"
   (`alevel_cs_sources.BOOLEAN_ALGEBRA`).
+- Engine record (version 2, lead ruling 2026-12-01): each template's `maths-engine` check notes
+  end "The recheck established that …" with exactly what its recheck proves (`ESTABLISHED`), for
+  example that the marked option, and no other, has the truth table the question describes. The
+  reviewer is shown these notes word for word, and a test breaks each item the way the statement
+  rules out and expects the recheck to fail.
 - `core.make_item` now copies `options`; the preview shows them with the right one in bold.
 - A Karnaugh map question asks for the simplest sum of products (a factored form can have fewer
   letters). Every item that uses OCR's symbols lists what they mean as a fact (decision 0009).

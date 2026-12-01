@@ -344,6 +344,8 @@ def _check_kmap(letters):
             return ["the map does not have one cell for every input"]
         target = [want[_bits(r)] for r in product((0, 1), repeat=len(letters))]
         errors = _only_right_option(item, target, letters)
+        if errors:  # the shortest-form check below only applies to the right option
+            return errors
         right = item["options"][item["answer"]["option"]]
         # simplest: no single literal can be dropped and still match the map
         for shorter in _mutations(right):
@@ -686,10 +688,39 @@ FLIP_FLOP = _fact(
 
 # ---- the templates ----
 
-ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the "
-               "answer, and the template's recheck read the question text back and checked it by "
-               "a second method (its own evaluator built on Python's ast module, the shapes of the "
-               "two expressions, or binary arithmetic); the two agreed.")
+_AST = "its own evaluator built on Python's ast module, not the CS engine"
+
+
+def _note(method: str, established: str) -> str:
+    """The engine record the reviewer sees word for word (lead ruling, 2026-12-01): what the
+    recheck established, and nothing more. Each statement is tied to its check by a test."""
+    return ("Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, "
+            f"and the template's recheck read the question text back and checked it by a second "
+            f"method, {method}; the two agreed. The recheck established that {established}")
+
+
+ESTABLISHED = {
+    "define-a-problem": "the marked option, and no other option, is 1 for exactly the inputs the "
+                        "sentence describes.",
+    "simplify-expression": "the marked option, and no other option, has the same truth table as "
+                           "the given expression.",
+    "karnaugh-map-three-letters": "the marked option, and no other option, is 1 in exactly the "
+                                  "cells of the map that hold 1.",
+    "karnaugh-map-four-letters": "the marked option, and no other option, is 1 in exactly the "
+                                 "cells of the map that hold 1.",
+    "de-morgan": "the marked option, and no other option, has the same truth table as the given "
+                 "expression.",
+    "name-the-rule": "the two expressions have the same truth table, and the step from one to the "
+                     "other has the shape of the marked rule.",
+    "truth-table": "each bit of the answer is the expression's value on that row, with the rows "
+                   "in the stated order.",
+    "full-adder": "the answer is that output of the three input bits, by binary arithmetic.",
+    "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
+}
+METHOD = {slug: _AST for slug in ESTABLISHED}
+METHOD["name-the-rule"] = f"{_AST}, and the shapes of the two expressions"
+METHOD["full-adder"] = "binary arithmetic"
+METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"
 
 
 def _with_facts(write, facts):
@@ -705,11 +736,12 @@ def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=90,
        facts=(), kind="multiple_choice"):
     topic = f"alevel-cs-ocr-1-4-3-{letter}"
     return Template(
-        id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
+        id=f"{topic}-{slug}", version=2, topic=topic, learning_point=f"{topic}-lp-{slug}",
         type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
         source_ref=f"OCR H446 specification 1.4.3({letter})", citations=(sources.ocr_location(topic), dict(sources.BOOLEAN_ALGEBRA)),
         params=tuple(params), rules=tuple(rules), write=_with_facts(write, facts),
-        recheck=recheck, engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
+        recheck=recheck, engine_tool="revisionden-cs-engine",
+        engine_note=_note(METHOD[slug], ESTABLISHED[slug]))
 
 
 _POS = IntParam("pos", 0, 3)

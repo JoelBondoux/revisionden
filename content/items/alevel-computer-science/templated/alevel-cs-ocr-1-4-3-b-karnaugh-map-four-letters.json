@@ -55,52 +55,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 1
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:28Z",
+          "at": "2026-12-01T06:05:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:10Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:12Z",
-          "notes": "unsupported_claim (explanation): The claim 'no sum of products with fewer letters is' is not supported by the quoted sources or declared facts, and it was not among the parts checked by the CS engine. It is a substantive minimality claim about the expression that needs support.; relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -161,52 +145,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 2
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:29Z",
+          "at": "2026-12-01T06:05:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:14Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:16Z",
-          "notes": "unsupported_claim (explanation): The claim 'no sum of products with fewer letters is' is not supported by the quoted sources or declared facts, and was not among the things the CS engine checked. It asserts a proof of minimality beyond the checked correctness of the marked option.; relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -267,52 +235,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 3
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:29Z",
+          "at": "2026-12-01T06:05:57Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:20Z",
-          "notes": "model answered \"0\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:23Z",
-          "notes": "wrong_answer (answer): The marked answer is option 2, but option 1 is the simplest sum-of-products for the given Karnaugh map. Grouping the 1s gives (¬A ∧ B) from the full row AB=01, (¬C ∧ D) from the full column CD=01, and (¬B ∧ ¬D) from the wraparound 2×2 block using rows AB=00 and 10 with columns CD=00 and 10. Every 1 in the map is covered by these three implicants, so option 2 is correct.; factual_error (explanation): The explanation says '(¬A ∧ B) ∨ (¬C ∧ D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is'. Checking the map shows this expression does match the 1-cells, but the claim about the marked option is false because the marked option is not that expression. The explanation therefore does not support the marked answer.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -373,52 +325,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 4
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:30Z",
+          "at": "2026-12-01T06:05:57Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:25Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:28Z",
-          "notes": "unsupported_claim (explanation): The claim 'no sum of products with fewer letters is' is not backed by the quoted sources or the engine check. The engine checked only the answer, not this minimality claim, and no source text provided states or proves it for this specific map.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -479,52 +415,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 5
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:30Z",
+          "at": "2026-12-01T06:05:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:30Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:32Z",
-          "notes": "unsupported_claim (explanation): The claim \"no sum of products with fewer letters is\" is not backed by the quoted sources or declared facts, and was not among the parts checked by the CS engine. It is an additional minimality claim that needs support.; relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -580,52 +500,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 6
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:30Z",
+          "at": "2026-12-01T06:05:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:34Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:41Z",
-          "notes": "wrong_answer (answer): Option 2 is not the simplest sum of products. The 1s occupy all cells with D=0 except the row AB=01, so the map simplifies to A ∨ ¬B, which is option 1. Option 2, (A ∧ ¬D) ∨ (¬B ∧ ¬D), is equivalent to ¬D ∧ (A ∨ ¬B) and is more restrictive than the map because it forces D=0 in all 1-cells; however the marked map already has only D=0 columns, so the larger groups allow D to be eliminated, giving A ∨ ¬B.; second_correct_option (option 0): Option 0, ¬D ∨ (¬B ∧ ¬D), simplifies by absorption to just ¬D, so it is not correct for this map. This matters because the current explanation compares options but does not justify simplification; however the real issue is that option 1, not option 2, matches the simplest SOP.; factual_error (explanation): The claim '(A ∧ ¬D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1' is false as a statement about simplest sum of products from the K-map. Grouping the four 1s in rows AB=11 and 10 across columns CD=00 and 10 gives A, and grouping the four 1s in rows AB=00 and 10 across columns CD=00 and 10 gives ¬B. So the simplified expression is A ∨ ¬B, not the stated expression.; factual_error (explanation): The claim 'no sum of products with fewer letters is' is false. A ∨ ¬B has fewer literals than (A ∧ ¬D) ∨ (¬B ∧ ¬D) and matches the map.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
@@ -686,52 +590,36 @@
     ],
     "template": {
       "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters",
-      "version": 1,
+      "version": 2,
       "seed": 7
     },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v1",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T04:32:04Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:32:31Z",
+          "at": "2026-12-01T06:05:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:43Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:46Z",
-          "notes": "unsupported_claim (explanation): The claim \"no sum of products with fewer letters is\" is not backed by the quoted sources or the engine check. The engine checked only the answer, not minimality by total number of letters, and no source text provided supports this specific claim.; unsupported_claim (explanation): The claim \"each other option gives a different map\" is not backed by the quoted sources or the engine check. The engine checked the correct answer only; this statement about all distractors is an additional factual claim without quoted support.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
         }
       ]
     }
