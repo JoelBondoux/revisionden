@@ -307,3 +307,51 @@ for (const scheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+/*
+ * J19 (W29 sweep, lead): the header XP count read 3.52:1 in Garden Grow dark once a question made
+ * the page taller than the screen: the look's page glow moves with the page's height and landed
+ * behind "0 XP". The count sits on a solid chip now, so no page art can show behind it.
+ */
+for (const scheme of ['light', 'dark'] as const) {
+  test(`the XP count reads on a page taller than the screen, in every look, ${scheme} mode`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'phone', 'The look checks run on the phone');
+    test.setTimeout(180_000);
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await stubLesson(page, true, 1);
+    await page.route('**/v1/student/rewards/effect-styles', (route) =>
+      route.fulfill({ json: { unlocked: ALL_STYLES } }),
+    );
+    await page.goto('/learn/topic/demo-topic');
+    await expect(page.locator('.lesson__xp')).toBeVisible();
+    await page.addStyleTag({
+      content: '* { animation: none !important; transition: none !important; }',
+    });
+    const failures: string[] = [];
+    for (const extra of [40, 400]) {
+      // A long question: the page grows, and the look's glow and texture move with it.
+      await page.evaluate((px) => {
+        (document.querySelector('.lesson') as HTMLElement).style.paddingBottom = `${px}px`;
+      }, extra);
+      for (const style of ALL_STYLES) {
+        await page.evaluate((s) => (document.documentElement.dataset.effectStyle = s), style);
+        // Scrolled a little (the page art stays put while the header moves over it), up to as
+        // far as the page goes, while the XP count is still on screen.
+        for (const top of [0, 33, 100]) {
+          const shown = await page.evaluate((y) => {
+            window.scrollTo({ top: y, behavior: 'instant' });
+            return document.querySelector('.lesson__xp')!.getBoundingClientRect().top >= 0;
+          }, top);
+          if (!shown) continue;
+          await settle(page);
+          for (const f of await paintedTextFailures(page, { only: '.lesson__xp' }))
+            failures.push(`${style} +${extra}px @ ${top}: ${f}`);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+}
