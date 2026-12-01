@@ -173,8 +173,9 @@ each, for 2.2.1 (a) to (d) (OCR reference pseudocode: loops, selection, MOD and 
 recursion, a parameter that hides a global, byRef and byVal, functions) and 1.2.4 (c) (Little Man
 Computer).
 
-- The program follows the question after a blank line, one statement per line (blocks indented
-  by four spaces). The CS engine runs it (`app/cs/pseudocode.py`, `app/cs/lmc.py`) for the answer.
+- The program is in the item's `code` field (with `code_language`, `pseudocode` or `lmc`), shown
+  under a one-line question; one statement per line, blocks indented by four spaces. The CS engine
+  runs it (`app/cs/pseudocode.py`, `app/cs/lmc.py`) for the answer.
 - Each `recheck` first checks the question is exactly the one its parameters draw, then reads the
   program back from the question and works it out with its own few lines of Python (closed forms,
   ranges, digit lists; never the interpreter), and checks every value the explanation states and
@@ -189,8 +190,8 @@ Computer).
 - Every item declares how the language behaves in `facts` (decision 0009) and needs individual
   approval. 2.2.1 items quote the DfE line "fundamentals of programming"; no DfE line covers
   Little Man Computer, so 1.2.4 (c) items cite by location only.
-- Display: a program needs its line breaks shown; until the web app renders newlines in a
-  question (asked of the lead, 2026-12-01), this strand stays draft.
+- Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
+  dev.
 
 ## Later
 

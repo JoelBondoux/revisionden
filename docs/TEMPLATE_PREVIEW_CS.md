@@ -873,24 +873,12 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 
 ### 1. What does this program print?
 
-total = 0
-for i = 4 to 8
-total = total + i * 5
-next i
-print(total)
-
 - **Answer:** 150
 - **Explanation:** total takes the values 20, 45, 75, 110, 150, so the program prints 150.
 - **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-total = 0
-for i = 3 to 6
-total = total + i * 2
-next i
-print(total)
 
 - **Answer:** 36
 - **Explanation:** total takes the values 6, 14, 24, 36, so the program prints 36.
@@ -899,24 +887,12 @@ print(total)
 
 ### 3. What does this program print?
 
-total = 0
-for i = 1 to 5
-total = total + i * 5
-next i
-print(total)
-
 - **Answer:** 75
 - **Explanation:** total takes the values 5, 15, 30, 50, 75, so the program prints 75.
 - **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-total = 0
-for i = 2 to 6
-total = total + i * 3
-next i
-print(total)
 
 - **Answer:** 60
 - **Explanation:** total takes the values 6, 15, 27, 42, 60, so the program prints 60.
@@ -925,12 +901,6 @@ print(total)
 
 ### 5. What does this program print?
 
-total = 0
-for i = 2 to 6
-total = total + i * 2
-next i
-print(total)
-
 - **Answer:** 40
 - **Explanation:** total takes the values 4, 10, 18, 28, 40, so the program prints 40.
 - **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
@@ -938,24 +908,12 @@ print(total)
 
 ### 6. What does this program print?
 
-total = 0
-for i = 1 to 3
-total = total + i * 3
-next i
-print(total)
-
 - **Answer:** 18
 - **Explanation:** total takes the values 3, 9, 18, so the program prints 18.
 - **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-total = 0
-for i = 1 to 5
-total = total + i * 4
-next i
-print(total)
 
 - **Answer:** 60
 - **Explanation:** total takes the values 4, 12, 24, 40, 60, so the program prints 60.
@@ -966,28 +924,12 @@ print(total)
 
 ### 1. What does this program print?
 
-x = 5
-count = 0
-while x < 157
-x = x * 2
-count = count + 1
-endwhile
-print(count)
-
 - **Answer:** 5
 - **Explanation:** x takes the values 5, 10, 20, 40, 80, 160, so the loop runs 5 times and the program prints 5.
 - **Hint:** Check the condition before every pass, and stop as soon as it is false.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-x = 4
-count = 0
-while x < 30
-x = x * 2
-count = count + 1
-endwhile
-print(count)
 
 - **Answer:** 3
 - **Explanation:** x takes the values 4, 8, 16, 32, so the loop runs 3 times and the program prints 3.
@@ -996,28 +938,12 @@ print(count)
 
 ### 3. What does this program print?
 
-x = 4
-count = 0
-while x < 61
-x = x * 2
-count = count + 1
-endwhile
-print(count)
-
 - **Answer:** 4
 - **Explanation:** x takes the values 4, 8, 16, 32, 64, so the loop runs 4 times and the program prints 4.
 - **Hint:** Check the condition before every pass, and stop as soon as it is false.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-x = 6
-count = 0
-while x < 46
-x = x * 2
-count = count + 1
-endwhile
-print(count)
 
 - **Answer:** 3
 - **Explanation:** x takes the values 6, 12, 24, 48, so the loop runs 3 times and the program prints 3.
@@ -1026,14 +952,6 @@ print(count)
 
 ### 5. What does this program print?
 
-x = 5
-count = 0
-while x < 79
-x = x * 2
-count = count + 1
-endwhile
-print(count)
-
 - **Answer:** 4
 - **Explanation:** x takes the values 5, 10, 20, 40, 80, so the loop runs 4 times and the program prints 4.
 - **Hint:** Check the condition before every pass, and stop as soon as it is false.
@@ -1041,28 +959,12 @@ print(count)
 
 ### 6. What does this program print?
 
-x = 3
-count = 0
-while x < 23
-x = x * 2
-count = count + 1
-endwhile
-print(count)
-
 - **Answer:** 3
 - **Explanation:** x takes the values 3, 6, 12, 24, so the loop runs 3 times and the program prints 3.
 - **Hint:** Check the condition before every pass, and stop as soon as it is false.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-x = 7
-count = 0
-while x < 111
-x = x * 2
-count = count + 1
-endwhile
-print(count)
 
 - **Answer:** 4
 - **Explanation:** x takes the values 7, 14, 28, 56, 112, so the loop runs 4 times and the program prints 4.
@@ -1073,30 +975,12 @@ print(count)
 
 ### 1. What does this program print? Give the word without quotation marks.
 
-score = 59
-if score >= 68 then
-print("high")
-elseif score >= 56 then
-print("middle")
-else
-print("low")
-endif
-
 - **Answer:** middle
 - **Explanation:** 59 is less than 68 but 59 >= 56, so the program prints middle.
 - **Hint:** Test the conditions from the top and stop at the first one that is true.
 - Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print? Give the word without quotation marks.
-
-score = 49
-if score >= 66 then
-print("high")
-elseif score >= 47 then
-print("middle")
-else
-print("low")
-endif
 
 - **Answer:** middle
 - **Explanation:** 49 is less than 66 but 49 >= 47, so the program prints middle.
@@ -1105,30 +989,12 @@ endif
 
 ### 3. What does this program print? Give the word without quotation marks.
 
-score = 33
-if score >= 63 then
-print("high")
-elseif score >= 42 then
-print("middle")
-else
-print("low")
-endif
-
 - **Answer:** low
 - **Explanation:** 33 is less than 42, so the program prints low.
 - **Hint:** Test the conditions from the top and stop at the first one that is true.
 - Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print? Give the word without quotation marks.
-
-score = 86
-if score >= 83 then
-print("high")
-elseif score >= 60 then
-print("middle")
-else
-print("low")
-endif
 
 - **Answer:** high
 - **Explanation:** 86 >= 83, so the program prints high.
@@ -1137,15 +1003,6 @@ endif
 
 ### 5. What does this program print? Give the word without quotation marks.
 
-score = 40
-if score >= 65 then
-print("high")
-elseif score >= 49 then
-print("middle")
-else
-print("low")
-endif
-
 - **Answer:** low
 - **Explanation:** 40 is less than 49, so the program prints low.
 - **Hint:** Test the conditions from the top and stop at the first one that is true.
@@ -1153,30 +1010,12 @@ endif
 
 ### 6. What does this program print? Give the word without quotation marks.
 
-score = 51
-if score >= 68 then
-print("high")
-elseif score >= 49 then
-print("middle")
-else
-print("low")
-endif
-
 - **Answer:** middle
 - **Explanation:** 51 is less than 68 but 51 >= 49, so the program prints middle.
 - **Hint:** Test the conditions from the top and stop at the first one that is true.
 - Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print? Give the word without quotation marks.
-
-score = 36
-if score >= 68 then
-print("high")
-elseif score >= 45 then
-print("middle")
-else
-print("low")
-endif
 
 - **Answer:** low
 - **Explanation:** 36 is less than 45, so the program prints low.
@@ -1187,28 +1026,12 @@ endif
 
 ### 1. What does this program print?
 
-count = 0
-for i = 3 to 8
-for j = i to 8
-count = count + 1
-next j
-next i
-print(count)
-
 - **Answer:** 21
 - **Explanation:** For i = 3 to 8 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
 - **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-count = 0
-for i = 1 to 4
-for j = i to 4
-count = count + 1
-next j
-next i
-print(count)
 
 - **Answer:** 10
 - **Explanation:** For i = 1 to 4 the inner loop runs this many times: 4, 3, 2, 1; so the program prints 10.
@@ -1217,28 +1040,12 @@ print(count)
 
 ### 3. What does this program print?
 
-count = 0
-for i = 2 to 4
-for j = i to 4
-count = count + 1
-next j
-next i
-print(count)
-
 - **Answer:** 6
 - **Explanation:** For i = 2 to 4 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
 - **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-count = 0
-for i = 2 to 7
-for j = i to 7
-count = count + 1
-next j
-next i
-print(count)
 
 - **Answer:** 21
 - **Explanation:** For i = 2 to 7 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
@@ -1247,14 +1054,6 @@ print(count)
 
 ### 5. What does this program print?
 
-count = 0
-for i = 2 to 6
-for j = i to 6
-count = count + 1
-next j
-next i
-print(count)
-
 - **Answer:** 15
 - **Explanation:** For i = 2 to 6 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
 - **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
@@ -1262,28 +1061,12 @@ print(count)
 
 ### 6. What does this program print?
 
-count = 0
-for i = 3 to 7
-for j = i to 7
-count = count + 1
-next j
-next i
-print(count)
-
 - **Answer:** 15
 - **Explanation:** For i = 3 to 7 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
 - **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-count = 0
-for i = 3 to 5
-for j = i to 5
-count = count + 1
-next j
-next i
-print(count)
 
 - **Answer:** 6
 - **Explanation:** For i = 3 to 5 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
@@ -1294,24 +1077,12 @@ print(count)
 
 ### 1. What does this program print?
 
-n = 42
-do
-n = n - 5
-until n < 2
-print(n)
-
 - **Answer:** -3
 - **Explanation:** n takes the values 37, 32, 27, 22, 17, 12, 7, 2, -3, so the program prints -3.
 - **Hint:** Run the body first, then check the condition; keep going until it is true.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-n = 24
-do
-n = n - 7
-until n < 3
-print(n)
 
 - **Answer:** -4
 - **Explanation:** n takes the values 17, 10, 3, -4, so the program prints -4.
@@ -1320,24 +1091,12 @@ print(n)
 
 ### 3. What does this program print?
 
-n = 47
-do
-n = n - 8
-until n < 7
-print(n)
-
 - **Answer:** -1
 - **Explanation:** n takes the values 39, 31, 23, 15, 7, -1, so the program prints -1.
 - **Hint:** Run the body first, then check the condition; keep going until it is true.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-n = 26
-do
-n = n - 5
-until n < 6
-print(n)
 
 - **Answer:** 1
 - **Explanation:** n takes the values 21, 16, 11, 6, 1, so the program prints 1.
@@ -1346,12 +1105,6 @@ print(n)
 
 ### 5. What does this program print?
 
-n = 54
-do
-n = n - 7
-until n < 3
-print(n)
-
 - **Answer:** -2
 - **Explanation:** n takes the values 47, 40, 33, 26, 19, 12, 5, -2, so the program prints -2.
 - **Hint:** Run the body first, then check the condition; keep going until it is true.
@@ -1359,24 +1112,12 @@ print(n)
 
 ### 6. What does this program print?
 
-n = 52
-do
-n = n - 6
-until n < 6
-print(n)
-
 - **Answer:** 4
 - **Explanation:** n takes the values 46, 40, 34, 28, 22, 16, 10, 4, so the program prints 4.
 - **Hint:** Run the body first, then check the condition; keep going until it is true.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-n = 57
-do
-n = n - 9
-until n < 5
-print(n)
 
 - **Answer:** 3
 - **Explanation:** n takes the values 48, 39, 30, 21, 12, 3, so the program prints 3.
@@ -1387,14 +1128,6 @@ print(n)
 
 ### 1. What does this program print?
 
-n = 6153
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
-
 - **Answer:** 15
 - **Explanation:** total takes the values 3, 8, 9, 15, so the program prints 15.
 - **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
@@ -1402,28 +1135,12 @@ print(total)
 
 ### 2. What does this program print?
 
-n = 1315
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
-
-- **Answer:** 10
-- **Explanation:** total takes the values 5, 6, 9, 10, so the program prints 10.
+- **Answer:** 16
+- **Explanation:** total takes the values 4, 13, 16, so the program prints 16.
 - **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
 - Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 3. What does this program print?
-
-n = 2333
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
 
 - **Answer:** 11
 - **Explanation:** total takes the values 3, 6, 9, 11, so the program prints 11.
@@ -1432,28 +1149,12 @@ print(total)
 
 ### 4. What does this program print?
 
-n = 2864
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
-
 - **Answer:** 20
 - **Explanation:** total takes the values 4, 10, 18, 20, so the program prints 20.
 - **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
 - Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 5. What does this program print?
-
-n = 9865
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
 
 - **Answer:** 28
 - **Explanation:** total takes the values 5, 11, 19, 28, so the program prints 28.
@@ -1462,28 +1163,12 @@ print(total)
 
 ### 6. What does this program print?
 
-n = 566
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
-
 - **Answer:** 17
 - **Explanation:** total takes the values 6, 12, 17, so the program prints 17.
 - **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
 - Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-n = 5847
-total = 0
-while n > 0
-total = total + n MOD 10
-n = n DIV 10
-endwhile
-print(total)
 
 - **Answer:** 24
 - **Explanation:** total takes the values 7, 11, 19, 24, so the program prints 24.
@@ -1494,40 +1179,12 @@ print(total)
 
 ### 1. Array positions are numbered from 0. What does this program print?
 
-array nums[5]
-nums[0] = 3
-nums[1] = 30
-nums[2] = 10
-nums[3] = 5
-nums[4] = 1
-biggest = nums[0]
-for i = 1 to 4
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
-
 - **Answer:** 30
 - **Explanation:** After each pass, biggest is 30, 30, 30, 30, so the program prints 30.
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. Array positions are numbered from 0. What does this program print?
-
-array nums[5]
-nums[0] = 31
-nums[1] = 30
-nums[2] = 38
-nums[3] = 20
-nums[4] = 35
-biggest = nums[0]
-for i = 1 to 4
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
 
 - **Answer:** 38
 - **Explanation:** After each pass, biggest is 31, 38, 38, 38, so the program prints 38.
@@ -1536,39 +1193,12 @@ print(biggest)
 
 ### 3. Array positions are numbered from 0. What does this program print?
 
-array nums[5]
-nums[0] = 16
-nums[1] = 38
-nums[2] = 1
-nums[3] = 15
-nums[4] = 18
-biggest = nums[0]
-for i = 1 to 4
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
-
 - **Answer:** 38
 - **Explanation:** After each pass, biggest is 38, 38, 38, 38, so the program prints 38.
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. Array positions are numbered from 0. What does this program print?
-
-array nums[4]
-nums[0] = 25
-nums[1] = 18
-nums[2] = 32
-nums[3] = 29
-biggest = nums[0]
-for i = 1 to 3
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
 
 - **Answer:** 32
 - **Explanation:** After each pass, biggest is 25, 32, 32, so the program prints 32.
@@ -1577,20 +1207,6 @@ print(biggest)
 
 ### 5. Array positions are numbered from 0. What does this program print?
 
-array nums[5]
-nums[0] = 21
-nums[1] = 1
-nums[2] = 36
-nums[3] = 14
-nums[4] = 17
-biggest = nums[0]
-for i = 1 to 4
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
-
 - **Answer:** 36
 - **Explanation:** After each pass, biggest is 21, 36, 36, 36, so the program prints 36.
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
@@ -1598,39 +1214,12 @@ print(biggest)
 
 ### 6. Array positions are numbered from 0. What does this program print?
 
-array nums[5]
-nums[0] = 10
-nums[1] = 31
-nums[2] = 19
-nums[3] = 33
-nums[4] = 20
-biggest = nums[0]
-for i = 1 to 4
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
-
 - **Answer:** 33
 - **Explanation:** After each pass, biggest is 31, 31, 33, 33, so the program prints 33.
 - **Hint:** Keep track of biggest as i goes through the positions after the first.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. Array positions are numbered from 0. What does this program print?
-
-array nums[4]
-nums[0] = 27
-nums[1] = 27
-nums[2] = 38
-nums[3] = 17
-biggest = nums[0]
-for i = 1 to 3
-if nums[i] > biggest then
-biggest = nums[i]
-endif
-next i
-print(biggest)
 
 - **Answer:** 38
 - **Explanation:** After each pass, biggest is 27, 38, 38, so the program prints 38.
@@ -1641,30 +1230,12 @@ print(biggest)
 
 ### 1. What does this program print?
 
-function f(n)
-if n <= 1 then
-return 5
-else
-return n * 3 + f(n - 1)
-endif
-endfunction
-print(f(4))
-
 - **Answer:** 32
 - **Explanation:** f(1) to f(4) are 5, 11, 20, 32, so the program prints 32.
 - **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
 - Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-function f(n)
-if n <= 1 then
-return 3
-else
-return n * 3 + f(n - 1)
-endif
-endfunction
-print(f(5))
 
 - **Answer:** 45
 - **Explanation:** f(1) to f(5) are 3, 9, 18, 30, 45, so the program prints 45.
@@ -1673,30 +1244,12 @@ print(f(5))
 
 ### 3. What does this program print?
 
-function f(n)
-if n <= 1 then
-return 4
-else
-return n * 2 + f(n - 1)
-endif
-endfunction
-print(f(4))
-
 - **Answer:** 22
 - **Explanation:** f(1) to f(4) are 4, 8, 14, 22, so the program prints 22.
 - **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
 - Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-function f(n)
-if n <= 1 then
-return 2
-else
-return n * 2 + f(n - 1)
-endif
-endfunction
-print(f(5))
 
 - **Answer:** 30
 - **Explanation:** f(1) to f(5) are 2, 6, 12, 20, 30, so the program prints 30.
@@ -1705,15 +1258,6 @@ print(f(5))
 
 ### 5. What does this program print?
 
-function f(n)
-if n <= 1 then
-return 4
-else
-return n * 2 + f(n - 1)
-endif
-endfunction
-print(f(5))
-
 - **Answer:** 32
 - **Explanation:** f(1) to f(5) are 4, 8, 14, 22, 32, so the program prints 32.
 - **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
@@ -1721,30 +1265,12 @@ print(f(5))
 
 ### 6. What does this program print?
 
-function f(n)
-if n <= 1 then
-return 4
-else
-return n * 3 + f(n - 1)
-endif
-endfunction
-print(f(3))
-
 - **Answer:** 19
 - **Explanation:** f(1) to f(3) are 4, 10, 19, so the program prints 19.
 - **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
 - Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-function f(n)
-if n <= 1 then
-return 4
-else
-return n * 3 + f(n - 1)
-endif
-endfunction
-print(f(5))
 
 - **Answer:** 46
 - **Explanation:** f(1) to f(5) are 4, 10, 19, 31, 46, so the program prints 46.
@@ -1755,28 +1281,12 @@ print(f(5))
 
 ### 1. What does this program print? Give the numbers in order, separated by commas.
 
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 4)
-endif
-endprocedure
-countdown(20)
-
 - **Answer:** 20, 16, 12, 8, 4
 - **Explanation:** The calls print 20, 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print? Give the numbers in order, separated by commas.
-
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 4)
-endif
-endprocedure
-countdown(17)
 
 - **Answer:** 17, 13, 9, 5, 1
 - **Explanation:** The calls print 17, 13, 9, 5, 1; the next call has n = -3, which is not more than 0, so it stops.
@@ -1785,28 +1295,12 @@ countdown(17)
 
 ### 3. What does this program print? Give the numbers in order, separated by commas.
 
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 3)
-endif
-endprocedure
-countdown(15)
-
 - **Answer:** 15, 12, 9, 6, 3
 - **Explanation:** The calls print 15, 12, 9, 6, 3; the next call has n = 0, which is not more than 0, so it stops.
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print? Give the numbers in order, separated by commas.
-
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 4)
-endif
-endprocedure
-countdown(15)
 
 - **Answer:** 15, 11, 7, 3
 - **Explanation:** The calls print 15, 11, 7, 3; the next call has n = -1, which is not more than 0, so it stops.
@@ -1815,14 +1309,6 @@ countdown(15)
 
 ### 5. What does this program print? Give the numbers in order, separated by commas.
 
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 4)
-endif
-endprocedure
-countdown(18)
-
 - **Answer:** 18, 14, 10, 6, 2
 - **Explanation:** The calls print 18, 14, 10, 6, 2; the next call has n = -2, which is not more than 0, so it stops.
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
@@ -1830,28 +1316,12 @@ countdown(18)
 
 ### 6. What does this program print? Give the numbers in order, separated by commas.
 
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 3)
-endif
-endprocedure
-countdown(11)
-
 - **Answer:** 11, 8, 5, 2
 - **Explanation:** The calls print 11, 8, 5, 2; the next call has n = -1, which is not more than 0, so it stops.
 - **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
 - Seed 10, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-10`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print? Give the numbers in order, separated by commas.
-
-procedure countdown(n)
-if n > 0 then
-print(n)
-countdown(n - 4)
-endif
-endprocedure
-countdown(16)
 
 - **Answer:** 16, 12, 8, 4
 - **Explanation:** The calls print 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
@@ -1862,28 +1332,12 @@ countdown(16)
 
 ### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
 
-global count = 3
-procedure bump(count)
-count = count + 10
-print(count)
-endprocedure
-bump(4)
-print(count)
-
 - **Answer:** 14, 3
 - **Explanation:** Inside bump the parameter count is 4 + 10 = 14; the global count stays 3, so the program prints 14, then 3.
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
-
-global count = 3
-procedure bump(count)
-count = count + 9
-print(count)
-endprocedure
-bump(6)
-print(count)
 
 - **Answer:** 15, 3
 - **Explanation:** Inside bump the parameter count is 6 + 9 = 15; the global count stays 3, so the program prints 15, then 3.
@@ -1892,28 +1346,12 @@ print(count)
 
 ### 3. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
 
-global count = 9
-procedure bump(count)
-count = count + 7
-print(count)
-endprocedure
-bump(6)
-print(count)
-
 - **Answer:** 13, 9
 - **Explanation:** Inside bump the parameter count is 6 + 7 = 13; the global count stays 9, so the program prints 13, then 9.
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
-
-global count = 3
-procedure bump(count)
-count = count + 4
-print(count)
-endprocedure
-bump(1)
-print(count)
 
 - **Answer:** 5, 3
 - **Explanation:** Inside bump the parameter count is 1 + 4 = 5; the global count stays 3, so the program prints 5, then 3.
@@ -1922,14 +1360,6 @@ print(count)
 
 ### 5. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
 
-global count = 3
-procedure bump(count)
-count = count + 6
-print(count)
-endprocedure
-bump(1)
-print(count)
-
 - **Answer:** 7, 3
 - **Explanation:** Inside bump the parameter count is 1 + 6 = 7; the global count stays 3, so the program prints 7, then 3.
 - **Hint:** Inside bump, count is the parameter, not the global variable.
@@ -1937,28 +1367,12 @@ print(count)
 
 ### 6. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
 
-global count = 6
-procedure bump(count)
-count = count + 8
-print(count)
-endprocedure
-bump(8)
-print(count)
-
 - **Answer:** 16, 6
 - **Explanation:** Inside bump the parameter count is 8 + 8 = 16; the global count stays 6, so the program prints 16, then 6.
 - **Hint:** Inside bump, count is the parameter, not the global variable.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
-
-global count = 6
-procedure bump(count)
-count = count + 8
-print(count)
-endprocedure
-bump(4)
-print(count)
 
 - **Answer:** 12, 6
 - **Explanation:** Inside bump the parameter count is 4 + 8 = 12; the global count stays 6, so the program prints 12, then 6.
@@ -1969,32 +1383,12 @@ print(count)
 
 ### 1. What does this program print? Give the two numbers in order, separated by commas.
 
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 4
-endprocedure
-x = 13
-y = 2
-change(x, y)
-print(x)
-print(y)
-
 - **Answer:** 15, 2
 - **Explanation:** a refers to x, so x becomes 13 + 2 = 15; b is a copy, so y stays 2. The program prints 15, then 2.
 - **Hint:** a is the caller's x itself, but b is only a copy of y.
 - Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print? Give the two numbers in order, separated by commas.
-
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 2
-endprocedure
-x = 15
-y = 4
-change(x, y)
-print(x)
-print(y)
 
 - **Answer:** 19, 4
 - **Explanation:** a refers to x, so x becomes 15 + 4 = 19; b is a copy, so y stays 4. The program prints 19, then 4.
@@ -2003,32 +1397,12 @@ print(y)
 
 ### 3. What does this program print? Give the two numbers in order, separated by commas.
 
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 3
-endprocedure
-x = 3
-y = 5
-change(x, y)
-print(x)
-print(y)
-
 - **Answer:** 8, 5
 - **Explanation:** a refers to x, so x becomes 3 + 5 = 8; b is a copy, so y stays 5. The program prints 8, then 5.
 - **Hint:** a is the caller's x itself, but b is only a copy of y.
 - Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print? Give the two numbers in order, separated by commas.
-
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 3
-endprocedure
-x = 8
-y = 6
-change(x, y)
-print(x)
-print(y)
 
 - **Answer:** 14, 6
 - **Explanation:** a refers to x, so x becomes 8 + 6 = 14; b is a copy, so y stays 6. The program prints 14, then 6.
@@ -2037,16 +1411,6 @@ print(y)
 
 ### 5. What does this program print? Give the two numbers in order, separated by commas.
 
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 3
-endprocedure
-x = 13
-y = 6
-change(x, y)
-print(x)
-print(y)
-
 - **Answer:** 19, 6
 - **Explanation:** a refers to x, so x becomes 13 + 6 = 19; b is a copy, so y stays 6. The program prints 19, then 6.
 - **Hint:** a is the caller's x itself, but b is only a copy of y.
@@ -2054,32 +1418,12 @@ print(y)
 
 ### 6. What does this program print? Give the two numbers in order, separated by commas.
 
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 4
-endprocedure
-x = 5
-y = 5
-change(x, y)
-print(x)
-print(y)
-
 - **Answer:** 10, 5
 - **Explanation:** a refers to x, so x becomes 5 + 5 = 10; b is a copy, so y stays 5. The program prints 10, then 5.
 - **Hint:** a is the caller's x itself, but b is only a copy of y.
 - Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print? Give the two numbers in order, separated by commas.
-
-procedure change(a:byRef, b:byVal)
-a = a + b
-b = b * 3
-endprocedure
-x = 5
-y = 9
-change(x, y)
-print(x)
-print(y)
 
 - **Answer:** 14, 9
 - **Explanation:** a refers to x, so x becomes 5 + 9 = 14; b is a copy, so y stays 9. The program prints 14, then 9.
@@ -2090,22 +1434,12 @@ print(y)
 
 ### 1. What does this program print?
 
-function area(w, h)
-return w * h
-endfunction
-print(area(9, 8) + area(7, 9))
-
 - **Answer:** 135
 - **Explanation:** area(9, 8) returns 72 and area(7, 9) returns 63, so the program prints 135.
 - **Hint:** Work out each call of area separately, then add the two results.
 - Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. What does this program print?
-
-function area(w, h)
-return w * h
-endfunction
-print(area(9, 8) + area(3, 7))
 
 - **Answer:** 93
 - **Explanation:** area(9, 8) returns 72 and area(3, 7) returns 21, so the program prints 93.
@@ -2114,22 +1448,12 @@ print(area(9, 8) + area(3, 7))
 
 ### 3. What does this program print?
 
-function area(w, h)
-return w * h
-endfunction
-print(area(4, 7) + area(3, 6))
-
 - **Answer:** 46
 - **Explanation:** area(4, 7) returns 28 and area(3, 6) returns 18, so the program prints 46.
 - **Hint:** Work out each call of area separately, then add the two results.
 - Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. What does this program print?
-
-function area(w, h)
-return w * h
-endfunction
-print(area(2, 6) + area(7, 5))
 
 - **Answer:** 47
 - **Explanation:** area(2, 6) returns 12 and area(7, 5) returns 35, so the program prints 47.
@@ -2138,11 +1462,6 @@ print(area(2, 6) + area(7, 5))
 
 ### 5. What does this program print?
 
-function area(w, h)
-return w * h
-endfunction
-print(area(3, 9) + area(7, 6))
-
 - **Answer:** 69
 - **Explanation:** area(3, 9) returns 27 and area(7, 6) returns 42, so the program prints 69.
 - **Hint:** Work out each call of area separately, then add the two results.
@@ -2150,22 +1469,12 @@ print(area(3, 9) + area(7, 6))
 
 ### 6. What does this program print?
 
-function area(w, h)
-return w * h
-endfunction
-print(area(9, 2) + area(3, 6))
-
 - **Answer:** 36
 - **Explanation:** area(9, 2) returns 18 and area(3, 6) returns 18, so the program prints 36.
 - **Hint:** Work out each call of area separately, then add the two results.
 - Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. What does this program print?
-
-function area(w, h)
-return w * h
-endfunction
-print(area(3, 2) + area(4, 9))
 
 - **Answer:** 42
 - **Explanation:** area(3, 2) returns 6 and area(4, 9) returns 36, so the program prints 42.
@@ -2176,34 +1485,12 @@ print(area(3, 2) + area(4, 9))
 
 ### 1. This Little Man Computer program is given the inputs 30 then 32. What does it output?
 
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 19
-
 - **Answer:** 43
 - **Explanation:** The accumulator holds 32 + 30 = 62, then 62 - 19 = 43, so it outputs 43.
 - **Hint:** Track the accumulator line by line; first and extra are mailboxes.
 - Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. This Little Man Computer program is given the inputs 49 then 10. What does it output?
-
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 19
 
 - **Answer:** 40
 - **Explanation:** The accumulator holds 10 + 49 = 59, then 59 - 19 = 40, so it outputs 40.
@@ -2212,34 +1499,12 @@ extra DAT 19
 
 ### 3. This Little Man Computer program is given the inputs 17 then 25. What does it output?
 
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 8
-
 - **Answer:** 34
 - **Explanation:** The accumulator holds 25 + 17 = 42, then 42 - 8 = 34, so it outputs 34.
 - **Hint:** Track the accumulator line by line; first and extra are mailboxes.
 - Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. This Little Man Computer program is given the inputs 23 then 18. What does it output?
-
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 18
 
 - **Answer:** 23
 - **Explanation:** The accumulator holds 18 + 23 = 41, then 41 - 18 = 23, so it outputs 23.
@@ -2248,17 +1513,6 @@ extra DAT 18
 
 ### 5. This Little Man Computer program is given the inputs 21 then 16. What does it output?
 
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 20
-
 - **Answer:** 17
 - **Explanation:** The accumulator holds 16 + 21 = 37, then 37 - 20 = 17, so it outputs 17.
 - **Hint:** Track the accumulator line by line; first and extra are mailboxes.
@@ -2266,34 +1520,12 @@ extra DAT 20
 
 ### 6. This Little Man Computer program is given the inputs 20 then 49. What does it output?
 
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 7
-
 - **Answer:** 62
 - **Explanation:** The accumulator holds 49 + 20 = 69, then 69 - 7 = 62, so it outputs 62.
 - **Hint:** Track the accumulator line by line; first and extra are mailboxes.
 - Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. This Little Man Computer program is given the inputs 49 then 27. What does it output?
-
-        INP
-        STA first
-        INP
-        ADD first
-        SUB extra
-        OUT
-        HLT
-
-first DAT
-extra DAT 16
 
 - **Answer:** 60
 - **Explanation:** The accumulator holds 27 + 49 = 76, then 76 - 16 = 60, so it outputs 60.
@@ -2304,30 +1536,12 @@ extra DAT 16
 
 ### 1. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
 
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 17
-step DAT 4
-
 - **Answer:** 17, 13, 9, 5, 1
 - **Explanation:** It outputs 17, 13, 9, 5, 1; the next value is -3, which is below zero, so BRP does not branch and the program halts.
 - **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
-
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 12
-step DAT 3
 
 - **Answer:** 12, 9, 6, 3, 0
 - **Explanation:** It outputs 12, 9, 6, 3, 0; the next value is -3, which is below zero, so BRP does not branch and the program halts.
@@ -2336,30 +1550,12 @@ step DAT 3
 
 ### 3. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
 
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 21
-step DAT 5
-
 - **Answer:** 21, 16, 11, 6, 1
 - **Explanation:** It outputs 21, 16, 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
 - **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
-
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 11
-step DAT 5
 
 - **Answer:** 11, 6, 1
 - **Explanation:** It outputs 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
@@ -2368,15 +1564,6 @@ step DAT 5
 
 ### 5. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
 
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 20
-step DAT 4
-
 - **Answer:** 20, 16, 12, 8, 4, 0
 - **Explanation:** It outputs 20, 16, 12, 8, 4, 0; the next value is -4, which is below zero, so BRP does not branch and the program halts.
 - **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
@@ -2384,30 +1571,12 @@ step DAT 4
 
 ### 6. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
 
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 28
-step DAT 5
-
 - **Answer:** 28, 23, 18, 13, 8, 3
 - **Explanation:** It outputs 28, 23, 18, 13, 8, 3; the next value is -2, which is below zero, so BRP does not branch and the program halts.
 - **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
-
-        LDA start
-
-loop OUT
-SUB step
-BRP loop
-HLT
-start DAT 22
-step DAT 5
 
 - **Answer:** 22, 17, 12, 7, 2
 - **Explanation:** It outputs 22, 17, 12, 7, 2; the next value is -3, which is below zero, so BRP does not branch and the program halts.
@@ -2418,44 +1587,12 @@ step DAT 5
 
 ### 1. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?
 
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
-
 - **Answer:** 67
 - **Explanation:** After SUB first the accumulator holds 67 - 23 = 44, so BRP branches to showb and the program outputs 67.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?
-
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
 
 - **Answer:** 38
 - **Explanation:** After SUB first the accumulator holds 15 - 38 = -23, so BRP does not branch and the program outputs 38.
@@ -2464,44 +1601,12 @@ second DAT
 
 ### 3. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?
 
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
-
 - **Answer:** 76
 - **Explanation:** After SUB first the accumulator holds 76 - 49 = 27, so BRP branches to showb and the program outputs 76.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 4. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?
-
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
 
 - **Answer:** 67
 - **Explanation:** After SUB first the accumulator holds 67 - 56 = 11, so BRP branches to showb and the program outputs 67.
@@ -2510,22 +1615,6 @@ second DAT
 
 ### 5. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?
 
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
-
 - **Answer:** 69
 - **Explanation:** After SUB first the accumulator holds 69 - 50 = 19, so BRP branches to showb and the program outputs 69.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
@@ -2533,44 +1622,12 @@ second DAT
 
 ### 6. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?
 
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
-
 - **Answer:** 35
 - **Explanation:** After SUB first the accumulator holds 35 - 20 = 15, so BRP branches to showb and the program outputs 35.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 7. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?
-
-        INP
-        STA first
-        INP
-        STA second
-        SUB first
-        BRP showb
-        LDA first
-        OUT
-        HLT
-
-showb LDA second
-OUT
-HLT
-first DAT
-second DAT
 
 - **Answer:** 22
 - **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.

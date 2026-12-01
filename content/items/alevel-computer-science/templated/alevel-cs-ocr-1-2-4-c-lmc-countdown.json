@@ -6,8 +6,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 17\nstep    DAT 4",
-    "answer": { "accepted": ["17, 13, 9, 5, 1"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 17\nstep    DAT 4",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["17, 13, 9, 5, 1"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 17, 13, 9, 5, 1; the next value is -3, which is below zero, so BRP does not branch and the program halts.",
@@ -35,17 +39,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -53,7 +61,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -61,7 +69,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:14Z",
+          "at": "2026-12-01T06:44:28Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -74,8 +82,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 12\nstep    DAT 3",
-    "answer": { "accepted": ["12, 9, 6, 3, 0"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 12\nstep    DAT 3",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["12, 9, 6, 3, 0"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 12, 9, 6, 3, 0; the next value is -3, which is below zero, so BRP does not branch and the program halts.",
@@ -103,17 +115,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -121,7 +137,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -129,7 +145,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:14Z",
+          "at": "2026-12-01T06:44:29Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -142,8 +158,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 21\nstep    DAT 5",
-    "answer": { "accepted": ["21, 16, 11, 6, 1"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 21\nstep    DAT 5",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["21, 16, 11, 6, 1"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 21, 16, 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.",
@@ -171,17 +191,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -189,7 +213,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -197,7 +221,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:14Z",
+          "at": "2026-12-01T06:44:29Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -210,8 +234,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 11\nstep    DAT 5",
-    "answer": { "accepted": ["11, 6, 1"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 11\nstep    DAT 5",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["11, 6, 1"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.",
@@ -239,17 +267,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -257,7 +289,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -265,7 +297,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:14Z",
+          "at": "2026-12-01T06:44:29Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -278,8 +310,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 20\nstep    DAT 4",
-    "answer": { "accepted": ["20, 16, 12, 8, 4, 0"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 20\nstep    DAT 4",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["20, 16, 12, 8, 4, 0"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 20, 16, 12, 8, 4, 0; the next value is -4, which is below zero, so BRP does not branch and the program halts.",
@@ -307,17 +343,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -325,7 +365,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -333,7 +373,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:15Z",
+          "at": "2026-12-01T06:44:29Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -346,8 +386,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 28\nstep    DAT 5",
-    "answer": { "accepted": ["28, 23, 18, 13, 8, 3"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 28\nstep    DAT 5",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["28, 23, 18, 13, 8, 3"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 28, 23, 18, 13, 8, 3; the next value is -2, which is below zero, so BRP does not branch and the program halts.",
@@ -375,17 +419,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -393,7 +441,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -401,7 +449,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:15Z",
+          "at": "2026-12-01T06:44:30Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -414,8 +462,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-countdown",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.\n\n        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 22\nstep    DAT 5",
-    "answer": { "accepted": ["22, 17, 12, 7, 2"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.",
+    "code": "        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\nstart   DAT 22\nstep    DAT 5",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["22, 17, 12, 7, 2"]
+    },
     "marks": 1,
     "hint": "After each OUT, take step away and check whether the accumulator is still zero or more.",
     "explanation": "It outputs 22, 17, 12, 7, 2; the next value is -3, which is below zero, so BRP does not branch and the program halts.",
@@ -443,17 +495,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-countdown",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-countdown v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-countdown (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -461,7 +517,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs those numbers in that order, and the next value the explanation states is right."
         },
         {
@@ -469,7 +525,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:15Z",
+          "at": "2026-12-01T06:44:30Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]

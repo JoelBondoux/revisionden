@@ -6,7 +6,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 6153\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 6153\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["15"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -50,14 +52,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -65,7 +67,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -73,7 +75,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:19Z",
+          "at": "2026-12-01T06:46:03Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -86,11 +88,13 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 1315\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
-    "answer": { "accepted": ["10"] },
+    "prompt": "What does this program print?",
+    "code": "n = 394\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": { "accepted": ["16"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
-    "explanation": "total takes the values 5, 6, 9, 10, so the program prints 10.",
+    "explanation": "total takes the values 4, 13, 16, so the program prints 16.",
     "facts": [
       {
         "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
@@ -130,14 +134,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:46:01Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -145,7 +149,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:46:01Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -153,7 +157,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:19Z",
+          "at": "2026-12-01T06:46:04Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -166,7 +170,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 2333\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 2333\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["11"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -210,14 +216,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -225,7 +231,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -233,7 +239,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:20Z",
+          "at": "2026-12-01T06:46:04Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -246,7 +252,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 2864\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 2864\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["20"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -290,14 +298,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +313,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -313,7 +321,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:20Z",
+          "at": "2026-12-01T06:46:05Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -326,7 +334,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 9865\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 9865\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["28"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -370,14 +380,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -385,7 +395,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -393,7 +403,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:21Z",
+          "at": "2026-12-01T06:46:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -406,7 +416,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 566\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 566\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["17"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -450,14 +462,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -465,7 +477,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -473,7 +485,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:21Z",
+          "at": "2026-12-01T06:46:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -486,7 +498,9 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-digit-sum",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nn = 5847\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "prompt": "What does this program print?",
+    "code": "n = 5847\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\nendwhile\nprint(total)",
+    "code_language": "pseudocode",
     "answer": { "accepted": ["24"] },
     "marks": 1,
     "hint": "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
@@ -530,14 +544,14 @@
     "template": { "id": "alevel-cs-ocr-2-2-1-a-digit-sum", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-digit-sum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-digit-sum (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -545,7 +559,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -553,7 +567,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:22Z",
+          "at": "2026-12-01T06:46:07Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]

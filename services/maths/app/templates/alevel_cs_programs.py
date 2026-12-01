@@ -8,8 +8,9 @@ Python for that program's steps (not the CS engine), so the two must agree. Expl
 only values the recheck also checks, and each template's engine record says exactly what its
 recheck established (lead ruling, 2026-12-01); tests tie each statement to its check.
 
-The program follows the question after a blank line, one statement per line, indented by four
-spaces inside a block. Every question states what it depends on (how BRP branches, that a
+The program is shown in the item's ``code`` field under the question (lead ruling, 2026-12-01),
+one statement per line, indented by four spaces inside a block; ``code_language`` says which
+language it is. Every question states what it depends on (how BRP branches, that a
 parameter is local, that positions are numbered from 0), so no answer relies on a convention the
 specification leaves open.
 """
@@ -31,10 +32,9 @@ def _note(engine: str, established: str) -> str:
 
 
 def _program(item: dict) -> str:
-    prompt = item["prompt"]
-    if "\n\n" not in prompt:
-        raise ValueError("the question has no program after a blank line")
-    return prompt.split("\n\n", 1)[1]
+    if "code" not in item:
+        raise ValueError("the item has no program in code")
+    return item["code"]
 
 
 def _find(pattern: str, text: str) -> re.Match:
@@ -71,8 +71,11 @@ def _check_listed(item: dict, pattern: str, values: list[int], what: str) -> lis
 
 
 def _short(prompt: str, answer: str, hint: str, explanation: str) -> dict:
-    return {"prompt": prompt, "answer": {"accepted": [answer]}, "hint": hint,
-            "explanation": explanation}
+    """``prompt`` is the question, a blank line, then the program, which moves to ``code``."""
+    question, program = prompt.split("\n\n", 1)
+    language = "lmc" if re.search(r"^ *(INP|LDA|HLT)\b", program, re.M) else "pseudocode"
+    return {"prompt": question, "code": program, "code_language": language,
+            "answer": {"accepted": [answer]}, "hint": hint, "explanation": explanation}
 
 
 def _run(source: str) -> list[str]:
@@ -615,8 +618,9 @@ def _ending_errors(item: dict) -> list[str]:
 
 def _checked(write, recheck):
     def check(p, item):
-        if item["prompt"] != write(p)["prompt"]:  # the question must be the drawn one
-            return ["the question is not the one these parameters draw"]
+        drawn = write(p)
+        if any(item.get(k) != drawn[k] for k in ("prompt", "code", "code_language")):
+            return ["the question or program is not the one these parameters draw"]
         return recheck(p, item) + _ending_errors(item)
     return check
 
@@ -659,7 +663,10 @@ TEMPLATES = [
        [Rule("the loop runs at least three times",
              lambda p: (p["n"] - p["stop"]) // p["step"] >= 2)], facts=(DO_FACT,)),
     _t("digit-sum", "a", "2-2-1", _write_digit_sum, _check_digit_sum,
-       [_p("n", 102, 9879)], [Rule("no zero digits", lambda p: "0" not in str(p["n"]))],
+       [_p("n", 102, 9879)], [Rule("no zero digits", lambda p: "0" not in str(p["n"])),
+                              # the hint names MOD 10, so 10 must not be the answer
+                              Rule("the digits do not add up to 10",
+                                   lambda p: sum(map(int, str(p["n"]))) != 10)],
        facts=(WHILE_FACT, MOD_FACT), difficulty=3, seconds=150),
     _t("array-maximum", "a", "2-2-1", _write_array_max, _check_array_max,
        [_p("n", 4, 5)] + [_p(f"v{i}", 1, 40) for i in range(5)],

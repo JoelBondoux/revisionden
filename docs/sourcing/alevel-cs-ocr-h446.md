@@ -98,7 +98,8 @@ committed (public repository); the quote checker caches it outside the repo.
   if ... elseif behave, MOD and DIV, array numbering, recursion, parameter scope, byRef and byVal,
   what a function returns, and what each Little Man Computer instruction does (BRP: zero or more,
   stated in every question that uses it). All 105 need individual approval.
-- Model checks: not run yet (the strand waits for the web app to show a question's line breaks).
+- The program is in each item's `code` field (lead ruling, 2026-12-01). Model checks: not run yet
+  (the strand waits for the app's code block, W29, and for the blind answer to show the program).
 
 ## Still open
 

@@ -6,8 +6,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 30 then 32. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 19",
-    "answer": { "accepted": ["43"] },
+    "prompt": "This Little Man Computer program is given the inputs 30 then 32. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 19",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["43"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 32 + 30 = 62, then 62 - 19 = 43, so it outputs 43.",
@@ -31,17 +35,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -49,7 +57,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -57,7 +65,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:10Z",
+          "at": "2026-12-01T06:44:23Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -70,8 +78,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 49 then 10. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 19",
-    "answer": { "accepted": ["40"] },
+    "prompt": "This Little Man Computer program is given the inputs 49 then 10. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 19",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["40"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 10 + 49 = 59, then 59 - 19 = 40, so it outputs 40.",
@@ -95,17 +107,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -113,7 +129,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -121,7 +137,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:10Z",
+          "at": "2026-12-01T06:44:24Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -134,8 +150,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 17 then 25. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 8",
-    "answer": { "accepted": ["34"] },
+    "prompt": "This Little Man Computer program is given the inputs 17 then 25. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 8",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["34"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 25 + 17 = 42, then 42 - 8 = 34, so it outputs 34.",
@@ -159,17 +179,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -177,7 +201,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -185,7 +209,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:11Z",
+          "at": "2026-12-01T06:44:24Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -198,8 +222,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 23 then 18. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 18",
-    "answer": { "accepted": ["23"] },
+    "prompt": "This Little Man Computer program is given the inputs 23 then 18. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 18",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["23"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 18 + 23 = 41, then 41 - 18 = 23, so it outputs 23.",
@@ -223,17 +251,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -241,7 +273,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -249,7 +281,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:11Z",
+          "at": "2026-12-01T06:44:24Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -262,8 +294,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 21 then 16. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 20",
-    "answer": { "accepted": ["17"] },
+    "prompt": "This Little Man Computer program is given the inputs 21 then 16. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 20",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["17"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 16 + 21 = 37, then 37 - 20 = 17, so it outputs 17.",
@@ -287,17 +323,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +345,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -313,7 +353,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:11Z",
+          "at": "2026-12-01T06:44:25Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -326,8 +366,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 20 then 49. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 7",
-    "answer": { "accepted": ["62"] },
+    "prompt": "This Little Man Computer program is given the inputs 20 then 49. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 7",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["62"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 49 + 20 = 69, then 69 - 7 = 62, so it outputs 62.",
@@ -351,17 +395,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -369,7 +417,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -377,7 +425,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:11Z",
+          "at": "2026-12-01T06:44:25Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -390,8 +438,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-arithmetic",
     "expected_seconds": 120,
-    "prompt": "This Little Man Computer program is given the inputs 49 then 27. What does it output?\n\n        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 16",
-    "answer": { "accepted": ["60"] },
+    "prompt": "This Little Man Computer program is given the inputs 49 then 27. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        ADD first\n        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT 16",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["60"]
+    },
     "marks": 1,
     "hint": "Track the accumulator line by line; first and extra are mailboxes.",
     "explanation": "The accumulator holds 27 + 49 = 76, then 76 - 16 = 60, so it outputs 60.",
@@ -415,17 +467,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-arithmetic v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-arithmetic (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -433,7 +489,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs that number, and the accumulator values the explanation states are right."
         },
         {
@@ -441,7 +497,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:12Z",
+          "at": "2026-12-01T06:44:26Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]

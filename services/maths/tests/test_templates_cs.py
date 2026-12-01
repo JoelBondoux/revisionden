@@ -127,7 +127,11 @@ def test_a_wrong_answer_is_caught(template):
         make_item(_broken(template, _wrong_answer), 1, NOW)
 
 
-@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+# Program items keep their numbers in code; test_templates_cs_programs.py changes those.
+WITHOUT_CODE = [t for t in TEMPLATES if "code" not in make_item(t, 1, NOW)]
+
+
+@pytest.mark.parametrize("template", WITHOUT_CODE, ids=lambda t: t.id)
 def test_question_text_that_disagrees_with_its_numbers_is_caught(template):
     def change(q):
         q = dict(q)

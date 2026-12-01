@@ -6,8 +6,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 4 to 8\n    total = total + i * 5\nnext i\nprint(total)",
-    "answer": { "accepted": ["150"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 4 to 8\n    total = total + i * 5\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["150"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 20, 45, 75, 110, 150, so the program prints 150.",
@@ -43,17 +47,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -61,7 +69,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -69,7 +77,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:25Z",
+          "at": "2026-12-01T06:44:40Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -82,8 +90,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 3 to 6\n    total = total + i * 2\nnext i\nprint(total)",
-    "answer": { "accepted": ["36"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 3 to 6\n    total = total + i * 2\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["36"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 6, 14, 24, 36, so the program prints 36.",
@@ -119,17 +131,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -137,7 +153,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -145,7 +161,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:26Z",
+          "at": "2026-12-01T06:44:41Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -158,8 +174,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 1 to 5\n    total = total + i * 5\nnext i\nprint(total)",
-    "answer": { "accepted": ["75"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 1 to 5\n    total = total + i * 5\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["75"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 5, 15, 30, 50, 75, so the program prints 75.",
@@ -195,17 +215,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -213,7 +237,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -221,7 +245,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:26Z",
+          "at": "2026-12-01T06:44:41Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -234,8 +258,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 2 to 6\n    total = total + i * 3\nnext i\nprint(total)",
-    "answer": { "accepted": ["60"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 2 to 6\n    total = total + i * 3\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["60"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 6, 15, 27, 42, 60, so the program prints 60.",
@@ -271,17 +299,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -289,7 +321,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -297,7 +329,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:27Z",
+          "at": "2026-12-01T06:44:41Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -310,8 +342,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 2 to 6\n    total = total + i * 2\nnext i\nprint(total)",
-    "answer": { "accepted": ["40"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 2 to 6\n    total = total + i * 2\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["40"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 4, 10, 18, 28, 40, so the program prints 40.",
@@ -347,17 +383,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -365,7 +405,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -373,7 +413,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:27Z",
+          "at": "2026-12-01T06:44:42Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -386,8 +426,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 1 to 3\n    total = total + i * 3\nnext i\nprint(total)",
-    "answer": { "accepted": ["18"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 1 to 3\n    total = total + i * 3\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["18"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 3, 9, 18, so the program prints 18.",
@@ -423,17 +467,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -441,7 +489,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -449,7 +497,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:28Z",
+          "at": "2026-12-01T06:44:42Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -462,8 +510,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-for-loop-total",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\ntotal = 0\nfor i = 1 to 5\n    total = total + i * 4\nnext i\nprint(total)",
-    "answer": { "accepted": ["60"] },
+    "prompt": "What does this program print?",
+    "code": "total = 0\nfor i = 1 to 5\n    total = total + i * 4\nnext i\nprint(total)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["60"]
+    },
     "marks": 1,
     "hint": "Write down total after each pass of the loop, with the value of i for that pass.",
     "explanation": "total takes the values 4, 12, 24, 40, 60, so the program prints 60.",
@@ -499,17 +551,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-for-loop-total", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-for-loop-total",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-for-loop-total v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-for-loop-total (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -517,7 +573,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and total takes the values the explanation lists."
         },
         {
@@ -525,7 +581,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:28Z",
+          "at": "2026-12-01T06:44:43Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]

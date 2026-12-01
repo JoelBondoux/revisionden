@@ -6,8 +6,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[5]\nnums[0] = 3\nnums[1] = 30\nnums[2] = 10\nnums[3] = 5\nnums[4] = 1\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["30"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[5]\nnums[0] = 3\nnums[1] = 30\nnums[2] = 10\nnums[3] = 5\nnums[4] = 1\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["30"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 30, 30, 30, 30, so the program prints 30.",
@@ -51,17 +55,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -69,7 +77,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -77,7 +85,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:16Z",
+          "at": "2026-12-01T06:44:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -90,8 +98,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[5]\nnums[0] = 31\nnums[1] = 30\nnums[2] = 38\nnums[3] = 20\nnums[4] = 35\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["38"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[5]\nnums[0] = 31\nnums[1] = 30\nnums[2] = 38\nnums[3] = 20\nnums[4] = 35\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["38"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 31, 38, 38, 38, so the program prints 38.",
@@ -135,17 +147,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -153,7 +169,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -161,7 +177,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:16Z",
+          "at": "2026-12-01T06:44:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -174,8 +190,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[5]\nnums[0] = 16\nnums[1] = 38\nnums[2] = 1\nnums[3] = 15\nnums[4] = 18\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["38"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[5]\nnums[0] = 16\nnums[1] = 38\nnums[2] = 1\nnums[3] = 15\nnums[4] = 18\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["38"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 38, 38, 38, 38, so the program prints 38.",
@@ -219,17 +239,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -237,7 +261,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -245,7 +269,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:17Z",
+          "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -258,8 +282,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[4]\nnums[0] = 25\nnums[1] = 18\nnums[2] = 32\nnums[3] = 29\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["32"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[4]\nnums[0] = 25\nnums[1] = 18\nnums[2] = 32\nnums[3] = 29\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["32"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 25, 32, 32, so the program prints 32.",
@@ -303,17 +331,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -321,7 +353,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -329,7 +361,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:17Z",
+          "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -342,8 +374,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[5]\nnums[0] = 21\nnums[1] = 1\nnums[2] = 36\nnums[3] = 14\nnums[4] = 17\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["36"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[5]\nnums[0] = 21\nnums[1] = 1\nnums[2] = 36\nnums[3] = 14\nnums[4] = 17\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["36"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 21, 36, 36, 36, so the program prints 36.",
@@ -387,17 +423,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -405,7 +445,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -413,7 +453,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:18Z",
+          "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -426,8 +466,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[5]\nnums[0] = 10\nnums[1] = 31\nnums[2] = 19\nnums[3] = 33\nnums[4] = 20\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["33"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[5]\nnums[0] = 10\nnums[1] = 31\nnums[2] = 19\nnums[3] = 33\nnums[4] = 20\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["33"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 31, 31, 33, 33, so the program prints 33.",
@@ -471,17 +515,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -489,7 +537,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -497,7 +545,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:18Z",
+          "at": "2026-12-01T06:44:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -510,8 +558,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-array-maximum",
     "expected_seconds": 120,
-    "prompt": "Array positions are numbered from 0. What does this program print?\n\narray nums[4]\nnums[0] = 27\nnums[1] = 27\nnums[2] = 38\nnums[3] = 17\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
-    "answer": { "accepted": ["38"] },
+    "prompt": "Array positions are numbered from 0. What does this program print?",
+    "code": "array nums[4]\nnums[0] = 27\nnums[1] = 27\nnums[2] = 38\nnums[3] = 17\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["38"]
+    },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 27, 38, 38, so the program prints 38.",
@@ -555,17 +607,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -573,7 +629,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
         },
         {
@@ -581,7 +637,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:19Z",
+          "at": "2026-12-01T06:44:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]

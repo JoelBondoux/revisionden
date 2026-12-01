@@ -6,8 +6,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 5\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(4))",
-    "answer": { "accepted": ["32"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 5\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(4))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["32"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(4) are 5, 11, 20, 32, so the program prints 32.",
@@ -47,17 +51,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -65,7 +73,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -73,7 +81,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:42Z",
+          "at": "2026-12-01T06:44:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -86,8 +94,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 3\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
-    "answer": { "accepted": ["45"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 3\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["45"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(5) are 3, 9, 18, 30, 45, so the program prints 45.",
@@ -127,17 +139,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -145,7 +161,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -153,7 +169,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:42Z",
+          "at": "2026-12-01T06:44:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -166,8 +182,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(4))",
-    "answer": { "accepted": ["22"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(4))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["22"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(4) are 4, 8, 14, 22, so the program prints 22.",
@@ -207,17 +227,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -225,7 +249,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -233,7 +257,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:43Z",
+          "at": "2026-12-01T06:44:57Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -246,8 +270,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 2\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
-    "answer": { "accepted": ["30"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 2\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["30"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(5) are 2, 6, 12, 20, 30, so the program prints 30.",
@@ -287,17 +315,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +337,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -313,7 +345,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:43Z",
+          "at": "2026-12-01T06:44:57Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -326,8 +358,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
-    "answer": { "accepted": ["32"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 2 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["32"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(5) are 4, 8, 14, 22, 32, so the program prints 32.",
@@ -367,17 +403,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -385,7 +425,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -393,7 +433,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:44Z",
+          "at": "2026-12-01T06:44:57Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -406,8 +446,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(3))",
-    "answer": { "accepted": ["19"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(3))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["19"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(3) are 4, 10, 19, so the program prints 19.",
@@ -447,17 +491,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -465,7 +513,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -473,7 +521,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:44Z",
+          "at": "2026-12-01T06:44:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -486,8 +534,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-2-2-1-b-lp-recursive-function",
     "expected_seconds": 150,
-    "prompt": "What does this program print?\n\nfunction f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
-    "answer": { "accepted": ["46"] },
+    "prompt": "What does this program print?",
+    "code": "function f(n)\n    if n <= 1 then\n        return 4\n    else\n        return n * 3 + f(n - 1)\n    endif\nendfunction\nprint(f(5))",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["46"]
+    },
     "marks": 1,
     "hint": "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
     "explanation": "f(1) to f(5) are 4, 10, 19, 31, 46, so the program prints 46.",
@@ -527,17 +579,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-function", "version": 1, "seed": 8 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-b-recursive-function",
+      "version": 1,
+      "seed": 8
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-b-recursive-function v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-b-recursive-function (version 1, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -545,7 +601,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and f(1) to f(n) are the values the explanation lists."
         },
         {
@@ -553,7 +609,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:45Z",
+          "at": "2026-12-01T06:44:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]

@@ -6,8 +6,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["67"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["67"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 67 - 23 = 44, so BRP branches to showb and the program outputs 67.",
@@ -35,17 +39,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -53,7 +61,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -61,7 +69,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:12Z",
+          "at": "2026-12-01T06:44:26Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -74,8 +82,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["38"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["38"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 15 - 38 = -23, so BRP does not branch and the program outputs 38.",
@@ -103,17 +115,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -121,7 +137,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -129,7 +145,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:12Z",
+          "at": "2026-12-01T06:44:26Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -142,8 +158,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["76"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["76"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 76 - 49 = 27, so BRP branches to showb and the program outputs 76.",
@@ -171,17 +191,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -189,7 +213,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -197,7 +221,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:12Z",
+          "at": "2026-12-01T06:44:27Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -210,8 +234,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["67"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["67"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 67 - 56 = 11, so BRP branches to showb and the program outputs 67.",
@@ -239,17 +267,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -257,7 +289,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -265,7 +297,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:13Z",
+          "at": "2026-12-01T06:44:27Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -278,8 +310,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["69"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["69"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 69 - 50 = 19, so BRP branches to showb and the program outputs 69.",
@@ -307,17 +343,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -325,7 +365,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -333,7 +373,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:13Z",
+          "at": "2026-12-01T06:44:27Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -346,8 +386,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["35"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["35"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 35 - 20 = 15, so BRP branches to showb and the program outputs 35.",
@@ -375,17 +419,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -393,7 +441,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -401,7 +449,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:13Z",
+          "at": "2026-12-01T06:44:28Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]
@@ -414,8 +462,12 @@
     "difficulty": 3,
     "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
     "expected_seconds": 150,
-    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?\n\n        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
-    "answer": { "accepted": ["22"] },
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": {
+      "accepted": ["22"]
+    },
     "marks": 1,
     "hint": "After SUB first, the accumulator holds the second input minus the first.",
     "explanation": "After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.",
@@ -443,17 +495,21 @@
         "supports": ["question"]
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -461,7 +517,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
         },
         {
@@ -469,7 +525,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:13Z",
+          "at": "2026-12-01T06:44:28Z",
           "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
         }
       ]

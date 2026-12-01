@@ -6,8 +6,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 5\ncount = 0\nwhile x < 157\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["5"] },
+    "prompt": "What does this program print?",
+    "code": "x = 5\ncount = 0\nwhile x < 157\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["5"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 5, 10, 20, 40, 80, 160, so the loop runs 5 times and the program prints 5.",
@@ -43,17 +47,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 1 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 1
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -61,7 +69,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -69,7 +77,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:35Z",
+          "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -82,8 +90,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 4\ncount = 0\nwhile x < 30\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["3"] },
+    "prompt": "What does this program print?",
+    "code": "x = 4\ncount = 0\nwhile x < 30\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["3"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 4, 8, 16, 32, so the loop runs 3 times and the program prints 3.",
@@ -119,17 +131,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 2 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 2
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -137,7 +153,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -145,7 +161,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:36Z",
+          "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -158,8 +174,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 4\ncount = 0\nwhile x < 61\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["4"] },
+    "prompt": "What does this program print?",
+    "code": "x = 4\ncount = 0\nwhile x < 61\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["4"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 4, 8, 16, 32, 64, so the loop runs 4 times and the program prints 4.",
@@ -195,17 +215,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 3 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 3
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -213,7 +237,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -221,7 +245,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:36Z",
+          "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -234,8 +258,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 6\ncount = 0\nwhile x < 46\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["3"] },
+    "prompt": "What does this program print?",
+    "code": "x = 6\ncount = 0\nwhile x < 46\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["3"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 6, 12, 24, 48, so the loop runs 3 times and the program prints 3.",
@@ -271,17 +299,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 4 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 4
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -289,7 +321,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -297,7 +329,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:37Z",
+          "at": "2026-12-01T06:44:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -310,8 +342,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 5\ncount = 0\nwhile x < 79\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["4"] },
+    "prompt": "What does this program print?",
+    "code": "x = 5\ncount = 0\nwhile x < 79\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["4"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 5, 10, 20, 40, 80, so the loop runs 4 times and the program prints 4.",
@@ -347,17 +383,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 5 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 5
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -365,7 +405,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -373,7 +413,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:37Z",
+          "at": "2026-12-01T06:44:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -386,8 +426,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 3\ncount = 0\nwhile x < 23\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["3"] },
+    "prompt": "What does this program print?",
+    "code": "x = 3\ncount = 0\nwhile x < 23\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["3"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 3, 6, 12, 24, so the loop runs 3 times and the program prints 3.",
@@ -423,17 +467,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 6 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 6
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -441,7 +489,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -449,7 +497,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:38Z",
+          "at": "2026-12-01T06:44:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -462,8 +510,12 @@
     "difficulty": 2,
     "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
     "expected_seconds": 120,
-    "prompt": "What does this program print?\n\nx = 7\ncount = 0\nwhile x < 111\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
-    "answer": { "accepted": ["4"] },
+    "prompt": "What does this program print?",
+    "code": "x = 7\ncount = 0\nwhile x < 111\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "code_language": "pseudocode",
+    "answer": {
+      "accepted": ["4"]
+    },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 7, 14, 28, 56, 112, so the loop runs 4 times and the program prints 4.",
@@ -499,17 +551,21 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 7 },
+    "template": {
+      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
+      "version": 1,
+      "seed": 7
+    },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -517,7 +573,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:33:57Z",
+          "at": "2026-12-01T06:44:22Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
         },
         {
@@ -525,7 +581,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:34:38Z",
+          "at": "2026-12-01T06:44:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]

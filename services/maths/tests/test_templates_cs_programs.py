@@ -64,12 +64,14 @@ def test_every_tracing_point_has_its_templates_and_about_a_hundred_items():
 
 
 @pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
-def test_the_program_follows_the_question_after_a_blank_line(template):
+def test_the_program_is_shown_in_code_under_a_one_line_question(template):
+    language = "lmc" if template.topic.endswith("1-2-4-c") else "pseudocode"
     for item in generate(template, 7, NOW):
-        question, program = item["prompt"].split("\n\n", 1)
-        assert question.endswith("?") or question.endswith(".")
-        assert "\n" not in question
-        assert program == program.rstrip() and not program.startswith("\n")
+        assert "\n" not in item["prompt"] and item["prompt"].endswith(("?", "."))
+        assert item["code_language"] == language
+        lines = item["code"].split("\n")
+        assert len(lines) <= 30 and max(map(len, lines)) <= 60
+        assert "\t" not in item["code"] and not item["code"].endswith("\n")
 
 
 @pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
@@ -98,9 +100,12 @@ def test_every_question_states_the_conventions_it_depends_on(template):
         prompt = item["prompt"]
         if "BRP" in prompt:
             assert "BRP branches when the accumulator is zero or more" in prompt
-        if "global count" in prompt:
+        code = item["code"]
+        if "BRP" in code:
+            assert "BRP branches when the accumulator is zero or more" in prompt
+        if "global count" in code:
             assert "the parameter count is local to bump" in prompt
-        if "array " in prompt:
+        if "array " in code:
             assert "positions are numbered from 0" in prompt
         if "commas" in item["explanation"] or ", " in item["answer"]["accepted"][0]:
             assert "separated by commas" in prompt
@@ -168,13 +173,13 @@ def test_the_branch_word_in_the_explanation_is_backed_by_the_recheck():
 def _bump_program_number(item):
     """Change the first number in the program that the output depends on."""
     item = dict(item)
-    question, program = item["prompt"].split("\n\n", 1)
+    program = item["code"]
     m = re.search(r"(?<![\[\w])(\d+)(?![\]\w])", program)
     if m:
-        program = program[:m.start()] + str(int(m.group()) + 1) + program[m.end():]
+        item["code"] = program[:m.start()] + str(int(m.group()) + 1) + program[m.end():]
     else:  # the numbers are the inputs in the question (LMC)
-        question = re.sub(r"\d+", lambda n: str(int(n.group()) + 1), question, count=1)
-    item["prompt"] = question + "\n\n" + program
+        item["prompt"] = re.sub(r"\d+", lambda n: str(int(n.group()) + 1), item["prompt"],
+                                count=1)
     return item
 
 
@@ -189,8 +194,8 @@ def test_an_array_that_does_not_match_its_declared_size_is_caught():
 
     def bigger_size(item):
         item = dict(item)
-        item["prompt"] = re.sub(r"array nums\[(\d+)\]",
-                                lambda m: f"array nums[{int(m.group(1)) + 1}]", item["prompt"])
+        item["code"] = re.sub(r"array nums\[(\d+)\]",
+                              lambda m: f"array nums[{int(m.group(1)) + 1}]", item["code"])
         return item
     for seed in range(1, 8):
         assert _recheck(template, seed, bigger_size), seed
@@ -206,3 +211,12 @@ def test_an_lmc_question_without_the_brp_rule_is_caught():
                 "In this program BRP branches when the accumulator is zero or more. ", "")
             return item
         assert _recheck(template, 1, no_rule)
+
+
+def test_a_hint_never_contains_the_answer():
+    # The validator's hint check (content:validate): "MOD 10" in the digit-sum hint must not be the
+    # answer itself.
+    for template in PROGRAMS:
+        for item in generate(template, 7, NOW):
+            answer = item["answer"]["accepted"][0]
+            assert not re.search(rf"(?<![\d.]){re.escape(answer)}(?![\d.])", item["hint"]), item["id"]
