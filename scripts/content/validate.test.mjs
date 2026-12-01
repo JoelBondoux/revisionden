@@ -1182,3 +1182,66 @@ test('an item can narrow its tier to higher but never widen a higher learning po
   );
   assert.ok(wide.length > 0, 'a tier other than "higher" on an item is rejected');
 });
+
+// Lead ruling 2026-12-01 (S5 strand 4): a program is shown in its own `code` field under the
+// prompt, with `code_language`, within limits, and only on template items.
+const programItem = {
+  id: 'gcse-maths-h-a17-t-program-01',
+  topic: 'gcse-maths-h-a17',
+  type: 'short_answer',
+  difficulty: 2,
+  prompt: 'What does this program print?',
+  code: 'total = 0\nfor i = 1 to 3\n    total = total + i\nnext i\nprint(total)',
+  code_language: 'pseudocode',
+  answer: { accepted: ['6'] },
+  marks: 1,
+  source_ref: 'Fixture specification point',
+  checked_by: ['author'],
+  citations: [citation()],
+  template: { id: 'gcse-maths-h-a17-program', version: 1, seed: 1 },
+  verification: draft(),
+};
+
+async function codeErrors(changes) {
+  const item = { ...programItem, ...changes };
+  for (const [k, v] of Object.entries(changes)) if (v === undefined) delete item[k];
+  return messages(
+    await validateContent(content({ items: [at('items/p.json', item)] }), {
+      checkMaths: fakeEngine(),
+    }),
+  );
+}
+
+test('a template item may show its program in code, with its language', async () => {
+  assert.equal(await codeErrors({}), '');
+  assert.equal(
+    await codeErrors({ code_language: 'lmc', code: '        INP\n        OUT\n        HLT' }),
+    '',
+  );
+});
+
+test('code must stay within 30 lines of 60 characters, with spaces and no trailing newline', async () => {
+  const lines = (n) => Array.from({ length: n }, (_, i) => `x = ${i}`).join('\n');
+  assert.equal(await codeErrors({ code: lines(30) }), '');
+  assert.match(await codeErrors({ code: lines(31) }), /code has 31 lines; at most 30/);
+  assert.match(
+    await codeErrors({ code: `x = 1\n${'y'.repeat(61)}` }),
+    /line 2 of code has 61 characters; at most 60/,
+  );
+  assert.match(await codeErrors({ code: 'if x then\n\tprint(x)\nendif' }), /code uses a tab/);
+  assert.match(await codeErrors({ code: 'print(1)\n' }), /code ends with a newline/);
+});
+
+test('code and code_language come together, and only on a template item', async () => {
+  assert.match(await codeErrors({ code_language: undefined }), /code_language/);
+  assert.match(await codeErrors({ code: undefined }), /code_language without code/);
+  assert.match(await codeErrors({ template: undefined }), /code is only for template items/);
+  assert.match(await codeErrors({ code_language: 'python' }), /code_language/);
+});
+
+test('a question with code keeps the program out of the prompt', async () => {
+  assert.match(
+    await codeErrors({ prompt: 'What does this print?\n\nprint(1)' }),
+    /the prompt has a line break; the program belongs in code/,
+  );
+});
