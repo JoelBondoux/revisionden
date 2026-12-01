@@ -521,3 +521,25 @@ def test_an_error_inside_the_algebra_library_is_reported_not_raised(monkeypatch)
                         "answer": "y = x^2"})
     assert result == {"id": "c", "ok": False,
                       "error": "could not check: the engine could not work this out: no"}
+
+
+# The two rules of tests/test_calculus_rules.py hold here too: decimals are exact fractions (the
+# structure test there covers this module), and nothing is evaluated where it is not defined.
+@pytest.mark.parametrize("kind, check", [
+    ("line", {"equation": "2.675x - y = 0", "find": "gradient"}),
+    ("line", {"through": [0, 2.675], "gradient": 1, "find": "y_intercept"}),
+    ("circle", {"centre": [0, 0], "radius": "2.675", "find": "radius"}),
+    ("circle", {"equation": "(x - 2.675)^2 + y^2 = 1", "find": "centre_x"}),
+    ("circle_tangent", {"centre": [0, 0], "through": [-2.675, 1], "at": [-2.675, 1],
+                        "find": "gradient"}),
+])
+def test_a_value_ending_in_5_rounds_half_up(kind, check):
+    assert ok(kind, **check, answer="2.68", decimal_places=2), kind
+    assert not ok(kind, **check, answer="2.67", decimal_places=2), kind
+
+
+def test_decimals_in_curves_are_exact():
+    assert ok("cartesian", x="0.1t", y="0.3t", answer="y = 3x")
+    assert ok("cartesian", x="t", y="0.1t^2 + 0.2", answer="10y = x^2 + 2")
+    assert ok("intersection", equations=["y = 0.1x + 0.2", "y = 0.3"], find="x", solutions=["1"])
+    assert ok("line", through=[0.1, 0.2], second_point=[0.4, 0.5], answer="y = x + 0.1")
