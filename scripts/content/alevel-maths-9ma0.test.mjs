@@ -210,3 +210,9 @@ test('every integration answer is worked out by the engine from the question', (
     assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
   }
 });
+
+test('modulus items give the engine the equation as the question writes it', () => {
+  const modulus = items.filter((d) => d.learning_point.endsWith('-lp-modulus-equations'));
+  assert.equal(modulus.length, 3);
+  for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
+});
