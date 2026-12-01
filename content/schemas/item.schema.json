@@ -227,7 +227,10 @@
                   "triangle",
                   "sector",
                   "trig_graph",
-                  "equation"
+                  "equation",
+                  "trig_solve",
+                  "harmonic_form",
+                  "small_angle"
                 ]
               }
             }
@@ -1148,6 +1151,51 @@
               },
               "additionalProperties": false,
               "description": "A graph a + b sin(cx + d) (or cos or tan) in x, with the unit x is measured in; answer.value is its period, amplitude, greatest or least value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression", "target", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "harmonic_form"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "target": {
+                  "enum": ["cos_minus", "cos_plus", "sin_plus", "sin_minus"]
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["R", "alpha", "maximum", "minimum"]
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "a cos x + b sin x written as R cos(x - alpha) (cos_minus), R cos(x + alpha), R sin(x + alpha) or R sin(x - alpha), with alpha between 0 and a right angle; answer.value is R, alpha, or the greatest or least value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "small_angle"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine replaces sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; answer.value is the number that results."
             }
           ]
         },
@@ -1767,6 +1815,66 @@
               },
               "additionalProperties": false,
               "description": "answer.expression is the nth term as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation", "interval", "unit"],
+              "properties": {
+                "method": {
+                  "const": "trig_solve"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "ends": {
+                  "enum": ["closed", "open", "left_open", "right_open"]
+                },
+                "decimal_places": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "significant_figures": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions are exactly the solutions of the equation in the interval (ends closed unless ends says otherwise), exact or rounded to the accuracy stated here. The engine proves the set complete or reports an error."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "small_angle"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the small-angle approximation of the expression."
             }
           ]
         },
@@ -1809,7 +1917,9 @@
                       "cartesian",
                       "binomial",
                       "arithmetic",
-                      "geometric"
+                      "geometric",
+                      "trig_solve",
+                      "small_angle"
                     ]
                   }
                 }
