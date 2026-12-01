@@ -179,3 +179,20 @@ def test_a_star_with_a_consistent_heuristic_finds_the_cheapest_route():
     edges = {("S", "A"): 3, ("S", "B"): 1, ("B", "A"): 1, ("A", "G"): 2}
     run = tracers.a_star(edges, "S", "G", {"S": 3, "A": 2, "B": 3, "G": 0}, directed=True)
     assert (run.path, run.cost) == (["S", "B", "A", "G"], 4)
+
+
+# Codex review on #431: a start node with no edges was missing from the adjacency map, so
+# Dijkstra and A* raised KeyError instead of reporting that nothing else can be reached.
+def test_dijkstra_from_a_start_with_no_edges():
+    run = tracers.dijkstra({("B", "C"): 1}, "A")
+    assert run.distances == {"A": 0, "B": None, "C": None}
+    assert run.order == ["A"] and run.path_to("C") is None
+
+
+def test_dijkstra_with_no_edges_at_all():
+    assert tracers.dijkstra({}, "A").distances == {"A": 0}
+
+
+def test_a_star_from_a_start_with_no_edges():
+    run = tracers.a_star({("B", "C"): 1}, "A", "C", {"A": 0, "B": 0, "C": 0})
+    assert (run.order, run.path, run.cost) == (["A"], None, None)
