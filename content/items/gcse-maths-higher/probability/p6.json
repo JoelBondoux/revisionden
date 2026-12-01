@@ -429,28 +429,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:19Z",
-          "notes": "model answered \"4\"; expected \"4\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:21Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'Each coin has 2 outcomes' and lists 'HH, HT, TH and TT'. The only quoted source supports systematic enumeration methods, but does not itself state these coin outcomes or this counting principle. Since every factual claim in the explanation needs support from the quoted source, these claims are unsupported by the source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:18Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:19Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -791,28 +791,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:34Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:37Z",
-          "notes": "unsupported_claim (explanation): The explanation states that “A ∩ B (A intersection B) is the overlap: the elements in both A and B.” The only quoted source supports using sets and Venn diagrams, but does not define the notation ∩ or state that it means elements in both A and B.; unsupported_claim (question): The item asks for the meaning of “A ∩ B”, but the quoted source does not explicitly define intersection notation or give the meaning of ∩. It only says students should enumerate sets and combinations of sets using Venn diagrams and similar representations."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:20Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:22Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -875,28 +875,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:37Z",
-          "notes": "model answered \"both\"; expected \"both\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:40Z",
-          "notes": "unsupported_claim (question): The stem tests knowledge of the meaning of union in set notation ('A ∪ B is the set of elements in A or B or …'), but the only quoted source says students should 'enumerate sets and combinations of sets systematically, using tables, grids, Venn diagrams and tree diagrams'. It does not explicitly support the definition of union or the wording 'or both'.; unsupported_claim (hint): The hint says 'It includes the overlap too.' This is a factual claim about the meaning of union. The quoted source does not explicitly support that definition, so the hint makes a new factual claim without quoted support.; unsupported_claim (explanation): The explanation states 'A ∪ B (A union B) includes everything in A, in B or in both.' This factual definition of union is not backed by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:23Z",
+          "notes": "model answered \"both\"; expected \"both\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:24Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -958,28 +958,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:41Z",
-          "notes": "model answered \"12\"; expected \"12\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:43Z",
-          "notes": "unsupported_claim (hint): The hint says 'Multiply the number of outcomes for each.' This introduces a general method claim about combining outcomes, but the only quoted source supports systematic enumeration using tables, grids, Venn diagrams and tree diagrams; it does not support the multiplication rule.; unsupported_claim (explanation): The explanation '2 × 6 = 12.' relies on the multiplication rule for counting combined outcomes. The quoted source supports systematic enumeration of combinations but does not support this multiplication claim."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:25Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:26Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1042,11 +1042,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:25Z",
+          "at": "2026-12-01T07:45:27Z",
           "notes": "model answered \"The complement of A\"; expected \"not A\""
         },
         {
@@ -1054,16 +1062,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:28Z",
-          "notes": "unsupported_claim (back): The answer 'not A' makes a factual claim about the meaning of A′, but the only quoted source is about enumerating sets and combinations using tables, grids, Venn diagrams and tree diagrams. It does not state the meaning of complement notation A′.; unsupported_claim (hint): The hint says 'The dash means \"not\".' This is a factual claim about the meaning of the notation, but the quoted source does not support this notation or terminology.; unsupported_claim (explanation): The explanation says 'A′ is the complement of A: everything that is not in A.' The quoted source does not define complement notation or state that A′ means the complement of A."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:53Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:29Z",
+          "notes": "wording (hint): The hint effectively gives the answer away: saying \"The dash means 'not'\" directly maps A′ to \"not A\", which is the full answer on the back.; unsupported_claim (explanation): \"A′ is the complement of A\" introduces the term \"complement\". This claim is not supported by the quoted sources, but only by location-only specification references; only the declared definition supports that A′ means \"not in A\"."
         }
       ]
     }
@@ -1133,28 +1133,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:38Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:42Z",
-          "notes": "unsupported_claim (question): The item tests the meaning of the union symbol A ∪ B, but the only quoted source says students should 'enumerate sets and combinations of sets systematically, using tables, grids, Venn diagrams and tree diagrams'. It does not explicitly define or support the statement that A ∪ B means 'the elements in A or B or both'.; unsupported_claim (answer): The marked answer relies on the definition of union, but that definition is not supported by the quoted source.; unsupported_claim (option 0): This option describes a set operation ('the elements in A but not in B') not supported by the quoted source.; unsupported_claim (option 1): This option describes a set region ('the elements in neither A nor B') not supported by the quoted source.; unsupported_claim (option 2): This option gives the definition of union, but the quoted source does not supply that definition.; unsupported_claim (option 3): This option describes intersection ('the elements in both A and B only') not supported by the quoted source.; unsupported_claim (hint): The hint says 'Think of everything inside either circle.' This makes a factual claim about interpreting the union of sets with Venn-diagram circles, but the quoted source does not explicitly support this interpretation.; unsupported_claim (explanation): The explanation states 'A ∪ B (A union B) contains everything that is in A, in B, or in both.' This definition is not backed up by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:31Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:32Z",
+          "notes": "no problems found"
         }
       ]
     }

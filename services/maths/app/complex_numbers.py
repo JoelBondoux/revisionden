@@ -28,24 +28,30 @@ from typing import Callable
 from sympy import (
     Abs,
     Add,
-    E,
-    Expr,
-    I,
-    Mul,
-    N,
-    Pow,
-    Symbol,
     arg,
+    cancel,
     conjugate,
     cos,
+    E,
     exp,
+    Expr,
+    fraction,
+    gcd,
+    I,
     im,
+    Mul,
+    N,
     pi,
+    Poly,
+    Pow,
+    preorder_traversal,
     re as real_part,
     simplify,
     sin,
-    solve,
+    Symbol,
+    together,
 )
+from sympy.polys.polyerrors import PolynomialError
 from app.equivalence import clearly_different, is_zero, parse
 from app.notation import normalise
 
@@ -169,35 +175,66 @@ def in_complex_form(text: str, form: str) -> bool:
     return _FORM_CHECKS[form](parse_complex(text, evaluate=False))
 
 
-def _equation(text: str) -> Expr:
-    parts = text.split("=")
-    if len(parts) == 1:
-        return parse_complex(text)
-    if len(parts) != 2:
-        raise ValueError(f"Use exactly one = sign: {text!r}")
-    return parse_complex(parts[0]) - parse_complex(parts[1])
+def root_polynomial(equation: str, unknown: Symbol) -> Poly:
+    """The polynomial whose roots are exactly the roots of the equation, each once.
+
+    Only an equation that is a polynomial in the unknown once fractions are cleared has a root
+    set the engine can count: the polynomial's degree is the number of roots, with no solver
+    involved. Anything else (``exp(z) = 1`` has infinitely many roots, and a solver returns one) is
+    refused. A value where a denominator written in the equation is 0 is never a root."""
+    sides = equation.split("=")
+    if len(sides) > 2:
+        raise ValueError(f"Use exactly one = sign: {equation!r}")
+    written = [parse_complex(side, evaluate=False) for side in sides]
+    values = [parse_complex(side) for side in sides]
+    expression = values[0] - (values[1] if len(values) == 2 else 0)
+    if expression.free_symbols - {unknown}:
+        raise ValueError("complex roots must be numbers")
+
+    def polynomial(part: Expr) -> Poly:
+        refused = ValueError(
+            f"{equation!r} is not a polynomial equation in {unknown}, so the engine cannot be sure it has every root")
+        if not part.is_polynomial(unknown):
+            raise refused
+        try:
+            result = Poly(part, unknown, extension=True)
+        except PolynomialError as err:
+            raise refused from err
+        if result.gens != (unknown,):
+            raise refused
+        return result
+
+    numerator, denominator = fraction(cancel(together(expression)))
+    result = polynomial(numerator)
+    if result.is_zero:
+        raise ValueError(f"every number satisfies {equation!r}")
+    result = result.sqf_part()
+    denominators = [polynomial(denominator)]
+    for side in written:
+        for node in preorder_traversal(side):
+            if isinstance(node, Pow) and node.exp.is_number and node.exp.is_negative and node.base.has(unknown):
+                denominators.append(polynomial(node.base.doit()))
+    for bottom in denominators:
+        result = result.quo(gcd(result, bottom))
+    return result.monic()
 
 
 def roots_match(equation: str, answers: list[str], variable: str = "z") -> bool:
     """True when the answers are exactly the distinct complex roots of the equation, in any order.
 
-    Exact: each answer is proved to satisfy the equation, the answers are proved to be different
-    from one another, and there are as many of them as the equation has distinct roots. A value
-    that is merely close to a root is not a root."""
+    Exact: the equation's roots are the roots of one polynomial (``root_polynomial``), so their
+    number is its degree; each answer is proved to be a root of it, and the answers are proved
+    to be different from one another. A value that is merely close to a root is not a root."""
     if variable in RESERVED or len(variable) != 1 or variable not in string.ascii_letters:
         raise ValueError(f"{variable!r} cannot be the unknown in complex mode")
-    unknown, expression = Symbol(variable), _equation(equation)
-    try:
-        expected = solve(expression, unknown)
-    except NotImplementedError as err:
-        raise ValueError(f"could not solve {equation!r}") from err
+    unknown = Symbol(variable)
+    polynomial = root_polynomial(equation, unknown)
     given = [parse_complex(a) for a in answers]
-    if any(g.free_symbols for g in given) or any(e.free_symbols for e in expected):
+    if any(g.free_symbols for g in given):
         raise ValueError("complex roots must be numbers")
-    expected = _distinct(expected)
-    if len(_distinct(given)) != len(given) or len(given) != len(expected):
+    if len(_distinct(given)) != len(given) or len(given) != polynomial.degree():
         return False
-    return all(is_zero(expression.subs(unknown, g)) for g in given)
+    return all(is_zero(polynomial.as_expr().subs(unknown, g)) for g in given)
 
 
 def _distinct(values: list[Expr]) -> list[Expr]:
@@ -263,27 +300,19 @@ ALTERNATIVES = re.compile(r"\s+or\s+|,")
 MAX_LINES = 50
 
 
-def _roots(equations: list[tuple[Expr, Expr]]) -> tuple[Symbol, list[Expr]] | None:
-    """The unknown and the exact complex roots of a line of equations in one unknown; None when
-    the line has no unknown or more than one."""
+def _line_polynomial(line) -> Poly | None:
+    """The polynomial whose roots are exactly the roots of a line of equations in one unknown (see
+    ``root_polynomial``); None when the line has no unknown or more than one."""
+    _, _, equations, sides_text = line
     symbols = set().union(*((lhs - rhs).free_symbols for lhs, rhs in equations))
     if len(symbols) != 1:
         return None
     (unknown,) = symbols
-    found: list[Expr] = []
-    try:
-        for lhs, rhs in equations:
-            found.extend(solve(lhs - rhs, unknown))
-    except NotImplementedError as err:
-        raise ValueError("could not solve a line of working") from err
-    if any(root.free_symbols for root in found):
-        return None
-    return unknown, found
-
-
-def _solves(equations: list[tuple[Expr, Expr]], unknown: Symbol, root: Expr) -> bool:
-    """True when the root is proved to satisfy one of the line's equations."""
-    return any(is_zero((lhs - rhs).subs(unknown, root)) for lhs, rhs in equations)
+    result = None
+    for index in range(len(equations)):
+        part = root_polynomial(f"{sides_text[2 * index]} = {sides_text[2 * index + 1]}", unknown)
+        result = part if result is None else Poly((result * part).as_expr(), unknown, extension=True).sqf_part()
+    return result.monic()
 
 
 def _same_set(a: list[Expr], b: list[Expr]) -> bool:
@@ -312,13 +341,14 @@ def _line_follows(before, after) -> bool:
         return False  # an expression never follows from an equation, or the other way round
     if before[1] is not None:
         return is_zero(before[1] - after[1])
-    roots_before, roots_after = _roots(before[2]), _roots(after[2])
-    if roots_before is None or roots_after is None or roots_before[0] != roots_after[0]:
+    # The same roots: the two lines have the same root polynomial. No solver is involved.
+    polynomial_before, polynomial_after = _line_polynomial(before), _line_polynomial(after)
+    if polynomial_before is None or polynomial_after is None or polynomial_before.gens != polynomial_after.gens:
         return False
-    # The same roots: every root of each line is proved to satisfy the other line.
-    unknown = roots_before[0]
-    return all(_solves(after[2], unknown, root) for root in roots_before[1]) and all(
-        _solves(before[2], unknown, root) for root in roots_after[1])
+    if polynomial_before.degree() != polynomial_after.degree():
+        return False
+    difference = Poly(polynomial_before.as_expr() - polynomial_after.as_expr(), *polynomial_before.gens)
+    return all(is_zero(coefficient) for coefficient in difference.all_coeffs())
 
 
 def _final(line, expected: dict) -> tuple[bool, bool | None]:

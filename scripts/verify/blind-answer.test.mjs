@@ -1070,3 +1070,32 @@ test('a mixed number in LaTeX is never read as a product (Codex on #510)', async
   const r = await runBlindAnswer(item, said('2\\frac{1}{2}'), { now: AT, maths: evaluatingMaths });
   assert.equal(r.result, 'fail');
 });
+
+test('a program-tracing item shows its program to the blind model, unchanged, never the answer (S5 request)', () => {
+  const code = 'x ← 3\nfor i ← 1 to 2\n  x ← x * i\nnext i\nprint(x)';
+  const item = draftItem('fixture-code', undefined, {
+    type: 'short_answer',
+    prompt: 'What does this program print?',
+    code,
+    code_language: 'pseudocode',
+    answer: { accepted: ['SECRET-6'] },
+  });
+  const { prompt } = blindAnswerPrompt(item);
+  assert.ok(
+    prompt.includes(
+      `Question: What does this program print?\nProgram (OCR pseudocode):\n${code}\n`,
+    ),
+  );
+  assert.doesNotMatch(prompt, /SECRET/);
+  const lmc = blindAnswerPrompt({ ...item, code: 'INP\nOUT\nHLT', code_language: 'lmc' }).prompt;
+  assert.ok(lmc.includes('Little Man Computer program:\nINP\nOUT\nHLT\n'));
+});
+
+test('an item without code has the same prompt as before (S5 request)', () => {
+  const plain = draftItem('fixture-no-code', undefined, {
+    type: 'short_answer',
+    prompt: 'Fixture?',
+    answer: { accepted: ['x'] },
+  });
+  assert.doesNotMatch(blindAnswerPrompt(plain).prompt, /Program|Little Man/);
+});
