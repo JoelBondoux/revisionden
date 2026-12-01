@@ -6,6 +6,9 @@
 > they forbid, including anything about AI? Official Pearson pages only, quoted word for word. This
 > is a record of what the terms say, not legal advice. No personal data.
 
+> **Decision (2026-11-27):** the owner chose option 3, citing by location only, with quotes from
+> the DfE subject content instead (`project_memory/decisions/0013-pearson-location-citations.md`).
+
 ## Summary
 
 - **Pearson does not grant permission for what we do.** Its copyright policy says Edexcel

@@ -7,13 +7,8 @@
     "difficulty": 1,
     "expected_seconds": 90,
     "prompt": "Make x^2 + 5x + 6 into a rectangle.",
-    "quadratic": {
-      "b": 5,
-      "c": 6
-    },
-    "answer": {
-      "pair": [2, 3]
-    },
+    "quadratic": { "b": 5, "c": 6 },
+    "answer": { "pair": [2, 3] },
     "marks": 1,
     "explanation": "2 × 3 = 6 and 2 + 3 = 5, so the tiles make a rectangle with sides x + 2 and x + 3: x^2 + 5x + 6 = (x + 2)(x + 3).",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
@@ -21,16 +16,25 @@
     "tags": ["interactive-pilot"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Notation, vocabulary and manipulation, content reference A4 (page 14; PDF page 26). The bullet continues \"x² + bx + c, including the difference of two squares\"; the quote stops before the superscript, which PDF text extraction reads as \"x 2\".",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
         "quote": "factorising quadratic expressions of the form",
-        "retrieved_at": "2026-11-26",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -42,8 +46,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-26T10:25:55Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -56,13 +60,8 @@
     "difficulty": 1,
     "expected_seconds": 60,
     "prompt": "Make x^2 + 6x + 8 into a rectangle.",
-    "quadratic": {
-      "b": 6,
-      "c": 8
-    },
-    "answer": {
-      "pair": [2, 4]
-    },
+    "quadratic": { "b": 6, "c": 8 },
+    "answer": { "pair": [2, 4] },
     "marks": 1,
     "hint": "List the pairs of numbers that multiply to 8, then find the pair that adds to 6.",
     "explanation": "2 × 4 = 8 and 2 + 4 = 6, so x^2 + 6x + 8 = (x + 2)(x + 4).",
@@ -71,16 +70,25 @@
     "tags": ["interactive-pilot"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Notation, vocabulary and manipulation, content reference A4 (page 14; PDF page 26). The bullet continues \"x² + bx + c, including the difference of two squares\"; the quote stops before the superscript, which PDF text extraction reads as \"x 2\".",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
         "quote": "factorising quadratic expressions of the form",
-        "retrieved_at": "2026-11-26",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -92,8 +100,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-26T10:25:56Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -106,13 +114,8 @@
     "difficulty": 1,
     "expected_seconds": 60,
     "prompt": "Make x^2 + 8x + 12 into a rectangle.",
-    "quadratic": {
-      "b": 8,
-      "c": 12
-    },
-    "answer": {
-      "pair": [2, 6]
-    },
+    "quadratic": { "b": 8, "c": 12 },
+    "answer": { "pair": [2, 6] },
     "marks": 1,
     "ask_helped": true,
     "hint": "Three pairs of numbers multiply to 12. Only one of them adds to 8.",
@@ -122,16 +125,25 @@
     "tags": ["interactive-pilot"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Notation, vocabulary and manipulation, content reference A4 (page 14; PDF page 26). The bullet continues \"x² + bx + c, including the difference of two squares\"; the quote stops before the superscript, which PDF text extraction reads as \"x 2\".",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
         "quote": "factorising quadratic expressions of the form",
-        "retrieved_at": "2026-11-26",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -143,8 +155,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-26T10:25:57Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -157,14 +169,8 @@
     "expected_seconds": 60,
     "learning_point": "gcse-maths-h-a4-lp-factorise",
     "prompt": "Factorise x^2 + 9x + 20",
-    "answer": {
-      "expression": "(x + 4)(x + 5)"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "x^2 + 9x + 20",
-      "form": "factorised"
-    },
+    "answer": { "expression": "(x + 4)(x + 5)" },
+    "verify": { "method": "expression", "expression": "x^2 + 9x + 20", "form": "factorised" },
     "steps": ["x^2 + 9x + 20", "(x + 4)(x + 5)"],
     "marks": 2,
     "mark_scheme": ["M1 for (x + a)(x + b) with a × b = 20 or a + b = 9", "A1 for (x + 4)(x + 5)"],
@@ -174,16 +180,25 @@
     "tags": ["interactive-pilot"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Notation, vocabulary and manipulation, content reference A4 (page 14; PDF page 26). The bullet continues \"x² + bx + c, including the difference of two squares\"; the quote stops before the superscript, which PDF text extraction reads as \"x 2\".",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
         "quote": "factorising quadratic expressions of the form",
-        "retrieved_at": "2026-11-26",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -195,8 +210,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-26T10:25:58Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
