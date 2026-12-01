@@ -203,7 +203,7 @@ human approval (decision 0009).
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
 Still `draft`.
 

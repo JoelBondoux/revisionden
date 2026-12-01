@@ -45,7 +45,7 @@ test('the 9FM0 tree exists, links to the subject and says it holds the core only
   assert.equal(tree.data.board, 'edexcel');
   assert.equal(tree.data.specification.code, '9FM0');
   assert.match(tree.data.notes, /core/i);
-  assert.match(tree.data.notes, /optional papers .* awaiting owner/i);
+  assert.match(tree.data.notes, /optional papers .* in scope, owner 2026-12-01, after Core Pure/i);
 });
 
 test('the 9FM0 tree has one strand per section of the prescribed core, in order', () => {

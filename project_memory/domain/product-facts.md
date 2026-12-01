@@ -468,8 +468,8 @@ Tags: #product #rules #limits #defaults
   calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
   Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
   pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
-  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
-  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  be cited by location only, which is still to do. All eight optional papers are in scope after Core
+  Pure (owner, 2026-12-01) and are not in the tree yet. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in

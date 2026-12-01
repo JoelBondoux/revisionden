@@ -41,10 +41,15 @@ The DfE document says the A-Level has "a prescribed core which must comprise app
 its content", set out "in sections A to I" (paragraph 6, page 4). That core is what the tree
 holds. On this board it is examined as Core Pure Mathematics.
 
-**Optional papers: awaiting owner.** The other half is board-defined options (further pure,
-further statistics, further mechanics, decision). The owner has not yet said which are taken.
-They are not in the tree and no items are written for them. The DfE document does not describe
-them, so they will need the location-only route above.
+**Optional papers: in scope, owner 2026-12-01, after Core Pure.** The other half is board-defined
+options: Further Pure 1 and 2, Further Statistics 1 and 2, Further Mechanics 1 and 2, Decision 1
+and 2. All eight are in scope once Core Pure is done. They are not in the tree yet and no items
+are written for them. The DfE document does not describe them and no Pearson document may be
+opened, so the route (accepted by the lead, with the owner) is: the owner reads the specification
+himself and supplies topic numbers only; each leaf gets a `location` citation with no quote
+(decision 0013) and a title in our own words that he approves; every option leaf and item is
+approved individually. Nothing can machine-check that scope, and the Decision papers have no DfE
+text at all. No option is started until the numbers and titles for that paper arrive.
 
 ## Topic tree
 
@@ -191,7 +196,7 @@ items use, but a reviewer may prefer them under B10 or removed.
 ## Still open
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
-- Owner to say which optional papers are taken.
+- Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.
 - Engine support for the answer types listed above.
 - Complex numbers: 16 blind-answer disagreements and 40 adversarial-review failures to review
   individually; the fact check has not been run; the B11 scope query.
