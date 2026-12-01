@@ -355,6 +355,18 @@ Migrations are generated from `packages/db/src/schema.ts` with
 `pnpm --filter @revisionden/db db:migrate:deploy` instead, which uses Neon's HTTPS driver (no
 Postgres port or WebSocket needed) and the same migrations table, so the two can be mixed. Made-up seed data: `DATABASE_URL=<dev url> pnpm --filter @revisionden/db db:seed`.
 
+## Production release checklist (content)
+
+Production deploys run migrations but never load content; content reaches production only by
+a deliberate sync. Before the first production content publish, and after any release that adds
+a content column (for example migration 0036, `items.higher_only`, F30):
+
+1. Run `DATABASE_URL=<production url> pnpm --filter @revisionden/api content:sync`.
+2. It ends with the tier audit (F32): it fails, naming the items, if any item that content/
+   marks Higher-only (its own `tier`, its learning point's `tier`, or a `higher_only` topic) is
+   stored as for both tiers. A failed audit means Foundation pupils could see Higher-only
+   questions: fix it before telling families the content is live.
+
 ## One-off set-up steps
 
 1. ~~Create the GitHub repository; push `main`, `staging`, `dev`.~~ Done.
