@@ -213,7 +213,10 @@ Tags: #product #rules #limits #defaults
   F7: the card turns both ways by tap, Space or Enter without a new attempt; a new card never
   shows its answer while turning; "Explain" steps come only from verified content (worked steps,
   else inline mark scheme, then `back_formula` and conditions, then the answer, then the verified
-  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used). On
+  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used).
+  F21: Explain is on the turned-over card face (bottom corner), so nothing below the card moves on
+  reveal. F20: cards made from multiple choice questions show their options; tapping one answers
+  and sets the rating (right Good, wrong Again); plain cards keep Show answer and self-rating. On
   2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
   1 numeric (`gcse-maths-h-n7-0001`).
 - Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
@@ -506,8 +509,12 @@ Tags: #product #rules #limits #defaults
 - Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
   "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
   are normalised, so content lists one written form. `answer.any_order: true` also accepts
-  commuted products and sums, reordered lists and swapped equation sides (never coordinates or
-  inequalities); `answer.units` lists optional units. A multiply sign before a sign is kept
+  reordered lists (each item as written: `HT` is not `TH` in a list, F23) and, for a single
+  answer, commuted products and sums and swapped equation sides (never coordinates or
+  inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
+  accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
+  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min). `answer.kind: "hex"`
+  (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
   (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
   and `a = x` either way round). Repeated alternatives on a final line count once, and a line
   with more than 64 ways to read it (`MAX_READINGS` in `services/maths/app/working.py`) is
@@ -530,7 +537,12 @@ Tags: #product #rules #limits #defaults
   it in its own text. Boolean answers are read in OCR's notation and every alternative appendix
   5d accepts; a "simplify" answer must be equivalent and have no more letters than the shortest
   sum of products. Binding, tightest first: NOT, AND, XOR, OR, ≡ (our choice; questions bracket
-  anything else). Not yet wired into `pnpm content:validate`.
+  anything else). Pseudocode interpreter (`app/cs/pseudocode.py`): OCR exam reference
+  pseudocode without files or classes; output, final variables and a trace for trace tables
+  (rows `{line, name, value, cell}` and `{line, output}`; a byRef write names the caller's cell).
+  Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
+  down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
+  depend on these. Not yet wired into `pnpm content:validate`.
 
 - CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
   `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
@@ -633,6 +645,12 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
+  `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
+  release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
+  deletes them before dating the section; deploys fold them into the build's copy so the About
+  page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
+  without one, unless it is labelled `no-changelog` or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
@@ -651,8 +669,15 @@ Tags: #product #rules #limits #defaults
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
 - Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk) and cached outside git with their SHA-256. "page N" may be the PDF page or the printed
-  page; a specification code must be the nearest code before the quote. Unconfirmable = fail.
+  gov.uk, and www.legislation.gov.uk for unit definitions only) and cached outside git with their
+  SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
+  nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
+  which must be the nearest Part heading (a heading element on the page, not a "See Part III"
+  cross-reference in the text) anywhere before the quote. Unconfirmable = fail.
+- UK legislation (citation `source_type` `legislation`, lead's ruling 2026-11-27) may back unit
+  definitions only, for example the Weights and Measures Act 1985, Schedule 1 ("Millilitre =
+  1/1000 litre."). It defines length, area, volume, capacity and mass, not time, so items resting
+  on hours and minutes keep decision-0008 approval.
   Only an exact match (after normalising) passes; a near match (letters only, or words with
   small insertions or reordering, with a confidence) is flagged for a reviewer to confirm.
   Pilot (2026-11-24): 110 of 110 citations found, 108 exact and 2 near.

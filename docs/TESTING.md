@@ -49,6 +49,10 @@ CI fails below the gate. Raising a gate is welcome; lowering one needs a reason 
   real models are called, and it is never run in CI by default.
 - Time and randomness are injected so tests are repeatable.
 - A flaky test is a bug: fix it or delete it the same day.
+- Changelog: add a fragment, `changes/unreleased/<your-branch>.md` (`changes/README.md`), not a line
+  in `CHANGELOG.md`. `pnpm changelog:check` checks every fragment; the **Changelog fragment** check
+  on pull requests into `dev` fails without one (label `no-changelog`, or a test- or CI-only
+  change, is exempt). `scripts/changelog.test.mjs` covers the fold and the check (G13).
 - Web tests: every `findBy…` and `waitFor` waits up to 5 seconds for a screen's data and each test has 15 seconds (`apps/web/src/test-setup.ts`), so a slow CI runner does not time a test out while it is still loading. No per-file `LOAD` timeout is needed.
 
 ## 5. Running tests
@@ -186,6 +190,8 @@ sweep does not cover. Data comes from the web app's own mock handlers
   and the first three focus rings, measured on screenshots. At each scroll stop only what is
   fully on show is measured: a line cut by the edge of the screen, or a part under the bottom nav
   or a header, waits for a stop where it shows in full (stops overlap by a fifth of a screen).
+  Text inside a closed `<details>` (outside its summary) is not drawn, so it is not measured until
+  the section is open; SVG text (chart labels) is inked by `fill` and judged on its own fill colour.
   Each row records the stop it was read at (`@ 640`). Before measuring, it waits for animations and for
   fonts: a look's font loads the first time the look is shown. Focus rings are read twice (a ring counts as failing only when
   both readings fail it, so one caught mid-animation cannot flake the run). When the focused
