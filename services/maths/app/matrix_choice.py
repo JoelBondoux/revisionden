@@ -15,7 +15,10 @@ nothing is taken on trust. A claim is one of:
   ``A`` named as ``[[a, b], [c, d]]`` is a statement about every 2 by 2 matrix.
 - ``X != Y``: the two sides are proved different (a different size, or an entry that differs; with
   letters, an entry that differs for some values of the letters).
-- ``defined(X)``: X has a value. Sizes that do not fit and the inverse of a singular matrix do not.
+- ``defined(X)``: X has a value. Sizes that do not fit, the inverse of a singular matrix and a value
+  that is not a number (``1/0``) do not. When X takes an inverse or divides by something that
+  depends on letters, it has a value for some values of the letters and not for others, so the
+  claim is not decided either way.
 - ``parallel(u, v)``: the column vectors u and v are parallel (one is a multiple of the other).
   ``parallel(M * [[1], [m]], [[1], [m]])`` says the line y = mx is mapped onto itself.
 - ``consistent(M, b)``: the equations M v = b have at least one solution (numbers only).
@@ -31,7 +34,7 @@ import itertools
 import re
 from typing import Callable
 
-from sympy import ImmutableMatrix, Rational, nan, zoo
+from sympy import ImmutableMatrix, Rational, nan, oo, zoo
 
 from app.equivalence import clearly_different, is_zero
 from app.matrices import NotDefined, Value, _is_matrix, evaluate, same_value
@@ -87,9 +90,17 @@ def _proved_different(a: Value, b: Value) -> bool:
     return False
 
 
+def _value(text: str, names: Names, conditions: list | None = None) -> Value:
+    """The value of one side of a claim. A value that is not a number (``1/0``) is not defined."""
+    value = evaluate(text, names, conditions)
+    if any(entry.has(nan, zoo, oo) for entry in _entries(value)):
+        raise NotDefined(f"{text.strip()} is not a number")
+    return value
+
+
 def _equal(left: str, right: str, names: Names) -> bool | None:
     try:
-        a, b = evaluate(left, names), evaluate(right, names)
+        a, b = _value(left, names), _value(right, names)
     except NotDefined:
         return False  # something that is not defined is not equal to anything
     if same_value(a, b):
@@ -100,15 +111,17 @@ def _equal(left: str, right: str, names: Names) -> bool | None:
 def _defined(arguments: list[str], names: Names) -> bool | None:
     if len(arguments) != 1:
         raise ValueError("defined(...) takes one expression")
+    conditions: list = []
     try:
-        evaluate(arguments[0], names)
+        _value(arguments[0], names, conditions)
     except NotDefined:
         return False
-    return True
+    # An inverse or a division that depends on letters exists for some values and not for others.
+    return None if conditions else True
 
 
 def _column(text: str, names: Names) -> ImmutableMatrix:
-    value = evaluate(text, names)
+    value = _value(text, names)
     if not _is_matrix(value) or value.cols != 1:
         raise ValueError(f"{text.strip()} is not a column vector")
     return value
@@ -130,7 +143,7 @@ def _parallel(arguments: list[str], names: Names) -> bool | None:
 def _consistent(arguments: list[str], names: Names) -> bool | None:
     if len(arguments) != 2:
         raise ValueError("consistent(M, b) takes a matrix and a column vector")
-    matrix, column = evaluate(arguments[0], names), _column(arguments[1], names)
+    matrix, column = _value(arguments[0], names), _column(arguments[1], names)
     if not _is_matrix(matrix) or matrix.rows != column.rows:
         raise ValueError("consistent(M, b) needs a matrix and a column vector with as many rows")
     if matrix.free_symbols or column.free_symbols:
@@ -187,7 +200,11 @@ def _names(where) -> Names:
     for name, text in where.items():
         if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or not isinstance(text, str):
             raise ValueError("'where' names each matrix with a single letter")
-        names[name] = evaluate(text, names)  # a later name may use the earlier ones
+        conditions: list = []
+        names[name] = _value(text, names, conditions)  # a later name may use the earlier ones
+        if conditions:
+            raise ValueError(f"'where' may not name an inverse or a division that depends on letters ({name}): "
+                             "write the inverse in the claim")
     return names
 
 

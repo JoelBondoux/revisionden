@@ -349,3 +349,71 @@ def test_wherever_the_right_answer_sits_only_that_position_passes(where, true, w
         for answer in range(len(options)):
             ok = run({"kind": "matrix_choice", "where": where, "options": options, "answer": answer})["ok"]
             assert ok is (answer == position), (position, answer)
+
+
+# ---- assumptions about the input, each pinned (assumptions table, lead 2026-12-01) ----------------
+
+@pytest.mark.parametrize("claim,names", [
+    ("defined(inv([[k, 1], [1, k]]))", {}), ("defined([[k, 1], [1, k]]^-1)", {}), ("defined([[1, 2]]/k)", {}),
+    ("defined(inv(A))", {"A": "[[a, b], [c, d]]"}), ("defined(inv([[x, 1], [1, 1]]) [[1], [2]])", {}),
+    ("defined(inv(A)^2)", {"A": "[[a, b], [c, d]]"}), ("defined(det(inv([[k, 2], [3, 4]])))", {}),
+])
+def test_whether_an_inverse_with_letters_exists_is_not_decided_either_way(claim, names):
+    """It exists for some values of the letters and not for others, so neither claim is proved."""
+    from app.matrix_choice import _names
+
+    assert decide(claim, _names(names)) is None
+    assert decide(f"not {claim}", _names(names)) is None
+
+
+@pytest.mark.parametrize("claim,names,result", [
+    ("defined(A B)", {"A": "[[a, b]]", "B": "[[c, d]]"}, False),          # sizes decide it, letters or not
+    ("defined(A B)", {"A": "[[a, b]]", "B": "[[c], [d]]"}, True),
+    ("defined(inv([[a, a], [a, a]]))", {}, False),                        # singular whatever a is
+    ("defined(inv([[1, 2], [2, 4]]))", {}, False),
+    ("defined(inv([[1, 2], [3, 4]]))", {}, True),
+    ("defined(inv([[2, 0], [0, 2]]) [[k], [1]])", {}, True),              # the determinant has no letters
+    ("defined([[k, 1]]/2)", {}, True),
+])
+def test_definedness_that_does_not_depend_on_the_letters_is_still_decided(claim, names, result):
+    from app.matrix_choice import _names
+
+    assert decide(claim, _names(names)) is result
+
+
+def test_an_equation_with_an_inverse_of_letters_is_a_statement_wherever_the_inverse_exists():
+    from app.matrix_choice import _names
+
+    names = _names({"A": "[[a, b], [c, d]]"})
+    assert decide("inv(A) A = identity(2)", names) is True
+    assert decide("inv(A) A != identity(2)", names) is False
+    assert decide("inv(A) = A", names) is False
+
+
+def test_a_named_matrix_may_not_hide_an_inverse_that_depends_on_letters():
+    from app.matrix_choice import _names
+
+    with pytest.raises(ValueError, match="inverse"):
+        _names({"A": "[[a, b], [c, d]]", "B": "inv(A)"})
+    assert decide("B A = identity(2)", _names({"A": "[[1, 2], [3, 4]]", "B": "inv(A)"})) is True
+
+
+@pytest.mark.parametrize("text", ["[[1/0]]", "[[0/0, 1]]", "0^-1 [[1]]", "[[1, 2]]/(1/0)"])
+def test_a_value_that_is_not_a_number_is_not_defined_in_any_claim(text):
+    assert decide(f"defined({text})") is False
+    assert decide(f"not defined({text})") is True
+    assert decide(f"{text} = {text}") is False
+    assert decide(f"{text} != {text}") is True
+    for claim in [f"consistent({text}, [[1]])", f"parallel({text}, [[1]])", f"parallel([[1]], {text})"]:
+        with pytest.raises(ValueError):
+            decide(claim)
+    check = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [[f"{text} = {text}"], ["1 = 2"]]}
+    assert run_check(check)["ok"] is False
+
+
+def test_the_zero_vector_counts_as_parallel_to_every_vector():
+    """Stated, not accidental: a line whose every point is sent to the origin is still mapped into
+    itself, which is what the invariant-line claims ask."""
+    assert decide("parallel([[0], [0]], [[1], [2]])") is True
+    assert decide("parallel([[1, 1], [1, 1]] [[1], [-1]], [[1], [-1]])") is True
+    assert decide("parallel([[1], [2]], [[2], [5]])") is False
