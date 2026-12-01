@@ -1,12 +1,8 @@
-// Blind answer for items that opt in to complex mode or matrices (workstream S7). The worked
-// answer is compared by the maths engine exactly as live marking will compare it (one line through
-// check_working). Fail closed: anything the engine cannot read, or cannot be reached for, is a
-// mismatch. Items that do not opt in are compared exactly as before.
+// Blind answer for items that opt in to complex mode or matrices (workstream S7): the branch itself, tested
+// with a stand-in for the maths engine (this folder's tests run without Python). What the real
+// engine says about real answers is tested in scripts/content/blind-answer-engine.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { blindAnswerPrompt, runBlindAnswer } from './blind-answer.mjs';
 import { draftItem } from './test-content.mjs';
 
@@ -18,8 +14,16 @@ const says = (answer, confidence = 'high') => ({
     return { output: { answer, confidence, reasoning: '' }, modelVersion: 'fixture-001' };
   },
 });
-const run = (item, answer, options = {}) =>
-  runBlindAnswer(item, says(answer), { now: AT, ...options });
+
+/** A stand-in engine that records what it was asked and answers with a fixed verdict. */
+function engine(ok) {
+  const asked = [];
+  const maths = async (checks) => {
+    asked.push(...checks);
+    return checks.map((c) => ({ id: c.id, ok }));
+  };
+  return { asked, maths };
+}
 
 const cartesian = draftItem('fixture-complex-expr', undefined, {
   type: 'worked_maths',
@@ -38,87 +42,61 @@ const roots = draftItem('fixture-complex-solve', undefined, {
   answer: { solutions: ['-2 + 3i', '-2 - 3i'] },
   verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', domain: 'complex' },
 });
-const exponential = draftItem('fixture-complex-exp', undefined, {
-  type: 'worked_maths',
-  prompt: 'Write 1 + i in the form re^(iθ).',
-  answer: { expression: 'sqrt(2)e^(i pi/4)' },
-  verify: { method: 'expression', expression: '1 + i', domain: 'complex', form: 'exponential' },
-});
-const matrix = draftItem('fixture-matrix', undefined, {
-  type: 'worked_maths',
-  prompt: 'Find AB.',
-  answer: { expression: '[[10, -1], [20, -1]]' },
-  verify: {
-    method: 'expression',
-    expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
-    domain: 'matrix',
-  },
+
+test('an opt-in answer is sent to the engine as one line of working in that domain', async () => {
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(cartesian, says('2i − 1'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.deepEqual(asked, [
+    {
+      id: 'fixture-complex-expr',
+      kind: 'working',
+      lines: ['2i - 1'],
+      expected: { domain: 'complex', expression: '(3 + 4i)/(1 - 2i)', form: 'cartesian' },
+    },
+  ]);
+  assert.match(r.check.notes, /maths engine \(complex\): same answer/);
 });
 
-test('a matrix answer is compared entry by entry by the engine, and fails closed', async () => {
-  assert.equal((await run(matrix, '[[10, -1], [20, -1]]')).result, 'pass');
-  assert.equal((await run(matrix, '[[10,-1],[20,-1]]')).result, 'pass');
-  assert.equal((await run(matrix, '[[20/2, -1], [20, -1]]')).result, 'pass');
-  assert.equal((await run(matrix, '[[3, 4], [2, 6]]')).result, 'fail');
-  assert.equal((await run(matrix, '[[10, -1, 0], [20, -1, 0]]')).result, 'fail');
-  assert.equal((await run(matrix, 'rows (10, -1) and (20, -1)')).result, 'fail');
-  assert.equal(
-    (await run(matrix, '[[10, -1], [20, -1]]', { maths: async () => [] })).result,
-    'fail',
-  );
-  assert.match(blindAnswerPrompt(matrix).prompt, /\[\[1, 2\], \[3, 4\]\]/);
-  assert.doesNotMatch(blindAnswerPrompt(matrix).prompt, /10, -1/);
-});
-
-test('a complex answer written another way passes, and a different number fails', async () => {
-  for (const answer of ['-1 + 2i', '2i - 1', '-1+2i', '−1 + 2i']) {
-    assert.equal((await run(cartesian, answer)).result, 'pass', answer);
-  }
-  assert.equal((await run(cartesian, '-1 - 2i')).result, 'fail');
-  assert.equal((await run(cartesian, '3')).result, 'fail'); // never a partial number match
-});
-
-test('a right value in the wrong form fails, as live marking would mark it', async () => {
-  const r = await run(cartesian, '(-5 + 10i)/5');
-  assert.equal(r.result, 'fail');
-  assert.match(r.check.notes, /maths engine/);
-  assert.equal((await run(exponential, 'sqrt(2) e^(i*pi/4)')).result, 'pass');
-  assert.equal((await run(exponential, '1 + i')).result, 'fail');
-});
-
-test('complex roots match as a set, however the model lists them', async () => {
+test('roots are sent as one line stating each root for the unknown, however the model lists them', async () => {
   for (const answer of [
     '-2 + 3i, -2 - 3i',
-    'z = -2 - 3i, z = -2 + 3i',
+    'z = -2 + 3i, z = -2 - 3i',
     'z = -2 + 3i or z = -2 - 3i',
   ]) {
-    assert.equal((await run(roots, answer)).result, 'pass', answer);
-  }
-  assert.equal((await run(roots, '-2 + 3i')).result, 'fail');
-  assert.equal((await run(roots, '-2 + 3i, -2 - 3i, 0')).result, 'fail');
-  assert.equal((await run(roots, '2 + 3i, 2 - 3i')).result, 'fail');
-});
-
-test('an answer the engine cannot read is a mismatch, not an error and not a pass', async () => {
-  for (const answer of ['minus one plus two i', '-1 + 2j)', '', 'see working']) {
-    const r = await run(cartesian, answer);
-    assert.equal(r.result, 'fail', answer);
+    const { asked, maths } = engine(true);
+    await runBlindAnswer(roots, says(answer), { now: AT, maths });
+    assert.deepEqual(asked[0].lines, ['z = -2 + 3i or z = -2 - 3i'], answer);
+    assert.deepEqual(asked[0].expected, { domain: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] });
   }
 });
 
-test('an engine error or an engine that cannot be reached is a mismatch', async () => {
+test('the engine alone decides: a text or number match cannot pass an opt-in item', async () => {
+  // The model repeats the key exactly, but the engine says no (for example a wrong form).
+  const { maths } = engine(false);
+  const r = await runBlindAnswer(cartesian, says('-1 + 2i'), { now: AT, maths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /not the same answer, or not in the asked form/);
+});
+
+test('an engine error, an empty verdict or an empty answer is a mismatch', async () => {
   const broken = async () => {
     throw new Error('engine down');
   };
-  const r = await run(cartesian, '-1 + 2i', { maths: broken });
-  assert.equal(r.result, 'fail');
-  assert.match(r.check.notes, /maths engine unavailable/);
-  const noVerdict = await run(cartesian, '-1 + 2i', { maths: async () => [] });
-  assert.equal(noVerdict.result, 'fail');
+  const down = await runBlindAnswer(cartesian, says('-1 + 2i'), { now: AT, maths: broken });
+  assert.equal(down.result, 'fail');
+  assert.match(down.check.notes, /maths engine unavailable/);
+  const none = await runBlindAnswer(cartesian, says('-1 + 2i'), { now: AT, maths: async () => [] });
+  assert.equal(none.result, 'fail');
+  const { asked, maths } = engine(true);
+  const empty = await runBlindAnswer(cartesian, says(''), { now: AT, maths });
+  assert.equal(empty.result, 'fail');
+  assert.deepEqual(asked, []);
 });
 
 test('an unsure model fails even when the engine agrees', async () => {
-  const r = await runBlindAnswer(cartesian, says('-1 + 2i', 'medium'), { now: AT });
+  const { maths } = engine(true);
+  const r = await runBlindAnswer(cartesian, says('-1 + 2i', 'medium'), { now: AT, maths });
   assert.equal(r.result, 'fail');
 });
 
@@ -135,45 +113,39 @@ test('an item that has not opted in is compared exactly as before, without the e
     answer: { solutions: ['3', '-2'] },
     verify: { method: 'solve', equation: 'x' },
   });
-  let called = 0;
-  const maths = async () => {
-    called += 1;
-    return [{ ok: true }];
-  };
-  const pass = await run(plain, 'x = -2, x = 3', { maths });
+  const { asked, maths } = engine(true);
+  const pass = await runBlindAnswer(plain, says('x = -2, x = 3'), { now: AT, maths });
   assert.equal(pass.result, 'pass');
   assert.equal(pass.check.notes, 'model answered "x = -2, x = 3"; expected "3, -2"');
-  assert.equal((await run(plain, '3', { maths })).result, 'fail');
-  assert.equal(called, 0);
+  assert.equal((await runBlindAnswer(plain, says('3'), { now: AT, maths })).result, 'fail');
+  assert.deepEqual(asked, []);
   assert.doesNotMatch(blindAnswerPrompt(plain).prompt, /imaginary unit/);
 });
 
-// The real bank, with the real engine: every opt-in worked item passes with its own key and fails
-// with a wrong one. (The general sweep in blind-answer.test.mjs runs without an engine and skips
-// these items.)
-const BANK = join(dirname(fileURLToPath(import.meta.url)), '../../content/items');
-const optIn = readdirSync(BANK, { recursive: true })
-  .filter((f) => f.endsWith('.json'))
-  .flatMap((f) => {
-    const data = JSON.parse(readFileSync(join(BANK, f), 'utf8'));
-    return Array.isArray(data) ? data : [];
-  })
-  .filter((i) => i.type === 'worked_maths' && ['complex', 'matrix'].includes(i.verify?.domain));
-
-test('every opt-in bank item passes with its own key and fails with a wrong one, by the real engine', async () => {
-  const own = [];
-  const wrong = [];
-  for (const item of optIn) {
-    const key = item.answer.solutions ? item.answer.solutions.join(', ') : item.answer.expression;
-    if ((await run(item, key)).result !== 'pass') own.push(item.id);
-    // A different value: one root dropped, or the answer with 1 added.
-    const other = item.answer.solutions
-      ? item.answer.solutions.slice(1).join(', ') || '12345'
-      : item.verify.domain === 'matrix'
-        ? `2 * ${item.answer.expression}`
-        : `${item.answer.expression} + 1`;
-    if ((await run(item, other)).result === 'pass') wrong.push(item.id);
-  }
-  assert.deepEqual(own, []);
-  assert.deepEqual(wrong, []);
+test('a matrix answer goes to the engine in the matrix domain, and the prompt says how to type it', async () => {
+  const matrix = draftItem('fixture-matrix', undefined, {
+    type: 'worked_maths',
+    prompt: 'Find AB.',
+    answer: { expression: '[[10, -1], [20, -1]]' },
+    verify: {
+      method: 'expression',
+      expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
+      domain: 'matrix',
+    },
+  });
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(matrix, says('[[10, -1], [20, -1]]'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].kind, 'working');
+  assert.equal(asked[0].expected.domain, 'matrix');
+  assert.deepEqual(asked[0].lines, ['[[10, -1], [20, -1]]']);
+  const refused = engine(false);
+  assert.equal(
+    (await runBlindAnswer(matrix, says('[[3, 4], [2, 6]]'), { now: AT, maths: refused.maths }))
+      .result,
+    'fail',
+  );
+  assert.match(blindAnswerPrompt(matrix).prompt, /\[\[1, 2\], \[3, 4\]\]/);
+  assert.doesNotMatch(blindAnswerPrompt(matrix).prompt, /10, -1/);
 });

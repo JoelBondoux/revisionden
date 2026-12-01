@@ -120,16 +120,17 @@ def _bars(text: str) -> str:
     return out
 
 
-MODULUS = re.compile(r"\||\babs\s*\(")
-
-
 def writes_modulus(text: str) -> bool:
     """True when the text is written with a modulus, ``|...|`` or ``abs(...)``.
 
     Decided from the text, before anything is parsed or subtracted: a modulus that cancels
-    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers.
+    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers. The text is split
+    into runs of letters exactly as the parser's name check splits it, so ``2abs(x)`` is seen as
+    the name ``abs`` just as the parser reads it. A run of letters longer than one is always a
+    function name (anything else is refused), so the run ``abs`` can only be the modulus.
     """
-    return bool(MODULUS.search(normalise(text)))
+    text = normalise(text)
+    return "|" in text or "abs" in re.findall(r"[a-zA-Z]+", text)
 
 
 def _check_powers(expr: Expr) -> None:
@@ -209,9 +210,10 @@ def parse_equation(text: str) -> Expr:
     return parse(parts[0]) - parse(parts[1])
 
 
-def are_equivalent(a: str, b: str) -> bool:
-    """True when two expressions are mathematically identical."""
-    difference = parse(a) - parse(b)
+def is_zero(difference: Expr) -> bool:
+    """True when an expression is zero. The engine's one rule for "the same value": every path
+    that compares two values (equivalence, working lines, final answers, content checks,
+    solution sets, formulas) asks this, so they cannot disagree."""
     if simplify(difference) == 0:
         return True
     # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
@@ -221,6 +223,16 @@ def are_equivalent(a: str, b: str) -> bool:
     return False
 
 
+def same_value(a: Expr, b: Expr) -> bool:
+    """True when two parsed expressions are mathematically identical (see ``is_zero``)."""
+    return is_zero(a - b)
+
+
+def are_equivalent(a: str, b: str) -> bool:
+    """True when two expressions are mathematically identical."""
+    return same_value(parse(a), parse(b))
+
+
 def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
     """True when the answers are exactly the solutions of the equation (or expression = 0)."""
     x = Symbol(variable)
@@ -228,8 +240,11 @@ def solutions_match(expression: str, answers: list[str], variable: str = "x") ->
     if writes_modulus(expression):
         # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
         real = Symbol(variable, real=True)
-        expected = {simplify(s) for s in solve(equation.subs(x, real), real)}
+        expected = solve(equation.subs(x, real), real)
     else:
-        expected = {simplify(s) for s in solve(equation, x)}
-    given = {simplify(parse(s)) for s in answers}
-    return expected == given
+        expected = solve(equation, x)
+    given = [parse(s) for s in answers]
+    # Compared as sets, by value: every solution is given and every given value is a solution.
+    return all(any(same_value(e, g) for g in given) for e in expected) and all(
+        any(same_value(g, e) for e in expected) for g in given
+    )

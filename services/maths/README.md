@@ -92,7 +92,9 @@ separate piece of work.
 `sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
 only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
 the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
-recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`. The logarithmic form
+recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on every path: one
+function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
+lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
 in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
 
 ## Matrices (opt-in)
