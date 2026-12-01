@@ -101,12 +101,20 @@ Tags: #product #rules #limits #defaults
   certificates): AQA for GCSE English Language, English Literature, Biology, Chemistry, Physics,
   Combined Science, Drama, French and A-Level Physics; Pearson Edexcel for GCSE Maths, History and
   A-Level Maths, Further Maths; OCR for A-Level Computer Science; WJEC Eduqas only for GCSE Film
-  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson reportedly reserves AI
-  training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
+  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson's website terms reserve
+  text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
 - A-Level target boards (owner, 2026-11-27): Maths and Further Maths = Pearson Edexcel, Computer
   Science = OCR H446, Physics = AQA.
+- OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
+  OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
+  republish specification text outside OCR centres ("All rights reserved"; centres' internal use
+  only; publishers must ask). Lead ruling 2026-12-01: OCR documents are cited by location only
+  (code and page, no quoted text), as Pearson documents are (decision 0013); quoted support comes
+  from the DfE subject content (Open Government Licence) where it covers the point. The content
+  validator rejects a quoted OCR citation and the quote checker never fetches from
+  `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -215,7 +223,10 @@ Tags: #product #rules #limits #defaults
   F7: the card turns both ways by tap, Space or Enter without a new attempt; a new card never
   shows its answer while turning; "Explain" steps come only from verified content (worked steps,
   else inline mark scheme, then `back_formula` and conditions, then the answer, then the verified
-  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used). On
+  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used).
+  F21: Explain is on the turned-over card face (bottom corner), so nothing below the card moves on
+  reveal. F20: cards made from multiple choice questions show their options; tapping one answers
+  and sets the rating (right Good, wrong Again); plain cards keep Show answer and self-rating. On
   2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
   1 numeric (`gcse-maths-h-n7-0001`).
 - Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
@@ -438,9 +449,10 @@ Tags: #product #rules #limits #defaults
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
   `docs/CONTENT_RUN_1MA1.md`; validation does not enforce it yet.
-- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Every pilot
-  citation has a verbatim quote from the 1MA1 specification Issue 2 (or, for the quadratic
-  formula, the DfE subject content DFE-00233-2013), with page and SHA-256. All pilot content is
+- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
+  (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
+  quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
+  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. All pilot content is
   still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
   recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
@@ -450,8 +462,9 @@ Tags: #product #rules #limits #defaults
   2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
-  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf has a
-  verbatim quote; all 111 pass the quote check exactly. Draft. Sourcing record:
+  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
+  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
@@ -484,7 +497,8 @@ Tags: #product #rules #limits #defaults
   decimals are compared without floating-point rounding (T1, 2026-11-26).
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
-  blind check. Rounded numeric answers set `decimal_places` or `significant_figures` (not
+  blind check. A number answer whose question names a letter that is not the answer may instead
+  give `answer.no_subject` (a reason); S4 items must give one or the other. Rounded numeric answers set `decimal_places` or `significant_figures` (not
   `tolerance`): only the value rounded half up and written to that accuracy is right (28.274 and
   28.270 are wrong for 2 dp). Validation requires the field whenever the question asks for
   the answer itself to be rounded ("give your answer correct to…", "round … to…"), not for
@@ -533,7 +547,7 @@ Tags: #product #rules #limits #defaults
   never marked as free text: a question asks for a column of bits, one bit, a count, or one of four
   options (`multiple_choice`) of which exactly one is equivalent. Truth tables list rows in
   counting order, top row first; Karnaugh maps use the order 00, 01, 11, 10 for rows and columns,
-  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval.
+  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval. Each cites its leaf by location and quotes the DfE line "Boolean algebra".
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -548,6 +562,10 @@ Tags: #product #rules #limits #defaults
   Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
   down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
   depend on these. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
 
 ## Reminders
 
@@ -669,8 +687,9 @@ Tags: #product #rules #limits #defaults
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk, and www.legislation.gov.uk for unit definitions only) and cached outside git with their
+- Quote check: sources are fetched only from official hosts (AQA, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson or OCR, and `location` citations are
+  skipped, decision 0013) and cached outside git with their
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
   which must be the nearest Part heading (a heading element on the page, not a "See Part III"
@@ -808,7 +827,9 @@ Tags: #product #rules #limits #defaults
   logged as important); the child's own target is set or cleared by the child on My stats (not
   logged). Each side sees both, with encouraging wording and no red when they differ. Only grades
   on a cited scale: GCSE Maths Edexcel 1MA1 (higher 9–3 and U, foundation 5–1 and U, 9–1 and U
-  with no tier chosen); every other subject and board says "not available yet". Changing the
+  with no tier chosen); every other subject and board says "not available yet". Scales are cited
+  from Ofqual on gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8,
+  2026-12-01). Changing the
   board or tier (parent or child, E3) clears either target that is not on the new scale.
   `enrolments.parent_target_grade` and `student_target_grade` (migration 0017). Detail:
   `docs/PRODUCT_RULES.md` (Statistics dashboards, Target grades).

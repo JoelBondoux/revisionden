@@ -11,30 +11,20 @@ A free-text Boolean expression cannot be marked as text (one function has many c
 so a question asks for something with exactly one right form: a column of bits, one bit, a count,
 or one of four options where exactly one is equivalent. Every question states what it depends on
 (row order, Karnaugh map order, when a flip-flop changes).
+
+Citations (lead ruling 2026-12-01): the OCR topic leaf by location only, and the DfE subject content
+line "Boolean algebra" (``alevel_cs_sources``).
 """
 
 import ast
-import json
 import re
 from itertools import combinations, permutations, product
-from pathlib import Path
 
 from app.cs import logic
+from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
-_TREE = Path(__file__).resolve().parents[4] / "content/topic-trees/alevel-computer-science-ocr-h446.json"
 GRAY = ["00", "01", "11", "10"]
-
-
-def _leaf_citation(topic: str) -> dict:
-    def leaves(nodes):
-        for node in nodes:
-            yield from leaves(node["children"]) if "children" in node else [node]
-
-    tree = json.loads(_TREE.read_text())
-    leaf = next(n for n in leaves(tree["topics"]) if n["id"] == topic)
-    [citation] = leaf["citations"]
-    return {**citation, "supports": ["question"]}
 
 
 # ---- the second method: an evaluator that does not use app.cs.logic ----
@@ -717,7 +707,7 @@ def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=90,
     return Template(
         id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
         type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
-        source_ref=f"OCR H446 specification 1.4.3({letter})", citations=(_leaf_citation(topic),),
+        source_ref=f"OCR H446 specification 1.4.3({letter})", citations=(sources.ocr_location(topic), dict(sources.BOOLEAN_ALGEBRA)),
         params=tuple(params), rules=tuple(rules), write=_with_facts(write, facts),
         recheck=recheck, engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
 

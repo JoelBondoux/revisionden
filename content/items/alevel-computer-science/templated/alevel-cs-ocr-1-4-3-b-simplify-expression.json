@@ -23,29 +23,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -53,7 +62,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -61,24 +70,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:17Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:27:48Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:27:49Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:32:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -107,29 +100,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -137,7 +139,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -145,24 +147,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:18Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:27:51Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:01Z",
-          "notes": "wrong_answer (answer): The marked answer is option 3, but the expression simplifies as follows: (¬A ∧ C) ∨ (¬A ∧ ¬C) = ¬A ∧ (C ∨ ¬C) = ¬A, so the whole expression is ¬A ∨ (¬B ∧ C), which is option 0? No: option 3 is exactly ¬A ∨ (¬B ∧ C), so with options numbered from 0 the marked answer should be option 3 only if numbering is 0-based. However the item states answer.option = 3 and correct_option_text = '¬A ∨ (¬B ∧ C)', which are consistent. The actual issue is that option 1, ¬A ∨ ¬B, is not equivalent, and option 0, ¬A ∨ C, is not equivalent, so no wrong answer here.; second_correct_option (options): Option 0, ¬A ∨ C, is also equivalent to the given expression? Check: original simplifies to ¬A ∨ (¬B ∧ C). This is not equivalent to ¬A ∨ C in general, e.g. A=true, B=true, C=true gives both true; A=true, B=false, C=false gives original false and option 0 false; A=true, B=false, C=true gives both true; A=false, B=true, C=false gives both true. Need a counterexample: A=true, B=true, C=false gives both false. No counterexample arises because ¬A ∨ (¬B ∧ C) does not imply C when A is true and B false, but then C must be true anyway. In fact ¬A ∨ (¬B ∧ C) is not equivalent to ¬A ∨ C? Counterexample A=true, B=true, C=true gives both true; A=true, B=false, C=false gives both false. Still none found. Using absorption/distribution does not convert them, and A=true, B=true, C=false gives false/false. A=false gives both true. So when A=true, expression becomes ¬B ∧ C, while option 0 becomes C; with B=true and C=true both true, with B=true and C=false both false, with B=false and C=true both true, with B=false and C=false both false: they match because ¬B ∧ C is not equal to C, but under A=true the original after simplification is (false∧C)∨(false∧¬C)∨(¬B∧C)=¬B∧C, while option 0 is C, so A=true,B=true,C=true gives original false? No, original gives (0∧1)∨(0∧0)∨(0∧1)=0, while option 0 gives 1. Therefore option 0 is not equivalent. This reported issue does not stand.; factual_error (explanation): The explanation claims only that the marked option has the same truth table, but a direct simplification is available and should agree: (¬A ∧ C) ∨ (¬A ∧ ¬C) = ¬A, so the expression becomes ¬A ∨ (¬B ∧ C). The statement in the explanation is correct, but it is unverified by shown rows. However this is not itself an error.; confidence low"
+          "at": "2026-12-01T04:32:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -191,29 +177,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -221,7 +216,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -229,24 +224,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:19Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:03Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:04Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:32:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -275,29 +254,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -305,7 +293,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -313,24 +301,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:20Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:06Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:07Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:32:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -359,29 +331,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -389,7 +370,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -397,24 +378,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:21Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:09Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:10Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:32:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -443,29 +408,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -473,7 +447,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -481,24 +455,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:22Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:12Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:13Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that \"B ∨ (¬A ∧ ¬C) has the same truth table as ... on all 8 rows; each other option differs on at least one row.\" This is a factual claim about truth-table equivalence, but no quoted source supports that claim, and the instruction says any factual claim in the explanation needs a quoted source."
+          "at": "2026-12-01T04:32:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -527,29 +485,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.3 Boolean Algebra, point (b) (page 9; PDF page 15)",
-        "quote": "Manipulate Boolean expressions, including the use of Karnaugh maps to simplify Boolean expressions.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-1-4-3-b-simplify-expression", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-3-b-simplify-expression v1",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-3-b-simplify-expression (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -557,7 +524,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T00:00:00Z",
+          "at": "2026-12-01T04:32:04Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method (its own evaluator built on Python's ast module, the shapes of the two expressions, or binary arithmetic); the two agreed."
         },
         {
@@ -565,24 +532,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T15:25:23Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:15Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T15:28:17Z",
-          "notes": "unsupported_claim (explanation): The explanation claims that \"A ∨ (¬B ∧ ¬C) has the same truth table as (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬B ∧ ¬C) on all 8 rows; each other option differs on at least one row.\" The source only supports manipulating/simplifying Boolean expressions; it does not quote or support this specific truth-table claim. Per the instructions, any factual claim in the explanation needs a quoted source."
+          "at": "2026-12-01T04:32:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

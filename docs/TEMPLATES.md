@@ -132,8 +132,10 @@ OCR H446 (board confirmed by the owner). `app/templates/alevel_cs.py`, built wit
 - Answers come from the CS engine (`app/cs/bases.py`, `app/cs/floating.py`). Each `recheck`
   reads the question text back and recomputes by another method (place values, Python's own
   integer conversions, digit tables, bit weights), so `GenerationError` stops any disagreement.
-- Citations are the topic tree leaf's own citation (quote check passed), with `supports:
-["question"]`; a test checks they match the tree word for word.
+- Citations: the topic tree leaf's own location citation (no quoted text; OCR is cited by location
+  only), with `supports: ["question"]`, plus a quoted line from the DfE subject content for
+  computer science (`app/templates/alevel_cs_sources.py`); a test checks the OCR citation matches
+  the tree word for word.
 - Every question states the conventions it depends on (8 bits, two's complement, the floating
   point format), and a guard test fails if one does not.
 - Hints and explanations that state a rule the specification does not state (two's complement
@@ -181,6 +183,8 @@ preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
   swapped), each checked not to be equivalent.
 - Questions state what they depend on: truth table rows in counting order, top row first;
   Karnaugh map rows and columns in the order 00, 01, 11, 10; when a D type flip-flop changes.
+- Citations: the leaf's location citation plus the DfE subject content line "Boolean algebra"
+  (`alevel_cs_sources.BOOLEAN_ALGEBRA`).
 - `core.make_item` now copies `options`; the preview shows them with the right one in bold.
 - A Karnaugh map question asks for the simplest sum of products (a factored form can have fewer
   letters). Every item that uses OCR's symbols lists what they mean as a fact (decision 0009).
