@@ -722,7 +722,7 @@ first reading of the rule; the table above shows the change from the original ta
 
 ## Algebra (A1 to A25), 2026-12-01
 
-Pitched against the guide. 131 of 280 items changed (113 down, 18 up).
+Pitched against the guide. 129 of 280 items changed (111 down, 18 up).
 Pitched under the guide as closed by the lead after the Number pass (rule (a), reading 2: an operation on the problem always counts, even with times-table arithmetic). Most of the drop is recall and one-operation questions (notation, graph shapes, transformations of graphs, reading a turning point), which are 1s. The main remaining difference is the model counting a whole linear equation, expansion or substitution written on one line as one step ("solve 3(2x − 1) = 21" as a 1), where the guide counts each operation; per the lead, differences with the model are now recorded, not ruled on. Two items are two steps apart: A7-0104 ("f(x) = 4x + 9; find a with f(a) = 1", ours 3, model 1: form the equation, subtract, divide) and A22-0108 ("solve (x − 1)(x − 5) < 0", ours 2, model 4: read the roots, then take the region between them, the taught routine).
 
 | Item     | Old | New |
@@ -750,7 +750,6 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A4-0112  | 2   | 1   |
 | A5-0104  | 5   | 4   |
 | A5-0105  | 1   | 2   |
-| A5-0106  | 2   | 1   |
 | A6-0103  | 3   | 2   |
 | A6-0104  | 3   | 2   |
 | A7-0102  | 2   | 1   |
@@ -808,7 +807,6 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A15-0105 | 3   | 2   |
 | A15-0106 | 4   | 3   |
 | A15-0109 | 2   | 1   |
-| A16-0102 | 2   | 1   |
 | A16-0103 | 2   | 1   |
 | A16-0105 | 3   | 2   |
 | A16-0111 | 2   | 1   |
@@ -862,6 +860,13 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 **Independent check.** Two samples (offset 1 and offset 2), rated blind by
 `openai:gpt-5.4-2026-03-05` against the guide: exact agreement 34 of 50 and 37 of 50, within one
 step 49 of 50 and 49 of 50 (after the region rule below).
+
+### Rounding is a step (Codex on #556)
+
+A16-0102 (√20, then round to 3 significant figures) and A5-0106 (9π from a given formula, then round
+to 1 decimal place) were first lowered to 1, but the guide counts rounding to an accuracy as a step,
+so both are two steps and keep their original 2. They are no longer in the table above. No other
+Algebra item with a rounded answer is at 1.
 
 ### Region, interval or case (lead ruling 2026-12-01)
 

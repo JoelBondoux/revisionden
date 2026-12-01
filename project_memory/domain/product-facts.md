@@ -547,7 +547,9 @@ Tags: #product #rules #limits #defaults
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
   prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
   at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
-  or two units converted. The 1 / 2 line is
+  or two units converted. Deciding a region, interval or case by reasoning (the sign of a
+  quadratic, which root is valid, a maximum or a minimum) is a step and puts an item at 3 or above
+  (lead ruling 2026-12-01). Rounding to an accuracy is a step. The 1 / 2 line is
   counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
