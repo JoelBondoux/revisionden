@@ -182,7 +182,11 @@ and an option the engine cannot decide fails.
 | `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
 
 A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
-fraction that is not 0), never to prove them equal.
+fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
+defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
+decided either way: it exists for some values of the letters and not for others. An equation with
+such an inverse is a statement wherever the inverse exists, and `where` may not name one. The zero
+vector counts as parallel to every vector.
 
 ## Content checks
 

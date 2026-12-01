@@ -124,6 +124,9 @@ class _Reader:
     def __init__(self, text: str, matrices: list[ImmutableMatrix], names: dict[str, Value] | None = None):
         self.matrices = matrices
         self.names = names or {}
+        # What had to be non-zero for the value to exist but depends on letters: the determinant of
+        # an inverse, a divisor. Empty when the value exists whatever the letters stand for.
+        self.conditions: list[Expr] = []
         self.tokens: list[str] = []
         position = 0
         text = text.rstrip()
@@ -176,7 +179,9 @@ class _Reader:
                 if _is_matrix(other):
                     raise ValueError("Dividing by a matrix is not defined: multiply by its inverse")
                 if is_zero(other):
-                    raise ValueError("Cannot divide by zero")
+                    raise NotDefined("Cannot divide by zero")
+                if other.free_symbols:
+                    self.conditions.append(other)
                 value = _bounded(ImmutableMatrix(value / other)) if _is_matrix(value) else value / other
             elif _is_matrix(value) and _is_matrix(other):
                 if value.cols != other.rows:
@@ -208,8 +213,10 @@ class _Reader:
             return base.T
         exponent = self.whole_number()
         if not _is_matrix(base):
+            if exponent < 0 and base.free_symbols:
+                self.conditions.append(base)
             return base**exponent
-        return _matrix_power(base, exponent)
+        return _matrix_power(base, exponent, self.conditions)
 
     def whole_number(self) -> int:
         bracket = self.peek() == "("
@@ -252,7 +259,7 @@ class _Reader:
                 self.take(",")
                 arguments.append(self.sum())
         self.take(")")
-        return _call(name, arguments)
+        return _call(name, arguments, self.conditions)
 
 
 def _matrix_argument(name: str, arguments: list[Value], count: int = 1) -> ImmutableMatrix:
@@ -280,7 +287,7 @@ def _turn(angle: Expr) -> tuple[Expr, Expr]:
     return simplify(cos(radians)), simplify(sin(radians))
 
 
-def _call(name: str, arguments: list[Value]) -> Value:
+def _call(name: str, arguments: list[Value], conditions: list[Expr]) -> Value:
     if name in ("det", "inv", "rank", "rows", "cols"):
         matrix = _matrix_argument(name, arguments)
         if name == "rows":
@@ -293,7 +300,7 @@ def _call(name: str, arguments: list[Value]) -> Value:
             return Integer(matrix.rank(iszerofunc=is_zero))
         if matrix.rows != matrix.cols:
             raise NotDefined(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
-        return simplify(_determinant(matrix)) if name == "det" else _matrix_power(matrix, -1)
+        return simplify(_determinant(matrix)) if name == "det" else _matrix_power(matrix, -1, conditions)
     if name == "entry":
         matrix = _matrix_argument(name, arguments, 3)
         if any(_is_matrix(a) or not isinstance(simplify(a), Integer) for a in arguments[1:]):
@@ -380,14 +387,17 @@ def _size(matrix: ImmutableMatrix) -> str:
     return f"{matrix.rows} by {matrix.cols}"
 
 
-def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
+def _matrix_power(matrix: ImmutableMatrix, exponent: int, conditions: list[Expr] | None = None) -> ImmutableMatrix:
     if matrix.rows != matrix.cols:
         raise NotDefined("Only a square matrix can be raised to a power")
     matrix = _bounded(matrix)
     if exponent < 0:
         _letters_fit(matrix, "The inverse")
-        if is_zero(_determinant(matrix)):
+        determinant = _determinant(matrix)
+        if is_zero(determinant):
             raise NotDefined("A singular matrix (determinant 0) has no inverse")
+        if conditions is not None and simplify(determinant).free_symbols:
+            conditions.append(determinant)
         matrix, exponent = _bounded(ImmutableMatrix(matrix.inv())), -exponent
     result = ImmutableMatrix.eye(matrix.rows)
     for _ in range(exponent):
@@ -395,9 +405,11 @@ def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
     return result
 
 
-def evaluate(text: str, names: dict[str, Value] | None = None) -> Value:
+def evaluate(text: str, names: dict[str, Value] | None = None, conditions: list[Expr] | None = None) -> Value:
     """The value of an expression with matrices: a matrix, or a number or expression. ``names``
-    gives the matrices a question has named (single letters)."""
+    gives the matrices a question has named (single letters). ``conditions``, when given, receives
+    everything that had to be non-zero for the value to exist and depends on letters (the
+    determinant of an inverse, a divisor): the value exists only where none of them is 0."""
     if any(len(name) != 1 or not name.isalpha() for name in names or {}):
         raise ValueError("A matrix is named with a single letter")
     text = normalise(text)
@@ -408,7 +420,10 @@ def evaluate(text: str, names: dict[str, Value] | None = None) -> Value:
     if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
     lifted, matrices = _lift_literals(text)
-    value = _Reader(lifted, matrices, names).read()
+    reader = _Reader(lifted, matrices, names)
+    value = reader.read()
+    if conditions is not None:
+        conditions.extend(reader.conditions)
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
 
