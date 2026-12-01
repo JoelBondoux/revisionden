@@ -103,14 +103,95 @@ These were reported to the lead (2026-12-01); engine changes belong to another l
 land, items whose answer is one real number are checked by the engine in real arithmetic, and
 every other answer type is recorded here, strand by strand, as not engine-checked.
 
-## Items
+## Items, strand B (complex numbers)
 
-None yet. Strands follow one pull request each, complex numbers first, then matrices. All land as
-`draft`. The fact-check stage is capped at present; each strand's section here will list what
-could not be checked.
+`content/items/alevel-further-maths/complex-numbers/b1.json` to `b11.json`: 132 draft items, 31
+learning points, at least 3 items per learning point, every item with a hint and an explanation.
+
+| Topic | Items | Learning points | Multiple choice | Short answer | Numeric |
+| ----- | ----- | --------------- | --------------- | ------------ | ------- |
+| B1    | 12    | 3               | 10              | 0            | 2       |
+| B2    | 15    | 4               | 3               | 8            | 4       |
+| B3    | 11    | 2               | 4               | 3            | 4       |
+| B4    | 10    | 3               | 4               | 3            | 3       |
+| B5    | 16    | 4               | 9               | 1            | 6       |
+| B6    | 8     | 2               | 4               | 2            | 2       |
+| B7    | 12    | 3               | 10              | 0            | 2       |
+| B8    | 13    | 3               | 8               | 1            | 4       |
+| B9    | 13    | 3               | 10              | 1            | 2       |
+| B10   | 11    | 2               | 7               | 0            | 4       |
+| B11   | 11    | 2               | 7               | 2            | 2       |
+| Total | 132   | 31              | 76              | 21           | 35      |
+
+**Citations.** Each item's first citation is its topic leaf's DfE statement with
+`supports: ["question"]`: it puts the question in scope and backs nothing else. Where the DfE
+appendices state a fact in words, a second citation backs it: the loci statements in Appendix B
+(page 20) for B7, the notation list in Appendix A for "imaginary part" (7.2) and "complex
+conjugate" (7.9), and the Appendix B headings for B9. B2 and the root-finding items in B10 quote a
+different run of their statement ("Add, subtract, multiply and divide complex numbers in the form",
+"Find the n distinct") so the quote matches what the question asks. Quote check, 2026-12-01: 215
+of 215 citations exact, 0 near matches.
+
+**How the answers were checked.**
+
+- Every item was written with an exact SymPy check of its answer (roots, products, moduli,
+  arguments, identities), and a multiple-choice item's wrong options were checked to be wrong.
+  The writing script stops if any check is not exactly true. Trigonometric identities (B8, B9)
+  were tested at 12 values of θ to 30 digits.
+- **Engine-checked (35 numeric items):** the answer is one real number, and `verify.expression`
+  gives it in real arithmetic the maths engine can read (for example a modulus as
+  `sqrt(6^2 + 8^2)`, a real part as `2*3 - 1*(-2)`).
+- **Not engine-checked (97 items: 76 multiple choice, 21 short answer):** answers in the form
+  a + bi, modulus-argument or exponential form, sets of complex roots, loci and identities. The
+  maths engine cannot read these yet, so each rests on the SymPy check at writing time. The
+  grounded-writing note on every item says which.
+- Short answers in the form a + bi use whole-number parts and `any_order`, so "7 - 2i" and
+  "-2i + 7" both mark right. Number answers that the question names (a, b, c, r, Re(z), Im(z))
+  set `answer.subject`.
+
+**Model checks** (OpenAI `gpt-5.4-2026-03-05` for both steps; Gemini returned HTTP 429, capped).
+
+- Blind answer: 116 of 132 agree. The 16 that disagree (B1-0008, B1-0009, B2-0010, B2-0011,
+  B3-0010, B4-0007, B6-0004, B7-0010, B8-0002, B8-0003, B8-0004, B10-0004, B10-0010, B10-0011,
+  B11-0005, B11-0006) were each recomputed a third way, with plain floating-point complex
+  arithmetic, and the keyed answer is right in all 16 (for example the model gave 9 for the
+  distance between -2 + i and 6 - 5i, which is 10). They are recorded as failed and go to
+  individual review; they were not re-run to get a pass.
+- Adversarial review: 92 of 132 pass. Of the 40 that fail, 39 are "a claim the quoted sources do
+  not back" (the reviewer wants a quoted source for standard method facts in the hint or
+  explanation, such as i² = -1 or "moduli multiply and arguments add", and for questions whose
+  DfE quote had to be shortened), and one (B10-0002) is an unsure reviewer with no problem named.
+  One of the 39 (B11-0004) is also marked "outside specification": see the scope query below.
+  None reports a wrong answer, a factual error or a second correct option in the items as they
+  stand.
+- Fixed after the first review pass, then re-checked: the three "write in modulus-argument form"
+  items in B5 and B9-0001 now state the range of the argument (-π < θ ≤ π), because the reviewer
+  pointed out that 3π/2 is as valid as -π/2 without it. 35 items changed after the first pass
+  (those four, the B9 and B10 citations, and the numeric items given `answer.subject`); their
+  two model checks were run again on the changed item. Three of them had failed the blind answer
+  before the change (B1-0009, B2-0011, B9-0006): B9-0006 passed on the changed item, the other
+  two failed again and stay in the list above. B10-0004 passed before its citation changed and
+  failed after, so it is in the list too.
+- Fact check (step 4b): **not run** (capped). One item lists `facts` and has
+  `needs_human_approval`: B8-0005, which asks for the statement of de Moivre's theorem. The DfE
+  statement names the theorem but does not state it.
+
+**Standard facts the cited DfE quotes name but do not state** (so review can see them): i² = -1;
+how to multiply and divide in the form a + bi; modulus by Pythagoras and argument from the
+quadrant; moduli multiply and arguments add (the DfE gives this only as a typeset formula in
+Appendix B, which cannot be quoted as text); de Moivre's theorem; e^(iθ) = cos θ + i sin θ (also
+typeset only); all nth roots share a modulus and are spaced 2π/n apart; the nth roots of unity add
+up to zero.
+
+**Scope query for review.** DfE B11 reads "Use complex roots of unity to solve geometric
+problems". Six B11 items (learning point `properties-of-roots-of-unity`) are algebra with roots of
+unity (their sum, powers of ω) rather than geometry. They are the working that the geometric
+items use, but a reviewer may prefer them under B10 or removed.
 
 ## Still open
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Owner to say which optional papers are taken.
 - Engine support for the answer types listed above.
+- Complex numbers: 16 blind-answer disagreements and 40 adversarial-review failures to review
+  individually; the fact check has not been run; the B11 scope query.

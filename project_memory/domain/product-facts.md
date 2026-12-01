@@ -471,6 +471,14 @@ Tags: #product #rules #limits #defaults
   not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
+  `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
+  each, all with a hint and an explanation. 35 numeric items are checked by the maths engine in
+  real arithmetic; the other 97 (answers such as a + bi) rest on an exact SymPy check made when
+  written, because the engine cannot read complex numbers yet. All 215 quotes exact. Blind answer
+  (OpenAI only, Gemini capped): 116 agree; the 16 that do not were recomputed and the keyed
+  answers are right. Adversarial review: 92 pass; the 40 failures ask for quoted sources for
+  standard method facts. Fact check not run. All of these go to individual review.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
