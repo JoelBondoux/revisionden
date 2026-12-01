@@ -205,7 +205,8 @@
                   "cs_logic_equivalence",
                   "complex_value",
                   "complex_expression",
-                  "complex_solve"
+                  "complex_solve",
+                  "matrix_value"
                 ]
               }
             }

@@ -96,6 +96,10 @@ only proves the check given, so reviewers check that it captures the fact.
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
