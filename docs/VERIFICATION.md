@@ -395,6 +395,10 @@ any that reach content by hand, naming the field (for example
 `control character U+0000 in verification.checks[5].notes`). Postgres cannot store `\u0000` in
 jsonb, so one such character fails the whole content sync (22P05).
 
+**Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
+may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
+nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional

@@ -17,6 +17,7 @@ import { useLearnApi } from './learnApi';
 import { NewRewards } from './NewRewards';
 import { DraftBanner, ItemInput, toAnswer, type Draft } from './parts';
 import { MORE_TIME_SECONDS, canAddTime, secondsLeft as timeLeft } from './startingTestTime';
+import { typedRow, UnreadableLineNote } from './unreadable';
 
 const clockText = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} left`;
@@ -73,6 +74,8 @@ function Runner({
   const [draft, setDraft] = useState<Draft>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ ref: ErrorDetails | undefined } | null>(null);
+  /** A line of typed working the engine could not read (F27): retype it, nothing recorded. */
+  const [unreadableLine, setUnreadableLine] = useState<number | null>(null);
   const earned = useRef<RewardCardResponse[]>([]);
   const [secondsLeft, setSecondsLeft] = useState(test.timeLimitSeconds);
   const startedAt = useRef(Date.now());
@@ -139,6 +142,7 @@ function Runner({
   async function next(skip: boolean) {
     setBusy(true);
     setError(null);
+    setUnreadableLine(null);
     try {
       if (!skip && answer !== null) {
         play('submit', { mode: 'test' });
@@ -149,6 +153,11 @@ function Runner({
           mode: 'test',
           startingTestId: test.id,
         });
+        // F27: an unreadable line is not an answer: stay here so it can be retyped.
+        if ('unreadable' in marked) {
+          setUnreadableLine(typedRow(typeof draft === 'string' ? draft : '', marked.line));
+          return;
+        }
         // Test mode stays quiet: rewards are announced on the results screen.
         // Unmarked (F12) earns nothing; the test moves on as usual.
         if (!('unmarked' in marked)) earned.current = [...earned.current, ...marked.newlyEarned];
@@ -184,6 +193,7 @@ function Runner({
       <h1>Starting test</h1>
       <ItemInput key={item.id} item={item} draft={draft} disabled={busy} onChange={setDraft} />
       <div className="lesson__footer">
+        {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
         {error && (
           <div role="alert" className="feedback feedback--wrong">
             <p>Something went wrong. Please try again.</p>

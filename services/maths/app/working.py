@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import Abs, Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
 from app.equivalence import parse
 from app.forms import FORMS, in_form
@@ -61,6 +61,25 @@ class Line:
         for eq in self.equations:
             found |= eq.zero_form.free_symbols
         return found
+
+
+class UnreadableLine(ValueError):
+    """A line of working the engine cannot read (F27): the student is told which, and how to
+    type it; it is never marked wrong."""
+
+    def __init__(self, line: int, reason: str):
+        super().__init__(f"Line {line + 1} could not be read: {reason}")
+        self.line = line
+
+
+def _parse_lines(lines: list[str], subject: str | None) -> list["Line"]:
+    parsed = []
+    for index, text in enumerate(lines):
+        try:
+            parsed.append(_parse_line(text, subject))
+        except ValueError as err:
+            raise UnreadableLine(index, str(err)) from err
+    return parsed
 
 
 @dataclass(frozen=True)
@@ -114,8 +133,18 @@ def _same_sets(a, b) -> bool:
     return a == b
 
 
-def _solution_set(line: Line, variable: Symbol):
-    return Union(*(solveset(eq.zero_form, variable, domain=S.Complexes) for eq in line.equations))
+def _has_modulus(line: Line) -> bool:
+    return any(eq.zero_form.has(Abs) for eq in line.equations)
+
+
+def _solution_set(line: Line, variable: Symbol, real: bool = False):
+    """The line's solutions: over the complex numbers, or the real numbers when ``real`` is set.
+
+    A modulus equation is about a real unknown (SymPy cannot invert a modulus over the complex
+    numbers), so a step with a modulus on either side of it is compared over the reals.
+    """
+    domain = S.Reals if real else S.Complexes
+    return Union(*(solveset(eq.zero_form, variable, domain=domain) for eq in line.equations))
 
 
 def _equations_follow(before: Line, after: Line, subject: Symbol | None = None) -> bool:
@@ -125,7 +154,8 @@ def _equations_follow(before: Line, after: Line, subject: Symbol | None = None) 
         return truth[0] == truth[1]
     if len(symbols) == 1:
         (variable,) = symbols
-        return _same_sets(_solution_set(before, variable), _solution_set(after, variable))
+        real = _has_modulus(before) or _has_modulus(after)
+        return _same_sets(_solution_set(before, variable, real), _solution_set(after, variable, real))
     if len(before.equations) != 1 or len(after.equations) != 1:
         return False
     ratio = simplify(before.equations[0].zero_form / after.equations[0].zero_form)
@@ -216,7 +246,7 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     if len(lines) > MAX_LINES:
         raise ValueError(f"Give at most {MAX_LINES} lines of working")
     subject = (expected or {}).get("subject")
-    parsed = [_parse_line(text, subject) for text in lines]
+    parsed = _parse_lines(lines, subject)
     letter = Symbol(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
     first_wrong = next(
         (i for i in range(1, len(parsed)) if not _follows(parsed[i - 1], parsed[i], letter)),
