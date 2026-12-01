@@ -184,7 +184,7 @@
           "engine": {
             "type": "object",
             "required": ["kind"],
-            "description": "Optional maths engine check that proves the fact (services/maths app/content_check.py and app/facts.py; fields per kind in docs/VERIFICATION.md step 4b). For example {\"kind\": \"transformation\", \"graph\": \"f(x - a)\", \"image\": \"(x + a, y)\"}.",
+            "description": "Optional maths engine check that proves the fact (services/maths app/content_check.py, app/facts.py and app/cs/facts.py; fields per kind in docs/VERIFICATION.md step 4b). For example {\"kind\": \"transformation\", \"graph\": \"f(x - a)\", \"image\": \"(x + a, y)\"}.",
             "properties": {
               "kind": {
                 "enum": [
@@ -198,7 +198,11 @@
                   "sign_change",
                   "parallel",
                   "trig_value",
-                  "graph_measure"
+                  "graph_measure",
+                  "cs_arithmetic",
+                  "cs_base",
+                  "cs_signed",
+                  "cs_logic_equivalence"
                 ]
               }
             }
@@ -294,6 +298,12 @@
       "minLength": 1,
       "maxLength": 20,
       "description": "What the answer is the value of, such as t or f^-1(x): an answer written \"<subject> = ...\" is read as its right-hand side."
+    },
+    "answer_no_subject": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "Why a number answer has no subject although its question names a letter (the letter names a curve, line or class interval, not the answer). Read by the S4 marking guard."
     },
     "marks": {
       "type": "integer",
@@ -411,6 +421,9 @@
               },
               "description": "Units the answer may end with, or leave off (for example cm)."
             },
+            "no_subject": {
+              "$ref": "#/$defs/answer_no_subject"
+            },
             "kind": {
               "enum": ["hex"],
               "description": "Compare as a value of this kind. hex: case, a 0x prefix and leading zeros are ignored (0x2F, 2f and 02F all match 2F)."
@@ -457,6 +470,9 @@
             },
             "subject": {
               "$ref": "#/$defs/answer_subject"
+            },
+            "no_subject": {
+              "$ref": "#/$defs/answer_no_subject"
             },
             "form": {
               "$ref": "#/$defs/answer_form"

@@ -121,7 +121,10 @@ def test_items_have_the_content_item_shape(template):
         assert item["id"].startswith(template.topic + "-t")
         assert item["explanation"] and item["hint"]
         assert "maths-engine" in item["checked_by"]
-        assert item["citations"] and all(c["quote"] for c in item["citations"])
+        # Decision 0013: Pearson by location only, and a quoted DfE source beside it.
+        pearson = [c for c in item["citations"] if c["publisher"] == "Pearson Edexcel"]
+        assert pearson and all(c["source_type"] == "location" and "quote" not in c for c in pearson)
+        assert any(c["publisher"] == "DfE" and c["quote"] for c in item["citations"])
         assert item["verification"]["status"] == "draft"
         names = [c["name"] for c in item["verification"]["checks"]]
         assert names == ["grounded-writing", "maths-engine"]
@@ -138,10 +141,11 @@ def test_every_template_cites_a_quote_already_used_by_items_in_its_topic():
             continue
         for item in json.loads(path.read_text()):
             for c in item["citations"]:
-                used.setdefault(item["topic"], set()).add((c["location"], c["quote"], c.get("sha256")))
+                used.setdefault(item["topic"], set()).add(
+                    (c["location"], c.get("quote"), c.get("sha256")))
     for template in TEMPLATES:
         for c in template.citations:
-            assert (c["location"], c["quote"], c.get("sha256")) in used[template.topic], template.id
+            assert (c["location"], c.get("quote"), c.get("sha256")) in used[template.topic], template.id
 
 
 # --- the cross-check ----------------------------------------------------------------------
