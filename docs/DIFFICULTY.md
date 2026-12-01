@@ -58,6 +58,9 @@ would use.
   sin θ = opposite ÷ hypotenuse), an angle with the cosine rule, anything with the sine rule, or
   the angle or radius of a sector or circle from its arc length or area, is a rearrangement.
 - Converting two units in one item (metres and seconds) makes it a 3.
+- Applying an index law is a step even when the arithmetic is a one-digit fact: multiplying or
+  dividing powers, a power of a power, a negative index (the reciprocal) or a fractional index (the
+  root, then the power). Rounding a number to an accuracy is a step (added by the Number re-pitch).
 - One step on its own is a 1; one step that needs a recalled formula (pressure = force ÷ area) or
   one unit conversion is a 2. Pure recall with no working is a 1.
 - Applying the same multiplier n times counts as at least two steps: forming the power, then
