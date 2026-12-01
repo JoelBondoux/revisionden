@@ -469,7 +469,19 @@ export async function focusRingFailures(page: Page, count = 3) {
           if (!unseen(a)) shown = a;
       }
       const r = shown.getBoundingClientRect();
-      const name = (el.getAttribute('aria-label') ?? shown.textContent ?? el.tagName)
+      // A radio is named after its group (the question), not its own option: options can be
+      // shuffled on every serve, so the first in tab order changes from run to run (train #468).
+      const radio = el instanceof HTMLInputElement && el.type === 'radio';
+      const group = radio
+        ? (el.closest('fieldset')?.querySelector('legend')?.textContent ??
+          el.closest('[role="radiogroup"]')?.getAttribute('aria-label') ??
+          (el as HTMLInputElement).name)
+        : null;
+      const name = (
+        group != null
+          ? `radio: ${group}`
+          : (el.getAttribute('aria-label') ?? shown.textContent ?? el.tagName)
+      )
         .replace(/\s+/g, ' ')
         .trim();
       return {
