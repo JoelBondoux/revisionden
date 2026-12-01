@@ -133,6 +133,7 @@ const MEASURE_SPELLINGS = {
   '°': ['degree', 'degrees', 'deg'],
   rad: ['radian', 'radians'],
   '£': ['pound', 'pounds', 'gbp'],
+  $: ['dollar', 'dollars', 'usd'],
   pence: [],
   // Imperial units are never the metric unit on a card, so naming one is a mismatch.
   in: ['inch', 'inches'],
@@ -178,7 +179,10 @@ function readNumber(text) {
   if (!m) return null;
   const tail = tailText(m[2]);
   if (/^\^|[*+()<>]|\b(?:or|and)\b/.test(tail)) return null;
-  const unit = PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? (money ? '£' : null));
+  // The currency sign is kept, so "$121" is never "£121" (Codex on #433).
+  const sign = money ? money[0].trim() : null;
+  const unit = PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? sign);
+  if (sign && unit !== sign) return null;
   return { value: m[1].replace(/\s+/g, ''), tail, unit };
 }
 

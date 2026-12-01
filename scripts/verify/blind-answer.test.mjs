@@ -584,6 +584,8 @@ test('money passes only against a money key or a question that asks for pounds (
   assert.equal(await run('£121', '121 pounds'), 'pass');
   assert.equal(await run('£121', '£121'), 'pass');
   assert.equal(await run('£121', '121'), 'pass');
+  assert.equal(await run('£121', '$121'), 'fail');
+  assert.equal(await run('£121', '121 dollars'), 'fail');
 });
 
 test('a word that changes the value never passes as a unit (Codex on #433)', async () => {
@@ -797,6 +799,7 @@ function mutations(number, tail) {
   ];
   if (!/%|per\s?cent/i.test(tail)) out.push(`${number}%`);
   if (!/^(?:£|pounds?)$/i.test(tail)) out.push(`£${number}`);
+  out.push(`$${number}`);
   const decimal = asDecimal(number);
   out.push(decimal ?? `${Number(number) * 2}/2`);
   return out;
