@@ -155,6 +155,17 @@ const MEASURE_SPELLINGS = {
   week: ['weeks'],
   year: ['years', 'yr', 'yrs'],
   '°': ['degree', 'degrees', 'deg'],
+  rad: ['radian', 'radians'],
+  // Imperial units are never the metric unit on a card, so naming one is a mismatch.
+  in: ['inch', 'inches'],
+  ft: ['foot', 'feet'],
+  yd: ['yard', 'yards'],
+  mile: ['miles'],
+  lb: ['lbs', 'pound weight'],
+  oz: ['ounce', 'ounces'],
+  st: ['stone', 'stones'],
+  pt: ['pint', 'pints'],
+  gal: ['gallon', 'gallons'],
   '°c': ['degrees celsius', 'degree celsius'],
   '%': ['percent', 'per cent'],
   'km/h': ['kph', 'kilometres per hour', 'kilometers per hour'],
@@ -167,12 +178,23 @@ const MEASURE = new Map(
   ),
 );
 
-/** { value, unit } for "100 cm" (unit "cm"), or the whole text and null when no unit of measure follows. */
+/** True when `word` is a unit of measure the blind check knows ("g", "cm", "hours"). */
+export function isMeasureUnit(word) {
+  return MEASURE.has(String(word).trim().toLowerCase().replace(/\s+/g, ' '));
+}
+
+/**
+ * { value, unit, tail } for "3.6 km/h" (value "3.6", unit "km/h"). The whole number, decimals and
+ * fractions included, comes first (Codex on #433), then any words. unit is null when the words are
+ * not a unit of measure; tail keeps them, so a card that names a unit can refuse an unknown one.
+ */
 function splitMeasure(text) {
   const t = finalValue(text);
-  const m = /^(.*?\d)\s*(\D.*?)\.?$/.exec(t);
-  const unit = m && MEASURE.get(m[2].trim().toLowerCase().replace(/\s+/g, ' '));
-  return unit ? { value: m[1], unit } : { value: String(text), unit: null };
+  const m = /^(.*?\d)\s*([A-Za-z°%](?:\^[23]|[^\d])*?)\.?$/.exec(t);
+  if (!m) return { value: String(text), unit: null, tail: '' };
+  const tail = m[2].trim();
+  const unit = MEASURE.get(tail.toLowerCase().replace(/\s+/g, ' ')) ?? null;
+  return { value: unit ? m[1] : String(text), unit, tail };
 }
 
 /** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
@@ -283,6 +305,8 @@ function expectation(item) {
           if (words(a) === words(item.back)) return true;
           const got = splitMeasure(a);
           if (got.unit && back.unit && got.unit !== back.unit) return false;
+          // The card names a unit: any other word after the number is a different unit.
+          if (back.unit && got.tail && !got.unit) return false;
           const value = plainValue(got.value);
           return number !== null && value !== null && closeEnough(value, number);
         },

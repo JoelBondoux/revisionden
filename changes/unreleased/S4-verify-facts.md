@@ -5,3 +5,4 @@
 ### Fixed
 
 - Verification (S4, Codex on the #433 train): a number flashcard answer that names a unit of measure must name the card's unit or a spelling of it, so "100 km" no longer passes against "100 cm" (r2-0109). An answer with no unit, or a count word such as "people", is still judged on the number.
+- Verification (S4, Codex and Copilot on the #433 trains): the unit check now reads the whole number first, so "3.6 m/s" and "1.5 km" no longer pass against "3.6 km/h" and "1.5 cm"; when a card names a unit, an unknown unit word such as "inches" fails; radians are not degrees. The bank-wide test also tries every unit card with a different unit, and treats short units such as "g" as units, not algebra letters.

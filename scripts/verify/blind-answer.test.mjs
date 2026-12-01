@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blindAnswerPrompt, runBlindAnswer, writerProviderOf } from './blind-answer.mjs';
+import {
+  blindAnswerPrompt,
+  isMeasureUnit,
+  runBlindAnswer,
+  writerProviderOf,
+} from './blind-answer.mjs';
 import { draftItem } from './test-content.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
@@ -526,6 +531,38 @@ test('a number flashcard accepts the same unit in another spelling, or no unit a
   assert.equal(await run('20 heads', '20 people'), 'pass');
 });
 
+test('a decimal or fraction answer with a different unit fails (Copilot and Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('3.6 km/h', '3.6 m/s'), 'fail');
+  assert.equal(await run('3.6 km/h', '3.6 hours'), 'fail');
+  assert.equal(await run('1.5 cm', '1.5 km'), 'fail');
+  assert.equal(await run('1/4 cm', '1/4 km'), 'fail');
+  assert.equal(await run('3.6 km/h', '3.6 km/h'), 'pass');
+  assert.equal(await run('1.5 cm', '1.5 centimetres'), 'pass');
+  assert.equal(await run('1/4 cm', '1/4'), 'pass');
+  assert.equal(await run('24 cm²', '24 km^2'), 'fail');
+  assert.equal(await run('24 cm²', '24 cm^2'), 'pass');
+});
+
+test('when the card names a unit, an unknown unit word fails (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('100 cm', '100 inches'), 'fail');
+  assert.equal(await run('100 cm', '100 feet'), 'fail');
+  assert.equal(await run('100 cm', '100 widgets'), 'fail');
+  // A card with a count word, or no unit, still judges the number alone.
+  assert.equal(await run('20 heads', '20 people'), 'pass');
+  assert.equal(await run('20', '20 people'), 'pass');
+});
+
+test('radians are not degrees (Copilot on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('180°', '180 radians'), 'fail');
+  assert.equal(await run('2 radians', '2 rad'), 'pass');
+});
+
 test('a word flashcard is still compared word for word', async () => {
   const r = await runBlindAnswer(card('chord'), said('secant'), { now: AT });
   assert.equal(r.result, 'fail');
@@ -657,10 +694,11 @@ test('a numeric worked answer must be in the asked form (n2-0003, Codex on #433)
 // Every item in the bank: its own key passes, and the key with its letter or its form dropped
 // does not (lead's ruling on #433).
 // Short unit symbols ("100 cm" may be answered "100"); any other 1 to 3 letters are algebra.
-const SHORT_UNITS = new Set(['mm', 'cm', 'km', 'kg', 'mg', 'ml']);
+// A short unit of measure ("1000 g", "5 kg") is not an algebra letter: dropping it leaves a right
+// answer. The exemption is the blind check's own unit list (Codex on #433).
 const lettersDropped = (text) => {
   const m = /^\s*(-?\d+(?:\.\d+)?)\s*([a-z]{1,3})\s*$/.exec(String(text));
-  return m && !SHORT_UNITS.has(m[2]) ? m[1] : null;
+  return m && !isMeasureUnit(m[2]) ? m[1] : null;
 };
 const asDecimal = (fraction) => {
   const m = /^(-?\d+)\/(\d+)$/.exec(String(fraction).replace(/\s+/g, ''));
@@ -678,6 +716,12 @@ test('every bank item passes with its own key, and fails with its letter or form
       const dropped = lettersDropped(item.back);
       if (dropped && (await blind(item, dropped)).result === 'pass')
         wrong.push(`${item.id} "${dropped}"`);
+      // The same number in a different unit is wrong (Codex on #433: "100 km" for "100 cm").
+      const unit = /^\s*(-?[\d.,/\s]*\d)\s*([^\d\s].*?)\s*$/.exec(String(item.back));
+      if (unit && isMeasureUnit(unit[2])) {
+        const swapped = `${unit[1]} ${/^k/i.test(unit[2]) ? 'mm' : 'km'}`;
+        if ((await blind(item, swapped)).result === 'pass') wrong.push(`${item.id} "${swapped}"`);
+      }
     }
     if (item.type === 'worked_maths' && typeof item.answer.expression === 'string') {
       if ((await blind(item, item.answer.expression)).result !== 'pass') own.push(item.id);
