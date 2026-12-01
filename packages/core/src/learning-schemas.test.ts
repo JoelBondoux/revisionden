@@ -29,6 +29,25 @@ describe('learning schemas', () => {
     expect(LessonResponseSchema.parse({ items, draftContent: false }).items).toHaveLength(6);
   });
 
+  // W29: program-tracing questions carry the program to trace, shown under the prompt.
+  it('carries a program with a question, and with a card made from one, within the limits', () => {
+    const code = 'x = 1\nwhile x < 4\n    x = x * 2\nendwhile\nprint(x)';
+    const item = { ...base, type: 'short_answer', prompt: 'What is printed?', code };
+    expect(LearnItemSchema.parse(item)).toMatchObject({ code });
+    expect(LearnItemSchema.parse({ ...item, codeLanguage: 'lmc' })).toMatchObject({
+      codeLanguage: 'lmc',
+    });
+    expect(LearnItemSchema.safeParse({ ...item, codeLanguage: 'python' }).success).toBe(false);
+    expect(
+      LearnItemSchema.safeParse({ ...item, code: Array.from({ length: 31 }, () => 'x').join('\n') })
+        .success,
+    ).toBe(false);
+    expect(
+      FlashcardSchema.shape.code.safeParse(code).success &&
+        !FlashcardSchema.shape.code.safeParse('\tx').success,
+    ).toBe(true);
+  });
+
   it('rejects a multiple choice item with one option', () => {
     expect(
       LearnItemSchema.safeParse({ ...base, type: 'multiple_choice', prompt: 'Q', options: ['A'] })

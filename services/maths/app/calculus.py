@@ -32,13 +32,16 @@ Bad input raises ``ValueError``. No AI involved.
 In these checks the letter e is Euler's number.
 """
 
+import math
 import string
 
 from sympy import (
-    Abs, diff, Expr, Function, idiff, Integral, integrate, Interval, Max, Min, nan, oo,
-    preorder_traversal, S, sign, solve, solveset, Symbol, zoo,
+    Abs, diff, Expr, factor_list, FiniteSet, fraction, Function, idiff, Integer, Integral,
+    integrate,
+    Interval, lambdify, log, Max, Min, nan, nsimplify, oo, preorder_traversal, Rational, rem, S, sign, solve,
+    solveset, Symbol, together, Union, zoo,
 )
-from sympy.calculus.util import continuous_domain
+from sympy.calculus.util import continuous_domain, function_range, periodicity
 
 from app.equivalence import is_zero, parse, same_value
 
@@ -110,6 +113,23 @@ def restricted_parts(tree: Expr):
             yield part.func(*[_evaluated(arg) for arg in part.args])
 
 
+def piece_domain(piece: Expr, x: Symbol, within=S.Reals):
+    """Where one evaluated piece is defined: the only place SymPy is asked for a domain.
+
+    ln|u| is defined where u is defined and not zero. That is decided from the roots of u,
+    because SymPy cannot describe "|cos x| > 0" as a set.
+    """
+    bases = list(piece.args[0].as_powers_dict()) if isinstance(piece, log) else []
+    if any(isinstance(base, Abs) for base in bases) and all(
+            isinstance(base, Abs) or base.is_positive for base in bases):
+        # ln of moduli multiplied or divided (|u|, 1/|u|, 2|u|/|v|): every u defined and not zero.
+        domain = within
+        for inside in (base.args[0] for base in bases if isinstance(base, Abs)):
+            domain = domain & (piece_domain(inside, x, within) - solveset(inside, x, within))
+        return domain
+    return continuous_domain(piece, x, within)
+
+
 def written_domain(text: str, x: Symbol, within=S.Reals):
     """The real values of x (inside ``within``) where the expression AS WRITTEN is defined.
 
@@ -123,8 +143,103 @@ def written_domain(text: str, x: Symbol, within=S.Reals):
             if piece.has(zoo, nan, oo, -oo) or piece.is_real is False:
                 raise ValueError(f"{text} is not defined in the real numbers")
             continue
-        domain = domain & continuous_domain(piece, x, within)
+        domain = domain & piece_domain(piece, x, within)
     return domain
+
+
+SCAN = 3600
+
+
+def _scan_value(function, at: float):
+    try:
+        value = function(at)
+    except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+        return None
+    return value if isinstance(value, (int, float)) and math.isfinite(value) else None
+
+
+def _scanned_sign_changes(expr: Expr, x: Symbol, low: float, high: float) -> list[float]:
+    """Places on [low, high] where a fine numeric scan sees the expression cross zero.
+
+    Used only to REFUSE: a crossing the exact solver did not report means its set is incomplete.
+    A scan can show a failure; it never proves a pass.
+    """
+    function = lambdify(x, expr, "math")
+    step = (high - low) / SCAN
+    crossings = []
+    previous = _scan_value(function, low)
+    for k in range(1, SCAN + 1):
+        at = low + k * step
+        value = _scan_value(function, at)
+        if previous is not None and value is not None and (previous < 0) != (value < 0) and (
+                abs(previous) < 1e6 and abs(value) < 1e6):
+            a, b, f_a = at - step, at, previous
+            for _ in range(60):
+                middle = (a + b) / 2
+                f_middle = _scan_value(function, middle)
+                if f_middle is None:
+                    break
+                if (f_a < 0) == (f_middle < 0):
+                    a, f_a = middle, f_middle
+                else:
+                    b = middle
+            root = (a + b) / 2
+            settled = _scan_value(function, root)
+            if settled is not None and abs(settled) < 1e-6:      # a crossing, not a jump
+                crossings.append(root)
+        previous = value
+    return crossings
+
+
+def breaks_in(expr: Expr, x: Symbol, domain):
+    """The points of the domain where the expression is not defined (a finite set, or an error)."""
+    missing = domain - piece_domain(expr, x, domain)
+    if missing is not S.EmptySet and not missing.is_FiniteSet:
+        raise ValueError("the expression is undefined on more than a few single points")
+    return missing
+
+
+def roots_in(expr: Expr, x: Symbol, domain):
+    """Every root of the expression in the domain, proved complete or an error.
+
+    The numerator is solved factor by factor. A polynomial factor is settled by algebra; a factor
+    that is never zero (e^x) has no roots; |u| is zero where u is. Any other factor (sin, cos,
+    ln ...) needs a bounded domain, and its exact roots are then checked against a numeric scan:
+    a crossing the solver did not report is an error, never a pass.
+    """
+    if is_zero(expr):
+        raise ValueError("it is zero everywhere, not at a finite set of values")
+    top = fraction(together(expr))[0]
+    found = S.EmptySet
+    for factor, _power in factor_list(top)[1]:
+        if x not in factor.free_symbols or factor.is_nonzero:
+            continue
+        inside = factor.args[0] if isinstance(factor, Abs) else factor
+        part = solveset(inside, x, domain)
+        if part is not S.EmptySet and not part.is_FiniteSet:
+            raise ValueError("the roots are not a finite set of values: declare a domain or "
+                             "interval on which they are")
+        if not inside.is_polynomial(x):
+            bounded = domain.inf.is_finite and domain.sup.is_finite
+            # sin, ln, e^x and the like can have roots no algebra finds: a bounded interval is
+            # needed. Roots and powers alone are algebra; they are still scanned over a wide
+            # window, which can only refuse.
+            if not bounded and inside.has(Function) and not all(
+                    isinstance(part_, Abs) for part_ in inside.atoms(Function)):
+                raise ValueError("declare a domain or interval: the engine can only prove it "
+                                 "has every root of this on a bounded interval")
+            low = float(domain.inf) if domain.inf.is_finite else -1000.0
+            high = float(domain.sup) if domain.sup.is_finite else 1000.0
+            exact = [float(root) for root in part]
+            tolerance = (high - low) / SCAN
+            for crossing in _scanned_sign_changes(inside, x, low, high):
+                if domain.contains(nsimplify(crossing)) is S.false:
+                    continue
+                if all(abs(crossing - root) > tolerance for root in exact):
+                    raise ValueError("could not prove that every root on the interval was found")
+        found = found | part
+    undefined = breaks_in(expr, x, domain)
+    return FiniteSet(*[root for root in found if root not in undefined])
 
 
 def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
@@ -155,7 +270,7 @@ def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
     """The expression's value at a point, or an error when it is not defined there."""
     if point.free_symbols:
         raise ValueError(f"{what} is not defined at {x} = {point}: the point must be a number")
-    domain = continuous_domain(expr, x, S.Reals) if written is None else written_domain(written, x)
+    domain = piece_domain(expr, x) if written is None else written_domain(written, x)
     if domain.contains(point) is not S.true:
         raise ValueError(f"{what} is not defined at {x} = {point}")
     if written is not None:
@@ -232,9 +347,55 @@ def integral(check: dict) -> str | None:
                 f"from {check['lower']} to {check['upper']}")
     if not same(differentiate(answer, x), function):
         return f"{check['answer']} is not an integral of {check['function']}"
+    # The answer must be defined wherever the function is, or the item must say where it is
+    # meant: ln(x) + c integrates 1/x only for x > 0.
+    typed = check["answer"].partition("=")[2] if check.get("subject") and "=" in check[
+        "answer"] else check["answer"]
+    if not _covers(check, typed, function, answer, x):
+        raise ValueError(f"{check['answer']} is not defined everywhere {check['function']} is: "
+                         "state the domain the integral is meant on")
     if check.get("constant", True) and not _has_constant(answer, function, x):
         return f"{check['answer']} has no constant of integration"
     return None
+
+
+def _covers(check: dict, typed: str, function: Expr, answer: Expr, x: Symbol) -> bool:
+    """The answer, as typed, is defined everywhere the function is (inside the stated domain).
+
+    For periodic functions the two sets are endless and SymPy cannot always describe them, so
+    they are compared exactly over one common period, which settles every period.
+    """
+    stated = _stated_domain(check)
+    try:
+        covered = written_domain(check["function"], x, stated).is_subset(written_domain(typed, x))
+    except NotImplementedError:
+        covered = None
+    if covered is not None:
+        return bool(covered)
+    periods = [periodicity(expr, x) for expr in (function, answer)]
+    if None in periods or stated is not S.Reals:
+        return False
+    for copies in range(1, 13):
+        if (copies * periods[0] / periods[1]).is_integer:
+            window = Interval(0, copies * periods[0])
+            return written_domain(check["function"], x, window).is_subset(
+                written_domain(typed, x, window)) is True
+    return False
+
+
+def _stated_domain(check: dict):
+    """The reals, or the open stretch the check declares as ``domain``: [lower, upper], null for
+    no bound."""
+    ends = check.get("domain")
+    if ends is None:
+        return S.Reals
+    if not isinstance(ends, list) or len(ends) != 2:
+        raise ValueError("domain must be two ends: [lower, upper], with null for no bound")
+    lower = -oo if ends[0] is None else read(ends[0])
+    upper = oo if ends[1] is None else read(ends[1])
+    if not (lower < upper) == True:  # noqa: E712  (a SymPy relation, not a bool)
+        raise ValueError("domain must run from a lower end to a larger upper end")
+    return Interval.open(lower, upper)
 
 
 def _interval(check: dict):
@@ -256,11 +417,9 @@ def derivative_roots(check: dict) -> str | None:
     order = _order(check)
     function = read(check["function"])
     # Only where the function itself is defined: ln(x) - x^2/2 has no stationary point at -1.
-    found = solveset(differentiate(function, x, order), x, domain=written_domain(check["function"], x, _interval(check)))
-    if not found.is_FiniteSet:
-        # A periodic derivative is zero endlessly often: never accept part of the set.
-        raise ValueError("the derivative is not zero at a finite set of values: give an interval "
-                         "on which it is")
+    # A corner (|x| at 0) is not a stationary point: the gradient is not defined there.
+    found = roots_in(differentiate(function, x, order), x,
+                     written_domain(check["function"], x, _interval(check)))
     given = [read(s) for s in check["solutions"]]
     # Compared as sets, by value: every root is given and every given value is a root.
     if all(any(same(e, g) for g in given) for e in found) and all(
@@ -320,19 +479,21 @@ def implicit_value(check: dict) -> Expr:
 
 
 def _on_the_curve(check: dict, value: Expr, answer: Expr) -> bool:
-    """Two forms of dy/dx can differ off the curve yet agree on it: compare on each branch."""
+    """Two forms of dy/dx can differ off the curve yet agree on it.
+
+    Proved by algebra for a polynomial curve: the difference, over a common denominator, must be
+    a multiple of the curve's polynomial. Any other curve is an error: solving it for branches
+    could miss one, and a missed branch would be a silent assumption.
+    """
     x = variable_of(check)
     y = _letter(check, "dependent", "y")
     left, _, right = check["equation"].partition("=")
     curve = read(left) - (read(right) if right else 0)
-    try:
-        branches = solve(curve, y)
-    except NotImplementedError:
-        branches = []
-    if not branches:
+    top = fraction(together(value - answer))[0]
+    if not (curve.is_polynomial(x, y) and top.is_polynomial(x, y)):
         raise ValueError(f"could not compare {check['answer']} with dy/dx on {check['equation']}: "
-                         "the curve cannot be solved for the dependent letter")
-    return all(same(value.subs(y, branch), answer.subs(y, branch)) for branch in branches)
+                         "the engine only compares on the curve when it is a polynomial one")
+    return rem(top, curve, x, y) == 0 or rem(top, curve, y, x) == 0
 
 
 def implicit_derivative(check: dict) -> str | None:
@@ -398,9 +559,59 @@ def differential_equation(check: dict) -> str | None:
             return None
         return f"{check['answer']} does not pass through {tuple(check['through'])}"
     arbitrary = answer.free_symbols - rhs.free_symbols - {x}
-    if len(arbitrary) == 1 and diff(answer, next(iter(arbitrary))) != 0:
+    general = f"{check['answer']} is a general solution only with one arbitrary constant"
+    if len(arbitrary) != 1 or diff(answer, next(iter(arbitrary))) == 0:
+        return general
+    typed = check["answer"].partition("=")[2] if check.get("subject") and "=" in check[
+        "answer"] else check["answer"]
+    if _reaches_every_value(typed, answer, check["rhs"], x, y, next(iter(arbitrary))):
         return None
-    return f"{check['answer']} is a general solution only with one arbitrary constant"
+    return general + " that can give every solution (c^2 and e^c cannot be negative)"
+
+
+def _allowed(text: str, at: dict, letter: Symbol):
+    """The real values of one letter where the written expression is defined, the others fixed.
+
+    None when some part without that letter is not real at the fixed values.
+    """
+    allowed = S.Reals
+    for piece in restricted_parts(read(text, evaluate=False)):
+        piece = piece.subs(at)
+        if letter not in piece.free_symbols:
+            if piece.free_symbols or piece.has(zoo, nan, oo, -oo) or piece.is_real is not True:
+                return None
+            continue
+        allowed = allowed & piece_domain(piece, letter, S.Reals)
+    return allowed
+
+
+def _reaches_every_value(typed: str, answer: Expr, rhs: str, x: Symbol, y: Symbol,
+                         constant: Symbol) -> bool:
+    """At one x, the family reaches every y the equation allows, except a few single values.
+
+    Decided exactly at the first x where it can be: the values the answer takes as the constant
+    runs over the real numbers (its range) against the y for which the equation is defined. A
+    whole stretch of values missed (y < 0 for e^(x + c)) means solutions are lost. Single values
+    missed (y = 0 for -1/(x + c)) are the usual separate solutions and are allowed. This shows
+    the family is real and loses no stretch of solutions at that x; it is not a proof for every
+    x, which is recorded as a limit of the check. If it cannot be decided at any x, an error.
+    """
+    for x0 in (Integer(1), Integer(2), Rational(1, 2), Integer(3), Integer(-1), Integer(0)):
+        try:
+            constants = _allowed(typed, {x: x0}, constant)
+            allowed = _allowed(rhs, {x: x0}, y)
+            if constants is None or allowed is None or constants is S.EmptySet:
+                continue
+            reached = function_range(answer.subs(x, x0), constant, constants)
+            missed = allowed - reached
+        except (NotImplementedError, ValueError, TypeError):
+            continue
+        if missed is S.EmptySet or missed.is_FiniteSet:
+            return True
+        if isinstance(missed, (Interval, Union)):
+            return False
+    raise ValueError("could not show that the answer is real and reaches every solution: give "
+                     "the point the curve passes through (through)")
 
 
 KINDS = {

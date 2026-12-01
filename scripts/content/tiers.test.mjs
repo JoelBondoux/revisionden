@@ -1,0 +1,90 @@
+// Tier guard (S4, lead rulings 2026-12-01, Codex on #539). The audit table tier-audit.json has a
+// row for every GCSE Maths Higher item on a Higher-only learning point or in a topic whose DfE
+// statement (DFE-00233-2013) mixes bold (Higher-only) and plain text: the skill the item needs,
+// the DfE text that covers it, whether that text is bold, and the resulting tier. Each row was
+// checked by a blind model pass that saw the item and the statement with the bold marked, never
+// our tag; disagreements were settled by the DfE text (basis "dfe-text", reason in note). This
+// test makes the table the source of truth: a new item in scope fails until it has a row.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadContent } from './validate.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const CONTENT = join(HERE, '../../content');
+const AUDIT = JSON.parse(readFileSync(join(HERE, 'tier-audit.json'), 'utf8'));
+const P = 'gcse-maths-h-';
+const short = (id) => id.slice(P.length);
+const live = (item) => item.verification?.status !== 'retired';
+const MIXED = new Set(AUDIT.mixed_statements.map((c) => c.toLowerCase()));
+
+async function bank() {
+  const { items, topicTrees } = await loadContent(CONTENT);
+  const pointTier = new Map();
+  const walk = (node) => {
+    for (const p of node.learning_points ?? []) pointTier.set(p.id, p.tier ?? null);
+    for (const c of node.children ?? node.topics ?? []) walk(c);
+  };
+  for (const { data } of topicTrees) walk(data);
+  const gcse = items.map(({ data }) => data).filter((d) => d.id.startsWith(P) && live(d));
+  const tierOf = (d) =>
+    d.tier === 'higher' || pointTier.get(d.learning_point) === 'higher' ? 'higher' : 'both';
+  const inScope = (d) =>
+    pointTier.get(d.learning_point) === 'higher' ||
+    d.tier === 'higher' ||
+    MIXED.has(short(d.topic));
+  return { gcse, pointTier, tierOf, inScope };
+}
+
+test('every row of the audit has the shape the audit needs', () => {
+  for (const row of AUDIT.rows) {
+    assert.ok(['higher', 'both'].includes(row.tier), row.id);
+    assert.ok(row.skill && row.dfe && typeof row.bold === 'boolean', row.id);
+    assert.ok(['agreed', 'dfe-text'].includes(row.basis), row.id);
+    if (row.basis === 'dfe-text') assert.ok(row.note, `${row.id}: a ruling needs its reason`);
+    if (row.basis === 'agreed') assert.equal(row.independent, row.tier, row.id);
+  }
+});
+
+test('every item in scope has an audit row, and its tier is the audited tier', async () => {
+  const { gcse, tierOf, inScope } = await bank();
+  const rows = new Map(AUDIT.rows.map((r) => [r.id, r]));
+  const missing = gcse.filter((d) => inScope(d) && !rows.has(short(d.id))).map((d) => short(d.id));
+  assert.deepEqual(missing, [], 'items in scope without an audit row');
+  const wrong = gcse
+    .filter((d) => rows.has(short(d.id)) && tierOf(d) !== rows.get(short(d.id)).tier)
+    .map((d) => `${short(d.id)}: ${tierOf(d)}, audited ${rows.get(short(d.id)).tier}`);
+  assert.deepEqual(wrong, []);
+  const known = new Set(gcse.map((d) => short(d.id)));
+  assert.deepEqual(
+    AUDIT.rows.filter((r) => !known.has(r.id)).map((r) => r.id),
+    [],
+  );
+});
+
+test('a learning point is Higher-only only if every one of its items is Higher', async () => {
+  const { gcse, pointTier } = await bank();
+  const rows = new Map(AUDIT.rows.map((r) => [r.id, r]));
+  const mixedPoints = [...pointTier]
+    .filter(([, t]) => t === 'higher')
+    .filter(([lp]) =>
+      gcse.some((d) => d.learning_point === lp && rows.get(short(d.id))?.tier !== 'higher'),
+    )
+    .map(([lp]) => short(lp));
+  assert.deepEqual(mixedPoints, []);
+});
+
+test('an item narrows its tier only where the audit says so', async () => {
+  const { gcse, pointTier } = await bank();
+  const rows = new Map(AUDIT.rows.map((r) => [r.id, r]));
+  const stray = gcse
+    .filter((d) => d.tier === 'higher')
+    .filter(
+      (d) =>
+        pointTier.get(d.learning_point) === 'higher' || rows.get(short(d.id))?.tier !== 'higher',
+    )
+    .map((d) => short(d.id));
+  assert.deepEqual(stray, [], 'redundant or unaudited item-level tier');
+});

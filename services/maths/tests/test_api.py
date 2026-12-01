@@ -83,3 +83,24 @@ def test_check_working_accepts_a_declared_subject():
     )
     assert response.status_code == 200
     assert response.json()["final_answer_correct"] is True
+
+
+def test_check_working_marks_an_answer_that_is_an_equation_in_any_form():
+    res = client.post(
+        "/check-working",
+        json={"lines": ["2y = 4x + 2"], "expected": {"equation": "y = 2x + 1"}},
+    )
+    assert res.status_code == 200
+    assert res.json() == {"first_wrong_line": None, "final_answer_correct": True}
+    res = client.post(
+        "/check-working",
+        json={"lines": ["y = 2x + 3"], "expected": {"equation": "y = 2x + 1"}},
+    )
+    assert res.json()["final_answer_correct"] is False
+
+
+def test_check_working_takes_an_equation_or_another_kind_of_answer_never_both():
+    for expected in ({"equation": "y = x", "expression": "x"},
+                     {"equation": "y = x", "solutions": ["1"]}):
+        res = client.post("/check-working", json={"lines": ["y = x"], "expected": expected})
+        assert res.status_code == 422

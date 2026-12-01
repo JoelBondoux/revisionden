@@ -126,6 +126,28 @@ function schemaErrors(content, validators) {
   return errors;
 }
 
+/**
+ * The learning points a leaf topic declares, as a Map of id to tier (S4, lead ruling 2026-12-01).
+ * Each id starts with the topic id and "-lp-", is listed once, and on a higher-only topic every
+ * point is tier "higher". Foundation is every point without tier "higher"; an item's own tier can
+ * only be "higher" (schema), so it can never widen its learning point.
+ */
+function learningPoints(node, file, errors) {
+  const map = new Map();
+  for (const point of node.learning_points) {
+    const fail = (message) => errors.push({ file, id: node.id, message });
+    if (!point.id.startsWith(`${node.id}-lp-`)) {
+      fail(`learning point ${point.id} must start with ${node.id}-lp-`);
+    }
+    if (map.has(point.id)) fail(`learning point ${point.id} is listed twice`);
+    if (node.higher_only && point.tier !== 'higher') {
+      fail(`${node.id} is higher only, so learning point ${point.id} needs tier "higher"`);
+    }
+    map.set(point.id, point.tier ?? null);
+  }
+  return map;
+}
+
 function linkErrors(content) {
   const errors = [];
   const seen = new Map();
@@ -138,6 +160,7 @@ function linkErrors(content) {
   };
   const subjects = new Set();
   const topics = new Map();
+  const points = new Map();
   const markSchemes = new Set();
   const diagrams = new Set();
 
@@ -163,6 +186,7 @@ function linkErrors(content) {
     for (const node of walkTopics(data.topics)) {
       claim(node.id, file);
       topics.set(node.id, { leaf: !node.children });
+      if (node.learning_points) points.set(node.id, learningPoints(node, file, errors));
     }
   }
   for (const { file, data: item } of content.items) {
@@ -171,6 +195,13 @@ function linkErrors(content) {
     const fail = (message) => errors.push({ file, id: item.id, message });
     if (!topic) fail(`topic ${item.topic} does not exist`);
     else if (!topic.leaf) fail(`topic ${item.topic} must be a leaf topic`);
+    // Once a topic declares its learning points, every item names one of them (S4 tiers).
+    const declared = points.get(item.topic);
+    if (declared && !item.learning_point) {
+      fail(`topic ${item.topic} declares learning points, so the item needs one`);
+    } else if (declared && !declared.has(item.learning_point)) {
+      fail(`learning point ${item.learning_point} is not declared on topic ${item.topic}`);
+    }
     if (item.mark_scheme_ref && !markSchemes.has(item.mark_scheme_ref)) {
       fail(`mark scheme ${item.mark_scheme_ref} does not exist`);
     }
@@ -571,18 +602,23 @@ function engineValue(answer) {
 /**
  * Content checking and live marking must agree: each worked item's model answer, typed as one
  * line, has to pass the same check a learner's answer gets (form and subject included). An
- * answer that is itself an equation is marked another way and is not checked here.
+ * answer that is itself an equation (a line, a circle) is marked as an equation in any form.
  */
 export function liveAnswerChecks(items) {
   const checks = [];
   for (const item of items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
-    if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-    const expected = { expression: answer.expression };
-    if (form) expected.form = form;
-    if (answer.subject) expected.subject = answer.subject;
+    if (answer.expression === undefined) continue;
+    let expected;
+    if (answer.expression.includes('=')) {
+      expected = { equation: answer.expression };
+    } else {
+      const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+      expected = { expression: answer.expression };
+      if (form) expected.form = form;
+      if (answer.subject) expected.subject = answer.subject;
+    }
     checks.push({ id: `${item.id}#live`, kind: 'working', lines: [answer.expression], expected });
   }
   return checks;
