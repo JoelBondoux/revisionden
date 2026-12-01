@@ -652,6 +652,17 @@ test('a currency answer passes only when nothing but its own unit follows (Codex
   assert.equal(await run('£121', '121'), 'pass');
 });
 
+test('a percentage unit must be the whole text after the number (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('35%', '35 thousand percent'), 'fail');
+  assert.equal(await run('35%', '35 thousand %'), 'fail');
+  assert.equal(await run('35%', '35 recurring per cent'), 'fail');
+  assert.equal(await run('35%', '35 percent'), 'pass');
+  assert.equal(await run('35%', '35 per cent'), 'pass');
+  assert.equal(await run('35%', '35%'), 'pass');
+});
+
 test('radians are not degrees (Copilot on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
@@ -813,6 +824,7 @@ const asDecimal = (fraction) => {
 function mutations(number, tail, sign = '') {
   const out = [
     `${number} thousand`,
+    ...(tail ? [`${number} thousand ${tail}`] : []),
     `${number} recurring`,
     `${number} apples`,
     `${number} ${/^k/i.test(tail) ? 'mm' : 'km'}`,

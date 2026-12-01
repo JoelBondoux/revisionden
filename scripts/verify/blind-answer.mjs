@@ -91,8 +91,6 @@ function closeEnough(given, expected, tolerance) {
   return Math.abs(a - b) <= (tolerance ?? 1e-9 * Math.max(1, Math.abs(b)));
 }
 
-const PERCENT_TAIL = /\s*(?:%|per\s?cent)\s*$/i;
-
 /**
  * Units of measure and their spellings (Codex on #433): a number flashcard answer that names a
  * unit must name the same one as the back of the card ("100 km" is not "100 cm"). Count words such
@@ -192,7 +190,8 @@ function readNumber(text) {
  */
 function leftover(r) {
   const tail = r.tail;
-  const unit = tail === '' ? null : PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? null);
+  // The whole tail must be one unit spelling ("35 thousand percent" is not %; Codex on #433).
+  const unit = tail === '' ? null : (MEASURE.get(tail) ?? null);
   if (r.sign) return tail === '' || unit === r.sign ? { unit: r.sign, word: null } : null;
   if (tail === '') return { unit: null, word: null };
   return unit ? { unit, word: null } : { unit: null, word: tail };
