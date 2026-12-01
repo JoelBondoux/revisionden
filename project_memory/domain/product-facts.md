@@ -1,0 +1,1606 @@
+# Product facts
+
+Tags: #product #rules #limits #defaults
+
+> Maintained page. Short, verified facts about what RevisionDen does. Update it in the same change
+> as any code or rule change that alters a fact. Detail: `docs/PRODUCT_RULES.md`.
+
+## Users and accounts
+
+- One parent account per family; signs in with Google or Microsoft. Apple sign-in deferred (needs
+  a paid Apple developer membership).
+- Each sign-in provider is optional, but at least one must be set up; the welcome page shows only
+  the configured ones (`GET /v1/auth/providers`). The owner is starting with Google only.
+- Students have no outside account: nickname (2–16 letters, numbers, underscores and single spaces between words, trimmed at the ends), avatar code and
+  year group only. Devices linked by a one-time QR token (10 minutes, single use: used up when the device finishes its passkey; reopening before then gets a fresh challenge, E8), then a passkey.
+- Passkey set-up (E8, E8b): a failure shows a plain reason (try again, set up a screen lock, unlock instead, open in Chrome, or ask a parent for a new link) and a "Details: <error name> (RD-…)" line; only the error name is reported, as client-error kind `passkey`. Browsers without WebAuthn and in-app browsers (Google app/Lens, webviews, Instagram and similar) get "Open this page in Chrome" with Copy link and an Android intent link before the tap. When the child typed a short code, that card also shows "In Chrome, enter your code again: <code>"; the code is never put in the handed-over URL.
+- Nicknames are unique within a family. A family is created the first time a parent signs in.
+- Two parents (B3): a family can have two parents with equal control (Parent 1, Parent 2).
+  Invite code or link 7 days, single use, hashed, 5 a day; either parent removes the other (access
+  ends at once, notice next sign-in); deleting the family needs both when there are two; family
+  activity log names parents only by number, important changes pushed to the other parent and
+  shown as new in the parent home; log kept 12 months. Migration 0012.
+- Sharing invite links (I8, `apps/web/src/pwa/ShareLink.tsx`): the second-parent invite and the
+  child's device link show a big "Share link" button that opens the device's own share sheet
+  where the browser has one (`navigator.share`), and "Copy link" otherwise or if sharing fails;
+  closing the share sheet is not an error. Messages are short and name no child: "Join our family
+  on RevisionDen as a parent: <link>" and "Set up RevisionDen on your phone: <link>". The QR code
+  and short codes stay for setting up in person.
+- Year group: Years 9 to 13 only (core schema and database check `students_year_group_range`,
+  migration 0006).
+- Google and Microsoft access, refresh and ID tokens are never stored: blanked in Better Auth's
+  account hook (`apps/api/src/auth.ts`). Only the provider account id is kept.
+- Export: a parent downloads all their and their own children's data as JSON (`GET /v1/export`,
+  "Download your family's data" on the onboarding family list); secrets left out.
+- Inactive accounts: a family unused (no parent or student request) for over 12 calendar months
+  is deleted automatically with everything in it, including the parents' sign-in records. Use is
+  recorded at most hourly in `families.last_active_at`. A parent returning after 11 months or
+  more sees a warning (`GET /v1/family/activity`); no emails.
+- The daily clean-up (03:17 UTC, production only) also deletes expired link codes, student and parent sessions, passkey
+  challenges and sign-in checks (`apps/api/src/cleanup.ts`).
+- The link token is redeemed with the family id from the QR code; a wrong family id does not use
+  the token up. Tokens and sessions are stored only as hashes.
+- Parents can also "Send a link instead": a shared link lasts 24 hours (the QR code 10 minutes),
+  with no nickname in the link or message. Each link has an 8-character short code (no
+  look-alikes, stored hashed) the child can type at `/link`; code attempts are rate-limited per
+  address. Parents can cancel a link (it also stops a set-up already under way), see "Waiting for <nickname>'s device…", and are pushed
+  "<nickname>'s device is set up". Parent home lists each child's devices (type, date linked) with
+  Remove.
+- A student device session lasts 12 hours, then the student unlocks again with the passkey.
+  Parents can unlink a device, which ends its session.
+- Students unlock on the welcome page ("I'm a student: unlock with my passkey") or at `/unlock`,
+  where a student screen sends them when its API call gets 401; they return to the page they were
+  on (default `/map`). With no passkey on the device the page says "Ask a parent to link this
+  device" and shows no account details. The welcome page (`/`) is the one sign-in page for
+  parents and students; the sales site's "Sign in" goes there
+  (`decisions/0007-student-passkey-unlock.md`). Implemented in
+  `apps/web/src/features/onboarding/StudentUnlock.tsx`.
+- "Use my phone instead" (E10, owner decision 2026-11-26): on computers and tablets, and anywhere
+  after no passkey was found, the student can sign in with the passkey on their phone (WebAuthn
+  hybrid: the browser shows a QR code). The API adds `hints: ['hybrid']` only for
+  `{ usePhone: true }`; the normal unlock is unchanged. The computer becomes a new linked device,
+  parents are told, one new device a day, as for synced passkeys. Parent-approved sessions were not
+  chosen. `decisions/0007-student-passkey-unlock.md` "Using your phone".
+- A passkey synced to another device (iCloud Keychain, Google Password Manager) unlocks there
+  too, as a new device of its own (owner decision: allow, and tell the parents). Each device keeps
+  a random marker in local storage (`revisionden.deviceMarker`; the API stores its hash in
+  `device_markers`). An unknown browser adds a `devices` row and logs the important family event
+  "RevisionDen noticed <nickname>'s passkey being used on a new device", pushed to both parents; at
+  most one new device a day per passkey. The day is claimed with one conditional upsert on `passkey_new_device_claims`
+  (migration 0027, B7), so two new browsers unlocking at the same moment add one device and one
+  alert; claims are cleared after 24 hours. An unlinked device's browser is refused. Devices linked
+  before markers are adopted quietly on their first unlock. Implemented in
+  `apps/api/src/routes/devices.ts` (`deviceForUnlock`).
+- Rate limits per address: 30 a minute on sign-in and device routes, 20 a minute on AI routes.
+  Implemented in `apps/api`.
+
+## Subjects
+
+- GCSE: English Language, English Literature, Maths, Statistics, Combined Science, Biology,
+  Chemistry, Physics, French, Spanish, German, History, Drama, Film Studies. A-Level: Maths,
+  Further Maths, Computer Science, Physics. Implemented in `packages/core/src/onboarding.ts`.
+- Exam boards and tiers are picked in the app; "not sure" is allowed and reminded later.
+- GCSE Film Studies is offered only by WJEC Eduqas. GCSE Statistics only by AQA and Pearson Edexcel. Boards per subject and tiered GCSEs are listed
+  in `docs/PRODUCT_RULES.md` "Onboarding".
+- "Not sure" boards and tiers never block onboarding. They show on the finish screen, in Parent
+  home ("Things to check: N", parent can set them) and in the student's Settings > My subjects
+  (student can only turn Not sure into a value), with a nudge on the student's home until set.
+- After onboarding, either parent can add, remove or change a child's subjects in Parent home >
+  Subjects (E5; same picker as onboarding, Not sure allowed). Removing keeps the child's answers
+  and mastery (only the enrolment goes), so progress comes back if re-added. Subjects with no
+  questions yet say "Questions coming soon". Adds, removes and board or tier changes are important
+  family log events.
+- New children start from a Boy, Girl or Neutral look (Neutral preselected); only the avatar code
+  is stored, never a gender. A newly linked device offers "Make it yours" (with "Maybe later").
+- Avatar motion (E9, 2026-11-26): `AvatarSvg` takes `motion` (`idle`, `nod` right answer, `hop`
+  goal or level, `hmm` wrong answer, `tap`, `still` default) and `paused` (questions and Test mode: no
+  idle loop, reactions still play); `useAvatarMotion` in `features/avatar/motion.ts`. Whole parts
+  (figure, head, eyes, mouth) move by CSS transforms, so any outfit moves together. Still with
+  reduced motion; paused in a hidden tab. Placement in the nav is J15b. `docs/GAME_FEEL.md`.
+- Most-used board per subject in England (Ofqual market report 2024 to 2025, share of
+  certificates): AQA for GCSE English Language, English Literature, Biology, Chemistry, Physics,
+  Combined Science, Drama, French and A-Level Physics; Pearson Edexcel for GCSE Maths, History and
+  A-Level Maths, Further Maths; OCR for A-Level Computer Science; WJEC Eduqas only for GCSE Film
+  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson's website terms reserve
+  text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
+  the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
+  yet a decision).
+- A-Level target boards (owner, 2026-11-27): Maths and Further Maths = Pearson Edexcel, Computer
+  Science = OCR H446, Physics = AQA.
+- OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
+  OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
+  republish specification text outside OCR centres ("All rights reserved"; centres' internal use
+  only; publishers must ask). Lead ruling 2026-12-01: OCR documents are cited by location only
+  (code and page, no quoted text), as Pearson documents are (decision 0013); quoted support comes
+  from the DfE subject content (Open Government Licence) where it covers the point. The content
+  validator rejects a quoted OCR citation and the quote checker never fetches from
+  `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
+- Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
+  for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
+  the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
+  plays, all 7 19th-century novels and Animal Farm). Embedded third-party widgets (GeoGebra, Desmos,
+  PhET) break the no-third-parties rule unless self-hosted and need commercial licences for a paid
+  tier; Mathpix's terms are adults-only. Detail: `docs/research/specialist-tools-2026-11.md`.
+- Question generation rules (decision 0010, owner 2026-11-26): batches made only of items from
+  owner-approved templates (a `template-approval` check naming the template id and version) with
+  their cross-check passed are sampled at 3%, at least 10; every other batch 10%, at least 30
+  (`packages/core/src/review-sampling.ts`). Public-domain set texts count as official for
+  quotations only, from one fixed edition per text; items from individually approved fact-table
+  rows may be batch-sampled; board-neutral physics and chemistry calculations from DfE content
+  may be built now; awrt rounding is settled; spreadsheet citations use "sheet, row, cell";
+  readability (textstat) warns only, aiming at reading age 13 to 14 (GCSE), 15 to 16 (A-Level).
+  Teaching notes (decided 2026-11-26): approved individually until 50 consecutive clean approvals, then batch-sampled (any correction resets the count); Oak lessons published after 1 September 2022 (OGL v3.0) may be adapted as a starting draft only, with Oak's attribution shown and no implied endorsement; earlier Oak lessons and third-party items never used; Oak is never a citation source. In-copyright quotes: with
+  the owner's solicitor.
+- Question generation research (QG, 2026-11-26; owner decisions in decision 0010, above): four guarantee tiers
+  (computed, source-quoted, fact, judgement). Computable or source-quotable share is highest for
+  A-Level Maths and Further Maths, A-Level Computer Science, physics, chemistry and French
+  vocabulary; English Language, Drama and Film Studies are mostly judgement. The DfE GCSE science
+  subject content (Open Government Licence) lists the physics equations (Appendix 1; Higher-tier
+  ones shown only by underlining); DfE annex E (September 2025, spreadsheet) has 266 required
+  French headwords with English meanings, not the full 1,200 to 1,700 word list, which each board
+  publishes itself. Detail, proofs of concept and owner decisions:
+  `docs/research/question-generation-2026-11.md`.
+- Onboarding takes Years 9 to 13 (9–11 GCSE, 12–13 A-Level). Exams are worked out from the year:
+  Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
+  Year 9 two years later.
+
+## Learning rules
+
+- Feedback levels 1–4 (every question, every 5, end of topic, full paper), per topic.
+  Up when the last-3-set average reaches last summer's boundary for the target grade; down below
+  the boundary one grade under target. Implemented in `packages/core/src/feedback-level.ts`.
+- Learn mode shows results live; Test mode only after submit, one attempt.
+- Parent focus weights: light +10, medium +22, strong +38 percentage points; double XP on focus.
+- Parent focus adds the points to the focus subject's share before normalising; a subject's base
+  share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
+  than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
+  one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
+  similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
+  out of their topic list. An item is Higher-only when its own `tier`, its learning point's
+  `tier` or its topic (or a topic above it) `higher_only` says so, stored as `items.higher_only`
+  at content sync. The pupil's tier is per subject (`enrolments.tier`: foundation, higher, none,
+  not_sure; a parent can change it, a pupil only from Not sure). Not sure counts as Foundation
+  until a tier is chosen (`NOT_SURE_SEES_HIGHER = false` in `packages/core/src/tier.ts`).
+  Flashcards the pupil already holds from Higher-only items are hidden, not deleted, while their tier excludes them.
+  Every content sync ends with a tier audit (F32, `auditTierFlags` in `content-sync.ts`) and fails,
+  naming the items, if a Higher-only item is stored as for both tiers; running it on production
+  after a content-column migration is on the release checklist (`docs/ENVIRONMENTS.md`).
+- Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
+  50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
+  365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only
+  given away (arrive as a skip day for the friend), +20 XP for gifting. Implemented in
+  `packages/core/src/streaks.ts` and `xp.ts`.
+- Learning from mistakes (F5, 2026-11-25): a wrong Learn mode answer brings a similar question
+  (same learning point: the item's `learning_point` tag or its topic; not seen for 7 days) 2 to 4
+  questions later, else the same question at the end; one retry per point and 2 per lesson,
+  skippable, no penalty, a confidence question (got right before) before each retry, a second
+  miss steps down (easier question, "Learn it first" links), lessons end on a success.
+  A right answer slower than 2x the expected time (item `expected_seconds`, else flashcard 15 s,
+  multiple choice 20, numeric 40, short answer 45, worked maths 120) is shaky. Wrong or shaky
+  points go on the review ladder (`review_points`, with misses and a flag: next day, 3 days, 7 days; each right answer on
+  time climbs a rung, the 7-day one clears it, a slip restarts; missed on 3 visits it is parked a
+  week and flagged "worth a look" for the parent dashboard). Lessons and the 5-a-day open with
+  up to 2 warm-ups on due points. Retries count at half weight for mastery. Migration 0026.
+- Worth a look together (K11, lead 2026-11-25): parent stats dashboard card listing the topics with
+  F5-flagged points (one row per topic, a count, "Learn it first" where checked lessons exist),
+  from `GET /v1/students/:id/worth-a-look`. Hidden when empty; never shown to the child. Learning
+  point ids are internal, so parents see topic titles only.
+- Stats motion (K5, owner 2026-11-26): stat tiles count up and bar charts / progress bars grow
+  in once when first in view (700ms ease-out, stagger ≤60ms, all within 1s), and never again on
+  that page (a period switch shows values at once; `EnterOnceScope`); none with reduced motion;
+  print always shows final values; screen readers get final values only. Parent pages silent; My stats plays
+  one soft `ringFill` settle sound when the counts finish. Helpers: `packages/core/src/count-up.ts`,
+  `apps/web/src/features/stats/countUp.tsx`. Detail: `docs/PRODUCT_RULES.md`.
+- XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, working 20,
+  long answer 30; part marks earn part.
+- Multiple choice options are shuffled each serve (F22; "None/All/Both/Neither of …" stay last);
+  marking uses the option's original position, never where it was shown. A flashcard made from a
+  multiple choice question shuffles its choices the same way (F22b).
+- The 14 original rewards keep their ids and avatar items (the 100-day streak unlocks two: crown
+  and Alien skin). They are now part of the five-year catalogue (see "Rewards progression").
+- XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, worked maths
+  20, extended answer 30; part marks earn part.
+- Combo bonus (J4, `packages/core/src/xp.ts`): +5 XP per right answer from the 3rd in a row, added
+  to that answer's `xpEarned`, so reward XP (levels, chapters) and the daily goal count it and the
+  daily reward XP cap still applies. Learn mode: worked out on the server from the student's recent
+  answers (`comboBefore`); a wrong or part-marked answer, a Test mode answer or a gap of more than 5
+  minutes (`ACTIVE_GAP_MS`, the study-session rule) ends a combo. Starting test (Test mode): no
+  combo while answering; at the first `finish` the bonus is added to the answers in order and
+  returned as `bestCombo` and `comboBonusXp`. Attempt responses carry `combo` and `comboBonusXp`.
+- 14 rewards unlock the 15 locked avatar items: one each, except the 100-day streak, which unlocks
+  two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
+- 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
+- Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
+  development or staging (never production; staging since the owner's decision of 2026-12-01 that
+  the family tests there), marked by one slim line at the very bottom of
+  lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
+  `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
+  CONTENT" banner at the top); the dev and staging Workers have it on
+  so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
+  retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
+- Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
+  Test mode; its answers set first mastery. When time runs out it takes no more answers at once,
+  waits for an answer still being saved (saved or not), then asks for the results, so an answer
+  given in time always counts (W32, `apps/web/src/features/learn/StartingTestPage.tsx`). Lessons
+  are Learn mode at feedback level 1.
+- Wrong lesson answers become flashcards. Flashcard buttons Again/Hard/Good/Easy = SM-2 quality
+  1/3/4/5; each shows when the card comes back. Deck XP is per completed session, not per card: 20 XP for a
+  session of 5+ cards (ends when the due queue is empty or at 20 cards), whatever the ratings; at
+  most 2 rewarded sessions a day (two reward slots per UK day, unique in the database; a one-deck session only needs that deck done); self-ratings never change mastery (owner, 2026-11-25). Students can add their own cards (up to 300 characters a side); a card with an email, a UK mobile number or a family nickname is refused, as for feedback.
+- XP is totalled per day in UK time; a streak day counts once, the first time the day reaches the
+  daily goal. Command-word lessons are items tagged `command-word` (none verified yet).
+- Worked maths answers are checked by the maths engine (`MATHS_ENGINE_URL`); long answers are not
+  marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
+  students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
+  change, and the lesson says it was skipped.
+- A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
+  the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
+  helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
+  as a square root and one `±` in an equation as two solutions.
+- Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
+  the predicted grade.
+
+## Web app
+
+- Learning screens: `/learn/subject/:id` (topics, mastery, weak spots), `/learn/subject/:id/start`
+  (starting test), `/learn/subject/:id/practice`, `/learn/topic/:id`, `/learn/command-words`,
+  `/cards` (flashcards: Due today, All decks, My cards; 3D flip card, reduced motion respected).
+  F7: the card turns both ways by tap, Space or Enter without a new attempt; a new card never
+  shows its answer while turning; "Explain" steps come only from verified content (worked steps,
+  else inline mark scheme, then `back_formula` and conditions, then the answer, then the verified
+  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used).
+  F21: Explain is on the turned-over card face (bottom corner), so nothing below the card moves on
+  reveal. F20: cards made from multiple choice questions show their options; tapping one answers
+  and sets the rating (right Good, wrong Again); plain cards keep Show answer and self-rating. On
+  2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
+  1 numeric (`gcse-maths-h-n7-0001`).
+- Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
+- Installable PWA. Main nav (UX-1, owner-approved UX report, 2026-11-27): **Home · Learn · Cards
+  · Me** (Learn opens the map, `/map`), bottom bar on phones, side rail from 768px wide. Plan and
+  Papers are out of the nav while they are coming soon (they return with the build flag
+  `VITE_COMING_SOON_TABS=1`; `/plan` and `/papers` still open by address). Before UX-1 it was Map,
+  Cards, Plan, Papers, Me, with Home only reachable by tapping Pip. Me shows the student's own avatar (a neutral person icon
+  until it loads) and opens `/settings`, "settings and personalisation"; Get help and My progress
+  (`/progress`) live there, and Me is marked current on `/settings` and `/progress` (and anything
+  under them). Progress is no longer a nav tab (owner, 2026-11-26, W7). The Me page (W9) fits one
+  phone screen: avatar, nickname and **Edit my avatar** (E's builder in a sheet; Save, or Cancel
+  with a "Throw away your changes?" check; the nav avatar updates at once; the API only checks
+  items are unlocked, no parent approval or rate limit), then Get help, My progress, My rewards,
+  as button tiles with 2–3 word labels (J15a), and two sub-pages: Look and sound (`/settings/look-and-sound`: reading comfort, appearance,
+  effect style, read aloud, sound) and **Subjects, family and feedback** (renamed from "More" in
+  UX-1, 2026-11-27; `/settings/more`: subjects, reminders, device,
+  parents, feedback, policies, about, what your parent can see). A parent on `/settings` gets a
+  Parent home tile instead of the avatar header. Items share the bar and
+  labels wrap, so they fit 320px with text at 200%. Welcome and lessons hide the nav to keep focus. Only a linked student
+  device gets the student nav: elsewhere (signed out, or a parent) About, Policies, Feedback and
+  the other app pages show a small header with the logo, Sign in, Policies and About.
+- Changing screen (I7, `apps/web/src/layout/RouteChange.tsx` around every route): the new screen
+  starts at the top and focus moves to its main heading (or the main area) for screen readers.
+  Back and forward put the reader back where they were (waiting up to 5 seconds for a loading
+  screen's content); a `#part` link scrolls to that part; a
+  change of query on the same screen (a tab, a chosen child) keeps the scroll position. The first
+  screen when the app opens is left to the browser.
+- The web app loads nothing from third parties (no analytics, fonts or beacons): only its own
+  origin and its API host. The deployed smoke test fails otherwise.
+- The learning path is a topic map: one hexagon per topic, grouped by unit. States: mastered
+  (gold, tick), in progress (violet, fill level shows mastery %), weak spot (orange, pulsing
+  glow), locked (grey). Each unit ends in a challenge that unlocks at 80% unit mastery. The Cards
+  tab shows how many flashcards are due.
+- Home and Pip (J15b, owner direction 2026-11-26): `/home` is the student's first screen after
+  signing in or unlocking (`/learn` and `DEFAULT_STUDENT_PAGE` go there). One screen: level ring,
+  streak, goal rings (daily XP, 5-a-day, cards due), one big next-mission button (else "Pick a
+  topic"), weak spots, the friends-league rank chip where friends are on, and this week's days
+  studied with the reward gift. UX-1 (owner-approved UX report and lead's ruling, 2026-11-27):
+  each goal says in words what it counts ("Daily goal: 30 of 50 XP" or "Daily goal smashed!",
+  "0 of 2 questions today", "3 cards to review"); "Fix these" shows the two weakest topics as
+  wrapping chips clamped to two lines (full name as their name and title), then "See all N" to the
+  map, because three did not keep Home on one 390 × 844 screen with long real topic names; the
+  "Friends league · Soon" pill is gone. Pip is a round "Home" button at the top left of every student screen and lesson; in
+  a lesson or test he asks "Leave this lesson?" first. He acts about every 8 s, naps 21:00 to 07:00,
+  stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). Since J19 the header XP count sits on a solid `--color-surface` chip, because a look's page art (Garden Grow dark's glow) stays put while the lesson scrolls and read 3.52:1 behind it. He wears one item for the current subject
+  and holds its prop in front of his ring (Pip v3, J15b-2: bigger head leaning out of the ring,
+  shoulders only, no arm; Maths a calculator, English Literature a book; soft flag washes for
+  French, German and Spanish), plus one of three gently-leaning looks that rotates by day (never
+  tied to subject or student). "Leave this lesson?" is a true modal: the page behind is inert and
+  focus stays in it. The student's avatar on the Me item sits in its own ring, head leaning out. The map's
+  Today strip moved to Home: the map is now topics only. Code: `apps/web/src/features/home/`,
+  `apps/web/src/features/juice/pip/`; e2e `e2e/tests/home.spec.ts`.
+- Map layout (J15c, the winding map from the owner-approved all-themes mockup, revision 5; header
+  slimmed in UX-2): one compact line, the subject and level on the top bar's subject chip
+  ("Maths · Higher ▾", name "Maths · Higher, change subject") opening Your subjects; on the map it
+  is the only subject control (the top bar shows the streak there instead), and the path starts in
+  the top third of a 412 x 915 phone; then one unit at a time in a sideways pager (swipe, arrows, arrow keys, dots under the
+  unit heading). Each unit's route is generated from
+  a seed (subject + unit) and climbs from the first topic at the bottom to the unit challenge at
+  the top, opening on the current topic (the next mission's topic, with a "You are here" tag).
+  On a short phone where the unit's scroller runs on under the bottom nav (320 x 640), the
+  current topic is centred in the part above the nav instead, so it is never behind the nav
+  (W15, `placeInView`). With text at 200% on a 320px phone the map starts below the fold and
+  the pupil scrolls down to it (lead ruling, 2026-11-26: vertical scrolling is fine; only
+  sideways scrolling breaks WCAG reflow).
+  Nodes are each style's own tiles (done, current, open %, weak, locked, challenge). For a
+  Foundation student, Higher-only topics (`tier: 'higher'` on the map topic) sit on an optional
+  side branch; topics sharing an `orderGroup` sit side by side (either order); bridges to other
+  subjects are discovered by opening a linked topic and kept in memory only. These three need
+  content data (D7/D8); without it nothing changes. The path breathes gently, still with reduced
+  motion and under automation. A locked unit says "Questions for <unit> are on their way. It
+  unlocks as soon as they're ready." Code: `apps/web/src/map/`, `apps/web/src/pages/MapPage.tsx`;
+  e2e `e2e/tests/map.spec.ts` (route readability, 3:1 node contrast, and a done topic's mark 3:1
+  on its node in every style, light and dark, standard and colour-blind: J22).
+- Topic map data (F2, `GET /v1/student/map`): units are the top-level topics of the subject's tree,
+  leaf topics in specification order. Locked = a lesson would find no question (UX-3,
+  `lessonReadyItem`: servable, typed working only with the maths engine, never pilot steps alone);
+  tapping it says "<topic> is coming soon"; an empty lesson offers "Try a topic that's ready" (the
+  next mission). The 5-a-day and starting test pick items, so empty topics never appear. Mastered at 80%; weak
+  spot = tried and below 60%; otherwise in progress (including not tried). Unit mastery averages
+  its open topics. Next mission: weakest weak spot, else first topic not mastered, else review
+  the weakest mastered topic (5 minutes). A unit id opens its challenge lesson (all its topics).
+  Implemented in `packages/core/src/map.ts`.
+- Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
+  with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
+  `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
+  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+- Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
+  ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
+  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
+  map; a subject the student no longer takes falls back to the API default. Cards' deck is not
+  split by subject, so switching there changes only what Home and Learn show. Picker and sheet
+  order (lead's ruling): subjects the student has practised, most recent first (`/map` sends
+  `lastPractisedAt` per subject, the time of the last answer, or null), then the others with
+  questions in the order the family added them, then the coming-soon ones folded into one "N more
+  subjects coming soon" line (a current coming-soon subject stays at the top). Pupils cannot add
+  subjects (a parent's choice, `/parent/subjects/:studentId`), so the picker ends "Want a different
+  subject? Ask a parent", linking to `/ask-a-parent`.
+- Daily flashcard limit (F11, owner 2026-11-26): 20 review cards a day (`DAILY_CARD_LIMIT`),
+  "10 more" on request (`EXTRA_CARDS`). Badge and "Due today" show today's remaining (0–20).
+  Order: relearning, most overdue for its interval, then weak spots, then recent wrong answers.
+  Own cards count; All decks is not limited. Held-back cards roll over with no penalty (SM-2
+  uses the card's interval, not its lateness). Parent stats show no backlog (API has `backlog`).
+  An all-decks session is complete when today's offered cards are done, including a "10 more"
+  batch (F11b, `flashcard_sessions.extra_cards`, migration 0032).
+  Each "10 more" tap starts exactly one new session (W18); an open session that is never
+  finished takes no reward slot and does not change the extra count (slots are taken on finish).
+- Bug reports (F16): with device details on, a report from a lesson or the Cards tab names the
+  question or deck card on screen by its content id (never text, never a student's own card),
+  and says how the screen looked (look, light or dark, pattern, pixel density, pinch zoom, text size
+  against 16px). Never the reading tint, dyslexia-friendly font or colour-blind colours (L, notice 1.11).
+- Bug reports (F18, owner 2026-11-27, "Parents auto, kids one tap"): a problem code shown in the
+  last 15 minutes (`LAST_PROBLEM_KEEP_MS`, newest wins, cleared by parent sign-out; `<ErrorRef>`
+  RD codes and passkey or phone codes) is its own item on the bug form: on for parents (Remove),
+  off for students ("Include it" tick sends only `{ lastProblem }`). No automatic error report.
+  Problem code (F18, owner choice 2026-11-27): the reference code of a problem the app showed in
+  the last 15 minutes is its own item on the bug form, apart from device details: on by default
+  for parents (removable), off by default for students (one tap "Include it"). Signing out forgets
+  it. Privacy notice 1.13 (9.2a), young people's 1.10.
+- Lesson reactions (F13, for J14, owner 2026-11-26): `LessonPlayer` calls
+  `onAnswerReaction({ kind: 'right' | 'wrong' | 'helped' | 'goal', combo })` once per marked
+  answer (never for an unmarked one). F decides when; J decides how Pip and the avatar react.
+- Clues and help (F10, owner 2026-11-26): "Need a clue?" shows the verified hint (no penalty,
+  no longer shown up front); then "Help me understand" steps through the verified worked
+  solution. A right answer after help earns half XP (rounded down, owner), no combo, and is
+  practised like a miss (mastery 0 on the map and dashboards, review ladder, flashcard). Learn mode only.
+  `attempts.helped` (migration 0029).
+- Powers (F9, owner 2026-11-26): shown as superscripts everywhere students see maths
+  (`packages/core/src/powers.ts`, web `MathText`), with spoken words for screen readers; stored
+  content keeps ^. A lone ^ stays ("Use ^ for powers"). Answer boxes have a Power key and a
+  "Shows as:" preview. Computing subjects (id containing "comput") keep ^ as typed (owner).
+  A tap on any power switches every power on screen between x² and x^2 (F9b, owner), remembered
+  on the device; it never chooses an answer or turns a card.
+- Mascot: Pip, an angular geometric fox (orange `#FF7A2F`). Brand violet `#6C47F5`; font Nunito,
+  self-hosted (no Google Fonts request). Every text colour pair meets 4.5:1 contrast.
+- Works offline for the app shell; API calls are never cached. Pages always come fresh from the
+  server when online. The app checks `/version.json` on start, on return to the foreground and
+  every 15 minutes and shows "A new version of RevisionDen is ready." with Refresh; an API reply
+  that suggests the app is out of date makes it reload by itself once per new build.
+- "Add RevisionDen to this device" (I6): a row in the topic map's Today strip (J12b,
+  `apps/web/src/map/InstallRow.tsx`), a card with Pip on the parent home, and a button in Settings. Chrome, Edge and Android show the browser's own install prompt on tap;
+  iPhone and iPad Safari open a sheet with Share → Add to Home Screen steps (`/install` shows the
+  steps for the device in use); browsers that cannot install get no card. Hidden once installed
+  and for 30 days after "Not now" (local storage `revisionden.installDismissed`). Implemented in
+  `apps/web/src/pwa/InstallCard.tsx`.
+- The web app calls the real API on dev and staging (parent session cookie, or the student
+  device cookie). MSW mocks with made-up data are used only in local development and tests, and
+  must use real API paths (`apps/api/routes.json`). Parents sign in from the welcome page
+  (Better Auth) and land on "Who's revising?" (`/family`, `GET /v1/onboarding/family`), or on
+  `/onboarding` if they have no children yet. Tapping a child there opens the parent's view
+  (the parent home `/parent?student=<id>` with that child chosen), never student screens; each child has "Rewards you set" and
+  "Link a device" (product owner, 2026-11-25). Students use only their own linked device. Signed out, any screen shows the sign-in buttons
+  and returns to the same page after sign-in. Sign out is on the welcome page and `/family`. The topic map and Cards badge wait for F2's
+  `GET /v1/student/map` and `GET /v1/student/cards/due`.
+- Every error with a reference code has a one-tap "Send error report" button: an anonymous report
+  (code, screen and API path with ids masked, status, build, browser family, online, time) is
+  stored in `error_reports` for 90 days and listed for the operator at `/admin/feedback` (Error
+  reports), `GET /v1/admin/error-reports` and `scripts/error-reports.mjs`. Privacy notice 1.2.
+- Every "Something went wrong" shows a reference code like `RD-7K2M9Q` (no I, L, O or U), also
+  in the API logs with no personal data, so a family can report it. Implemented in
+  `packages/core/src/error-ref.ts`, `apps/api/src/errors.ts`, `apps/web/src/api/client.ts`.
+- Parent onboarding is at `/onboarding` (family list, add a child, school report, link a device,
+  finish); the student scans the QR code to `/link` and sets up a passkey.
+- Avatars are drawn as layered SVG from the avatar code (`apps/web/src/features/avatar`).
+- Avatar builder layout (J9): the preview always stays in view. Under 600px of builder width
+  (phones, the sheet) it is pinned on top and shrinks once the options scroll. At 600px or more
+  it is a sticky column on the left. Arrow-key tabs; a gentle pop on each change, off with
+  reduced motion. Switching tabs after scrolling brings the options back to just under the
+  pinned preview (narrow) or level with the sticky column (wide), smoothly unless reduced motion is
+  on (J9b). `apps/web/src/features/avatar/AvatarBuilder.tsx`, `avatar.css`.
+
+## Operator console (AppDeck)
+
+- The owner runs RevisionDen from AppDeck Admin through a signed operator bridge at `/operator/appdeck`
+  (no database access for AppDeck). Spec and wire format: `docs/OPERATOR_CONSOLE.md`.
+- Requests are signed with HMAC-SHA256 (tag `appdeck-revisionden-operator-v1`) using
+  `APPDECK_OPERATOR_SHARED_SECRET` (32+ characters, one per environment); without it the bridge
+  answers 503. Refused outside 5 minutes; request ids used once (kept 1 day; a retried change gets the
+  first answer); 120 requests a minute per address. Implemented in
+  `packages/core/src/operator-signature.ts` and `apps/api/src/operator/bridge.ts`.
+- Roles from AppDeck: Agent (support) and Manager (also money and data), enforced by the API.
+- AppDeck reads (O2): health, overview, family search by exact parent email or family id only
+  (POST body, no browsing names), family detail (parents' emails, children as nickname + year
+  group only, flags), tickets (a student's ticket text is never sent), error-report groups (and
+  an exact lookup of one RD code, `error-reports?code=`),
+  content reports, audit log. `apps/api/src/operator/reads.ts`; shapes in
+  `packages/core/src/operator-schemas.ts`.
+- AppDeck actions (O3, all Agent): internal family notes (≤2000, never shown to the family, in its
+  export), ticket replies (≤5000, shown under the message in the sender's app without the
+  operator's email), ticket status, confirm bug and duplicate (same L7 rules and rewards, shared
+  `confirmFeedback` and `setFeedbackStatus` in `apps/api/src/feedback/routes.ts`).
+- Data requests (O3b): an Agent logs an emailed export or deletion request (due one calendar
+  month later, `dataRequestDueAt` in core); a Manager marks it handled. Handling a deletion runs
+  `deleteFamilies` only for a one-parent family (two parents: 409 `needs_both_parents`, both
+  confirm in the app). Records kept 2 years. Trial and free-place routes answer 503
+  `payments_not_ready` until workstream $.
+- Family tags (O6): Managers create, edit and retire tags (name ≤40, colour, description ≤200,
+  effects: beta programme, early access, complimentary Premium, exclude from metrics); Agents add
+  and remove them and list a tag's families (the only list view). Retired tags have no effects.
+  Families see only the beta programme: a "Beta" badge on the parent home and "Leave the beta
+  programme" (`/v1/family/programmes`). `effectsForFamily` gives other code a family's effects.
+- Discount codes (O5): Managers create (6–16 letters and digits, any case, stored upper case;
+  percent 1–100 or a fixed amount in pence; months or forever; optional last UK day and maximum
+  uses) and disable them in AppDeck; Agents can see them. One active code per family; never with
+  a free school meals place. Checkout (workstream $) applies them with `checkCodeForFamily`. A use stays counted after the
+  family is deleted (the redemption keeps no family).
+- Complaints (O4): a parent makes one at `/complaints` ("Make a complaint" on the parent home;
+  3 a day per family; summary 3–500 characters with no email, phone or child nickname) or support
+  logs an emailed one. Acknowledge by the end of the 2nd UK working day (weekends and England and
+  Wales bank holidays skipped, list from gov.uk through 2028), aim to resolve within 14 days
+  (`packages/core/src/complaints.ts`). Agents acknowledge, reply and resolve; Managers escalate.
+  The family sees replies and the outcome (and, for personal data, that they can complain to the
+  ICO; contact details await the owner's check), never staff names. Kept 12 months after
+  resolved; deleted with the family; in the export. Deadlines are "we aim to" (decision 0006).
+- Only parents complain. A student uses "Ask a parent to raise something" (Settings,
+  `/ask-a-parent`): a topic (`COMPLAINT_REQUEST_TOPICS`) and an optional note (≤300, no email or
+  phone), 3 a day; both parents see it on `/complaints` and can start a complaint pre-filled with
+  the topic (not the note) or dismiss it. Never sent to AppDeck; deleted after 90 days.
+- Escalation: a complaint not resolved within 5 working days of acknowledgement can be escalated
+  by the parent ("Ask for a manager to review") or a Manager; AppDeck shows `escalationFrom` and
+  overdue flags.
+- Every operator read of a family and every action goes in `operator_audit_log`, kept 2 years
+  (data retention policy 1.7); the scheduled clean-up deletes older entries.
+
+## Content
+
+- Content is JSON in `content/`, checked by `pnpm content:validate` (schemas in
+  `content/schemas/`). Every item has `source_ref` and `checked_by`; every topic-tree leaf has a
+  specification reference; trees are at most 3 levels deep. Detail: `docs/CONTENT_PLAN.md`.
+- No content string may hold a control character (U+0000 to U+001F except tab and newline):
+  `pnpm content:validate` refuses them with the field path, because Postgres refuses `\u0000` in
+  jsonb (22P05) and the content sync fails. Check records written by the pipeline
+  (`withCheck` in `scripts/verify/record.mjs`) have them replaced by a space first.
+- Every maths answer (numeric and worked maths items, and model solutions) is verified by the
+  maths engine before content can merge.
+- Every item, topic leaf, mark scheme and diagram carries official citations and a verification
+  record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
+  immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
+- Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
+- Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
+  for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
+  whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
+  1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
+- Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
+  `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
+  out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
+  `docs/CONTENT_RUN_1MA1.md`; validation does not enforce it yet.
+- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
+  (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
+  quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
+  the 1MA1 numbering; every entry passes the quote check against the DfE PDF (1,027 on dev before Geometry, plus 289 Geometry entries in #426). The About
+  page's "Content credits" card (L17) shows the OGL v3.0 default attribution word for word ("Contains
+  public sector information licensed under the Open Government Licence v3.0.", licence linked) and
+  says exam board specifications are referred to by section number only and not copied. All pilot content is
+  still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
+  recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
+  steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
+  approval; A18-0002 after it was compared by formula, #111). The topic tree's 2 near matches (A22,
+  A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446**, confirmed by the owner on
+  2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
+- GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
+  Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
+  Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
+  Higher because their only plain-type words are formula symbols). An item may narrow itself with
+  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
+  it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
+  scope fails until it has a row;
+  it can never widen its learning point. Everything else is for both tiers. Source of the split:
+  the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
+  on the content identified by the standard and the underlined type" and "Only the more highly
+  attaining students will be assessed on the content identified by bold type". The validator
+  checks every item's learning point is declared on its topic, and that an item on a topic that
+  declares learning points has one. How a pupil picks a tier in the app
+  is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
+  items, #539).
+- Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
+  quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
+  OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
+  prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
+  at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
+  or two units converted. The 1 / 2 line is
+  counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
+  formula or one unit conversion. A tag that follows the rule stands even when another rater
+  disagrees. A "recalled formula" is only one on the guide's closed list (compound
+  measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
+  formula, arc length and sector area, sine and cosine rules, ½ab sin C); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  the guide.
+- What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
+  lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
+  one-topic lesson serves the first N, and `selectNextItems` takes each topic's pool in that order,
+  so a pupil is served a topic's easiest items first); the starting test (per topic, the item
+  closest to difficulty 3, `pickStartingTest`); and mistakes (a similar question closest in
+  difficulty, and after a second miss a step down to a lower difficulty on the same topic). It does
+  not feed mastery or XP. The 2026-12-01 re-pitch (most items to 1 or 2) therefore changes what
+  pupils see first in a lesson, not their scores.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
+  confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
+  tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
+  (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
+  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
+  by location only (code and page, no quoted text; lead ruling 2026-12-01); 79 leaves also quote
+  the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
+  by location and quote the DfE subject content for computer science. Draft. Sourcing record:
+  `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
+  OCR reference pseudocode (2.2.1 (a) to (d)) and Little Man Computer (1.2.4 (c)) programs, from
+  `app/templates/alevel_cs_programs.py`. The program is in the item's `code` field;
+  every question states what it depends on (BRP branches when the accumulator is zero or more, a
+  parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
+  line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
+  until the app shows `code` as a code block (W29).
+- A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
+  `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
+  half the DfE prescribes, examined as Core Pure): 9 strands, 54 leaves, one per DfE content
+  statement A1 to I9 (proof, complex numbers, matrices, further algebra and functions, further
+  calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
+  Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
+  pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
+  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
+  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  hyperbolic functions. Draft. Sourcing record:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-maths`; topic tree
+  `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
+  Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
+  level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
+  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
+  mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
+  document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
+  follow-up. Sourcing record: `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
+- Citation `supports` names only what the quote itself backs. A specification quote backs the
+  question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
+  not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
+- A-Level verify methods (S6, 2026-12-01): the maths engine works these out from the function in
+  the question, so a writer never supplies the derivative or integral an answer is checked
+  against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
+  a constant, with a constant of integration required; definite as a value), `compose`,
+  `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
+  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
+  `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
+  two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
+  check an answer, the engine is extended first. An indefinite integral must be defined wherever
+  the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
+  `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
+  and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
+  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
+  `expected.real` so live marking can read an A-Level item the way content checking did; the
+  app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
+  drafts until it does. Details: `docs/VERIFICATION.md`.
+- Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
+  template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
+  same seed always remakes the same item; every instance is cross-checked (content checks plus
+  an independent recheck of the question text) and the build fails on any disagreement. Built
+  with `pnpm content:templates` into `content/items/gcse-maths-higher/templated/` (never edited by
+  hand; pytest checks they match a fresh generation). A rebuild keeps unchanged items' review
+  records. They are ordinary `draft` items in the same pipeline and review queue. Template
+  citations reuse quotes already used in the same topic. Pilot (2026-11-26): 5 templates (A4,
+  A17, A19, N12, N9), 5 items each; T1c added A18, A25, N10, N5 and A7 (50 items in all). Fresh numbers per student at run time is not built yet.
+
+## Maths engine
+
+- `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
+  line of working that does not follow from the previous line, and whether the final answer is
+  correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
+  real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
+  inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
+  so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+  the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
+  equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
+  complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
+  modulus_argument, exponential). Used by content validation only: live marking of a typed
+  complex answer and the blind-answer comparison are not wired up yet, so complex items stay
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+- sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
+  and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
+  `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
+  reciprocal written out and are undefined where it is. `services/maths/README.md`.
+- Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
+  `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
+  the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
+- The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
+  rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
+  superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
+  dropped only between groups of exactly three digits. Answer forms (`app/forms.py`):
+  `fraction`, `simplest_fraction`, `improper_fraction` (lowest terms, never a mixed number;
+  the engine reads no mixed numbers), `standard_form`, `index_form` (one shared `answer.form`
+  enum with S2e), checked on how the answer is
+  written as well as its value (lead ruling 2026-11-26: an unsimplified fraction is wrong when
+  simplest form is asked for; ordinary form is wrong when standard form is asked for).
+- Lines of working are read exactly: decimals become fractions (`1.6` is 16/10), so steps with
+  decimals are compared without floating-point rounding (T1, 2026-11-26).
+  Since S7, 2026-12-01 this holds on every engine path (content checks of equivalence, solutions,
+  identities and formulas too): `parse` in `services/maths/app/equivalence.py` is the one way in
+  and always reads a decimal as its exact fraction, so `0.1 + 0.2` equals `0.3` and no comparison
+  is made in floating point. Before that, those content checks read decimals as floating point
+  and could refuse a correct decimal key; live marking was not affected (it already read
+  exactly). Rounding is unchanged: the exact value, half up.
+- Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
+  `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
+  blind check. A number answer whose question names a letter that is not the answer may instead
+  give `answer.no_subject` (a reason); S4 items must give one or the other. Rounded numeric answers set `decimal_places` or `significant_figures` (not
+  `tolerance`): only the value rounded half up and written to that accuracy is right (28.274 and
+  28.270 are wrong for 2 dp). Validation requires the field whenever the question asks for
+  the answer itself to be rounded ("give your answer correct to…", "round … to…"), not for
+  accuracy words about the working or a given measurement ("by rounding each number to 1
+  significant figure, estimate…").
+- Numeric answers accept a UK thousands separator: a space (also thin or non-breaking) or a comma
+  between groups of exactly three digits (`38 700`, `38,700`); `3 87` is wrong, not 387 (S2, rule
+  in PRODUCT_RULES "Learning loop").
+- Numeric answers accept the unicode minus, mixed numbers (`1 1/3` = 4/3) and the item's own unit
+  typed with the number (`15 m`, `£9600`, `100p`, `28.3 cm²`); a different unit is wrong (S2,
+  rule in PRODUCT_RULES "Learning loop").
+- Numeric items whose question asks for an answer form set `answer.form`: `fraction` (no decimals,
+  so 0.375 is wrong for 3/8), `simplest_fraction` (69/99 wrong for 23/33), `improper_fraction`
+  (lowest terms, never a mixed number; no form takes a mixed number), `standard_form` or
+  `index_form` (2³ × 3² × 5, not 360); validation requires it (S2; the maths engine reads the same
+  field for worked maths, T2; rule in PRODUCT_RULES "Learning loop"). Area and volume units may be
+  typed in words (8 square metres, cm³, cubic centimetres).
+- Numeric answers read standard form (`6.4 × 10^8`, `6.4x10⁸`, `6.4e8`) by value; a standard form
+  answer key needs proper standard form back (1 ≤ a < 10), and the validator sends the engine the
+  plain value (S2, rule in PRODUCT_RULES "Learning loop").
+- Typed short answers (F6, `packages/core/src/answer-normalise.ts`; rules in PRODUCT_RULES
+  "Learning loop"): spaces, case, minus signs, multiply and divide signs, superscripts, ≤/≥ and √
+  are normalised, so content lists one written form. `answer.any_order: true` also accepts
+  reordered lists (each item as written: `HT` is not `TH` in a list, F23) and, for a single
+  answer, commuted products and sums and swapped equation sides (never coordinates or
+  inequalities); outer set braces `{…}` are optional (F23); `answer.units` lists optional units,
+  accepted in any spelling numeric answers accept (F25: `unitSpellings`, now with °/degrees,
+  ml/mL/millilitres, mg, %, days, N/m², m/s², kg/m³, g/cm³, l/min, km/min). `answer.kind: "hex"`
+  (F24, opt-in) ignores case, `0x` and leading zeros. A multiply sign before a sign is kept
+  (`3n × -2` is not `3n - 2`). The maths engine accepts a solved value in other letters (`x = 2a`,
+  and `a = x` either way round). Repeated alternatives on a final line count once, and a line
+  with more than 64 ways to read it (`MAX_READINGS` in `services/maths/app/working.py`) is
+  marked wrong, so a long run of `a = x` cannot tie up the engine (#151).
+
+- A-Level Computer Science items (S5, strand 1, 2026-11-27): 119 draft template items for data
+  representation (1.4.1 (b) to (i)), 7 per template, in
+  `content/items/alevel-computer-science/templated/`; built by `build.py --course alevel-cs`.
+  Binary answers keep every bit (the app ignores spaces and case in answers with digits);
+  denary answers are `numeric` items, marked by value (1.1250 is 1.125), with a place-value sum
+  the maths engine re-evaluates; hexadecimal answers also accept a `0x` prefix or a leading 0.
+  Items whose hint or explanation states a rule the specification does not (two's complement
+  place values, normalisation, shift and mask rules, hexadecimal digit values) list `facts` and
+  need individual human approval (decision 0009); 98 of the 119.
+- A-Level Computer Science items, strand 2 (S5, 2026-11-27): 63 draft template items for Boolean
+  algebra (1.4.3 (a) to (e)) from `app/templates/alevel_cs_boolean.py`. A Boolean expression is
+  never marked as free text: a question asks for a column of bits, one bit, a count, or one of four
+  options (`multiple_choice`) of which exactly one is equivalent. Truth tables list rows in
+  counting order, top row first; Karnaugh maps use the order 00, 01, 11, 10 for rows and columns,
+  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval. Each cites its leaf by location and quotes the DfE line "Boolean algebra".
+- A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
+  tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
+  procedure it depends on; list answers are written with commas. Citations: OCR by location only,
+  plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
+  2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
+- Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
+  program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
+  of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
+- Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
+  `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
+  value. Floating point is a two's complement mantissa and exponent with the binary point after
+  the mantissa's first bit; normalised means the first two mantissa bits differ. That
+  convention is not stated in the H446 specification, so every floating point question must say
+  it in its own text. Boolean answers are read in OCR's notation and every alternative appendix
+  5d accepts; a "simplify" answer must be equivalent and have no more letters than the shortest
+  sum of products. Binding, tightest first: NOT, AND, XOR, OR, ≡ (our choice; questions bracket
+  anything else). Pseudocode interpreter (`app/cs/pseudocode.py`): OCR exam reference
+  pseudocode without files or classes; output, final variables and a trace for trace tables
+  (rows `{line, name, value, cell}` and `{line, output}`; a byRef write names the caller's cell).
+  Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
+  down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
+  depend on these. Tracers (`app/cs/tracers.py`): sorts, searches, stacks, queues, binary
+  search trees, Dijkstra and A*, with chosen conventions (bubble sort stops after a pass with
+  no swaps; quick sort pivots on the first item; merge sort splits at `len // 2`; binary search
+  `mid = (low + high) DIV 2`; ties alphabetical) that questions state when they matter; A*
+  accepts only a consistent heuristic with h(goal) = 0 and refuses any other. LMC
+  (`app/cs/lmc.py`): OCR mnemonics and accepted alternatives; BRP branches on zero or more; a
+  value outside -999 to 999 is an error. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
+
+## Reminders
+
+- Web push per device, turned on by the student from Settings (the permission prompt appears
+  only after a tap). iPhone and iPad need the app on the Home Screen first.
+- Two kinds: a planned-session reminder (from 16:30 on a day with a planned session) and a
+  streak reminder (from 19:00 when the streak is 1+ days). Neither is sent once the student has
+  practised that day; each kind at most once a day; at most 2 reminders a day (fixed).
+- Quiet hours by default: 21:00–07:30 every night and 08:30–15:30 on weekdays (school hours).
+  The parent can change all these times, the time zone (default Europe/London) and switch each
+  kind or all reminders off. Implemented in `apps/api/src/notifications/schedule.ts`.
+- Pushes carry no text; the service worker fetches it from the API (generic text if locked).
+  The reminder cron runs every 30 minutes from 06:30 to 20:30 UTC in production only, and does nothing (and does not open the database) until the VAPID keys are set.
+- A reminder goes at the first check at or after its set time (up to 30 minutes late). If no
+  later check that day falls outside quiet hours (for example 20:45 when quiet hours start at
+  21:00), it is sent at the day's last check outside quiet hours instead, so no reminder time is
+  ever skipped (`apps/api/src/notifications/ticks.ts`, `dueReminders` in `schedule.ts`).
+- Parent devices (H2): the parent turns on "Reward news" on the parent home (`/parent`), saved
+  in `parent_push_subscriptions`. One push per parent-set reward when its target is met and it is
+  not given (`parent_rewards.reached_notified_at`). It does not count towards the child's 2 a
+  day; it respects the child's nightly quiet hours and time zone but not the school-hours window
+  or the child's reminder switch. Text "<nickname> reached a reward target: <title>" from
+  `GET /v1/parent/notifications/latest` (last 24 hours). The service worker knows a device is a
+  parent device from the `/push-audience` entry it is given when push is turned on. Code:
+  `apps/api/src/notifications/parent-rewards.ts`.
+
+## AI
+
+- Every AI-marked result says: "Marked by AI. This is a guide to help you improve, not your
+  teacher's mark." AI never rewrites a student's work.
+- Quick feedback: Claude Haiku 5.5. Long answers and homework: Claude Opus 5.5. Maths: no AI.
+- Question banks are written in subscription working sessions; live AI is capped per child.
+- AI spend cap: US$2.50 per child per calendar month (UTC) by default (`AI_MONTHLY_CAP_USD`),
+  checked before every call; every billed attempt counts. Up to 3 attempts per call. Families
+  never see money for AI (K9, owner 2026-11-25): the parent dashboard shows an "AI marking
+  allowance" as a percentage used and "Resets on 1 <next month>" (used up at 100%). No money in
+  any family-facing API response or the family export (`allowanceUsedPercent` instead); the
+  used-up message is "You've used this month's AI marking allowance. It resets on 1 <month>.".
+  Policies: ai-and-marking 1.1, acceptable-use 1.2. The cost figures stay operator-only.
+- Short answers: rules first (accepted answers and official mark-point wording, not when the
+  answer contains a negation), then Claude Haiku 5.5 only for the remaining mark points, citing
+  each point and quoting the student's words. Unsure → "Check with your teacher", never a guess.
+- Requests with the student's nickname, ids, avatar code, year group, an email or a phone number
+  are refused before sending. Gateway logs keep no prompt or answer.
+- Implemented in `apps/api/src/ai/`.
+
+## Versions and releases
+
+- Format `xx.xx.xxx`; started `00.01.000`; every push to `main` bumps the patch automatically.
+
+## Hosting
+
+- Domain `revisionden.com` is registered with Cloudflare (2026-11-24). Hosts (decision 0005,
+  2026-11-25): `revisionden.com` is the public sales site (`www.` redirects to it, staging copy on
+  `www-staging.`); `app.revisionden.com` and `api.revisionden.com` are the production app and API;
+  `staging.` and `api-staging.` (staging), `dev.` and `api-dev.` (development).
+- Public site (`apps/www`, workstream M): static pages with no client scripts and no third-party
+  requests (self-hosted fonts, strict content security policy). Workers `revisionden-www` and
+  `revisionden-www-staging`. Its policies and design tokens are read from `docs/legal` and the web
+  app at build time. "Sign in" and "Start free" go to `app.revisionden.com` (staging: `staging.`).
+  Until `WWW_LAUNCHED=true` it says the app is in private testing. Pages: home, how it works,
+  pricing (planned prices parsed from `docs/PRICING.md`, "Premium, coming soon", nothing charged),
+  for young people, help and contact, about (operator name from `VITE_OPERATOR_NAME`) and every
+  policy at `/policies/<name>`, with "Draft: not yet in force, being reviewed before launch." while
+  `VITE_POLICY_EFFECTIVE_DATE` is unset.
+  Images: an Open Graph card (`og.png`, 1200×630, used by every page's `og:image`) and an Apple
+  touch icon (180×180), drawn from Pip's shapes and the arena colours. They are committed in
+  `apps/www/public` and remade by hand with `node apps/www/scripts/make-images.mjs` after an art
+  change; original art only, no stock photos or AI-generated images.
+  Links use the app's J7 styles (buttons, tiles, chips, bold inline links), never plain underlined
+  text (owner, 2026-11-25). Light or dark follows the device only (no switch), with the app's dark
+  theme colours. Behind every page sits the app's doodle tile (`apps/web/src/design/doodle-scatter.svg`,
+  read at build time and served as `/doodle-scatter.svg`, 1080px, 7% ink), always on with no switch,
+  hidden for high contrast and forced colours.
+- Production passkeys use the RP ID `revisionden.com`; OAuth callbacks are on the API host, so the
+  move to `app.` needed no change in Google or Microsoft. Dev and staging passkeys use their own
+  hosts (`dev.revisionden.com`, `staging.revisionden.com`), so they work only there.
+- Live since 2026-11-25 (workstream G): API Workers on all three API hosts; web app on `dev.` and
+  `staging.`. The production web app waits for the operator details (its build fails without them).
+- Workers: `revisionden-api-dev`, `revisionden-api-staging`, `revisionden-api` (API) and
+  `revisionden-web-dev`, `revisionden-web-staging`, `revisionden-web` (web, static assets only).
+- Database: Neon project `revisionden` in London (`aws-eu-west-2`), Postgres 17, database
+  `revisionden`; branch `main` is production, `staging` and `dev` branch off it.
+- Uploads: R2 buckets `revisionden-uploads-<dev|staging|production>` in the EU jurisdiction, each
+  with a rule deleting objects (and unfinished uploads) after 24 hours.
+- AI Gateway `revisionden`: authenticated (Cloudflare requires it for new gateways, so the API
+  needs `AI_GATEWAY_TOKEN`), logging on but the API sends `cf-aig-collect-log-payload: false` so
+  prompts and answers are never stored, cache off, 120 requests a minute.
+- CI checks on pull requests: `ci.yml` (lint, typecheck, unit tests, Python, content) on PRs into
+  `dev`, `staging` and `main`; `e2e.yml` runs the full Playwright + axe suite (phone, tablet,
+  desktop) on PRs into the same three branches (G10), from one shared build in four shards. Its
+  summary check "End-to-end result" is the one to require in branch protection.
+- Deploys: GitHub Actions. Push to `dev` deploys dev, push to `staging` deploys staging, and
+  production deploys after the release bump on `main`. Each deploy migrates the database first,
+  then (dev and staging only) loads `content/` with `content:sync`, then the API, then the web
+  app, then checks `/health` shows the new version. Production content is not synced by deploys.
+  A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
+  the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
+  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
+  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
+- Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
+  `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
+  release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
+  deletes them before dating the section; deploys fold them into the build's copy so the About
+  page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
+- `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
+  (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
+  production does not.
+- The app shows its version in a small footer on every page (links to About). Outside the live app the footer also names the environment and the short commit, e.g. "(Development, ef86a9a)", so testers can tell builds apart; the live app never shows the commit.
+
+## Verification (no mistakes on the education side)
+
+- Every item, topic leaf, mark scheme and diagram has at least one citation (official where one
+  exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
+- Release needs: quote found in source, blind answer by a second provider, adversarial review,
+  exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
+  source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
+  by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
+  and it never supports a factual claim: only quoted sources, declared facts and definitions, and
+  what the engine established do. For a CS template item whose `revisionden-cs-engine` check
+  passed, the reviewer sees that check's own record of what the recheck established, word for word,
+  and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
+  engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
+- Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
+  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
+- No AI-generated images for teaching; diagrams are code-drawn from verified data.
+- Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
+- Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
+  more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
+  cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
+  lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
+- Quote check: sources are fetched only from official hosts (AQA, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson or OCR, and `location` citations are
+  skipped, decision 0013) and cached outside git with their
+  SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
+  nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
+  which must be the nearest Part heading (a heading element on the page, not a "See Part III"
+  cross-reference in the text) anywhere before the quote. Unconfirmable = fail.
+- UK legislation (citation `source_type` `legislation`, lead's ruling 2026-11-27) may back unit
+  definitions only, for example the Weights and Measures Act 1985, Schedule 1 ("Millilitre =
+  1/1000 litre."). It defines length, area, volume, capacity and mass, not time, so items resting
+  on hours and minutes keep decision-0008 approval.
+  Only an exact match (after normalising) passes; a near match (letters only, or words with
+  small insertions or reordering, with a confidence) is flagged for a reviewer to confirm.
+  Pilot (2026-11-24): 110 of 110 citations found, 108 exact and 2 near.
+- Item type names are the same everywhere (content, database, API, app): multiple_choice,
+  short_answer, numeric, worked_maths, flashcard, extended_answer. Item JSON in the `items`
+  table: `body` is what the student sees (prompt, marks, options, unit, hint, front, back);
+  `answer` is server-only (`key` = the content answer, `verify`, `explanation`, `steps`,
+  `markScheme`). Defined in `apps/api/src/learning/content-sync.ts`.
+- Hints (`hint`, shown by the "Need a clue?" button) nudge toward the method and never contain the
+  item's final answer: `pnpm content:validate` refuses one that does (text, option or flashcard back,
+  or a number equal to a numeric answer within 0.5% that the question does not show, in any
+  written form, including standard form with `^` or superscript powers). Rule in
+  `scripts/content/hint-check.mjs`, described in `docs/VERIFICATION.md` ("Hints").
+- Extended answers: blind marking replaces the blind answer (three exemplars, top, middle and low,
+  marked by a second provider without the intended levels; all three must match exactly), and
+  every one needs individual human approval; review batches always include them.
+- Fact-check stage 4b (decision 0009): items listing `facts` need, per fact, an official citation
+  or a maths engine proof plus a matching blind statement by a third provider (OpenAI, judged by
+  Gemini). Failing facts keep `needs_human_approval`. `pnpm content:model-check --fact-check openai`.
+  Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
+  `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
+  wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
+  `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
+  (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
+  `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
+  Items name results in `relies_on`. A result counts as verified only with a passing check for its
+  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
+  verified relied-on result after the item's own declared facts ("N. <statement> (standard result
+  <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
+  unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
+  two-run review pass (S5). No results file exists yet; they are added by strand.
+- Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
+  the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
+- Blind answer must come from a different provider from the writer (Claude by default) and be
+  highly confident; any adversarial-review problem it counts fails the item. The verdict comes
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
+  `backed_ref` point at something the item really has (a declared fact by number, a declared
+  definition, a passing engine record, or a quoted, not location-only, source by number) is not
+  counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
+  substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
+  definition or convention; standard rules are declared as facts on the item. A review
+  with no counted problems passes at any stated confidence (recorded in the notes). The review
+  runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
+  only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
+  review"; both runs' notes and response ids are kept; no call pins temperature or seed. A
+  two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
+  `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
+  `--single-run` is exploration only and is never recorded. Single-run passes from before stay
+  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
+  bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
+  LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
+  S4, lead ruling on #510).
+- Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
+  in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
+- Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,
+  content-lead, parent-reviewer) in `reviewer_roles`; decisions store the role only. Batch
+  samples: 10% of the batch, at least 30, plus every item needing approval; seed recorded; one
+  confirmed error fails the batch and re-checks the batch, writer prompt and source.
+- A content lead creates a batch on `/review` with "Create batch from draft items": every draft
+  whose synced snapshot (`items.review_snapshot`, full content record plus mark scheme) has all
+  automated checks passed and is not already in an open or passed batch (an item whose fact-check
+  failed goes in for individual review). Items from a failed batch wait until the recheck is done and
+  steps 3 to 5 have re-run since the failure. The batch page shows
+  hint, mark scheme, exemplars and checks.
+- Report a problem stores only item, version and a reason (no free text) and hides the item at
+  once (status `quarantined` in `items`, kept through content syncs; restored on "no error";
+  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item. The
+  parent-portal PDF export of the audit report is not built yet.
+
+## Study plan
+
+- Sessions drag between days and open an editable detail panel. Edits can become per-student rules
+  ("Always do Maths on Wednesdays") that the planner applies every week; rules can be toggled or
+  removed; conflicts are reported, not silently broken. Detail: `docs/PRODUCT_RULES.md`.
+
+## Build environments
+
+- Content and verification sessions run in the `revisionden` cloud environment, which can reach
+  the exam board sites (Pearson, AQA, OCR, WJEC/Eduqas) and gov.uk. Other sessions use the default
+  environment, which cannot.
+- The `revisionden` environment can also reach the three Neon database hosts and the six
+  revisionden.com hosts (added for workstream G, to run migrations and check the live sites).
+
+## Rewards progression
+
+- Rewards span five years (Year 9 to Year 13): levels 1–100 plus prestige, a themed track per school
+  year, long milestones (streaks up to 1,000 days, questions up to 25,000, Subject master), item
+  collections, and new seasonal items each term; about 650 unlocks in total. Rewards follow learning,
+  never screen time; no loot boxes; everything carries over to A-Level; parents can add real-world
+  rewards. Detail: `docs/REWARDS.md`.
+- Built (workstream R): 369 catalogue rewards as data in `packages/core/src/catalogue/` (99 level,
+  5 prestige, 150 chapter, 55 milestone, 12 collection bonuses, 48 seasonal for 2026/27). Rarity
+  shares 52.6 / 30.6 / 14.6 / 2.7% (common / rare / epic / legendary), checked within 6 points.
+- Level curve: XP from level L to L + 1 is min(750, 300 + 50 × (L − 1)); level 20 at 12,000 XP,
+  level 100 at 72,000 XP; a prestige star every 7,500 XP after that, up to 5. Assumes 60 XP a
+  practice day and 250 practice days a school year (`packages/core/src/levels.ts`).
+- Reward XP: answer XP and completed flashcard-session XP count; nothing from 22:00 to 05:59 UK time; at most 300 XP a UK day
+  (`packages/core/src/reward-xp.ts`). Flashcards alone give at most 40 XP a day (about 10,000 a
+  year), slower than the curve's 15,000, so pacing holds. Sessions: `flashcard_sessions` table.
+- Year chapters: 30 steps each (a step every 400 chapter XP, 12,000 fills a chapter); spill-over
+  into earlier unfinished chapters for mid-way joiners; Year 11 and 13 finales on the last exam;
+  Year 12+ count as GCSE finished (`packages/core/src/chapters.ts`).
+- Seasonal drops: six back-to-back windows a school year, 8 items each, re-released the same
+  window a year later; challenges count right answers or goal days inside the window.
+- A topic counts as mastered at 80% for milestones (`packages/core/src/reward-stats.ts`).
+- Parent-set rewards (`parent_rewards` table): title up to 60 characters, optional note up to 200,
+  target = a catalogue reward, a stat reaching a number, or a UK date. Editable and deletable until
+  the parent marks it given; then kept as history (409). Shown to the student with a "From home"
+  badge and a celebration when the target is met. Routes in `apps/api/src/routes/rewards.ts`;
+  screens `/rewards` (student, linked from Settings) and `/family/:id/rewards` (parent, linked from
+  the parent home `/parent`).
+- Newly earned rewards are saved (and announced as "New!") by `rewardsView`, used by the student's
+  `GET /v1/student/rewards` and the parent's full `GET /v1/students/:id/rewards`. The parent's
+  `GET /v1/students/:id/parent-rewards` and the stats pages use the read-only `rewardsProgress`.
+- Hidden tracks and secrets (R7): Bug Hunter steps at 1, 2, 3, 5, 8, 12, 20 confirmed bugs
+  (`confirmedBugs` from L's `confirmedBugCount`; L's bug reward XP counts for levels, not
+  chapters); 24 secret achievements shown as
+  "???" until earned, with hints on 9; stats in `packages/core/src/secret-stats.ts`. New reward
+  item kind `effect` (glitch); new avatar item magnifier (held item, appended).
+  They are also saved, once each, by an answer (`POST /v1/student/learn/attempts`) and a finished
+  flashcard session (`.../sessions/:id/finish`): both return `newlyEarned` (`saveNewRewards`), and
+  the lesson, Cards screen and starting-test results show "New reward: …" with the reward sound
+  (F4, 2026-11-25). The starting test keeps quiet until its results screen.
+- New avatar items: chapter finale tops (chapter hoodie, bomber jacket, GCSE finisher jacket,
+  sixth-form coat, A-Level finisher jacket), rooftop scene, and the Frost Fest drop (bobble hat,
+  paper lantern, frosty night scene). Always appended to a layer so saved avatar codes still work.
+
+## Statistics dashboards
+
+- Student "My stats" (`/progress`, from "My progress" on the Me page) and a parent stats dashboard, both read-only, built
+  from data already held. Periods: week (Mon–Sun), term, school year; family time zone.
+- Active study time: time between answers; a gap over 5 minutes ends the session and is not
+  counted; time past the daily cap is not counted. Accuracy: correct ÷ marked answers (part marks
+  as fractions; unmarked left out). Subject mastery: average of its topic mastery scores.
+- Student view never uses red or "worse" wording; drops are shown to the parent. Empty panels say
+  "Not set up yet", never zeros. PDF export is made in the browser with nicknames only.
+- Terms until real dates are entered: autumn 1 Sep–31 Dec, spring 1 Jan–31 Mar, summer
+  1 Apr–31 Aug; the school year is 1 Sep–31 Aug. Goal lines: 50 XP a day (Week), 250 XP a week
+  (Term). Time past the student's daily limit is not counted; healthy habits count days at the limit.
+- Subject mastery averages practised topics; change is replayed from marked answers (period start
+  for the student, 4 weeks for the parent). Healthy habits are for this week; quiet hours are the
+  reminder quiet hours. A rest day is a finished day with no study at all: answers and flashcard
+  reviews both count as study.
+- Level bar and parent-set rewards come from the rewards progression (same numbers as the Rewards
+  page), read with the read-only `rewardsProgress`: it counts earned-but-unseen rewards and saves
+  nothing, so the stats pages and the parent's parent-rewards view never use up the student's
+  "New!" rewards (the student's Rewards page, answers and flashcard sessions save and announce them). Plan, school report effort and predicted grade panels show "Not set up yet"
+  (adapters in `apps/api/src/stats/adapters.ts`) until those features land; predicted grades wait
+  for verified grade boundaries.
+- Target grades (K8, owner decision 2026-11-25): two per subject, both goals to reach for. The
+  parent's target is set or cleared by either parent on the parent stats dashboard (latest wins,
+  logged as important); the child's own target is set or cleared by the child on My stats (not
+  logged). Each side sees both, with encouraging wording and no red when they differ. Only grades
+  on a cited scale: GCSE Maths Edexcel 1MA1 (higher 9–3 and U, foundation 5–1 and U, 9–1 and U
+  with no tier chosen); every other subject and board says "not available yet". Scales are cited
+  from Ofqual on gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8,
+  2026-12-01). Changing the
+  board or tier (parent or child, E3) clears either target that is not on the new scale.
+  `enrolments.parent_target_grade` and `student_target_grade` (migration 0017). Detail:
+  `docs/PRODUCT_RULES.md` (Statistics dashboards, Target grades).
+- Parent stats dashboard rewards (K10, owner 2026-11-25): all parent-set rewards with progress
+  bars, and add, edit and remove (with a confirm step) on the dashboard, through R's editor
+  (`ParentRewardForm`) and routes; empty state "No rewards yet" and "Add a reward".
+- Routes: `/progress` (My stats), `/parent/stats` (parent); API `GET /v1/student/stats`,
+  `GET /v1/students/:id/stats`, `GET /v1/students/:id/dashboard`. Implemented in
+  `packages/core/src/stats.ts`, `apps/api/src/stats/`, `apps/web/src/features/stats/`.
+  Detail: `docs/PRODUCT_RULES.md` (statistics dashboards). Workstream K.
+
+## Parent-set rewards
+
+- Title (60 characters), optional note (200), target from any catalogue target type or a custom
+  date; "from home" badge for the student; celebration and parent notification when met (H2,
+  once per reward, see Reminders); parent marks "given" (locked after that); no student free
+  text. Workstream R5. Detail: `docs/REWARDS.md`.
+
+## Parent home
+
+- `/parent` (workstream P): student switcher, per-child "Rewards you set" and "Reminder times"
+  (`/parent/reminders/:id`), stats dashboard, add or manage children, family feedback, download your family's data
+  (`/onboarding`), Reward news, app settings and policies. Tapping a child on `/family` (where a parent lands after
+  signing in) opens `/parent?student=<id>` with that child chosen; also linked from `/family`
+  and Settings. No focus-suggestions page exists yet, so it has no card.
+
+## Policies, About and feedback
+
+- Policies live in `docs/legal/` (index `docs/LEGAL.md`): plain English first, then the full legal
+  text, then changes. All eleven written as 1.0 drafts; drafts until reviewed by a UK solicitor.
+  Shown at `/legal/<name>`, signed out, printable. Operator name, email and address are
+  build-time placeholders, never in the repository.
+- About page: version, environment, build date, commit, "What's new" (the `### What's new`
+  lines in `CHANGELOG.md`), policy links, open-source licences, and "Need help? Email
+  help@revisionden.com".
+- Contacts: help and support `help@revisionden.com` (`VITE_SUPPORT_EMAIL`, that default when
+  unset; on About, the feedback form, the accessibility statement and community rules); privacy,
+  data rights and security `privacy@revisionden.com` (`VITE_CONTACT_EMAIL`). Both forward to the
+  product owner (Cloudflare Email Routing).
+- Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
+  (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
+  60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the
+  normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
+  picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
+  steps are never warm-ups or retries (W8b).
+- Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
+  the pilot's one-tap "Did this help?": item only, no text, one per student and item (unique index, migration 0033), outside the 5 a day); text up to 500 characters with personal
+  details refused; device details optional; parents see their family's feedback; never sent to
+  GitHub automatically; 5 in any 24 hours per sender; device details off by default for students, on for parents; deleted 12 months after closing (cron).
+  The form also offers "Prefer email? help@revisionden.com" and asks for only the personal details
+  needed. Device details never include reading comfort or colour choices (reading tint,
+  dyslexia-friendly font, colour-blind friendly colours), as they could hint at a health condition
+  (L12 ruling, solicitor to confirm); allowed display details are the look name, light/dark, zoom, pixel density,
+  high contrast and pattern on/off, plus the content id on screen (privacy notice 1.11, 9.2).
+  Operator triage at `/admin/feedback` for sign-in emails in `OPERATOR_EMAILS`. Workstream L.
+- Parents confirm the terms and privacy notice in onboarding (version stored in
+  `policy_acceptances`) on a "Before you start" page that shows each policy's plain-English
+  bullets as cards (word for word, from the policy files; 4 chosen ones first, then "Show all N
+  points") with the full text behind "Show the
+  details"; a changed version shows a "We've updated" prompt listing, per changed policy, its new version and
+  only the Changes lines newer than the version that parent accepted (plus a link to the policy;
+  a policy never accepted goes through "Before you start" instead): "I've read the changes" stores the new
+  versions for that parent (each parent for themselves); closing it hides it on that device for 24
+  hours for those versions only (`revisionden.policyNotice`). A newly linked student
+  device shows the young people's notice once (`revisionden.youngPeopleNotice` in local storage).
+- The young people's notice has a friendly view built from the same file: 6 short-version cards,
+  2 to 4 key points per part always visible, "Read more" and "Expand all", original icons and Pip;
+  motion off under reduced motion. Format rules in `docs/LEGAL.md` (Friendly view).
+
+## Sound
+
+- Original Web Audio sounds, no files. Header quick mute and Settings (on/off, volume, tap sounds
+  off by default), per device; follows the iOS silent switch where possible. No correct/wrong
+  sounds in Test mode before submit. Sound is never the only signal. Workstream U.
+- Style sounds and haptics (U6): every animation fires a feedback event (21: buttonPress, cardFlip,
+  correct, wrong, combo, xpTick, ringFill, rewardWobble, rewardOpen, rewardUnlock, setComplete,
+  levelUp, homeEnter, nodePop, locked, stylesUnlocked, and U8's goalHit, nodeComplete,
+  pageTransition, particleBurst, prizeBox) that plays the active effect style's synthesised sound plus a vibration. Packs: Doodle
+  Diary (default, owner-approved 2026-11-26), then the unlockable Sticker Book, Pop Burst,
+  Starlight, Comic Pop, Garden Grow and Pixel Arcade (U6c), plus three unlocked together by the
+  starting test (U7, owner-approved 2026-11-26: Petal Glow `petal-glow`, Turbo Drive
+  `turbo-drive`, Rainbow Parade `rainbow-parade`, never labelled by gender). `stylesUnlocked` is one
+  special reveal sound, the same in every style, up to 3 s. U8 (owner: "more exciting sounds,
+  lots of pops & whizzes"): every style has pops, whizzes, sparkles and fizz in its own flavour,
+  layered on correct, combo, set complete, level up and the prize box, plus the five new events;
+  pops wobble up to ±3% in pitch (combos and prize pops climb exactly a whole tone per step); unknown styles use the default.
+  Default is one value, `DEFAULT_STYLE` in `feedback/styles.ts`. Square waves
+  only in Comic Pop and Pixel Arcade (low-passed at 2800 Hz); "wrong" soft in every style. Vibration switch on by
+  default and independent of mute; no vibration on iPhone/iPad browsers (no Vibration API).
+  Throttled: ticks and map nodes 70 ms, ring fill 90 ms, ≤10 sounds/s, buzzes ≥100 ms apart and ≤4/s. Reduced motion: half
+  loudness, shorter buzzes. `apps/web/src/features/sound/feedback/`; `HapticsDriver` lets a native
+  wrapper add real haptics later.
+- Reward sounds scale with rarity (common, rare, epic, legendary; 4+ variations each, no repeat
+  in a row); milestone ladders and levels climb in pitch and fullness; one sound for several
+  rewards at once; legendary at most 3 s and skippable (owner, 2026-11-25; U4).
+- Combo chime (U5): each right answer in a row plays the correct chime a whole tone higher, up to
+  6 steps (an octave); the first right answer is the plain chime, and part marks rise too. Wrong
+  never changes. `PlayOptions.step` in `apps/web/src/features/sound/engine.ts`.
+- Reward sound details (U4, `apps/web/src/features/sound/rewardSounds.ts`, `rewardBank.ts`): tier
+  = the reward's rarity, except prestige stars always play legendary (prestige 1 to 3 are epic in
+  the catalogue). Ladder step = position in its milestone ladder; level step = level ÷ 10. Each
+  step is 1.5 semitones higher (8 steps = an octave) and adds one harmony note (up to 4). Voice per
+  chapter id (`chapter-<n>-…`); finisher fanfares for the chapter rewards that need
+  `gcseFinished` or `aLevelFinished`. Biggest = tier, then finisher, then step. Played on the
+  Rewards screen, after an answer and after a flashcard session for `newlyEarned`; a tap or key press skips legendary.
+- Defaults: on, medium volume, tap sounds off; saved in `localStorage` key `revisionden.sound`
+  (storage errors are ignored). One AudioContext, made at the first tap or key press; paused when
+  the app is hidden. Test mode: submit and one reveal for the set; timed papers: only the timer
+  warning (once, at 1 minute left). Implemented in `apps/web/src/features/sound/`.
+- Starting test timer for screen readers (F14): a polite live region says "One minute left."
+  once and "Time is up." at the end; the visible clock is `aria-live="off"`. The 5-minute limit
+  can be extended (F17, owner decision 2026-11-27, WCAG 2.2.1 "extend"): "More time" shows in the
+  last minute and adds 2 minutes, up to 10 times (`startingTestTime.ts`: `MORE_TIME_SECONDS` 120,
+  `MORE_TIME_USES` 10); announced as "2 more minutes added."; the next last minute warns again.
+  The limit lives in the app only; the API does not enforce it.
+- Wired so far: lessons (correct, wrong, part marks, daily goal met, lesson complete), starting
+  test (submit, reveal, timer warning), flashcards (flip, rating) and the Rewards screen (new
+  rewards, U4). Gifts and plan sounds exist in the bank but wait for their screens.
+
+## Owner decisions (2026-11-25)
+
+- Hosting reuses the existing Cloudflare token and Neon key; only `revisionden`-named resources
+  may be created or changed. New Neon project `revisionden` in London.
+- AI marking text may be processed in the US (accepted for now); stored data stays in the UK or EU.
+- The app is run by a sole trader; name and contact details come from build variables only.
+  Policy contact: `privacy@revisionden.com`; no postal address shown.
+  Decision 0003.
+
+## Game feel
+
+- Approved 2026-11-25 (mockup 22): practice screens use a dark "arena" style with particle bursts,
+  combos, rising chimes, a set-complete celebration and a pulsing Next mission button; calm screens
+  stay light. Combo bonus: +5 XP per right answer from the 3rd in a row (Learn mode; Test mode at the
+  reveal). Never lives, timers, pay-to-continue, mystery rewards or streak guilt; after the daily cap
+  the call to action becomes "See you tomorrow". Detail: `docs/GAME_FEEL.md`. Workstream J.
+- Settled in J17z (W21 contrast sweep, decision 0012): controls share three colours, defined in
+  `apps/web/src/design/themes.css`: `--color-control-edge` (the look's secondary text colour) for the edge of
+  chips, tabs, inputs and selects; `--color-selected` (the main colour in light, the light edge colour in dark)
+  as the fill of a selected chip, tab or period toggle, with `--color-on-selected` words. Flip card topics use
+  `--color-primary-edge`; the feedback thanks line uses `--color-text`; Garden Grow and Sticker Book keep their
+  pale "Up next" card in dark ink in both modes.
+- Settled in J17x part 2 (W21 painted sweep): focus rings use `--color-focus` (the look's edge colour), also in the
+  shared `--focus-ring` (3px surface, then 3px focus colour); checkboxes and radio buttons are app-drawn (22px,
+  `--color-control-edge` border, `--color-selected` fill when checked; system controls in forced colours); icon-only
+  buttons have a control-edge border; the flashcard tabs' current tab is filled like a selected chip; the prize box keeps
+  light text inside a lesson. Comic Pop's light edge colour is #0a3d7a and Garden Grow's light secondary text #3d5a46.
+- Settled in J17x part 3 (W21b CI contrast list): every typing box without its own class (text, number, date, time and
+  the other text-like types, untyped inputs, textareas) has a 2px `--color-control-edge` border (`design/base.css`,
+  zero specificity). Starlight's dark secondary text is #e4e0ff.
+- Settled in J17x part 4 (W21b painted list): the map's unit arrows are drawn chevron icons; a `.btn` never
+  shrinks below its words or grows past its row (`flex-shrink: 0`, `max-width: 100%`), and the parent friends
+  rows wrap, so a squeezed "Remove" no longer spills onto the red Block button.
+- Settled in J17y (student report "touch areas don't match the buttons", Galaxy Fold 7 open, 750×832): a pressed
+  button only sinks, at most 3px (`translateY`, or `translate` up to 3px each way for hard-shadow looks), with
+  no squash or shrink (`apps/web/src/design/press.test.ts`). The report was filed at 05:01 on 26 Nov, 23
+  minutes before I12 moved the bug button out of the way into the student app's top row; it could not be
+  reproduced afterwards.
+- Settled in J1 (`apps/web/src/features/juice/logic.ts`): stars for a set are 3 for all right, 2 for at
+  least 60% right (3–4 of 5), otherwise 1. A burst is about 20 particles, capped at 24; confetti is
+  capped at 40 pieces. The combo badge shows from 2 in a row. The CTA pulse takes 1.6 s (well under 3
+  flashes a second). Reduced motion removes particles, confetti, float-ups, shakes and pulsing; combo,
+  stars and XP still show as text. Arena colours live in `apps/web/src/design/tokens.ts` (`--arena-*`).
+- Settled in J17x (owner report: white text on light pages): arena screens sit on the look's own page in light
+  and dark. The arena's page tokens (`--arena-bg`, `--arena-raised`, `--arena-text`, `--arena-text-secondary`,
+  `--arena-track`, `--arena-glow`) come from the look (`ARENA_FROM_PAGE` in `features/juice/styles/looks.ts`),
+  set on `.arena` itself so the background pattern, high contrast and reading tints never change them; the
+  answer buttons keep their own fills with `--arena-on-option` (white) text. `--color-mastery-fill` is a
+  pale fill only: never white or on-primary text on it (tested).
+- Settled in J17 (owner-approved mockup `docs/mockups/all-themes-pip.html`): each effect style has its
+  own particles (`apps/web/src/features/juice/particles/plan.ts`, `FLAVOURS`), at most 30 a burst and
+  90 on screen; none with reduced motion. Burst sizes: right answer 18 (8 + 2 × combo from 4 in a
+  row), goal 22, topic complete 22, level up 28, reward unlock 30. Newly earned rewards open a prize
+  box `<dialog>` (drop, three wobbles, lid burst, rewards one by one with reasons, Collect); with
+  reduced motion it opens straight to the list. It is not a mystery box: it only holds rewards
+  already earned. The step sound is U8's `prizeBox` (`nodePop` until it lands); the burst sound is U8's
+  `particleBurst`, at most once every 140 ms, and silent until it lands.
+- Settled in J5: light-theme motion lives in `apps/web/src/design/motion.css` and applies only to
+  the topic map, rewards and stats (parent area, policies and settings stay calm). The map's Next
+  mission button is the pulsing main call to action. Reward reveals show the tier, the items and the
+  reason from the reward's one catalogue target ("For: 7-day streak"); epic and legendary add a
+  particle burst, legendary a shine. No reason is shown for a reward missing from the catalogue.
+- Settled in J2/J3: lessons, the starting test and flashcard review use the arena. Set complete's
+  Next mission goes to the map (`/map`, the Today strip's Next mission row). "Or take a break. Your streak is safe for
+  today." shows when today's daily goal is met (`progress.goalMet`). The "daily cap" for "See you
+  tomorrow" is the daily reward XP cap (`DAILY_REWARD_XP_CAP`, 300 XP today), confirmed by the lead
+  on 2026-11-25 for now: the lesson only knows XP, not study minutes.
+
+- Settled in J7 (owner request, 2026-11-25): no plain underlined text links. Navigation uses the
+  link components in `apps/web/src/components/links.tsx` (LinkButton, LinkTile, LinkChip; TextLink
+  only inside sentences and policy prose: bold, coloured, a soft bar, underline on hover). A guard
+  test, `apps/web/src/components/noTextLinks.test.ts`, keeps it that way across the whole web app (no exclusions since 2026-11-25).
+- Link tiles reflow (J11, WCAG 1.4.4 and 1.4.10): `LinkTile` may shrink (`min-width: 0`,
+  `max-width: 100%`) and wraps its text anywhere (`overflow-wrap: anywhere`), so tile lists fit a
+  320px screen with text at 200%. The e2e test "the policies list fits a 320px screen with text at
+  200%" (`e2e/tests/pages.spec.ts`, /legal) checks there is no sideways scroll and no tile wider than
+  320px. The version footer is gone (UX-1, 2026-11-27): no page shows a version line any more;
+  About's "This version" card has the version, environment, build date and commit.
+- Button tiles and page transitions (J15a, owner request 2026-11-26): parent home and Policies
+  show their links as `ButtonTile`s in a grid (two to a row on phones): a big icon and a 2–3 word
+  label, no helper sentence (Policies add who each is for as a badge). Parent home labels: Stats
+  dashboard, Children, Family feedback, Complaints, Your data, App settings, Policies, Get help, and
+  per child Rewards you set, Reminder times, Subjects. Each effect style has its own tile look, and
+  opening a page from a tile plays the style's page transition (350ms at most, reversed on Back,
+  never blocking taps). None for Get help or with reduced motion. Me (`/settings`) adopts the tiles
+  with W9 (W owns the layout). See `docs/GAME_FEEL.md` (Links; Page transitions).
+- Single screen for doing things (owner design rule, 2026-11-26; lead ruling on scope): at 390 × 844
+  with default text, interactive screens (lesson, flashcards and Explain, starting test, 5-a-day and
+  recall, map, Plan, papers chooser, set complete and rewards moments, Me page) show the main task
+  and the primary button without scrolling, with the primary action always in view. Reading pages
+  (Get help, About, policies, long explanations, parent stats) may scroll. At 320 px or 200% text,
+  vertical scrolling is allowed, but never page sideways scrolling or clipped content. Contained scrollers are allowed (lead ruling): a sideways chip or badge row (snap, edge fade, Tab reaches every item, 44 px targets) or a labelled, focusable list scrolling inside a card; at 320 px, 200% text or on short screens, the inner vertical scroll gives way to page scrolling. Agreed, not yet
+  applied everywhere: see `docs/PRODUCT_RULES.md` (Screen layout) and `docs/design/j12/`.
+- One look and full styles (settled, J15s, owner direction 2026-11-26): every effect style is a
+  full look for the whole student app, not just accents. A look sets the shared tokens (page,
+  surface, edge and text colours, the main colour, progress track, map hex fills, corner radii,
+  shadows, heading font, background pattern and its ink) in light and dark
+  (`apps/web/src/features/juice/styles/looks.ts`, mirrored in each style's stylesheet, plus
+  `styles/patterns/<id>.svg`). Doodle Diary is the base look. Cue colours (right, wrong, warning,
+  gold, streak) are never changed by a look, so colour-blind colours work everywhere; body text
+  stays Nunito. Every text pair is AA in every look, light, dark and colour-blind (`looks.test.ts`).
+  J12's earlier "styles change accents only" proposal and J13a (#268) are superseded.
+  Since the J15s revision (approved all-themes mockup rev 5.1) each look also has the mockup's page
+  art and heading font (self-hosted: Baloo 2, Bangers, Press Start 2P, Patrick Hand). Vivid and
+  night pages (Pop Burst purple, Starlight night sky, Pixel Arcade screen) show in dark mode only;
+  light mode keeps a light page there, because the shared status colours need a light page.
+  Settings always win over a look: the page texture (lines, halftone, scanlines, stars) shows only
+  with Background pattern on; high contrast gets a plain page; reading tints and the
+  dyslexia-friendly font override every look (`apps/web/src/design/base.css`).
+  Lead ruling (2026-11-26, accessibility comes first): rich pages are dark-mode only for Pop Burst,
+  Starlight, Pixel Arcade and (since J16) Turbo Drive's asphalt, light pages in light mode, and those looks use deeper button colours
+  with white text (the bright colour stays as the highlight). Every self-hosted font (Nunito,
+  OpenDyslexic, Baloo 2, Bangers, Press Start 2P, Patrick Hand, and since J16 Fredoka and Russo One;
+  all SIL OFL 1.1, via @fontsource) ships with its licence in `apps/web/public/licences/fonts/`
+  (checked by `fonts.test.ts`). Text drawn straight on the page reads AA on the painted page, wash
+  and texture included (J15s-b/c: `e2e/tests/support/painted.ts` finds each letter by drawing the
+  text in black and in white and measures it in its real colour; faint text fails, never skips), so
+  Pop Burst's dark wash is a deep purple-to-plum.
+- Living progress bars (J15s revision): every horizontal progress bar's fill gently moves in the
+  style's own way (hatching, stripes, gloss, stars, dots, leaves, chase light) with a pulsing
+  leading edge; off with reduced motion, paused while the tab is hidden
+  (`apps/web/src/features/juice/styles/bars.css`).
+- Dev style tester (J12c, owner request 2026-11-26): Settings → Effect style can offer "Tester:
+  try any style" (every style: Doodle Diary plus the nine the server sends, Light/Dark,
+  Standard/Colour-blind) marked "Dev only: doesn't unlock anything for real". Turned on by the API
+  alone: `testerStyles` in `GET /v1/student/rewards/effect-styles` only when
+  `ENVIRONMENT=development` and `STYLE_TESTER=true`. **Off on every deployed environment, dev
+  included** (J20, owner 2026-12-01: the family tests on dev now); it runs only locally, with
+  `STYLE_TESTER=true` in `apps/api/.dev.vars`. A config test checks `apps/api/wrangler.toml` never
+  sets it for dev, staging or production. The tried style is saved on the device as
+  `revisionden.effectStyleTester`, separate from the real choice, ignored unless the server sends
+  the list (so a device that tried a style on dev before J20 shows its earned style at once), and
+  cleared by "Reset to my unlocked style". It grants no reward and changes no unlock.
+
+## Exam practice (planned)
+
+- Timed papers sat in real time (exam conditions or practice), each question timed, all marked at
+  the end. Pacing target per question = its marks × (official duration ÷ total marks); flags at
+  1.5× slow and 0.5× rushed with marks lost. Board-style papers from our own verified items first;
+  official past papers only as links to the board's site (never copied). Detail:
+  `docs/EXAM_PRACTICE.md`. Workstream X (queued).
+- Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
+  a link to another website, such as an exam board's, that website's own cookies and privacy rules
+  apply. Not a material change: no new data, purpose or processor, so no re-prompt.
+
+## Bug Hunter and secret achievements (planned)
+
+- Bug icon on every screen opens the bug report sheet (student app: in the top row beside Get help and sound; parent screens, `/parent…` and `/family…`: a top row of its own; other focused and public screens: a corner button, with room below the page). A student's bug confirmed by the lead's triage, or by the operator:
+  +50 XP and a step on the hidden Bug Hunter track (badge, title, avatar item, frame, Pip outfit,
+  effect, legendary set at 20). Duplicates +10 XP; at most 3 confirmed-bug rewards a week; parents
+  are thanked, not rewarded.
+- Lead's triage (L14; owner ruling 2026-11-27): a scoped triage token (Worker secret `TRIAGE_TOKEN_HASH`, its SHA-256 only) lets the lead confirm, mark duplicate or Not a bug at `/v1/triage` with a reason (≤300), audited as `triage-bot` (list reads too, as `tickets.list` with the count and query, and single reads as `ticket.read`; pages of up to 200 with `nextBefore`; `status=unreviewed`); same rules as the operator. The operator can undo a triage outcome within 7 days (`TRIAGE_UNDO_DAYS`); undoing a Not a bug lifts a saved removal only if it came at or before the removal. Off in production until the owner approves.
+- Bug button rest (L13): the operator can mark a student's bug report Not a bug (no reward,
+  closed). 3 within 14 days rest the bug button for 7 days; the 3rd rest within 90 days removes
+  it until a parent (Parent home) or the operator switches it back on. Server-enforced; numbers in
+  `packages/core/src/bug-button.ts`. Never hides Get help or Ask a parent. A removal is saved on
+  the student (`students.bug_button_removed_at`), so the 12-month feedback clean-up never brings the
+  button back; only a switch-on clears it. The student's app asks again on focus, on each page
+  change and when a rest ends, so a switch-on shows without a reload.
+- Tester accounts (L13, owner 2026-11-27): the operator console can flag a student as a tester
+  (the adults testing on dev share one pupil test account). Their confirmed bugs earn no XP or Bug
+  Hunter step, and their Not-a-bug outcomes never rest the button. Reports show a "Tester" tag.
+- Built (L7): the bug button and confirm flow; rules in `packages/core/src/bug-hunter.ts`
+  (`bugReward`). The week is Monday to Sunday, UK time, and the 3-a-week cap counts full and
+  duplicate rewards; past the cap the student is thanked with no XP and no track step. Bug XP is
+  added to total XP but not to the daily goal or streak. Students switch the button off in Settings
+  (`revisionden.bugButton` in local storage). Confirmed count: `confirmedBugCount` in
+  `apps/api/src/feedback/bugHunter.ts`, `GET /v1/student/bug-hunter`,
+  `GET /v1/students/:id/bug-hunter`. The track items are R's.
+- Secret achievements: hidden "???" cards with a found count; learning-based conditions only;
+  defined in the catalogue with `secret: true`. Detail: `docs/REWARDS.md`.
+
+## Daily limit, two parents, hidden tracks (owner, 2026-11-25; planned)
+
+- Daily limit in active study minutes: defaults GCSE 60/90 (school day/other), A-Level 90/120;
+  ceilings GCSE 2h/3h, A-Level 2.5h/3.5h; +30 in exam season (6 weeks before the first exam to the
+  last) with parent consent. Parents set 15 min to 6 h per day type; the app only suggests, at most
+  weekly (+10 at most fortnightly when the limit is reached on 4 of 14 days with steady late
+  accuracy; −10 for one tiredness sign, −15 for two or more). No XP, rewards or streak credit past
+  the limit; progress responses carry `dailyLimit`, and set complete says "See you tomorrow" when
+  it is reached (300 XP cap kept as a safety net). Confirmed by the owner (2026-11-25): school days
+  are Mon–Fri with holidays counted as school days until dates exist; "kept going" means reaching
+  the limit; "stopped part-way" means a starting test unfinished for over an hour; parents set
+  15 min to 6 h. Either parent can change it (latest change wins); saved limits and accepted
+  suggestions are logged for the other parent. Implemented (K7): `packages/core/src/daily-limit.ts`, `apps/api/src/daily-limit/`,
+  `daily_limits` table. Detail: `docs/PRODUCT_RULES.md` (Daily limit).
+- Two parent accounts with equal control; second invited by link or code (7 days); activity log
+  ("Parent 1/2"); both confirm whole-family deletion.
+- Hidden tracks besides Bug Hunter (built R7b): Fact Checker (1, 2, 3, 5, 8), Comeback Kid (1, 3,
+  5, 10, 20, 35), Explorer (1 to 7 kinds of practice), Planner (1, 4, 8, 16, 30), Pace Setter (1, 3,
+  6, 10), Perfectionist (1, 5, 15, 30, 60, 100). Each is invisible until its first step. Only
+  Comeback Kid and part of Explorer have data today; the others count 0 until their records exist
+  (`docs/REWARDS.md`, `packages/core/src/track-stats.ts`).
+
+## Titles (owner, 2026-11-25; built R8) and Get help (built, workstream W)
+
+- Founding Tester (R5, owner 2026-11-26): one-off badge and title ("Founding" + "Tester") for
+  students with an answer or completed flashcard session strictly before the 1.0 cut-off
+  `BETA_ENDS_AT` (Worker variable, UTC, unset in every environment until release; set in the 1.0
+  release step, `docs/ENVIRONMENTS.md`). Awarded automatically and once by the reward evaluator
+  (stat `foundingTester`); reward source `special`, shown only once earned. No new data.
+- Two-part titles (built R8): 120 first words and 120 last words, each unlocked by one reward
+  (levels, chapters, milestones, collections, seasons, hidden tracks, secrets); a word has its
+  reward's rarity. The 99 old single titles were migrated into words (their rewards now give a
+  first and a last word, named "Title words: …"). Data: `packages/core/src/catalogue/title-words.ts`;
+  rules: `packages/core/src/titles.ts`. `validateTitleWords` checks format (one word, letters and
+  hyphens, up to 16), uniqueness, and every possible pairing against the nickname blocked words;
+  `REVIEWED_BLOCKED_PAIRS` is the manual review list the picker refuses. The student picks one of
+  each (or none) on the Rewards page; saved as `students.title_first` / `title_last` (migration
+  0019); `GET`/`PUT /v1/student/rewards/title`; free to change any time; included in the family data export. Shown under the nickname
+  on the Rewards page and under each nickname in the friends league (FL, dev only for now).
+- Friends league (FL): owner decision 2026-11-26, friends may come from other families from day
+  one, not family only. Development only (`FRIENDS_ENABLED`, lead 2026-11-26) until the notices
+  are updated and the solicitor has reviewed them.
+  Design approved 2026-11-26; screens (League page under Me, Home rank chip, parent Friends page), core rules, API and migration 0030 built
+  and weekly wins (finished weeks are settled into `league_weeks` when the child next opens the
+  league or their rewards, and also before any friendship ends: remove by the child or a parent,
+  block, report, or a parent turning friends off; 8 weeks kept; wins counted in
+  `students.league_wins` for the league rewards). A friendship is saved before its request is
+  marked started; starting is safe to repeat, and a request left with both approvals is finished
+  the next time the child or a parent opens Friends (FL4b, FL4c). A removal is never undone:
+  removing, blocking, reporting or turning friends off first declines the open requests (FL4d): `docs/FRIENDS_LEAGUE.md`
+  (nickname, avatar, title and weekly learning XP only; one parent per family approves; no chat;
+  10-friend cap; siblings join automatically; reports seen by both families' parents and AppDeck;
+  rank chip on Home (was the Map until Home landed), League page under Me; head-to-head challenges later).
+- "Get help" page (built): `/help` for students (also signed out) and `/parent/help` (adds the
+  NSPCC adult helpline, parent-only). Students reach it only from Settings, where it is the
+  first tile (via the Me nav item); there is no Get help link in the student header or footer
+  (owner decision, 2026-11-26, W7). Also the signed-out header and parent home. Quick exit is sticky at the top;
+  topics are in five categories (Right now first and always open) with a private "Find a topic"
+  filter (`features/help/categories.ts`). Help buttons wrap their text, so the page fits a 320px screen at 200% text with no
+  sideways scroll (W6).
+- Data: `content/support/uk-services.json` (schema `content/schemas/support-services.schema.json`).
+  Every phone, text, link, opening time and age range has the URL of the service's own page it was
+  copied from; `checked_at` per service. `pnpm content:validate` (and `scripts/content/support.test.mjs`)
+  fails on a missing or off-site source, a check older than 4 months, or a non-UK number.
+- Services first checked 2026-11-25: 999 and NHS 111 (nhs.uk), Childline, Report Remove (Childline
+  and IWF), NSPCC Helpline (parents), Samaritans, Shout, The Mix, YoungMinds (website only), Beat,
+  FRANK, CEOP, Switchboard, Brook (website only), Victim Support. Added the same day from the
+  product owner's own check (`confirmed_by`): Coram Kidscape (young people's page; parent-only
+  Parent Advice Line by phone, WhatsApp and email) and Anti-Bullying Alliance (parents only). Left
+  out for now: Papyrus (site redirects to an administrator's page), Mind, Carers Trust (bot checks block automated checking). Kooth ("Soluna by Kooth") was added for
+  students under feeling low: website only, with the owner's note "Free in some parts of the UK.
+  Check if it's available where you live." (a `note` needs `confirmed_by`). See `docs/PRODUCT_RULES.md` (Get help).
+- Logos: none shown yet. No organisation's own guidance clearly permits it, so each service has a
+  neutral icon and its exact name. Findings and permission-request template:
+  `docs/LOGO_PERMISSIONS.md` (W4).
+- Private: the page uses its own layout with no API calls (no cards-due badge, no sounds), loads
+  nothing from other sites, and opens websites with `rel="noreferrer"`. Quick exit replaces the
+  history entry and goes to `/map`. Service worker v3 precaches `/help` and the built files.
+
+## Quick wins (owner approved 2026-11-25; planned, workstream Q)
+
+- Daily 5-a-day mixed set (5 questions from practised topics); recall checks (2 questions at lesson
+  start, no penalty, skippable); "Learn it first" links to Oak and BBC Bitesize per topic, checked
+  by CI; read aloud with on-device voices preferred; reading comfort settings (dyslexia-friendly
+  self-hosted font, larger text, spacing, tint). Detail: `docs/PRODUCT_RULES.md` (Quick wins).
+- 5-a-day (Q3, built): `GET /v1/student/daily`. The first request of the student's UK day picks
+  up to 5 items from topics with at least one attempt in an enrolled subject (never new topics,
+  never extended answers), stores them in `daily_sets` (one per student per day) and returns the
+  same set all day. Choice: each topic's mastery drifts down by the 30-day half-life since it was
+  last practised, then the normal next-item rules (weak spots first, due flashcards first, at most
+  3 in a row per topic), topped up from the same topics if that leaves fewer than 5. Seeded by
+  student and day. Done when every item has an attempt after the set was made. Map card above
+  the next mission while not done; plays at `/learn/daily` in the lesson player (Learn mode,
+  normal XP and combos, counts to the daily goal and streak through XP; the parent's daily limit
+  applies through the normal attempts route, `creditableXp`). No push for it. Migration 0014.
+- Recall checks (Q4, built): `GET /v1/student/recall?topicId=` before a topic lesson (or unit
+  challenge) whose topic has been practised. Up to 2 questions the student has answered before
+  (no flashcards, no extended answers), from other practised topics first, then the lesson's own
+  topic; weak spots first (next-item rules). Shown as "Remember this?" in the lesson player with
+  Skip; answers are normal Learn mode attempts (normal XP when right, wrong ones become
+  flashcards, mastery as any answer). If the call fails the lesson starts as normal. Recall
+  answers are sent with `recall: true` (Learn mode only) and saved with mode `recall`; a wrong one
+  never resets the combo (`comboBefore` passes over it), a right one still adds to it (owner,
+  2026-11-25).
+  `apps/web/src/features/recall/`, `apps/api/src/routes/recall.ts`.
+- Reading comfort (Q1, built): Settings → Reading comfort, per device in `localStorage` key
+  `revisionden.reading`. Options: dyslexia-friendly font (OpenDyslexic from
+  `@fontsource/opendyslexic`, SIL OFL 1.1, bundled with the app, no font service), text size
+  Normal / Large (112.5%) / Larger (125%), more spacing (line height 1.8, letter 0.12em, word
+  0.16em), tint none / cream / blue. Defaults: all off. Applied app-wide by `data-reading-*`
+  attributes on `<html>` (`apps/web/src/features/reading/`).
+  Code (`pre`, `code`, `kbd`, `samp`) is set in `--font-mono` (a system monospace stack) and keeps it
+  under the dyslexia-friendly font, because its indentation and columns carry meaning for program
+  tracing (J18, W29). Every character in a code block has the same width (e2e `looks.spec.ts`).
+  Not yet OpenDyslexicMono: the bundled `@fontsource/opendyslexic` 5.3.0 has no Mono variant, and its
+  licence and files could not be checked at the official source from the build environment, so
+  code stays in the system monospace until someone verifies the Mono variant's OFL licence there
+  and bundles it with its licence file (lead, #524).
+- Appearance (J8, built): Settings → Appearance, per device in `localStorage` key
+  `revisionden.appearance` (`{theme, palette, pattern}`). Theme `system` (default) / `light` /
+  `dark`; palette `standard` (default) / `colourblind`; pattern `on` (default) / `off`. Applied as
+  `data-theme`, `data-palette`, `data-pattern` on `<html>` by `public/appearance-boot.js` before
+  first paint and by `AppearanceProvider` after (`apps/web/src/features/appearance/`). Colours in
+  `apps/web/src/design/themes.ts` / `themes.css`: dark keeps button colours with white text and
+  uses `--color-primary-edge` (#C4B5FF) for violet text; colour-blind right #1F6FD1 (blue), wrong
+  #B34F00 (orange), checked by simulation (ΔE ≥ 20 for deuteranopia, protanopia, tritanopia) and
+  4.5:1 contrast in all four combinations; shapes that carry meaning (empty progress tracks
+  `--color-track` / `--arena-track`, the Challenge hex outline `--color-challenge-edge`) reach 3:1
+  (`NON_TEXT_PAIRS`, J10f). Doodle tile `apps/web/src/design/doodle-scatter.svg` (original,
+  1080px dense sticker sheet: 8 hero doodles, 420 medium (160 motifs, no copy of a motif within
+  240px of itself) and 1,600 tiny fillers, no two outlines closer than 4px plus the line, tilted up
+  to 25°, 1.4px lines; generated from a fixed seed by `doodleTile.ts`, used as a CSS mask at 7% ink;
+  J8b; hand-drawn since J8c: doodles redrawn by `doodleSketch.ts` with wobble, corner overshoot,
+  the odd double stroke and light scribble shading, about 58KB gzipped), hidden with
+  `prefers-contrast: more` and forced colours. The public site uses the same tile (the older 240px
+  grid tile `doodles.svg` was removed in M7).
+  Text on gold or streak orange uses `--color-text-on-gold` (including the mastered-topic checkmark on the map). Get help follows the theme (light, dark, colour-blind) with its own AA-checked `--help-*` colours (W3).
+- Effect styles (J10a, built; full looks since J15s): one active at a time; it restyles the whole app (see "One look and full styles") plus the game-feel moments, Home
+  (topic map) and Rewards. Default and always available: Doodle Diary (`doodle-diary`, owner decision 2026-11-26, J10d).
+  Ten styles since J16: the six on the level and mastery ladder plus Petal Glow (`petal-glow`), Turbo
+  Drive (`turbo-drive`) and the calmer Rainbow Parade (`rainbow-parade`), unlocked together by
+  finishing the starting test (existing reward `starting-test`, `EFFECT_STYLE_UNLOCKS` in
+  `packages/core/src/catalogue/effect-styles.ts`), never labelled by gender. Registry
+  `apps/web/src/features/juice/styles/registry.ts`; one stylesheet per style, scoped to
+  `:root[data-effect-style='<id>']`. Chosen per device in `localStorage` key
+  `revisionden.effectStyle` (cookies and storage policy 1.7); a style that is not unlocked falls
+  back to Doodle Diary. Unlock ladder (owner, 2026-11-26; J10b): Sticker Book `level-3`, Pop Burst
+  `level-5`, Garden Grow `subject-topics-5`, Starlight `topics-mastered-10`, Comic Pop `level-20`,
+  Pixel Arcade `level-40`, added as `effectStyle` items by `withEffectStyles`
+  (`packages/core/src/catalogue/effect-styles.ts`). All seven built (J10c, J10d): Doodle Diary (default), Sticker Book, Pop
+  Burst, Garden Grow, Starlight, Comic Pop, Pixel Arcade. Unlocked list:
+  `GET /v1/student/rewards/effect-styles`, loaded by `EffectStyleRoute` inside the router: never on `/help` or `/parent/help`, again whenever the picker opens, and retried on the next screen after a failed load (J10e). Picker: Settings → Effect style (students only), with
+  locked styles showing a preview and how to unlock them. Doodle Diary letters headings in Patrick Hand
+  (`@fontsource/patrick-hand`, OFL-1.1, self-hosted) and the provider passes the style to U's
+  `useFeedbackStyle`. Lesson surround (J10a2): follows the style; the question and answers
+  sit on `.lesson__stage`, kept plain (Doodle Diary and Sticker Book: paper, night paper in dark mode).
+- Learn link providers (owner decision, 2026-11-26): only Oak National Academy, BBC Bitesize and
+  Isaac Physics / Isaac Science (Cambridge). Criteria: free, made for UK secondary pupils, no ads,
+  no comments or social feeds, no sign-up needed to read; ad-supported sites and exam-board pages
+  not chosen. Provider enum `oak | bitesize | isaac` (plus `revisionden`, planned); hosts in
+  `PROVIDER_HOSTS` (`scripts/content/learn-links.mjs`): www.thenational.academy,
+  www.bbc.co.uk/bitesize/, isaacscience.org (isaacphysics.org redirects there, read 2026-11-26).
+- Learn more (Q6, owner request 2026-11-26): on the flashcard Explain panel and after a wrong
+  lesson answer, behind a "Learn more" tap; most specific links first (item, then learning point,
+  then whole topic; flashcards use the topic). A link may carry `learning_points` or `items`.
+  A link shows anywhere (Learn it first too) only when `checked_at` is set AND it has a `match`
+  record (`page_title` as fetched, `teaches`, `level`, `checked_at`), recorded only for a page
+  actually opened. The CI link check fails a match-checked page whose title changed; it also runs
+  `--probe-providers` (what each provider's home page answers from the runner) and `--coverage`.
+  Any reachable link without a match check fails validation (the Q5 legacy path was removed once
+  its 11 links were re-read). Lesson items (`LearnItem.contentId`, from
+  `items.content_id`) and flashcards (`Flashcard.contentId`, `Flashcard.learningPoint`, from the
+  card's item) carry their content id and learning point (Q6b), so Learn more matches item, then
+  point, then topic in lessons and on the flashcard Explain panel.
+  Coverage 2026-11-26: 139 links in 44 files; 44/44 topics and 133/133 learning points with items
+  have a shown link, 69 points with their own. Pages were opened in a browser and read; the
+  match `page_title` is the raw HTML title the CI check compares.
+- Oak links go to the pupil lesson page (owner decision 2026-11-26, Q6c): URL
+  `https://www.thenational.academy/pupils/lessons/<lesson>/overview` (the bare
+  `/pupils/lessons/<lesson>` answers 308 to it; the link check reads titles only on a 200). Pupil
+  pages have the lesson video and need no sign-in; titles read "<lesson> | Oak National Academy".
+  The teacher page shows the pupil link, so pupil URLs were taken from it, not guessed. The
+  validator (`OAK_PUPIL_PAGE` in `scripts/content/learn-links.mjs`) refuses any other Oak path
+  unless the link has `no_pupil_page: true`, which is allowed only on an Oak `/teachers/` page.
+  Switched 2026-11-26: all 90 Oak links (84 lessons), each re-read (200, lesson outcome, Year 10
+  or 11, video player, no sign-in); none kept as a teacher page.
+- In-house notes (planned; external links are interim): provider `revisionden` with `route` (an
+  app path, no URL), listed first, optional `hide_external`; refused by validation until the
+  notes exist (`IN_HOUSE_NOTES_BUILT` in `scripts/content/learn-links.mjs`).
+- Learn it first (Q5, built): data in `content/learn-links/<topic id>.json` (title, URL, provider
+  `oak` on www.thenational.academy or `bitesize` on www.bbc.co.uk/bitesize/, level, optional
+  board, `checked_at` date or null). Validated by `pnpm content:validate`; every URL requested by
+  `pnpm content:check-links` in `.github/workflows/learn-links.yml` (PRs that change links, pushes
+  to dev, weekly Monday 06:17 UTC); 2xx and 3xx pass. Bundled into the web app at build time;
+  the button shows at the top of a topic lesson only for whole-topic links that are shown (above); plain links
+  opening in a new tab (nothing loaded until tapped). Pilot: Oak KS4 Higher lessons for the 9 GCSE
+  Maths topics with items (n4, n7, a4, a6, a17, a18, r9, g9, g17), URLs found by web search only.
+  Superseded on 2026-11-26 by Q6 (above): every link re-read and match-checked, Bitesize added
+  once the provider hosts were allowed in the build environment.
+- Past papers (Q7, owner request 2026-11-27, cut-down X5: links only): page
+  `/learn/subject/:subjectId/past-papers`, from a "Past papers" button on the subject's Learn page
+  (not a nav tab). The student's board first (from `GET /v1/student/subjects`), then the other
+  boards offering the subject; all boards when the board is Not sure. Links open in a new tab, to
+  each board's public finder only (no PDFs, no teacher-only deep links), recorded with status 200,
+  page title and date in `PAST_PAPER_PAGES` (`packages/core/src/past-papers.ts`), checked
+  2026-11-27: AQA www.aqa.org.uk/find-past-papers-and-mark-schemes, Pearson
+  qualifications.pearson.com/en/support/support-topics/exams/past-papers.html, OCR
+  www.ocr.org.uk/qualifications/past-paper-finder/, Eduqas
+  www.eduqas.co.uk/home/past-papers-and-mark-schemes/. Pearson keeps the last 12 months for
+  teachers; OCR's past paper policy keeps five years public. Wording checked by L (2026-11-27):
+  a visible "leaving RevisionDen" note above the links, no referrer sent (`referrerPolicy="no-referrer"`),
+  board names only (no logos).
+- Learn it first, in-house goal (owner direction 2026-11-26, not yet built): RevisionDen should
+  eventually write its own verified teaching content (topic notes, explanations per learning
+  point, worked examples, code-drawn diagrams) under `docs/VERIFICATION.md`, and retire each
+  external link once our notes cover the topic. Plan: `docs/research/question-generation-2026-11.md`
+  section 11; review and Oak rules: decision 0010.
+
+## Operator console (planned)
+
+- Operators use AppDeck Admin (repo `appdeck-admin`) with RevisionDen as a managed app. AppDeck has
+  no database access; it calls a signed operator bridge (HMAC tag `appdeck-revisionden-operator-v1`,
+  per-environment shared secret, 5-minute window, idempotent request ids), and every operator read
+  and change is audited. Agents: support; Managers: money and data. Complaints: acknowledge in 2
+  working days, aim to resolve in 14. Data requests: one calendar month. Family tags (for example
+  Beta tester, Press, Friends & family) are internal; Managers define them and their effects (early
+  access, complimentary Premium, exclude from metrics); Agents apply them. Detail:
+  `docs/OPERATOR_CONSOLE.md`.
+
+## Pricing (agreed 2026-11-25; not live)
+
+- Free app; Premium per child per month £9.99, £4.99, £2.99, then free; annual about £79.99;
+  14-day trial; web only; prices include VAT. Learning, safety and accessibility stay free; offers
+  only to parents; rewards never sold; no adverts. Free school meals: scheme choice and date only,
+  declaration, soft checks, rare spot checks. Detail: `docs/PRICING.md`, decision 0004.
+- Read aloud (Q2, built): Web Speech API only, no audio sent by us. Voice: on-device British
+  English, then any on-device English, then online English. On by default only with an on-device
+  voice; with only online voices it starts off and Settings says the device's speech service may
+  process the text. Speed Slower 0.75 / Normal 1 / Faster 1.25. Saved in `localStorage` key
+  `revisionden.readAloud` (`enabled` null until chosen). Speaker buttons: lesson question (with
+  options and unit), feedback (verdict, answer, explanation), flashcard front or back. Maths read
+  as words (`x^2` "x squared", `8^(2/3)` "8 to the power 2 over 3", `cm^2` "square centimetres",
+  `√`, `π`, `×`, `÷`, `≤`, `≥`). `apps/web/src/features/read-aloud/`. Privacy notice 1.4 (6.4); young people's notice 1.3.

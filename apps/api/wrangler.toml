@@ -1,0 +1,168 @@
+# Cloudflare Worker for the RevisionDen API.
+# Upload buckets are in the EU jurisdiction (data stays in the EU) with a 24-hour delete rule.
+# No real IDs or secrets here: secrets (including AI_GATEWAY_URL, which holds the account id)
+# are set with `wrangler secret put <NAME> --env <env>`
+# and listed in docs/ENVIRONMENTS.md. Locally, put them in apps/api/.dev.vars (git-ignored).
+name = "revisionden-api-dev"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local development (`pnpm --filter @revisionden/api dev`) uses these top-level values.
+[vars]
+ENVIRONMENT = "development"
+API_ORIGIN = "http://localhost:8787"
+WEB_ORIGIN = "http://localhost:5173"
+PASSKEY_RP_ID = "localhost"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "revisionden-uploads-dev"
+jurisdiction = "eu"
+
+[[ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+# AppDeck operator bridge (/v1/operator), per address.
+[[ratelimits]]
+name = "OPERATOR_RATE_LIMITER"
+namespace_id = "1003"
+simple = { limit = 120, period = 60 }
+
+# No cron locally. Neon suspends an idle database after 5 minutes and every tick wakes it; use
+# `wrangler dev --test-scheduled` to run the scheduled handler by hand.
+# `crons = []` (not leaving [triggers] out) is what removes a cron from an already deployed Worker.
+[triggers]
+crons = []
+
+# ---------------------------------------------------------------------------------------------
+[env.dev]
+name = "revisionden-api-dev"
+routes = [{ pattern = "api-dev.revisionden.com", custom_domain = true }]
+
+[env.dev.vars]
+ENVIRONMENT = "development"
+API_ORIGIN = "https://api-dev.revisionden.com"
+WEB_ORIGIN = "https://dev.revisionden.com"
+PASSKEY_RP_ID = "dev.revisionden.com"
+# Dev and staging: also serve draft questions (each marked as a draft) so the family can try
+# them. The API ignores this in production, and the config test checks production never sets it.
+SERVE_DRAFT_CONTENT = "true"
+# STYLE_TESTER (J12c) is not set here: the family tests on dev now (J20, owner 2026-12-01), so
+# the style tester runs only locally, through apps/api/.dev.vars. The config test checks it stays
+# unset on dev, staging and production.
+# Dev only (FL, lead 2026-11-26): the friends league, until the policies are updated and the
+# owner's solicitor has reviewed them. The API ignores this outside development, and the config
+# test checks staging and production.
+FRIENDS_ENABLED = "true"
+
+# No cron in dev: it would wake the database every few minutes for nobody. The explicit empty
+# list removes the cron already deployed; leaving [triggers] out would keep it.
+[env.dev.triggers]
+crons = []
+
+[[env.dev.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "revisionden-uploads-dev"
+jurisdiction = "eu"
+
+[[env.dev.ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[[env.dev.ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+# AppDeck operator bridge (/v1/operator), per address.
+[[env.dev.ratelimits]]
+name = "OPERATOR_RATE_LIMITER"
+namespace_id = "1003"
+simple = { limit = 120, period = 60 }
+
+# ---------------------------------------------------------------------------------------------
+[env.staging]
+name = "revisionden-api-staging"
+routes = [{ pattern = "api-staging.revisionden.com", custom_domain = true }]
+
+[env.staging.vars]
+ENVIRONMENT = "staging"
+API_ORIGIN = "https://api-staging.revisionden.com"
+WEB_ORIGIN = "https://staging.revisionden.com"
+PASSKEY_RP_ID = "staging.revisionden.com"
+# Owner, 2026-12-01: the family tests on staging with draft questions shown (each marked as a
+# draft). Never set in production; the API ignores it there and the config test checks it.
+SERVE_DRAFT_CONTENT = "true"
+
+# No cron in staging, for the same reason as dev.
+[env.staging.triggers]
+crons = []
+
+[[env.staging.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "revisionden-uploads-staging"
+jurisdiction = "eu"
+
+[[env.staging.ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "2001"
+simple = { limit = 30, period = 60 }
+
+[[env.staging.ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "2002"
+simple = { limit = 20, period = 60 }
+
+# AppDeck operator bridge (/v1/operator), per address.
+[[env.staging.ratelimits]]
+name = "OPERATOR_RATE_LIMITER"
+namespace_id = "2003"
+simple = { limit = 120, period = 60 }
+
+# ---------------------------------------------------------------------------------------------
+[env.production]
+name = "revisionden-api"
+routes = [{ pattern = "api.revisionden.com", custom_domain = true }]
+
+[env.production.vars]
+ENVIRONMENT = "production"
+API_ORIGIN = "https://api.revisionden.com"
+WEB_ORIGIN = "https://app.revisionden.com"
+# The registrable domain: valid for app.revisionden.com and keeps passkeys working across subdomains.
+PASSKEY_RP_ID = "revisionden.com"
+
+# Keep in step with src/crons.ts (a test checks it). All times are UTC.
+# 03:17 daily: delete data past its retention period.
+# 06:30, then every 30 minutes from 07:00 to 20:30: reminders (UK waking hours in GMT and BST).
+[env.production.triggers]
+crons = ["17 3 * * *", "30 6 * * *", "*/30 7-20 * * *"]
+
+[[env.production.r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "revisionden-uploads-production"
+jurisdiction = "eu"
+
+[[env.production.ratelimits]]
+name = "AUTH_RATE_LIMITER"
+namespace_id = "3001"
+simple = { limit = 30, period = 60 }
+
+[[env.production.ratelimits]]
+name = "AI_RATE_LIMITER"
+namespace_id = "3002"
+simple = { limit = 20, period = 60 }
+
+# AppDeck operator bridge (/v1/operator), per address.
+[[env.production.ratelimits]]
+name = "OPERATOR_RATE_LIMITER"
+namespace_id = "3003"
+simple = { limit = 120, period = 60 }

@@ -1,0 +1,350 @@
+/*
+ * Pip v3 (J15b-2). He moves his head, ears and eyes, never an arm. Every move eases in and out and
+ * starts and ends at rest, so nothing snaps. Transforms and opacity only. With reduced motion
+ * nothing moves (a nap still shows closed eyes).
+ */
+.pip-figure {
+  display: block;
+  overflow: visible;
+}
+
+.pip-figure__ring {
+  stroke: var(--pip-ring, var(--color-border, #2b2a3a));
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+/* A thin dark line inside the ring: Pip's disc is always a light tint, so this keeps the ring
+   readable in every style, flag washes included (3:1, checked in the mockup). */
+.pip-figure__keyline {
+  stroke: var(--pip-keyline, #2b2a3a);
+  stroke-width: 1.8;
+}
+
+.pip-figure__flag {
+  opacity: 0.38;
+}
+
+.pip-figure__head,
+.pip-figure__shoulders {
+  transform-box: view-box;
+  transform-origin: 60px 96px;
+  transition: transform 450ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.pip-figure__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pip-figure__ear {
+  transform-box: view-box;
+}
+
+.pip-figure__ear--left {
+  transform-origin: 38px 34px;
+}
+
+.pip-figure__ear--right {
+  transform-origin: 82px 34px;
+}
+
+/* Stills */
+.pip-figure--nap .pip-figure__head {
+  transform: rotate(7deg) translateY(2px);
+}
+
+.pip-figure--nap .pip-figure__eye {
+  transform: scaleY(0.15);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pip-figure--alive.pip-figure--rest .pip-figure__shoulders {
+    animation: pip-breathe calc(var(--motion-pulse) * 4) ease-in-out infinite;
+  }
+
+  .pip-figure--blink .pip-figure__eye {
+    animation: pip-blink 900ms ease-in-out;
+  }
+
+  .pip-figure--tilt .pip-figure__head {
+    animation: pip-tilt 2400ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .pip-figure--ears .pip-figure__ear--left {
+    animation: pip-ear-left 1200ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .pip-figure--ears .pip-figure__ear--right {
+    animation: pip-ear-right 1200ms cubic-bezier(0.45, 0, 0.25, 1) 120ms;
+  }
+
+  .pip-figure--look .pip-figure__head {
+    animation: pip-look 2600ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .pip-figure--nod .pip-figure__head {
+    animation: pip-nod 900ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .pip-figure--cheer .pip-figure__head,
+  .pip-figure--cheer .pip-figure__shoulders {
+    animation: pip-hop 1200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .pip-figure--hmm .pip-figure__head {
+    animation: pip-hmm 1400ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+}
+
+@keyframes pip-breathe {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  50% {
+    transform: scale(1.012, 1.02);
+  }
+}
+
+@keyframes pip-blink {
+  0%,
+  35%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50%,
+  55% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes pip-tilt {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  30%,
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes pip-ear-left {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  40% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes pip-ear-right {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  40% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes pip-look {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25%,
+  45% {
+    transform: translateX(-2px) rotate(-3deg);
+  }
+
+  65%,
+  80% {
+    transform: translateX(2px) rotate(3deg);
+  }
+}
+
+@keyframes pip-nod {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  30% {
+    transform: translateY(3px) rotate(2deg);
+  }
+
+  60% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes pip-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  20% {
+    transform: scale(1.04, 0.95);
+  }
+
+  45% {
+    transform: translateY(-6px);
+  }
+
+  70% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+@keyframes pip-hmm {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25%,
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pip-figure * {
+    animation: none !important;
+  }
+}
+
+/* ---------- The Home button (J15b) ---------- */
+/* The tap target is the circle (56px). Pip's head and shoulders lean out above it; that part
+   never takes taps, and the row leaves room for it so it covers nothing. */
+.pip-home {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin: 14px auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pip-home .pip-figure {
+  position: absolute;
+  top: -17.1px;
+  left: -8.5px;
+  width: 73px;
+  height: 79.1px;
+  pointer-events: none;
+}
+
+.pip-home:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pip-home:active .pip-figure {
+    transform: translateY(2px);
+    transition: transform 120ms ease-out;
+  }
+}
+
+.pip-leave__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(0 0 0 / 45%);
+}
+
+.pip-leave {
+  width: min(100%, 22rem);
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.pip-leave__actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* ---------- The player's avatar in its ring (J15b-2) ---------- */
+/* The box is 120 × 124 frame units; the avatar (120 × 120) starts 12 units above it, so its head
+   leans out over the top of the ring. Its square background, pattern and scene are hidden: the
+   disc takes their place. */
+.framed-avatar {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 120 / 124;
+}
+
+.framed-avatar__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.framed-avatar__disc {
+  fill: var(--pip-disc, #fff4d6);
+}
+
+.framed-avatar__arc {
+  fill: none;
+  stroke: var(--pip-ring, var(--color-border, #2b2a3a));
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.framed-avatar__figure {
+  position: absolute;
+  left: 0;
+  top: calc(-12 / 124 * 100%);
+  width: 100%;
+  height: calc(120 / 124 * 100%);
+}
+
+.framed-avatar__figure .avatar-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.framed-avatar [data-layer='backgroundColour'],
+.framed-avatar [data-layer='pattern'],
+.framed-avatar [data-layer='scene'] {
+  display: none;
+}
+
+/* On the Me item it is a little smaller than Pip and rises above the bar like Pip leaves his ring;
+   the tap target stays the whole Me item. */
+.main-nav__avatar--framed {
+  width: 46px;
+  height: 46px;
+  margin-top: -16px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}

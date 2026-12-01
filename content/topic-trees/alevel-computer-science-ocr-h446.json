@@ -1,0 +1,2946 @@
+{
+  "id": "alevel-computer-science-ocr-h446",
+  "subject": "alevel-computer-science",
+  "board": "ocr",
+  "specification": {
+    "code": "H446",
+    "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+    "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+    "version": "3.0 (April 2026)"
+  },
+  "notes": "Board confirmed: the owner chose OCR H446 on 2026-11-27. Structure and references (1.1.1(a) to 2.3.1(f)) follow section 2c of the specification (Components 01 and 02); the programming project (Component 03 or 04) is non-exam assessment and is not in this tree. One leaf per lettered point; 1.5.2 has no lettered points, so it is one leaf. Topic titles are short summaries written for RevisionDen, not specification text.",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "notes": "pnpm content:validate: schema, ids and links valid",
+        "at": "2026-11-27T10:15:30Z"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-01T04:54:56Z",
+        "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 3: location only, not fetched; citation 4: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 5: location only, not fetched; citation 6: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 7: location only, not fetched; citation 8: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 9: location only, not fetched; citation 10: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 11: location only, not fetched; citation 12: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 13: location only, not fetched; citation 14: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 15: location only, not fetched; citation 16: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 17: location only, not fetched; citation 18: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 19: location only, not fetched; citation 20: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 21: location only, not fetched; citation 22: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 23: location only, not fetched; citation 24: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 25: location only, not fetched; citation 26: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 27: location only, not fetched; citation 28: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 29: location only, not fetched; citation 30: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 31: location only, not fetched; citation 32: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 33: location only, not fetched; citation 34: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 35: location only, not fetched; citation 36: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 37: location only, not fetched; citation 38: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 39: location only, not fetched; citation 40: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 41: location only, not fetched; citation 42: location only, not fetched; citation 43: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 44: location only, not fetched; citation 45: location only, not fetched; citation 46: location only, not fetched; citation 47: location only, not fetched; citation 48: location only, not fetched; citation 49: location only, not fetched; citation 50: location only, not fetched; citation 51: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 52: location only, not fetched; citation 53: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 54: location only, not fetched; citation 55: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 56: location only, not fetched; citation 57: location only, not fetched; citation 58: location only, not fetched; citation 59: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 60: location only, not fetched; citation 61: location only, not fetched; citation 62: location only, not fetched; citation 63: location only, not fetched; citation 64: location only, not fetched; citation 65: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 66: location only, not fetched; citation 67: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 68: location only, not fetched; citation 69: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 70: location only, not fetched; citation 71: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 72: location only, not fetched; citation 73: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 74: location only, not fetched; citation 75: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 76: location only, not fetched; citation 77: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 78: location only, not fetched; citation 79: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 80: location only, not fetched; citation 81: location only, not fetched; citation 82: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 83: location only, not fetched; citation 84: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 85: location only, not fetched; citation 86: location only, not fetched; citation 87: location only, not fetched; citation 88: location only, not fetched; citation 89: location only, not fetched; citation 90: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 91: location only, not fetched; citation 92: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 93: location only, not fetched; citation 94: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 95: location only, not fetched; citation 96: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 97: location only, not fetched; citation 98: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 99: location only, not fetched; citation 100: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 101: location only, not fetched; citation 102: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 103: location only, not fetched; citation 104: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 105: location only, not fetched; citation 106: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 107: location only, not fetched; citation 108: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 109: location only, not fetched; citation 110: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 111: location only, not fetched; citation 112: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 113: location only, not fetched; citation 114: location only, not fetched; citation 115: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 116: location only, not fetched; citation 117: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 118: location only, not fetched; citation 119: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 120: location only, not fetched; citation 121: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 122: location only, not fetched; citation 123: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 124: location only, not fetched; citation 125: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 126: location only, not fetched; citation 127: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 128: location only, not fetched; citation 129: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 130: location only, not fetched; citation 131: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 132: location only, not fetched; citation 133: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 134: location only, not fetched; citation 135: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 136: location only, not fetched; citation 137: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 138: location only, not fetched; citation 139: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 140: location only, not fetched; citation 141: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 142: location only, not fetched; citation 143: location only, not fetched; citation 144: location only, not fetched; citation 145: location only, not fetched; citation 146: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 147: location only, not fetched; citation 148: location only, not fetched; citation 149: location only, not fetched; citation 150: location only, not fetched; citation 151: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 152: location only, not fetched; citation 153: location only, not fetched; citation 154: location only, not fetched; citation 155: location only, not fetched; citation 156: location only, not fetched; citation 157: location only, not fetched; citation 158: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 159: location only, not fetched; citation 160: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 161: location only, not fetched; citation 162: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 163: location only, not fetched; citation 164: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 165: location only, not fetched; citation 166: location only, not fetched; citation 167: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 168: location only, not fetched; citation 169: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 170: location only, not fetched; citation 171: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 172: location only, not fetched; citation 173: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 174: location only, not fetched; citation 175: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 176: location only, not fetched; citation 177: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 178: location only, not fetched; citation 179: location only, not fetched; citation 180: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 181: location only, not fetched; citation 182: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 183: location only, not fetched; citation 184: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 185: location only, not fetched; citation 186: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 187: location only, not fetched; citation 188: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 189: location only, not fetched; citation 190: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "alevel-cs-ocr-1-1",
+      "title": "Processors, input, output and storage",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-1-1-1",
+          "title": "Structure and function of the processor",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-1-1-a",
+              "title": "ALU, control unit, registers and buses",
+              "spec_ref": ["1.1.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.1(a) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-1-b",
+              "title": "The fetch-decode-execute cycle",
+              "spec_ref": ["1.1.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.1(b) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-1-c",
+              "title": "Factors affecting CPU performance",
+              "spec_ref": ["1.1.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.1(c) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-1-d",
+              "title": "Pipelining",
+              "spec_ref": ["1.1.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.1(d) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-1-e",
+              "title": "Von Neumann, Harvard and contemporary architectures",
+              "spec_ref": ["1.1.1(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.1(e) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-1-2",
+          "title": "Types of processor",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-1-2-a",
+              "title": "CISC and RISC processors",
+              "spec_ref": ["1.1.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.2(a) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-2-b",
+              "title": "GPUs and their uses",
+              "spec_ref": ["1.1.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.2(b) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-2-c",
+              "title": "Multicore and parallel systems",
+              "spec_ref": ["1.1.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.2(c) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-1-3",
+          "title": "Input, output and storage",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-1-3-a",
+              "title": "Choosing input, output and storage devices",
+              "spec_ref": ["1.1.3(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.3(a) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-3-b",
+              "title": "Magnetic, flash and optical storage",
+              "spec_ref": ["1.1.3(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.3(b) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-3-c",
+              "title": "RAM and ROM",
+              "spec_ref": ["1.1.3(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.3(c) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-1-3-d",
+              "title": "Virtual storage",
+              "spec_ref": ["1.1.3(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.1.3(d) (page 6; PDF page 12)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-1-2",
+      "title": "Software and software development",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-1-2-1",
+          "title": "Systems software",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-2-1-a",
+              "title": "Purpose of operating systems",
+              "spec_ref": ["1.2.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(a) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-b",
+              "title": "Memory management",
+              "spec_ref": ["1.2.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(b) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-c",
+              "title": "Interrupts and interrupt service routines",
+              "spec_ref": ["1.2.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(c) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-d",
+              "title": "Scheduling algorithms",
+              "spec_ref": ["1.2.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-e",
+              "title": "Types of operating system",
+              "spec_ref": ["1.2.1(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(e) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-f",
+              "title": "BIOS",
+              "spec_ref": ["1.2.1(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(f) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-g",
+              "title": "Device drivers",
+              "spec_ref": ["1.2.1(g)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(g) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-1-h",
+              "title": "Virtual machines",
+              "spec_ref": ["1.2.1(h)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.1(h) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-2-2",
+          "title": "Applications generation",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-2-2-a",
+              "title": "Choosing applications",
+              "spec_ref": ["1.2.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(a) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-2-b",
+              "title": "Utilities",
+              "spec_ref": ["1.2.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(b) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-2-c",
+              "title": "Open source and closed source",
+              "spec_ref": ["1.2.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(c) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-2-d",
+              "title": "Interpreters, compilers and assemblers",
+              "spec_ref": ["1.2.2(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(d) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-2-e",
+              "title": "Stages of compilation",
+              "spec_ref": ["1.2.2(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(e) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-2-f",
+              "title": "Linkers, loaders and libraries",
+              "spec_ref": ["1.2.2(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.2(f) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-2-3",
+          "title": "Software development",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-2-3-a",
+              "title": "Development methodologies",
+              "spec_ref": ["1.2.3(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.3(a) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-3-b",
+              "title": "Comparing methodologies",
+              "spec_ref": ["1.2.3(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.3(b) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-3-c",
+              "title": "Writing and following algorithms",
+              "spec_ref": ["1.2.3(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.3(c) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "following and writing algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-2-4",
+          "title": "Types of programming language",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-2-4-a",
+              "title": "Programming paradigms",
+              "spec_ref": ["1.2.4(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.4(a) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-4-b",
+              "title": "Procedural languages",
+              "spec_ref": ["1.2.4(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.4(b) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-4-c",
+              "title": "Assembly language and Little Man Computer",
+              "spec_ref": ["1.2.4(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-4-d",
+              "title": "Addressing modes",
+              "spec_ref": ["1.2.4(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.4(d) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-2-4-e",
+              "title": "Object-oriented languages",
+              "spec_ref": ["1.2.4(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.2.4(e) (page 7; PDF page 13)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-1-3",
+      "title": "Exchanging data",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-1-3-1",
+          "title": "Compression, encryption and hashing",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-3-1-a",
+              "title": "Lossy and lossless compression",
+              "spec_ref": ["1.3.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.1(a) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-1-b",
+              "title": "Run length encoding and dictionary coding",
+              "spec_ref": ["1.3.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.1(b) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-1-c",
+              "title": "Symmetric and asymmetric encryption",
+              "spec_ref": ["1.3.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.1(c) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-1-d",
+              "title": "Uses of hashing",
+              "spec_ref": ["1.3.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.1(d) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-3-2",
+          "title": "Databases",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-3-2-a",
+              "title": "Relational databases, keys and entity relationships",
+              "spec_ref": ["1.3.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(a) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-2-b",
+              "title": "Capturing, selecting, managing and exchanging data",
+              "spec_ref": ["1.3.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(b) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "methods of capturing, selecting, exchanging and managing data to produce information for a particular purpose",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-2-c",
+              "title": "Normalisation to 3NF",
+              "spec_ref": ["1.3.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(c) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-2-d",
+              "title": "SQL",
+              "spec_ref": ["1.3.2(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(d) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-2-e",
+              "title": "Referential integrity",
+              "spec_ref": ["1.3.2(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(e) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-2-f",
+              "title": "Transactions, ACID and record locking",
+              "spec_ref": ["1.3.2(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.2(f) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-3-3",
+          "title": "Networks",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-3-3-a",
+              "title": "Network characteristics, protocols and standards",
+              "spec_ref": ["1.3.3(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.3(a) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-3-b",
+              "title": "Internet structure: TCP/IP, DNS, LANs, WANs and switching",
+              "spec_ref": ["1.3.3(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.3(b) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-3-c",
+              "title": "Network security and threats",
+              "spec_ref": ["1.3.3(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.3(c) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-3-d",
+              "title": "Network hardware",
+              "spec_ref": ["1.3.3(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.3(d) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-3-e",
+              "title": "Client-server and peer to peer",
+              "spec_ref": ["1.3.3(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.3(e) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-3-4",
+          "title": "Web technologies",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-3-4-a",
+              "title": "HTML, CSS and JavaScript",
+              "spec_ref": ["1.3.4(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.4(a) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-4-b",
+              "title": "Search engine indexing",
+              "spec_ref": ["1.3.4(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.4(b) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-4-c",
+              "title": "PageRank algorithm",
+              "spec_ref": ["1.3.4(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.4(c) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-3-4-d",
+              "title": "Server-side and client-side processing",
+              "spec_ref": ["1.3.4(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.3.4(d) (page 8; PDF page 14)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-1-4",
+      "title": "Data types, data structures and algorithms",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-1-4-1",
+          "title": "Data types",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-4-1-a",
+              "title": "Primitive data types",
+              "spec_ref": ["1.4.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(a) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-b",
+              "title": "Positive integers in binary",
+              "spec_ref": ["1.4.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-c",
+              "title": "Sign and magnitude and two's complement",
+              "spec_ref": ["1.4.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(c) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-d",
+              "title": "Binary addition and subtraction",
+              "spec_ref": ["1.4.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(d) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-e",
+              "title": "Positive integers in hexadecimal",
+              "spec_ref": ["1.4.1(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(e) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-f",
+              "title": "Converting between binary, hexadecimal and denary",
+              "spec_ref": ["1.4.1(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-g",
+              "title": "Floating point representation and normalisation",
+              "spec_ref": ["1.4.1(g)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(g) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-h",
+              "title": "Floating point addition and subtraction",
+              "spec_ref": ["1.4.1(h)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(h) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-i",
+              "title": "Bitwise shifts and masks",
+              "spec_ref": ["1.4.1(i)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(i) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-1-j",
+              "title": "Character sets: ASCII and Unicode",
+              "spec_ref": ["1.4.1(j)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.1(j) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "data representation",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-4-2",
+          "title": "Data structures",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-4-2-a",
+              "title": "Arrays, records, lists and tuples",
+              "spec_ref": ["1.4.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.2(a) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-2-b",
+              "title": "Linked lists, graphs, stacks, queues, trees and hash tables",
+              "spec_ref": ["1.4.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.2(b) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-2-c",
+              "title": "Creating, traversing, adding to and removing from structures",
+              "spec_ref": ["1.4.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.2(c) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-4-3",
+          "title": "Boolean algebra",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-4-3-a",
+              "title": "Defining problems with Boolean logic",
+              "spec_ref": ["1.4.3(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.3(a) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-3-b",
+              "title": "Manipulating expressions and Karnaugh maps",
+              "spec_ref": ["1.4.3(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-3-c",
+              "title": "Boolean rules: De Morgan, distribution, association, commutation",
+              "spec_ref": ["1.4.3(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.3(c) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-3-d",
+              "title": "Logic gate diagrams and truth tables",
+              "spec_ref": ["1.4.3(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-4-3-e",
+              "title": "D type flip flops, half and full adders",
+              "spec_ref": ["1.4.3(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-1-5",
+      "title": "Legal, moral, cultural and ethical issues",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-1-5-1",
+          "title": "Computing related legislation",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-1-5-1-a",
+              "title": "Data Protection Act 1998",
+              "spec_ref": ["1.5.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.5.1(a) (page 10; PDF page 16)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-5-1-b",
+              "title": "Computer Misuse Act 1990",
+              "spec_ref": ["1.5.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.5.1(b) (page 10; PDF page 16)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-5-1-c",
+              "title": "Copyright Design and Patents Act 1988",
+              "spec_ref": ["1.5.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.5.1(c) (page 10; PDF page 16)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-1-5-1-d",
+              "title": "Regulation of Investigatory Powers Act 2000",
+              "spec_ref": ["1.5.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 1.5.1(d) (page 10; PDF page 16)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-1-5-2",
+          "title": "Moral and ethical issues",
+          "spec_ref": ["1.5.2"],
+          "citations": [
+            {
+              "source_type": "location",
+              "publisher": "Cambridge OCR",
+              "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+              "document_ref": "H446 Version 3.0 (April 2026)",
+              "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+              "location": "H446 1.5.2 (page 10; PDF page 16)",
+              "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for computer science",
+              "document_ref": "DFE-00359-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+              "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+              "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-2-1",
+      "title": "Elements of computational thinking",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-2-1-1",
+          "title": "Thinking abstractly",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-1-1-a",
+              "title": "The nature of abstraction",
+              "spec_ref": ["2.1.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.1(a) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-1-b",
+              "title": "The need for abstraction",
+              "spec_ref": ["2.1.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.1(b) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-1-c",
+              "title": "Abstraction and reality",
+              "spec_ref": ["2.1.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.1(c) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-1-d",
+              "title": "Devising abstract models",
+              "spec_ref": ["2.1.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.1(d) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-2-1-2",
+          "title": "Thinking ahead",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-1-2-a",
+              "title": "Inputs and outputs",
+              "spec_ref": ["2.1.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.2(a) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-2-b",
+              "title": "Preconditions",
+              "spec_ref": ["2.1.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.2(b) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-2-c",
+              "title": "Caching",
+              "spec_ref": ["2.1.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.2(c) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-2-d",
+              "title": "Reusable program components",
+              "spec_ref": ["2.1.2(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.2(d) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-2-1-3",
+          "title": "Thinking procedurally",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-1-3-a",
+              "title": "Components of a problem",
+              "spec_ref": ["2.1.3(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.3(a) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-3-b",
+              "title": "Components of a solution",
+              "spec_ref": ["2.1.3(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.3(b) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-3-c",
+              "title": "Ordering the steps",
+              "spec_ref": ["2.1.3(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.3(c) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-3-d",
+              "title": "Sub-procedures",
+              "spec_ref": ["2.1.3(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.3(d) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-2-1-4",
+          "title": "Thinking logically",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-1-4-a",
+              "title": "Decision points",
+              "spec_ref": ["2.1.4(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.4(a) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-4-b",
+              "title": "Logical conditions",
+              "spec_ref": ["2.1.4(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.4(b) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-4-c",
+              "title": "Decisions and program flow",
+              "spec_ref": ["2.1.4(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.4(c) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-2-1-5",
+          "title": "Thinking concurrently",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-1-5-a",
+              "title": "Parts that can run at the same time",
+              "spec_ref": ["2.1.5(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.5(a) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-1-5-b",
+              "title": "Benefits and trade-offs of concurrency",
+              "spec_ref": ["2.1.5(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.1.5(b) (page 11; PDF page 17)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-2-2",
+      "title": "Problem solving and programming",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-2-2-1",
+          "title": "Programming techniques",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-2-1-a",
+              "title": "Sequence, iteration and branching",
+              "spec_ref": ["2.2.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-1-b",
+              "title": "Recursion",
+              "spec_ref": ["2.2.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(b) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-1-c",
+              "title": "Global and local variables",
+              "spec_ref": ["2.2.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(c) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-1-d",
+              "title": "Modularity and parameter passing",
+              "spec_ref": ["2.2.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(d) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-1-e",
+              "title": "Using an IDE",
+              "spec_ref": ["2.2.1(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(e) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-1-f",
+              "title": "Object-oriented techniques",
+              "spec_ref": ["2.2.1(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.1(f) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-cs-ocr-2-2-2",
+          "title": "Computational methods",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-2-2-a",
+              "title": "Problems solvable by computation",
+              "spec_ref": ["2.2.2(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(a) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Aims and objectives, paragraph 3 (PDF page 1)",
+                  "quote": "the ability to analyse problems in computational terms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-2-b",
+              "title": "Problem recognition",
+              "spec_ref": ["2.2.2(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(b) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Aims and objectives, paragraph 3 (PDF page 1)",
+                  "quote": "the ability to analyse problems in computational terms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-2-c",
+              "title": "Problem decomposition",
+              "spec_ref": ["2.2.2(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(c) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "take a systematic approach to problem solving",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-2-d",
+              "title": "Divide and conquer",
+              "spec_ref": ["2.2.2(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(d) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "take a systematic approach to problem solving",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-2-e",
+              "title": "Abstraction in problem solving",
+              "spec_ref": ["2.2.2(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(e) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-2-2-f",
+              "title": "Backtracking, data mining, heuristics and more",
+              "spec_ref": ["2.2.2(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.2.2(f) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-cs-ocr-2-3",
+      "title": "Algorithms",
+      "children": [
+        {
+          "id": "alevel-cs-ocr-2-3-1",
+          "title": "Algorithms",
+          "children": [
+            {
+              "id": "alevel-cs-ocr-2-3-1-a",
+              "title": "Analysing and designing algorithms",
+              "spec_ref": ["2.3.1(a)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(a) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "following and writing algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-3-1-b",
+              "title": "Choosing algorithms for time and space",
+              "spec_ref": ["2.3.1(b)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(b) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the importance of the efficiency of an algorithm",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-3-1-c",
+              "title": "Efficiency and Big O notation",
+              "spec_ref": ["2.3.1(c)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(c) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the importance of the efficiency of an algorithm",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-3-1-d",
+              "title": "Comparing complexity",
+              "spec_ref": ["2.3.1(d)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(d) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Comparison of complexity of algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-3-1-e",
+              "title": "Algorithms for stacks, queues, trees and linked lists",
+              "spec_ref": ["2.3.1(e)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "standard algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            },
+            {
+              "id": "alevel-cs-ocr-2-3-1-f",
+              "title": "Standard sorts, searches and path-finding",
+              "spec_ref": ["2.3.1(f)"],
+              "citations": [
+                {
+                  "source_type": "location",
+                  "publisher": "Cambridge OCR",
+                  "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+                  "document_ref": "H446 Version 3.0 (April 2026)",
+                  "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+                  "location": "H446 2.3.1(f) (page 12; PDF page 18)",
+                  "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "standard algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

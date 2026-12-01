@@ -1,0 +1,349 @@
+/* Statistics dashboards (workstream K). Design tokens only; no animation anywhere. */
+
+.period-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  align-self: flex-start;
+}
+
+.period-toggle__button {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary-edge);
+  font: inherit;
+  font-weight: var(--font-weight-extrabold);
+  cursor: pointer;
+}
+
+.period-toggle__button[aria-pressed='true'] {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.period-toggle__button:focus-visible,
+.bar-chart__bar:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .stat-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-tile__label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.stat-tile__value {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-black);
+}
+
+.stat-tile__note {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.bar-chart__plot {
+  position: relative;
+}
+
+.bar-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.bar-chart__axis {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.bar-chart__fill {
+  fill: var(--color-primary);
+}
+
+.bar-chart__bar {
+  outline: none;
+}
+
+.bar-chart__bar:hover .bar-chart__fill,
+.bar-chart__bar:focus .bar-chart__fill {
+  fill: var(--color-primary-edge);
+}
+
+.bar-chart__label {
+  fill: var(--color-text-secondary);
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.bar-chart__reference {
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+}
+
+.bar-chart__tooltip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  pointer-events: none;
+}
+
+.bar-chart__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bar-chart__dash {
+  width: 20px;
+  border-top: 2px dashed var(--color-text-secondary);
+}
+
+/* A wide data table scrolls in its own box, never the whole page (WCAG 1.4.10). */
+.stats-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.bar-chart__table table,
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.bar-chart__table th,
+.bar-chart__table td,
+.stats-table th,
+.stats-table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-list__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* A row whose second part (a "Learn it first" list) can drop below the title on a phone. */
+.stats-list__row--wrap {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.stats-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.stats-facts dd {
+  margin: 0;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.stats-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Save as PDF: the browser prints the dashboard; controls and navigation are left out. */
+@media print {
+  .no-print,
+  .main-nav {
+    display: none !important;
+  }
+
+  .stats .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+/* Daily limit (workstream K7) */
+.limit-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-color: var(--color-primary);
+}
+
+.limit-suggestion {
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+}
+
+.limit-suggestion__title {
+  margin: 0 0 var(--space-1);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.limit-suggestion__actions,
+.limit-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.limit-form__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+}
+
+/* Target grades (workstream K8): two goals side by side, never styled as good or bad. */
+.target-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* K5: count-up numbers and charts that grow in, once, the first time they come into view. */
+.stat-tile__value,
+.count-up__digits {
+  font-variant-numeric: tabular-nums;
+}
+
+.count-up__digits {
+  display: inline-block;
+}
+
+.bar-chart--waiting .bar-chart__fill {
+  transform: scale(1, 0);
+}
+
+.stats-grow--waiting .progress__fill {
+  transform: scale(0, 1);
+}
+
+.bar-chart__fill,
+.stats-grow .progress__fill {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.stats-grow .progress__fill {
+  transform-origin: 0 50%;
+}
+
+.bar-chart--growing .bar-chart__fill {
+  animation: stats-grow-up 700ms cubic-bezier(0.33, 1, 0.68, 1) both;
+  animation-delay: var(--stats-delay, 0ms);
+}
+
+.stats-grow--running .progress__fill {
+  animation: stats-grow-across 700ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+@keyframes stats-grow-up {
+  from {
+    transform: scale(1, 0);
+  }
+  to {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes stats-grow-across {
+  from {
+    transform: scale(0, 1);
+  }
+  to {
+    transform: scale(1, 1);
+  }
+}
+
+/* Never animate with reduced motion, and print (Save as PDF) always shows the full bars. */
+@media (prefers-reduced-motion: reduce) {
+  .bar-chart__fill,
+  .stats-grow .progress__fill {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .bar-chart__fill,
+  .stats-grow .progress__fill {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* K5b: print (Save as PDF) mid-count shows the final values, never moving digits. */
+@media print {
+  .count-up__digits {
+    display: none !important;
+  }
+
+  .count-up__final {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    clip-path: none !important;
+    white-space: normal !important;
+  }
+}

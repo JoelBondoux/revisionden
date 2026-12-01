@@ -1,0 +1,202 @@
+/*
+ * The "arena" for practice screens (docs/GAME_FEEL.md, mockup 22). Wrap a screen in `.arena`.
+ * Transforms and opacity only for motion; reduced motion is handled in base.css.
+ *
+ * J17x (owner report: white text on light pages): the arena sits on the look's own page, light and
+ * dark (J15s). It used to paint its own dark page under white text, but the look's page (base.css,
+ * same specificity, later) won whenever the background pattern was on, leaving white text on a
+ * light page in 8 looks, and the dark page came back with the pattern off or high contrast. Now
+ * the arena paints no page of its own and takes its page tokens from the look, set here on the
+ * arena itself: a value set on the element beats one inherited from the root, so no setting or
+ * style sheet changes which colours the words get (`ARENA_FROM_PAGE` in looks.ts, tested there).
+ */
+.arena {
+  --arena-bg: var(--color-background);
+  --arena-raised: var(--color-surface);
+  --arena-track: var(--color-track);
+  --arena-text: var(--color-text);
+  --arena-text-secondary: var(--color-text-secondary);
+  --arena-glow: var(--color-primary-edge);
+
+  color: var(--arena-text);
+}
+
+/* An arena panel inside a page (the Cards tab), until that page goes fully immersive. */
+.arena.review {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--arena-raised);
+}
+
+.arena h1,
+.arena h2,
+.arena legend {
+  color: var(--arena-text);
+}
+
+.arena .secondary-text {
+  color: var(--arena-text-secondary);
+}
+
+.arena a:not(.btn) {
+  color: var(--arena-glow);
+}
+
+.arena .icon-button {
+  color: var(--arena-text);
+}
+
+.arena .card {
+  background: var(--arena-raised);
+  color: var(--arena-text);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Chunky press-down "jelly" on tap. */
+.arena .btn {
+  transition: transform var(--motion-fast) var(--ease-spring);
+}
+
+.arena .btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+/* J22: a disabled button (Check before an answer is picked) keeps a readable label. The shared
+   disabled fill is the page's line colour, which matched its own text in some looks. Here it is
+   the raised card with secondary text (a 4.5:1 pair in every look) and a dashed edge. */
+.arena .btn:disabled {
+  background: var(--arena-raised);
+  color: var(--arena-text-secondary);
+  border: 2px dashed var(--arena-text-secondary);
+}
+
+.arena .btn--secondary {
+  background: var(--arena-raised);
+  color: var(--arena-text);
+  border-color: var(--arena-option-1);
+  box-shadow: 0 5px 0 var(--arena-option-1-edge);
+}
+
+/* 2 × 2 chunky coloured answer buttons. */
+/* The question and its answers (J10a2): spaced like the lesson around it; effect styles may give
+   it a plain card, never texture or motion behind the text. */
+.lesson__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.answer-option {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  padding: var(--space-3);
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  /* The answer buttons keep their own fills, so their text is the arena's on-option white. */
+  color: var(--arena-on-option);
+  font-weight: var(--font-weight-black);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--motion-fast) var(--ease-spring);
+}
+
+.answer-option:nth-child(4n + 1) {
+  background: var(--arena-option-1);
+  box-shadow: 0 6px 0 var(--arena-option-1-edge);
+}
+
+.answer-option:nth-child(4n + 2) {
+  background: var(--arena-option-2);
+  box-shadow: 0 6px 0 var(--arena-option-2-edge);
+}
+
+.answer-option:nth-child(4n + 3) {
+  background: var(--arena-option-3);
+  box-shadow: 0 6px 0 var(--arena-option-3-edge);
+}
+
+.answer-option:nth-child(4n + 4) {
+  background: var(--arena-option-4);
+  box-shadow: 0 6px 0 var(--arena-option-4-edge);
+}
+
+.answer-option:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.answer-option:has(input:checked) {
+  border-color: var(--arena-on-option);
+}
+
+/* Looks that give answers a shadow of their own (Doodle Diary, Sticker Book) must not hide where
+   the keyboard is, so the focus ring wins in every look (J21). Once an answer is marked its radio
+   is disabled, so this never meets the marked-answer rules. */
+.answer-option:has(input:focus-visible) {
+  box-shadow: var(--focus-ring) !important;
+}
+
+.answer-option--right {
+  background: var(--arena-correct) !important;
+  box-shadow: 0 6px 0 var(--arena-correct-edge) !important;
+  border-color: var(--arena-glow);
+}
+
+.answer-option--dim {
+  opacity: 0.55;
+}
+
+/* The real radio is hidden: the answer button is what shows (and what gets the focus ring). It
+   draws nothing of its own (base.css draws visible radios, J17x part 2). */
+.answer-option input,
+.answer-option input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  appearance: auto;
+  border: 0;
+  background: none;
+}
+
+/* Light parts inside the arena keep dark text; labels use the arena's secondary colour. */
+.arena .field__input,
+.arena .flip-card__face {
+  color: var(--color-text);
+}
+
+.arena .field__label,
+.arena .deck-header__subject,
+.arena .stat__label,
+.arena.lesson h1 {
+  color: var(--arena-text-secondary);
+}
+
+.arena .card .secondary-text {
+  color: var(--arena-text-secondary);
+}
+
+.arena .question__reveal {
+  color: var(--arena-glow);
+}
+
+.arena .stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--arena-bg);
+}

@@ -1,0 +1,26 @@
+{
+  "_comment": "Short text extracted by pdftotext from the DfE GCSE mathematics subject content (DFE-00233-2013, Open Government Licence), with quotes from the same statements. Extraction breaks these quotes; the checker must still find them, as near matches. The PDF itself is never committed. No Pearson text is kept here (decision 0019).",
+  "cases": [
+    {
+      "case": "an inserted fragment (the \"1\" of a fraction)",
+      "quote": "recognise, sketch and interpret graphs of linear functions, quadratic functions, simple cubic functions, the reciprocal function",
+      "location": "Subject content, Algebra, statement 12 (page 7)",
+      "pdf_page": 7,
+      "extracted_text": "12. recognise, sketch and interpret graphs of linear functions, quadratic functions,\n1\nsimple cubic functions, the reciprocal function y =\nwith x ≠ 0, exponential\nx\nfunctions y = k x for positive values of k, and the trigonometric functions\n(with arguments in degrees) y = sin x , y = cos x and y = tan x for angles of\nany size"
+    },
+    {
+      "case": "inserted fraction parts (\"adjacent hypotenuse\")",
+      "quote": "apply them to find angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+      "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+      "pdf_page": 10,
+      "extracted_text": "20. know the formulae for: Pythagoras’ theorem, a2 + b2 = c2, and the trigonometric\nopposite\nopposite\nadjacent\nratios, sinθ =\n, cosθ =\nand tanθ =\n; apply them to find\nadjacent\nhypotenuse\nhypotenuse\nangles and lengths in right-angled triangles and, where possible, general\ntriangles in two and three dimensional figures"
+    },
+    {
+      "case": "a formula split across lines puts a stray \"2\" inside the quote",
+      "quote": "to calculate the area, sides or angles of any triangle",
+      "location": "Subject content, Geometry and measures, statement 23 (page 10)",
+      "pdf_page": 10,
+      "extracted_text": "23. know and apply Area =\n\n1\nab sin C to calculate the area, sides or angles of any\n2\n\ntriangle."
+    }
+  ]
+}

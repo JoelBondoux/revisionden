@@ -1,0 +1,380 @@
+@import '@fontsource/patrick-hand/400.css';
+/*
+ * Doodle Diary, the default effect style (J10d, docs/GAME_FEEL.md). A diary full of pen doodles:
+ * sketched boxes with wobbly corners, scribbled colouring-in, handwritten headings (Patrick Hand,
+ * self-hosted) and red-pen marks on wins. Every rule is scoped to the style, so another style can
+ * replace it completely. In dark mode the paper turns to night paper. Transforms and opacity only.
+ */
+:root[data-effect-style='doodle-diary'] {
+  --dd-paper: #fdfbf4;
+  --dd-ink: #2b2a3a;
+  --dd-ink-soft: #57546a;
+  --dd-biro: #2f5bd3;
+  --dd-red: #b8322a;
+  --dd-hi: #ffe45c;
+  --dd-hi-soft: #fff4b8;
+  --dd-hand: 'Patrick Hand', 'Comic Neue', cursive;
+  --dd-sketch: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  --dd-blob: 50% 45% 55% 48%;
+  --dd-lift: 4px 5px 0 rgb(0 0 0 / 10%);
+}
+
+/* In dark mode the diary is night paper, so the screen stays dark. */
+:root[data-effect-style='doodle-diary'][data-theme='dark'] {
+  --dd-paper: #1e1c2a;
+  --dd-ink: #ecebf6;
+  --dd-ink-soft: #c2bed6;
+  --dd-biro: #8fb0ff;
+  --dd-red: #ff8a80;
+  --dd-hi: #8a7420;
+  --dd-hi-soft: #4a4020;
+  --dd-lift: 4px 5px 0 rgb(0 0 0 / 35%);
+}
+
+/* ---------- Home ---------- */
+/* Page titles are handwritten and underlined with a wavy biro line. */
+:root[data-effect-style='doodle-diary'] .page-header h1 {
+  font-family: var(--dd-hand);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-decoration: underline wavy var(--dd-biro) 2px;
+  text-underline-offset: 6px;
+}
+
+:root[data-effect-style='doodle-diary'] .page-header .pill {
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--dd-sketch);
+  background: var(--dd-paper);
+  color: var(--dd-ink);
+}
+
+/* The chosen unit is open on the page (J15c): no box, the trail sits on the paper. */
+:root[data-effect-style='doodle-diary'] .unit-card {
+  color: var(--dd-ink);
+}
+
+:root[data-effect-style='doodle-diary'] .unit-card__mastery {
+  color: var(--dd-biro);
+}
+
+/* The chosen unit badge is coloured in with highlighter. */
+:root[data-effect-style='doodle-diary'] .unit-badge[aria-pressed='true'] {
+  border-color: var(--dd-ink);
+  border-radius: var(--dd-sketch);
+  background: var(--dd-paper);
+}
+
+:root[data-effect-style='doodle-diary'] .unit-badge[aria-pressed='true'] .unit-badge__hex {
+  --badge-fill: #ffe45c;
+}
+
+:root[data-effect-style='doodle-diary'] .unit-badge[aria-pressed='true'] .unit-badge__inner {
+  color: #2b2a3a;
+}
+
+/* Mastered topics are outlined in pen and coloured in with highlighter scribbles. */
+:root[data-effect-style='doodle-diary'] .hex--mastered .hex__shape {
+  --hex-border: var(--dd-ink);
+  --hex-fill: var(--dd-hi);
+  color: #2b2a3a;
+}
+
+:root[data-effect-style='doodle-diary'] .hex--mastered .hex__shape::before {
+  background: repeating-linear-gradient(-45deg, #ffe45c 0 3px, #fff4b8 3px 6px);
+}
+
+/* ---------- Rewards ---------- */
+:root[data-effect-style='doodle-diary'] .rewards__step {
+  border: 2px dashed var(--dd-ink-soft);
+  border-radius: var(--dd-blob);
+}
+
+:root[data-effect-style='doodle-diary'] .rewards__step--earned {
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--dd-blob);
+  /* Solid highlighter behind the number (J10g): hatching made it hard to read in dark mode. */
+  background: #ffe45c;
+  color: #2b2a3a;
+}
+
+/* ---------- Lesson surround ---------- */
+/* The question and answers sit on a plain paper card: no lines, texture, tilt or motion. */
+:root[data-effect-style='doodle-diary'] .lesson__stage {
+  padding: var(--space-4);
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--dd-sketch);
+  background: #fff;
+  color: #2b2a3a;
+}
+
+:root[data-effect-style='doodle-diary'] .answer-option {
+  border: 2px solid var(--dd-ink);
+  border-radius: var(--dd-sketch);
+  background: #fff;
+  color: #2b2a3a;
+  box-shadow: 3px 3px 0 var(--dd-ink);
+}
+
+:root[data-effect-style='doodle-diary'] .answer-option:has(input:checked) {
+  border-color: var(--dd-biro);
+  box-shadow: 3px 3px 0 var(--dd-biro);
+}
+
+/* A right answer gets a ring and a light wash in the success colour (green, or blue with
+   colour-blind friendly colours); red stays for wrong only (J10f). Written to outrank the
+   chosen-answer rule above. */
+:root[data-effect-style='doodle-diary'] .answer-option.answer-option--right:has(input) {
+  background: var(--color-success-soft) !important;
+  border-color: var(--color-success);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--color-success) !important;
+  color: #2b2a3a;
+}
+
+:root[data-effect-style='doodle-diary'][data-theme='dark'] .lesson__stage,
+:root[data-effect-style='doodle-diary'][data-theme='dark'] .answer-option {
+  background: var(--arena-raised);
+  color: var(--arena-text);
+}
+
+:root[data-effect-style='doodle-diary'][data-theme='dark']
+  .answer-option.answer-option--right:has(input) {
+  background: var(--color-success-soft) !important;
+  border-color: var(--color-success-edge);
+  box-shadow:
+    0 0 0 3px var(--arena-raised),
+    0 0 0 6px var(--color-success-edge) !important;
+  color: var(--arena-text);
+}
+
+/* ---------- Lesson moments ---------- */
+/* COMBO ×n is scribbled in red pen and settles with a little shake. */
+:root[data-effect-style='doodle-diary'] .combo-badge {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--dd-red);
+  font-family: var(--dd-hand);
+  font-size: 1.5em;
+  font-weight: 400;
+  letter-spacing: 0;
+  box-shadow: none;
+  rotate: -4deg;
+  animation: dd-scribble var(--motion-medium) var(--ease-spring);
+}
+
+/* Set-complete stars are drawn in pen and coloured in with highlighter. */
+:root[data-effect-style='doodle-diary'] .star--earned polygon {
+  fill: var(--dd-hi);
+  stroke: var(--dd-ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+:root[data-effect-style='doodle-diary'] .star--earned {
+  animation: dd-scribble var(--motion-medium) var(--ease-spring) forwards;
+}
+
+:root[data-effect-style='doodle-diary'] .star--earned:nth-child(2) {
+  rotate: 5deg;
+}
+
+:root[data-effect-style='doodle-diary'] .star--earned:nth-child(3) {
+  rotate: -4deg;
+}
+
+/* Bursts and confetti are quick pen and pencil strokes. */
+:root[data-effect-style='doodle-diary'] .burst__particle {
+  width: 3px;
+  height: calc(var(--size) * 1.4);
+  border-radius: 2px;
+}
+
+:root[data-effect-style='doodle-diary'] .confetti__piece {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+:root[data-effect-style='doodle-diary'] .spark-0 {
+  background: #2f5bd3;
+}
+
+:root[data-effect-style='doodle-diary'] .spark-1 {
+  background: #c8382e;
+}
+
+:root[data-effect-style='doodle-diary'] .spark-2 {
+  background: #f2c200;
+}
+
+:root[data-effect-style='doodle-diary'] .spark-3 {
+  background: #2b2a3a;
+}
+
+/* "+XP" is handwritten in red pen. */
+:root[data-effect-style='doodle-diary'] .float-up {
+  color: var(--dd-red);
+  font-family: var(--dd-hand);
+  font-weight: 400;
+  text-shadow: none;
+}
+
+@keyframes dd-scribble {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1) rotate(4deg);
+  }
+  80% {
+    transform: scale(0.98) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-effect-style='doodle-diary'] .combo-badge,
+  :root[data-effect-style='doodle-diary'] .star--earned {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- J15a: button tiles and page transition (a page turn) ---------- */
+:root[data-effect-style='doodle-diary'] .button-tile {
+  border: 2px solid var(--color-text);
+  border-radius: var(--dd-sketch);
+  box-shadow: 3px 4px 0 var(--color-text);
+  font-family: var(--dd-hand);
+  font-size: 1.2em;
+  font-weight: 400;
+}
+
+:root[data-effect-style='doodle-diary'] .button-tile__icon {
+  border: 2px solid var(--color-text);
+  border-radius: var(--dd-blob);
+  background: var(--dd-hi);
+  color: var(--dd-ink);
+  rotate: -4deg;
+}
+
+:root[data-effect-style='doodle-diary'] .button-tile:active {
+  transform: translate(2px, 3px);
+  box-shadow: 1px 1px 0 var(--color-text);
+}
+
+:root[data-effect-style='doodle-diary'] .page-enter {
+  transform-origin: left center;
+  animation: dd-page-turn 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-effect-style='doodle-diary'] .page-enter.page-enter--back {
+  transform-origin: right center;
+  animation: dd-page-turn-back 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes dd-page-turn {
+  from {
+    opacity: 0.3;
+    transform: perspective(1400px) rotateY(28deg);
+  }
+}
+
+@keyframes dd-page-turn-back {
+  from {
+    opacity: 0.3;
+    transform: perspective(1400px) rotateY(-28deg);
+  }
+}
+
+/* ---------- Home and the next topic (J15c) ---------- */
+:root[data-effect-style='doodle-diary'] .home-next {
+  background: var(--dd-hi-soft);
+}
+
+:root[data-effect-style='doodle-diary'] .home-cta {
+  border-color: var(--dd-ink);
+  border-radius: var(--dd-sketch);
+  box-shadow: 4px 5px 0 var(--dd-ink);
+}
+
+:root[data-effect-style='doodle-diary'] .unit-path__step--next .hex__shape {
+  filter: drop-shadow(0 0 6px var(--dd-hi));
+}
+
+/* ---------- J15s: the full look (mirrors looks.ts; a test keeps them in step) ---------- */
+:root[data-effect-style='doodle-diary']:not([data-theme='dark']) {
+  --color-background: #f6f2e4;
+  --color-surface: #fdfbf4;
+  --color-border: #2b2a3a;
+  --color-text: #2b2a3a;
+  --color-text-secondary: #57546a;
+  --color-primary: #2f5bd3;
+  --color-primary-edge: #1f3f9e;
+  --color-primary-soft: #e3ebff;
+  --color-text-on-primary: #ffffff;
+  --color-track: #7f7a90;
+  --color-locked-soft: #ebe6d6;
+  --color-mastery-fill: #fff1a8;
+  --color-challenge: #2b2a3a;
+  --color-challenge-edge: #2b2a3a;
+  --shadow-3d-neutral: 3px 4px 0 #2b2a3a;
+  --shadow-3d-primary: 3px 4px 0 #2b2a3a;
+  --shadow-card: 3px 4px 0 #2b2a3a;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-heading: 'Patrick Hand', 'Comic Neue', cursive;
+  --pattern-ink: rgb(47 91 211 / 9%);
+  --page-wash: none;
+  --page-texture:
+    linear-gradient(
+      90deg,
+      transparent 30px,
+      rgba(217, 68, 58, 0.4) 30px 31.5px,
+      transparent 31.5px
+    ),
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(47, 91, 211, 0.16) 25px 26px);
+}
+
+:root[data-effect-style='doodle-diary'][data-theme='dark'] {
+  --color-background: #1a1926;
+  --color-surface: #232233;
+  --color-border: #b9b6cc;
+  --color-text: #ecebf6;
+  --color-text-secondary: #b9b6cc;
+  --color-primary: #3d64d6;
+  --color-primary-edge: #a9bdff;
+  --color-primary-soft: #26305a;
+  --color-text-on-primary: #ffffff;
+  --color-track: #7c7699;
+  --color-locked-soft: #2c2b40;
+  --color-mastery-fill: #3d3518;
+  --color-challenge: #0e0c1a;
+  --color-challenge-edge: #b9b6cc;
+  --shadow-3d-neutral: 3px 4px 0 #000000;
+  --shadow-3d-primary: 3px 4px 0 #000000;
+  --shadow-card: 3px 4px 0 #000000;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-heading: 'Patrick Hand', 'Comic Neue', cursive;
+  --pattern-ink: rgb(169 189 255 / 8%);
+  --page-wash: none;
+  --page-texture:
+    linear-gradient(
+      90deg,
+      transparent 30px,
+      rgba(255, 120, 110, 0.4) 30px 31.5px,
+      transparent 31.5px
+    ),
+    repeating-linear-gradient(0deg, transparent 0 25px, rgba(150, 170, 255, 0.14) 25px 26px);
+}
+/* ---------- end of the full look ---------- */

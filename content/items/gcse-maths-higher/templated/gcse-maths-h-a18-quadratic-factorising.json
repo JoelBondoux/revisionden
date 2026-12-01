@@ -1,0 +1,402 @@
+[
+  {
+    "id": "gcse-maths-h-a18-t-quadratic-factorising-01",
+    "topic": "gcse-maths-h-a18",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "expected_seconds": 60,
+    "prompt": "Solve x^2 + 11x + 24 = 0 by factorising.",
+    "answer": { "solutions": ["-3", "-8"] },
+    "verify": { "method": "solve", "equation": "x^2 + 11x + 24 = 0", "variable": "x" },
+    "steps": ["x^2 + 11x + 24 = 0", "(x + 3)(x + 8) = 0", "x = -3 or x = -8"],
+    "marks": 2,
+    "mark_scheme": ["M1 for (x + 3)(x + 8)", "A1 for both x = -3 and x = -8"],
+    "hint": "Find two numbers that multiply to give 24 and add to give 11.",
+    "explanation": "Find two numbers that multiply to give 24 and add to give 11: 3 and 8, because 3 × 8 = 24 and 3 + 8 = 11. So (x + 3)(x + 8) = 0. One of the brackets must be 0: x + 3 = 0 gives x = -3, and x + 8 = 0 gives x = -8.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a18-quadratic-factorising", "version": 3, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 5,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a18-quadratic-factorising v3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a18-quadratic-factorising (version 3, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:38Z",
+          "notes": "model answered \"-3, -8\"; expected \"-3, -8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:40Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a18-t-quadratic-factorising-03",
+    "topic": "gcse-maths-h-a18",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "expected_seconds": 60,
+    "prompt": "Solve x^2 - 8x + 15 = 0 by factorising.",
+    "answer": { "solutions": ["5", "3"] },
+    "verify": { "method": "solve", "equation": "x^2 - 8x + 15 = 0", "variable": "x" },
+    "steps": ["x^2 - 8x + 15 = 0", "(x - 5)(x - 3) = 0", "x = 5 or x = 3"],
+    "marks": 2,
+    "mark_scheme": ["M1 for (x - 5)(x - 3)", "A1 for both x = 5 and x = 3"],
+    "hint": "Find two numbers that multiply to give 15 and add to give -8.",
+    "explanation": "Find two numbers that multiply to give 15 and add to give -8: -5 and -3, because (-5) × (-3) = 15 and -5 + (-3) = -8. So (x - 5)(x - 3) = 0. One of the brackets must be 0: x - 5 = 0 gives x = 5, and x - 3 = 0 gives x = 3.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a18-quadratic-factorising", "version": 3, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 5,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a18-quadratic-factorising v3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a18-quadratic-factorising (version 3, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:41Z",
+          "notes": "model answered \"3, 5\"; expected \"5, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a18-t-quadratic-factorising-04",
+    "topic": "gcse-maths-h-a18",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "expected_seconds": 60,
+    "prompt": "Solve x^2 - 6x - 16 = 0 by factorising.",
+    "answer": { "solutions": ["8", "-2"] },
+    "verify": { "method": "solve", "equation": "x^2 - 6x - 16 = 0", "variable": "x" },
+    "steps": ["x^2 - 6x - 16 = 0", "(x - 8)(x + 2) = 0", "x = 8 or x = -2"],
+    "marks": 2,
+    "mark_scheme": ["M1 for (x - 8)(x + 2)", "A1 for both x = 8 and x = -2"],
+    "hint": "Find two numbers that multiply to give -16 and add to give -6.",
+    "explanation": "Find two numbers that multiply to give -16 and add to give -6: -8 and 2, because (-8) × 2 = -16 and -8 + 2 = -6. So (x - 8)(x + 2) = 0. One of the brackets must be 0: x - 8 = 0 gives x = 8, and x + 2 = 0 gives x = -2.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a18-quadratic-factorising", "version": 3, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 5,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a18-quadratic-factorising v3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a18-quadratic-factorising (version 3, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:43Z",
+          "notes": "model answered \"-2, 8\"; expected \"8, -2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a18-t-quadratic-factorising-05",
+    "topic": "gcse-maths-h-a18",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "expected_seconds": 60,
+    "prompt": "Solve x^2 + 7x - 18 = 0 by factorising.",
+    "answer": { "solutions": ["2", "-9"] },
+    "verify": { "method": "solve", "equation": "x^2 + 7x - 18 = 0", "variable": "x" },
+    "steps": ["x^2 + 7x - 18 = 0", "(x - 2)(x + 9) = 0", "x = 2 or x = -9"],
+    "marks": 2,
+    "mark_scheme": ["M1 for (x - 2)(x + 9)", "A1 for both x = 2 and x = -9"],
+    "hint": "Find two numbers that multiply to give -18 and add to give 7.",
+    "explanation": "Find two numbers that multiply to give -18 and add to give 7: -2 and 9, because (-2) × 9 = -18 and -2 + 9 = 7. So (x - 2)(x + 9) = 0. One of the brackets must be 0: x - 2 = 0 gives x = 2, and x + 9 = 0 gives x = -9.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a18-quadratic-factorising", "version": 3, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 5,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a18-quadratic-factorising v3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a18-quadratic-factorising (version 3, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:46Z",
+          "notes": "model answered \"2, -9\"; expected \"2, -9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:47Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a18-t-quadratic-factorising-06",
+    "topic": "gcse-maths-h-a18",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "expected_seconds": 60,
+    "prompt": "Solve x^2 - 6x + 5 = 0 by factorising.",
+    "answer": { "solutions": ["5", "1"] },
+    "verify": { "method": "solve", "equation": "x^2 - 6x + 5 = 0", "variable": "x" },
+    "steps": ["x^2 - 6x + 5 = 0", "(x - 5)(x - 1) = 0", "x = 5 or x = 1"],
+    "marks": 2,
+    "mark_scheme": ["M1 for (x - 5)(x - 1)", "A1 for both x = 5 and x = 1"],
+    "hint": "Find two numbers that multiply to give 5 and add to give -6.",
+    "explanation": "Find two numbers that multiply to give 5 and add to give -6: -5 and -1, because (-5) × (-1) = 5 and -5 + (-1) = -6. So (x - 5)(x - 1) = 0. One of the brackets must be 0: x - 5 = 0 gives x = 5, and x - 1 = 0 gives x = 1.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a18-quadratic-factorising", "version": 3, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a18-quadratic-factorising v3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a18-quadratic-factorising (version 3, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:48Z",
+          "notes": "model answered \"1, 5\"; expected \"5, 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:49Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "topic": "gcse-maths-h-g17",
+  "links": [
+    {
+      "title": "The volume of a cone",
+      "url": "https://www.thenational.academy/pupils/lessons/the-volume-of-a-cone/overview",
+      "provider": "oak",
+      "level": "GCSE",
+      "checked_at": "2026-11-26",
+      "match": {
+        "page_title": "The volume of a cone | Oak National Academy",
+        "teaches": "Oak pupil lesson (Year 11, Maths, KS4) with a lesson video, no sign-in. Its lesson outcome: \"I can calculate the volume of a cone.\"",
+        "level": "GCSE",
+        "checked_at": "2026-11-26"
+      }
+    },
+    {
+      "title": "The surface area of a sphere",
+      "url": "https://www.thenational.academy/pupils/lessons/the-surface-area-of-a-sphere/overview",
+      "provider": "oak",
+      "level": "GCSE",
+      "checked_at": "2026-11-26",
+      "match": {
+        "page_title": "The surface area of a sphere | Oak National Academy",
+        "teaches": "Oak pupil lesson (Year 11, Maths, KS4) with a lesson video, no sign-in. Its lesson outcome: \"I can calculate the surface area of a sphere.\"",
+        "level": "GCSE",
+        "checked_at": "2026-11-26"
+      }
+    },
+    {
+      "title": "Volume and surface area of pyramids, cones and spheres",
+      "url": "https://www.bbc.co.uk/bitesize/topics/zs2pdmn/articles/zxty239",
+      "provider": "bitesize",
+      "level": "GCSE",
+      "checked_at": "2026-11-26",
+      "match": {
+        "page_title": "Calculating the volume and surface area of pyramids, cones and spheres - BBC Bitesize",
+        "teaches": "Calculating the volume and surface area of pyramids, cones and spheres.",
+        "level": "GCSE",
+        "checked_at": "2026-11-26"
+      }
+    }
+  ]
+}

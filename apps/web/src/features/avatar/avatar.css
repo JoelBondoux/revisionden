@@ -1,0 +1,484 @@
+.avatar-svg {
+  display: block;
+  border-radius: var(--radius-md);
+}
+
+/* Builder layout (J9): the preview never scrolls away. Narrow (phones and the sheet): the stage
+   (preview, Shuffle, tabs) is pinned on top and the options scroll under it. Wide (600px of
+   builder or more): the stage is a sticky column on the left, the options on the right. */
+.avatar-builder {
+  --avatar-stage-bg: var(--color-background);
+  --avatar-compact-drop: 64px;
+  position: relative;
+  container: avatar-builder / inline-size;
+  container-type: inline-size;
+}
+
+/* The grid lives on an inner element: a container query cannot style its own container. */
+.avatar-builder__layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sheet .avatar-builder {
+  --avatar-stage-bg: var(--color-surface);
+}
+
+/* A sheet scrolls inside its own padding: pin the stage to its very top edge instead, so no
+   options show in a strip above it. */
+.sheet .avatar-builder__stage {
+  top: calc(-1 * var(--space-4));
+  padding-top: var(--space-4);
+}
+
+/* Scrolled out of view once the options have moved up by about a preview's height. */
+.avatar-builder__sentinel {
+  position: absolute;
+  top: 96px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.avatar-builder__stage {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  background: var(--avatar-stage-bg);
+  transition:
+    margin-bottom var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+/* Compact: the figure is shorter and the bottom margin grows by the same amount, so the stage
+   takes the same room in the flow. The options keep their place (no layout shift) and simply
+   show more of themselves under a smaller preview. */
+.avatar-builder__stage[data-compact='true'] {
+  margin-bottom: var(--avatar-compact-drop);
+  box-shadow: 0 6px 8px -6px rgba(43, 43, 58, 0.25);
+}
+
+.avatar-builder__preview {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+
+.avatar-builder__figure {
+  width: 160px;
+  height: 160px;
+  transition: height var(--motion-fast) var(--ease-out);
+}
+
+.avatar-builder__stage[data-compact='true'] .avatar-builder__figure {
+  height: calc(160px - var(--avatar-compact-drop));
+}
+
+.avatar-builder__figure-inner {
+  display: block;
+  transform-origin: 50% 0;
+  transition: transform var(--motion-fast) var(--ease-out);
+}
+
+.avatar-builder__stage[data-compact='true'] .avatar-builder__figure-inner {
+  transform: scale(0.6);
+}
+
+/* Each change gives the preview a short squash-and-pop (transform only). */
+.avatar-builder__pop .avatar-svg {
+  animation: avatar-pop var(--motion-medium) var(--ease-spring);
+}
+
+@keyframes avatar-pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.avatar-builder__tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+}
+
+/* Tall enough for the biggest tab, so switching tabs never moves what comes after the builder. */
+.avatar-builder__panel {
+  min-height: 320px;
+}
+
+@container avatar-builder (min-width: 600px) {
+  .avatar-builder__layout {
+    grid-template-columns: minmax(200px, 240px) 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .avatar-builder__sentinel {
+    display: none;
+  }
+
+  .avatar-builder__stage {
+    top: var(--space-4);
+    grid-row: span 2;
+  }
+
+  .avatar-builder__stage,
+  .avatar-builder__stage[data-compact='true'] {
+    margin-bottom: 0;
+    box-shadow: none;
+  }
+
+  .avatar-builder__stage[data-compact='true'] .avatar-builder__figure {
+    height: 160px;
+  }
+
+  .avatar-builder__stage[data-compact='true'] .avatar-builder__figure-inner {
+    transform: none;
+  }
+
+  .avatar-builder__tabs {
+    flex-wrap: wrap;
+  }
+
+  .avatar-builder__panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-builder__stage,
+  .avatar-builder__figure,
+  .avatar-builder__figure-inner {
+    transition: none;
+  }
+
+  .avatar-builder__pop .avatar-svg {
+    animation: none;
+  }
+}
+
+.avatar-builder__tab {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-extrabold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.avatar-builder__tab[aria-selected='true'] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.avatar-builder__tab:focus-visible,
+.avatar-option:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.avatar-builder__section {
+  border: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+.avatar-builder__section legend {
+  font-weight: var(--font-weight-black);
+  margin-bottom: var(--space-2);
+}
+
+.avatar-builder__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: var(--space-2);
+}
+
+.avatar-option {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-1);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+/* Selected: the selected colour, drawn thicker (a ring inside the edge), so it shows without colour. */
+.avatar-option[aria-pressed='true'] {
+  border-color: var(--color-selected);
+  box-shadow: inset 0 0 0 2px var(--color-selected);
+}
+
+.avatar-option--locked {
+  cursor: not-allowed;
+  background: var(--color-background);
+}
+
+.avatar-option--locked .avatar-svg,
+.avatar-option--locked .avatar-option__swatch {
+  opacity: 0.45;
+}
+
+.avatar-option__swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+}
+
+.avatar-option__lock {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/*
+ * E9: procedural avatar motion. Whole layer groups move with CSS transforms (no per-frame
+ * script), so hats, hair and glasses ride along with the head whatever the child wears. Same
+ * feel as Pip: slow ease-in-out loops, reactions on --ease-out and --ease-spring. Small moves
+ * only, so nothing leaves the frame.
+ */
+.avatar-svg [data-motion-part] {
+  transform-box: view-box;
+}
+
+.avatar-svg [data-motion-part='figure'] {
+  transform-origin: 60px 120px;
+}
+
+.avatar-svg [data-motion-part='head'],
+.avatar-svg [data-motion-part='head-back'] {
+  transform-origin: 60px 74px;
+}
+
+.avatar-svg [data-motion-part='eyes'] {
+  transform-origin: 60px 50px;
+}
+
+.avatar-svg [data-motion-part='mouth'] {
+  transform-origin: 60px 63px;
+}
+
+/* Idle: breathing with a little bounce, a blink now and then, a slow look around. */
+.avatar-svg[data-motion='idle'] [data-motion-part='figure'] {
+  animation: avatar-breathe calc(var(--motion-pulse) * 4) ease-in-out infinite;
+}
+
+.avatar-svg[data-motion='idle'] [data-motion-part='head'],
+.avatar-svg[data-motion='idle'] [data-motion-part='head-back'] {
+  animation: avatar-look calc(var(--motion-pulse) * 5.5) ease-in-out infinite;
+}
+
+.avatar-svg[data-motion='idle'] [data-motion-part='eyes'] {
+  animation: avatar-blink calc(var(--motion-pulse) * 3.25) ease-in-out infinite;
+}
+
+/* Reactions play once. */
+.avatar-svg[data-motion='nod'] [data-motion-part='head'],
+.avatar-svg[data-motion='nod'] [data-motion-part='head-back'] {
+  animation: avatar-nod 700ms var(--ease-out) both;
+}
+
+.avatar-svg[data-motion='hop'] [data-motion-part='figure'] {
+  animation: avatar-hop 900ms var(--ease-spring) both;
+}
+
+.avatar-svg[data-motion='hop'] [data-motion-part='eyes'] {
+  animation: avatar-squint 900ms var(--ease-out) both;
+}
+
+.avatar-svg[data-motion='hop'] [data-motion-part='mouth'] {
+  animation: avatar-grin 900ms var(--ease-out) both;
+}
+
+.avatar-svg[data-motion='hmm'] [data-motion-part='head'],
+.avatar-svg[data-motion='hmm'] [data-motion-part='head-back'] {
+  animation: avatar-hmm 1400ms var(--ease-out) both;
+}
+
+.avatar-svg[data-motion='hmm'] [data-motion-part='eyes'] {
+  animation: avatar-glance 1400ms var(--ease-out) both;
+}
+
+/* Tap: a quick squash and pop. */
+.avatar-svg[data-motion='tap'] [data-motion-part='figure'] {
+  animation: avatar-tap 450ms var(--ease-spring) both;
+}
+
+/* Questions and Test mode: no idle loop (reactions still play). */
+.avatar-svg[data-motion='idle'][data-paused='true'] [data-motion-part] {
+  animation: none;
+}
+
+/* Nothing runs in a hidden tab. */
+.avatar-svg[data-hidden='true'] [data-motion-part] {
+  animation-play-state: paused;
+}
+
+@keyframes avatar-breathe {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: scale(1.01, 1.02);
+  }
+  86% {
+    transform: translateY(-2px);
+  }
+  93% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+@keyframes avatar-look {
+  0%,
+  30%,
+  58%,
+  88%,
+  100% {
+    transform: none;
+  }
+  38%,
+  50% {
+    transform: rotate(-4deg);
+  }
+  70%,
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes avatar-blink {
+  0%,
+  92%,
+  98%,
+  100% {
+    transform: none;
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes avatar-nod {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(3px) scaleY(0.97);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+  75% {
+    transform: translateY(2px) scaleY(0.98);
+  }
+}
+
+@keyframes avatar-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(1.04, 0.94);
+  }
+  45% {
+    transform: translateY(-4px);
+  }
+  70% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes avatar-squint {
+  0%,
+  100% {
+    transform: none;
+  }
+  15%,
+  80% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes avatar-grin {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes avatar-hmm {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes avatar-glance {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translate(-1.5px, -1px);
+  }
+}
+
+@keyframes avatar-tap {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scale(1.05, 0.93);
+  }
+  70% {
+    transform: scale(0.98, 1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-svg [data-motion-part] {
+    animation: none !important;
+  }
+}

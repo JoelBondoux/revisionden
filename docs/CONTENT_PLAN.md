@@ -34,20 +34,33 @@ Start smaller (about 500 items) and grow where students struggle.
 
 ## Build process
 
-1. **Topic tree.** Read the specification; write the tree as JSON with a specification reference
-   on every leaf. Validate.
+Every item goes through the verification pipeline in [`VERIFICATION.md`](VERIFICATION.md) before
+release. In short:
+
+1. **Topic tree.** Read the specification; write the tree as JSON with a citation (specification
+   point, quote and location) on every leaf. Validate.
 2. **Write items.** In subscription working sessions, generate items topic by topic from the
-   specification text. Each item stores `source_ref` (spec point or mark scheme).
-3. **Check items.** A second, different AI model independently answers each item; disagreements
-   are flagged for review. Maths answers are checked by the maths engine.
-4. **Validate.** `pnpm content:validate` must pass in CI (schema, IDs, links, maths answers).
-5. **Spot-check.** A human samples 5% of each batch; any error rate above 1% sends the batch back.
-6. **Release.** Content merges like code: pull request into `dev`.
+   source excerpts only. Every claim carries a citation (at least one official citation per item).
+3. **Verify.** Quote check against the source, blind answer by a different provider's model,
+   adversarial review, exact checks (maths engine, units, equations), schema validation.
+4. **Approve.** Human approval for each item, or a 10% sample per batch (at least 30) with zero
+   defects allowed; 3% (at least 10) for batches made only of items from owner-approved templates
+   (decision 0010); items with no official source are always approved individually.
+5. **Release.** Content merges like code: pull request into `dev`.
+6. **Teaching notes (decision 0010).** Approved individually until 50 consecutive clean approvals,
+   then batch-sampled; Oak open-licence lessons (after 1 September 2022) may be a starting draft
+   with attribution, never a citation. A notes schema with an `adapted_from` field is still to be
+   built.
+7. **Readability (decision 0010).** Notes and explanations are scored with `textstat` (subject
+   terms left out). It warns, never blocks: the aim is a reading age of 13 to 14 for GCSE and 15 to
+   16 for A-Level. Not built into the pipeline yet.
 
 ## Keeping it right
 
 - "Report a problem" on every item; reported items are hidden until reviewed.
-- Items reported twice or failing the second check are removed automatically.
+- Reported items are quarantined immediately; confirmed errors trigger a re-check of the whole
+  batch and are recorded in `project_memory/misadventures/`.
+- `pnpm content:audit` reports the citations and checks behind any item, topic or subject.
 - When a board publishes a new specification, the affected subject is rebuilt and versioned
   (`spec_version` on topics and enrolments).
 
@@ -61,11 +74,192 @@ Start smaller (about 500 items) and grow where students struggle.
   "difficulty": 3,
   "prompt": "Solve 3x^2 + 5x - 2 = 0",
   "answer": { "solutions": ["1/3", "-2"] },
+  "verify": { "method": "solve", "equation": "3x^2 + 5x - 2 = 0", "variable": "x" },
+  "steps": ["3x^2 + 5x - 2 = 0", "(3x - 1)(x + 2) = 0", "x = 1/3 or x = -2"],
   "marks": 3,
   "mark_scheme": ["M1 correct factorisation", "A1 x = 1/3", "A1 x = -2"],
-  "source_ref": "Specification A19",
+  "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
   "checked_by": ["model-b", "maths-engine"]
 }
 ```
 
-The full schemas live in `content/schemas/` (workstream D).
+## Schemas and folders
+
+The full schemas (JSON Schema draft 2020-12) live in `content/schemas/`:
+
+| Content      | Folder                  | Schema                    | Key rules                                                              |
+| ------------ | ----------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| Subjects     | `content/subjects/`     | `subject.schema.json`     | Level GCSE or A-Level; boards with spec codes and tiers                |
+| Topic trees  | `content/topic-trees/`  | `topic-tree.schema.json`  | At most 3 levels; every leaf has `spec_ref`; links to a subject        |
+| Items        | `content/items/**`      | `item.schema.json`        | Files hold arrays; every item has `source_ref` and `checked_by`        |
+| Mark schemes | `content/mark-schemes/` | `mark-scheme.schema.json` | `points` (M1, A1, B1) or `levels` (level descriptors with mark ranges) |
+
+Optional on every item: `learning_point` (an id for the finer skill, e.g.
+`gcse-maths-h-n7-lp-fractional-indices`; similar-question retries pick another item with the same
+one, so write at least 3 per learning point) and `expected_seconds` (5 to 900, how long a
+confident student takes; slower than twice this counts as shaky).
+
+Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flashcard`,
+`extended_answer`. Maths items carry a `verify` block the maths engine can check:
+
+- `numeric`: `verify.expression` is evaluated and compared with `answer.value` (exactly, or
+  within `answer.tolerance`). When the question asks for rounding, set `answer.decimal_places`
+  or `answer.significant_figures` instead of a tolerance: only the correctly rounded value,
+  written to that accuracy, is right (VERIFICATION.md, "Answer format").
+- An answer that is the value of a letter or function (`t`, `f^-1(x)`) may declare
+  `answer.subject` (numeric, or a worked_maths expression), so "t = ..." is accepted.
+- `worked_maths`: `verify.method` is `solve` (`equation`, `variable`) compared with
+  `answer.solutions`, or `expression` (`expression`, optional `form`: `factorised` or
+  `expanded`) compared with `answer.expression`. Optional `steps` (a model solution) are checked
+  line by line.
+
+- A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
+  methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
+  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
+  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  and `solve` and a numeric expression take `euler: true` (e is Euler's number).
+
+Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
+allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
+mode yet. Details: `services/maths/README.md`.
+
+A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
+`x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
+answer is compared by the maths engine instead of word for word.
+
+`checked_by` values: `maths-engine`, `model-b` (second AI model agreed), `human`, and `author`
+(only the writing session checked it). It is a short summary; the full audit trail is the
+`verification` record below. Maths items must include `maths-engine`.
+
+### Citations and verification (see `docs/VERIFICATION.md`)
+
+Shared definitions live in `content/schemas/common.schema.json`.
+
+- **`citations`** (required, at least one) on every item, topic leaf, mark scheme and diagram.
+  Each has `source_type`, `publisher`, `title`, `document_ref`, `url` (https), `location` and
+  `supports` (`question`, `answer`, `explanation`, `hint`, `steps`, `mark_scheme`, `diagram`,
+  `topic`, `front`, `back`, or `distractor:N` for wrong option N). `quote` (at most 50 words,
+  verbatim) and `retrieved_at` (ISO date) go together. Optional `sha256` of the archived source.
+  Never commit copies of board documents: the validator refuses PDFs and raster images in
+  `content/`.
+- Items whose citations are all `other_authoritative` must set `needs_human_approval: true`.
+- **`verification`** (required) on every item, topic tree, mark scheme and diagram: `status`
+  (`draft`, `verified`, `quarantined`, `retired`), integer `version`, `checks` (name, pass or
+  fail, tool or model id, tool version, UTC time) and `reviewed_by` (a role, never a name).
+- Check names are the pipeline steps: `grounded-writing`, `quote-check`, `blind-answer`,
+  `adversarial-review`, `maths-engine`, `schema`, then `human-approval` or `batch-sample`.
+  Template items add `template-approval` once the owner has approved their template's preview
+  (decision 0010).
+  A `verified` item needs every step to pass (plus `maths-engine` for maths items), a quote in
+  every citation, a reviewer role, and `human-approval` (not just `batch-sample`) when
+  `needs_human_approval` is set. Topic trees, mark schemes and diagrams need `quote-check`,
+  `schema` and a release check.
+- Verified content is immutable: a change needs a higher `version`, and versions never go down.
+  CI checks this against the base branch.
+- **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
+  `data`, with alt text, citations and verification. AI-generated and raster images are refused.
+  Items point at them with `diagram_ref`.
+- **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
+  program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
+  for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
+  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
+  the block's caption. Only template items may carry it, the two fields always come together, and
+  the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
+  it. An explanation that refers to the program names its line numbers (counted from 1).
+
+Draft content may have citations without quotes yet (for example when the source still needs to
+be read). The validator passes it but lists every entry that still needs sourcing; it can never
+become `verified` without quotes.
+
+## Validator
+
+```bash
+pip install -r services/maths/requirements.txt   # once, for maths answer checks
+pnpm content:validate                             # schemas, ids, links, maths answers
+pnpm content:validate --no-maths                  # schemas and links only (prints a warning)
+pnpm content:validate --baseline <old content dir> # also refuse in-place edits to verified content
+pnpm content:validate --report                    # audit summary for everything, as JSON
+pnpm content:validate --audit <item, topic, tree or subject id>  # full audit trail (JSON)
+MATHS_PYTHON=.venv/bin/python pnpm content:validate   # pick the Python that has SymPy
+node --test 'scripts/content/*.test.mjs'          # validator tests
+```
+
+It fails on: schema errors, missing or empty citations, quotes over 50 words, distractor
+citations that do not point at a wrong option, verified content missing quotes, checks or a
+reviewer role, edits to verified content without a new version, PDFs or images in `content/`,
+duplicate ids (across all files), items linked to a missing or
+non-leaf topic, trees linked to a missing subject, missing mark schemes, multiple-choice answers
+outside the options, maths items without `maths-engine`, and any maths answer or model solution
+the engine does not confirm. Maths checks run locally by starting `python -m app.content_check`
+in `services/maths`; CI runs the same in the `content` job.
+
+## Pilot
+
+GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel-1ma1-higher.json`
+(content references N1 to S6, one leaf each) and sample items in
+`content/items/gcse-maths-higher/`. Every citation has been sourced from the official documents
+(quote, page, `retrieved_at`, `sha256`); the record of what was read, what each citation backs
+and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
+All pilot content is still `draft` until it passes the rest of the pipeline.
+
+## A-Level Computer Science (OCR H446)
+
+`content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
+Components 01 and 02 in specification version 3.0 (April 2026), 111 leaves, each cited by
+location only (code and page, no quoted text; lead ruling 2026-12-01). 79 leaves also quote the
+DfE subject content line that covers their topic; 32 stay location only. The owner confirmed the
+board on 2026-11-27. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). Still `draft`.
+
+Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in
+`content/items/alevel-computer-science/templated/` (`docs/TEMPLATES.md`), all draft. Each cites
+its leaf by location and quotes the DfE subject content for computer science (Open Government
+Licence); every DfE quote is exact. 98 of them state a rule no cited source states, so they list `facts` and need individual
+human approval (decision 0009).
+
+Items, strand 2 (Boolean algebra, 1.4.3 (a) to (e)): 63 template items (9 templates), all draft.
+Each cites its leaf by location and quotes the DfE line "Boolean algebra"; every DfE quote is exact. All 63 list `facts` (OCR's notation, Karnaugh map grouping, De Morgan's laws
+and the other named rules, the full adder, the D type flip-flop) and need individual human
+approval.
+
+Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
+draft. They cite OCR by location only and quote the DfE subject content for computer science
+(lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
+
+Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
+templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
+Computer items cite by location only. All 105 list `facts` and need individual human approval.
+
+## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
+
+`content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
+the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
+with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
+quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
+only. The optional papers are awaiting the owner and are not in the tree. Record:
+[`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
+Still `draft`; no items yet.
+
+## Citation conventions (settled while sourcing the pilot)
+
+- **`url`** points at the document itself (the PDF), not the qualification page, so the
+  `sha256` refers to exactly that file. **`sha256`** is the hash of the file as fetched on
+  `retrieved_at`; the private archive (once it exists) must store that same file.
+- **`title`** is the title printed on the document; **`document_ref`** is the code plus the
+  issue and date printed on it (for example `1MA1 Issue 2 (June 2015)`), not the PDF's
+  modified date.
+- **`location`** gives the heading path, the content reference and both page numbers: the page
+  number printed on the page and the PDF page, for example
+  `Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N7 (page 12; PDF page 24)`.
+- **`quote`** is one contiguous, word-for-word run of text from that location, at most 50 words.
+  Do not join pieces with ellipses. Typeset maths (superscripts, fractions, formulae) does not
+  survive copying as text, so choose a run of plain words next to it instead, and check the
+  quote against a rendered image of the page, not only against extracted text.
+- **`supports`** names only the parts the quote itself backs. A specification quote shows the
+  question is in scope for that tier (`question`, `topic`, `front`); it does not show that an
+  answer is right. Maths answers, steps and worked values are backed by the maths engine (or,
+  for types the engine does not check yet, an exact check recorded in the sourcing record).
+  Definitions, hints, explanations and hand-written mark points that no official document
+  states are listed as unsupported in the sourcing record, so review can see them.

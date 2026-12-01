@@ -1,0 +1,139 @@
+.policy {
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+.policy h2 {
+  margin-top: var(--space-6);
+}
+
+.policy__summary {
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.md-table {
+  overflow-x: auto;
+}
+
+.md-table table,
+.policy table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--font-size-sm);
+}
+
+.md-table th,
+.md-table td {
+  border: 1px solid var(--color-border);
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table th {
+  background: var(--color-background);
+}
+
+.policy blockquote {
+  border-left: 4px solid var(--color-primary);
+  margin: 0;
+  padding-left: var(--space-3);
+}
+
+@media print {
+  .no-print,
+  .bottom-nav,
+  .offline-banner,
+  .skip-link,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  body,
+  .policy,
+  .policy__summary,
+  main {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .policy a {
+    color: #000000;
+  }
+
+  .md-table th {
+    background: #ffffff;
+  }
+}
+
+.legal-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  font-weight: var(--font-weight-bold);
+}
+
+.legal-check input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--color-primary);
+}
+
+/* "Before you start" (L8): the terms and privacy notice as cards, built from the policy files. */
+.accept {
+  max-width: 980px;
+}
+
+.accept-cards {
+  margin: var(--space-3) 0;
+}
+
+@media (min-width: 900px) {
+  .accept-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.accept-card {
+  align-items: flex-start;
+  font-weight: normal;
+}
+
+.accept-card__text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.accept-card__text p {
+  margin: 0;
+}
+
+.accept-card__label {
+  font-weight: var(--font-weight-extrabold);
+}
+
+.accept-policy__link {
+  margin: var(--space-3) 0 0;
+  font-weight: var(--font-weight-bold);
+}
+
+/* Phones: the fox sits above the heading so the text keeps the full width. */
+@media (max-width: 559px) {
+  .accept .friendly-notice__intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.accept-more {
+  display: block;
+  margin: 0 0 var(--space-3);
+}

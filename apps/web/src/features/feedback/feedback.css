@@ -1,0 +1,173 @@
+.feedback__note {
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-weight-bold);
+}
+
+.feedback__kinds {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.feedback__kind,
+.feedback__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  font-weight: var(--font-weight-bold);
+}
+
+.feedback__kind {
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 0 var(--space-4);
+}
+
+.feedback__kind:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.feedback__kind input,
+.feedback__toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+}
+
+/* F18b: the problem code, sent on its own by default, with a way to remove it. */
+.feedback__problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.feedback__problem p {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.feedback__text {
+  min-height: 120px;
+  resize: vertical;
+  font: inherit;
+}
+
+.feedback__count {
+  text-align: right;
+  margin: 0;
+}
+
+.feedback__device {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-6);
+}
+
+.feedback-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.feedback-list__item {
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.feedback-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* ---------- Bug button (L7): a corner button above the bottom nav, never over content ---------- */
+.bug-button {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--tap-target) + var(--space-1));
+  height: calc(var(--tap-target) + var(--space-1));
+  /* An icon-only button: its edge reaches 3:1 on every page (J17x part 2, WCAG 1.4.11). */
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+.bug-button:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.bug-button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Phones in the student app: sit just above the bottom navigation. */
+.app-shell .bug-button {
+  bottom: calc(72px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .app-shell .bug-button {
+    bottom: var(--space-4);
+  }
+}
+
+.feedback__thanks {
+  margin: 0;
+  /* J17z: the look's own text colour, which reads on every page, light and dark (green failed on
+     dark pages, and on Pop Burst's purple). */
+  color: var(--color-text);
+  font-weight: var(--font-weight-extrabold);
+}
+
+.feedback__confirm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.feedback-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The chosen view is filled with the shared selected colours, so it stands out from the page in
+   every look, dark too (the dark main colours are too dim on a dark page; W31, decision 0012). */
+.feedback-filter .btn[aria-pressed='true'] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+/* Workstream O: a reply from RevisionDen support under the sender's message. */
+.feedback__reply {
+  border-left: 3px solid var(--color-primary);
+  padding-left: var(--space-3);
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,265 @@
+@import '@fontsource/nunito/700.css';
+@import '@fontsource/nunito/800.css';
+@import '@fontsource/nunito/900.css';
+@import './tokens.css';
+@import './arena.css';
+@import './motion.css';
+@import './themes.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  /* J15s: the effect style's page wash (soft gradients) over the page colour. */
+  background: var(--page-wash, none), var(--color-background);
+  background-attachment: fixed;
+}
+
+/* The style's page texture (notebook lines, halftone, scanlines, stars) is part of the background
+   pattern, so "Background pattern: Off" removes it (Codex review of train #337). */
+:root[data-pattern='on'] body {
+  background: var(--page-texture, none), var(--page-wash, none), var(--color-background);
+  background-attachment: fixed;
+}
+
+/* High contrast and forced colours: a plain page, no wash or texture. */
+@media (prefers-contrast: more), (forced-colors: active) {
+  body,
+  :root[data-pattern='on'] body {
+    background: var(--color-background);
+  }
+}
+
+/* Reading comfort wins over every look (Codex review of train #337). The tint is the page, so the
+   look's wash and texture step aside; values mirror features/reading/reading.css and the dark
+   tints in themes.css (a test keeps them in step). Doubled :root outranks the look blocks. */
+:root:root[data-reading-tint][data-effect-style] {
+  --page-wash: none;
+  --page-texture: none;
+}
+
+:root:root[data-reading-tint='cream'][data-effect-style] {
+  --color-background: #f8f0d8;
+  --color-surface: #fdf8ea;
+}
+
+:root:root[data-reading-tint='blue'][data-effect-style] {
+  --color-background: #dfeaf6;
+  --color-surface: #eef4fb;
+}
+
+:root:root[data-reading-tint='cream'][data-effect-style][data-theme='dark'] {
+  --color-background: #1d1912;
+  --color-surface: #29241a;
+}
+
+:root:root[data-reading-tint='blue'][data-effect-style][data-theme='dark'] {
+  --color-background: #111a26;
+  --color-surface: #1a2535;
+}
+
+/* The dyslexia-friendly font wins over every heading font and every style's own fonts. */
+:root:root[data-reading-font='dyslexic'][data-effect-style] {
+  --font-heading: var(--font-family);
+}
+
+:root[data-reading-font='dyslexic'] body * {
+  font-family: var(--font-family) !important;
+}
+
+/*
+ * J18 (W29, program tracing): code keeps its monospace font under the dyslexia-friendly font,
+ * because its indentation and columns carry meaning.
+ */
+:root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp),
+:root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp) * {
+  font-family: var(--font-mono) !important;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--font-weight-black);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+}
+
+/* Page and card headings take the effect style's heading font (J15s); body text stays Nunito. */
+h1,
+h2 {
+  font-family: var(--font-heading, var(--font-family));
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+/*
+ * J17x part 3 (W21 sweep, WCAG 1.4.11): a typing box with no class of its own (the parent daily
+ * limit and reminder times) kept the browser's thin grey edge, 2.41:1 in Pop Burst dark. Every
+ * such box gets the control edge; :where() keeps this at zero specificity so a page's own rule wins.
+ */
+:where(
+  input[type='text'],
+  input[type='number'],
+  input[type='date'],
+  input[type='time'],
+  input[type='email'],
+  input[type='password'],
+  input[type='search'],
+  input[type='tel'],
+  input[type='url'],
+  input:not([type]),
+  textarea
+) {
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+/*
+ * J17x part 2 (W21 painted sweep, WCAG 1.4.11): checkboxes and radio buttons are drawn by the app,
+ * not the browser, so their edge reaches 3:1 on every look's page and card (the browser's thin grey
+ * ring measured 1.2 to 3:1). Checked: the selected colour with an on-selected tick or dot. A radio or
+ * checkbox hidden inside a styled control (an answer button, a chip) is unaffected.
+ */
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--color-control-edge);
+  border-radius: 6px;
+  background: var(--color-surface);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* A round edge needs a little more weight to read as clearly as a square one at 1x. */
+input[type='radio'] {
+  border-width: 3px;
+  border-radius: 50%;
+}
+
+input[type='checkbox']::before,
+input[type='radio']::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--color-on-selected);
+  transform: scale(0);
+}
+
+input[type='checkbox']::before {
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+input[type='radio']::before {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+}
+
+input[type='checkbox']:checked::before,
+input[type='radio']:checked::before {
+  transform: scale(1);
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: default;
+}
+
+/* Windows High Contrast and similar: the system draws its own. */
+@media (forced-colors: active) {
+  input[type='checkbox'],
+  input[type='radio'] {
+    appearance: auto;
+  }
+}
+
+/* Every select keeps an edge that shows where it is (WCAG 1.4.11), light and dark. */
+select {
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-sm);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.secondary-text {
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

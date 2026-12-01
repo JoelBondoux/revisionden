@@ -25,9 +25,12 @@ feature/<workstream>-<short-name>  ──PR──▶  dev  ──PR──▶  st
 | ----------- | ------------------------- | ----------------------------- | --------------------- |
 | Development | `dev.revisionden.com`     | `api-dev.revisionden.com`     | Neon branch `dev`     |
 | Staging     | `staging.revisionden.com` | `api-staging.revisionden.com` | Neon branch `staging` |
-| Production  | `revisionden.com`         | `api.revisionden.com`         | Neon `main`           |
+| Production  | `app.revisionden.com`     | `api.revisionden.com`         | Neon `main`           |
 
-Deploys run from GitHub Actions on merge to each branch once the deploy workstream is done.
+Deploys run from GitHub Actions (`.github/workflows/deploy-*.yml`): a push to `dev` deploys
+development, a push to `staging` deploys staging, and production deploys once the release
+workflow has bumped the version on `main`. Each deploy migrates that environment's database
+first. Set-up and secrets: `docs/ENVIRONMENTS.md`.
 
 ## Versions
 
@@ -38,4 +41,17 @@ Deploys run from GitHub Actions on merge to each branch once the deploy workstre
   - put `[major]` for the public launch.
 - The workflow also tags the release (`v00.01.001`), dates the changelog section and merges the
   release commit back into `staging` and `dev`.
-- Every PR adds a line under **Unreleased** in `CHANGELOG.md`.
+- Every PR updates its own row in `docs/WORKSTREAMS.md`, and only that row. The page has exactly one
+  row per workstream id: CI runs `pnpm workstreams:check`, which fails on a duplicate id
+  (formatting is `pnpm format:check`). After merging `dev` or building a train, run
+  `pnpm workstreams:dedupe` (keeps the newest version of each row, by `git blame`, where the id
+  first appears) and then `pnpm format`. Git no longer union-merges this page (G14), so two edits to
+  the same row show up as a conflict instead of a silent duplicate.
+- Every PR adds a changelog fragment, `changes/unreleased/<your-branch>.md` (format in
+  `changes/README.md`), instead of editing `CHANGELOG.md`: separate files never conflict. The
+  **Changelog fragment** check (`.github/workflows/changelog.yml`) fails a PR into `dev` without
+  one (only a newly added fragment counts), unless it is labelled `no-changelog`, is a merge train
+  (head branch `train/...`) or only touches tests or CI. The release workflow runs
+  `pnpm changelog:assemble` on `main`, which folds the fragments under **Unreleased** and deletes
+  them, before it dates that section. Deploys fold them into the build's copy (not committed) so
+  the About page shows unreleased What's new lines on dev and staging.

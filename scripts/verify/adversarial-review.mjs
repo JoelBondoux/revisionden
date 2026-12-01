@@ -1,0 +1,442 @@
+// Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
+// second correct option, content outside the specification or claims the sources do not support.
+// Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
+import { stamp, TWO_RUN_PASS } from './record.mjs';
+
+export const PROBLEM_KINDS = [
+  'factual_error',
+  'wrong_answer',
+  'ambiguity',
+  'second_correct_option',
+  'outside_specification',
+  'unsupported_claim',
+  'wording',
+  'computation',
+];
+
+// Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from these structured fields, not
+// the reviewer's free text. A claim is backed only if its pointer resolves on the item.
+export const BACKING = ['nothing', 'declared_fact', 'definition', 'engine_record', 'quoted_source'];
+
+export const REVIEW_SCHEMA = {
+  type: 'object',
+  properties: {
+    problems: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          kind: { type: 'string', enum: PROBLEM_KINDS },
+          part: {
+            type: 'string',
+            description: 'question, answer, option N, explanation, hint ...',
+          },
+          description: { type: 'string' },
+          backed_by: {
+            type: 'string',
+            enum: BACKING,
+            description:
+              'What in this item backs the claim the problem is about: a declared fact, a declared definition, the engine record, a quoted source, or nothing.',
+          },
+          rule: {
+            type: 'string',
+            description:
+              'For computation: the rule, definition or convention the step uses (a formula, what a notation means); empty if it only computes with the numbers. Empty for other kinds.',
+          },
+          backed_ref: {
+            type: 'integer',
+            description:
+              'For declared_fact, the number of the declared fact; for quoted_source, the number of the official source. 0 otherwise.',
+          },
+        },
+        required: ['kind', 'part', 'description', 'backed_by', 'backed_ref', 'rule'],
+        additionalProperties: false,
+      },
+    },
+    confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+    facts_relied_on: {
+      type: 'array',
+      items: { type: 'integer' },
+      description: 'Numbers of the declared standard facts the review relied on (empty if none).',
+    },
+  },
+  required: ['problems', 'confidence', 'facts_relied_on'],
+  additionalProperties: false,
+};
+
+const SYSTEM = [
+  'You are an exacting examiner reviewing a GCSE or A-Level revision item before students see it.',
+  'Your job is to find problems, not to approve. Check every part against the quoted official sources.',
+  'Report each problem with one of these kinds:',
+  '- factual_error: a statement that is wrong;',
+  '- wrong_answer: the marked answer is not correct;',
+  '- ambiguity: a student could reasonably read the question another way;',
+  '- second_correct_option: another option or answer is also correct;',
+  '- outside_specification: the content goes beyond the cited specification;',
+  '- unsupported_claim: a claim that the quoted sources do not back up;',
+  '- wording: unclear, misleading or unsuitable wording for the age group;',
+  "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule. Leave rule empty for every other kind.",
+  "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
+  'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
+].join('\n');
+
+const PARTS = [
+  'type',
+  'prompt',
+  'code',
+  'code_language',
+  'front',
+  'back',
+  'options',
+  'answer',
+  'marks',
+  'mark_scheme',
+  'hint',
+  'explanation',
+  'steps',
+];
+
+/** The sentences of a decision-0008 item's grounded-writing note that name its definition, or null. */
+function definitionOf(item) {
+  const notes = item.verification?.checks?.find((c) => c.name === 'grounded-writing')?.notes ?? '';
+  // Note formats vary ("Decision 0008: … (definition), which …", "… (decision 0008): …"), so
+  // pass every sentence that names the decision (Codex on #433).
+  const sentences = notes.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((t) => /\b0008\b/.test(t));
+  return sentences.length ? sentences.join(' ') : null;
+}
+
+/** The prompt for the reviewer: the whole item including its answer, plus the cited quotes. */
+/**
+ * The facts an item may rely on, numbered as the reviewer sees them: the item's own declared
+ * facts, then each standard result in its relies_on that exists and is verified (lead ruling
+ * 2026-12-01, format agreed with S4 on #570). Unverified, missing or unlisted results are left
+ * out, so a claim leaning on them stays unbacked.
+ */
+export function declaredFacts(item, standardResults = new Map()) {
+  const own = (Array.isArray(item.facts) ? item.facts : []).map((f) => ({
+    statement: f.statement,
+  }));
+  const results = (Array.isArray(item.relies_on) ? item.relies_on : [])
+    .map((id) => standardResults.get(id))
+    .filter((r) => r && r.verification?.status === 'verified')
+    .map((r) => ({ statement: r.statement, resultId: r.id, route: r.route }));
+  return [...own, ...results];
+}
+
+export function reviewPrompt(item, { standardResults } = {}) {
+  const shown = Object.fromEntries(
+    PARTS.filter((k) => item[k] !== undefined).map((k) => [k, item[k]]),
+  );
+  // Option numbers count from 0 (answer.option, distractor:N). Say so and show the correct
+  // option's text: a reviewer reading them as 1-based fails correct items as wrong answers.
+  const choices = Array.isArray(item.options) && typeof item.answer?.option === 'number';
+  if (choices) {
+    shown.answer = {
+      ...item.answer,
+      correct_option_text: item.options[item.answer.option],
+    };
+  }
+  const numbering = choices
+    ? [
+        '',
+        'Options are numbered from 0: "option": 0 is the first option. In the sources,',
+        '"distractor:N" means wrong option N, also counted from 0.',
+      ]
+    : [];
+  // The answer normaliser (#133) marks typed answers fairly, so the reviewer must not ask for
+  // forms it already accepts (packages/core/src/answer-normalise.ts).
+  const typed = Array.isArray(item.answer?.accepted)
+    ? [
+        '',
+        'Typed answers are normalised before marking. For maths answers, spaces and case are ignored; ×, ·, * (and x between two numbers) are one multiply sign, left out where it is not needed; −, – and — are a minus; ÷ is /; superscripts are ^; ≤ and ≥ are <= and >=; √ and sqrt are the same. For word answers, case and extra spaces are ignored. So do not report missing versions that differ only in these ways.',
+      ]
+    : [];
+  // What the maths engine really checked (mathsChecks in scripts/content/validate.mjs): a numeric
+  // answer against verify.expression; a worked answer, and its model solution steps when it has
+  // them. Never the explanation or the hint, so the reviewer must not be told they were checked.
+  // A CS template item (S5) is checked by the CS engine: it wrote the answer and the template's
+  // recheck recomputed it by a second method. Only a passing check says so (agreed with S4).
+  const csCheck = (item.verification?.checks ?? []).find(
+    (c) => c.name === 'maths-engine' && c.tool === 'revisionden-cs-engine' && c.result === 'pass',
+  );
+  const csChecked = Boolean(csCheck);
+  const checked = csChecked
+    ? 'the answer'
+    : item.type === 'numeric'
+      ? 'the answer'
+      : item.type === 'worked_maths'
+        ? Array.isArray(item.steps) && item.steps.length > 0
+          ? 'the answer and the model solution steps'
+          : 'the answer'
+        : null;
+  // Lead ruling 2026-12-01: say exactly what the recheck established for this item, from the
+  // check's own record (each template writes it; services/maths tests tie it to the check).
+  const engine = csChecked
+    ? `The CS engine checked this item. Its record of what its recheck established: "${csCheck.notes ?? 'the answer was computed and a second method agreed.'}" It checked nothing else.`
+    : checked
+      ? `The maths engine has checked ${checked}, and nothing else.`
+      : 'The maths engine has not checked this item.';
+  // A CS item always says what its engine checked, so a correct computed answer is not reported
+  // as unsupported (blind failures still go to individual review, lead ruling 2026-11-27).
+  const engineNote = csChecked ? ['', engine] : [];
+  // A hint nudges the method: what the engine checked backs it, not necessarily the specification
+  // text. A new fact in it still needs a source (rule 7).
+  const hint =
+    typeof item.hint === 'string' && item.hint.trim() !== ''
+      ? [
+          '',
+          `The hint is a method nudge, not a statement of the specification. ${engine} Judge the hint against ${checked ?? 'the quoted sources'}${checked ? ' and the quoted sources' : ''}. Report a problem only if the hint reveals the answer (wording), is not consistent with ${checked ?? 'the item'} (factual_error), is not mathematically correct and suitable for the age group (factual_error or wording), or makes a new factual claim that ${checked ? 'the checked work does not show' : 'the quoted sources do not support'}; a new factual claim needs a quoted source like any other (unsupported_claim), even if the explanation repeats it. Do not report a hint as outside_specification or unsupported_claim only because its method is not described in the quoted sources.`,
+        ]
+      : [];
+  // The explanation is never engine-checked: the reviewer checks it independently (Codex on #262).
+  const explanation =
+    typeof item.explanation === 'string' && item.explanation.trim() !== ''
+      ? [
+          '',
+          'The explanation has not been checked by the maths engine. Check it yourself, step by step, as independently as the rest of the item: any factual claim in it needs a quoted source (unsupported_claim), and any step that gives a wrong value is a factual_error.',
+        ]
+      : [];
+  // any_order (#133): marking accepts reordered answers, so the reviewer must not ask for them.
+  const order =
+    item.answer?.any_order === true
+      ? [
+          '',
+          'The answer has "any_order": true. Marking accepts products and sums in any order, a ' +
+            'list of values in any order and an equation either way round, so do not report ' +
+            'missing reordered versions of the accepted answers. Coordinates and inequalities ' +
+            'are never reordered.',
+        ]
+      : [];
+  // Declared standard facts (decision 0009) and decision-0008 definitions (lead's ruling for S4):
+  // a matching claim is checked elsewhere (step 4b, or a person), so it is not "unsupported", but
+  // a false or misapplied one is still an error, and anything neither cited nor declared still
+  // needs a source.
+  const allFacts = declaredFacts(item, standardResults);
+  const ownCount = allFacts.filter((f) => !f.resultId).length;
+  const definition = item.needs_human_approval ? definitionOf(item) : null;
+  const factLine = (f, i) =>
+    f.resultId
+      ? `${i + 1}. ${f.statement} (standard result ${f.resultId}; route: ${f.route})`
+      : `${i + 1}. ${f.statement}`;
+  const declared =
+    allFacts.length || definition
+      ? [
+          '',
+          ...(ownCount
+            ? [
+                'Declared standard facts (each is checked separately at step 4b, the fact check):',
+                ...allFacts.slice(0, ownCount).map(factLine),
+              ]
+            : []),
+          ...(allFacts.length > ownCount
+            ? [
+                `Shared standard results this item relies on (each verified once for every item that uses it), numbered as declared facts${ownCount ? ' after the ones above' : ''}:`,
+                ...allFacts.map(factLine).slice(ownCount),
+              ]
+            : []),
+          ...(definition
+            ? [
+                `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
+              ]
+            : []),
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item. A declared fact or standard result backs only the claim it states: one that does not itself state the claim does not back it. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
+        ]
+      : [];
+  // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
+  // no quoted text by policy. It places the question in the specification; it is no reason to
+  // fail the item, but it never backs a factual claim.
+  const located = item.citations.some((c) => c.source_type === 'location');
+  const location = located
+    ? [
+        '',
+        'Some sources are cited by location only, by policy: the publisher does not allow its text to be quoted, so no quoted text is shown. Such a source shows where the topic sits in the specification. Its missing text is not grounds for outside_specification or unsupported_claim. It never supports a factual claim: only quoted sources, declared facts and definitions, and what the engine checked do.',
+      ]
+    : [];
+  const sources = item.citations.map(
+    (c, i) =>
+      `${i + 1}. ${c.publisher}, ${c.title} (${c.document_ref}), ${c.location}; supports ${c.supports.join(', ')}:\n` +
+      (c.source_type === 'location'
+        ? '   (cited by location only, by policy; no quoted text)'
+        : `   "${c.quote ?? '(no quote yet)'}"`),
+  );
+  return {
+    system: SYSTEM,
+    prompt: [
+      `Item:\n${JSON.stringify(shown, null, 2)}`,
+      ...numbering,
+      ...typed,
+      ...engineNote,
+      ...hint,
+      ...explanation,
+      ...order,
+      ...declared,
+      ...location,
+      '',
+      'Official sources:',
+      ...sources,
+    ].join('\n'),
+  };
+}
+
+/** Audit notes for the declared facts the reviewer relied on ("relied on declared fact 1 (...)"). */
+function relied(item, numbers, standardResults) {
+  const facts = declaredFacts(item, standardResults);
+  return numbers
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= facts.length)
+    .map((n) => {
+      const f = facts[n - 1];
+      return f.resultId
+        ? `relied on standard result ${f.resultId} (declared fact ${n})`
+        : `relied on declared fact ${n} (${f.statement})`;
+    });
+}
+
+/**
+ * What a problem's backed_by points at on this item, as an audit label ("declared_fact 2"), or
+ * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
+ * citation by location only never backs a claim.
+ */
+export function backing(item, problem, { standardResults } = {}) {
+  const ref = problem.backed_ref;
+  const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
+  switch (problem.backed_by) {
+    case 'declared_fact': {
+      const facts = declaredFacts(item, standardResults);
+      if (!inRange(facts)) return null;
+      const f = facts[ref - 1];
+      return f.resultId
+        ? `declared_fact ${ref} (standard result ${f.resultId})`
+        : `declared_fact ${ref}`;
+    }
+    case 'definition':
+      return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
+    case 'engine_record':
+      return (item.verification?.checks ?? []).some(
+        (c) => c.name === 'maths-engine' && c.result === 'pass',
+      )
+        ? 'engine_record'
+        : null;
+    case 'quoted_source': {
+      const citations = item.citations ?? [];
+      if (!inRange(citations)) return null;
+      const c = citations[ref - 1];
+      const quote = typeof c.quote === 'string' ? c.quote.trim() : '';
+      return c.source_type !== 'location' && quote !== '' ? `quoted_source ${ref}` : null;
+    }
+    default:
+      return null;
+  }
+}
+
+/** Runs the adversarial review for one item: { id, result, problems, check }. */
+export async function runAdversarialReview(
+  item,
+  provider,
+  { now = () => new Date(), standardResults } = {},
+) {
+  const {
+    output,
+    modelVersion,
+    responseId = null,
+  } = await provider.complete({
+    ...reviewPrompt(item, { standardResults }),
+    schema: REVIEW_SCHEMA,
+    schemaName: 'adversarial_review',
+  });
+  const { problems: listed, confidence, facts_relied_on: reliedOn = [] } = output;
+  // An unsupported_claim is not counted only when its backed_by points at something this item
+  // really has (lead ruling 2026-12-01, #532); a missing or unresolved pointer counts as unbacked.
+  // Lead ruling 2026-12-01 (#532): a computation that names no rule, definition or convention is
+  // not a sourced fact; one that names a rule needs a backing like an unsupported_claim. A missing
+  // rule field counts as naming one, so the model cannot skip it.
+  const pureComputation = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() === '';
+  const needsSource = (p) =>
+    p.kind === 'unsupported_claim' || (p.kind === 'computation' && !pureComputation(p));
+  const backed = (p) => needsSource(p) && backing(item, p, { standardResults }) !== null;
+  const exempt = (p) => pureComputation(p) || backed(p);
+  const problems = listed.filter((p) => !exempt(p));
+  const notCounted = listed
+    .filter(exempt)
+    .map((p) =>
+      pureComputation(p)
+        ? `not counted: ${p.kind} (${p.part}): ${p.description}`
+        : `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p, { standardResults })}: ${p.description}`,
+    );
+  // A review with no counted problems passes whatever its stated confidence (lead ruling
+  // 2026-12-01); the confidence is recorded for the person who approves the item.
+  const result = problems.length === 0 ? 'pass' : 'fail';
+  const uses = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() !== ''
+      ? ` (uses ${p.rule.trim()})`
+      : '';
+  const claimed = (p) =>
+    needsSource(p) && p.backed_by && p.backed_by !== 'nothing'
+      ? ` (claimed backing ${p.backed_by}${p.backed_ref ? ` ${p.backed_ref}` : ''} does not resolve)`
+      : '';
+  const found = problems.length
+    ? problems
+        .map((p) => `${p.kind} (${p.part}): ${p.description}${uses(p)}${claimed(p)}`)
+        .join('; ')
+    : 'no problems found';
+  return {
+    id: item.id,
+    result,
+    problems,
+    responseId,
+    check: {
+      name: 'adversarial-review',
+      result,
+      tool: `${provider.provider}:${provider.model}`,
+      tool_version: modelVersion,
+      at: stamp(now()),
+      notes: [
+        found,
+        ...notCounted,
+        ...relied(item, reliedOn, standardResults),
+        ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
+      ].join('; '),
+    },
+  };
+}
+
+/**
+ * The review as the pipeline records it (lead ruling 2026-12-01, variance study): two separate
+ * runs, which pass only if both pass. If they disagree the review fails as "reviewer unstable —
+ * individual review". Both runs' notes are kept, each with the provider's response id, so a
+ * later reader can see they were separate draws. One run alone is never a review pass.
+ */
+export async function runReviewTwice(
+  item,
+  provider,
+  { now = () => new Date(), standardResults } = {},
+) {
+  const runs = [];
+  for (let i = 0; i < 2; i += 1)
+    runs.push(await runAdversarialReview(item, provider, { now, standardResults }));
+  const passed = runs.filter((r) => r.result === 'pass').length;
+  const result = passed === runs.length ? 'pass' : 'fail';
+  const head =
+    passed === runs.length
+      ? TWO_RUN_PASS
+      : passed === 0
+        ? `${runs.length} of ${runs.length} runs failed.`
+        : `reviewer unstable — individual review: ${passed} of ${runs.length} runs passed.`;
+  const each = runs.map(
+    (r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.check.notes}`,
+  );
+  const versions = [...new Set(runs.map((r) => r.check.tool_version))];
+  return {
+    id: item.id,
+    result,
+    problems: runs.flatMap((r) => r.problems),
+    runs,
+    check: {
+      ...runs[runs.length - 1].check,
+      result,
+      tool_version: versions.join(' / '),
+      notes: [head, ...each].join(' | '),
+    },
+  };
+}

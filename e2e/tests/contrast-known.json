@@ -1,0 +1,18 @@
+{
+  "decision": "0012",
+  "tracking": "project_memory/operations/contradictions.md: Contrast sweep known failures (decision 0012)",
+  "notes": {
+    "too few letter pixels to check": "Text the sweep could not find enough letter pixels in to measure. Decision 0012 counts that as a failure, not a skip: almost always the letters sit too close to what is behind them (faint text, or text over page art). Only zero size, off-screen, clipped, hidden or aria-hidden decorative text is left out, and decorative emoji are not text. J to confirm each when fixing the look.",
+    "no visible focus ring": "Focusing the control changed nothing visible around it or its label (WCAG 2.4.7).",
+    "focus ring (N)": "The ring is visible but contrasts N:1 with what is behind it; 3:1 is needed (WCAG 1.4.11)."
+  },
+  "tier1": {},
+  "tier2": {
+    "comic-pop+colourblind|light|/feedback|text|\". Please include only the pers\" has too few letter pixels to check": "text|\". Please include only the pers\" has too few letter pixels to check @ 0",
+    "comic-pop+colourblind|light|/legal/:name|text|\".\" has too few letter pixels to check": "text|\".\" has too few letter pixels to check @ 11478",
+    "comic-pop+colourblind|light|/unlock|text|\".\" has too few letter pixels to check": "text|\".\" has too few letter pixels to check @ 0",
+    "comic-pop|light|/feedback|text|\". Please include only the pers\" has too few letter pixels to check": "text|\". Please include only the pers\" has too few letter pixels to check @ 0",
+    "comic-pop|light|/legal/:name|text|\".\" has too few letter pixels to check": "text|\".\" has too few letter pixels to check @ 11478",
+    "comic-pop|light|/unlock|text|\".\" has too few letter pixels to check": "text|\".\" has too few letter pixels to check @ 0"
+  }
+}

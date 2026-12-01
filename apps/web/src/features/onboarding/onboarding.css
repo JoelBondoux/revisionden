@@ -1,0 +1,174 @@
+.field {
+  display: grid;
+  gap: var(--space-2);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.field__label,
+.choice-group__label {
+  font-weight: var(--font-weight-black);
+}
+
+.field__input {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.field__input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.field__error {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+}
+
+.choice-group {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-extrabold);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.onboarding-avatar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.subject-choice {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.onboarding-child {
+  cursor: default;
+  flex-wrap: wrap;
+}
+
+.link-step__code {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.finish-child {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.link-code {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.12em;
+  margin: 0;
+}
+
+.link-share {
+  border-top: 2px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+
+.linked-devices__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.linked-devices__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.continue-summary {
+  border: 2px solid var(--color-warning);
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.continue-summary ul {
+  margin: 0;
+  padding-left: var(--space-4);
+}
+
+.my-subjects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* E5: a subject with no questions ready yet. */
+.coming-soon-badge {
+  display: inline-block;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+/* E5c: the Subjects page's exam board and tier rows, each with a visible heading. */
+.choice-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.choice-fieldset__legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-weight: var(--font-weight-black);
+}

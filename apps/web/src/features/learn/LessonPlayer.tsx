@@ -1,0 +1,508 @@
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useOnScreenContent } from '../feedback/details';
+import { LessonAvatar } from '../juice/pip/LessonAvatar';
+import { LessonPip } from '../juice/pip/LessonPip';
+import { useMyAvatar } from '../me/MyAvatarContext';
+import { reactToAnswer } from '../juice/pip/reactions';
+import { Link } from 'react-router-dom';
+import {
+  endOnSuccess,
+  planAfterMiss,
+  type LearnAttemptResponse,
+  type LearnItem,
+  type LessonEntry,
+  type Progress,
+} from '@revisionden/core';
+import { Button, ButtonLink } from '../../components/Button';
+import { Card } from '../../components/Card';
+import { CloseIcon } from '../../components/icons';
+import { MathText } from '../../components/MathText';
+import { ReadAloudButton, itemSpeechText } from '../read-aloud';
+import { useServedOptionOrder } from './shuffle';
+import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
+import {
+  ArenaProgress,
+  ComboBadge,
+  FloatUp,
+  RollingNumber,
+  Shake,
+  comboStep,
+  nextCombo,
+  pipLine,
+  useCelebrate,
+} from '../juice';
+import { markSound, useSound } from '../sound';
+import { useLearnApi } from './learnApi';
+import { answerReaction, type AnswerReactionEvent } from './reaction';
+import { HelpPanel } from './HelpPanel';
+import { NewRewards } from './NewRewards';
+import {
+  DailyGoal,
+  DraftNote,
+  ItemInput,
+  toAnswer,
+  type Answer,
+  type Draft,
+  type OptionMark,
+} from './parts';
+import { SetComplete } from './SetComplete';
+import { typedRow, UnreadableLineNote } from './unreadable';
+
+/** What read aloud says for the feedback box: the verdict, the answer and the explanation. */
+function feedbackSpeech(result: LearnAttemptResponse): string {
+  const feedback = result.feedback;
+  const parts = [
+    result.correct ? (result.helped ? 'Correct, with help.' : 'Correct!') : 'Not quite.',
+  ];
+  if (!result.correct && feedback) parts.push(`Answer: ${feedback.correctAnswer}.`);
+  if (feedback?.explanation) parts.push(feedback.explanation);
+  return parts.join(' ');
+}
+
+type MissOutcome = 'retry' | 'stepDown' | 'none';
+
+function Feedback({
+  result,
+  item,
+  miss,
+  comeback,
+}: {
+  result: LearnAttemptResponse;
+  item: LearnItem;
+  miss: MissOutcome | null;
+  comeback: boolean;
+}) {
+  const feedback = result.feedback;
+  const wrongLine = feedback?.firstWrongLine;
+  return (
+    <div
+      className={`feedback feedback--${result.correct ? 'correct' : 'wrong'}`}
+      role="status"
+      aria-label="Answer feedback"
+    >
+      <div className="read-aloud-row">
+        <p className="feedback__title">
+          {result.correct ? (result.helped ? 'Correct, with help' : 'Correct!') : 'Not quite'}
+        </p>
+        <ReadAloudButton text={feedbackSpeech(result)} label="Read the feedback aloud" />
+      </div>
+      {result.correct ? (
+        <p>
+          +{result.xpEarned} XP
+          {result.comboBonusXp ? ` (Includes +${result.comboBonusXp} XP combo bonus)` : ''}
+        </p>
+      ) : (
+        feedback && (
+          <p>
+            Answer: <MathText text={feedback.correctAnswer} subject={item.topicId} />
+          </p>
+        )
+      )}
+      {!result.correct && typeof wrongLine === 'number' && (
+        <p>Line {wrongLine + 1} is where it first goes wrong.</p>
+      )}
+      {feedback?.explanation && (
+        <p>
+          <MathText text={feedback.explanation} subject={item.topicId} />
+        </p>
+      )}
+      {result.correct && result.helped && (
+        <p>Half XP after help. It&apos;ll come back to practise, so it sticks.</p>
+      )}
+      {result.flashcardAdded && <p>Added to your flashcards for another go later.</p>}
+      {comeback && <p className="feedback__comeback">Comeback! You got it this time.</p>}
+      {miss === 'retry' && <p>No worries: we&apos;ll have another go at this in a moment.</p>}
+      {miss === 'stepDown' && (
+        <p>This one&apos;s tricky today, so we&apos;ll come back to it another day.</p>
+      )}
+      {!result.correct && (
+        <LearnMore
+          links={learnMoreLinks(learnLinksByTopic, {
+            topicId: item.topicId,
+            learningPoint: item.learningPoint,
+            itemId: item.contentId,
+          })}
+        />
+      )}
+      {result.shaky && (
+        <p>
+          Nice one. That took a little while, so it&apos;ll come back another day to make it stick.
+        </p>
+      )}
+    </div>
+  );
+}
+
+interface LessonPlayerProps {
+  title: string;
+  items: LearnItem[];
+  draftContent: boolean;
+  intro?: string;
+  doneHref?: string;
+  /** Called after the last item instead of showing the set complete screen (recall checks). */
+  onFinish?: () => void;
+  /** Extra controls under the intro, such as a Skip button. */
+  aside?: ReactNode;
+  /** UX-3: a way on when there are no questions (a topic that's ready), shown before Back. */
+  emptyAction?: ReactNode;
+  /** Recall check answers (Q4): sent as recall, so a wrong one never resets the combo. */
+  recall?: boolean;
+  /**
+   * Lesson reactions (F13, for J14): called once per marked answer, so Pip and the avatar can
+   * react. F decides when; J decides how (docs/PRODUCT_RULES.md "Lesson reactions").
+   */
+  onAnswerReaction?: (event: AnswerReactionEvent) => void;
+}
+
+/** Why a question is showing, for questions that came back (learning from mistakes, F5). */
+function comeBackNote(entry: LessonEntry<LearnItem>): string | null {
+  if (entry.reason === 'similar') return "Here's another one like it. You've got this.";
+  if (entry.reason === 'again') return "Another go at this one: you've got this.";
+  if (entry.reason === 'easier') return "Let's try an easier one on this.";
+  if (entry.reason === 'confidence') return 'A quick one you know.';
+  if (entry.item.warmUp) return 'Warm-up: this one came up last time.';
+  return null;
+}
+
+/** Questions that can come back after a wrong answer (not self-rated cards or long answers). */
+const canRetry = (item: LearnItem) => item.type !== 'flashcard' && item.type !== 'extended_answer';
+const isRetryEntry = (entry: LessonEntry<LearnItem>) =>
+  entry.reason === 'similar' || entry.reason === 'again';
+/** The learning point an item tests: its tag, or its topic (see learningPointOf in core). */
+const pointOf = (item: LearnItem) => item.learningPoint ?? item.topicId;
+
+/** The option a marked multiple choice answer should show as right, if we can tell. */
+function rightOption(item: LearnItem, result: LearnAttemptResponse, chosen: Draft): number | null {
+  if (item.type !== 'multiple_choice') return null;
+  if (result.correct) return typeof chosen === 'number' ? chosen : null;
+  const index = result.feedback ? item.options.indexOf(result.feedback.correctAnswer) : -1;
+  return index >= 0 ? index : null;
+}
+
+/** The celebration on a right answer: particles burst from it. "+XP" pops just above the
+ * feedback instead, so nothing crosses the question (J10g). */
+function RightAnswerEffects({ combo }: { combo: number }) {
+  const anchor = useRef<HTMLSpanElement>(null);
+  const { celebrate } = useCelebrate();
+  // J17: the active style's particles, growing with the combo. Fired once, as it appears.
+  useEffect(() => void celebrate('correct', anchor.current?.parentElement, { combo }), []);
+  return <span ref={anchor} className="fx-anchor" aria-hidden="true" />;
+}
+
+/**
+ * Runs a lesson in Learn mode on the dark arena (docs/GAME_FEEL.md): every answer is marked
+ * straight away (feedback level 1) with a burst, shake, combo and Pip's line.
+ */
+export function LessonPlayer({
+  title,
+  items,
+  draftContent,
+  intro,
+  doneHref = '/learn',
+  onFinish,
+  aside,
+  emptyAction,
+  recall = false,
+  // J14: Pip in the lesson header reacts to every marked answer unless a page passes its own.
+  onAnswerReaction = reactToAnswer,
+}: LessonPlayerProps) {
+  const api = useLearnApi();
+  const { play } = useSound();
+  const myAvatar = useMyAvatar();
+  const [queue, setQueue] = useState<LessonEntry<LearnItem>[]>(() =>
+    items.map((item) => ({ item })),
+  );
+  const [miss, setMiss] = useState<MissOutcome | null>(null);
+  const [comeback, setComeback] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [draft, setDraft] = useState<Draft>(null);
+  /** "Help me understand" was opened for this question (F10). */
+  const [helped, setHelped] = useState(false);
+  const [result, setResult] = useState<LearnAttemptResponse | null>(null);
+  /** It couldn't be marked now (F12: typed working with no maths engine), so it is skipped. */
+  const [skipped, setSkipped] = useState(false);
+  /** The lesson reaction for the answer just marked (F13), sent once its feedback is shown. */
+  const [reaction, setReaction] = useState<AnswerReactionEvent | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [error, setError] = useState(false);
+  /** A line of typed working the engine could not read (F27): retype it, nothing recorded. */
+  const [unreadableLine, setUnreadableLine] = useState<number | null>(null);
+  const [progress, setProgress] = useState<Progress | null>(null);
+  const [totals, setTotals] = useState({ correct: 0, marked: 0, xp: 0 });
+  const [combo, setCombo] = useState(0);
+  const [bestCombo, setBestCombo] = useState(0);
+  const [done, setDone] = useState(false);
+  const shownAt = useRef(Date.now());
+  const xpRef = useRef<HTMLSpanElement>(null);
+  const { celebrate } = useCelebrate();
+
+  // J asked for the reaction to land with the feedback: this runs after the marked state renders.
+  useEffect(() => {
+    if (!reaction) return;
+    onAnswerReaction(reaction);
+    setReaction(null);
+  }, [reaction, onAnswerReaction]);
+
+  useEffect(() => {
+    let live = true;
+    api.getProgress().then(
+      (p) => live && setProgress((current) => current ?? p),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [api]);
+
+  // F16: a bug report names the question on screen (its content id, never its text).
+  const onScreen = done ? undefined : queue[index]?.item;
+  useOnScreenContent(onScreen ? (onScreen.contentId ?? onScreen.id) : undefined);
+  // F22: one option order per serve (a retry of the same item gets a fresh one), shared by the
+  // answers and read aloud so the spoken option numbers match the screen (Codex on #448).
+  const optionOrder = useServedOptionOrder(queue[index]?.item, index);
+
+  if (items.length === 0) {
+    return (
+      <Card title={title}>
+        <p>No questions are ready here yet. Every question is checked before it appears.</p>
+        <div className="stack">
+          {emptyAction}
+          <ButtonLink to={doneHref} variant={emptyAction ? 'secondary' : 'primary'}>
+            Back
+          </ButtonLink>
+        </div>
+      </Card>
+    );
+  }
+
+  const entry = queue[index]!;
+  const item = entry.item;
+  const isLast = index === queue.length - 1;
+  const answer = toAnswer(item, draft);
+  /** True when Continue really ends the lesson (no question they know is about to be added). */
+  const finishing =
+    isLast && (!result || endOnSuccess(queue, result.correct, result.confidence) === queue);
+
+  async function submit(value: Answer) {
+    setChecking(true);
+    setError(false);
+    setUnreadableLine(null);
+    try {
+      const marked = await api.submitAttempt({
+        itemId: item.id,
+        answer: value,
+        timeMs: Math.max(0, Date.now() - shownAt.current),
+        mode: 'learn',
+        ...(recall ? { recall: true } : {}),
+        ...(isRetryEntry(entry) ? { retry: true } : {}),
+        ...(helped ? { helped: true } : {}),
+      });
+      if ('unmarked' in marked) {
+        setSkipped(true);
+        return;
+      }
+      if ('unreadable' in marked) {
+        setUnreadableLine(typedRow(typeof draft === 'string' ? draft : '', marked.line));
+        return;
+      }
+      // Learning from mistakes (F5, owner guardrails): one retry per point and 2 per lesson, a
+      // confidence question before each retry, and a step down after a second miss.
+      // A helped answer (F10) is practised like a miss.
+      if ((!marked.correct || marked.helped) && !recall && canRetry(item)) {
+        const plan = planAfterMiss(
+          queue,
+          index,
+          {
+            similar: marked.similar,
+            easier: marked.easier,
+            confidence: marked.confidence,
+            pointOf,
+            idOf: (i) => i.id,
+          },
+          Math.random,
+        );
+        setQueue(plan.queue);
+        setMiss(plan.outcome);
+      }
+      setComeback(marked.correct && isRetryEntry(entry));
+      // The API counts combos (J4); older responses without it fall back to counting here.
+      const streak = marked.combo ?? nextCombo(combo, marked.correct);
+      // The chime rises a step per right answer in a row (the first one is the plain chime).
+      play(markSound(marked), { step: comboStep(streak - 1) });
+      if (marked.progress.goalMet && progress && !progress.goalMet) {
+        play('streakDay', { delay: 0.4 });
+        celebrate('goal', xpRef.current);
+      }
+      setReaction({
+        kind: answerReaction({
+          correct: marked.correct,
+          helped: marked.helped === true,
+          goalWasMet: progress?.goalMet ?? false,
+          goalMet: marked.progress.goalMet,
+        }),
+        combo: streak,
+      });
+      setResult(marked);
+      setProgress(marked.progress);
+      setCombo(streak);
+      setBestCombo((best) => Math.max(best, streak));
+      setTotals((t) => ({
+        correct: t.correct + (marked.correct ? 1 : 0),
+        marked: t.marked + 1,
+        xp: t.xp + marked.xpEarned,
+      }));
+    } catch {
+      setError(true);
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  function check(event: FormEvent) {
+    event.preventDefault();
+    if (answer !== null) void submit(answer);
+  }
+
+  function advance() {
+    // A lesson ends on a success: after a wrong last answer, one question they know comes next.
+    const extended =
+      isLast && result ? endOnSuccess(queue, result.correct, result.confidence) : queue;
+    if (isLast && extended === queue) {
+      if (onFinish) {
+        onFinish();
+        return;
+      }
+      setDone(true);
+      return;
+    }
+    if (extended !== queue) setQueue(extended);
+    setIndex(index + 1);
+    setDraft(null);
+    setHelped(false);
+    setResult(null);
+    setSkipped(false);
+    setUnreadableLine(null);
+    setMiss(null);
+    setComeback(false);
+    shownAt.current = Date.now();
+  }
+
+  if (done) {
+    return (
+      <div className="arena">
+        <SetComplete
+          correct={totals.correct}
+          marked={totals.marked}
+          xp={totals.xp}
+          bestCombo={bestCombo}
+          progress={progress}
+        />
+      </div>
+    );
+  }
+
+  const unmarked = item.type === 'extended_answer';
+  const right = result ? rightOption(item, result, draft) : null;
+  const optionMark = (option: number): OptionMark => ({
+    right: option === right,
+    extra: result?.correct && option === right ? <RightAnswerEffects combo={combo} /> : null,
+  });
+  return (
+    <form className="lesson arena" onSubmit={check}>
+      <div className="lesson__top">
+        {/* J14b: Pip, the Home button, in the lesson's own header row. */}
+        <LessonPip />
+        <Link to={doneHref} className="icon-button" aria-label="Leave lesson">
+          <CloseIcon />
+        </Link>
+        <ArenaProgress
+          label="Lesson progress"
+          value={index + (result || unmarked || skipped ? 1 : 0)}
+          max={queue.length}
+        />
+        <span className="lesson__xp" ref={xpRef}>
+          <RollingNumber value={totals.xp} label="XP this lesson" suffix=" XP" />
+        </span>
+      </div>
+      {/* J14b: one Pip (in the header above); his line sits beside the student's avatar. */}
+      <div className="lesson__pip">
+        <p className="lesson__pip-line">{pipLine({ index, total: queue.length, combo })}</p>
+        <ComboBadge combo={combo} />
+        <LessonAvatar code={myAvatar?.code} />
+      </div>
+      <h1>{title}</h1>
+      {intro && <p className="secondary-text">{intro}</p>}
+      {aside}
+      {progress && <DailyGoal progress={progress} />}
+      {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
+      {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
+      <div className="lesson__stage">
+        <ReadAloudButton text={itemSpeechText(item, optionOrder)} label="Read the question aloud" />
+        <Shake key={`${item.id}-${index}`} active={result?.correct === false}>
+          <ItemInput
+            key={`${item.id}-${index}`}
+            optionOrder={optionOrder}
+            item={item}
+            draft={draft}
+            disabled={result !== null || skipped || checking}
+            onChange={setDraft}
+            onSelfCheck={(knewIt) => void submit(knewIt)}
+            optionMark={optionMark}
+          />
+        </Shake>
+        {item.type !== 'flashcard' && item.type !== 'extended_answer' && (
+          <HelpPanel
+            key={`help-${index}`}
+            item={item}
+            disabled={result !== null || skipped}
+            onHelped={() => setHelped(true)}
+          />
+        )}
+      </div>
+      <div className="lesson__footer">
+        {result?.correct && result.xpEarned > 0 && (
+          <span className="lesson__xp-pop">
+            <FloatUp key={index}>+{result.xpEarned} XP</FloatUp>
+          </span>
+        )}
+        {result?.correct && item.type !== 'multiple_choice' && (
+          <span className="lesson__burst">
+            <RightAnswerEffects combo={combo} />
+          </span>
+        )}
+        {error && (
+          <p role="alert" className="feedback feedback--wrong">
+            Couldn&apos;t check that answer. Please try again.
+          </p>
+        )}
+        {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
+        {skipped && (
+          <p role="status" className="feedback">
+            We can&apos;t mark typed working right now, so this one&apos;s skipped. No XP lost.
+          </p>
+        )}
+        {result && <Feedback result={result} item={item} miss={miss} comeback={comeback} />}
+        {result && <NewRewards rewards={result.newlyEarned} />}
+        {result || unmarked || skipped ? (
+          <Button block variant={result?.correct ? 'success' : 'primary'} onClick={advance}>
+            {finishing ? 'Finish' : 'Continue'}
+          </Button>
+        ) : (
+          item.type !== 'flashcard' && (
+            <>
+              <Button block type="submit" disabled={answer === null || checking}>
+                Check
+              </Button>
+              {isRetryEntry(entry) && (
+                <Button block variant="secondary" onClick={advance} disabled={checking}>
+                  Skip this one
+                </Button>
+              )}
+            </>
+          )
+        )}
+      </div>
+      {draftContent && <DraftNote />}
+    </form>
+  );
+}

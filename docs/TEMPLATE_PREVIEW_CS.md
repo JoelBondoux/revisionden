@@ -1,0 +1,2553 @@
+# Template questions: preview (A-Level Computer Science (OCR H446))
+
+Made by `pnpm content:templates` from the files in `content/items/alevel-computer-science/templated`. Do not edit: rebuild instead. How templates work: `docs/TEMPLATES.md`.
+
+## alevel-cs-ocr-1-4-1-b-denary-to-binary (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. Write the denary number 66 as an 8-bit unsigned binary number.
+
+- **Answer:** 01000010
+- **Explanation:** 66 = 64 + 2. Put a 1 under each of those place values and a 0 under the others: 01000010. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Write the denary number 235 as an 8-bit unsigned binary number.
+
+- **Answer:** 11101011
+- **Explanation:** 235 = 128 + 64 + 32 + 8 + 2 + 1. Put a 1 under each of those place values and a 0 under the others: 11101011. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the denary number 237 as an 8-bit unsigned binary number.
+
+- **Answer:** 11101101
+- **Explanation:** 237 = 128 + 64 + 32 + 8 + 4 + 1. Put a 1 under each of those place values and a 0 under the others: 11101101. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the denary number 180 as an 8-bit unsigned binary number.
+
+- **Answer:** 10110100
+- **Explanation:** 180 = 128 + 32 + 16 + 4. Put a 1 under each of those place values and a 0 under the others: 10110100. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the denary number 238 as an 8-bit unsigned binary number.
+
+- **Answer:** 11101110
+- **Explanation:** 238 = 128 + 64 + 32 + 8 + 4 + 2. Put a 1 under each of those place values and a 0 under the others: 11101110. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the denary number 32 as an 8-bit unsigned binary number.
+
+- **Answer:** 00100000
+- **Explanation:** 32 = 32. Put a 1 under each of those place values and a 0 under the others: 00100000. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the denary number 233 as an 8-bit unsigned binary number.
+
+- **Answer:** 11101001
+- **Explanation:** 233 = 128 + 64 + 32 + 8 + 1. Put a 1 under each of those place values and a 0 under the others: 11101001. Keep the leading zeros so there are 8 bits.
+- **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-b-binary-to-denary (alevel-cs-ocr-1-4-1-b, 7 questions)
+
+### 1. What is the 8-bit unsigned binary number 00100010 in denary?
+
+- **Answer:** 34
+- **Explanation:** The 1s are under 32 and 2. 32 + 2 = 34.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What is the 8-bit unsigned binary number 11010001 in denary?
+
+- **Answer:** 209
+- **Explanation:** The 1s are under 128, 64, 16 and 1. 128 + 64 + 16 + 1 = 209.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. What is the 8-bit unsigned binary number 01111110 in denary?
+
+- **Answer:** 126
+- **Explanation:** The 1s are under 64, 32, 16, 8, 4 and 2. 64 + 32 + 16 + 8 + 4 + 2 = 126.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. What is the 8-bit unsigned binary number 00101101 in denary?
+
+- **Answer:** 45
+- **Explanation:** The 1s are under 32, 8, 4 and 1. 32 + 8 + 4 + 1 = 45.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. What is the 8-bit unsigned binary number 11110010 in denary?
+
+- **Answer:** 242
+- **Explanation:** The 1s are under 128, 64, 32, 16 and 2. 128 + 64 + 32 + 16 + 2 = 242.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. What is the 8-bit unsigned binary number 10111111 in denary?
+
+- **Answer:** 191
+- **Explanation:** The 1s are under 128, 32, 16, 8, 4, 2 and 1. 128 + 32 + 16 + 8 + 4 + 2 + 1 = 191.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. What is the 8-bit unsigned binary number 11011100 in denary?
+
+- **Answer:** 220
+- **Explanation:** The 1s are under 128, 64, 16, 8 and 4. 128 + 64 + 16 + 8 + 4 = 220.
+- **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
+- Seed 8, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-c-denary-to-twos-complement (alevel-cs-ocr-1-4-1-c, 7 questions)
+
+### 1. Write the denary number -10 as an 8-bit two's complement binary number.
+
+- **Answer:** 11110110
+- **Explanation:** 10 in 8 bits is 00001010. Flip every bit: 11110101. Add 1: 11110110. Check: the first bit is worth -128, and -128 + 118 = -10.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Write the denary number -110 as an 8-bit two's complement binary number.
+
+- **Answer:** 10010010
+- **Explanation:** 110 in 8 bits is 01101110. Flip every bit: 10010001. Add 1: 10010010. Check: the first bit is worth -128, and -128 + 18 = -110.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the denary number -91 as an 8-bit two's complement binary number.
+
+- **Answer:** 10100101
+- **Explanation:** 91 in 8 bits is 01011011. Flip every bit: 10100100. Add 1: 10100101. Check: the first bit is worth -128, and -128 + 37 = -91.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the denary number -22 as an 8-bit two's complement binary number.
+
+- **Answer:** 11101010
+- **Explanation:** 22 in 8 bits is 00010110. Flip every bit: 11101001. Add 1: 11101010. Check: the first bit is worth -128, and -128 + 106 = -22.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the denary number -38 as an 8-bit two's complement binary number.
+
+- **Answer:** 11011010
+- **Explanation:** 38 in 8 bits is 00100110. Flip every bit: 11011001. Add 1: 11011010. Check: the first bit is worth -128, and -128 + 90 = -38.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the denary number -42 as an 8-bit two's complement binary number.
+
+- **Answer:** 11010110
+- **Explanation:** 42 in 8 bits is 00101010. Flip every bit: 11010101. Add 1: 11010110. Check: the first bit is worth -128, and -128 + 86 = -42.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the denary number -117 as an 8-bit two's complement binary number.
+
+- **Answer:** 10001011
+- **Explanation:** 117 in 8 bits is 01110101. Flip every bit: 10001010. Add 1: 10001011. Check: the first bit is worth -128, and -128 + 11 = -117.
+- **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-c-twos-complement-to-denary (alevel-cs-ocr-1-4-1-c, 7 questions)
+
+### 1. The 8-bit two's complement binary number 10001100 represents which denary number?
+
+- **Answer:** -116
+- **Explanation:** The first bit is 1, worth -128. The other bits 0001100 are worth 12. -128 + 12 = -116.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. The 8-bit two's complement binary number 11101010 represents which denary number?
+
+- **Answer:** -22
+- **Explanation:** The first bit is 1, worth -128. The other bits 1101010 are worth 106. -128 + 106 = -22.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The 8-bit two's complement binary number 11110110 represents which denary number?
+
+- **Answer:** -10
+- **Explanation:** The first bit is 1, worth -128. The other bits 1110110 are worth 118. -128 + 118 = -10.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The 8-bit two's complement binary number 11000010 represents which denary number?
+
+- **Answer:** -62
+- **Explanation:** The first bit is 1, worth -128. The other bits 1000010 are worth 66. -128 + 66 = -62.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The 8-bit two's complement binary number 11001111 represents which denary number?
+
+- **Answer:** -49
+- **Explanation:** The first bit is 1, worth -128. The other bits 1001111 are worth 79. -128 + 79 = -49.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. The 8-bit two's complement binary number 10011010 represents which denary number?
+
+- **Answer:** -102
+- **Explanation:** The first bit is 1, worth -128. The other bits 0011010 are worth 26. -128 + 26 = -102.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. The 8-bit two's complement binary number 10001010 represents which denary number?
+
+- **Answer:** -118
+- **Explanation:** The first bit is 1, worth -128. The other bits 0001010 are worth 10. -128 + 10 = -118.
+- **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-c-denary-to-sign-magnitude (alevel-cs-ocr-1-4-1-c, 7 questions)
+
+### 1. Write the denary number -40 in 8-bit sign and magnitude binary.
+
+- **Answer:** 10101000
+- **Explanation:** The number is negative, so the sign bit is 1. 40 in 7 bits is 0101000. Together: 10101000.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Write the denary number -67 in 8-bit sign and magnitude binary.
+
+- **Answer:** 11000011
+- **Explanation:** The number is negative, so the sign bit is 1. 67 in 7 bits is 1000011. Together: 11000011.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the denary number -47 in 8-bit sign and magnitude binary.
+
+- **Answer:** 10101111
+- **Explanation:** The number is negative, so the sign bit is 1. 47 in 7 bits is 0101111. Together: 10101111.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the denary number -84 in 8-bit sign and magnitude binary.
+
+- **Answer:** 11010100
+- **Explanation:** The number is negative, so the sign bit is 1. 84 in 7 bits is 1010100. Together: 11010100.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the denary number -33 in 8-bit sign and magnitude binary.
+
+- **Answer:** 10100001
+- **Explanation:** The number is negative, so the sign bit is 1. 33 in 7 bits is 0100001. Together: 10100001.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the denary number -74 in 8-bit sign and magnitude binary.
+
+- **Answer:** 11001010
+- **Explanation:** The number is negative, so the sign bit is 1. 74 in 7 bits is 1001010. Together: 11001010.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the denary number -46 in 8-bit sign and magnitude binary.
+
+- **Answer:** 10101110
+- **Explanation:** The number is negative, so the sign bit is 1. 46 in 7 bits is 0101110. Together: 10101110.
+- **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-d-binary-addition (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. Add the 8-bit unsigned binary numbers 00110100 and 10111110. Give the answer as 8 bits.
+
+- **Answer:** 11110010
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 01111000. The sum is 11110010. Check in denary: 52 + 190 = 242.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. Add the 8-bit unsigned binary numbers 00010011 and 10001111. Give the answer as 8 bits.
+
+- **Answer:** 10100010
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 00111110. The sum is 10100010. Check in denary: 19 + 143 = 162.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Add the 8-bit unsigned binary numbers 01100010 and 10010100. Give the answer as 8 bits.
+
+- **Answer:** 11110110
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 00000000. The sum is 11110110. Check in denary: 98 + 148 = 246.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Add the 8-bit unsigned binary numbers 01001001 and 01000011. Give the answer as 8 bits.
+
+- **Answer:** 10001100
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 10000110. The sum is 10001100. Check in denary: 73 + 67 = 140.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Add the 8-bit unsigned binary numbers 01001001 and 01011001. Give the answer as 8 bits.
+
+- **Answer:** 10100010
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 10110010. The sum is 10100010. Check in denary: 73 + 89 = 162.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Add the 8-bit unsigned binary numbers 10101001 and 00011010. Give the answer as 8 bits.
+
+- **Answer:** 11000011
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 01110000. The sum is 11000011. Check in denary: 169 + 26 = 195.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Add the 8-bit unsigned binary numbers 00101001 and 01010100. Give the answer as 8 bits.
+
+- **Answer:** 01111101
+- **Explanation:** Working from the right, the carries go into the columns marked 1 in 00000000. The sum is 01111101. Check in denary: 41 + 84 = 125.
+- **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (alevel-cs-ocr-1-4-1-d, 7 questions)
+
+### 1. Using 8-bit two's complement, subtract 11001010 from 00011101. Give the answer as 8 bits.
+
+- **Answer:** 01010011
+- **Explanation:** Negate 11001010: 00110110. Add 00011101 + 00110110 = 01010011, ignoring any carry out of the 8th bit. Check in denary: 29 - (-54) = 83.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. Using 8-bit two's complement, subtract 00110111 from 11010111. Give the answer as 8 bits.
+
+- **Answer:** 10100000
+- **Explanation:** Negate 00110111: 11001001. Add 11010111 + 11001001 = 10100000, ignoring any carry out of the 8th bit. Check in denary: -41 - 55 = -96.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Using 8-bit two's complement, subtract 00101110 from 00001100. Give the answer as 8 bits.
+
+- **Answer:** 11011110
+- **Explanation:** Negate 00101110: 11010010. Add 00001100 + 11010010 = 11011110, ignoring any carry out of the 8th bit. Check in denary: 12 - 46 = -34.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Using 8-bit two's complement, subtract 11001010 from 11110001. Give the answer as 8 bits.
+
+- **Answer:** 00100111
+- **Explanation:** Negate 11001010: 00110110. Add 11110001 + 00110110 = 00100111, ignoring any carry out of the 8th bit. Check in denary: -15 - (-54) = 39.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Using 8-bit two's complement, subtract 11000111 from 00011110. Give the answer as 8 bits.
+
+- **Answer:** 01010111
+- **Explanation:** Negate 11000111: 00111001. Add 00011110 + 00111001 = 01010111, ignoring any carry out of the 8th bit. Check in denary: 30 - (-57) = 87.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Using 8-bit two's complement, subtract 11100010 from 00000100. Give the answer as 8 bits.
+
+- **Answer:** 00100010
+- **Explanation:** Negate 11100010: 00011110. Add 00000100 + 00011110 = 00100010, ignoring any carry out of the 8th bit. Check in denary: 4 - (-30) = 34.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Using 8-bit two's complement, subtract 00010010 from 00100110. Give the answer as 8 bits.
+
+- **Answer:** 00010100
+- **Explanation:** Negate 00010010: 11101110. Add 00100110 + 11101110 = 00010100, ignoring any carry out of the 8th bit. Check in denary: 38 - 18 = 20.
+- **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-e-denary-to-hexadecimal (alevel-cs-ocr-1-4-1-e, 7 questions)
+
+### 1. Write the denary number 176 in hexadecimal.
+
+- **Answer:** B0
+- **Explanation:** 176 ÷ 16 = 11 remainder 0. Reading the digits from the last division: B0.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. Write the denary number 977 in hexadecimal.
+
+- **Answer:** 3D1
+- **Explanation:** 977 ÷ 16 = 61 remainder 1; 61 ÷ 16 = 3 remainder 13. Reading the digits from the last division: 3D1.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the denary number 1969 in hexadecimal.
+
+- **Answer:** 7B1
+- **Explanation:** 1969 ÷ 16 = 123 remainder 1; 123 ÷ 16 = 7 remainder 11. Reading the digits from the last division: 7B1.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the denary number 1754 in hexadecimal.
+
+- **Answer:** 6DA
+- **Explanation:** 1754 ÷ 16 = 109 remainder 10; 109 ÷ 16 = 6 remainder 13. Reading the digits from the last division: 6DA.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the denary number 162 in hexadecimal.
+
+- **Answer:** A2
+- **Explanation:** 162 ÷ 16 = 10 remainder 2. Reading the digits from the last division: A2.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the denary number 540 in hexadecimal.
+
+- **Answer:** 21C
+- **Explanation:** 540 ÷ 16 = 33 remainder 12; 33 ÷ 16 = 2 remainder 1. Reading the digits from the last division: 21C.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the denary number 3221 in hexadecimal.
+
+- **Answer:** C95
+- **Explanation:** 3221 ÷ 16 = 201 remainder 5; 201 ÷ 16 = 12 remainder 9. Reading the digits from the last division: C95.
+- **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (alevel-cs-ocr-1-4-1-f, 7 questions)
+
+### 1. Write the hexadecimal number BA as an 8-bit binary number.
+
+- **Answer:** 10111010
+- **Explanation:** B = 1011, A = 1010. Together: 10111010.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+
+### 2. Write the hexadecimal number 6D as an 8-bit binary number.
+
+- **Answer:** 01101101
+- **Explanation:** 6 = 0110, D = 1101. Together: 01101101.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the hexadecimal number 7C as an 8-bit binary number.
+
+- **Answer:** 01111100
+- **Explanation:** 7 = 0111, C = 1100. Together: 01111100.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the hexadecimal number AE as an 8-bit binary number.
+
+- **Answer:** 10101110
+- **Explanation:** A = 1010, E = 1110. Together: 10101110.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the hexadecimal number 5E as an 8-bit binary number.
+
+- **Answer:** 01011110
+- **Explanation:** 5 = 0101, E = 1110. Together: 01011110.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the hexadecimal number A9 as an 8-bit binary number.
+
+- **Answer:** 10101001
+- **Explanation:** A = 1010, 9 = 1001. Together: 10101001.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the hexadecimal number 8B as an 8-bit binary number.
+
+- **Answer:** 10001011
+- **Explanation:** 8 = 1000, B = 1011. Together: 10001011.
+- **Hint:** Each hexadecimal digit is exactly 4 bits.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (alevel-cs-ocr-1-4-1-f, 7 questions)
+
+### 1. Write the 8-bit binary number 11010100 in hexadecimal.
+
+- **Answer:** D4
+- **Explanation:** 1101 = 13 = D and 0100 = 4, so the answer is D4.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
+
+### 2. Write the 8-bit binary number 01001110 in hexadecimal.
+
+- **Answer:** 4E
+- **Explanation:** 0100 = 4 and 1110 = 14 = E, so the answer is 4E.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 2, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Write the 8-bit binary number 00100010 in hexadecimal.
+
+- **Answer:** 22
+- **Explanation:** 0010 = 2 and 0010 = 2, so the answer is 22.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 3, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Write the 8-bit binary number 01110011 in hexadecimal.
+
+- **Answer:** 73
+- **Explanation:** 0111 = 7 and 0011 = 3, so the answer is 73.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 4, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Write the 8-bit binary number 11000010 in hexadecimal.
+
+- **Answer:** C2
+- **Explanation:** 1100 = 12 = C and 0010 = 2, so the answer is C2.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 5, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Write the 8-bit binary number 00110000 in hexadecimal.
+
+- **Answer:** 30
+- **Explanation:** 0011 = 3 and 0000 = 0, so the answer is 30.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 6, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Write the 8-bit binary number 10000011 in hexadecimal.
+
+- **Answer:** 83
+- **Explanation:** 1000 = 8 and 0011 = 3, so the answer is 83.
+- **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
+- Seed 7, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (alevel-cs-ocr-1-4-1-f, 7 questions)
+
+### 1. What is the hexadecimal number C74 in denary?
+
+- **Answer:** 3188
+- **Explanation:** C × 256 + 7 × 16 + 4 × 1 = 3072 + 112 + 4 = 3188.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What is the hexadecimal number F74 in denary?
+
+- **Answer:** 3956
+- **Explanation:** F × 256 + 7 × 16 + 4 × 1 = 3840 + 112 + 4 = 3956.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. What is the hexadecimal number 3F3 in denary?
+
+- **Answer:** 1011
+- **Explanation:** 3 × 256 + F × 16 + 3 × 1 = 768 + 240 + 3 = 1011.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. What is the hexadecimal number A51 in denary?
+
+- **Answer:** 2641
+- **Explanation:** A × 256 + 5 × 16 + 1 × 1 = 2560 + 80 + 1 = 2641.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. What is the hexadecimal number 7F7 in denary?
+
+- **Answer:** 2039
+- **Explanation:** 7 × 256 + F × 16 + 7 × 1 = 1792 + 240 + 7 = 2039.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. What is the hexadecimal number FDE in denary?
+
+- **Answer:** 4062
+- **Explanation:** F × 256 + D × 16 + E × 1 = 3840 + 208 + 14 = 4062.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. What is the hexadecimal number 2C6 in denary?
+
+- **Answer:** 710
+- **Explanation:** 2 × 256 + C × 16 + 6 × 1 = 512 + 192 + 6 = 710.
+- **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-g-floating-point-to-denary (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01001000 with exponent 0001 represent?
+
+- **Answer:** 1.125
+- **Explanation:** The exponent 0001 is 1. The mantissa 01001000 is 0.5625 (its first bit is 0, so it is positive). 0.5625 × 2^1 = 1.125.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01011000 with exponent 0100 represent?
+
+- **Answer:** 11
+- **Explanation:** The exponent 0100 is 4. The mantissa 01011000 is 0.6875 (its first bit is 0, so it is positive). 0.6875 × 2^4 = 11.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 10001010 with exponent 0101 represent?
+
+- **Answer:** -29.5
+- **Explanation:** The exponent 0101 is 5. The mantissa 10001010 is -0.921875 (its first bit is 1, worth -1). -0.921875 × 2^5 = -29.5.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01010000 with exponent 0110 represent?
+
+- **Answer:** 40
+- **Explanation:** The exponent 0110 is 6. The mantissa 01010000 is 0.625 (its first bit is 0, so it is positive). 0.625 × 2^6 = 40.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 10101010 with exponent 0110 represent?
+
+- **Answer:** -43
+- **Explanation:** The exponent 0110 is 6. The mantissa 10101010 is -0.671875 (its first bit is 1, worth -1). -0.671875 × 2^6 = -43.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 10110010 with exponent 0101 represent?
+
+- **Answer:** -19.5
+- **Explanation:** The exponent 0101 is 5. The mantissa 10110010 is -0.609375 (its first bit is 1, worth -1). -0.609375 × 2^5 = -19.5.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01101100 with exponent 0110 represent?
+
+- **Answer:** 54
+- **Explanation:** The exponent 0110 is 6. The mantissa 01101100 is 0.84375 (its first bit is 0, so it is positive). 0.84375 × 2^6 = 54.
+- **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-g-denary-to-floating-point (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number -39.5 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10110001 0110
+- **Explanation:** A normalised mantissa starts 01 or 10. -39.5 = -0.6171875 × 2^6, so the mantissa is 10110001 and the exponent is 6, which is 0110 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 15.75 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 01111110 0100
+- **Explanation:** A normalised mantissa starts 01 or 10. 15.75 = 0.984375 × 2^4, so the mantissa is 01111110 and the exponent is 4, which is 0100 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number -30.5 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10000110 0101
+- **Explanation:** A normalised mantissa starts 01 or 10. -30.5 = -0.953125 × 2^5, so the mantissa is 10000110 and the exponent is 5, which is 0101 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 59.5 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 01110111 0110
+- **Explanation:** A normalised mantissa starts 01 or 10. 59.5 = 0.9296875 × 2^6, so the mantissa is 01110111 and the exponent is 6, which is 0110 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 5.0625 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 01010001 0011
+- **Explanation:** A normalised mantissa starts 01 or 10. 5.0625 = 0.6328125 × 2^3, so the mantissa is 01010001 and the exponent is 3, which is 0011 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 29 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 01110100 0101
+- **Explanation:** A normalised mantissa starts 01 or 10. 29 = 0.90625 × 2^5, so the mantissa is 01110100 and the exponent is 5, which is 0101 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number -41.5 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10101101 0110
+- **Explanation:** A normalised mantissa starts 01 or 10. -41.5 = -0.6484375 × 2^6, so the mantissa is 10101101 and the exponent is 6, which is 0110 in 4-bit two's complement.
+- **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-g-normalise-floating-point (alevel-cs-ocr-1-4-1-g, 7 questions)
+
+### 1. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11010000 with exponent 1111 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10100000 1110
+- **Explanation:** Shift 11010000 left 1 place to get 10100000, which starts 10. The exponent goes down by 1: -1 - 1 = -2, which is 1110. The value is unchanged: -0.1875.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11110011 with exponent 0101 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10011000 0010
+- **Explanation:** Shift 11110011 left 3 places to get 10011000, which starts 10. The exponent goes down by 3: 5 - 3 = 2, which is 0010. The value is unchanged: -3.25.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 00111110 with exponent 1110 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 01111100 1101
+- **Explanation:** Shift 00111110 left 1 place to get 01111100, which starts 01. The exponent goes down by 1: -2 - 1 = -3, which is 1101. The value is unchanged: 0.12109375.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11000111 with exponent 0000 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10001110 1111
+- **Explanation:** Shift 11000111 left 1 place to get 10001110, which starts 10. The exponent goes down by 1: 0 - 1 = -1, which is 1111. The value is unchanged: -0.4453125.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11101110 with exponent 0100 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111000 0010
+- **Explanation:** Shift 11101110 left 2 places to get 10111000, which starts 10. The exponent goes down by 2: 4 - 2 = 2, which is 0010. The value is unchanged: -2.25.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11011110 with exponent 0011 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111100 0010
+- **Explanation:** Shift 11011110 left 1 place to get 10111100, which starts 10. The exponent goes down by 1: 3 - 1 = 2, which is 0010. The value is unchanged: -2.125.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11000110 with exponent 1111 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
+
+- **Answer:** 10001100 1110
+- **Explanation:** Shift 11000110 left 1 place to get 10001100, which starts 10. The exponent goes down by 1: -1 - 1 = -2, which is 1110. The value is unchanged: -0.2265625.
+- **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-h-floating-point-addition (alevel-cs-ocr-1-4-1-h, 7 questions)
+
+### 1. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 01011000, exponent 0100 and mantissa 10101110, exponent 0011. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01011110 0011
+- **Explanation:** The first number is 11 and the second is -5.125. Their sum is 5.875. Normalised, that is mantissa 01011110 and exponent 0011.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+
+### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 10011110, exponent 0100 and mantissa 01011000, exponent 0001. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10101001 0100
+- **Explanation:** The first number is -12.25 and the second is 1.375. Their sum is -10.875. Normalised, that is mantissa 10101001 and exponent 0100.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 2, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 01011110, exponent 0000 and mantissa 01110000, exponent 0000. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01100111 0001
+- **Explanation:** The first number is 0.734375 and the second is 0.875. Their sum is 1.609375. Normalised, that is mantissa 01100111 and exponent 0001.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 3, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 10011010, exponent 0001 and mantissa 10110100, exponent 0000. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 10111010 0010
+- **Explanation:** The first number is -1.59375 and the second is -0.59375. Their sum is -2.1875. Normalised, that is mantissa 10111010 and exponent 0010.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 4, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 01000110, exponent 0011 and mantissa 01000100, exponent 0100. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01100111 0100
+- **Explanation:** The first number is 4.375 and the second is 8.5. Their sum is 12.875. Normalised, that is mantissa 01100111 and exponent 0100.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 5, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 01010000, exponent 0100 and mantissa 10011100, exponent 0011. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01111000 0010
+- **Explanation:** The first number is 10 and the second is -6.25. Their sum is 3.75. Normalised, that is mantissa 01111000 and exponent 0010.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 6, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 01100110, exponent 0100 and mantissa 01001000, exponent 0100. Give the normalised answer: the mantissa, then a space, then the exponent.
+
+- **Answer:** 01010111 0101
+- **Explanation:** The first number is 12.75 and the second is 9. Their sum is 21.75. Normalised, that is mantissa 01010111 and exponent 0101.
+- **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
+- Seed 7, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-i-shifts (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. Apply a logical shift right by 1 place to the 8-bit binary number 01011100.
+
+- **Answer:** 00101110
+- **Explanation:** Moving 01011100 right by 1 place loses 1 bit off the right and fills the gap with 0s: 00101110.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Apply a arithmetic shift right by 1 place to the 8-bit binary number 01100010.
+
+- **Answer:** 00110001
+- **Explanation:** Moving 01100010 right by 1 place loses 1 bit off the right and fills the gap with copies of the sign bit: 00110001.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. Apply a arithmetic shift right by 1 place to the 8-bit binary number 10010110.
+
+- **Answer:** 11001011
+- **Explanation:** Moving 10010110 right by 1 place loses 1 bit off the right and fills the gap with copies of the sign bit: 11001011.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. Apply a arithmetic shift right by 2 places to the 8-bit binary number 00001001.
+
+- **Answer:** 00000010
+- **Explanation:** Moving 00001001 right by 2 places loses 2 bits off the right and fills the gap with copies of the sign bit: 00000010.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. Apply a logical shift right by 3 places to the 8-bit binary number 10111010.
+
+- **Answer:** 00010111
+- **Explanation:** Moving 10111010 right by 3 places loses 3 bits off the right and fills the gap with 0s: 00010111.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. Apply a logical shift left by 3 places to the 8-bit binary number 00011000.
+
+- **Answer:** 11000000
+- **Explanation:** Moving 00011000 left by 3 places loses 3 bits off the left and fills the gap with 0s: 11000000.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. Apply a logical shift right by 1 place to the 8-bit binary number 10000111.
+
+- **Answer:** 01000011
+- **Explanation:** Moving 10000111 right by 1 place loses 1 bit off the right and fills the gap with 0s: 01000011.
+- **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-1-i-masks (alevel-cs-ocr-1-4-1-i, 7 questions)
+
+### 1. The 8-bit binary number 10110000 is combined with the mask 01011111 using XOR. What is the result?
+
+- **Answer:** 11101111
+- **Explanation:** Bit by bit, XOR gives 1 where the bits are different: 10110000 XOR 01011111 = 11101111.
+- **Hint:** Line the two numbers up and combine each pair of bits: XOR gives 1 where the bits are different.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. The 8-bit binary number 01100100 is combined with the mask 00000010 using AND. What is the result?
+
+- **Answer:** 00000000
+- **Explanation:** Bit by bit, AND gives 1 only where both bits are 1: 01100100 AND 00000010 = 00000000.
+- **Hint:** Line the two numbers up and combine each pair of bits: AND gives 1 only where both bits are 1.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 3. The 8-bit binary number 00100111 is combined with the mask 11000110 using XOR. What is the result?
+
+- **Answer:** 11100001
+- **Explanation:** Bit by bit, XOR gives 1 where the bits are different: 00100111 XOR 11000110 = 11100001.
+- **Hint:** Line the two numbers up and combine each pair of bits: XOR gives 1 where the bits are different.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 4. The 8-bit binary number 10100011 is combined with the mask 00010110 using OR. What is the result?
+
+- **Answer:** 10110111
+- **Explanation:** Bit by bit, OR gives 1 where either bit is 1: 10100011 OR 00010110 = 10110111.
+- **Hint:** Line the two numbers up and combine each pair of bits: OR gives 1 where either bit is 1.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 5. The 8-bit binary number 01101010 is combined with the mask 00100100 using XOR. What is the result?
+
+- **Answer:** 01001110
+- **Explanation:** Bit by bit, XOR gives 1 where the bits are different: 01101010 XOR 00100100 = 01001110.
+- **Hint:** Line the two numbers up and combine each pair of bits: XOR gives 1 where the bits are different.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 6. The 8-bit binary number 11010000 is combined with the mask 11010000 using XOR. What is the result?
+
+- **Answer:** 00000000
+- **Explanation:** Bit by bit, XOR gives 1 where the bits are different: 11010000 XOR 11010000 = 00000000.
+- **Hint:** Line the two numbers up and combine each pair of bits: XOR gives 1 where the bits are different.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+### 7. The 8-bit binary number 10000100 is combined with the mask 10001001 using AND. What is the result?
+
+- **Answer:** 10000000
+- **Explanation:** Bit by bit, AND gives 1 only where both bits are 1: 10000100 AND 10001001 = 10000000.
+- **Hint:** Line the two numbers up and combine each pair of bits: AND gives 1 only where both bits are 1.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+
+## alevel-cs-ocr-1-4-3-a-define-a-problem (alevel-cs-ocr-1-4-3-a, 7 questions)
+
+### 1. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 when B and A are both 1, and also whenever C is 1. Which expression defines Q?
+
+- **Answer:** C ∧ (A ∨ B) | C ∨ B | **(B ∧ A) ∨ C** | C ∨ A
+- **Explanation:** (B ∧ A) ∨ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C and B are both 1. Which expression defines Q?
+
+- **Answer:** ¬B ∧ C | B ∧ ¬C | **C ∧ B** | B ∨ C
+- **Explanation:** C ∧ B is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 when exactly one of B and A is 1. Which expression defines Q?
+
+- **Answer:** (A ∧ ¬B) ∨ (A ∧ B) | **B ⊕ A** | (A ∧ ¬B) ∨ (¬A ∧ ¬B) | ¬A ∧ B
+- **Explanation:** B ⊕ A is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C is 0 and exactly one of B and A is 1. Which expression defines Q?
+
+- **Answer:** (¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) | (A ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) | (A ∧ ¬B) ∨ (¬A ∧ B ∧ ¬C) | **(B ⊕ A) ∧ ¬C**
+- **Explanation:** (B ⊕ A) ∧ ¬C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when A and C are both 1. Which expression defines Q?
+
+- **Answer:** **A ∧ C** | ¬A ∧ C | A ∧ ¬C | A ∨ C
+- **Explanation:** A ∧ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when B is 0 and C is 1. Which expression defines Q?
+
+- **Answer:** C | **¬B ∧ C** | ¬B | ¬(B ∨ C)
+- **Explanation:** ¬B ∧ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C and A are both 0. Which expression defines Q?
+
+- **Answer:** ¬A | (C ∧ A) ∨ B | **¬(C ∨ A)** | (C ∨ A) ∧ B
+- **Explanation:** ¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
+- **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. Which of these is equivalent to (A ∧ ¬B) ∨ (¬A ∧ ¬B) ∨ (¬A ∧ ¬C)?
+
+- **Answer:** **¬B ∨ (¬A ∧ ¬C)** | ¬B ∨ (A ∧ ¬C) | ¬B ∨ (¬A ∧ C) | ¬A ∧ ¬C
+- **Explanation:** ¬B ∨ (¬A ∧ ¬C) has the same truth table as (A ∧ ¬B) ∨ (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Which of these is equivalent to (¬A ∧ C) ∨ (¬A ∧ ¬C) ∨ (¬B ∧ C)?
+
+- **Answer:** ¬A ∨ C | ¬A ∨ ¬B | ¬A ∧ C | **¬A ∨ (¬B ∧ C)**
+- **Explanation:** ¬A ∨ (¬B ∧ C) has the same truth table as (¬A ∧ C) ∨ (¬A ∧ ¬C) ∨ (¬B ∧ C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 3. Which of these is equivalent to (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) ∨ (B ∧ C)?
+
+- **Answer:** B ∧ C | **¬A ∨ (B ∧ C)** | ¬A | ¬A ∧ (B ∨ C)
+- **Explanation:** ¬A ∨ (B ∧ C) has the same truth table as (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) ∨ (B ∧ C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 4. Which of these is equivalent to (¬A ∧ B) ∨ (¬A ∧ ¬B) ∨ (B ∧ C)?
+
+- **Answer:** ¬A ∨ (B ∧ ¬C) | B ∧ C | **¬A ∨ (B ∧ C)** | ¬A
+- **Explanation:** ¬A ∨ (B ∧ C) has the same truth table as (¬A ∧ B) ∨ (¬A ∧ ¬B) ∨ (B ∧ C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Which of these is equivalent to (A ∧ B) ∨ (¬A ∧ B) ∨ (A ∧ ¬C)?
+
+- **Answer:** **B ∨ (A ∧ ¬C)** | ¬B ∨ (A ∧ ¬C) | B ∨ (¬A ∧ ¬C) | B ∨ (A ∧ C)
+- **Explanation:** B ∨ (A ∧ ¬C) has the same truth table as (A ∧ B) ∨ (¬A ∧ B) ∨ (A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 6. Which of these is equivalent to (A ∧ B) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C)?
+
+- **Answer:** ¬B ∨ (¬A ∧ ¬C) | B ∨ (A ∧ ¬C) | B ∨ (¬A ∧ C) | **B ∨ (¬A ∧ ¬C)**
+- **Explanation:** B ∨ (¬A ∧ ¬C) has the same truth table as (A ∧ B) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Which of these is equivalent to (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬B ∧ ¬C)?
+
+- **Answer:** ¬A ∨ (¬B ∧ ¬C) | A ∨ (B ∧ ¬C) | A ∨ (¬B ∧ C) | **A ∨ (¬B ∧ ¬C)**
+- **Explanation:** A ∨ (¬B ∧ ¬C) has the same truth table as (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬B ∧ ¬C) on all 8 rows; each other option differs on at least one row.
+- **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 0; A = 1: 0 1 1 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** **(A ∧ C) ∨ (¬B ∧ C)** | A ∨ (¬B ∧ C) | (A ∧ C) ∨ C | (A ∧ C) ∨ ¬B
+- **Explanation:** (A ∧ C) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 0; A = 1: 0 1 1 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** **(A ∧ B) ∨ (¬B ∧ C)** | (A ∨ B) ∧ (¬B ∨ C) | B ∨ (¬B ∧ C) | A ∨ (¬B ∧ C)
+- **Explanation:** (A ∧ B) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 0; A = 1: 0 1 1 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (A ∧ C) ∨ ¬B | (A ∧ C) ∨ ¬A | **(A ∧ C) ∨ (¬A ∧ ¬B)** | (¬A ∧ C) ∨ (¬A ∧ ¬B)
+- **Explanation:** (A ∧ C) ∨ (¬A ∧ ¬B) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 1; A = 1: 1 0 0 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** ¬A ∨ ¬B | A ∨ (¬B ∧ ¬C) | **¬A ∨ (¬B ∧ ¬C)** | ¬A ∨ (B ∧ ¬C)
+- **Explanation:** ¬A ∨ (¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 0 0 1 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** B ∧ (¬A ∨ ¬C) | B ∨ ¬C | B ∨ ¬A | **B ∨ (¬A ∧ ¬C)**
+- **Explanation:** B ∨ (¬A ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 0 0 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C) | ¬A ∧ ¬B ∧ ¬C | A ∧ B ∧ ¬C | **(A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C)**
+- **Explanation:** (A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 0; A = 1: 1 1 0 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** ¬A ∧ C | ¬B | ¬B ∧ (¬A ∨ C) | **¬B ∨ (¬A ∧ C)**
+- **Explanation:** ¬B ∨ (¬A ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 8, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (alevel-cs-ocr-1-4-3-b, 7 questions)
+
+### 1. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 1; AB = 01: 0 1 1 0; AB = 11: 0 0 0 0; AB = 10: 0 1 1 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬B ∧ ¬D) | **(A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B ∧ ¬D)** | (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬D) | (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B)
+- **Explanation:** (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 1 1 1; AB = 01: 0 1 1 0; AB = 11: 0 0 0 0; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** **(¬A ∧ D) ∨ (A ∧ ¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C)** | (¬A ∧ D) ∨ (¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) | (¬A ∧ D) ∨ (A ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) | (¬A ∧ D) ∨ (A ∧ ¬B) ∨ (¬A ∧ ¬B ∧ C)
+- **Explanation:** (¬A ∧ D) ∨ (A ∧ ¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 1 0 1; AB = 01: 1 1 1 1; AB = 11: 0 1 0 0; AB = 10: 1 1 0 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (¬A ∧ B) ∨ (¬B ∧ ¬D) | (¬A ∧ B) ∨ (¬C ∧ D) | **(¬A ∧ B) ∨ (¬C ∧ D) ∨ (¬B ∧ ¬D)** | (¬A ∨ B) ∧ (¬C ∨ D) ∧ (¬B ∨ ¬D)
+- **Explanation:** (¬A ∧ B) ∨ (¬C ∧ D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+
+### 4. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 0; AB = 01: 1 0 0 1; AB = 11: 1 1 0 1; AB = 10: 1 1 0 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** **(A ∧ ¬C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D)** | (A ∧ C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D) | (A ∧ ¬C) ∨ (¬B ∧ ¬D) ∨ (¬C ∧ ¬D) | (A ∧ ¬C) ∨ (B ∧ D) ∨ (¬C ∧ ¬D)
+- **Explanation:** (A ∧ ¬C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 5. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 0 1; AB = 01: 1 1 1 1; AB = 11: 1 1 0 0; AB = 10: 0 0 0 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (A ∧ C ∧ ¬D) | **(B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ ¬D)** | (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C ∧ ¬D) | (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ D)
+- **Explanation:** (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 1; AB = 01: 0 0 0 0; AB = 11: 1 0 0 1; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** ¬D ∨ (¬B ∧ ¬D) | A ∨ (¬B ∧ ¬D) | **(A ∧ ¬D) ∨ (¬B ∧ ¬D)** | (A ∧ ¬D) ∨ ¬D
+- **Explanation:** (A ∧ ¬D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 1 1; AB = 01: 0 0 0 0; AB = 11: 1 1 1 1; AB = 10: 0 0 1 0. Which expression gives Q as its simplest sum of products?
+
+- **Answer:** (¬A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | (A ∧ ¬B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | (A ∧ B) ∨ (B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | **(A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C)**
+- **Explanation:** (A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
+- **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-c-de-morgan (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. Using De Morgan's laws, which of these is equivalent to ¬(A ∨ ¬B)?
+
+- **Answer:** A ∨ ¬B | ¬A ∧ ¬B | A ∧ B | **¬A ∧ B**
+- **Explanation:** ¬(A ∨ ¬B) becomes ¬A ∧ B: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Using De Morgan's laws, which of these is equivalent to ¬(B ∨ C)?
+
+- **Answer:** B ∨ C | ¬B ∧ C | **¬B ∧ ¬C** | B ∧ ¬C
+- **Explanation:** ¬(B ∨ C) becomes ¬B ∧ ¬C: each part inside the bracket is negated and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. Using De Morgan's laws, which of these is equivalent to ¬(¬A ∨ ¬B)?
+
+- **Answer:** A ∧ ¬B | **A ∧ B** | ¬A ∧ B | A ∨ B
+- **Explanation:** ¬(¬A ∨ ¬B) becomes A ∧ B: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Using De Morgan's laws, which of these is equivalent to ¬(A ∧ ¬C)?
+
+- **Answer:** ¬A ∨ ¬C | A ∨ C | ¬A ∧ C | **¬A ∨ C**
+- **Explanation:** ¬(A ∧ ¬C) becomes ¬A ∨ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Using De Morgan's laws, which of these is equivalent to ¬(¬B ∨ C)?
+
+- **Answer:** **B ∧ ¬C** | B ∧ C | ¬B ∧ ¬C | B ∨ ¬C
+- **Explanation:** ¬(¬B ∨ C) becomes B ∧ ¬C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. Using De Morgan's laws, which of these is equivalent to ¬(¬B ∨ ¬C)?
+
+- **Answer:** **B ∧ C** | B ∨ C | ¬B ∧ ¬C | ¬B ∨ ¬C
+- **Explanation:** ¬(¬B ∨ ¬C) becomes B ∧ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Using De Morgan's laws, which of these is equivalent to ¬(A ∨ ¬C)?
+
+- **Answer:** ¬A ∧ ¬C | **¬A ∧ C** | A ∧ C | ¬A ∨ C
+- **Explanation:** ¬(A ∨ ¬C) becomes ¬A ∧ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-c-name-the-rule (alevel-cs-ocr-1-4-3-c, 7 questions)
+
+### 1. Which rule of Boolean algebra turns (C ∨ A) ∨ B into C ∨ (A ∨ B)?
+
+- **Answer:** Commutation | Double negation | **Association** | Distribution
+- **Explanation:** (C ∨ A) ∨ B and C ∨ (A ∨ B) have the same truth table, and the step from one to the other is association.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Which rule of Boolean algebra turns ¬(A ∧ B) into ¬A ∨ ¬B?
+
+- **Answer:** Distribution | Association | Commutation | **De Morgan's laws**
+- **Explanation:** ¬(A ∧ B) and ¬A ∨ ¬B have the same truth table, and the step from one to the other is one of De Morgan's laws.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. Which rule of Boolean algebra turns (A ∧ B) ∧ C into A ∧ (B ∧ C)?
+
+- **Answer:** Commutation | Double negation | **Association** | Distribution
+- **Explanation:** (A ∧ B) ∧ C and A ∧ (B ∧ C) have the same truth table, and the step from one to the other is association.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Which rule of Boolean algebra turns (B ∨ C) ∨ A into B ∨ (C ∨ A)?
+
+- **Answer:** Distribution | Commutation | Double negation | **Association**
+- **Explanation:** (B ∨ C) ∨ A and B ∨ (C ∨ A) have the same truth table, and the step from one to the other is association.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Which rule of Boolean algebra turns ¬¬C ∨ A into C ∨ A?
+
+- **Answer:** De Morgan's laws | Distribution | Association | **Double negation**
+- **Explanation:** ¬¬C ∨ A and C ∨ A have the same truth table, and the step from one to the other is double negation.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. Which rule of Boolean algebra turns (B ∧ C) ∧ A into B ∧ (C ∧ A)?
+
+- **Answer:** Double negation | **Association** | Distribution | Commutation
+- **Explanation:** (B ∧ C) ∧ A and B ∧ (C ∧ A) have the same truth table, and the step from one to the other is association.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Which rule of Boolean algebra turns ¬¬C ∧ B into C ∧ B?
+
+- **Answer:** **Double negation** | De Morgan's laws | Association | Commutation
+- **Explanation:** ¬¬C ∧ B and C ∧ B have the same truth table, and the step from one to the other is double negation.
+- **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-d-truth-table (alevel-cs-ocr-1-4-3-d, 7 questions)
+
+### 1. Complete the truth table for Q = ¬(¬A ⊕ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 00010100
+- **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 00010100.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. Complete the truth table for Q = (A ∨ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 00010101
+- **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 1. So the Q column is 00010101.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. Complete the truth table for Q = ¬A ∨ ¬B. Work row by row with AB = 00, 01, 10, 11 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 1110
+- **Explanation:** Row by row (AB): 00 gives 1; 01 gives 1; 10 gives 1; 11 gives 0. So the Q column is 1110.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Complete the truth table for Q = (A ∧ ¬B) ∨ (¬B ∧ ¬C). Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 10001100
+- **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 0; 010 gives 0; 011 gives 0; 100 gives 1; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 10001100.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+
+### 5. Complete the truth table for Q = (¬A ⊕ B) ∨ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 11010111
+- **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 1; 111 gives 1. So the Q column is 11010111.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 6. Complete the truth table for Q = (¬A ⊕ B) ∨ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 11101011
+- **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 1; 111 gives 1. So the Q column is 11101011.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 7. Complete the truth table for Q = (A ⊕ B) ∧ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
+
+- **Answer:** 00101000
+- **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
+- **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
+
+### 1. A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the carry out?
+
+- **Answer:** 0
+- **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A full adder has inputs A = 0, B = 1 and carry in 1. What is the value of the sum?
+
+- **Answer:** 0
+- **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. A full adder has inputs A = 1, B = 1 and carry in 0. What is the value of the sum?
+
+- **Answer:** 0
+- **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the sum?
+
+- **Answer:** 1
+- **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 5. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the sum?
+
+- **Answer:** 1
+- **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the carry out?
+
+- **Answer:** 0
+- **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A full adder has inputs A = 0, B = 0 and carry in 0. What is the value of the sum?
+
+- **Answer:** 0
+- **Explanation:** 0 inputs are 1, so the three bits add up to 0, which is 00 in binary: carry out 0, sum 0. The sum is 0.
+- **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
+- Seed 9, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-09`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+## alevel-cs-ocr-1-4-3-e-d-type-flip-flop (alevel-cs-ocr-1-4-3-e, 7 questions)
+
+### 1. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 1 and 0. How many times does Q change value over the four rising edges?
+
+- **Answer:** 2
+- **Explanation:** Q goes 0, 1, 1, 1, 0: it changes 2 times.
+- **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 0, 1 and 0. How many times does Q change value over the four rising edges?
+
+- **Answer:** 3
+- **Explanation:** Q goes 1, 0, 0, 1, 0: it changes 3 times.
+- **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 0. How many times does Q change value over the four rising edges?
+
+- **Answer:** 3
+- **Explanation:** Q goes 1, 0, 1, 1, 0: it changes 3 times.
+- **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 4. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 0 and 0. What is Q just after the 4th rising edge?
+
+- **Answer:** 0
+- **Explanation:** At the 4th rising edge D is 0, so Q becomes 0 and holds it until the next rising edge.
+- **Hint:** At a rising edge, look only at D at that moment.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 0, 0 and 1. How many times does Q change value over the four rising edges?
+
+- **Answer:** 2
+- **Explanation:** Q goes 1, 1, 0, 0, 1: it changes 2 times.
+- **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 1 and 0. What is Q just after the 1st rising edge?
+
+- **Answer:** 1
+- **Explanation:** At the 1st rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.
+- **Hint:** At a rising edge, look only at D at that moment.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 1. What is Q just after the 2nd rising edge?
+
+- **Answer:** 1
+- **Explanation:** At the 2nd rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.
+- **Hint:** At a rising edge, look only at D at that moment.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-bubble-sort-pass (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 59, 22, 57, 47, 46, 43. What is the list after pass 1? Give the items separated by commas.
+
+- **Answer:** 22, 57, 47, 46, 43, 59
+- **Explanation:** Pass by pass: after pass 1, 22, 57, 47, 46, 43, 59.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 47, 12, 38, 21, 7, 41. What is the list after pass 2? Give the items separated by commas.
+
+- **Answer:** 12, 21, 7, 38, 41, 47
+- **Explanation:** Pass by pass: after pass 1, 12, 38, 21, 7, 41, 47; after pass 2, 12, 21, 7, 38, 41, 47.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 38, 48, 41, 17, 58, 56. What is the list after pass 1? Give the items separated by commas.
+
+- **Answer:** 38, 41, 17, 48, 56, 58
+- **Explanation:** Pass by pass: after pass 1, 38, 41, 17, 48, 56, 58.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 10, 59, 29, 8, 9, 11. What is the list after pass 1? Give the items separated by commas.
+
+- **Answer:** 10, 29, 8, 9, 11, 59
+- **Explanation:** Pass by pass: after pass 1, 10, 29, 8, 9, 11, 59.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 40, 23, 17, 39, 27, 45. What is the list after pass 2? Give the items separated by commas.
+
+- **Answer:** 17, 23, 27, 39, 40, 45
+- **Explanation:** Pass by pass: after pass 1, 23, 17, 39, 27, 40, 45; after pass 2, 17, 23, 27, 39, 40, 45.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 56, 34, 4, 30, 38, 21. What is the list after pass 3? Give the items separated by commas.
+
+- **Answer:** 4, 30, 21, 34, 38, 56
+- **Explanation:** Pass by pass: after pass 1, 34, 4, 30, 38, 21, 56; after pass 2, 4, 30, 34, 21, 38, 56; after pass 3, 4, 30, 21, 34, 38, 56.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 31, 50, 57, 22, 26, 9. What is the list after pass 2? Give the items separated by commas.
+
+- **Answer:** 31, 22, 26, 9, 50, 57
+- **Explanation:** Pass by pass: after pass 1, 31, 50, 22, 26, 9, 57; after pass 2, 31, 22, 26, 9, 50, 57.
+- **Hint:** Work through one pass at a time, writing the list down after each pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 57, 51, 4, 46, 42, 49. How many passes does it make, counting that last pass?
+
+- **Answer:** 4
+- **Explanation:** Pass by pass: after pass 1, 51, 4, 46, 42, 49, 57; after pass 2, 4, 46, 42, 49, 51, 57; after pass 3, 4, 42, 46, 49, 51, 57; after pass 4, 4, 42, 46, 49, 51, 57. Pass 4 makes no swaps, so there are 4 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 57, 26, 10, 28, 25, 32. How many passes does it make, counting that last pass?
+
+- **Answer:** 4
+- **Explanation:** Pass by pass: after pass 1, 26, 10, 28, 25, 32, 57; after pass 2, 10, 26, 25, 28, 32, 57; after pass 3, 10, 25, 26, 28, 32, 57; after pass 4, 10, 25, 26, 28, 32, 57. Pass 4 makes no swaps, so there are 4 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 42, 49, 20, 45, 17, 46. How many passes does it make, counting that last pass?
+
+- **Answer:** 5
+- **Explanation:** Pass by pass: after pass 1, 42, 20, 45, 17, 46, 49; after pass 2, 20, 42, 17, 45, 46, 49; after pass 3, 20, 17, 42, 45, 46, 49; after pass 4, 17, 20, 42, 45, 46, 49; after pass 5, 17, 20, 42, 45, 46, 49. Pass 5 makes no swaps, so there are 5 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 52, 22, 30, 3, 12, 58. How many passes does it make, counting that last pass?
+
+- **Answer:** 4
+- **Explanation:** Pass by pass: after pass 1, 22, 30, 3, 12, 52, 58; after pass 2, 22, 3, 12, 30, 52, 58; after pass 3, 3, 12, 22, 30, 52, 58; after pass 4, 3, 12, 22, 30, 52, 58. Pass 4 makes no swaps, so there are 4 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 35, 50, 18, 15, 27, 56. How many passes does it make, counting that last pass?
+
+- **Answer:** 4
+- **Explanation:** Pass by pass: after pass 1, 35, 18, 15, 27, 50, 56; after pass 2, 18, 15, 27, 35, 50, 56; after pass 3, 15, 18, 27, 35, 50, 56; after pass 4, 15, 18, 27, 35, 50, 56. Pass 4 makes no swaps, so there are 4 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 7, 47, 5, 12, 53, 46. How many passes does it make, counting that last pass?
+
+- **Answer:** 3
+- **Explanation:** Pass by pass: after pass 1, 7, 5, 12, 47, 46, 53; after pass 2, 5, 7, 12, 46, 47, 53; after pass 3, 5, 7, 12, 46, 47, 53. Pass 3 makes no swaps, so there are 3 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 7. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 43, 49, 11, 24, 58, 25. How many passes does it make, counting that last pass?
+
+- **Answer:** 4
+- **Explanation:** Pass by pass: after pass 1, 43, 11, 24, 49, 25, 58; after pass 2, 11, 24, 43, 25, 49, 58; after pass 3, 11, 24, 25, 43, 49, 58; after pass 4, 11, 24, 25, 43, 49, 58. Pass 4 makes no swaps, so there are 4 passes.
+- **Hint:** Write the list down after each pass and stop at the first pass with no swaps.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-count-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-insertion-sort-pass (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 11, 26, 12, 48, 37, 20. What is the list after pass 4? Give the items separated by commas.
+
+- **Answer:** 11, 12, 26, 37, 48, 20
+- **Explanation:** Pass by pass: after pass 1, 11, 26, 12, 48, 37, 20; after pass 2, 11, 12, 26, 48, 37, 20; after pass 3, 11, 12, 26, 48, 37, 20; after pass 4, 11, 12, 26, 37, 48, 20.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 45, 40, 21, 4, 11, 8. What is the list after pass 3? Give the items separated by commas.
+
+- **Answer:** 4, 21, 40, 45, 11, 8
+- **Explanation:** Pass by pass: after pass 1, 40, 45, 21, 4, 11, 8; after pass 2, 21, 40, 45, 4, 11, 8; after pass 3, 4, 21, 40, 45, 11, 8.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 58, 40, 48, 52, 29, 54. What is the list after pass 3? Give the items separated by commas.
+
+- **Answer:** 40, 48, 52, 58, 29, 54
+- **Explanation:** Pass by pass: after pass 1, 40, 58, 48, 52, 29, 54; after pass 2, 40, 48, 58, 52, 29, 54; after pass 3, 40, 48, 52, 58, 29, 54.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 20, 22, 16, 33, 29, 36. What is the list after pass 2? Give the items separated by commas.
+
+- **Answer:** 16, 20, 22, 33, 29, 36
+- **Explanation:** Pass by pass: after pass 1, 20, 22, 16, 33, 29, 36; after pass 2, 16, 20, 22, 33, 29, 36.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 53, 28, 30, 5, 47, 50. What is the list after pass 2? Give the items separated by commas.
+
+- **Answer:** 28, 30, 53, 5, 47, 50
+- **Explanation:** Pass by pass: after pass 1, 28, 53, 30, 5, 47, 50; after pass 2, 28, 30, 53, 5, 47, 50.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 9, 5, 50, 29, 7, 41. What is the list after pass 3? Give the items separated by commas.
+
+- **Answer:** 5, 9, 29, 50, 7, 41
+- **Explanation:** Pass by pass: after pass 1, 5, 9, 50, 29, 7, 41; after pass 2, 5, 9, 50, 29, 7, 41; after pass 3, 5, 9, 29, 50, 7, 41.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 15, 47, 51, 23, 42, 24. What is the list after pass 4? Give the items separated by commas.
+
+- **Answer:** 15, 23, 42, 47, 51, 24
+- **Explanation:** Pass by pass: after pass 1, 15, 47, 51, 23, 42, 24; after pass 2, 15, 47, 51, 23, 42, 24; after pass 3, 15, 23, 47, 51, 42, 24; after pass 4, 15, 23, 42, 47, 51, 24.
+- **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-quick-sort-partition (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 33, 60, 41, 24, 56, 29. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 24, 29, 33, 60, 41, 56
+- **Explanation:** The pivot is 33. Smaller: 24, 29. The others: 60, 41, 56. So the list is 24, 29, 33, 60, 41, 56.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+
+### 2. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 30, 50, 48, 6, 53, 46. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 6, 30, 50, 48, 53, 46
+- **Explanation:** The pivot is 30. Smaller: 6. The others: 50, 48, 53, 46. So the list is 6, 30, 50, 48, 53, 46.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 53, 48, 55, 5, 19, 38. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 48, 5, 19, 38, 53, 55
+- **Explanation:** The pivot is 53. Smaller: 48, 5, 19, 38. The others: 55. So the list is 48, 5, 19, 38, 53, 55.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 35, 23, 55, 42, 58, 13. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 23, 13, 35, 55, 42, 58
+- **Explanation:** The pivot is 35. Smaller: 23, 13. The others: 55, 42, 58. So the list is 23, 13, 35, 55, 42, 58.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 26, 20, 36, 33, 49, 22. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 20, 22, 26, 36, 33, 49
+- **Explanation:** The pivot is 26. Smaller: 20, 22. The others: 36, 33, 49. So the list is 20, 22, 26, 36, 33, 49.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 27, 51, 6, 31, 42, 29. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 6, 27, 51, 31, 42, 29
+- **Explanation:** The pivot is 27. Smaller: 6. The others: 51, 31, 42, 29. So the list is 6, 27, 51, 31, 42, 29.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 23, 53, 52, 3, 16, 33. What is the list after the first partition? Give the items separated by commas.
+
+- **Answer:** 3, 16, 23, 53, 52, 33
+- **Explanation:** The pivot is 23. Smaller: 3, 16. The others: 53, 52, 33. So the list is 3, 16, 23, 53, 52, 33.
+- **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-binary-search-steps (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. A binary search looks for 34 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 6, 11, 34, 38, 51, 58, 67, 84, 88. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 51, 11, 34
+- **Explanation:** Step by step: low 0, high 8, mid 4, item 51; low 0, high 3, mid 1, item 11; low 2, high 3, mid 2, item 34. It finds 34 at position 2.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A binary search looks for 37 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 8, 9, 13, 21, 26, 27, 45, 56, 57, 62, 73, 77. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 27, 57, 45
+- **Explanation:** Step by step: low 0, high 11, mid 5, item 27; low 6, high 11, mid 8, item 57; low 6, high 7, mid 6, item 45. It stops without finding it.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. A binary search looks for 93 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 2, 4, 17, 21, 26, 28, 32, 41, 67, 85, 91, 92. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 28, 67, 91, 92
+- **Explanation:** Step by step: low 0, high 11, mid 5, item 28; low 6, high 11, mid 8, item 67; low 9, high 11, mid 10, item 91; low 11, high 11, mid 11, item 92. It stops without finding it.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A binary search looks for 12 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 12, 21, 38, 46, 61, 78, 81, 83, 90, 96, 99. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 61, 21, 4, 12
+- **Explanation:** Step by step: low 0, high 11, mid 5, item 61; low 0, high 4, mid 2, item 21; low 0, high 1, mid 0, item 4; low 1, high 1, mid 1, item 12. It finds 12 at position 1.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 5. A binary search looks for 8 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 5, 7, 8, 14, 41, 48, 60, 82, 90, 96. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 41, 7, 8
+- **Explanation:** Step by step: low 0, high 9, mid 4, item 41; low 0, high 3, mid 1, item 7; low 2, high 3, mid 2, item 8. It finds 8 at position 2.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A binary search looks for 83 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 23, 38, 47, 50, 63, 66, 76, 83. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 50, 66, 76, 83
+- **Explanation:** Step by step: low 0, high 8, mid 4, item 50; low 5, high 8, mid 6, item 66; low 7, high 8, mid 7, item 76; low 8, high 8, mid 8, item 83. It finds 83 at position 8.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A binary search looks for 72 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 36, 42, 65, 66, 88, 89, 91, 92, 93. Which items does it look at, in order? Give them separated by commas.
+
+- **Answer:** 66, 91, 88
+- **Explanation:** Step by step: low 0, high 9, mid 4, item 66; low 5, high 9, mid 7, item 91; low 5, high 6, mid 5, item 88. It stops without finding it.
+- **Hint:** Keep track of low, high and mid at every step.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-f-shortest-distance (alevel-cs-ocr-2-3-1-f, 7 questions)
+
+### 1. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 6, B-C 1, B-D 2, C-D 7, C-E 9, D-E 9, D-F 8, E-F 5. What is the length of the shortest path from A to E?
+
+- **Answer:** 12
+- **Explanation:** The shortest path is A-B-C-E, of length 12.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 2, B-C 3, B-D 1, C-D 2, C-E 1, D-E 3, D-F 5, E-F 4. What is the length of the shortest path from A to E?
+
+- **Answer:** 3
+- **Explanation:** The shortest path is A-C-E, of length 3.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 1, A-C 3, B-C 6, B-D 6, C-D 1, C-E 2, D-E 2, D-F 7, E-F 1. What is the length of the shortest path from A to F?
+
+- **Answer:** 6
+- **Explanation:** The shortest path is A-C-E-F, of length 6.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 4. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 4, A-C 8, B-C 4, B-D 2, C-D 6, C-E 5, D-E 3, D-F 4, E-F 2. What is the length of the shortest path from A to E?
+
+- **Answer:** 9
+- **Explanation:** The shortest path is A-B-D-E, of length 9.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 7, A-C 7, B-C 6, B-D 1, C-D 2, C-E 2, D-E 8, D-F 8, E-F 8. What is the length of the shortest path from A to F?
+
+- **Answer:** 16
+- **Explanation:** The shortest path is A-B-D-F, of length 16.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 6. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 1, B-C 6, B-D 7, C-D 8, C-E 7, D-E 3, D-F 2, E-F 7. What is the length of the shortest path from A to D?
+
+- **Answer:** 9
+- **Explanation:** The shortest path is A-C-D, of length 9.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 2, B-C 5, B-D 4, C-D 4, C-E 2, D-E 2, D-F 7, E-F 7. What is the length of the shortest path from A to F?
+
+- **Answer:** 11
+- **Explanation:** The shortest path is A-C-E-F, of length 11.
+- **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-e-stack-contents (alevel-cs-ocr-2-3-1-e, 7 questions)
+
+### 1. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 35, pop, push 58, push 32, push 14, push 10, pop, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 58, 32
+- **Explanation:** The pops remove 35, 10, 14, in that order. The stack is left holding 58, 32, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, pop, push 38, push 29, pop, push 46, push 57, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 38, 46
+- **Explanation:** The pops remove 4, 29, 57, in that order. The stack is left holding 38, 46, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 16, push 26, pop, push 7, push 46, push 38, push 60, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 16, 7, 46, 38
+- **Explanation:** The pops remove 26, 60, in that order. The stack is left holding 16, 7, 46, 38, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 6, pop, push 20, pop, push 10, push 18, push 17, push 52. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 10, 18, 17, 52
+- **Explanation:** The pops remove 6, 20, in that order. The stack is left holding 10, 18, 17, 52, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 58, push 32, push 29, pop, push 54, push 14, pop, push 9. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 58, 32, 54, 9
+- **Explanation:** The pops remove 29, 14, in that order. The stack is left holding 58, 32, 54, 9, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, push 28, push 16, pop, pop, pop, push 49, push 50. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 49, 50
+- **Explanation:** The pops remove 16, 28, 4, in that order. The stack is left holding 49, 50, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 60, push 30, push 34, pop, push 59, push 57, pop, push 42. Which items are in the stack now, from bottom to top? Give them separated by commas.
+
+- **Answer:** 60, 30, 59, 42
+- **Explanation:** The pops remove 34, 57, in that order. The stack is left holding 60, 30, 59, 42, bottom to top.
+- **Hint:** Write the stack down after each operation, with the top at the right.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-e-circular-queue-pointers (alevel-cs-ocr-2-3-1-e, 7 questions)
+
+### 1. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 31, enqueue 42, dequeue, enqueue 18, dequeue, enqueue 17, enqueue 12, dequeue, dequeue, enqueue 39. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 4, 0
+- **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 32, enqueue 16, dequeue, enqueue 13, enqueue 22, enqueue 57, dequeue, dequeue, enqueue 36. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 3, 1
+- **Explanation:** After 7 enqueues and 3 dequeues, wrapping round after position 4, the front pointer is 3 and the rear pointer is 1.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 8, dequeue, enqueue 22, enqueue 51, dequeue, dequeue, enqueue 32, enqueue 36, enqueue 8, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 4, 0
+- **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 4. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 37, enqueue 5, dequeue, dequeue, dequeue, enqueue 23, dequeue, enqueue 28, enqueue 20. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 4, 0
+- **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 5. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 36, dequeue, enqueue 56, enqueue 39, enqueue 52, dequeue, dequeue, enqueue 6, enqueue 42, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 4, 0
+- **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 6. A circular queue is stored in an array with 4 positions, numbered 0 to 3. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 3 goes back to 0. It carries out these operations: enqueue 2, dequeue, enqueue 43, dequeue, enqueue 31, enqueue 20, enqueue 13, dequeue, dequeue, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 1, 0
+- **Explanation:** After 5 enqueues and 5 dequeues, wrapping round after position 3, the front pointer is 1 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+
+### 7. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 39, enqueue 45, enqueue 17, enqueue 31, dequeue, dequeue, dequeue, dequeue, enqueue 32, enqueue 38. What are the front and rear pointers now? Give them as front, rear, separated by commas.
+
+- **Answer:** 4, 0
+- **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
+- **Hint:** Keep both pointers written down and update one of them at each operation.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-3-1-e-tree-traversal (alevel-cs-ocr-2-3-1-e, 7 questions)
+
+### 1. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 26, 63, 50, 75, 62, 21, 74. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 26, 21, 63, 50, 62, 75, 74
+- **Explanation:** The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 20, 58, 2, 9, 68, 94, 4. A post-order traversal visits a node's left subtree, then its right subtree, then the node. What does a post-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 4, 9, 2, 94, 68, 58, 20
+- **Explanation:** The root is 20. Walking the tree post-order gives 4, 9, 2, 94, 68, 58, 20.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 80, 33, 83, 91, 84, 35, 40. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 80, 33, 35, 40, 83, 91, 84
+- **Explanation:** The root is 80. Walking the tree pre-order gives 80, 33, 35, 40, 83, 91, 84.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 55, 52, 82, 9, 86, 80, 11. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 55, 52, 9, 11, 82, 80, 86
+- **Explanation:** The root is 55. Walking the tree pre-order gives 55, 52, 9, 11, 82, 80, 86.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 36, 62, 5, 64, 14, 99, 21. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 5, 14, 21, 36, 62, 64, 99
+- **Explanation:** The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 72, 58, 59, 62, 11, 95, 47. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 72, 58, 11, 47, 59, 62, 95
+- **Explanation:** The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 12, 66, 89, 10, 49, 90, 44. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
+
+- **Answer:** 10, 12, 44, 49, 66, 89, 90
+- **Explanation:** The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.
+- **Hint:** Draw the tree first, one insertion at a time, then walk it.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-for-loop-total (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 150
+- **Explanation:** total takes the values 20, 45, 75, 110, 150, so the program prints 150.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** total takes the values 6, 14, 24, 36, so the program prints 36.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 75
+- **Explanation:** total takes the values 5, 15, 30, 50, 75, so the program prints 75.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 60
+- **Explanation:** total takes the values 6, 15, 27, 42, 60, so the program prints 60.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 40
+- **Explanation:** total takes the values 4, 10, 18, 28, 40, so the program prints 40.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 18
+- **Explanation:** total takes the values 3, 9, 18, so the program prints 18.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 60
+- **Explanation:** total takes the values 4, 12, 24, 40, 60, so the program prints 60.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-while-loop-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 5
+- **Explanation:** x starts at 5. The loop body runs 5 times, and x becomes 10, 20, 40, 80, 160. Then 160 < 157 is false, so the loop stops and the program prints 5.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 4. The loop body runs 3 times, and x becomes 8, 16, 32. Then 32 < 30 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 4. The loop body runs 4 times, and x becomes 8, 16, 32, 64. Then 64 < 61 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 6. The loop body runs 3 times, and x becomes 12, 24, 48. Then 48 < 46 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 5. The loop body runs 4 times, and x becomes 10, 20, 40, 80. Then 80 < 79 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 3. The loop body runs 3 times, and x becomes 6, 12, 24. Then 24 < 23 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 7. The loop body runs 4 times, and x becomes 14, 28, 56, 112. Then 112 < 111 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-if-elseif-branch (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 59 is less than 68 but 59 >= 56, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 49 is less than 66 but 49 >= 47, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 2, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 33 is less than 42, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the word without quotation marks.
+
+- **Answer:** high
+- **Explanation:** 86 >= 83, so the program prints high.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 4, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 40 is less than 49, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 5, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 51 is less than 68 but 51 >= 49, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 36 is less than 45, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-nested-loop-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 21
+- **Explanation:** For i = 3 to 8 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 10
+- **Explanation:** For i = 1 to 4 the inner loop runs this many times: 4, 3, 2, 1; so the program prints 10.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 6
+- **Explanation:** For i = 2 to 4 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 21
+- **Explanation:** For i = 2 to 7 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** For i = 2 to 6 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** For i = 3 to 7 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 6
+- **Explanation:** For i = 3 to 5 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-do-until-loop (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** -3
+- **Explanation:** n takes the values 37, 32, 27, 22, 17, 12, 7, 2, -3, so the program prints -3.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** -4
+- **Explanation:** n takes the values 17, 10, 3, -4, so the program prints -4.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** -1
+- **Explanation:** n takes the values 39, 31, 23, 15, 7, -1, so the program prints -1.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 1
+- **Explanation:** n takes the values 21, 16, 11, 6, 1, so the program prints 1.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** -2
+- **Explanation:** n takes the values 47, 40, 33, 26, 19, 12, 5, -2, so the program prints -2.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** n takes the values 46, 40, 34, 28, 22, 16, 10, 4, so the program prints 4.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** n takes the values 48, 39, 30, 21, 12, 3, so the program prints 3.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-digit-sum (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** total takes the values 3, 8, 9, 15, so the program prints 15.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 16
+- **Explanation:** total takes the values 4, 13, 16, so the program prints 16.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 11
+- **Explanation:** total takes the values 3, 6, 9, 11, so the program prints 11.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 20
+- **Explanation:** total takes the values 4, 10, 18, 20, so the program prints 20.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 28
+- **Explanation:** total takes the values 5, 11, 19, 28, so the program prints 28.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 17
+- **Explanation:** total takes the values 6, 12, 17, so the program prints 17.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 24
+- **Explanation:** total takes the values 7, 11, 19, 24, so the program prints 24.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-array-maximum (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 30
+- **Explanation:** biggest starts as nums[0] = 3. After the pass for each i from 1 to 4, biggest is 30, 30, 30, 30, so the program prints 30.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 31. After the pass for each i from 1 to 4, biggest is 31, 38, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 16. After the pass for each i from 1 to 4, biggest is 38, 38, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** biggest starts as nums[0] = 25. After the pass for each i from 1 to 3, biggest is 25, 32, 32, so the program prints 32.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** biggest starts as nums[0] = 21. After the pass for each i from 1 to 4, biggest is 21, 36, 36, 36, so the program prints 36.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 33
+- **Explanation:** biggest starts as nums[0] = 10. After the pass for each i from 1 to 4, biggest is 31, 31, 33, 33, so the program prints 33.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 27. After the pass for each i from 1 to 3, biggest is 27, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-b-recursive-function (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** f(1) to f(4) are 5, 11, 20, 32, so the program prints 32.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 45
+- **Explanation:** f(1) to f(5) are 3, 9, 18, 30, 45, so the program prints 45.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 22
+- **Explanation:** f(1) to f(4) are 4, 8, 14, 22, so the program prints 22.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 30
+- **Explanation:** f(1) to f(5) are 2, 6, 12, 20, 30, so the program prints 30.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** f(1) to f(5) are 4, 8, 14, 22, 32, so the program prints 32.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 19
+- **Explanation:** f(1) to f(3) are 4, 10, 19, so the program prints 19.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 46
+- **Explanation:** f(1) to f(5) are 4, 10, 19, 31, 46, so the program prints 46.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 8, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-b-recursive-countdown (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 20, 16, 12, 8, 4
+- **Explanation:** The calls print 20, 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 17, 13, 9, 5, 1
+- **Explanation:** The calls print 17, 13, 9, 5, 1; the next call has n = -3, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 15, 12, 9, 6, 3
+- **Explanation:** The calls print 15, 12, 9, 6, 3; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 15, 11, 7, 3
+- **Explanation:** The calls print 15, 11, 7, 3; the next call has n = -1, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 18, 14, 10, 6, 2
+- **Explanation:** The calls print 18, 14, 10, 6, 2; the next call has n = -2, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 11, 8, 5, 2
+- **Explanation:** The calls print 11, 8, 5, 2; the next call has n = -1, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 10, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-10`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 16, 12, 8, 4
+- **Explanation:** The calls print 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 11, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-11`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 3
+- **Explanation:** Inside bump the parameter count is 4 + 10 = 14; the global count stays 3, so the program prints 14, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 15, 3
+- **Explanation:** Inside bump the parameter count is 6 + 9 = 15; the global count stays 3, so the program prints 15, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 13, 9
+- **Explanation:** Inside bump the parameter count is 6 + 7 = 13; the global count stays 9, so the program prints 13, then 9.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 5, 3
+- **Explanation:** Inside bump the parameter count is 1 + 4 = 5; the global count stays 3, so the program prints 5, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 7, 3
+- **Explanation:** Inside bump the parameter count is 1 + 6 = 7; the global count stays 3, so the program prints 7, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 16, 6
+- **Explanation:** Inside bump the parameter count is 8 + 8 = 16; the global count stays 6, so the program prints 16, then 6.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 12, 6
+- **Explanation:** Inside bump the parameter count is 4 + 8 = 12; the global count stays 6, so the program prints 12, then 6.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 15, 2
+- **Explanation:** a refers to x, so x becomes 13 + 2 = 15; b is a copy, so y stays 2. The program prints 15, then 2.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 19, 4
+- **Explanation:** a refers to x, so x becomes 15 + 4 = 19; b is a copy, so y stays 4. The program prints 19, then 4.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 8, 5
+- **Explanation:** a refers to x, so x becomes 3 + 5 = 8; b is a copy, so y stays 5. The program prints 8, then 5.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 6
+- **Explanation:** a refers to x, so x becomes 8 + 6 = 14; b is a copy, so y stays 6. The program prints 14, then 6.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 19, 6
+- **Explanation:** a refers to x, so x becomes 13 + 6 = 19; b is a copy, so y stays 6. The program prints 19, then 6.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 10, 5
+- **Explanation:** a refers to x, so x becomes 5 + 5 = 10; b is a copy, so y stays 5. The program prints 10, then 5.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 9
+- **Explanation:** a refers to x, so x becomes 5 + 9 = 14; b is a copy, so y stays 9. The program prints 14, then 9.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-d-function-calls (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 135
+- **Explanation:** area(9, 8) returns 72 and area(7, 9) returns 63, so the program prints 135.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 93
+- **Explanation:** area(9, 8) returns 72 and area(3, 7) returns 21, so the program prints 93.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 2, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 46
+- **Explanation:** area(4, 7) returns 28 and area(3, 6) returns 18, so the program prints 46.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 47
+- **Explanation:** area(2, 6) returns 12 and area(7, 5) returns 35, so the program prints 47.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 4, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 69
+- **Explanation:** area(3, 9) returns 27 and area(7, 6) returns 42, so the program prints 69.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 5, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** area(9, 2) returns 18 and area(3, 6) returns 18, so the program prints 36.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 42
+- **Explanation:** area(3, 2) returns 6 and area(4, 9) returns 36, so the program prints 42.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-arithmetic (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. This Little Man Computer program is given the inputs 30 then 32. What does it output?
+
+- **Answer:** 43
+- **Explanation:** The accumulator holds 32 + 30 = 62, then 62 - 19 = 43, so it outputs 43.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. This Little Man Computer program is given the inputs 49 then 10. What does it output?
+
+- **Answer:** 40
+- **Explanation:** The accumulator holds 10 + 49 = 59, then 59 - 19 = 40, so it outputs 40.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. This Little Man Computer program is given the inputs 17 then 25. What does it output?
+
+- **Answer:** 34
+- **Explanation:** The accumulator holds 25 + 17 = 42, then 42 - 8 = 34, so it outputs 34.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. This Little Man Computer program is given the inputs 23 then 18. What does it output?
+
+- **Answer:** 23
+- **Explanation:** The accumulator holds 18 + 23 = 41, then 41 - 18 = 23, so it outputs 23.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. This Little Man Computer program is given the inputs 21 then 16. What does it output?
+
+- **Answer:** 17
+- **Explanation:** The accumulator holds 16 + 21 = 37, then 37 - 20 = 17, so it outputs 17.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. This Little Man Computer program is given the inputs 20 then 49. What does it output?
+
+- **Answer:** 62
+- **Explanation:** The accumulator holds 49 + 20 = 69, then 69 - 7 = 62, so it outputs 62.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. This Little Man Computer program is given the inputs 49 then 27. What does it output?
+
+- **Answer:** 60
+- **Explanation:** The accumulator holds 27 + 49 = 76, then 76 - 16 = 60, so it outputs 60.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-countdown (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 17, 13, 9, 5, 1
+- **Explanation:** It outputs 17, 13, 9, 5, 1; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 12, 9, 6, 3, 0
+- **Explanation:** It outputs 12, 9, 6, 3, 0; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 21, 16, 11, 6, 1
+- **Explanation:** It outputs 21, 16, 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 11, 6, 1
+- **Explanation:** It outputs 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 20, 16, 12, 8, 4, 0
+- **Explanation:** It outputs 20, 16, 12, 8, 4, 0; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 28, 23, 18, 13, 8, 3
+- **Explanation:** It outputs 28, 23, 18, 13, 8, 3; the next value is -2, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 22, 17, 12, 7, 2
+- **Explanation:** It outputs 22, 17, 12, 7, 2; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-bigger (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?
+
+- **Answer:** 67
+- **Explanation:** After SUB first the accumulator holds 67 - 23 = 44, so BRP branches to showb and the program outputs 67.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?
+
+- **Answer:** 38
+- **Explanation:** After SUB first the accumulator holds 15 - 38 = -23, so BRP does not branch and the program outputs 38.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?
+
+- **Answer:** 76
+- **Explanation:** After SUB first the accumulator holds 76 - 49 = 27, so BRP branches to showb and the program outputs 76.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?
+
+- **Answer:** 67
+- **Explanation:** After SUB first the accumulator holds 67 - 56 = 11, so BRP branches to showb and the program outputs 67.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?
+
+- **Answer:** 69
+- **Explanation:** After SUB first the accumulator holds 69 - 50 = 19, so BRP branches to showb and the program outputs 69.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?
+
+- **Answer:** 35
+- **Explanation:** After SUB first the accumulator holds 35 - 20 = 15, so BRP branches to showb and the program outputs 35.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?
+
+- **Answer:** 22
+- **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.

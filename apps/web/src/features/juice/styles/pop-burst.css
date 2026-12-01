@@ -1,0 +1,269 @@
+@import '@fontsource/baloo-2/800.css';
+/*
+ * Pop Burst, an unlockable effect style (J10b, docs/GAME_FEEL.md). Loud, bouncy and saturated:
+ * jelly cards with a chunky bottom edge, gold for wins, round confetti. Every rule is scoped to
+ * the style. Transforms and opacity only. Colours chosen for AA with the text on them.
+ */
+:root[data-effect-style='pop-burst'] {
+  --pb-night: #5b33d6;
+  --pb-plum: #8a2bc2;
+  --pb-gold: #ffe066;
+  --pb-gold-edge: #e0a800;
+  --pb-ink: #3a1a7a;
+  --pb-violet: #5a2fc0;
+}
+
+/* ---------- Home ---------- */
+:root[data-effect-style='pop-burst'] .page-header .pill {
+  box-shadow: 0 3px 0 rgb(0 0 0 / 22%);
+}
+
+:root[data-effect-style='pop-burst'] .hex--mastered .hex__shape {
+  --hex-border: var(--pb-gold-edge);
+  --hex-fill: var(--pb-gold);
+}
+
+/* ---------- Rewards ---------- */
+:root[data-effect-style='pop-burst'] .rewards__step {
+  border-radius: 10px;
+}
+
+:root[data-effect-style='pop-burst'] .rewards__step--earned {
+  background: var(--pb-gold);
+  color: var(--pb-violet);
+  box-shadow: 0 3px 0 var(--pb-gold-edge);
+}
+
+/* ---------- Lesson moments ---------- */
+:root[data-effect-style='pop-burst'] .combo-badge {
+  background: var(--pb-gold);
+  color: var(--pb-violet);
+  box-shadow: 0 3px 0 var(--pb-gold-edge);
+  animation: pb-stamp var(--motion-medium) var(--ease-spring);
+}
+
+:root[data-effect-style='pop-burst'] .star--earned polygon {
+  fill: var(--pb-gold);
+  stroke: var(--pb-gold-edge);
+}
+
+:root[data-effect-style='pop-burst'] .star--earned {
+  animation: pb-drop var(--motion-medium) var(--ease-spring) forwards;
+}
+
+:root[data-effect-style='pop-burst'] .burst__particle,
+:root[data-effect-style='pop-burst'] .confetti__piece {
+  border-radius: 50%;
+}
+
+:root[data-effect-style='pop-burst'] .confetti__piece {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-effect-style='pop-burst'] .spark-0 {
+  background: #ffe066;
+}
+
+:root[data-effect-style='pop-burst'] .spark-1 {
+  background: #ff7a59;
+}
+
+:root[data-effect-style='pop-burst'] .spark-2 {
+  background: #7cf2ff;
+}
+
+:root[data-effect-style='pop-burst'] .spark-3 {
+  background: #b8ff6a;
+}
+
+:root[data-effect-style='pop-burst'] .float-up {
+  color: var(--pb-gold);
+  text-shadow: 0 3px 0 var(--pb-violet);
+}
+
+/* The badge stamps in from big; stars drop in with a thump. */
+@keyframes pb-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pb-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) scale(2.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-effect-style='pop-burst'] .combo-badge,
+  :root[data-effect-style='pop-burst'] .star--earned {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- J15a: button tiles and page transition (a bouncy pop-in) ---------- */
+:root[data-effect-style='pop-burst'] .button-tile {
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #7b54f0 0%, var(--pb-night) 60%, var(--pb-violet) 100%);
+  box-shadow:
+    0 6px 0 #3a1a7a,
+    0 10px 18px rgb(91 51 214 / 30%);
+  color: #fff;
+}
+
+:root[data-effect-style='pop-burst'] .button-tile::before {
+  position: absolute;
+  inset: 6px 12px auto;
+  height: 32%;
+  border-radius: 18px;
+  background: linear-gradient(rgb(255 255 255 / 45%), rgb(255 255 255 / 0%));
+  content: '';
+  pointer-events: none;
+}
+
+:root[data-effect-style='pop-burst'] .button-tile__icon {
+  background: var(--pb-gold);
+  color: var(--pb-ink);
+  box-shadow: 0 3px 0 var(--pb-gold-edge);
+}
+
+:root[data-effect-style='pop-burst'] .button-tile__badge {
+  background: rgb(255 255 255 / 20%);
+  color: #fff;
+}
+
+:root[data-effect-style='pop-burst'] .button-tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3a1a7a;
+}
+
+:root[data-effect-style='pop-burst'] .page-enter {
+  animation: pb-pop-in 340ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+:root[data-effect-style='pop-burst'] .page-enter.page-enter--back {
+  animation: pb-pop-back 300ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes pb-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes pb-pop-back {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- Home and the next topic (J15c) ---------- */
+:root[data-effect-style='pop-burst'] .home-next {
+  background: linear-gradient(120deg, #ffd6ec, #e6dcff);
+}
+
+:root[data-effect-style='pop-burst'] .home-next__kicker {
+  color: var(--pb-ink);
+}
+
+:root[data-effect-style='pop-burst'] .home-cta {
+  border-color: var(--pb-gold-edge);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fff0a8 0%, var(--pb-gold) 55%, #ffd23f 100%);
+  box-shadow:
+    0 7px 0 var(--pb-gold-edge),
+    0 12px 22px rgb(224 168 0 / 35%);
+}
+
+:root[data-effect-style='pop-burst'] .unit-path__step--next .hex__shape {
+  filter: drop-shadow(0 6px 0 var(--pb-gold-edge));
+}
+
+/* J15s: the style's own background pattern, drawn in the look's ink. */
+:root[data-effect-style='pop-burst'][data-pattern='on'] body::before {
+  -webkit-mask-image: url('./patterns/pop-burst.svg');
+  mask-image: url('./patterns/pop-burst.svg');
+  -webkit-mask-size: 240px 240px;
+  mask-size: 240px 240px;
+}
+
+/* ---------- J15s: the full look (mirrors looks.ts; a test keeps them in step) ---------- */
+:root[data-effect-style='pop-burst']:not([data-theme='dark']) {
+  --color-background: #fff1fa;
+  --color-surface: #ffffff;
+  --color-border: #efc6e2;
+  --color-text: #2e1660;
+  --color-text-secondary: #62468e;
+  --color-primary: #5b33d6;
+  --color-primary-edge: #4a22b8;
+  --color-primary-soft: #efe6ff;
+  --color-text-on-primary: #ffffff;
+  --color-track: #8a6fa8;
+  --color-locked-soft: #f3e8f5;
+  --color-mastery-fill: #ffd9ee;
+  --color-challenge: #3a1a7a;
+  --color-challenge-edge: #3a1a7a;
+  --shadow-3d-neutral: 0 6px 0 #e4b8dc;
+  --shadow-3d-primary: 0 6px 0 #3a1a7a;
+  --shadow-card: 0 6px 0 #f2cfe8;
+  --radius-sm: 20px;
+  --radius-md: 22px;
+  --radius-lg: 26px;
+  --font-heading: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --pattern-ink: rgb(255 79 163 / 10%);
+  --page-wash:
+    radial-gradient(circle at 15% 20%, rgba(255, 224, 102, 0.35), transparent 30%),
+    radial-gradient(circle at 85% 70%, rgba(155, 92, 242, 0.18), transparent 35%);
+  --page-texture: none;
+}
+
+:root[data-effect-style='pop-burst'][data-theme='dark'] {
+  --color-background: #7a32e0;
+  --color-surface: #5a20bb;
+  --color-border: #ffffff;
+  --color-text: #ffffff;
+  --color-text-secondary: #f1e6ff;
+  --color-primary: #c8186f;
+  --color-primary-edge: #ffdc5c;
+  --color-primary-soft: #5a1fbf;
+  --color-text-on-primary: #ffffff;
+  --color-track: #cdb6ff;
+  --color-locked-soft: #7a3be0;
+  --color-mastery-fill: #3f168f;
+  --color-challenge: #2a0e66;
+  --color-challenge-edge: #ffffff;
+  --shadow-3d-neutral: 0 5px 0 #4a1fa8;
+  --shadow-3d-primary: 0 5px 0 #7a0c45;
+  --shadow-card: 0 8px 0 rgb(74 31 168 / 55%);
+  --radius-sm: 14px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --font-heading: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+  --pattern-ink: rgb(255 122 192 / 9%);
+  --page-wash: linear-gradient(165deg, #4a1fa8 0%, #6a2bc4 48%, #8a2f6e 100%);
+  --page-texture: none;
+}
+/* ---------- end of the full look ---------- */

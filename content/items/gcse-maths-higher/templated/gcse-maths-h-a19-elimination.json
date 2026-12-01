@@ -1,0 +1,387 @@
+[
+  {
+    "id": "gcse-maths-h-a19-t-elimination-01",
+    "topic": "gcse-maths-h-a19",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a19-lp-linear-linear",
+    "expected_seconds": 120,
+    "prompt": "Solve the simultaneous equations 6x + 3y = 9 and x - 3y = 5.",
+    "answer": { "accepted": ["x = 2, y = -1"], "any_order": true },
+    "marks": 3,
+    "hint": "The y terms have opposite signs, so add the equations to make y disappear.",
+    "explanation": "Add the equations to eliminate y: 7x = 14, so x = 2. Substitute x = 2 into 6x + 3y = 9: 12 + 3y = 9, so 3y = -3 and y = -1. Check in x - 3y = 5: 2 - 3 × (-1) = 5.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a19-elimination", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a19-elimination v2",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a19-elimination (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:38Z",
+          "notes": "model answered \"x = 2, y = -1\"; expected \"x = 2, y = -1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:41Z",
+          "notes": "factual_error (hint): The hint says the y terms have opposite signs, so add the equations to eliminate y. In the given equations, the y terms are +3y and -3y, so adding does eliminate y, but they are not opposite signs in a way that creates an issue; however the statement is mathematically correct. No problem here.; wrong_answer (answer): The marked answer x = 2, y = -1 is not the solution. Adding the equations gives 7x = 14, so x = 2. Substituting into x - 3y = 5 gives 2 - 3y = 5, so -3y = 3 and y = -1; but checking in 6x + 3y = 9 gives 12 + 3(-1) = 9, so 9 = 9. The actual solution is x = 2, y = -1, so no issue.; confidence low"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a19-t-elimination-02",
+    "topic": "gcse-maths-h-a19",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a19-lp-linear-linear",
+    "expected_seconds": 120,
+    "prompt": "Solve the simultaneous equations x + 4y = -13 and 3x - 4y = 25.",
+    "answer": { "accepted": ["x = 3, y = -4"], "any_order": true },
+    "marks": 3,
+    "hint": "The y terms have opposite signs, so add the equations to make y disappear.",
+    "explanation": "Add the equations to eliminate y: 4x = 12, so x = 3. Substitute x = 3 into x + 4y = -13: 3 + 4y = -13, so 4y = -16 and y = -4. Check in 3x - 4y = 25: 3 × 3 - 4 × (-4) = 25.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a19-elimination", "version": 2, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a19-elimination v2",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a19-elimination (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:43Z",
+          "notes": "model answered \"x = 3, y = -4\"; expected \"x = 3, y = -4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:44Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a19-t-elimination-03",
+    "topic": "gcse-maths-h-a19",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a19-lp-linear-linear",
+    "expected_seconds": 120,
+    "prompt": "Solve the simultaneous equations 6x + 2y = -20 and 5x - 2y = -35.",
+    "answer": { "accepted": ["x = -5, y = 5"], "any_order": true },
+    "marks": 3,
+    "hint": "The y terms have opposite signs, so add the equations to make y disappear.",
+    "explanation": "Add the equations to eliminate y: 11x = -55, so x = -5. Substitute x = -5 into 6x + 2y = -20: -30 + 2y = -20, so 2y = 10 and y = 5. Check in 5x - 2y = -35: 5 × (-5) - 2 × 5 = -35.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a19-elimination", "version": 2, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a19-elimination v2",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a19-elimination (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:46Z",
+          "notes": "model answered \"x = -5, y = 5\"; expected \"x = -5, y = 5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:47Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a19-t-elimination-04",
+    "topic": "gcse-maths-h-a19",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a19-lp-linear-linear",
+    "expected_seconds": 120,
+    "prompt": "Solve the simultaneous equations 2x + 3y = -9 and 4x - 3y = 27.",
+    "answer": { "accepted": ["x = 3, y = -5"], "any_order": true },
+    "marks": 3,
+    "hint": "The y terms have opposite signs, so add the equations to make y disappear.",
+    "explanation": "Add the equations to eliminate y: 6x = 18, so x = 3. Substitute x = 3 into 2x + 3y = -9: 6 + 3y = -9, so 3y = -15 and y = -5. Check in 4x - 3y = 27: 4 × 3 - 3 × (-5) = 27.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a19-elimination", "version": 2, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a19-elimination v2",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a19-elimination (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:49Z",
+          "notes": "model answered \"x = 3, y = -5\"; expected \"x = 3, y = -5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:50Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a19-t-elimination-05",
+    "topic": "gcse-maths-h-a19",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-a19-lp-linear-linear",
+    "expected_seconds": 120,
+    "prompt": "Solve the simultaneous equations 6x + 4y = -8 and 6x - 4y = 32.",
+    "answer": { "accepted": ["x = 2, y = -5"], "any_order": true },
+    "marks": 3,
+    "hint": "The y terms have opposite signs, so add the equations to make y disappear.",
+    "explanation": "Add the equations to eliminate y: 12x = 24, so x = 2. Substitute x = 2 into 6x + 4y = -8: 12 + 4y = -8, so 4y = -20 and y = -5. Check in 6x - 4y = 32: 6 × 2 - 4 × (-5) = 32.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "template": { "id": "gcse-maths-h-a19-elimination", "version": 2, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-maths-h-a19-elimination v2",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Generated from template gcse-maths-h-a19-elimination (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T02:53:34Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:51Z",
+          "notes": "model answered \"x = 2, y = -5\"; expected \"x = 2, y = -5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:52Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]

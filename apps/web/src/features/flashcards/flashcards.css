@@ -1,0 +1,245 @@
+/* Flashcards (workstream F). */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+}
+
+.tabs__tab {
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The current tab is filled, like a selected chip (J17x part 2; the soft fill failed in dark). */
+.tabs__tab--active {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.tabs__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.review {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.deck-header__subject {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.deck-header__topic {
+  margin: 0;
+}
+
+/* The card flips in 3D: both faces share one spot; the back is turned away until flipped. */
+.flip-card {
+  perspective: 1200px;
+}
+
+.flip-card__inner {
+  position: relative;
+  /* F20/F21: both faces share one grid cell, so the card is as tall as its taller face and keeps
+     that height when it turns (nothing below it moves). */
+  display: grid;
+  min-height: 240px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+.flip-card--flipped .flip-card__inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card__face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card__face--back {
+  transform: rotateY(180deg);
+  border-color: var(--color-success);
+  /* Room for Explain in the corner (F21). */
+  padding-bottom: calc(var(--space-6) + var(--tap-target));
+}
+
+/* F21: Explain on the turned-over card face, in its bottom corner. A sibling of the card (not
+   inside its turn button), so it is its own control; small to look at, 44px to tap. */
+.flip-card-wrap {
+  position: relative;
+}
+
+.flip-card__explain {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+/* F20: a multiple choice card's choices, on its front. */
+.flip-card__choices {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.flip-card__choice {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* The answer face's content, laid out before reveal so the card keeps one height. */
+.flip-card__answer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.flip-card__verdict {
+  margin: 0;
+  font-weight: var(--font-weight-black);
+}
+
+.flip-card__label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flip-card__text {
+  margin: auto 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-extrabold);
+  text-align: center;
+}
+
+.flip-card__ref {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card__inner {
+    transition: none;
+  }
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.ratings .btn {
+  flex-direction: column;
+  padding-inline: var(--space-1);
+}
+
+.ratings__label {
+  font-weight: var(--font-weight-black);
+}
+
+.ratings__when {
+  font-size: var(--font-size-sm);
+}
+
+.deck-done__xp {
+  color: var(--color-warning-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-black);
+}
+
+.deck-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.deck-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.deck-list__title {
+  margin: 0;
+  font-weight: var(--font-weight-extrabold);
+}
+
+.card-form {
+  display: grid;
+  /* F15: a grid track defaults to fit its widest box; minmax(0, 1fr) lets it shrink to the card. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* F15 (bug report, 412 px phone): an input, textarea or select is as wide as its default size or
+   its longest option, which grows with the text size and pushed the page sideways. They now fill
+   the card and can shrink, and a long topic name is cut short inside its box. */
+.card-form .field {
+  min-width: 0;
+}
+
+.card-form .field__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card-form select.field__input {
+  text-overflow: ellipsis;
+}
+
+/* F7: the card turns by tap or keyboard. */
+.flip-card {
+  cursor: pointer;
+  border-radius: var(--radius-lg, 16px);
+}
+
+.flip-card--choice {
+  cursor: default;
+}
+
+.flip-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}

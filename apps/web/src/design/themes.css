@@ -1,0 +1,152 @@
+/*
+ * Themes (workstream J8): dark mode, the colour-blind friendly palette and the doodle background.
+ * features/appearance sets data-theme, data-palette and data-pattern on <html> (and
+ * public/appearance-boot.js does so before first paint). Values mirror design/themes.ts.
+ */
+
+/* ---------- Dark theme ---------- */
+:root[data-theme='dark'] {
+  --color-primary: #6c47f5;
+  --color-primary-edge: #c4b5ff;
+  --color-primary-soft: #2d2652;
+  --color-text: #eceaf5;
+  --color-text-secondary: #b5b1c8;
+  --color-text-on-primary: #ffffff;
+  --color-text-on-gold: #2b2b3a;
+  --color-border: #3a3552;
+  --color-track: #7c7699;
+  --color-surface: #1f1b33;
+  --color-background: #14112a;
+  --color-success: #0b8457;
+  --color-success-edge: #8be7be;
+  --color-success-soft: #163a2c;
+  --color-warning: #ff7a2f;
+  --color-warning-text: #ffb98a;
+  --color-warning-soft: #3d2615;
+  --color-danger: #c62828;
+  --color-danger-edge: #ff9e9e;
+  --color-gold: #ffc83d;
+  --color-streak: #ff9f1c;
+  --color-locked: #6b6782;
+  --color-locked-soft: #2c2842;
+  --color-mastery-fill: #3b3170;
+  --color-weak: #ff8a4c;
+  --color-challenge: #0e0c1a;
+  --color-challenge-edge: #8a83b0;
+  --color-pip: #ff7a2f;
+  --color-pip-side: #e35f17;
+  --color-pip-ears: #3a2622;
+  --color-pip-muzzle: #f7f3ee;
+  --shadow-3d-neutral: 0 5px 0 #3a3552;
+  --shadow-card: 0 2px 0 #3a3552;
+  --focus-ring: 0 0 0 3px #14112a, 0 0 0 6px #c4b5ff;
+  --pattern-ink: rgb(196 181 255 / 7%);
+  color-scheme: dark;
+}
+
+/* In dark mode, violet text uses the lighter link colour so it stays readable on dark surfaces. */
+:root[data-theme='dark'] a:not(.btn) {
+  color: var(--color-primary-edge);
+}
+
+:root[data-theme='dark'] .btn--secondary {
+  color: var(--color-primary-edge);
+}
+
+/* Small fixes for parts that used a light-only colour as text. */
+:root[data-theme='dark'] .mission__time {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme='dark'] .field__error {
+  color: var(--color-danger-edge);
+}
+
+:root[data-theme='dark'] select {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Get help follows the theme with its own high-contrast colours (features/help/help.css, W3). */
+
+/* Reading tints become gentle dark tints in dark mode (text keeps its contrast). */
+:root[data-theme='dark'][data-reading-tint='cream'] {
+  --color-background: #1d1912;
+  --color-surface: #29241a;
+}
+
+:root[data-theme='dark'][data-reading-tint='blue'] {
+  --color-background: #111a26;
+  --color-surface: #1a2535;
+}
+
+/* ---------- Colour-blind friendly palette: right is blue, wrong is orange ---------- */
+:root[data-palette='colourblind'] {
+  --color-success: #1f6fd1;
+  --color-success-edge: #134a8e;
+  --color-success-soft: #e3eefb;
+  --color-danger: #b34f00;
+  --color-danger-edge: #7a3500;
+  --color-weak: #b34f00;
+  --arena-correct: #1f6fd1;
+  --arena-correct-edge: #134a8e;
+  --shadow-3d-success: 0 5px 0 #134a8e;
+  --shadow-3d-danger: 0 5px 0 #7a3500;
+}
+
+:root[data-theme='dark'][data-palette='colourblind'] {
+  --color-success: #1f6fd1;
+  --color-success-edge: #9cc4f5;
+  --color-success-soft: #15304f;
+  --color-danger: #b34f00;
+  --color-danger-edge: #ffb98a;
+  --color-weak: #ff9a57;
+  --arena-correct: #1f6fd1;
+  --arena-correct-edge: #134a8e;
+}
+
+/* ---------- Doodle background ---------- */
+:root {
+  --pattern-ink: rgb(108 71 245 / 7%);
+}
+
+/* A fixed layer behind everything: decorative only, very low contrast, never under text cards. */
+:root[data-pattern='on'] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--pattern-ink);
+  -webkit-mask: url('./doodle-scatter.svg') 0 0 / 1080px 1080px repeat;
+  mask: url('./doodle-scatter.svg') 0 0 / 1080px 1080px repeat;
+}
+
+/* No pattern for high contrast or forced colours (Windows High Contrast). */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :root[data-pattern='on'] body::before {
+    display: none;
+  }
+}
+
+/*
+ * J17z (W21 contrast sweep, decision 0012): shared colours for controls, in every look. A control's
+ * edge (chips, tabs, inputs, selects) uses the secondary text colour, so it reaches 3:1 on the page
+ * and on cards; a selected chip, tab or toggle is filled with the main colour in light and the light
+ * edge colour in dark (the dark main colours are too dim on a dark page), with words that read on it.
+ */
+:root {
+  --color-control-edge: var(--color-text-secondary);
+  --color-selected: var(--color-primary);
+  --color-on-selected: var(--color-text-on-primary);
+  /* J17x part 2 (W21 painted sweep): focus rings in the look's edge colour (a deeper main colour in
+     light, the light accent in dark), which stands out 3:1 from every look's page in both modes. */
+  --color-focus: var(--color-primary-edge);
+  --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-focus);
+}
+
+:root[data-theme='dark'] {
+  --color-selected: var(--color-primary-edge);
+  --color-on-selected: var(--color-background);
+  --focus-ring: 0 0 0 3px var(--color-surface), 0 0 0 6px var(--color-focus);
+}

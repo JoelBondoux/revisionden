@@ -1,0 +1,37 @@
+.about__facts {
+  display: grid;
+  /* Labels size to their text but can shrink, so large text never pushes the values off-screen. */
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.about__facts dt {
+  font-weight: var(--font-weight-extrabold);
+  color: var(--color-text-secondary);
+}
+
+.about__facts dd {
+  margin: 0;
+}
+
+/* Long words, version numbers and the support email wrap instead of scrolling sideways, even at
+   320px with 200% text (WCAG 1.4.4 and 1.4.10). */
+.about {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.about__version h3 {
+  font-size: var(--font-size-md);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.about__version:first-child h3 {
+  margin-top: 0;
+}
+
+.about__licences {
+  font-size: var(--font-size-sm);
+  padding-left: var(--space-6);
+}

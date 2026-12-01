@@ -1,27 +1,383 @@
-"""Exact checking of maths working with SymPy. No AI involved."""
+"""Exact checking of maths working with SymPy. No AI involved.
+
+Student input is untrusted. Before anything reaches SymPy's parser it must pass these checks:
+
+- only digits, single letters, a short list of function names, + - * / ^ ( ) . | and spaces;
+- at most ``MAX_LENGTH`` characters;
+- no scientific-notation literals (``1e999``) and no powers inside exponents (``9^9^9``);
+- numeric exponents no larger than ``MAX_EXPONENT``.
+
+Names are looked up in a fixed table with Python builtins switched off, so nothing other than
+the symbols and functions listed here can be reached.
+"""
+
 import re
+import string
 
-from sympy import Symbol, simplify, solve, sympify
-from sympy.parsing.sympy_parser import parse_expr, standard_transformations
+from sympy import (
+    Abs,
+    acos,
+    acosh,
+    asin,
+    asinh,
+    atan,
+    atanh,
+    cos,
+    cosh,
+    E,
+    exp,
+    expand,
+    Expr,
+    Function,
+    I,
+    log,
+    N,
+    pi,
+    Pow,
+    preorder_traversal,
+    Rational,
+    simplify,
+    sin,
+    sinh,
+    solve,
+    sqrt,
+    Symbol,
+    tan,
+    tanh,
+)
+from sympy.parsing.sympy_parser import (
+    convert_xor,
+    implicit_multiplication,
+    parse_expr,
+    rationalize,
+    standard_transformations,
+)
 
-ALLOWED = re.compile(r"^[0-9a-zA-Z_+\-*/^().\s]*$")
-FORBIDDEN_WORDS = ("__", "import", "lambda", "exec", "eval", "open")
+from app.notation import normalise
+
+MAX_LENGTH = 200
+MAX_EXPONENT = 50
+
+ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|\s]+$")
+SCIENTIFIC_LITERAL = re.compile(r"\d\.?[eE][+-]?\d")
+FUNCTIONS = {
+    "sqrt": sqrt,
+    "sin": sin,
+    "cos": cos,
+    "tan": tan,
+    "log": log,
+    "ln": log,
+    "exp": exp,
+    "pi": pi,
+    "abs": Abs,
+    # Hyperbolic and inverse functions, under the names A-Level uses (S7).
+    "sinh": sinh,
+    "cosh": cosh,
+    "tanh": tanh,
+    "arsinh": asinh,
+    "arcosh": acosh,
+    "artanh": atanh,
+    "arcsin": asin,
+    "arccos": acos,
+    "arctan": atan,
+}
+TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
+# Reciprocal trigonometric functions (S7, for A-Level Maths). They are not functions of their own
+# here: the text is rewritten to the reciprocal before it is read, so sec(x) and 1/cos(x) are the
+# same thing to every check, evaluated or as written, and the division is there to be seen.
+RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
+MAX_REWRITTEN = 2000
 
 
-def _parse(text: str):
-    if not ALLOWED.match(text) or any(w in text for w in FORBIDDEN_WORDS):
+def is_name(word: str, extra=()) -> bool:
+    """True when a run of letters is a name the reader knows (a function, pi, or sec, cosec, cot),
+    or one of the ``extra`` names an opt-in mode adds for this reading (complex mode: ``arg``).
+    The one rule for this: anything that splits or checks runs of letters asks here."""
+    return word in FUNCTIONS or word in RECIPROCALS or word in extra
+
+
+def _names() -> dict:
+    names: dict = {letter: Symbol(letter) for letter in string.ascii_letters}
+    names.update(FUNCTIONS)
+    return names
+
+
+def _check_text(text: str, extra=()) -> None:
+    if not text.strip():
+        raise ValueError("Expression is empty")
+    if len(text) > MAX_LENGTH:
+        raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
+    if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
-    return parse_expr(text.replace("^", "**"), transformations=standard_transformations, evaluate=True)
+    if SCIENTIFIC_LITERAL.search(text):
+        raise ValueError("Write standard form as a x 10^n, not with e")
+    for word in re.findall(r"[a-zA-Z]+", text):
+        if len(word) > 1 and not is_name(word, extra):
+            raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
 
 
-def are_equivalent(a: str, b: str) -> bool:
+def _reciprocals(text: str) -> str:
+    """Rewrite ``sec(...)``, ``cosec(...)`` and ``cot(...)`` as the reciprocals they are."""
+    out, index = "", 0
+    while index < len(text):
+        word = re.match(r"[a-zA-Z]+", text[index:])
+        if not word:
+            out += text[index]
+            index += 1
+            continue
+        name, after = word.group(0), index + len(word.group(0))
+        if name not in RECIPROCALS:
+            out += name
+            index = after
+            continue
+        opening = after + len(text[after:]) - len(text[after:].lstrip())
+        if opening >= len(text) or text[opening] != "(":
+            raise ValueError(f"Write {name} with brackets: {name}(x)")
+        depth, closing = 0, opening
+        while closing < len(text):
+            depth += {"(": 1, ")": -1}.get(text[closing], 0)
+            if depth == 0:
+                break
+            closing += 1
+        if depth != 0:
+            raise ValueError(f"Unmatched bracket after {name} in {text!r}")
+        inside = _reciprocals(text[opening + 1:closing])
+        if not inside.strip():
+            raise ValueError(f"{name}() needs something inside its brackets")
+        out += RECIPROCALS[name].format(inside)
+        if len(out) > MAX_REWRITTEN:
+            raise ValueError("Expression is too long once sec, cosec and cot are written out")
+        index = closing + 1
+    return out
+
+
+def _bars(text: str) -> str:
+    """Rewrite a modulus written with bars as abs(...): ``|2x - 1|`` becomes ``abs(2x - 1)``.
+
+    Bars pair up from left to right, so ``|x - 1||x + 1|`` is a product of two moduli. Bars inside
+    bars are refused, because ``||x| - 3|`` can be read two ways: write the inner one as abs(...).
+    """
+    if "|" not in text:
+        return text
+    pieces = text.split("|")
+    if len(pieces) % 2 == 0:
+        raise ValueError(f"Unmatched | in {text!r}: a modulus needs a bar on each side")
+    out = pieces[0]
+    for inside, after in zip(pieces[1::2], pieces[2::2]):
+        if not inside.strip():
+            raise ValueError(f"Empty modulus in {text!r}: for a modulus inside a modulus, use abs(...)")
+        if inside.strip()[0] in "+*/^)" or inside.strip()[-1] in "+-*/^(":
+            raise ValueError(f"Could not read the modulus bars in {text!r}: use abs(...) instead")
+        before = "*" if re.search(r"[0-9a-zA-Z)]\s*$", out) else ""
+        then = "*" if re.match(r"\s*[0-9a-zA-Z(]", after) else ""
+        out += f"{before}abs({inside}){then}{after}"
+    return out
+
+
+def writes_modulus(text: str) -> bool:
+    """True when the text is written with a modulus, ``|...|`` or ``abs(...)``.
+
+    Decided from the text, before anything is parsed or subtracted: a modulus that cancels
+    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers. The text is split
+    into runs of letters exactly as the parser's name check splits it, so ``2abs(x)`` is seen as
+    the name ``abs`` just as the parser reads it. A run of letters longer than one is always a
+    function name (anything else is refused), so the run ``abs`` can only be the modulus.
+    """
+    text = normalise(text)
+    return "|" in text or "abs" in re.findall(r"[a-zA-Z]+", text)
+
+
+def _check_powers(expr: Expr) -> None:
+    for node in expr.atoms(Pow):
+        exponent = node.exp
+        nested = [p for p in exponent.atoms(Pow) if p.exp != -1]
+        if nested:
+            raise ValueError("Powers inside exponents are not supported")
+        if not exponent.free_symbols and abs(exponent) > MAX_EXPONENT:
+            raise ValueError(f"Exponents larger than {MAX_EXPONENT} are not supported")
+
+
+def parse(
+    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
+    euler: bool = False,
+    names: dict | None = None,
+) -> Expr:
+    """Parse one untrusted expression safely, or raise ValueError.
+
+    With ``evaluate=False`` the expression keeps the shape the student wrote, which is what
+    form checks (factorised, expanded) need. ``functions`` maps single letters to SymPy
+    functions (for example ``f`` to an undefined function, for graph transformations).
+
+    This is the engine's one way in for an expression, and a decimal is always read as the exact
+    fraction it writes (0.1 is 1/10, 2.675 is 2675/1000): nothing it returns holds a
+    floating-point number, so no comparison or rounding is ever made in floating point.
+    ``exact`` is kept so existing callers still work; it no longer changes anything.
+    With ``euler=True`` the letter e is Euler's number (A-Level); by default it is an unknown.
+
+    ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
+    ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
+    """
+    del exact
+    transformations = TRANSFORMATIONS + (rationalize,)
+    typed = normalise(text)
+    _check_text(typed, names or ())
+    # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
+    text = _reciprocals(_bars(typed))
+    euler_name = {"e": E} if euler else {}
+    names = {**_names(), **(functions or {}), **euler_name, **(names or {})}
+    try:
+        unevaluated = parse_expr(
+            text,
+            local_dict=names,
+            global_dict={"__builtins__": {}, **_sympy_core()},
+            transformations=transformations,
+            evaluate=False,
+        )
+        if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
+            raise ValueError(f"Could not read expression: {typed!r}")
+        _check_powers(unevaluated)
+        if not evaluate:
+            return unevaluated
+        return parse_expr(
+            text,
+            local_dict=names,
+            global_dict={"__builtins__": {}, **_sympy_core()},
+            transformations=transformations,
+            evaluate=True,
+        )
+    except ValueError:
+        raise
+    except Exception as err:  # SymPy raises many error types for malformed input
+        raise ValueError(f"Could not read expression: {typed!r}") from err
+
+
+def _sympy_core() -> dict:
+    """The constructors SymPy's parser emits for number literals and names."""
+    from sympy import Add, Float, Function, Integer, Mul, Rational
+
+    return {
+        "Add": Add,
+        "Mul": Mul,
+        "Pow": Pow,
+        "Integer": Integer,
+        "Float": Float,
+        "Rational": Rational,
+        "Symbol": Symbol,
+        "Function": Function,
+    }
+
+
+# Letters as real variables, for items that work in the real numbers (A-Level calculus), so that
+# sqrt(x^2) is |x| and ln|x| differentiates to 1/x. Said once, here.
+REAL_LETTERS = {name: Symbol(name, real=True) for name in string.ascii_letters}
+
+
+def reader(euler: bool = False, real: bool = False):
+    """The reader for one way of reading an item: ``read(text, evaluate=True)``.
+
+    Content checking and live marking must read an item the same way, so both get their reader
+    here: ``euler`` makes the letter e Euler's number, ``real`` makes every letter a real number.
+    With neither it is ``parse`` as it has always been.
+    """
+    if not isinstance(euler, bool) or not isinstance(real, bool):
+        raise ValueError("euler and real must be true or false")
+    functions = REAL_LETTERS if real else None
+
+    def read(text: str, evaluate: bool = True) -> Expr:
+        return parse(text, evaluate=evaluate, exact=True, euler=euler, functions=functions)
+    return read
+
+
+def parse_equation(text: str, euler: bool = False) -> Expr:
+    """Parse ``lhs = rhs`` into ``lhs - rhs``, or a plain expression into itself."""
+    parts = text.split("=")
+    if len(parts) == 1:
+        return parse(text, euler=euler)
+    if len(parts) != 2:
+        raise ValueError(f"Use exactly one = sign: {text!r}")
+    return parse(parts[0], euler=euler) - parse(parts[1], euler=euler)
+
+
+def _evaluated(tree: Expr) -> Expr:
+    """An unevaluated tree, evaluated in the ordinary way."""
+    return tree.func(*[_evaluated(argument) for argument in tree.args]) if tree.args else tree
+
+
+def restricted_parts(tree: Expr):
+    """The parts of an unevaluated expression that limit where it is defined, each evaluated.
+
+    The one list of what "restricted as written" means, for every mode: every power with a
+    negative or fractional (or non-numeric) exponent, so every denominator and root, and every
+    function applied to something (ln, tan, arg, a modulus). Whether a part would cancel when the
+    whole expression is read makes no difference: ``x^3/x`` reads as ``x^2``, but as written it
+    is not defined at 0. Shared with the A-Level Maths checks (``app/calculus.py``).
+    """
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part.func(*[_evaluated(argument) for argument in part.args])
+
+
+def is_zero(difference: Expr) -> bool:
+    """True when an expression is proved to be zero. The engine's one rule for "the same value":
+    every path that compares two values (equivalence, working lines, final answers, content
+    checks, solution sets, formulas, complex mode, matrices) asks this, so they cannot disagree.
+
+    Every step is exact. Nothing is ever zero because it is small: a value that cannot be proved
+    to be zero is not zero."""
+    forms = [difference]
+    if difference.has(I):
+        # Complex numbers (complex mode only: ordinary input has no imaginary unit). Written out
+        # in real and imaginary parts, or with every sine and cosine as an exponential.
+        forms += [expand(difference, complex=True), difference.rewrite(exp)]
+    if not difference.free_symbols and difference.has(asinh, acosh, atanh):
+        # A number written with an inverse hyperbolic function (artanh(1/2)) against its
+        # logarithm (ln(3)/2): SymPy shows these are equal only once both are logarithms.
+        forms.append(difference.rewrite(log))
+    return any(simplify(form) == 0 for form in forms)
+
+
+def clearly_different(a: Expr, b: Expr) -> bool:
+    """True when two numbers are proved to be different: worked out to 60 digits, they are more
+    than 10^-40 apart. This can prove a difference, never an equality (that is ``is_zero``)."""
+    difference = a - b
+    if difference.free_symbols:
+        return False
+    return bool(abs(N(difference, 60)) > Rational(1, 10**40))
+
+
+def same_value(a: Expr, b: Expr) -> bool:
+    """True when two parsed expressions are mathematically identical (see ``is_zero``)."""
+    return is_zero(a - b)
+
+
+def are_equivalent(a: str, b: str, euler: bool = False) -> bool:
     """True when two expressions are mathematically identical."""
-    return simplify(_parse(a) - _parse(b)) == 0
+    return same_value(parse(a, euler=euler), parse(b, euler=euler))
 
 
-def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
-    """True when the answers are exactly the solutions of expression = 0."""
+def solutions_match(
+    expression: str, answers: list[str], variable: str = "x", real: bool = False,
+    euler: bool = False,
+) -> bool:
+    """True when the answers are exactly the solutions of the equation (or expression = 0).
+
+    Complex solutions count unless ``real=True`` (A-Level: x^3 = 8 has the one real root 2).
+    """
     x = Symbol(variable)
-    expected = {sympify(s) for s in solve(_parse(expression), x)}
-    given = {sympify(_parse(s)) for s in answers}
-    return expected == given
+    equation = parse_equation(expression, euler=euler)
+    if writes_modulus(expression):
+        # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
+        real_x = Symbol(variable, real=True)
+        found = solve(equation.subs(x, real_x), real_x)
+    else:
+        found = solve(equation, x)
+    if real and any(s.is_real is None for s in found):
+        raise ValueError("could not tell whether every root is real")
+    expected = [s for s in found if not (real and s.is_real is False)]
+    given = [parse(s, euler=euler) for s in answers]
+    # Compared as sets, by value: every solution is given and every given value is a solution.
+    return all(any(same_value(e, g) for g in given) for e in expected) and all(
+        any(same_value(g, e) for e in expected) for g in given
+    )
