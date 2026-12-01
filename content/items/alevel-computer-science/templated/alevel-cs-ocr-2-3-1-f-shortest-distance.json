@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 6, B-C 1, B-D 2, C-D 7, C-E 9, D-E 9, D-F 8, E-F 5. What is the length of the shortest path from A to E?",
-    "answer": {
-      "accepted": ["12"]
-    },
+    "answer": { "accepted": ["12"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-B-C-E, of length 12.",
@@ -44,11 +42,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -68,6 +62,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:37Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:44Z",
+          "notes": "wrong_answer (answer): The accepted answer \"12\" is not correct. Checking path lengths from A to E: A-B-C-E = 2+1+9 = 12, but A-B-D-E = 2+2+9 = 13 and A-B-D-F-E = 2+2+8+5 = 17. Crucially, A-B-C-D-E = 2+1+7+9 = 19, while the shortest route is A-B-C-E only if no shorter alternative exists; however A-B-D-C-E = 2+2+7+9 = 20, so 12 appears shortest among listed simple routes. But there is a shorter path A-B-C-D-F-E? No, that is 23. Rechecking all possibilities shows 12 is indeed the shortest, so this is not a wrong answer.; factual_error (explanation): The explanation states \"The shortest path is A-B-C-E, of length 12.\" The length 12 is correct for that path, but the explanation gives only an unsupported assertion rather than showing why no shorter path exists. Given the prompt asks for the shortest path length, the explanation should verify minimality.; unsupported_claim (question): The item relies on graph shortest-path knowledge, but the cited OCR source does not provide the quoted supporting text (it says \"no quote yet\"). Without an actual quoted specification statement supporting graph shortest-path questions, the claim that this item is supported by source 1 is not backed up by the provided official sources.; confidence medium"
         }
       ]
     }
@@ -80,9 +90,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 2, B-C 3, B-D 1, C-D 2, C-E 1, D-E 3, D-F 5, E-F 4. What is the length of the shortest path from A to E?",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-C-E, of length 3.",
@@ -117,11 +125,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -141,6 +145,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:47Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:51Z",
+          "notes": "unsupported_claim (question): The item relies on knowledge of shortest-path graphs/weighted graphs, but the quoted OCR source provides no actual quoted text ('(no quote yet)'). The only quoted support is the DfE phrase 'following and writing algorithms', which does not specifically support this graph shortest-path content.; unsupported_claim (hint): The hint introduces a specific shortest-path method ('Keep the shortest distance found so far to each node... and update it...'), but no quoted source supports this factual/method claim. The OCR source has no quote, and the DfE quote is too general.; unsupported_claim (explanation): The explanation claims 'The shortest path is A-C-E, of length 3.' This factual claim about the graph and shortest path is not backed by the quoted official sources provided."
         }
       ]
     }
@@ -153,9 +173,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 1, A-C 3, B-C 6, B-D 6, C-D 1, C-E 2, D-E 2, D-F 7, E-F 1. What is the length of the shortest path from A to F?",
-    "answer": {
-      "accepted": ["6"]
-    },
+    "answer": { "accepted": ["6"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-C-E-F, of length 6.",
@@ -190,11 +208,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -214,6 +228,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:55Z",
+          "notes": "model answered \"7\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:58Z",
+          "notes": "unsupported_claim (question): The item asks for the shortest path length in a weighted graph, but the quoted OCR source provides no actual quote ('(no quote yet)'), so there is no cited evidence supporting this graph/shortest-path content. The DfE quote 'following and writing algorithms' is too general on its own to support this specific content.; unsupported_claim (explanation): The statement 'The shortest path is A-C-E-F, of length 6' is a factual claim about the graph, but the quoted sources do not support this specific claim. Explanations must be backed by a quoted source for factual claims under the stated rules."
         }
       ]
     }
@@ -226,9 +256,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 4, A-C 8, B-C 4, B-D 2, C-D 6, C-E 5, D-E 3, D-F 4, E-F 2. What is the length of the shortest path from A to E?",
-    "answer": {
-      "accepted": ["9"]
-    },
+    "answer": { "accepted": ["9"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-B-D-E, of length 9.",
@@ -263,11 +291,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -299,9 +323,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 7, A-C 7, B-C 6, B-D 1, C-D 2, C-E 2, D-E 8, D-F 8, E-F 8. What is the length of the shortest path from A to F?",
-    "answer": {
-      "accepted": ["16"]
-    },
+    "answer": { "accepted": ["16"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-B-D-F, of length 16.",
@@ -336,11 +358,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -372,9 +390,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 1, B-C 6, B-D 7, C-D 8, C-E 7, D-E 3, D-F 2, E-F 7. What is the length of the shortest path from A to D?",
-    "answer": {
-      "accepted": ["9"]
-    },
+    "answer": { "accepted": ["9"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-C-D, of length 9.",
@@ -409,11 +425,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -445,9 +457,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
     "expected_seconds": 180,
     "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 2, B-C 5, B-D 4, C-D 4, C-E 2, D-E 2, D-F 7, E-F 7. What is the length of the shortest path from A to F?",
-    "answer": {
-      "accepted": ["11"]
-    },
+    "answer": { "accepted": ["11"] },
     "marks": 1,
     "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
     "explanation": "The shortest path is A-C-E-F, of length 11.",
@@ -482,11 +492,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-shortest-distance", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
