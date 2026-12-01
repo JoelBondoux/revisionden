@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  equationFormErrors,
   auditReport,
   immutabilityErrors,
   loadContent,
@@ -1152,4 +1153,63 @@ test('a question with code keeps the program out of the prompt', async () => {
     await codeErrors({ prompt: 'What does this print?\n\nprint(1)' }),
     /the prompt has a line break; the program belongs in code/,
   );
+});
+
+// answer.equation (S4, lead ruling 2026-12-01, from F): an equation accepted in any form must not
+// be declared on an item that asks for a particular form, or 2y = 12 - x would pass for
+// "in the form y = mx + c". When a phrase is unsure, the validator refuses; the author can reword.
+test('answer.equation is refused when the prompt or mark scheme asks for a form', () => {
+  const item = (prompt) => ({
+    type: 'short_answer',
+    prompt,
+    answer: { accepted: ['y = 2x + 3'], equation: true },
+  });
+  for (const prompt of [
+    'Find the equation of the line. Give your answer in the form y = mx + c.',
+    'Find the equation of the tangent. Give your answer as ax + by = c.',
+    'Write the equation of the line, where a, b and c are integers.',
+    'Find the equation of the circle IN THE FORM x² + y² = r².',
+    'Write the equation with integer coefficients.',
+    'Give the equation in its simplest form.',
+  ]) {
+    assert.match(equationFormErrors(item(prompt)).join('; '), /asks for a particular form/, prompt);
+  }
+  assert.match(
+    equationFormErrors(
+      item('Find the equation of the line.'),
+      'Accept only answers in the form y = mx + c',
+    ).join('; '),
+    /asks for a particular form/,
+  );
+});
+
+test('answer.equation is allowed when nothing asks for a form, and ignored when undeclared', () => {
+  const ok = {
+    type: 'short_answer',
+    prompt: 'Find an equation of the line through (0, 6) with gradient -1/2.',
+    answer: { accepted: ['y = -x/2 + 6'], equation: true },
+  };
+  assert.deepEqual(equationFormErrors(ok), []);
+  const undeclared = {
+    ...ok,
+    prompt: 'Give your answer in the form y = mx + c.',
+    answer: { accepted: ['y = -x/2 + 6'] },
+  };
+  assert.deepEqual(equationFormErrors(undeclared), []);
+});
+
+test('the bank validator reports answer.equation on an item that asks for a form', async () => {
+  const plain = structuredClone(programItem);
+  delete plain.code;
+  delete plain.code_language;
+  delete plain.template;
+  const line = {
+    ...plain,
+    id: 'gcse-maths-h-a17-0099',
+    prompt: 'Find the equation of the line. Give your answer in the form y = mx + c.',
+    answer: { accepted: ['y = 2x + 3'], equation: true },
+  };
+  assert.match(messages(await check([line])), /asks for a particular form/);
+  const anyForm = { ...line, prompt: 'Find an equation of the line.' };
+  assert.doesNotMatch(messages(await check([anyForm])), /asks for a particular form/);
 });

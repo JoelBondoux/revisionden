@@ -819,6 +819,11 @@ Tags: #product #rules #limits #defaults
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
   LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
   S4, lead ruling on #510).
+  A short answer whose item declares `answer.equation` may be written as any equation with the
+  same solution set; only the maths engine's `equation` check decides (S6's), and anything but
+  one plain equation (trailing words, no "=" or two) is a mismatch (S4, lead ruling 2026-12-01).
+  The validator refuses `answer.equation` where the prompt or mark scheme asks for a form
+  (`FORM_PHRASES` in `scripts/content/validate.mjs`).
 - Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
   in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
 - Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,

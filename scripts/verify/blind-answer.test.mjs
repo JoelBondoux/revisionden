@@ -1094,3 +1094,101 @@ test('an item without code has the same prompt as before (S5 request)', () => {
   });
   assert.doesNotMatch(blindAnswerPrompt(plain).prompt, /Program|Little Man/);
 });
+
+// Equations in any form (S4, lead ruling 2026-12-01, for S6): when an item declares
+// answer.equation, an equation written another way is compared only by the maths engine's
+// `equation` check (same solution set), never by a second text rule. Without the declaration,
+// or with any trailing words, it stays a mismatch.
+const lineItem = (extra = {}) =>
+  draftItem('fixture-line', undefined, {
+    answer: { accepted: ['y = -x/2 + 6'], equation: true, ...extra },
+  });
+
+/** A fake engine for the `equation` kind: ok only for the listed givens; records every check. */
+function equationEngine(sameAs) {
+  const calls = [];
+  const maths = async (checks) => {
+    calls.push(...checks);
+    return checks.map((c) => ({ id: c.id, ok: c.kind === 'equation' && sameAs.includes(c.given) }));
+  };
+  return { maths, calls };
+}
+
+const blindWith = (item, answer, maths) =>
+  runBlindAnswer(item, fakeProvider({ answer, confidence: 'high', reasoning: '' }), {
+    now: AT,
+    maths,
+  });
+
+test('an equation in another form passes when the maths engine finds the same solution set', async () => {
+  const { maths, calls } = equationEngine(['y = -1/2*x + 6', 'x + 2y = 12']);
+  for (const answer of ['y = -1/2*x + 6', 'x + 2y = 12']) {
+    const r = await blindWith(lineItem(), answer, maths);
+    assert.equal(r.result, 'pass', answer);
+    assert.match(r.check.notes, /maths engine: same equation/);
+  }
+  assert.deepEqual(
+    calls.map((c) => [c.kind, c.expected, c.given]),
+    [
+      ['equation', 'y = -x/2 + 6', 'y = -1/2*x + 6'],
+      ['equation', 'y = -x/2 + 6', 'x + 2y = 12'],
+    ],
+  );
+});
+
+test('an equation the maths engine finds different fails, with no second text rule', async () => {
+  const { maths } = equationEngine([]);
+  // A different line, a variable-dependent multiple, and a different written domain: the engine
+  // says not the same, so each fails (lead: the last two are must-fails for S6's check).
+  for (const answer of ['y = -x/2 + 7', 'x*y + 2*y^2 = 12*y', 'x*y = 1']) {
+    const r = await blindWith(lineItem(), answer, maths);
+    assert.equal(r.result, 'fail', answer);
+    assert.match(r.check.notes, /maths engine: not the same equation/);
+  }
+  const reciprocal = draftItem('fixture-reciprocal', undefined, {
+    answer: { accepted: ['y = 1/x'], equation: true },
+  });
+  assert.equal((await blindWith(reciprocal, 'xy = 1', maths)).result, 'fail');
+});
+
+test('an equation with trailing words never reaches the maths engine and fails', async () => {
+  const { maths, calls } = equationEngine([
+    'y = -x/2 + 6, valid for x ≥ 0',
+    'y = -x/2 + 6 square units',
+  ]);
+  for (const answer of ['y = -x/2 + 6, valid for x ≥ 0', 'y = -x/2 + 6 square units']) {
+    assert.equal((await blindWith(lineItem(), answer, maths)).result, 'fail', answer);
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('an answer that is not exactly one equation never reaches the maths engine', async () => {
+  const { maths, calls } = equationEngine(['-x/2 + 6', 'y = -x/2 + 6 = 6 - x/2']);
+  assert.equal((await blindWith(lineItem(), '-x/2 + 6', maths)).result, 'fail');
+  assert.equal((await blindWith(lineItem(), 'y = -x/2 + 6 = 6 - x/2', maths)).result, 'fail');
+  assert.deepEqual(calls, []);
+});
+
+test('without answer.equation, an equation in another form stays a mismatch (a form may be asked for)', async () => {
+  const { maths, calls } = equationEngine(['y = -1/2*x + 6']);
+  const fixed = draftItem('fixture-fixed-form', undefined, {
+    answer: { accepted: ['y = -x/2 + 6'] },
+  });
+  assert.equal((await blindWith(fixed, 'y = -1/2*x + 6', maths)).result, 'fail');
+  assert.deepEqual(calls, []);
+});
+
+test('the listed equation itself still passes without asking the maths engine', async () => {
+  const { maths, calls } = equationEngine([]);
+  assert.equal((await blindWith(lineItem(), 'y = -x/2 + 6', maths)).result, 'pass');
+  assert.deepEqual(calls, []);
+});
+
+test('an equation is not accepted when the maths engine cannot run', async () => {
+  const broken = async () => {
+    throw new Error('engine down');
+  };
+  const r = await blindWith(lineItem(), 'x + 2y = 12', broken);
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /maths engine: not the same equation/);
+});

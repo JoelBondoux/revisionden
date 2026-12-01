@@ -443,6 +443,40 @@ async function formulaVerdict(item, answer, maths) {
   return { ok: Boolean(result?.ok) && missing.length === 0, notes };
 }
 
+/**
+ * One equation in maths notation and nothing else: exactly one "=", and no word but the maths
+ * engine's function names. Trailing words ("valid for x ≥ 0", "square units") fail closed.
+ */
+function plainEquation(text) {
+  const t = String(text).trim();
+  if (t.split('=').length !== 2) return null;
+  if (/[^0-9a-zA-Z\s+\-*/^().=√²³−·×]/.test(t)) return null;
+  const words = t.match(/[a-zA-Z]{2,}/g) ?? [];
+  return words.every((w) => EQUATION_WORDS.has(w)) ? t : null;
+}
+
+const EQUATION_WORDS = new Set(['sqrt', 'sin', 'cos', 'tan', 'ln', 'log', 'exp', 'pi']);
+
+/**
+ * An equation in any form (answer.equation): only the maths engine's `equation` check compares
+ * it (the same solution set), never a second text rule. { ok, notes } or null when the answer is
+ * not one plain equation.
+ */
+async function equationVerdict(item, answer, maths) {
+  const given = plainEquation(answer);
+  if (given === null) return null;
+  let result;
+  try {
+    [result] = await maths([
+      { id: item.id, kind: 'equation', expected: item.answer.accepted[0], given },
+    ]);
+  } catch {
+    result = null;
+  }
+  const ok = result?.ok === true;
+  return { ok, notes: [`maths engine: ${ok ? 'same equation' : 'not the same equation'}`] };
+}
+
 /** A worked expression answer compared by the maths engine's expression check. { ok, notes }. */
 async function expressionVerdict(item, answer, maths) {
   const given = withoutSubject(String(answer), item.answer.subject).trim();
@@ -590,6 +624,12 @@ export async function runBlindAnswer(
       ? await expressionVerdict(item, answer, maths)
       : null;
   if (engine) matches = engine.ok;
+  // An equation in any form (S4, for S6): the maths engine decides ("x + 2y = 12" for y = -x/2 + 6).
+  const equation =
+    !matches && !unread && item.type === 'short_answer' && item.answer?.equation === true
+      ? await equationVerdict(item, answer, maths)
+      : null;
+  if (equation) matches = equation.ok;
   const sure = output.confidence === 'high';
   const notes = [
     `model answered "${output.answer}"${converted ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
@@ -597,6 +637,7 @@ export async function runBlindAnswer(
     ...(formula ? formula.notes : []),
     ...(latex ? latex.notes : []),
     ...(engine ? engine.notes : []),
+    ...(equation ? equation.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
   ].join('; ');
   const result = matches && sure ? 'pass' : 'fail';
