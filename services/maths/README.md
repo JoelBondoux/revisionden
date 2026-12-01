@@ -86,6 +86,11 @@ from how the question gives it, and an answer passes only when it is that same c
 parametrisation that traces only part of its curve must state the part (`x_range` or `y_range`),
 which the engine checks; what it cannot decide is an error.
 
+Sequences and series kinds (`app/sequences.py`): `binomial`, `choose`, `sequence`, `series_sum`,
+`arithmetic` and `geometric`. The engine expands (a + bx)^n, follows a recurrence in exact
+fractions, adds a sum term by term and finds the terms of an arithmetic or geometric sequence. A
+sum to infinity or a binomial approximation outside its condition is an error.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the
