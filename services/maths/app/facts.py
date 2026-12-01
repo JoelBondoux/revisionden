@@ -44,7 +44,7 @@ from sympy import (
 )
 from sympy.calculus.util import continuous_domain
 
-from app.equivalence import parse
+from app.equivalence import is_zero, parse
 
 SEED = 20261125
 SAMPLES = 4000
@@ -81,7 +81,7 @@ def transformation(check: dict) -> str | None:
     on_graph = {y: f(x)}
     wrong = f"y = {check['graph']} is not the image of y = f(x) under (x, y) -> {check['image']}"
     # Symbolically, for an unknown f: the image point lies on the new graph.
-    if simplify(graph.subs(x, big_x.subs(on_graph)) - big_y.subs(on_graph)) != 0:
+    if not is_zero(graph.subs(x, big_x.subs(on_graph)) - big_y.subs(on_graph)):
         return wrong
     constants = (graph.free_symbols | big_x.free_symbols | big_y.free_symbols) - {x, y}
     for text in SAMPLE_FUNCTIONS:
@@ -218,7 +218,7 @@ def parallel(check: dict) -> str | None:
     (e1, g1), (e2, g2) = (_line(t) for t in check["lines"])
     if "parallel" in check:
         same = (g1 is None and g2 is None) or (
-            g1 is not None and g2 is not None and simplify(g1 - g2) == 0)
+            g1 is not None and g2 is not None and is_zero(g1 - g2))
         points = solve([e1, e2], [x, y], dict=True)
         meets_once = len(points) == 1 and set(points[0]) == {x, y}
         if same == meets_once:
@@ -226,7 +226,7 @@ def parallel(check: dict) -> str | None:
         if same != bool(check["parallel"]):
             return f"the lines {'are' if same else 'are not'} parallel"
         return None
-    if g1 is None or g2 is None or simplify(g1 - g2) == 0:
+    if g1 is None or g2 is None or is_zero(g1 - g2):
         raise ValueError("give two lines with letters for different gradients")
     point = solve([e1, e2], [x, y], dict=True)
     if len(point) != 1 or set(point[0]) != {x, y}:
@@ -263,7 +263,7 @@ def trig_value(check: dict) -> str | None:
     shown = f"{check['function']} {check['degrees']}°"
     if check["value"] == "undefined":
         return None if undefined else f"{shown} is not undefined (it is {value})"
-    if undefined or simplify(value - parse(check["value"])) != 0:
+    if undefined or not is_zero(value - parse(check["value"])):
         return f"{shown} is not {check['value']}"
     return None
 

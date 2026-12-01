@@ -53,11 +53,21 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
+// A program-tracing item's program (S5, optional `code` and `code_language` fields), shown under
+// the question exactly as the learner sees it.
+const CODE_LABEL = {
+  pseudocode: 'Program (OCR pseudocode):',
+  lmc: 'Little Man Computer program:',
+};
+
 /** The prompt sent to the second model. It never contains the answer, explanation or hint. */
 export function blindAnswerPrompt(item) {
   const lines = [];
   if (item.type === 'flashcard') lines.push(`Flashcard front: ${item.front}`);
   else lines.push(`Question: ${item.prompt}`);
+  if (typeof item.code === 'string' && item.code !== '') {
+    lines.push(CODE_LABEL[item.code_language] ?? 'Program:', item.code);
+  }
   if (item.type === 'multiple_choice') {
     lines.push('Options:', ...item.options.map((o, i) => `${i}. ${o}`));
   }
