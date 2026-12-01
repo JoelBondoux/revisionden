@@ -37,11 +37,11 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Callable, TextIO
 
-from sympy import N, Rational, simplify
+from sympy import N, Rational
 
 from app import calculus, coordinate, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
-from app.equivalence import are_equivalent, parse, parse_equation, solutions_match
+from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
 from app.formula import formulas_match
 from app.working import check_working
@@ -116,7 +116,7 @@ def _formula(check: dict) -> str | None:
 def _identity(check: dict) -> str | None:
     if "=" not in check["equation"]:
         raise ValueError("an identity needs one = sign")
-    if simplify(parse_equation(check["equation"])) == 0:
+    if is_zero(parse_equation(check["equation"])):
         return None
     return f"{check['equation']} is not true for every value"
 
@@ -143,7 +143,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
         if "decimal_places" in check or "significant_figures" in check:
             ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
         elif tolerance is None:
-            ok = simplify(value - parse(check["answer"], exact=True, euler=True)) == 0
+            ok = is_zero(value - parse(check["answer"], exact=True, euler=True))
         else:
             ok = abs(N(value - parse(check["answer"], exact=True, euler=True))) <= tolerance
         if not ok:
