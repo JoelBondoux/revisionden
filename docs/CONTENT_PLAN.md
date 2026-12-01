@@ -121,6 +121,11 @@ complex mode too. An answer that is a real number stays `numeric`; an answer tha
 number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
 student answers. Details: `services/maths/README.md`.
 
+Matrices (A-Level Further Maths): add `verify.domain: "matrix"` and write matrices by rows,
+`[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
+and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
+`worked_maths` with `answer.expression` a matrix.
+
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
 answer is compared by the maths engine instead of word for word.

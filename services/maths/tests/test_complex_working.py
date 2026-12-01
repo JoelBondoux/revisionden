@@ -166,5 +166,5 @@ def test_the_api_reply_for_real_working_is_exactly_as_before():
 def test_the_api_refuses_a_complex_form_without_the_opt_in_and_any_other_domain():
     bad_form = {"lines": ["-1 + 2i"], "expected": {"expression": "-1 + 2i", "form": "cartesian"}}
     assert client.post("/check-working", json=bad_form).status_code == 422
-    bad_domain = {"lines": ["1"], "expected": {"expression": "1", "domain": "matrix"}}
+    bad_domain = {"lines": ["1"], "expected": {"expression": "1", "domain": "quaternion"}}
     assert client.post("/check-working", json=bad_domain).status_code == 422

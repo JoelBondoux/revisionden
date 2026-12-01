@@ -403,6 +403,12 @@ answers yet.
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
 
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.domain: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional
