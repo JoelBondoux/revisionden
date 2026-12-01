@@ -216,6 +216,9 @@
                   "tangent",
                   "implicit_derivative",
                   "parametric_derivative",
+                  "complex_value",
+                  "complex_expression",
+                  "complex_solve",
                   "equation"
                 ]
               }
@@ -528,6 +531,9 @@
                 "euler": {
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                },
+                "domain": {
+                  "$ref": "#/$defs/complex_domain"
                 }
               },
               "additionalProperties": false,
@@ -779,9 +785,18 @@
                 "euler": {
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                },
+                "domain": {
+                  "$ref": "#/$defs/complex_domain"
+                },
+                "form": {
+                  "$ref": "#/$defs/complex_form"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "dependentRequired": {
+                "form": ["domain"]
+              }
             },
             {
               "type": "object",
@@ -794,10 +809,30 @@
                   "$ref": "#/$defs/maths"
                 },
                 "form": {
-                  "enum": ["factorised", "expanded"]
+                  "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
+                },
+                "domain": {
+                  "$ref": "#/$defs/complex_domain"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "if": {
+                "required": ["domain"]
+              },
+              "then": {
+                "properties": {
+                  "form": {
+                    "$ref": "#/$defs/complex_form"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "form": {
+                    "enum": ["factorised", "expanded"]
+                  }
+                }
+              }
             },
             {
               "type": "object",
@@ -845,7 +880,14 @@
                   "minItems": 2,
                   "maxItems": 2,
                   "items": {
-                    "anyOf": [{ "$ref": "#/$defs/maths" }, { "type": "null" }]
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/maths"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   },
                   "description": "[lower, upper], null for no bound: the open interval the integral is meant on, for example [\"0\", null] for x > 0. Needed when the answer is not defined everywhere the function is (ln x for 1/x)."
                 }
@@ -1077,6 +1119,26 @@
               "required": ["steps"]
             }
           }
+        },
+        {
+          "if": {
+            "required": ["verify"],
+            "properties": {
+              "verify": {
+                "required": ["domain"],
+                "properties": {
+                  "domain": {
+                    "const": "complex"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": ["steps"]
+            }
+          }
         }
       ]
     },
@@ -1204,6 +1266,14 @@
           "description": "Set on the last tile step of the lesson: after it is checked the student is asked the one-tap \"Did this help?\" (no text)."
         }
       }
+    },
+    "complex_domain": {
+      "const": "complex",
+      "description": "Opt in to complex mode (S7): the maths engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj. Without it, i is an ordinary letter."
+    },
+    "complex_form": {
+      "enum": ["cartesian", "modulus_argument", "exponential"],
+      "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
     }
   }
 }

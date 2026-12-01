@@ -10,7 +10,7 @@ The same relation means two things, both exact:
   other. So x + 2y = 12, 2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; a
   multiple that depends on a letter is not (xy = x is not y = 1); nor is an extra factor.
 - the two are restricted as written in the same way: the same denominators, roots and logarithms
-  (``calculus.restricted_parts``). y = 1/x and xy = 1 are different, because only the first rules
+  (``equivalence.restricted_parts``). y = 1/x and xy = 1 are different, because only the first rules
   out x = 0. Denominators are compared by their factors, so 1/x and 2/(2x) restrict alike.
 
 ``same_equation(expected, given, euler=False)`` is the same decision as a true or false value.
@@ -19,7 +19,7 @@ The same relation means two things, both exact:
 from sympy import Expr, Function, Poly, cancel, expand, factor_list, preorder_traversal
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import restricted_parts
+from app.equivalence import restricted_parts
 from app.equivalence import is_zero, parse
 
 
