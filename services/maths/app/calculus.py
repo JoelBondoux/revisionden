@@ -28,12 +28,12 @@ In these checks the letter e is Euler's number.
 """
 
 from sympy import (
-    Expr, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo, simplify,
+    Expr, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo,
     preorder_traversal, solve, solveset, zoo,
 )
 from sympy.calculus.util import continuous_domain
 
-from app.equivalence import parse
+from app.equivalence import is_zero, parse, same_value
 
 MAX_ORDER = 10
 
@@ -110,7 +110,7 @@ def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
 
 
 def same(a: Expr, b: Expr) -> bool:
-    return simplify(a - b) == 0
+    return same_value(a, b)
 
 
 def _order(check: dict) -> int:
@@ -207,9 +207,10 @@ def derivative_roots(check: dict) -> str | None:
         # A periodic derivative is zero endlessly often: never accept part of the set.
         raise ValueError("the derivative is not zero at a finite set of values: give an interval "
                          "on which it is")
-    expected = {simplify(s) for s in found}
-    given = {simplify(read(s)) for s in check["solutions"]}
-    if expected == given:
+    given = [read(s) for s in check["solutions"]]
+    # Compared as sets, by value: every root is given and every given value is a root.
+    if all(any(same(e, g) for g in given) for e in found) and all(
+            any(same(g, e) for e in found) for g in given):
         return None
     name = "derivative" if order == 1 else f"derivative of order {order}"
     return f"{check['solutions']} are not where the {name} of {check['function']} is zero"
@@ -232,7 +233,7 @@ def tangent(check: dict) -> str | None:
     name = "tangent"
     if check.get("normal"):
         name = "normal"
-        if simplify(gradient) == 0:
+        if is_zero(gradient):
             raise ValueError("the normal there is vertical, so it has no equation y = ...")
         gradient = -1 / gradient
     line = gradient * (x - point) + height
@@ -259,7 +260,7 @@ def implicit_value(check: dict) -> Expr:
     for side in (left, right):
         if side.strip():
             written_here(side, at, "the equation")
-    if simplify(curve.subs(at)) != 0:
+    if not is_zero(curve.subs(at)):
         raise ValueError(f"the point {check['point']} is not on the curve {check['equation']}")
     return real_here(slope, at, "dy/dx")
 
@@ -303,7 +304,7 @@ def parametric_value(check: dict) -> Expr:
     value_at(x_of, t, point, "x", written=check["x"])
     value_at(y_of, t, point, "y", written=check["y"])
     run, rise = value_at(across, t, point, "dx/dt"), value_at(up, t, point, "dy/dt")
-    if simplify(run) == 0:
+    if is_zero(run):
         raise ValueError(f"dx/dt is zero at {t} = {check['at']}, so there is no gradient there")
     return rise / run
 

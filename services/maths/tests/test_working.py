@@ -253,3 +253,13 @@ def test_decimals_in_working_are_compared_exactly_not_as_rounded_floats():
 def test_a_wrong_decimal_step_is_still_caught():
     result = check_working(["(6*10^2)*(1.6*10^8)", "9.7*10^10"])
     assert result.first_wrong_line == 1
+
+
+# F27: a line the engine cannot read is named, so the student can fix it (never marked wrong).
+def test_an_unreadable_line_is_named_by_its_index():
+    from app.working import UnreadableLine
+
+    with pytest.raises(UnreadableLine) as raised:
+        check_working(["x^2 = 9", "x = 3 @ 4"], {"solutions": ["3", "-3"]})
+    assert raised.value.line == 1
+    assert isinstance(raised.value, ValueError)

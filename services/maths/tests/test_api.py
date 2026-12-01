@@ -42,6 +42,14 @@ def test_check_working_rejects_unsafe_lines_with_400():
     assert res.status_code == 400
 
 
+def test_check_working_names_the_line_it_could_not_read():
+    # F27: the API tells the student which line to fix; the detail stays a sentence.
+    res = client.post("/check-working", json={"lines": ["x = 1", "x = 3 @ 4", "x = 2"]})
+    assert res.status_code == 400
+    assert res.json()["unreadable_line"] == 1
+    assert isinstance(res.json()["detail"], str)
+
+
 def test_check_working_rejects_an_unknown_answer_form_with_422():
     res = client.post(
         "/check-working",

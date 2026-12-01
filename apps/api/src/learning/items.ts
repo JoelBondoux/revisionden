@@ -16,7 +16,7 @@ import {
 import { items } from '@revisionden/db';
 import { ApiError } from '../errors';
 import type { ItemAnswer, ItemBody } from './content-sync';
-import type { ExpectedAnswer, MathsEngine } from './maths-engine';
+import { UnreadableLineError, type ExpectedAnswer, type MathsEngine } from './maths-engine';
 
 export type ItemRow = typeof items.$inferSelect;
 
@@ -132,6 +132,11 @@ export interface Marked extends MarkResult {
   firstWrongLine?: number | null;
 }
 
+/** A line of typed working the engine could not read (F27): not marked, nothing recorded. */
+export interface Unreadable {
+  unreadableLine: number;
+}
+
 /**
  * Marks an answer. Maths working goes to the maths engine; long answers are not marked yet.
  * Null when it cannot be marked now: typed working with no maths engine (F12).
@@ -140,7 +145,7 @@ export async function markItem(
   row: ItemRow,
   answer: unknown,
   engine: MathsEngine | undefined,
-): Promise<Marked | null> {
+): Promise<Marked | Unreadable | null> {
   const key = answerOf(row).key ?? {};
   switch (row.type) {
     case 'multiple_choice':
@@ -171,7 +176,13 @@ export async function markItem(
         ...(key as ExpectedAnswer),
         ...(verify.form ? { form: verify.form as ExpectedAnswer['form'] } : {}),
       };
-      const check = await engine.checkWorking((answer as { lines: string[] }).lines, expected);
+      let check;
+      try {
+        check = await engine.checkWorking((answer as { lines: string[] }).lines, expected);
+      } catch (err) {
+        if (err instanceof UnreadableLineError) return { unreadableLine: err.line };
+        throw err;
+      }
       const correct = check.finalAnswerCorrect && check.firstWrongLine === null;
       return { correct, score: correct ? 1 : 0, firstWrongLine: check.firstWrongLine };
     }
