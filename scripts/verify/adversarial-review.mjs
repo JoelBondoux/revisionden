@@ -61,6 +61,8 @@ const SYSTEM = [
 const PARTS = [
   'type',
   'prompt',
+  'code',
+  'code_language',
   'front',
   'back',
   'options',

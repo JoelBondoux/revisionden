@@ -501,11 +501,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:38Z",
+          "at": "2026-12-01T07:45:07Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -513,16 +521,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:40Z",
-          "notes": "unsupported_claim (explanation): The explanation states that rotations, reflections and translations 'move a shape without stretching it' and that 'side lengths (and angles) stay the same'. The quoted source only says students should 'describe the changes and invariance achieved by combinations of rotations, reflections and translations'; it does not explicitly support the specific claims about stretching or angles, so these claims are not backed by the provided source.; unsupported_claim (explanation): The explanation says 'Position can change, and a reflection flips which way it faces.' The provided source does not explicitly state these particular invariances/changes, so this claim is not directly supported by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:24Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:09Z",
+          "notes": "unsupported_claim (explanation): The explanation says \"Position can change\". The provided declared fact only supports that rotations, reflections and translations preserve lengths and angles, and the quoted source supports describing changes and invariance under these transformations, but no quoted source here specifically supports the claim about position.; unsupported_claim (explanation): The explanation says \"a reflection flips which way it faces.\" No quoted source or declared fact provided here specifically supports this claim.; relied on declared fact 1 (Rotations, reflections and translations preserve lengths and angles.); confidence medium"
         }
       ]
     }
@@ -673,11 +673,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:25Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:45Z",
+          "at": "2026-12-01T07:45:11Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -685,16 +693,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:47Z",
-          "notes": "unsupported_claim (explanation): The explanation states, \"A translation that is not zero moves every point by the same amount, so no point stays where it was.\" While this is mathematically true and relevant, the quoted source only says students should \"describe the changes and invariance achieved by combinations of rotations, reflections and translations\" and does not explicitly state this property of non-zero translations. The instruction says any factual claim in the explanation needs a quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:25Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:13Z",
+          "notes": "unsupported_claim (explanation): The explanation states, \"A translation that is not zero moves every point by the same amount\". While this is mathematically true, the quoted sources only place the topic in scope and mention invariance under translations; they do not support this specific factual claim, and no declared fact covers it.; unsupported_claim (explanation): The explanation concludes, \"so no point stays where it was.\" This is the key mathematical claim justifying the answer, but it is not supported by the quoted sources or by a declared fact/definition. The declared definition only defines an invariant point as one that does not move under a transformation."
         }
       ]
     }
@@ -840,11 +840,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:48Z",
+          "at": "2026-12-01T07:45:15Z",
           "notes": "model answered \"mirror line\"; expected \"mirror line\""
         },
         {
@@ -852,16 +860,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:51Z",
-          "notes": "unsupported_claim (hint): The hint makes the factual claim that a point can be 'its own reflection' under a reflection, which is not directly supported by the quoted source. The source only says students should 'describe the changes and invariance achieved by combinations of rotations, reflections and translations' and does not state this property explicitly.; unsupported_claim (explanation): The explanation states that points on the mirror line are reflected onto themselves and do not move. This is mathematically correct, but the quoted source does not explicitly support this factual claim; it only broadly references describing changes and invariance under transformations."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:27Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:18Z",
+          "notes": "unsupported_claim (hint): The hint states that a point can be 'its own reflection'. This is a factual mathematical claim about reflections and invariant points, but it is not supported by the quoted sources. It is not covered by declared definition 0008, which only defines an invariant point as a point that does not move under a transformation.; unsupported_claim (explanation): The explanation claims that points on the mirror line are reflected onto themselves. This specific property of reflection is a factual claim not supported by the quoted sources, and it is not supplied by declared definition 0008.; unsupported_claim (explanation): The explanation concludes that such points 'do not move'. While 'do not move under a transformation' matches declared definition 0008 for invariant points, here it is asserted as a consequence of being on the mirror line under reflection. That link is not supported by the quoted sources."
         }
       ]
     }
@@ -923,11 +923,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:14Z",
+          "at": "2026-12-01T07:45:19Z",
           "notes": "model answered \"7 right\"; expected \"7 units\""
         },
         {
@@ -935,16 +943,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:15Z",
+          "at": "2026-12-01T07:45:20Z",
           "notes": "no problems found"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:28Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
