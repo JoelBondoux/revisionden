@@ -186,7 +186,9 @@ has a hint and an explanation.
   - Adversarial review, the 29 failures run again: 19 now pass, 10 still fail. Now 110 pass, 10
     fail. Still failing: B1 0101; B5 0112; B6 0101, 0114; B7 0102, 0103; B8 0111; B11 0102, 0103, 0104. Nine are "unsupported claim" (a method step, or the DfE line being too general for the
     exact question). B11 0102 is a fair wording point (P is in thousands of pounds, so "18" could
-    be read as £18 or £18 000): to be reworded.
+    be read as £18 or £18 000). It has been reworded (the prompt now asks for the value of P itself,
+    in thousands of pounds) and its blind answer run again; its review waits for the next
+    reviewer change, so the count is 110 pass, 9 fail, 1 not yet reviewed.
   - Blind answer, the 7 format-only failures run again as an accuracy fix: 6 now pass. Now 101
     pass, 19 fail: the 18 model slips (not re-run) and B10 0109, where the model wrote the whole
     identity "fraction = partial fractions" rather than the partial fractions alone.
@@ -371,8 +373,10 @@ before any item, and no answer was ever checked against an equation typed by S6.
   the model).
 - **Part of a curve.** Six `cartesian` items trace only part of their curve (x = t², y = t⁴ is
   y = x² for x ≥ 0 only; a path for 0 ≤ t ≤ 6). Each states the part to the engine (`x_range`),
-  which checks it is exactly what the parametric equations reach; the prompt asks for the valid
-  values of x and the explanation gives them. The typed answer is the equation alone.
+  which checks it is exactly what the parametric equations reach. The prompt asks for the equation
+  only, and the explanation gives the values of x for which it is valid. (At first the prompt
+  also asked for those values "in your working"; the blind model then wrote them after its
+  answer, so the prompts were changed and the blind answer run again.)
 - **Not written, because the engine cannot decide them** (it reports so): a Cartesian equation
   for half a circle (a restricted angle) and for a circle traced twice (cos 2t, sin 2t).
 - **Citations.** One DfE citation per item, `supports: ["question"]`. The circle property items
@@ -432,6 +436,13 @@ before any item, and no answer was ever checked against an equation typed by S6.
     right equation followed by the valid values of x, as the prompt asks; and C1 0113, where it
     wrote y = -1/2*x + 6 for y = -x/2 + 6. The blind comparison does not yet see two forms of
     one equation as equal (reported to the lead).
+- **Prompt change after the re-run (six items).** C3 0108 to 0111 and C4 0107, 0108 now ask for
+  "the equation only", because asking for the valid values of x "in your working" made the blind
+  model write them after its answer. Blind answer run again for these six: 5 pass; C4 0107 fails
+  only because the model wrote y = (4/3)x - (5/144)x^2, the same equation in another form. Blind
+  answer now stands at 61 pass, 6 fail (4 model slips; C1 0113 and C4 0107, one equation in two
+  forms). Their review records were removed as stale, so review stands at 47 pass, 14 fail, 6
+  not yet reviewed; they wait for the next reviewer change.
 
 ## Still open
 
