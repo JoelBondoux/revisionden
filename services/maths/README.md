@@ -88,7 +88,11 @@ solver: the equation must be a polynomial in the unknown once fractions are clea
 are the roots of one polynomial (each once, leaving out any value where a written denominator is
 0), and their number is that polynomial's degree. The answers are right when there are that many,
 each is proved to be a root, and they are proved different from one another. An equation that is
-not a polynomial (`exp(z) = 1` has infinitely many roots) is refused. The same input limits apply, and powers are checked before anything is worked
+not a polynomial (`exp(z) = 1` has infinitely many roots) is refused. That is decided from the
+equation as written: a function of the unknown makes it not a polynomial even when it would
+cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
+zeros, cancelled or not. The list of what counts as restricted as written is one function,
+`restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
 out. Model-solution `steps` are not checked in complex mode yet, so the schema
 refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
 used by content validation only.

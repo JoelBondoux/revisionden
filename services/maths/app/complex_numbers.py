@@ -44,7 +44,6 @@ from sympy import (
     pi,
     Poly,
     Pow,
-    preorder_traversal,
     re as real_part,
     simplify,
     sin,
@@ -52,7 +51,7 @@ from sympy import (
     together,
 )
 from sympy.polys.polyerrors import PolynomialError
-from app.equivalence import clearly_different, is_zero, parse
+from app.equivalence import clearly_different, is_zero, parse, restricted_parts
 from app.notation import normalise
 
 FORMS = ("cartesian", "modulus_argument", "exponential")
@@ -181,7 +180,9 @@ def root_polynomial(equation: str, unknown: Symbol) -> Poly:
     Only an equation that is a polynomial in the unknown once fractions are cleared has a root
     set the engine can count: the polynomial's degree is the number of roots, with no solver
     involved. Anything else (``exp(z) = 1`` has infinitely many roots, and a solver returns one) is
-    refused. A value where a denominator written in the equation is 0 is never a root."""
+    refused, and so is an equation that applies a function to the unknown as it is written, even
+    if that would cancel on reading (``z + arg(z) - arg(z) = 0``: arg(0) is not defined). A value
+    where a denominator written in the equation is 0 is never a root."""
     sides = equation.split("=")
     if len(sides) > 2:
         raise ValueError(f"Use exactly one = sign: {equation!r}")
@@ -209,11 +210,21 @@ def root_polynomial(equation: str, unknown: Symbol) -> Poly:
     if result.is_zero:
         raise ValueError(f"every number satisfies {equation!r}")
     result = result.sqf_part()
+    # What the equation is, is decided from the equation as written. A function of the unknown
+    # (arg, a modulus, exp, a root, ...) makes it not a polynomial equation even when it would
+    # cancel on reading, because it may not be defined where the rest has a root. Every written
+    # denominator rules out its own zeros, cancelled or not.
     denominators = [polynomial(denominator)]
     for side in written:
-        for node in preorder_traversal(side):
-            if isinstance(node, Pow) and node.exp.is_number and node.exp.is_negative and node.base.has(unknown):
-                denominators.append(polynomial(node.base.doit()))
+        for part in restricted_parts(side):
+            if unknown not in part.free_symbols:
+                continue
+            top, bottom = fraction(part)
+            if unknown in top.free_symbols:  # a function of the unknown, or a root or power of it
+                raise ValueError(
+                    f"{equation!r} is not a polynomial equation in {unknown}, so the engine cannot be sure it has "
+                    "every root")
+            denominators.append(polynomial(bottom))
     for bottom in denominators:
         result = result.quo(gcd(result, bottom))
     return result.monic()
