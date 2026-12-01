@@ -9,9 +9,8 @@ Notation is read strictly: ``1 / 2a`` is (1/2)·a, as in the rest of the maths e
 
 import re
 
-from sympy import simplify
 
-from app.equivalence import FUNCTIONS, parse
+from app.equivalence import FUNCTIONS, parse, same_value
 
 _SYMBOLS = {
     "±": "+-",
@@ -67,14 +66,11 @@ def formulas_match(expected: str, given: str) -> bool:
         raise ValueError(f"The expected formula needs one subject (x = ...): {expected!r}")
     subject = parse(want[0][0])
     for got_subject, _ in got:
-        if got_subject is not None and simplify(parse(got_subject) - subject) != 0:
+        if got_subject is not None and not same_value(parse(got_subject), subject):
             return False
     want_exprs = [parse(w) for _, w in want]
     got_exprs = [parse(g) for _, g in got]
 
-    def same(a, b) -> bool:
-        return simplify(a - b) == 0
-
-    return all(any(same(w, g) for g in got_exprs) for w in want_exprs) and all(
-        any(same(g, w) for w in want_exprs) for g in got_exprs
+    return all(any(same_value(w, g) for g in got_exprs) for w in want_exprs) and all(
+        any(same_value(g, w) for w in want_exprs) for g in got_exprs
     )

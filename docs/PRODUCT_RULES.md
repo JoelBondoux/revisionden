@@ -45,7 +45,9 @@
     seen (one order per serve, `useServedOptionOrder`; Codex on #448).
     `packages/core/src/option-order.ts` (`shuffledOptionOrder`, injected randomness);
     `apps/web/src/features/learn/shuffle.tsx`. The operator's content review keeps the authored
-    order. Flashcard choices (F20) follow once #441 lands.
+    order. Flashcard choices (F20) are shuffled the same way (F22b): a fresh order each time the
+    card is served, marked by the option, and read aloud in the shown order
+    (`useServedChoiceOrder`).
   - Combo bonus (`docs/GAME_FEEL.md`): +5 XP per right answer from the 3rd right answer in a row,
     added to that answer's XP (so levels and rewards count it, with the usual daily cap). Learn
     mode: the API counts the run from the student's own recent answers; a wrong or part-marked
