@@ -22,6 +22,7 @@ from math import prod
 
 from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
+from app.equation import same_equation
 from app.equivalence import parse, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
@@ -237,7 +238,8 @@ def _final_answer_correct(line: Line, expected: dict) -> bool:
 def check_working(lines: list[str], expected: dict | None = None) -> WorkingResult:
     """Find the first line (0-based) that does not follow from the previous one.
 
-    ``expected`` is optional: ``{"solutions": [...]}`` for equations, or
+    ``expected`` is optional: ``{"equation": "..."}`` for an answer that is an equation in any
+    form (final line only), ``{"solutions": [...]}`` for equations, or
     ``{"expression": "...", "form": ...}`` for expressions (``factorised``, ``expanded`` or an
     answer form from ``app/forms.py``), either with an
     optional ``subject`` that the final line may state (``t = ...``).
@@ -248,6 +250,13 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
         raise ValueError(f"Give at most {MAX_LINES} lines of working")
     subject = (expected or {}).get("subject")
     parsed = _parse_lines(lines, subject)
+    if expected is not None and "equation" in expected:
+        # An answer that is an equation in any form (a line, a circle): only the final line is
+        # marked, as the same relation (app/equation.py). The lines before it are not judged.
+        return WorkingResult(
+            first_wrong_line=None,
+            final_answer_correct=same_equation(expected["equation"], lines[-1]),
+        )
     letter = Symbol(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
     first_wrong = next(
         (i for i in range(1, len(parsed)) if not _follows(parsed[i - 1], parsed[i], letter)),
