@@ -1,0 +1,770 @@
+[
+  {
+    "id": "alevel-maths-d4-0101",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-d4-lp-nth-term-of-an-arithmetic-sequence",
+    "expected_seconds": 80,
+    "prompt": "An arithmetic sequence has first term 5 and common difference 3. Find the 20th term.",
+    "answer": {
+      "value": "62"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "5",
+      "difference": "3",
+      "find": "term",
+      "n": 20
+    },
+    "marks": 1,
+    "hint": "In an arithmetic sequence each term is the one before plus the common difference d. The nth term is a + (n - 1)d, where a is the first term.",
+    "explanation": "The 20th term is a + 19d = 5 + 19 × 3 = 5 + 57 = 62.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:32Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:02Z",
+          "notes": "model answered \"62\"; expected \"62\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:07Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0102",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d4-lp-nth-term-of-an-arithmetic-sequence",
+    "expected_seconds": 120,
+    "prompt": "The 3rd term of an arithmetic sequence is 11 and the 7th term is 27. Find the common difference.",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "terms": {
+        "3": "11",
+        "7": "27"
+      },
+      "find": "difference"
+    },
+    "marks": 2,
+    "hint": "Going from the 3rd term to the 7th term adds the common difference four times. Divide the change in the terms by the number of steps.",
+    "explanation": "From the 3rd term to the 7th term is 4 steps, and the terms rise by 27 - 11 = 16. So the common difference is 16/4 = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:33Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:09Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:10Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0103",
+    "topic": "alevel-maths-d4",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-d4-lp-nth-term-of-an-arithmetic-sequence",
+    "expected_seconds": 100,
+    "prompt": "An arithmetic sequence has first term 7 and common difference -2. Find an expression for the nth term, in terms of n. Simplify your answer.",
+    "answer": {
+      "expression": "9 - 2n"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "7",
+      "difference": "-2",
+      "find": "nth_term"
+    },
+    "marks": 2,
+    "hint": "In an arithmetic sequence each term is the one before plus the common difference d. The nth term is a + (n - 1)d, where a is the first term.",
+    "explanation": "The nth term is a + (n - 1)d = 7 + (n - 1)(-2) = 7 - 2n + 2 = 9 - 2n.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:34Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:12Z",
+          "notes": "model answered \"9-2n\"; expected \"9 - 2n\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:13Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0104",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-d4-lp-sum-of-an-arithmetic-series",
+    "expected_seconds": 110,
+    "prompt": "An arithmetic series has first term 5 and common difference 3. Find the sum of the first 20 terms.",
+    "answer": {
+      "value": "670"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "5",
+      "difference": "3",
+      "find": "sum",
+      "n": 20
+    },
+    "marks": 2,
+    "hint": "The sum of the first n terms of an arithmetic series is n(2a + (n - 1)d)/2, where a is the first term and d is the common difference.",
+    "explanation": "The sum is 20 × (2 × 5 + 19 × 3)/2 = 10 × (10 + 57) = 10 × 67 = 670.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:35Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:16Z",
+          "notes": "model answered \"670\"; expected \"670\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:17Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0105",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d4-lp-sum-of-an-arithmetic-series",
+    "expected_seconds": 120,
+    "prompt": "An arithmetic series has first term 100 and common difference -6. Find the sum of the first 12 terms.",
+    "answer": {
+      "value": "804"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "100",
+      "difference": "-6",
+      "find": "sum",
+      "n": 12
+    },
+    "marks": 2,
+    "hint": "The sum of the first n terms of an arithmetic series is n(2a + (n - 1)d)/2, where a is the first term and d is the common difference.",
+    "explanation": "The sum is 12 × (2 × 100 + 11 × (-6))/2 = 6 × (200 - 66) = 6 × 134 = 804.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:36Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:19Z",
+          "notes": "model answered \"804\"; expected \"804\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:20Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0106",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-d4-lp-sum-of-an-arithmetic-series",
+    "expected_seconds": 170,
+    "prompt": "The 2nd term of an arithmetic series is 7 and the 5th term is 19. Find the sum of the first 10 terms.",
+    "answer": {
+      "value": "210"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "terms": {
+        "2": "7",
+        "5": "19"
+      },
+      "find": "sum",
+      "n": 10
+    },
+    "marks": 4,
+    "hint": "Find the common difference from the two terms, then the first term. Then use the formula for the sum of the first n terms.",
+    "explanation": "From the 2nd term to the 5th term is 3 steps and a rise of 12, so d = 4. The first term is 7 - 4 = 3. The sum of the first 10 terms is 10 × (2 × 3 + 9 × 4)/2 = 5 × 42 = 210.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:37Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:26Z",
+          "notes": "model answered \"160\"; expected \"210\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:27Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0107",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d4-lp-number-of-terms-in-an-arithmetic-sequence",
+    "expected_seconds": 120,
+    "prompt": "The arithmetic sequence 5, 8, 11, ... has last term 62. Find the number of terms in the sequence.",
+    "answer": {
+      "value": "20"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "5",
+      "difference": "3",
+      "find": "number_of_terms",
+      "last": "62"
+    },
+    "marks": 2,
+    "hint": "Use the formula for the nth term or the sum, put in what you know, and solve for n. The answer must be a positive whole number.",
+    "explanation": "The nth term is 5 + 3(n - 1). Setting this equal to 62: 3(n - 1) = 57, so n - 1 = 19 and n = 20.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:38Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:29Z",
+          "notes": "model answered \"20 terms\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:30Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0108",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-d4-lp-number-of-terms-in-an-arithmetic-sequence",
+    "expected_seconds": 170,
+    "prompt": "An arithmetic series has first term 5 and common difference 3. The sum of the first n terms is 670. Find the value of n.",
+    "answer": {
+      "value": "20"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "5",
+      "difference": "3",
+      "find": "number_of_terms",
+      "total": "670"
+    },
+    "marks": 4,
+    "hint": "Use the formula for the nth term or the sum, put in what you know, and solve for n. The answer must be a positive whole number.",
+    "explanation": "The sum is n(10 + 3(n - 1))/2 = n(3n + 7)/2. Setting this equal to 670: 3n^2 + 7n - 1340 = 0, which factorises as (3n + 67)(n - 20) = 0. Since n is positive, n = 20.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:40Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:33Z",
+          "notes": "model answered \"20\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:34Z",
+          "notes": "no problems found; relied on declared fact 1 (The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-d4-0109",
+    "topic": "alevel-maths-d4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-d4-lp-number-of-terms-in-an-arithmetic-sequence",
+    "expected_seconds": 140,
+    "prompt": "An arithmetic sequence has first term 5 and common difference 3. Find the position of the first term that is greater than 100.",
+    "answer": {
+      "value": "33"
+    },
+    "verify": {
+      "method": "arithmetic",
+      "first": "5",
+      "difference": "3",
+      "find": "least_n",
+      "term_above": "100"
+    },
+    "marks": 3,
+    "hint": "Write the nth term in terms of n, then set up an inequality for the value it must pass and solve it. The position must be a whole number.",
+    "explanation": "The nth term is 5 + 3(n - 1) = 3n + 2. We need 3n + 2 > 100, so n > 98/3 = 32.67. The first whole number that works is n = 33 (the 33rd term is 101).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference D4",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The sum of the first n terms of an arithmetic series with first term a and common difference d is n(2a + (n - 1)d)/2, and its nth term is a + (n - 1)d.",
+        "ask": "What are the formulas for the nth term and the sum of the first n terms of an arithmetic series with first term a and common difference d?",
+        "engine": {
+          "kind": "identity",
+          "equation": "n(2a + (n - 1)d)/2 = n(a + (a + (n - 1)d))/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+        "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference D4); no Pearson document was read. Answer worked out by the maths engine from the expansion, sequence or series as the question gives it (verify.method arithmetic); this session supplied no working for the engine to trust. The explanation was checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:26:41Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:28:37Z",
+          "notes": "model answered \"33rd term\"; expected \"33\""
+        }
+      ]
+    }
+  }
+]

@@ -248,3 +248,46 @@ test('a Cartesian item for part of a curve asks for the equation only and explai
     assert.match(d.explanation, /[≤≥]/, d.id);
   }
 });
+
+test('sequences and series (D1 to D6) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 6; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-d${n}`) >= 6, `D${n} has too few items`);
+  }
+});
+
+test('every sequences and series answer is worked out by the engine from the question', () => {
+  const methods = new Set([
+    'binomial',
+    'choose',
+    'sequence',
+    'series_sum',
+    'arithmetic',
+    'geometric',
+  ]);
+  const strand = items.filter((d) => /^alevel-maths-d\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric' || d.type === 'worked_maths');
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+  // A multiple choice item about how a sequence behaves carries an engine proof of it.
+  for (const d of strand.filter((i) => i.type === 'multiple_choice')) {
+    assert.ok(
+      d.facts?.some((f) => f.engine?.kind === 'sequence' && f.engine.behaviour),
+      `${d.id} has no engine proof of the behaviour`,
+    );
+  }
+});
+
+test('a sum to infinity or an approximation item states its condition', () => {
+  const infinite = items.filter((d) => d.verify?.find === 'sum_to_infinity');
+  assert.ok(infinite.length >= 3);
+  for (const d of infinite) assert.match(d.explanation, /between -1 and 1/, d.id);
+  const approximations = items.filter((d) => d.verify?.find === 'approximation');
+  assert.ok(approximations.length >= 3);
+  for (const d of approximations) {
+    assert.match(d.prompt, /valid for \|x\| </, d.id);
+    assert.match(d.explanation, /is inside \|x\| </, d.id);
+  }
+});
