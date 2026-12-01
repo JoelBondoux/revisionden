@@ -22,7 +22,7 @@ matrix that is not square are errors, never a guess.
 import re
 from typing import Callable
 
-from sympy import Expr, ImmutableMatrix, N, Rational, Symbol, simplify
+from sympy import Expr, ImmutableMatrix, N, Rational, Symbol, count_ops, expand, simplify
 
 from app.equivalence import is_zero, parse
 from app.notation import normalise
@@ -30,6 +30,12 @@ from app.notation import normalise
 MAX_LENGTH = 400
 MAX_SIZE = 6
 MAX_POWER = 20
+# The work an expression can ask for is bounded by its value, however it is written: a matrix of
+# letters raised to a power, or multiplied many times, has entries that grow without limit.
+MAX_OPS = 3000          # the size of a matrix value: operations in all its entries, multiplied out
+MAX_WORK = 200_000      # the size of one multiplication, estimated before it is done
+MAX_LETTER_SIZE = 4     # a determinant or inverse of a matrix with letters: at most 4 by 4
+TOO_LARGE = "That is too large to work out: use smaller powers or fewer letters"
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().,\[\]\s]+$")
 FUNCTIONS = ("det", "inv", "entry")
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
@@ -146,13 +152,15 @@ class _Reader:
                     raise ValueError("Dividing by a matrix is not defined: multiply by its inverse")
                 if is_zero(other):
                     raise ValueError("Cannot divide by zero")
-                value = value / other
+                value = _bounded(ImmutableMatrix(value / other)) if _is_matrix(value) else value / other
             elif _is_matrix(value) and _is_matrix(other):
                 if value.cols != other.rows:
                     raise ValueError(
                         f"A {_size(value)} matrix cannot multiply a {_size(other)} matrix: the columns "
                         "of the first must match the rows of the second")
-                value = value * other
+                value = _times(value, other)
+            elif _is_matrix(value) or _is_matrix(other):
+                value = _bounded(ImmutableMatrix(value * other))
             else:
                 value = value * other
         return value
@@ -227,7 +235,40 @@ class _Reader:
         self.take(")")
         if matrix.rows != matrix.cols:
             raise ValueError(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
-        return simplify(matrix.det()) if name == "det" else _matrix_power(matrix, -1)
+        return simplify(_determinant(matrix)) if name == "det" else _matrix_power(matrix, -1)
+
+
+def _ops(value) -> int:
+    return max(1, count_ops(value))
+
+
+def _bounded(matrix: ImmutableMatrix) -> ImmutableMatrix:
+    """The matrix with every entry multiplied out, refused when it is larger than ``MAX_OPS``."""
+    if sum(_ops(entry) for entry in matrix) > MAX_OPS:
+        raise ValueError(TOO_LARGE)
+    matrix = ImmutableMatrix(matrix.applyfunc(expand))
+    if sum(_ops(entry) for entry in matrix) > MAX_OPS:
+        raise ValueError(TOO_LARGE)
+    return matrix
+
+
+def _times(a: ImmutableMatrix, b: ImmutableMatrix) -> ImmutableMatrix:
+    """The matrix product, refused before it is worked out when it would be too much work."""
+    work = sum(_ops(a[i, k]) * _ops(b[k, j]) for i in range(a.rows) for k in range(a.cols) for j in range(b.cols))
+    if work > MAX_WORK:
+        raise ValueError(TOO_LARGE)
+    return _bounded(a * b)
+
+
+def _letters_fit(matrix: ImmutableMatrix, what: str) -> None:
+    if matrix.free_symbols and matrix.rows > MAX_LETTER_SIZE:
+        raise ValueError(f"{what} of a matrix with letters that is larger than "
+                         f"{MAX_LETTER_SIZE} by {MAX_LETTER_SIZE} is not supported")
+
+
+def _determinant(matrix: ImmutableMatrix) -> Expr:
+    _letters_fit(matrix, "The determinant")
+    return matrix.det()
 
 
 def _size(matrix: ImmutableMatrix) -> str:
@@ -237,11 +278,16 @@ def _size(matrix: ImmutableMatrix) -> str:
 def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
     if matrix.rows != matrix.cols:
         raise ValueError("Only a square matrix can be raised to a power")
+    matrix = _bounded(matrix)
     if exponent < 0:
-        if is_zero(matrix.det()):
+        _letters_fit(matrix, "The inverse")
+        if is_zero(_determinant(matrix)):
             raise ValueError("A singular matrix (determinant 0) has no inverse")
-        matrix, exponent = matrix.inv(), -exponent
-    return ImmutableMatrix(matrix**exponent)
+        matrix, exponent = _bounded(ImmutableMatrix(matrix.inv())), -exponent
+    result = ImmutableMatrix.eye(matrix.rows)
+    for _ in range(exponent):
+        result = _times(result, matrix)
+    return result
 
 
 def evaluate(text: str) -> Value:

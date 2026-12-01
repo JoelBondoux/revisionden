@@ -144,7 +144,11 @@ worked maths with `method: "expression"`).
 - Two matrices are equal when they are the same size and every entry is equal. A 1 by 1 matrix is
   not a number.
 - Sizes that do not fit, a singular inverse, a determinant of a non-square matrix, and anything
-  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20.
+  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20. The work is bounded by the value, however it is written: a
+  product or power whose entries would be too large (a matrix of letters to a high power) is
+  refused before it is worked out, and a determinant or inverse of a matrix with letters is at
+  most 4 by 4. With letters, an inverse is refused when the determinant is proved to be 0; the
+  letters otherwise stand for values where it is not 0, which the question must state.
 - Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
