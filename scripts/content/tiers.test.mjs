@@ -88,3 +88,33 @@ test('an item narrows its tier only where the audit says so', async () => {
     .map((d) => short(d.id));
   assert.deepEqual(stray, [], 'redundant or unaudited item-level tier');
 });
+
+// Foundation coverage (S4, lead ruling 2026-12-01): every learning point taught at Foundation
+// has at least 3 items a Foundation pupil can see, and at least 2 of them at difficulty 1 or 2.
+async function foundationCounts(easyOnly) {
+  const { gcse, pointTier } = await bank();
+  const count = new Map();
+  for (const d of gcse) {
+    if (pointTier.get(d.learning_point) === 'higher' || d.tier === 'higher') continue;
+    if (easyOnly && d.difficulty > 2) continue;
+    count.set(d.learning_point, (count.get(d.learning_point) ?? 0) + 1);
+  }
+  const foundation = [...pointTier].filter(([lp, t]) => lp.startsWith(P) && t !== 'higher');
+  return { foundation, count };
+}
+
+test('every learning point taught at Foundation has at least 3 live items a Foundation pupil can see', async () => {
+  const { foundation, count } = await foundationCounts(false);
+  const thin = foundation
+    .filter(([lp]) => (count.get(lp) ?? 0) < 3)
+    .map(([lp]) => `${short(lp)}: ${count.get(lp) ?? 0}`);
+  assert.deepEqual(thin, []);
+});
+
+test('every learning point taught at Foundation has at least 2 easy (level 1 or 2) items a Foundation pupil can see', async () => {
+  const { foundation, count } = await foundationCounts(true);
+  const thin = foundation
+    .filter(([lp]) => (count.get(lp) ?? 0) < 2)
+    .map(([lp]) => `${short(lp)}: ${count.get(lp) ?? 0}`);
+  assert.deepEqual(thin, []);
+});

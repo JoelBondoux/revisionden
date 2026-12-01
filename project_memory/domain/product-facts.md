@@ -504,6 +504,9 @@ Tags: #product #rules #limits #defaults
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
   1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
+  Foundation (S4, lead ruling 2026-12-01): every learning point taught at Foundation has at least 3
+  items a Foundation pupil can see and at least 2 of them at difficulty 1 or 2
+  (`scripts/content/tiers.test.mjs`); 48 Foundation easy items were written for this.
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in

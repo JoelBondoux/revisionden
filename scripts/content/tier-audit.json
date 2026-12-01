@@ -225,6 +225,15 @@
       "independent": "higher"
     },
     {
+      "id": "a12-0112",
+      "tier": "both",
+      "skill": "interpret a quadratic graph",
+      "dfe": "interpret graphs of ... quadratic functions",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "a13-0101",
       "tier": "higher",
       "skill": "identify a vertical translation of a function graph",
@@ -412,6 +421,33 @@
       "tier": "both",
       "skill": "interpret a distance-time graph",
       "dfe": "simple kinematic problems involving distance, speed and acceleration",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a14-0111",
+      "tier": "both",
+      "skill": "interpret gradient on a distance-time graph as speed",
+      "dfe": "simple kinematic problems involving distance, speed and acceleration",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a14-0112",
+      "tier": "both",
+      "skill": "substitute a value into a formula",
+      "dfe": "graphs of non-standard functions in real contexts",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a14-0113",
+      "tier": "both",
+      "skill": "use a reciprocal function model to find a value",
+      "dfe": "including reciprocal graphs",
       "bold": false,
       "basis": "agreed",
       "independent": "both"
@@ -1318,6 +1354,24 @@
       "independent": "higher"
     },
     {
+      "id": "a25-0111",
+      "tier": "both",
+      "skill": "find the nth term of a linear sequence",
+      "dfe": "deduce expressions to calculate the n th term of linear",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a25-0112",
+      "tier": "both",
+      "skill": "find the nth term of a linear sequence",
+      "dfe": "deduce expressions to calculate the n th term of linear",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "a25-t-linear-nth-term-01",
       "tier": "both",
       "skill": "find the nth term of a linear sequence",
@@ -1715,6 +1769,15 @@
       "independent": "both"
     },
     {
+      "id": "a6-0114",
+      "tier": "both",
+      "skill": "expand a bracket to find an equivalent expression",
+      "dfe": "argue mathematically to show algebraic expressions are equivalent",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "a7-0101",
       "tier": "both",
       "skill": "evaluate a function at a given input",
@@ -1991,6 +2054,15 @@
       "tier": "both",
       "skill": "recall the equation form of a straight line from gradient and y-intercept",
       "dfe": "use the form y = mx + c",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a9-0114",
+      "tier": "both",
+      "skill": "identify parallel lines from y = mx + c",
+      "dfe": "use the form y = mx + c to identify parallel",
       "bold": false,
       "basis": "agreed",
       "independent": "both"
@@ -2338,6 +2410,15 @@
       "independent": "both"
     },
     {
+      "id": "g20-0113",
+      "tier": "both",
+      "skill": "identify the hypotenuse in a right-angled triangle",
+      "dfe": "sin θ = opposite hypotenuse , cos θ = adjacent hypotenuse and tan θ = opposite adjacent",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "g22-0101",
       "tier": "higher",
       "skill": "use the sine rule to find an unknown length",
@@ -2657,6 +2738,15 @@
       "independent": "both"
     },
     {
+      "id": "g25-0112",
+      "tier": "both",
+      "skill": "multiply a vector by a scalar",
+      "dfe": "multiplication of vectors by a scalar",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "g7-0101",
       "tier": "both",
       "skill": "reflect a point in the x-axis",
@@ -2760,6 +2850,15 @@
       "tier": "both",
       "skill": "identify a rotation as a turn about a fixed point",
       "dfe": "rotation",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "g7-0113",
+      "tier": "both",
+      "skill": "enlarge a point from the origin by a positive scale factor",
+      "dfe": "enlargement (including fractional **and negative** scale factors)",
       "bold": false,
       "basis": "agreed",
       "independent": "both"
@@ -3181,6 +3280,25 @@
       "independent": "both"
     },
     {
+      "id": "n5-0010",
+      "tier": "both",
+      "skill": "systematic listing of arrangements of 2 different items",
+      "dfe": "apply systematic listing strategies",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "n5-0011",
+      "tier": "both",
+      "skill": "count the outcomes of a coin and a 3-colour spinner (6, small enough to list)",
+      "dfe": "apply systematic listing strategies (N5)",
+      "bold": false,
+      "basis": "dfe-text",
+      "independent": "higher",
+      "note": "Six outcomes can be listed systematically, which is plain N5; the product rule is the bold clause, and the item does not need it."
+    },
+    {
       "id": "n5-t-product-rule-01",
       "tier": "higher",
       "skill": "count outcomes using the product rule",
@@ -3414,6 +3532,24 @@
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
+    },
+    {
+      "id": "n7-0012",
+      "tier": "both",
+      "skill": "evaluate an integer power",
+      "dfe": "calculate with roots, and with integer indices",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "n7-0013",
+      "tier": "both",
+      "skill": "negative integer indices",
+      "dfe": "calculate with roots, and with integer indices",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
     },
     {
       "id": "n8-0001",
@@ -3900,6 +4036,34 @@
       "independent": "both"
     },
     {
+      "id": "r13-0113",
+      "tier": "both",
+      "skill": "substitute into an inverse proportion equation",
+      "dfe": "interpret equations that describe direct and inverse proportion",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "r13-0114",
+      "tier": "both",
+      "skill": "find k from a given y = kx",
+      "dfe": "interpret equations that describe direct and inverse proportion (R13)",
+      "bold": false,
+      "basis": "dfe-text",
+      "independent": "higher",
+      "note": "The equation is given, so this interprets it (plain), as r13-0101; constructing one is the bold clause."
+    },
+    {
+      "id": "r13-0115",
+      "tier": "both",
+      "skill": "use a direct proportion equation to find a value",
+      "dfe": "interpret equations that describe direct and inverse proportion",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "r15-0101",
       "tier": "higher",
       "skill": "gradient of a chord / average rate of change",
@@ -4114,6 +4278,33 @@
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
+    },
+    {
+      "id": "r16-0114",
+      "tier": "both",
+      "skill": "find the growth multiplier for a percentage increase",
+      "dfe": "set up, solve and interpret the answers in growth and decay problems, including compound interest",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "r16-0115",
+      "tier": "both",
+      "skill": "multiplier for percentage decrease",
+      "dfe": "growth and decay problems",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "r16-0116",
+      "tier": "both",
+      "skill": "find the multiplier for a percentage increase",
+      "dfe": "growth and decay problems, including compound interest",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
     },
     {
       "id": "s3-0101",
@@ -4402,6 +4593,42 @@
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
+    },
+    {
+      "id": "s4-0120",
+      "tier": "both",
+      "skill": "compare distributions using median and range",
+      "dfe": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0121",
+      "tier": "both",
+      "skill": "compare consistency using range",
+      "dfe": "spread (range, including consideration of outliers",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0122",
+      "tier": "both",
+      "skill": "identify the modal class from grouped data",
+      "dfe": "mode and modal class",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0123",
+      "tier": "both",
+      "skill": "find the midpoint of a class interval",
+      "dfe": "appropriate graphical representation involving discrete, continuous and grouped data",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
     },
     {
       "id": "s5-0107",
