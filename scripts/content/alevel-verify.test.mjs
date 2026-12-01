@@ -383,3 +383,23 @@ test('derivative roots can declare the interval the roots must lie in', () => {
   );
   assert.equal(schemaOk(oneEnd), false);
 });
+
+test('an inverse can declare the domain the function is one to one on', () => {
+  const value = numeric(
+    { method: 'inverse', function: 'sin(x)', at: '1/2', domain: ['-pi/2', 'pi/2'] },
+    { value: 'pi/6' },
+  );
+  assert.ok(schemaOk(value), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(value)[0].domain, ['-pi/2', 'pi/2']);
+  const expression = worked(
+    { method: 'inverse', function: 'x^2', domain: ['0', '5'] },
+    { expression: 'sqrt(x)', subject: 'f^-1(x)' },
+  );
+  assert.ok(schemaOk(expression), JSON.stringify(validators.item.errors));
+  assert.equal(
+    schemaOk(
+      numeric({ method: 'inverse', function: 'x^2', at: '4', domain: ['0'] }, { value: '2' }),
+    ),
+    false,
+  );
+});
