@@ -478,7 +478,7 @@ Tags: #product #rules #limits #defaults
   real arithmetic; the other 97 (answers such as a + bi) rest on an exact SymPy check made when
   written, because the engine cannot read complex numbers yet. All 215 quotes exact. Blind answer
   (OpenAI only, Gemini capped): 116 agree; the 16 that do not were recomputed and the keyed
-  answers are right. Adversarial review: 92 pass; the 40 failures ask for quoted sources for
+  answers are right. Adversarial review: 88 pass, 5 to run again after a hint change; the 39 failures ask for quoted sources for
   standard method facts. Fact check not run. All of these go to individual review.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,

@@ -247,7 +247,7 @@
     },
     "marks": 1,
     "explanation": "(2 + 3i)(1 - 4i) = 2 - 8i + 3i - 12i^2. Since i^2 = -1, -12i^2 = 12. So the answer is 2 + 12 - 5i = 14 - 5i.",
-    "hint": "Multiply out the brackets as you would in algebra, then replace i^2 with -1.",
+    "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -273,7 +273,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + 3i)(1 - 4i) = 14 - 5i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + 3i)(1 - 4i) = 14 - 5i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -291,14 +291,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T03:44:03Z",
           "notes": "model answered \"14 - 5i\"; expected \"14 - 5i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:44:04Z",
-          "notes": "no problems found"
         },
         {
           "name": "schema",
@@ -403,7 +395,7 @@
     },
     "marks": 1,
     "explanation": "(1 + 2i)(3 + i) = 3 + i + 6i + 2i^2. Since i^2 = -1, 2i^2 = -2. So the answer is 3 - 2 + 7i = 1 + 7i.",
-    "hint": "Multiply out the brackets as you would in algebra, then replace i^2 with -1.",
+    "hint": "Multiply out the brackets as you would in algebra. Wherever you get i × i, replace it with -1.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["author"],
     "citations": [
@@ -429,7 +421,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (1 + 2i)(3 + i) = 1 + 7i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (1 + 2i)(3 + i) = 1 + 7i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -447,14 +439,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T03:44:08Z",
           "notes": "model answered \"1 + 7i\"; expected \"1 + 7i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:44:09Z",
-          "notes": "no problems found"
         },
         {
           "name": "schema",
@@ -991,7 +975,7 @@
     "marks": 2,
     "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 8"],
     "explanation": "(2 + i)(3 - 2i) = 6 - 4i + 3i - 2i^2 = 6 + 2 - i = 8 - i. The real part is 8.",
-    "hint": "Multiply out the brackets, replace i^2 with -1, then collect the terms that have no i.",
+    "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1017,7 +1001,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + i)(3 - 2i) = 8 - i, real part 8. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (2 + i)(3 - 2i) = 8 - i, real part 8. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -1035,14 +1019,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T03:51:46Z",
           "notes": "model answered \"8\"; expected \"8\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:47Z",
-          "notes": "no problems found"
         },
         {
           "name": "schema",
@@ -1171,7 +1147,7 @@
     "marks": 2,
     "mark_scheme": ["M1 for multiplying out with i^2 = -1", "A1 for 13"],
     "explanation": "(3 + 2i)(1 - 5i) = 3 - 15i + 2i - 10i^2 = 3 + 10 - 13i = 13 - 13i. The real part is 13.",
-    "hint": "Multiply out the brackets, replace i^2 with -1, then collect the terms that have no i.",
+    "hint": "Multiply out the brackets. Wherever you get i × i, replace it with -1. Then collect the terms that have no i.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B2 (Complex numbers); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -1197,7 +1173,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 + 2i)(1 - 5i) = 13 - 13i, real part 13. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B2). Checked with SymPy: (3 + 2i)(1 - 5i) = 13 - 13i, real part 13. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working. Hint reworded on 2026-12-01 to avoid a power that is shown only in the hint (display test); the adversarial review made on the old hint was removed and is to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -1215,14 +1191,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T03:51:57Z",
           "notes": "model answered \"13\"; expected \"13\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:58Z",
-          "notes": "no problems found"
         },
         {
           "name": "schema",

@@ -177,6 +177,13 @@ of 215 citations exact, 0 near matches.
   before the change (B1-0009, B2-0011, B9-0006): B9-0006 passed on the changed item, the other
   two failed again and stay in the list above. B10-0004 passed before its citation changed and
   failed after, so it is in the list too.
+- After the hint change below, the adversarial-review records stand at 88 pass, 39 fail and 5
+  not run.
+- Five hints (B2-0004, B2-0006, B2-0013, B2-0015, B11-0009) were reworded on 2026-12-01 so that no
+  power appears only in a hint (the app's display test raises powers it can see in the question).
+  Their adversarial-review records, made on the old hints, were removed; the review is to be run
+  again once the reviewer change is on `dev`. Their blind answers stand (the hint is not shown to
+  the blind answerer).
 - Fact check (step 4b): **not run** (capped). One item lists `facts` and has
   `needs_human_approval`: B8-0005, which asks for the statement of de Moivre's theorem. The DfE
   statement names the theorem but does not state it.
