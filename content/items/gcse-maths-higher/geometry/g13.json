@@ -178,7 +178,7 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 30,
-    "prompt": "What does the plan view of a square-based pyramid look like?",
+    "prompt": "A square-based pyramid stands on its base. Its plan view shows every edge you can see from directly above. What does the plan view look like?",
     "options": [
       "A circle",
       "A triangle",

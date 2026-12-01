@@ -994,7 +994,7 @@
     "front": "In set notation, what does A′ mean?",
     "back": "not A",
     "explanation": "A′ is the complement of A: everything that is not in A.",
-    "hint": "The dash means \"not\".",
+    "hint": "Think about the part of the Venn diagram outside the circle for A.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference P6",
     "checked_by": ["author"],
     "citations": [

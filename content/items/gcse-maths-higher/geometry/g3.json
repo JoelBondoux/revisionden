@@ -1087,10 +1087,10 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g3-lp-angle-recall",
     "expected_seconds": 10,
-    "front": "The exterior angles of any polygon add up to how many degrees?",
+    "front": "The exterior angles of any convex polygon add up to how many degrees?",
     "back": "360°",
-    "explanation": "Walking round a polygon you make one full turn, so the exterior angles add up to 360°.",
-    "hint": "Think about walking all the way round the shape.",
+    "explanation": "Walking round a convex polygon you turn through each exterior angle once and make one full turn, so the exterior angles add up to 360°.",
+    "hint": "Picture walking all the way round the shape, turning at each corner.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G3",
     "checked_by": ["author"],
     "citations": [
