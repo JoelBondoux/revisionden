@@ -12,17 +12,31 @@ an expression may use:
   divided by a number, brackets;
 - ``^n`` for a whole-number power of a square matrix, ``^-1`` or ``inv(M)`` for the inverse,
   ``^T`` for the transpose;
-- ``det(M)`` and ``entry(M, row, column)`` (rows and columns counted from 1), which give numbers.
+- ``det(M)``, ``entry(M, row, column)`` (rows and columns counted from 1), ``rank(M)``,
+  ``rows(M)`` and ``cols(M)``, which give numbers;
+- matrices the engine works out itself: ``identity(n)``, ``zero(n)`` or ``zero(rows, columns)``,
+  and the standard transformations. In the plane (angles in degrees, anticlockwise):
+  ``rotation(angle)`` about the origin; ``reflection(angle)`` in the line through the origin at
+  that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis, 135 is y = -x);
+  ``enlargement(k)`` or ``enlargement(k, 3)``, centre the origin; ``stretch(kx, ky)`` (scale
+  factor kx parallel to the x-axis and ky parallel to the y-axis); ``shearx(k)`` and
+  ``sheary(k)``. In three dimensions: ``rotationx(angle)``, ``rotationy(angle)`` and
+  ``rotationz(angle)`` about a coordinate axis (right-handed: a quarter turn about z takes the
+  x-axis to the y-axis, about x takes y to z, about y takes z to x), and ``mirrorx()``,
+  ``mirrory()``, ``mirrorz()`` for reflection in the plane x = 0, y = 0 or z = 0.
+
+A check may name matrices for a question (``A``, ``B``, ``M``, ``v``: single letters); any other
+single letter is an unknown, so ``[[a, b], [c, d]]`` is "any 2 by 2 matrix".
 
 Sizes must fit: adding matrices of different sizes, multiplying when the columns of the first do
 not match the rows of the second, the inverse of a singular matrix and the determinant of a
-matrix that is not square are errors, never a guess.
+matrix that is not square are errors (``NotDefined``), never a guess.
 """
 
 import re
 from typing import Callable
 
-from sympy import Expr, ImmutableMatrix, N, Rational, Symbol, simplify
+from sympy import Expr, ImmutableMatrix, Integer, N, Rational, Symbol, cos, diag, eye, pi, simplify, sin, zeros
 
 from app.equivalence import is_zero, parse
 from app.notation import normalise
@@ -31,10 +45,18 @@ MAX_LENGTH = 400
 MAX_SIZE = 6
 MAX_POWER = 20
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().,\[\]\s]+$")
-FUNCTIONS = ("det", "inv", "entry")
+FUNCTIONS = (
+    "det", "inv", "entry", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
+    "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
+)
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
 
 Value = Expr | ImmutableMatrix
+
+
+class NotDefined(ValueError):
+    """The expression is read correctly but has no value: sizes that do not fit, the inverse of a
+    singular matrix, the determinant of a matrix that is not square."""
 
 
 def _is_matrix(value) -> bool:
@@ -91,8 +113,9 @@ def _lift_literals(text: str) -> tuple[str, list[ImmutableMatrix]]:
 class _Reader:
     """A small reader for expressions around matrices (see the module notes for the grammar)."""
 
-    def __init__(self, text: str, matrices: list[ImmutableMatrix]):
+    def __init__(self, text: str, matrices: list[ImmutableMatrix], names: dict[str, Value] | None = None):
         self.matrices = matrices
+        self.names = names or {}
         self.tokens: list[str] = []
         position = 0
         text = text.rstrip()
@@ -128,7 +151,7 @@ class _Reader:
             if _is_matrix(value) != _is_matrix(other):
                 raise ValueError("A matrix and a number cannot be added")
             if _is_matrix(value) and value.shape != other.shape:
-                raise ValueError(f"Matrices of sizes {_size(value)} and {_size(other)} cannot be added")
+                raise NotDefined(f"Matrices of sizes {_size(value)} and {_size(other)} cannot be added")
             value = value + other if sign == "+" else value - other
         return value
 
@@ -149,7 +172,7 @@ class _Reader:
                 value = value / other
             elif _is_matrix(value) and _is_matrix(other):
                 if value.cols != other.rows:
-                    raise ValueError(
+                    raise NotDefined(
                         f"A {_size(value)} matrix cannot multiply a {_size(other)} matrix: the columns "
                         "of the first must match the rows of the second")
                 value = value * other
@@ -207,27 +230,100 @@ class _Reader:
         if token in FUNCTIONS:
             return self.function(token)
         if len(token) == 1 and token.isalpha():
-            return Symbol(token)
+            return self.names.get(token, Symbol(token))
         raise ValueError(f"Unknown name {token!r}")
 
     def function(self, name: str) -> Value:
         self.take("(")
-        matrix = self.sum()
-        if not _is_matrix(matrix):
-            raise ValueError(f"{name}(...) needs a matrix")
-        if name == "entry":
-            self.take(",")
-            row = self.whole_number()
-            self.take(",")
-            column = self.whole_number()
-            self.take(")")
-            if not (1 <= row <= matrix.rows and 1 <= column <= matrix.cols):
-                raise ValueError(f"A {_size(matrix)} matrix has no entry in row {row}, column {column}")
-            return matrix[row - 1, column - 1]
+        arguments: list[Value] = []
+        if self.peek() != ")":
+            arguments.append(self.sum())
+            while self.peek() == ",":
+                self.take(",")
+                arguments.append(self.sum())
         self.take(")")
+        return _call(name, arguments)
+
+
+def _matrix_argument(name: str, arguments: list[Value], count: int = 1) -> ImmutableMatrix:
+    if len(arguments) != count or not _is_matrix(arguments[0]):
+        raise ValueError(f"{name}(...) needs a matrix")
+    return arguments[0]
+
+
+def _whole(name: str, value: Value, least: int, most: int) -> int:
+    if _is_matrix(value) or not isinstance(simplify(value), Integer) or not least <= int(value) <= most:
+        raise ValueError(f"{name}(...) needs a whole number from {least} to {most}")
+    return int(value)
+
+
+def _numbers(name: str, arguments: list[Value], counts: tuple[int, ...]) -> list[Expr]:
+    if len(arguments) not in counts or any(_is_matrix(a) for a in arguments):
+        wanted = " or ".join(str(c) for c in counts)
+        raise ValueError(f"{name}(...) needs {wanted} number{'s' if counts != (1,) else ''}")
+    return arguments
+
+
+def _turn(angle: Expr) -> tuple[Expr, Expr]:
+    """The cosine and sine of an angle given in degrees, exactly."""
+    radians = angle * pi / 180
+    return simplify(cos(radians)), simplify(sin(radians))
+
+
+def _call(name: str, arguments: list[Value]) -> Value:
+    if name in ("det", "inv", "rank", "rows", "cols"):
+        matrix = _matrix_argument(name, arguments)
+        if name == "rows":
+            return Integer(matrix.rows)
+        if name == "cols":
+            return Integer(matrix.cols)
+        if name == "rank":
+            if matrix.free_symbols:
+                raise ValueError("rank(...) needs a matrix of numbers")
+            return Integer(matrix.rank(iszerofunc=is_zero))
         if matrix.rows != matrix.cols:
-            raise ValueError(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
+            raise NotDefined(f"Only a square matrix has {'a determinant' if name == 'det' else 'an inverse'}")
         return simplify(matrix.det()) if name == "det" else _matrix_power(matrix, -1)
+    if name == "entry":
+        matrix = _matrix_argument(name, arguments, 3)
+        if any(_is_matrix(a) or not isinstance(simplify(a), Integer) for a in arguments[1:]):
+            raise ValueError("entry(M, row, column) needs a whole-number row and column")
+        row, column = int(arguments[1]), int(arguments[2])
+        if not (1 <= row <= matrix.rows and 1 <= column <= matrix.cols):
+            raise ValueError(f"A {_size(matrix)} matrix has no entry in row {row}, column {column}")
+        return matrix[row - 1, column - 1]
+    if name == "identity":
+        (size,) = _numbers(name, arguments, (1,))
+        return ImmutableMatrix(eye(_whole(name, size, 1, MAX_SIZE)))
+    if name == "zero":
+        sizes = [_whole(name, a, 1, MAX_SIZE) for a in _numbers(name, arguments, (1, 2))]
+        return ImmutableMatrix(zeros(sizes[0], sizes[-1]))
+    if name in ("mirrorx", "mirrory", "mirrorz"):
+        _numbers(name, arguments, (0,))
+        return ImmutableMatrix(diag(*[-1 if axis == name[-1] else 1 for axis in "xyz"]))
+    if name == "enlargement":
+        numbers = _numbers(name, arguments, (1, 2))
+        size = _whole(name, numbers[1], 2, 3) if len(numbers) == 2 else 2
+        return ImmutableMatrix(numbers[0] * eye(size))
+    if name == "stretch":
+        kx, ky = _numbers(name, arguments, (2,))
+        return ImmutableMatrix([[kx, 0], [0, ky]])
+    (number,) = _numbers(name, arguments, (1,))
+    if name == "shearx":
+        return ImmutableMatrix([[1, number], [0, 1]])
+    if name == "sheary":
+        return ImmutableMatrix([[1, 0], [number, 1]])
+    c, s = _turn(number)
+    if name == "rotation":
+        return ImmutableMatrix([[c, -s], [s, c]])
+    if name == "reflection":
+        c2, s2 = _turn(2 * number)
+        return ImmutableMatrix([[c2, s2], [s2, -c2]])
+    if name == "rotationx":
+        return ImmutableMatrix([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if name == "rotationy":
+        return ImmutableMatrix([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return ImmutableMatrix([[c, -s, 0], [s, c, 0], [0, 0, 1]])  # rotationz
 
 
 def _size(matrix: ImmutableMatrix) -> str:
@@ -236,16 +332,19 @@ def _size(matrix: ImmutableMatrix) -> str:
 
 def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
     if matrix.rows != matrix.cols:
-        raise ValueError("Only a square matrix can be raised to a power")
+        raise NotDefined("Only a square matrix can be raised to a power")
     if exponent < 0:
         if is_zero(matrix.det()):
-            raise ValueError("A singular matrix (determinant 0) has no inverse")
+            raise NotDefined("A singular matrix (determinant 0) has no inverse")
         matrix, exponent = matrix.inv(), -exponent
     return ImmutableMatrix(matrix**exponent)
 
 
-def evaluate(text: str) -> Value:
-    """The value of an expression with matrices: a matrix, or a number or expression."""
+def evaluate(text: str, names: dict[str, Value] | None = None) -> Value:
+    """The value of an expression with matrices: a matrix, or a number or expression. ``names``
+    gives the matrices a question has named (single letters)."""
+    if any(len(name) != 1 or not name.isalpha() for name in names or {}):
+        raise ValueError("A matrix is named with a single letter")
     text = normalise(text)
     if not text.strip():
         raise ValueError("Expression is empty")
@@ -254,7 +353,7 @@ def evaluate(text: str) -> Value:
     if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
     lifted, matrices = _lift_literals(text)
-    value = _Reader(lifted, matrices).read()
+    value = _Reader(lifted, matrices, names).read()
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
 

@@ -111,3 +111,108 @@ test('the Python engine confirms right matrix answers and rejects wrong ones', a
     ],
   );
 });
+
+// Multiple choice worked out by the engine (lead ruling 2026-12-01): each option carries claims,
+// and the engine must prove the keyed option and prove every other option wrong.
+const choice = {
+  ...base,
+  id: 'fm-m-6',
+  type: 'multiple_choice',
+  prompt: 'Which 2 × 2 matrix represents a reflection in the x-axis?',
+  options: [
+    'rows (-1, 0) and (0, 1)',
+    'rows (1, 0) and (0, -1)',
+    'rows (0, 1) and (1, 0)',
+    'rows (-1, 0) and (0, -1)',
+  ],
+  answer: { option: 1 },
+  verify: {
+    domain: 'matrix',
+    where: { M: 'reflection(0)' },
+    options: [
+      ['[[-1, 0], [0, 1]] = M'],
+      ['[[1, 0], [0, -1]] = M'],
+      ['[[0, 1], [1, 0]] = M'],
+      ['[[-1, 0], [0, -1]] = M'],
+    ],
+  },
+};
+
+test('a multiple-choice item with matrix claims is sent to the engine as matrix_choice', () => {
+  assert.deepEqual(mathsChecks([choice]), [
+    {
+      id: 'fm-m-6',
+      kind: 'matrix_choice',
+      where: { M: 'reflection(0)' },
+      options: choice.verify.options,
+      answer: 1,
+    },
+  ]);
+  const plain = { ...choice };
+  delete plain.verify;
+  assert.deepEqual(mathsChecks([plain]), []); // ordinary multiple choice is still not sent
+});
+
+test('the schema accepts matrix claims on multiple choice, and nothing else there', () => {
+  assert.deepEqual(errorsFor(choice), []);
+  const without = { ...choice, verify: { domain: 'matrix', options: choice.verify.options } };
+  assert.deepEqual(errorsFor(without), []);
+  for (const verify of [
+    { domain: 'complex', options: choice.verify.options },
+    { options: choice.verify.options },
+    { domain: 'matrix' },
+    { domain: 'matrix', options: [] },
+    { domain: 'matrix', options: [['1 = 1'], []] },
+    { domain: 'matrix', options: [['1 = 1'], '1 = 2'] },
+    { domain: 'matrix', options: choice.verify.options, expression: 'det([[1]])' },
+    { domain: 'matrix', options: choice.verify.options, where: { AB: '[[1]]' } },
+    { domain: 'matrix', options: choice.verify.options, where: { A: 5 } },
+  ]) {
+    assert.notDeepEqual(errorsFor({ ...choice, verify }), [], JSON.stringify(verify));
+  }
+});
+
+test('claims must cover every option, and the item must say the engine checked it', async () => {
+  const { validateContent } = await import('./validate.mjs');
+  const content = (item) => ({
+    subjects: [],
+    topicTrees: [],
+    items: [{ file: 'f.json', data: item }],
+    markSchemes: [],
+    diagrams: [],
+  });
+  const messages = async (item) =>
+    (await validateContent(content(item), { checkMaths: null })).map((e) => e.message);
+  const short = {
+    ...choice,
+    verify: { ...choice.verify, options: choice.verify.options.slice(1) },
+  };
+  assert.ok((await messages(short)).some((m) => /claims for each of the 4 options/.test(m)));
+  const unsigned = { ...choice, checked_by: ['author'] };
+  assert.ok((await messages(unsigned)).some((m) => /checked_by must include maths-engine/.test(m)));
+});
+
+test('the Python engine proves the keyed option and refuses any other key', async () => {
+  const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });
+  const keys = [0, 1, 2, 3].map((option) => ({
+    ...choice,
+    id: `fm-m-key-${option}`,
+    answer: { option },
+  }));
+  const results = await check(mathsChecks(keys));
+  assert.deepEqual(
+    results.map((r) => r.ok),
+    [false, true, false, false],
+  );
+  const twoRight = {
+    ...choice,
+    id: 'fm-m-7',
+    verify: {
+      ...choice.verify,
+      options: [...choice.verify.options.slice(0, 3), ['stretch(1, -1) = M']],
+    },
+  };
+  const [result] = await check(mathsChecks([twoRight]));
+  assert.equal(result.ok, false);
+  assert.match(result.error, /option 4 is not proved wrong/);
+});

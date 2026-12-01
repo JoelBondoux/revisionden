@@ -32,6 +32,10 @@ const SCHEMA_FOR = {
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+// Items whose answer the maths engine works out: the maths types, and multiple choice that carries
+// engine claims for its options (S7, verify.domain: "matrix").
+const engineWorked = (item) =>
+  MATHS_TYPES.has(item.type) || (item.type === 'multiple_choice' && item.verify !== undefined);
 
 async function filesUnder(dir) {
   try {
@@ -172,8 +176,13 @@ function linkErrors(content) {
     if (item.type === 'multiple_choice' && item.answer.option >= item.options.length) {
       fail(`answer option ${item.answer.option} is not one of the ${item.options.length} options`);
     }
-    if (MATHS_TYPES.has(item.type) && !item.checked_by.includes('maths-engine')) {
+    if (engineWorked(item) && !item.checked_by.includes('maths-engine')) {
       fail('checked_by must include maths-engine for maths items');
+    }
+    if (item.type === 'multiple_choice' && item.verify) {
+      if (item.verify.options.length !== item.options.length) {
+        fail(`verify.options needs claims for each of the ${item.options.length} options`);
+      }
     }
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
@@ -336,7 +345,7 @@ function requiredChecks(kind, data) {
   // Extended answers have no single answer: blind marking of three exemplars replaces it.
   const blind = data.type === 'extended_answer' ? 'blind-marking' : 'blind-answer';
   const checks = ['grounded-writing', 'quote-check', blind, 'adversarial-review', 'schema'];
-  if (MATHS_TYPES.has(data.type)) checks.push('maths-engine');
+  if (engineWorked(data)) checks.push('maths-engine');
   // Exact checks (scripts/verify/exact) for the facts an item names in its exact block.
   if (data.exact?.quantity) checks.push('units');
   if (data.exact?.chemical_equation) checks.push('chemical-equation');
@@ -558,7 +567,12 @@ export function mathsChecks(items) {
     // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.domain === 'complex';
     const matrix = item.verify?.domain === 'matrix';
-    if (item.type === 'numeric') {
+    if (item.type === 'multiple_choice' && item.verify) {
+      // The engine must prove the keyed option and prove every other option wrong.
+      const check = { id: item.id, kind: 'matrix_choice' };
+      if (item.verify.where) check.where = item.verify.where;
+      checks.push({ ...check, options: item.verify.options, answer: item.answer.option });
+    } else if (item.type === 'numeric') {
       const check = {
         id: item.id,
         kind: complex ? 'complex_value' : matrix ? 'matrix_value' : 'value',

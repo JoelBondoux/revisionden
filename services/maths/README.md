@@ -125,6 +125,36 @@ worked maths with `method: "expression"`).
 - Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
+- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`. Matrices the engine works out itself:
+  `identity(n)`, `zero(n)` or `zero(rows, columns)`, and the standard transformations, with angles
+  in degrees, anticlockwise: `rotation(angle)` about the origin; `reflection(angle)` in the line
+  through the origin at that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis,
+  135 is y = -x); `enlargement(k)` or `enlargement(k, 3)`; `stretch(kx, ky)`; `shearx(k)`,
+  `sheary(k)`; in three dimensions `rotationx(angle)`, `rotationy(angle)`, `rotationz(angle)`
+  (right-handed: a quarter turn about z takes the x-axis to the y-axis) and `mirrorx()`,
+  `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
+- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters). Any other single
+  letter is an unknown, so `[[a, b], [c, d]]` stands for any 2 by 2 matrix.
+
+### Multiple choice worked out by the engine (`matrix_choice`)
+
+`app/matrix_choice.py`. A multiple-choice item is engine-checked only when the engine derives its
+answer. The item gives each option a list of claims (`verify.options`, with `verify.domain:
+"matrix"`), and the check passes only when **every claim of the keyed option is proved and every
+other option has a claim that is proved false**. A wrong key fails, a second right option fails,
+and an option the engine cannot decide fails.
+
+| Claim              | Proved when                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `X = Y`            | Same size and every entry equal, by the one equality rule; with letters, for every value   |
+| `X != Y`           | A different size, or an entry that is clearly different (with letters: for some values)    |
+| `defined(X)`       | X has a value (sizes fit, no inverse of a singular matrix)                                 |
+| `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
+| `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
+| `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
+
+Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+fraction that is not 0), never to prove them equal.
 
 ## Content checks
 
