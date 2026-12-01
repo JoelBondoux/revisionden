@@ -7,15 +7,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 11001010 from 00011101. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["01010011", "0101 0011"]
-    },
+    "answer": { "accepted": ["01010011", "0101 0011"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 11001010: 00110110. Add 00011101 + 00110110 = 01010011, ignoring any carry out of the 8th bit. Check in denary: 29 - (-54) = 83.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -43,14 +41,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -58,7 +56,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -66,7 +64,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:18Z",
+          "at": "2026-12-01T02:49:28Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
         },
         {
@@ -74,16 +72,16 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:57:23Z",
+          "at": "2026-12-01T02:50:04Z",
           "notes": "model answered \"01010011\"; expected \"01010011 | 0101 0011\""
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:57:24Z",
-          "notes": "unsupported_claim (explanation): The denary check \"29 - (-54) = 83\" is a factual claim not backed by the quoted source. The only cited source supports addition and subtraction of binary integers, not conversion of these particular bit patterns to denary values."
+          "at": "2026-12-01T02:50:05Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -96,15 +94,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 00110111 from 11010111. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["10100000", "1010 0000"]
-    },
+    "answer": { "accepted": ["10100000", "1010 0000"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 00110111: 11001001. Add 11010111 + 11001001 = 10100000, ignoring any carry out of the 8th bit. Check in denary: -41 - 55 = -96.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -132,14 +128,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -147,7 +143,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -155,8 +151,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:19Z",
+          "at": "2026-12-01T02:49:29Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:07Z",
+          "notes": "model answered \"10100000\"; expected \"10100000 | 1010 0000\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:08Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -169,15 +181,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 00101110 from 00001100. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["11011110", "1101 1110"]
-    },
+    "answer": { "accepted": ["11011110", "1101 1110"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 00101110: 11010010. Add 00001100 + 11010010 = 11011110, ignoring any carry out of the 8th bit. Check in denary: 12 - 46 = -34.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -205,14 +215,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -220,7 +230,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -228,8 +238,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:20Z",
+          "at": "2026-12-01T02:49:30Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:10Z",
+          "notes": "model answered \"11011110\"; expected \"11011110 | 1101 1110\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:11Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -242,15 +268,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 11001010 from 11110001. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["00100111", "0010 0111"]
-    },
+    "answer": { "accepted": ["00100111", "0010 0111"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 11001010: 00110110. Add 11110001 + 00110110 = 00100111, ignoring any carry out of the 8th bit. Check in denary: -15 - (-54) = 39.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -278,14 +302,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -293,7 +317,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -301,8 +325,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:21Z",
+          "at": "2026-12-01T02:49:30Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:13Z",
+          "notes": "model answered \"00100111\"; expected \"00100111 | 0010 0111\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:15Z",
+          "notes": "unsupported_claim (explanation): The explanation states \"Check in denary: -15 - (-54) = 39.\" The cited source supports addition and subtraction of binary integers, but no quoted source is provided to support this denary conversion/checking claim."
         }
       ]
     }
@@ -315,15 +355,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 11000111 from 00011110. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["01010111", "0101 0111"]
-    },
+    "answer": { "accepted": ["01010111", "0101 0111"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 11000111: 00111001. Add 00011110 + 00111001 = 01010111, ignoring any carry out of the 8th bit. Check in denary: 30 - (-57) = 87.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -351,14 +389,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -366,7 +404,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -374,8 +412,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:22Z",
+          "at": "2026-12-01T02:49:31Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:17Z",
+          "notes": "model answered \"01010111\"; expected \"01010111 | 0101 0111\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:19Z",
+          "notes": "unsupported_claim (explanation): The denary check '30 - (-57) = 87' introduces specific decimal interpretations of the 8-bit patterns, but the only quoted source supports 'Addition and subtraction of binary integers' and does not back up claims about two's complement denary values or this denary conversion check."
         }
       ]
     }
@@ -388,15 +442,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 11100010 from 00000100. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["00100010", "0010 0010"]
-    },
+    "answer": { "accepted": ["00100010", "0010 0010"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 11100010: 00011110. Add 00000100 + 00011110 = 00100010, ignoring any carry out of the 8th bit. Check in denary: 4 - (-30) = 34.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -424,14 +476,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -439,7 +491,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -447,8 +499,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:22Z",
+          "at": "2026-12-01T02:49:32Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:21Z",
+          "notes": "model answered \"00100010\"; expected \"00100010 | 0010 0010\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:22Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -461,15 +529,13 @@
     "learning_point": "alevel-cs-ocr-1-4-1-d-lp-twos-complement-subtraction",
     "expected_seconds": 180,
     "prompt": "Using 8-bit two's complement, subtract 00010010 from 00100110. Give the answer as 8 bits.",
-    "answer": {
-      "accepted": ["00010100", "0001 0100"]
-    },
+    "answer": { "accepted": ["00010100", "0001 0100"] },
     "marks": 2,
     "hint": "To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.",
     "explanation": "Negate 00010010: 11101110. Add 00100110 + 11101110 = 00010100, ignoring any carry out of the 8th bit. Check in denary: 38 - 18 = 20.",
     "facts": [
       {
-        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+        "statement": "To make the two's complement negative of a binary number, invert every bit and then add 1. This works for every value except the most negative (-128 in 8 bits), which has no positive partner in the same number of bits.",
         "ask": "How do you find the two's complement negative of a binary number?"
       }
     ],
@@ -497,14 +563,14 @@
     },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-d-twos-complement-subtraction v1",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-d-twos-complement-subtraction (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -512,7 +578,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T13:00:00Z",
+          "at": "2026-11-27T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -520,8 +586,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:56:23Z",
+          "at": "2026-12-01T02:49:33Z",
           "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:23Z",
+          "notes": "model answered \"00010100\"; expected \"00010100 | 0001 0100\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T02:50:26Z",
+          "notes": "factual_error (explanation): The negation step is wrong. For 8-bit two's complement, negating 00010010 means flipping the bits to 11101101 and then adding 1, giving 11101110. The explanation says 'Negate 00010010: 11101110', but that omits the required intermediate action described in the hint and misstates the process as a direct negation result.; confidence medium"
         }
       ]
     }
