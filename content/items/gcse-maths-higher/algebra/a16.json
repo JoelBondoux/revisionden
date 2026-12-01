@@ -96,7 +96,7 @@
     "id": "gcse-maths-h-a16-0102",
     "topic": "gcse-maths-h-a16",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a16-lp-circle-equation",
     "expected_seconds": 40,
     "prompt": "Work out the radius of the circle x^2 + y^2 = 20. Give your answer correct to 3 significant figures.",

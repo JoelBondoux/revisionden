@@ -1157,7 +1157,9 @@
     "expected_seconds": 30,
     "prompt": "A square has sides of length x cm. Write an expression for its perimeter, in cm.",
     "answer": {
-      "accepted": ["4x", "4 x", "4 × x", "4*x", "x + x + x + x"]
+      "accepted": ["4x", "4 x", "4 × x", "4*x", "x + x + x + x"],
+      "any_order": true,
+      "units": ["cm"]
     },
     "marks": 1,
     "explanation": "A square has 4 equal sides, so its perimeter is x + x + x + x = 4x cm.",

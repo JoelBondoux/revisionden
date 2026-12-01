@@ -441,7 +441,7 @@
     "id": "gcse-maths-h-a5-0106",
     "topic": "gcse-maths-h-a5",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a5-lp-use-formulae",
     "expected_seconds": 45,
     "prompt": "A circle has radius 3 cm. Use A = πr^2 to work out its area. Give your answer correct to 1 decimal place.",

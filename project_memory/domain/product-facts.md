@@ -558,7 +558,9 @@ Tags: #product #rules #limits #defaults
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
   prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
   at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
-  or two units converted. The 1 / 2 line is
+  or two units converted. Deciding a region, interval or case by reasoning (the sign of a
+  quadratic, which root is valid, a maximum or a minimum) is a step and puts an item at 3 or above
+  (lead ruling 2026-12-01). Rounding to an accuracy is a step. The 1 / 2 line is
   counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
@@ -628,7 +630,7 @@ Tags: #product #rules #limits #defaults
   the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
   `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
-  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
@@ -1008,7 +1010,10 @@ Tags: #product #rules #limits #defaults
   but hides the item only for that family (`hides_globally` false, so it never keeps the item
   hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
   later, so a newer item version lifts it). A report of a content id not in the database is
-  refused (404). The
+  refused (404). When two of a family's reports of the same item race, every hide for everyone
+  stays backed by an open, counted report: a family-only winner takes over the loser's hide
+  (slot kept), otherwise the loser's slot is refunded, and a loser whose hide landed after the
+  winner was decided "no error" releases the item again (F35). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan
