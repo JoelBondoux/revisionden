@@ -235,6 +235,8 @@ function sameNumber(a, key, prompt) {
   if (!got || algebraTail(got)) return false;
   let value = got.value;
   const scaled = got.unit === '%' && key.unit !== '%';
+  // A percentage is a plain proportion: it never stands in for a unit or a counted word.
+  if (scaled && (key.unit || key.tail)) return false;
   if (scaled) value = percentOf(value);
   else if (got.tail) {
     // Money ("£75", "75 pounds") is fine on a key with no unit or word.
@@ -246,6 +248,21 @@ function sameNumber(a, key, prompt) {
     } else if (!got.unit || got.unit !== askedUnit(prompt)) return false;
   }
   return closeEnough(value, key.value);
+}
+
+/**
+ * Whether answer `a` is written in the same form as a flashcard's number (Codex on #433): a card
+ * that shows a fraction wants that fraction ("3/4", never "0.75" or "6/8"); a card that shows a
+ * decimal or whole number wants no fraction ("0.125", never "1/8"). A percentage of a card with
+ * no unit is its own form and is judged by sameNumber.
+ */
+function sameForm(a, key) {
+  const got = readNumber(a);
+  if (!got) return false;
+  if (got.unit === '%' && key.unit !== '%') return true;
+  const fraction = (v) => v.includes('/');
+  if (fraction(key.value)) return got.value === key.value;
+  return !fraction(got.value);
 }
 
 /** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
@@ -341,7 +358,8 @@ function expectation(item) {
       return {
         expected: item.back,
         matches: (a) =>
-          words(a) === words(item.back) || (numeric && sameNumber(a, key, item.front)),
+          words(a) === words(item.back) ||
+          (numeric && sameForm(a, key) && sameNumber(a, key, item.front)),
       };
     }
     case 'worked_maths':

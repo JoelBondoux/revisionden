@@ -608,6 +608,27 @@ test('a unit on a worked number answer must be the unit the question asks for (C
   assert.equal(await run('30000'), 'pass');
 });
 
+test('a percentage never stands in for a unit or a counted word (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('100 cm', '10000%'), 'fail');
+  assert.equal(await run('20 heads', '2000%'), 'fail');
+  assert.equal(await run('0.1', '10%'), 'pass');
+});
+
+test('a number flashcard answer must be in the same form as the card (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('3/4', '0.75'), 'fail');
+  assert.equal(await run('3/4', '6/8'), 'fail');
+  assert.equal(await run('3/4', '3/4'), 'pass');
+  assert.equal(await run('3/4', '12/16 = 3/4'), 'pass');
+  assert.equal(await run('0.125', '1/8'), 'fail');
+  assert.equal(await run('0.125', '0.125'), 'pass');
+  assert.equal(await run('20', '40/2'), 'fail');
+  assert.equal(await run('20', '40/2 = 20'), 'pass');
+});
+
 test('radians are not degrees (Copilot on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
@@ -774,6 +795,12 @@ test('every bank item passes with its own key, and fails with its letter or form
         const swapped = `${unit[1]} ${/^k/i.test(unit[2]) ? 'mm' : 'km'}`;
         if ((await blind(item, swapped)).result === 'pass') wrong.push(`${item.id} "${swapped}"`);
       }
+    }
+    // A card that shows a fraction wants that fraction, not its decimal (Codex on #433).
+    if (item.type === 'flashcard' && !item.back_formula) {
+      const asDec = asDecimal(item.back);
+      if (asDec && (await blind(item, asDec)).result === 'pass')
+        wrong.push(`${item.id} "${asDec}"`);
     }
     // A word that changes the value ("20 thousand") never passes (Codex on #433).
     const number =
