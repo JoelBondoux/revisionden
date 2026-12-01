@@ -400,6 +400,9 @@ stays an ordinary letter). Methods:
 value, equation lines by their complex roots). The blind-answer step does not compare complex
 answers yet.
 
+**Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
+`arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional

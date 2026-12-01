@@ -212,6 +212,10 @@ Tags: #product #rules #limits #defaults
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
   change, and the lesson says it was skipped.
+- A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
+  the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
+  helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
+  as a square root and one `±` in an equation as two solutions.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -544,6 +548,9 @@ Tags: #product #rules #limits #defaults
   `domain: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
   right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
   answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+- Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
+  `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
+  the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
