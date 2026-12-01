@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import type { MapTopic, MapUnit, TopicMap } from '@revisionden/core';
-import { WrenchIcon } from '../components/icons';
 import { useEffectStyle } from '../features/juice/styles';
 import { outfitFor } from '../features/juice/pip/outfits';
 import { PROPS } from '../features/juice/pip/art';
@@ -26,6 +25,7 @@ import {
 } from './route';
 import './wiggly.css';
 import './wiggly-styles.css';
+import { BackIcon, ForwardIcon, WrenchIcon } from '../components/icons';
 
 type OnLocked = (message: string) => void;
 
@@ -549,7 +549,7 @@ export function WigglyMap({
           disabled={index === 0}
           onClick={() => go(index - 1)}
         >
-          <span aria-hidden="true">‹</span>
+          <BackIcon />
         </button>
         <div className="wiggly-map__title">
           <h2 id={headingId} aria-live="polite">
@@ -570,7 +570,7 @@ export function WigglyMap({
           disabled={index === map.units.length - 1}
           onClick={() => go(index + 1)}
         >
-          <span aria-hidden="true">›</span>
+          <ForwardIcon />
         </button>
       </div>
       <div

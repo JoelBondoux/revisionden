@@ -403,11 +403,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:45Z",
+          "at": "2026-12-01T07:44:56Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -415,16 +423,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:48Z",
-          "notes": "unsupported_claim (question): The item asks which condition is 'NOT enough to show that two triangles are congruent' and includes 'All three pairs of angles equal' as the intended answer. The only quoted source lists the basic congruence criteria 'SSS, SAS, ASA, RHS' but does not state that equal angles alone are insufficient, so this negative claim is not directly supported by the provided source.; unsupported_claim (explanation): The explanation states that equal angles alone show the triangles are the same shape (similar) and that one can be an enlargement of the other, so they need not be congruent. These are mathematically true, but the quoted source only lists congruence criteria and does not support claims about similarity or enlargement."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:53Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:00Z",
+          "notes": "unsupported_claim (question): The option 'All three pairs of angles equal' relies on the congruence condition AAA/angle equality not being sufficient for congruence. The quoted sources only support use of the basic congruence criteria SSS, SAS, ASA and RHS, and the declared definition only covers the meanings of SSS, SAS, ASA and RHS. They do not quote or declare the fact that equal corresponding angles imply similarity rather than congruence, so the key mathematical claim needed to justify the correct answer is unsupported by the provided sources.; unsupported_claim (hint): The hint claims that two triangles can have the same angles but different sizes. That is mathematically true, but this factual claim is not supported by the quoted sources or the declared definitions.; unsupported_claim (explanation): The explanation states that equal angles alone show only that the triangles are the same shape (similar), and that one can be an enlargement of the other, so they need not be congruent. These are factual claims not supported by the quoted sources or the declared definitions."
         }
       ]
     }
@@ -578,11 +578,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:55Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:36Z",
+          "at": "2026-12-01T07:45:01Z",
           "notes": "model answered \"size\"; expected \"size\""
         },
         {
@@ -590,16 +598,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:39Z",
-          "notes": "unsupported_claim (question): The flashcard asks for the definition of congruent shapes ('same shape and the same size'), but the only quoted source supports triangle congruence criteria (SSS, SAS, ASA, RHS). It does not support this definitional claim about congruent shapes in general.; unsupported_claim (hint): The hint states that similar shapes can be different sizes and congruent ones cannot. This is a new factual claim, but the quoted source only mentions triangle congruence criteria and does not support claims about similarity or the general definition of congruent shapes.; unsupported_claim (explanation): The explanation states 'Congruent shapes are identical: the same shape and the same size.' The quoted source does not support this general definition; it only supports use of triangle congruence criteria."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:55Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:04Z",
+          "notes": "unsupported_claim (hint): The hint introduces a new factual claim about similar shapes: 'Similar shapes can be different sizes'. This claim is not supported by the quoted sources or the declared definition, so it is unsupported under the stated policy.; unsupported_claim (explanation): The explanation says 'Congruent shapes are identical'. The declared definition supports 'same shape and the same size', but not the additional claim 'identical', so this wording adds an unsupported factual claim."
         }
       ]
     }
@@ -662,28 +662,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:13Z",
-          "notes": "model answered \"RHS (right angle–hypotenuse–side)\"; expected \"RHS\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:15Z",
-          "notes": "unsupported_claim (hint): The hint says 'Its first letter stands for the right angle.' The cited source only lists the congruence criteria 'SSS, SAS, ASA, RHS' and does not support this expansion or interpretation of the letters.; unsupported_claim (explanation): The explanation states 'RHS stands for right angle, hypotenuse, side.' The cited source only lists 'RHS' as a congruence criterion and does not provide this wording or expansion."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:56Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:05Z",
+          "notes": "model answered \"RHS (right angle–hypotenuse–side)\"; expected \"RHS\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:06Z",
+          "notes": "no problems found"
         }
       ]
     }

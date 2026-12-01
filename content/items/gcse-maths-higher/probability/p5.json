@@ -238,11 +238,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:51Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:38Z",
+          "at": "2026-12-01T07:45:18Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -250,16 +258,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:41Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'With only 12 rolls, results can vary a lot from the expected 2 sixes.' The quoted source supports that empirical results tend towards theoretical probabilities as sample size increases, but it does not explicitly support the specific claim that 12 rolls is 'only' a small sample or that results 'can vary a lot' for 12 rolls.; unsupported_claim (explanation): The explanation states 'More rolls would give a better estimate.' The source says empirical unbiased samples tend towards theoretical probability distributions with increasing sample size, but it does not explicitly mention estimation or 'better estimate'.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:51Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:20Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'the expected 2 sixes'. None of the quoted sources support the specific expected number of sixes in 12 rolls, and the maths engine has not checked the item. This is a new factual claim without quoted source support."
         }
       ]
     }
@@ -509,11 +509,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:51Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:24Z",
+          "at": "2026-12-01T07:45:21Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -521,16 +529,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:26Z",
-          "notes": "unsupported_claim (explanation): The explanation says, \"Unbiased samples tend towards the theoretical probability as the sample size increases.\" The cited source supports that empirical unbiased samples tend towards theoretical probability distributions with increasing sample size, but it does not support the unexplained use of the term \"Unbiased samples\" on its own. This is a new factual claim/wording not directly backed by the quoted source.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:51Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:24Z",
+          "notes": "unsupported_claim (explanation): The explanation says 'Unbiased samples tend towards the theoretical probability as the sample size increases.' The cited source supports that empirical unbiased samples tend towards theoretical probability distributions with increasing sample size, but does not support the stronger singular phrasing 'the theoretical probability' for an unspecified outcome, nor explain this as a property of 'samples' in general without the empirical/relative-frequency framing used in the question.; wording (explanation): The explanation uses 'unbiased samples', which is less precise here than 'relative frequencies from empirical unbiased samples' or 'experimental results'. For this age group and this question, that wording may confuse sampling with repeated trials in probability experiments.; confidence medium"
         }
       ]
     }
@@ -675,28 +675,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:30Z",
-          "notes": "model answered \"0.5\"; expected \"0.5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:33Z",
-          "notes": "unsupported_claim (question): The question asks for the 'relative frequency of heads', but the only quoted source supports understanding that empirical unbiased samples tend towards theoretical probability distributions with increasing sample size. It does not explicitly support the definition or calculation of relative frequency from outcomes and trials.; unsupported_claim (answer): The answer '0.5' depends on the unsupported claim that relative frequency is calculated here as number of heads divided by total flips. The quoted source does not state this method.; unsupported_claim (hint): The hint 'Divide heads by flips.' gives a calculation method for relative frequency that is not backed by the quoted source.; unsupported_claim (explanation): The explanation '50 ÷ 100 = 0.5.' applies an unsupported calculation method for relative frequency; the quoted source does not provide this factual claim."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:25Z",
+          "notes": "model answered \"0.5\"; expected \"0.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:26Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -758,28 +758,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:25Z",
-          "notes": "model answered \"3/30 = 0.1\"; expected \"0.1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:26Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:28Z",
+          "notes": "model answered \"3/30 = 1/10 = 0.1\"; expected \"0.1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:29Z",
+          "notes": "no problems found"
         }
       ]
     }
