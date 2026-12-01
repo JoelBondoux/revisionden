@@ -79,6 +79,24 @@ match, with high confidence throughout. Items whose facts all pass go into norma
 that fails or cannot be proved keeps `needs_human_approval` for individual review. An engine proof
 only proves the check given, so reviewers check that it captures the fact.
 
+**Shared standard results** (S4 declaration pass, lead ruling 2026-12-01). A rule many items rely
+on is declared once in `content/standard-results/<subject>.json` (schema
+`standard-results.schema.json`, one schema for every subject) as `{ id, statement, ask, route,
+citations?, needs_human_approval?, verification }`, and items name it in `relies_on`. The `route`
+records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
+never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
+(the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). The
+validator (`pnpm content:validate`) refuses a result marked verified without a passing check for
+its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+on an unknown result, and a verified item that relies on a result that is not verified. When an
+item's review passes, the tool stores the SHA-256 of each relied-on statement in
+`verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
+whose stored hash differs from the current statement is stale and refused until it is reviewed
+again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
+through the declared-facts pointer check, where a result that does not itself state the claim
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:
 
