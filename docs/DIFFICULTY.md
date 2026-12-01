@@ -41,11 +41,18 @@ Licence v3.0.
 
 The line between 2 and 3 is a step count, so two people pitching the same item agree. A step is
 one line of working a careful student would write: it applies one operation or one recalled fact
-and gives a new value or expression. Adding the parts of a ratio, a one-digit total such as
-7 + 2, or copying a number from the question is not a step on its own. Finding a fraction of an
-amount ("2/5 of 600") is one step. Recalling a formula is not a step; rearranging one is what
-makes an item a 3. Converting one unit (cm to km) is a step; converting two units in one item
-(metres and seconds) makes it a 3.
+and gives a new value or expression. Take the shortest routine method a student would use.
+
+- Not a step on its own: adding the parts of a ratio, a one-digit total such as 7 + 2, copying a
+  number from the question, squaring a one-digit number, or the square root of a square number
+  below 100.
+- One step: finding a fraction of an amount ("2/5 of 600"), or converting one unit (cm to km).
+- Recalling a formula is not a step. Rearranging one makes the item a 3. "Rearranged" means using
+  a formula with a different subject from the way it is stated: time or distance from
+  speed = distance ÷ time, mass or volume from density = mass ÷ volume, the original price from
+  new price = original × multiplier. Putting numbers into y = kx or y = k/x² and solving for k is
+  not a rearrangement.
+- Converting two units in one item (metres and seconds) makes it a 3.
 
 Levels 4 and 5 are not about the count: an item is a 4 when the student has to choose the method
 or connect two ideas, whatever the number of steps.
