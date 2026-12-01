@@ -2,7 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import { ProgramBlock } from './ProgramBlock';
 
 // W29: A-Level Computer Science program tracing. The program shows as a real code block.
-const code = ['total = 0', 'for i = 1 to 3', '    total = total + i', '', 'print(total)'].join('\n');
+const code = ['total = 0', 'for i = 1 to 3', '    total = total + i', '', 'print(total)'].join(
+  '\n',
+);
 
 describe('a program shown with a question', () => {
   it('is a code block named by its length, its lines in order with their indentation kept', () => {
@@ -12,7 +14,13 @@ describe('a program shown with a question', () => {
     expect(pre).not.toBeNull();
     expect(pre!.querySelector('code')).not.toBeNull();
     const lines = [...block.querySelectorAll('.program__text')].map((l) => l.textContent);
-    expect(lines).toEqual(['total = 0', 'for i = 1 to 3', '    total = total + i', '', 'print(total)']);
+    expect(lines).toEqual([
+      'total = 0',
+      'for i = 1 to 3',
+      '    total = total + i',
+      '',
+      'print(total)',
+    ]);
   });
 
   it('numbers its lines from 1 for the eye, without a screen reader reading the numbers', () => {

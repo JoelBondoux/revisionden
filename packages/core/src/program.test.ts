@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { PROGRAM_LIMITS, ProgramSchema, programLines, programProblems } from './program';
 
-const program = ['total = 0', 'for i = 1 to 3', '    total = total + i', 'next i', 'print(total)'].join(
-  '\n',
-);
+const program = [
+  'total = 0',
+  'for i = 1 to 3',
+  '    total = total + i',
+  'next i',
+  'print(total)',
+].join('\n');
 
 describe('programs shown with a question (W29)', () => {
   it('splits a program into its lines, keeping the spaces that indent them', () => {

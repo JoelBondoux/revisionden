@@ -29,18 +29,23 @@ describe('a question with a program (W29)', () => {
       render(<ItemInput item={item} draft={null} disabled={false} onChange={() => {}} />);
       const program = screen.getByRole('region', { name: 'Program, 4 lines' });
       const prompt = screen.getByText('Demo: what is printed?');
-      expect(prompt.compareDocumentPosition(program) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        prompt.compareDocumentPosition(program) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
       const answer =
-        screen.queryByRole('textbox') ?? screen.queryAllByRole('radio')[0] ?? screen.getByRole('button');
-      expect(program.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        screen.queryByRole('textbox') ??
+        screen.queryAllByRole('radio')[0] ??
+        screen.getByRole('button');
+      expect(
+        program.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
     },
   );
 
   it('shows no program block for a question without one', () => {
-    const { code: _drop, ...plain } = base;
     render(
       <ItemInput
-        item={{ ...plain, type: 'short_answer', prompt: 'Demo plain' }}
+        item={{ ...base, code: undefined, type: 'short_answer', prompt: 'Demo plain' }}
         draft={null}
         disabled={false}
         onChange={() => {}}

@@ -6,9 +6,13 @@ import { toLearnItem, type ItemRow } from './items';
 import type { Loaded } from './flashcard-store';
 
 // W29: A-Level Computer Science program tracing. The program travels with the question.
-const code = ['total = 0', 'for i = 1 to 3', '    total = total + i', 'next i', 'print(total)'].join(
-  '\n',
-);
+const code = [
+  'total = 0',
+  'for i = 1 to 3',
+  '    total = total + i',
+  'next i',
+  'print(total)',
+].join('\n');
 
 const content: ContentItem = {
   id: 'test-cs-trace-0001',

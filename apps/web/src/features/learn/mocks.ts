@@ -95,6 +95,8 @@ interface State {
   choiceCard: boolean;
   /** W29: a card made from a program-tracing question comes first in the deck. */
   programCard: boolean;
+  /** W29: the lesson starts with a program-tracing question. */
+  programQuestion: boolean;
 }
 
 const fresh = (): State => ({
@@ -109,6 +111,7 @@ const fresh = (): State => ({
   shaky: false,
   choiceCard: false,
   programCard: false,
+  programQuestion: false,
 });
 let state = fresh();
 
@@ -149,6 +152,17 @@ export function mockChoiceCard() {
 /** W29: the deck starts with a card made from a program-tracing question (made-up program). */
 export function mockProgramCard() {
   state.programCard = true;
+}
+
+/** W29: the lesson starts with a program-tracing question (made-up program). */
+export function mockProgramQuestion() {
+  state.programQuestion = true;
+}
+
+/** W29: back to no program questions or cards (the contrast sweep turns them on for one screen). */
+export function clearProgramMocks() {
+  state.programCard = false;
+  state.programQuestion = false;
 }
 
 /** The next right answer is marked shaky (too slow). */
@@ -226,6 +240,15 @@ const programCard = (): Flashcard => ({
   code: DEMO_PROGRAM,
 });
 
+const programQuestion = (): LearnItem =>
+  ({
+    ...demoItems[0]!,
+    id: id(90),
+    type: 'short_answer',
+    prompt: 'Demo: what does this program print?',
+    code: DEMO_PROGRAM,
+  }) as LearnItem;
+
 const deckCards = () => [
   ...(state.programCard ? [programCard()] : []),
   ...(state.choiceCard ? [choiceCard()] : []),
@@ -239,7 +262,10 @@ const deckCards = () => [
 
 export const learnHandlers: RequestHandler[] = [
   http.get('*/v1/student/learn/lesson', () =>
-    HttpResponse.json({ items: demoItems, draftContent: true }),
+    HttpResponse.json({
+      items: state.programQuestion ? [programQuestion(), ...demoItems] : demoItems,
+      draftContent: true,
+    }),
   ),
 
   http.get('*/v1/student/learn/command-words', () =>

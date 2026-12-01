@@ -1479,6 +1479,9 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   speech voices (Web Speech API), preferring voices that run on the device (`localService`); where
   only online voices exist the setting explains that the device's speech service may process the
   text, and it stays off by default. Speed control. Maths is read sensibly (for example "x squared").
+  A program in a question (W29) is announced with its length ("Program, 6 lines") and read line
+  by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
+  words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
 - **Reading comfort** settings per device: a dyslexia-friendly font (self-hosted, open licence, no
   third-party font service), larger text, more line and letter spacing, and a soft tinted background
   option. These apply across the app and are remembered on the device.
@@ -1520,6 +1523,12 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     moments, and the Me page.
   - Not covered: reading pages (Get help, About, policies, long explanations, parent stats). These
     may scroll.
+  - Programs in questions (W29, A-Level Computer Science program tracing, up to 30 lines of
+    60 characters): a numbered monospace code block under the prompt that scrolls inside itself,
+    sideways for a long line (never wrapped, never moving the page) and up and down past about
+    11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
+    Cards the program sits under the card (not on it, which turns on a tap) and stays after the
+    turn.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,

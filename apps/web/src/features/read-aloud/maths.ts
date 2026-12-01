@@ -107,7 +107,9 @@ export function programToSpeech(code: string): string {
     const indent = depth === 0 ? '' : `, ${TIMES[depth] ?? `indented ${depth} times`}`;
     return `Line ${i + 1}${indent}: ${programLineToSpeech(line)}.`;
   });
-  return [`Program, ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}.`, ...spoken].join(' ');
+  return [`Program, ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}.`, ...spoken].join(
+    ' ',
+  );
 }
 
 /**
