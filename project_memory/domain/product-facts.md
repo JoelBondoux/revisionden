@@ -760,6 +760,10 @@ Tags: #product #rules #limits #defaults
   passed, the reviewer sees that check's own record of what the recheck established, word for word,
   and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
   engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
+- Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
+  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -1309,6 +1313,13 @@ Tags: #product #rules #limits #defaults
   Normal / Large (112.5%) / Larger (125%), more spacing (line height 1.8, letter 0.12em, word
   0.16em), tint none / cream / blue. Defaults: all off. Applied app-wide by `data-reading-*`
   attributes on `<html>` (`apps/web/src/features/reading/`).
+  Code (`pre`, `code`, `kbd`, `samp`) is set in `--font-mono` (a system monospace stack) and keeps it
+  under the dyslexia-friendly font, because its indentation and columns carry meaning for program
+  tracing (J18, W29). Every character in a code block has the same width (e2e `looks.spec.ts`).
+  Not yet OpenDyslexicMono: the bundled `@fontsource/opendyslexic` 5.3.0 has no Mono variant, and its
+  licence and files could not be checked at the official source from the build environment, so
+  code stays in the system monospace until someone verifies the Mono variant's OFL licence there
+  and bundles it with its licence file (lead, #524).
 - Appearance (J8, built): Settings → Appearance, per device in `localStorage` key
   `revisionden.appearance` (`{theme, palette, pattern}`). Theme `system` (default) / `light` /
   `dark`; palette `standard` (default) / `colourblind`; pattern `on` (default) / `off`. Applied as
