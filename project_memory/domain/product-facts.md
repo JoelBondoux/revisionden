@@ -470,10 +470,13 @@ Tags: #product #rules #limits #defaults
   DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
   (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
   points with 3 items each; and differentiation (G1 to G6), 69 draft items in
-  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each. Every
-  item has a hint and an explanation, and every numeric or worked answer is worked out or checked
-  by the maths engine from the question itself (none is author-checked). 48 items list `facts`
-  and the fact-check stage has not been run. Rule for this subject: no
+  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each; and
+  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
+  learning points with 3 items each. Every item has a hint and an explanation, and every numeric
+  or worked answer is worked out or checked by the maths engine from the question itself (none is
+  author-checked). 65 items list `facts` (46 with an engine proof) and the fact-check stage has
+  not been run. Worked items that use the A-Level engine methods stay draft until the app marks
+  them through the engine (final line only; indefinite integrals by the `integral` method). Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a

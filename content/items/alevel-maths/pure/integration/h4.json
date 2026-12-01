@@ -1,0 +1,275 @@
+[
+  {
+    "id": "alevel-maths-h4-0101",
+    "topic": "alevel-maths-h4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h4-lp-limit-of-a-sum",
+    "expected_seconds": 100,
+    "prompt": "The area under the curve y = 3x^2 between x = 1 and x = 2 is split into thin strips of width δx. The total area of the strips is the sum of 3x^2 δx. Find the limit of this sum as δx tends to 0.",
+    "answer": {
+      "value": "7"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "3x^2",
+      "lower": "1",
+      "upper": "2"
+    },
+    "marks": 2,
+    "hint": "As the strips get thinner, the sum of their areas gets closer and closer to the exact area. That limit is a definite integral between the same two values of x.",
+    "explanation": "The limit of the sum is the integral of 3x^2 from 1 to 2. This is [x^3] from 1 to 2 = 8 - 1 = 7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H4 (page 11)",
+        "quote": "Understand and use integration as the limit of a sum",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H4); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:09Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:39Z",
+          "notes": "model answered \"7\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:41Z",
+          "notes": "unsupported_claim (explanation): The explanation states, \"The limit of the sum is the integral of 3x^2 from 1 to 2.\" The only quoted source says students should \"Understand and use integration as the limit of a sum\"; it does not specifically justify this exact identification for this particular sum without further quoted support.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h4-0102",
+    "topic": "alevel-maths-h4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h4-lp-limit-of-a-sum",
+    "expected_seconds": 100,
+    "prompt": "The area under the line y = 2x + 1 between x = 0 and x = 3 is split into thin strips of width δx. The total area of the strips is the sum of (2x + 1) δx. Find the limit of this sum as δx tends to 0.",
+    "answer": {
+      "value": "12"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "2x + 1",
+      "lower": "0",
+      "upper": "3"
+    },
+    "marks": 2,
+    "hint": "As the strips get thinner, the sum of their areas gets closer and closer to the exact area. That limit is a definite integral between the same two values of x.",
+    "explanation": "The limit of the sum is the integral of 2x + 1 from 0 to 3. This is [x^2 + x] from 0 to 3 = 9 + 3 = 12.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H4 (page 11)",
+        "quote": "Understand and use integration as the limit of a sum",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H4); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:10Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:43Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:46Z",
+          "notes": "unsupported_claim (hint): The hint states that the limit is 'a definite integral between the same two values of x'. This is a factual mathematical claim, but the only quoted source given is 'Understand and use integration as the limit of a sum', which does not explicitly support this specific statement. Under the instructions, new factual claims in the hint need a quoted source.; unsupported_claim (explanation): The explanation states 'The limit of the sum is the integral of 2x + 1 from 0 to 3.' This is a factual mathematical claim not explicitly backed by the quoted source beyond the broad statement 'Understand and use integration as the limit of a sum'. Under the instructions, factual claims in the explanation need quoted source support.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h4-0103",
+    "topic": "alevel-maths-h4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h4-lp-limit-of-a-sum",
+    "expected_seconds": 100,
+    "prompt": "The area under the curve y = 4x^3 between x = 0 and x = 2 is split into thin strips of width δx. The total area of the strips is the sum of 4x^3 δx. Find the limit of this sum as δx tends to 0.",
+    "answer": {
+      "value": "16"
+    },
+    "verify": {
+      "method": "integral",
+      "function": "4x^3",
+      "lower": "0",
+      "upper": "2"
+    },
+    "marks": 2,
+    "hint": "As the strips get thinner, the sum of their areas gets closer and closer to the exact area. That limit is a definite integral between the same two values of x.",
+    "explanation": "The limit of the sum is the integral of 4x^3 from 0 to 2. This is [x^4] from 0 to 2 = 16 - 0 = 16.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H4 (page 11)",
+        "quote": "Understand and use integration as the limit of a sum",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H4); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:11Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:48Z",
+          "notes": "model answered \"16\"; expected \"16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:50Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'The limit of the sum is the integral of 4x^3 from 0 to 2.' The cited source supports 'Understand and use integration as the limit of a sum', but it does not specifically justify this exact identification for this particular sum without further quoted source support.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  }
+]

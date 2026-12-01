@@ -253,6 +253,71 @@ hint and an explanation.
   the marked option is right; it is confused by option numbering. Not re-run until the reviewer
   change (S5) lands.
 
+## Items, Pure: integration (H1 to H8)
+
+54 draft items in `content/items/alevel-maths/pure/integration/` (`h1.json` to `h8.json`): 24
+numeric, 27 worked maths and 3 multiple choice. 18 learning points, 3 items each. Every item has a
+hint and an explanation. Written engine-first: no answer was ever checked against working typed by
+S6.
+
+| Reference | Items | Learning points                                                                                |
+| --------- | ----- | ---------------------------------------------------------------------------------------------- |
+| H1        | 6     | change as a definite integral; curve through a point                                           |
+| H2        | 9     | integrating powers; exponentials and reciprocals; trigonometric functions                      |
+| H3        | 9     | evaluating definite integrals; area under a curve; area between two curves                     |
+| H4        | 3     | limit of a sum                                                                                 |
+| H5        | 9     | integration by substitution; integration by parts; definite integrals by substitution or parts |
+| H6        | 6     | integrating partial fractions; definite integrals with partial fractions                       |
+| H7        | 6     | particular solutions; general solutions                                                        |
+| H8        | 6     | using a solution; limitations of a solution                                                    |
+
+- **Answers.** All 51 numeric and worked items pass the maths engine. 48 are worked out by the
+  engine from the question: `integral` (39: indefinite integrals, which must add a constant of
+  integration and pass for any correct antiderivative, and definite integrals as values, three of
+  them rounded to 3 significant figures) and `differential_equation` (9: the curve through a
+  point, particular solutions and general solutions with one arbitrary constant). The 3 "using a
+  solution" items evaluate a formula the question states in full (`euler: true`). The 3 multiple
+  choice items have no engine check; S6 checked every option with SymPy.
+- **Stated in the question:** the limits where two graphs meet and which is above; the partial
+  fractions to integrate, with the range of x that keeps each logarithm real (the engine has no
+  modulus yet, so answers are written ln(x - 1) for x > 1); "use c for the constant of
+  integration"; "use A for the arbitrary constant".
+- **Citations.** One DfE citation per item, `supports: ["question"]`. The area between two curves
+  items quote the closer words of H3 ("and the area between two curves").
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 17 items, all with a
+  maths engine proof: the rules for integrating x^n, e^(kx), 1/x, cos kx and sin kx.
+- **Marking note (reported to the lead).** These worked items stay draft. Besides the "final line
+  only" need, an indefinite integral cannot be marked by comparing with one stored expression:
+  "+ C" for "+ c", or another correct antiderivative, is right but not equal. The app needs to
+  mark these through the engine's `integral` method. The prompts ask for c to reduce the gap.
+
+### Checks run (2026-12-01)
+
+| Step                 | Result                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 54 pass, all exact                                                                                                |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 29 pass, 25 fail (8 model slips, 17 format mismatches; none is an error in the item) |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 32 pass, 22 fail (21 "unsupported claim" only; 1 reviewer confusion)                 |
+| 4b Fact check        | **Not run** (capped): 17 items list `facts`, all with an engine proof                                             |
+| 5 Maths engine       | 51 of 51 numeric and worked items pass; 48 worked out by the engine from the question                             |
+| 6 Schema and links   | Pass                                                                                                              |
+
+- **Blind answer failures** (not re-run to get a pass; the engine's own calculus agrees with every
+  item):
+  - Model gave a wrong value: H1 0101, 0103; H3 0101; H5 0108; H6 0104, 0105, 0106; H8 0102.
+    Examples: for the increase in y with dy/dx = 6x^2 - 4x from x = 1 to 2 it answered 10
+    ((16 - 8) - (2 - 2) = 8); for T = 20 + 60e^(-0.5t) at t = 2 it answered 56.4 (20 + 60/e = 42.1).
+  - Format only, the same answer written another way: H2 0105 to 0109; H3 0107, 0108 (the right
+    fraction followed by "square units"); H5 0102, 0104, 0105, 0106; H6 0101; H7 0101 to 0105
+    (LaTeX, or an equal expression such as x e^x - e^x + c for (x - 1)e^x + c).
+- **Adversarial review failures.** 21 are "unsupported claim". H3 0105 is filed as "wrong answer"
+  but its text says "No problem here". Not re-run until the reviewer change (S5) lands.
+- **Changed after the first run, then run again (24 items).** The first run found three real
+  improvements: (1) the 18 indefinite integral prompts now say which letter to use for the
+  constant, because the blind model wrote "+ C"; (2) three H7 explanations now integrate 1/y to
+  ln|y|, as the reviewer rightly asked; (3) the three "using a solution" prompts now state the
+  differential equation the formula solves, so they sit squarely under H8.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation

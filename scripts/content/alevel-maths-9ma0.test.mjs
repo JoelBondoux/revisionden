@@ -188,3 +188,25 @@ test('no differentiation answer is checked against a derivative the writer wrote
     assert.doesNotMatch(note, /cannot differentiate/, d.id);
   }
 });
+
+test('integration (H1 to H8) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 8; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-h${n}`) >= 3, `H${n} has too few items`);
+  }
+});
+
+test('every integration answer is worked out by the engine from the question', () => {
+  // These evaluate a model that the question itself states in full.
+  const fromTheQuestion = /-lp-using-a-solution$/;
+  const methods = new Set(['integral', 'differential_equation']);
+  const checked = items.filter(
+    (d) =>
+      /^alevel-maths-h\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(checked.length >= 40, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+});
