@@ -531,11 +531,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:30Z",
+          "at": "2026-12-01T07:44:42Z",
           "notes": "model answered \"6.9 cm\"; expected \"6.9\""
         },
         {
@@ -543,16 +551,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:32Z",
-          "notes": "unsupported_claim (explanation): The explanation states the full ratio as \"sin 35° = opposite/hypotenuse\", but the quoted source only explicitly supports \"sin θ = opposite\" and does not provide the denominator \"hypotenuse\". Since every factual claim in the explanation must be backed by the quoted sources, this claim is not fully supported by the sources given.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:24Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+          "at": "2026-12-01T07:44:44Z",
+          "notes": "unsupported_claim (explanation): The explanation states the specific trigonometric fact 'sin 35° = opposite/hypotenuse'. The quoted sources support the topic of right-angled triangle lengths and angles, but do not quote or state this ratio explicitly, and location-only citations cannot support factual claims."
         }
       ]
     }
@@ -728,28 +728,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:36Z",
-          "notes": "model answered \"1\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:37Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:26Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:45Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:46Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -917,11 +917,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:41Z",
+          "at": "2026-12-01T07:44:48Z",
           "notes": "model answered \"2\"; expected \"2\""
         },
         {
@@ -929,16 +937,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:44Z",
-          "notes": "unsupported_claim (explanation): The explanation states \"sin θ = opposite/hypotenuse.\" The quoted source only supports \"the trigonometric ratios, sin θ = opposite\" and does not quote the full ratio with hypotenuse, so this exact claim is not backed by the provided sources.; unsupported_claim (answer): The marked answer \"sin\" depends on the full ratio opposite ÷ hypotenuse, but the quoted sources as given only support \"sin θ = opposite\" and do not explicitly support the denominator hypotenuse.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:28Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+          "at": "2026-12-01T07:44:50Z",
+          "notes": "unsupported_claim (explanation): The explanation states \"sin θ = opposite/hypotenuse.\" This is a factual mathematical claim, but none of the quoted sources provide this definition or formula. The location-only specification references can support topic coverage, but by the stated rules they do not support factual claims."
         }
       ]
     }
@@ -1114,28 +1114,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:53Z",
-          "notes": "model answered \"adjacent\"; expected \"adjacent\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:55Z",
-          "notes": "unsupported_claim (hint): The hint 'Think of TOA.' introduces the mnemonic TOA as a factual method cue, but the quoted sources only mention trigonometric ratios and do not quote or support this mnemonic. Under the instructions, a new factual claim in the hint needs a quoted source.; unsupported_claim (explanation): The explanation states 'tan θ = opposite/adjacent.' The quoted sources provided support 'the trigonometric ratios, sin θ = opposite' only; they do not quote or support the tangent ratio or the denominator 'adjacent'. So this factual claim is not backed by the supplied official sources."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:51Z",
+          "notes": "model answered \"adjacent\"; expected \"adjacent\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:52Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1207,28 +1207,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:57Z",
-          "notes": "model answered \"hypotenuse\"; expected \"hypotenuse\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:59Z",
-          "notes": "unsupported_claim (hint): The hint 'Think of CAH.' introduces the mnemonic CAH as a factual method claim, but the quoted sources only mention trigonometric ratios and do not support this mnemonic.; unsupported_claim (explanation): The explanation states 'cos θ = adjacent/hypotenuse.' The quoted sources provided support 'sin θ = opposite' but do not quote any source text supporting the cosine ratio, so this claim is not backed by the supplied sources."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:54Z",
+          "notes": "model answered \"hypotenuse\"; expected \"hypotenuse\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:55Z",
+          "notes": "no problems found"
         }
       ]
     }

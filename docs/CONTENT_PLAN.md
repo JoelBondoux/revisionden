@@ -149,6 +149,13 @@ Shared definitions live in `content/schemas/common.schema.json`.
 - **Diagrams** (`content/diagrams/`, `diagram.schema.json`): SVG drawn by code from verified
   `data`, with alt text, citations and verification. AI-generated and raster images are refused.
   Items point at them with `diagram_ref`.
+- **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
+  program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
+  for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
+  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
+  the block's caption. Only template items may carry it, the two fields always come together, and
+  the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
+  it. An explanation that refers to the program names its line numbers (counted from 1).
 
 Draft content may have citations without quotes yet (for example when the source still needs to
 be read). The validator passes it but lists every entry that still needs sourcing; it can never
@@ -203,6 +210,10 @@ Items, strand 2 (Boolean algebra, 1.4.3 (a) to (e)): 63 template items (9 templa
 Each cites its leaf by location and quotes the DfE line "Boolean algebra"; every DfE quote is exact. All 63 list `facts` (OCR's notation, Karnaugh map grouping, De Morgan's laws
 and the other named rules, the full adder, the D type flip-flop) and need individual human
 approval.
+
+Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
+draft. They cite OCR by location only and quote the DfE subject content for computer science
+(lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

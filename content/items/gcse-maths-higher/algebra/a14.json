@@ -721,14 +721,6 @@
           "at": "2026-11-25T17:26:22Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T17:50:37Z",
-          "notes": "model answered \"20 metres\"; expected \"20\""
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -745,20 +737,28 @@
           "at": "2026-11-25T19:05:18Z"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T11:50:27Z",
-          "notes": "factual_error (mark_scheme): The completed square is incorrect. Starting from h = 20t - 5t^2 = -5(t^2 - 4t) = -5[(t - 2)^2 - 4] = 20 - 5(t - 2)^2, not h = 20 - 5(t - 2)^2 as written? The scheme omits the variable factor in the original line 'h = 20 - 5(t - 2)^2' as a completion result from 20t - 5t^2 and is algebraically fine; however the real issue is that the explanation then evaluates h at t = 2 as 20 without showing substitution. No, the mark scheme itself is consistent. The actual error is elsewhere.; wrong_answer (answer): The greatest height is not 20 m. Using h = 20t - 5t^2 = 20 - 5(t - 2)^2, the maximum occurs at t = 2 and equals 20 m? Rechecking gives h(2) = 40 - 20 = 20, so the marked answer is correct. No issue here.; confidence low"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:07Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:22Z",
+          "notes": "model answered \"20 m\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:25Z",
+          "notes": "factual_error (mark_scheme): The completing-the-square result is incorrect. Starting from h = 20t - 5t^2 = -5(t^2 - 4t) = -5((t - 2)^2 - 4) = 20 - 5(t - 2)^2. The mark scheme states h = 20 - 5(t - 2)^2, which expands to 15 + 20t - 5t^2, not the given formula.; factual_error (explanation): The completed-square form is wrong. h = 20 - 5(t - 2)^2 does not equal 20t - 5t^2; expanding gives 15 + 20t - 5t^2. The correct form is h = 20 - 5(t - 2)^2."
         }
       ]
     }

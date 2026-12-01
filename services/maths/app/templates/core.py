@@ -160,8 +160,11 @@ def make_item(template: Template, seed: int, now: str) -> dict:
         "learning_point": template.learning_point,
         "expected_seconds": q.get("expected_seconds", template.expected_seconds),
         "prompt": q["prompt"],
-        "answer": q["answer"],
     }
+    for key in ("code", "code_language"):  # a program shown under the prompt (S5 strand 4)
+        if key in q:
+            item[key] = q[key]
+    item["answer"] = q["answer"]
     for key in ("options", "verify", "steps"):
         if key in q:
             item[key] = q[key]
@@ -241,8 +244,11 @@ def generate(template: Template, count: int, now: str, avoid=frozenset()) -> lis
         if seed > count * 50:
             raise GenerationError(f"{template.id}: fewer than {count} different questions")
         item = make_item(template, seed, now)
-        if repeats(item["prompt"], prompts):
+        # A program is part of the question (S5 strand 4): the same words with a different
+        # program are a different question.
+        question = item["prompt"] + ("\n" + item["code"] if "code" in item else "")
+        if repeats(question, prompts):
             continue
-        prompts.append(item["prompt"])
+        prompts.append(question)
         items.append(item)
     return items

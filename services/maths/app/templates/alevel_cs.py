@@ -18,6 +18,7 @@ from fractions import Fraction
 
 from app.cs import bases, floating
 from app.templates import alevel_cs_boolean
+from app.templates import alevel_cs_tracing
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -665,3 +666,6 @@ TEMPLATES = [
 
 # Strand 2: Boolean algebra (1.4.3), in its own module.
 TEMPLATES += alevel_cs_boolean.TEMPLATES
+
+# Strand 3: algorithm tracing (2.3.1 (e) and (f)), in its own module.
+TEMPLATES += alevel_cs_tracing.TEMPLATES

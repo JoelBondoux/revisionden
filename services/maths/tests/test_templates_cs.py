@@ -58,6 +58,8 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
         assert dfe["quote"] == "Number representations and bases"
     if template.topic.startswith("alevel-cs-ocr-1-4-3-"):
         assert dfe["quote"] == "Boolean algebra"
+    if template.topic.startswith("alevel-cs-ocr-2-3-1-"):
+        assert dfe["quote"] == "following and writing algorithms"
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -180,6 +182,9 @@ RULE_TEMPLATES = {
     "normalise-floating-point", "floating-point-addition", "shifts", "masks",
     "define-a-problem", "simplify-expression", "truth-table", "karnaugh-map-three-letters", "karnaugh-map-four-letters", "de-morgan",
     "name-the-rule", "full-adder", "d-type-flip-flop",
+    "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
+    "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
+    "tree-traversal",
 }
 
 
