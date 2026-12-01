@@ -116,6 +116,64 @@ function plainValue(text) {
   return isPlainNumber(v) ? v : null;
 }
 
+/**
+ * Units of measure and their spellings (Codex on #433): a number flashcard answer that names a
+ * unit must name the same one as the back of the card ("100 km" is not "100 cm"). Count words such
+ * as "heads" or "people" are not units of measure, so they never block a match.
+ * A lone "p" (pence) is left out on purpose: "120p" may be algebra, so it stays word for word.
+ */
+const LENGTHS = {
+  mm: ['millimetre', 'millimeter'],
+  cm: ['centimetre', 'centimeter'],
+  m: ['metre', 'meter'],
+  km: ['kilometre', 'kilometer'],
+};
+const MEASURE_SPELLINGS = {
+  ...Object.fromEntries(
+    Object.entries(LENGTHS).map(([u, w]) => [u, [u, ...w, ...w.map((x) => `${x}s`)]]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(LENGTHS).flatMap(([u, w]) => [
+      [
+        `${u}²`,
+        [`${u}^2`, `${u}2`, ...w.flatMap((x) => [`square ${x}`, `square ${x}s`, `sq ${u}`])],
+      ],
+      [`${u}³`, [`${u}^3`, `${u}3`, ...w.flatMap((x) => [`cubic ${x}`, `cubic ${x}s`])]],
+    ]),
+  ),
+  mg: ['milligram', 'milligrams'],
+  g: ['gram', 'grams', 'gramme', 'grammes'],
+  kg: ['kilogram', 'kilograms', 'kilo', 'kilos'],
+  t: ['tonne', 'tonnes'],
+  ml: ['millilitre', 'millilitres', 'milliliter', 'milliliters'],
+  l: ['litre', 'litres', 'liter', 'liters'],
+  s: ['sec', 'secs', 'second', 'seconds'],
+  min: ['mins', 'minute', 'minutes'],
+  h: ['hr', 'hrs', 'hour', 'hours'],
+  day: ['days'],
+  week: ['weeks'],
+  year: ['years', 'yr', 'yrs'],
+  '°': ['degree', 'degrees', 'deg'],
+  '°c': ['degrees celsius', 'degree celsius'],
+  '%': ['percent', 'per cent'],
+  'km/h': ['kph', 'kilometres per hour', 'kilometers per hour'],
+  'm/s': ['metres per second', 'meters per second'],
+  mph: ['miles per hour'],
+};
+const MEASURE = new Map(
+  Object.entries(MEASURE_SPELLINGS).flatMap(([unit, spellings]) =>
+    [unit, ...spellings].map((s) => [s, unit]),
+  ),
+);
+
+/** { value, unit } for "100 cm" (unit "cm"), or the whole text and null when no unit of measure follows. */
+function splitMeasure(text) {
+  const t = finalValue(text);
+  const m = /^(.*?\d)\s*(\D.*?)\.?$/.exec(t);
+  const unit = m && MEASURE.get(m[2].trim().toLowerCase().replace(/\s+/g, ' '));
+  return unit ? { value: m[1], unit } : { value: String(text), unit: null };
+}
+
 /** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
 const NUMBER_FORMS = new Set([
   'fraction',
@@ -210,12 +268,19 @@ function expectation(item) {
     case 'flashcard': {
       // A number on the back (S4): compare the final value of the answer as a number, so
       // "3/30 = 0.1" matches 0.1 and "20" matches "20 heads". Words stay word for word.
-      const number = numberOnBack(item.back);
+      // A unit of measure in the answer must be the card's ("100 km" is not "100 cm"; Codex on
+      // #433); an answer with no unit, or a count word, is judged on the number alone.
+      const back = splitMeasure(item.back);
+      const number = numberOnBack(back.value);
       return {
         expected: item.back,
-        matches: (a) =>
-          words(a) === words(item.back) ||
-          (number !== null && plainValue(a) !== null && closeEnough(plainValue(a), number)),
+        matches: (a) => {
+          if (words(a) === words(item.back)) return true;
+          const got = splitMeasure(a);
+          if (got.unit && back.unit && got.unit !== back.unit) return false;
+          const value = plainValue(got.value);
+          return number !== null && value !== null && closeEnough(value, number);
+        },
       };
     }
     case 'worked_maths':

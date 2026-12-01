@@ -498,6 +498,28 @@ test('a number flashcard with a unit compares the number, so "20" matches "20 he
   assert.equal((await runBlindAnswer(card('20 heads'), said('21'), { now: AT })).result, 'fail');
 });
 
+test('a number flashcard refuses a different unit of measure, so "100 km" is not "100 cm" (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('100 cm', '100 km'), 'fail');
+  assert.equal(await run('100 cm', '100 m'), 'fail');
+  assert.equal(await run('3 hours', '3 minutes'), 'fail');
+  assert.equal(await run('5 kg', '5 g'), 'fail');
+});
+
+test('a number flashcard accepts the same unit in another spelling, or no unit at all (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('100 cm', '100 centimetres'), 'pass');
+  assert.equal(await run('100 cm', '100cm'), 'pass');
+  assert.equal(await run('100 cm', '100'), 'pass');
+  assert.equal(await run('180°', '180 degrees'), 'pass');
+  assert.equal(await run('3 hours', '3 hrs'), 'pass');
+  assert.equal(await run('24 cm²', '24 cm^2'), 'pass');
+  // A count word is not a unit of measure, so the number alone decides.
+  assert.equal(await run('20 heads', '20 people'), 'pass');
+});
+
 test('a word flashcard is still compared word for word', async () => {
   const r = await runBlindAnswer(card('chord'), said('secant'), { now: AT });
   assert.equal(r.result, 'fail');
