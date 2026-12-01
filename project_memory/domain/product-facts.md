@@ -631,7 +631,9 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
-- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.mode: "complex"`. `verify.mode` is
+  the one switch for an engine mode; `verify.domain` means a set of values only (the interval an
+  inverse or an integral is meant on), and a mode written there is refused (lead, 2026-12-01). Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
