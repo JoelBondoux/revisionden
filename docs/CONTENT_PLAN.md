@@ -116,8 +116,10 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
-`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
-mode yet. Details: `services/maths/README.md`.
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
+complex mode too. An answer that is a real number stays `numeric`; an answer that is a complex
+number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
+student answers. Details: `services/maths/README.md`.
 
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
@@ -231,9 +233,15 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
-Still `draft`; no items yet.
+Still `draft`.
+
+Items, strand B (complex numbers, B1 to B11): 132 draft items in
+`content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
+exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
+(`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)
 

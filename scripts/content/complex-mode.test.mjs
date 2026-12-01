@@ -131,9 +131,24 @@ test('the schema refuses a complex form on an item that has not opted in', () =>
   assert.notDeepEqual(errorsFor({ ...expression, verify: withoutDomain }), []);
 });
 
-test('the schema refuses model-solution steps in complex mode, because they are not checked yet', () => {
-  const withSteps = { ...solve, steps: ['z^2 + 4z + 13 = 0', '(z + 2)^2 = -9', 'z = -2 + 3i'] };
-  assert.notDeepEqual(errorsFor(withSteps), []);
+test('a complex item may carry a model solution, which is checked line by line in complex mode', () => {
+  const withSteps = {
+    ...solve,
+    steps: ['z^2 + 4z + 13 = 0', '(z + 2)^2 = -9', 'z = -2 + 3i or z = -2 - 3i'],
+  };
+  assert.deepEqual(errorsFor(withSteps), []);
+  assert.deepEqual(mathsChecks([withSteps])[1], {
+    id: 'fm-w-2#steps',
+    kind: 'working',
+    lines: withSteps.steps,
+    expected: { domain: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] },
+  });
+  const worked = { ...expression, steps: ['(3 + 4i)/(1 - 2i)', '(-5 + 10i)/5', '-1 + 2i'] };
+  assert.deepEqual(mathsChecks([worked])[1].expected, {
+    domain: 'complex',
+    expression: '(3 + 4i)/(1 - 2i)',
+    form: 'cartesian',
+  });
 });
 
 test('the schema refuses the factorised or expanded forms together with the complex opt-in', () => {
@@ -146,8 +161,14 @@ test('the Python engine confirms right complex answers and rejects wrong ones', 
   const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });
   const wrongRoot = { ...solve, id: 'fm-w-3', answer: { solutions: ['-2 + 3i', '2 - 3i'] } };
   const wrongForm = { ...expression, id: 'fm-w-4', answer: { expression: '(-5 + 10i)/5' } };
+  const goodSteps = {
+    ...solve,
+    id: 'fm-w-5',
+    steps: ['z^2 + 4z + 13 = 0', '(z + 2)^2 = -9', 'z = -2 + 3i or z = -2 - 3i'],
+  };
+  const badSteps = { ...goodSteps, id: 'fm-w-6', steps: ['z^2 + 4z + 13 = 0', 'z = -2 + 3i'] };
   const results = await check(
-    mathsChecks([numeric, rounded, expression, solve, wrongRoot, wrongForm]),
+    mathsChecks([numeric, rounded, expression, solve, wrongRoot, wrongForm, goodSteps, badSteps]),
   );
   assert.deepEqual(
     results.map((r) => [r.id, r.ok]),
@@ -158,6 +179,10 @@ test('the Python engine confirms right complex answers and rejects wrong ones', 
       ['fm-w-2', true],
       ['fm-w-3', false],
       ['fm-w-4', false],
+      ['fm-w-5', true],
+      ['fm-w-5#steps', true],
+      ['fm-w-6', true],
+      ['fm-w-6#steps', false],
     ],
   );
 });

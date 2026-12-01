@@ -93,9 +93,19 @@ equation as written: a function of the unknown makes it not a polynomial even wh
 cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
 zeros, cancelled or not. The list of what counts as restricted as written is one function,
 `restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
-out. Model-solution `steps` are not checked in complex mode yet, so the schema
-refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
-used by content validation only.
+out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+number, equation lines in one unknown when they have the same complex roots (the same root polynomial,
+so no solver is used here either). A final root set is
+written `z = ... or z = ...`, with the same letter for every root and each root once. A whole line
+obeys the length limit of one expression before it is split into alternatives, an equation line
+with no unknown or more than one never follows, and a value that is not a number (`1/0`) is never
+a right answer. When a `form` is asked, the reply also carries
+`final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
+marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
+means both are right. The field is left out when no complex form was asked, so replies for real
+working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+separate piece of work.
 
 ## sec, cosec and cot
 

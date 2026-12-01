@@ -563,10 +563,22 @@ Tags: #product #rules #limits #defaults
   calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
   Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
   pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
-  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
-  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  be cited by location only, which is still to do. All eight optional papers are in scope after Core
+  Pure (owner, 2026-12-01) and are not in the tree yet. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
+  `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
+  each, all with a hint and an explanation. 100 are checked by the maths engine: 40 numeric (a
+  real value) and 60 worked maths with a one-line answer in complex mode (a complex number or a
+  root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
+  check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
+  individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
+  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -605,11 +617,15 @@ Tags: #product #rules #limits #defaults
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close. A root set is checked
-  without a solver: the equation must be a polynomial in the unknown, the number of roots is
-  counted from that polynomial, each answer is proved to be a root and the answers are proved
-  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `domain: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+  Complex mode uses the engine's one reader and one exact equality rule: no value is equal
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the

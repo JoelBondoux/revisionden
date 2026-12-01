@@ -41,10 +41,15 @@ The DfE document says the A-Level has "a prescribed core which must comprise app
 its content", set out "in sections A to I" (paragraph 6, page 4). That core is what the tree
 holds. On this board it is examined as Core Pure Mathematics.
 
-**Optional papers: awaiting owner.** The other half is board-defined options (further pure,
-further statistics, further mechanics, decision). The owner has not yet said which are taken.
-They are not in the tree and no items are written for them. The DfE document does not describe
-them, so they will need the location-only route above.
+**Optional papers: in scope, owner 2026-12-01, after Core Pure.** The other half is board-defined
+options: Further Pure 1 and 2, Further Statistics 1 and 2, Further Mechanics 1 and 2, Decision 1
+and 2. All eight are in scope once Core Pure is done. They are not in the tree yet and no items
+are written for them. The DfE document does not describe them and no Pearson document may be
+opened, so the route (accepted by the lead, with the owner) is: the owner reads the specification
+himself and supplies topic numbers only; each leaf gets a `location` citation with no quote
+(decision 0013) and a title in our own words that he approves; every option leaf and item is
+approved individually. Nothing can machine-check that scope, and the Decision papers have no DfE
+text at all. No option is started until the numbers and titles for that paper arrive.
 
 ## Topic tree
 
@@ -86,31 +91,148 @@ the subject content for AS and A level mathematics" (paragraph 9, page 4). A-Lev
 belongs to workstream S6 (`content/items/alevel-maths/**`). Further Maths items build on it and
 do not repeat it.
 
-## What the maths engine cannot check yet
+## What the maths engine can and cannot check
 
-`services/maths` reads single-letter symbols, + - \* / ^, `sqrt`, `sin`, `cos`, `tan`, `log`,
-`ln`, `exp` and `pi`. It cannot yet check:
+The lead widened this workstream's lane to the engine on 2026-12-01. Built in `services/maths`
+(see its README): the modulus of a real expression; complex mode, opt-in per item
+(`verify.domain: "complex"`: a + bi equivalence, modulus, principal argument, real and imaginary
+parts, conjugate, complex root sets, Cartesian, modulus-argument and exponential forms, and lines
+of working); matrices, opt-in (`verify.domain: "matrix"`); and the names `sinh`, `cosh`, `tanh`,
+`arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos`, `arctan`.
 
-- complex numbers (`i` is read as an ordinary letter): a + bi answers, complex roots,
-  modulus-argument and exponential form; no modulus or argument function;
-- matrices (no matrix type) and vectors, or equations of lines and planes;
-- hyperbolic and inverse functions (`sinh`, `cosh`, `tanh`, `arsinh`, `arcsin`, `arctan` and so on);
-- loci and inequalities, polar curves;
+Still not checkable, so such items stay multiple choice and are reviewed individually:
+
+- loci and regions, polar curves, and anything read from a diagram;
+- vectors and equations of lines and planes;
+- an answer that must be "in terms of" something (the engine checks equality, not that form);
+- the logarithmic form of an inverse hyperbolic function in a letter (numbers are checked);
 - general solutions with arbitrary constants, and series with a general term;
 - proof by induction (no single answer).
 
-These were reported to the lead (2026-12-01); engine changes belong to another lane. Until they
-land, items whose answer is one real number are checked by the engine in real arithmetic, and
-every other answer type is recorded here, strand by strand, as not engine-checked.
+Live marking: the engine side is built (`/check-working` takes the domain and form and reports a
+right value in the wrong form). The app and API side that sends them is the marking lane's, so
+complex and matrix items stay draft until it lands.
 
-## Items
+## Items, strand B (complex numbers)
 
-None yet. Strands follow one pull request each, complex numbers first, then matrices. All land as
-`draft`. The fact-check stage is capped at present; each strand's section here will list what
-could not be checked.
+`content/items/alevel-further-maths/complex-numbers/b1.json` to `b11.json`: 132 draft items, 31
+learning points, at least 3 items per learning point, every item with a hint and an explanation.
+100 are checked by the maths engine; 32 multiple-choice items are not, and are listed below.
+
+| Topic | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
+| ----- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
+| B1    | 12    | 3               | 10                    | 2                | 0                                    |
+| B2    | 15    | 4               | 10                    | 5                | 0                                    |
+| B3    | 11    | 2               | 4                     | 4                | 3                                    |
+| B4    | 10    | 3               | 4                     | 3                | 3                                    |
+| B5    | 16    | 4               | 9                     | 7                | 0                                    |
+| B6    | 8     | 2               | 6                     | 2                | 0                                    |
+| B7    | 12    | 3               | 0                     | 2                | 10                                   |
+| B8    | 13    | 3               | 2                     | 4                | 7                                    |
+| B9    | 13    | 3               | 7                     | 2                | 4                                    |
+| B10   | 11    | 2               | 4                     | 4                | 3                                    |
+| B11   | 11    | 2               | 4                     | 5                | 2                                    |
+| Total | 132   | 31              | 60                    | 40               | 32                                   |
+
+**Citations.** Each item's first citation is its topic leaf's DfE statement with
+`supports: ["question"]`: it puts the question in scope and backs nothing else. Where the DfE
+appendices state a fact in words, a second citation backs it: the loci statements in Appendix B
+(page 20) for B7, the notation list in Appendix A for "imaginary part" (7.2) and "complex
+conjugate" (7.9), and the Appendix B headings for B9. B2 and the root-finding items in B10 quote a
+different run of their statement ("Add, subtract, multiply and divide complex numbers in the form",
+"Find the n distinct") so the quote matches what the question asks. Quote check, 2026-12-01: 215
+of 215 citations exact, 0 near matches.
+
+**How the answers were checked.**
+
+- Every item was written with an exact SymPy check of its answer, and a multiple-choice item's
+  wrong options were checked to be wrong. Trigonometric identities (B8, B9) were tested at 12
+  values of θ to 30 digits.
+- **Engine-checked: 100 of 132.** 40 numeric items (a real value: a modulus, an argument to a
+  stated accuracy, a real or imaginary part) and 60 worked-maths items with a one-line answer (a
+  complex number or a set of roots). 65 of these were converted on 2026-12-01 from multiple
+  choice or short answer once the engine gained complex mode: they opt in with
+  `verify.domain: "complex"`, and where the question asks for a form the engine checks it too
+  (`verify.form`: `cartesian`, `modulus_argument` or `exponential`). The rule followed (marking
+  lane, 2026-12-01): a real-valued answer stays numeric; a complex answer or root set is worked
+  maths, so it reaches the engine when a student answers. Exact real answers such as √13 and π/4
+  are worked maths too, so a typed surd or multiple of π is compared by the engine.
+- Three cubic items ask for "the other two roots" after giving one. Their `verify.equation` is the
+  cubic divided by the known factor, for example `(z^3 - 4z^2 + 9z - 10)/(z - 2) = 0`, so the
+  engine's root set is exactly the two roots asked for.
+- **Not engine-checked: 32 multiple-choice items**, for individual review. The engine cannot check
+  them for a stated reason:
+  - a locus or region described in words, or its Cartesian equation with a condition (B7-0001,
+    B7-0002, B7-0003, B7-0006, B7-0007, B7-0008, B7-0009, B7-0010, B7-0011, B7-0012);
+  - reading an Argand diagram (B4-0001, B4-0002, B4-0004) or the shape the roots make (B10-0007,
+    B10-0008, B10-0009, B11-0009);
+  - an identity whose answer is an expression "in terms of cos θ" or in e^(iθ). The engine can
+    confirm two such expressions are equal, but it cannot tell the asked form from the
+    unsimplified left-hand side, so typed marking would accept "cos 3θ" for itself (B8-0006,
+    B8-0007, B8-0008, B8-0010, B8-0011, B8-0012, B9-0010, B9-0011, B9-0012, B9-0013);
+  - a statement or a choice between sets of roots (B3-0005, B3-0010, B3-0011, B8-0005), and a
+    power of ω left in terms of ω (B11-0003).
+    Each rests on the SymPy check made at writing time; the grounded-writing note says so.
+- No typed answer is left to the text matcher: there are no short-answer items now.
+
+**Model checks** (OpenAI `gpt-5.4-2026-03-05`; Gemini returned HTTP 429, capped).
+
+- Blind answer: 120 of 132 agree. For the 65 converted items the blind answer was run again on the
+  new form, compared by the maths engine in complex mode (fail closed: an answer the engine
+  cannot read is a mismatch): 61 agree. The 12 on record as failed are B1-0009, B2-0011, B3-0010,
+  B4-0007, B6-0004, B7-0010, B8-0002, B8-0004, B10-0004, B10-0010, B10-0011 and B11-0006. Each
+  keyed answer was recomputed independently, and the eight that are numeric or worked maths are
+  engine-checked; the model was wrong, or in one case (B10-0004) typed `2e^(i -pi/2)`, which
+  reads as i minus π/2. None was re-run to get a pass.
+- Adversarial review: on record for all 132 items: 81 pass, 51 fail. The first run covered 64
+  items (45 pass, 19 fail). The 65 converted items and three items whose hints were reworded
+  (B2-0013, B2-0015, B11-0009) changed after that run, so their records were removed rather than
+  left standing on old text; those 68 were reviewed once more, on 2026-12-01, with the reviewer as
+  it is on `dev` after #507: 36 pass, 32 fail. None was run again after that.
+  - The 32: B1-0003, B1-0005, B1-0007, B2-0004, B2-0007, B3-0001, B4-0003, B4-0008, B4-0010,
+    B5-0005, B5-0006, B5-0007, B5-0008, B5-0013, B6-0003, B8-0004, B9-0002, B9-0003, B9-0006,
+    B9-0009, B10-0001, B10-0002, B10-0003, B10-0004, B11-0004, B11-0005, B11-0006, B11-0007,
+    B11-0008, B11-0009, B11-0010, B11-0011.
+  - 31 of them are `unsupported_claim`: the hint or explanation uses a standard fact (how to
+    multiply in the form a + bi, moduli multiply and arguments add, roots are spaced 2π/n apart)
+    that the short DfE quote names but does not state. One (B9-0009) found no problem but with
+    medium confidence, which counts as a fail. None reports a wrong answer, a second right
+    answer or a factual error, and every one of the 32 has an engine-checked answer or is in the
+    list of 32 multiple-choice items above.
+  - The 19 failures from the first run are the same kind (a quoted source wanted for a standard
+    method fact, or a fuller DfE quote, or an unsure reviewer).
+  - What would clear them: the reviewer accepts a claim that matches a fact the item declares in
+    `facts`. The complex kinds can now prove such facts (`complex_expression` for i² = -1 and
+    for a product of moduli), so declaring engine-proved facts on these items is the follow-up,
+    by the lead's rule that facts are listed only where the engine can prove them. Items with
+    `facts` need individual approval.
+- Earlier fixes from the first review pass stand: the "write in modulus-argument form" and
+  exponential-form items state the range -π < θ ≤ π.
+- Five hints (B2-0004, B2-0006, B2-0013, B2-0015, B11-0009) were reworded so that no power appears
+  only in a hint (the app's display test raises powers it can see in the question), and two more
+  (B1-0012, B10-0001) so that a hint does not contain a root the student now types.
+- Fact check (step 4b): **not run** (capped). One item lists `facts` and has
+  `needs_human_approval`: B8-0005, which asks for the statement of de Moivre's theorem. Per the
+  lead's ruling, facts are listed only where the engine can prove them; adding engine-provable
+  facts (i² = -1, moduli multiply, arguments add) is a follow-up now that complex mode exists.
+
+**Standard facts the cited DfE quotes name but do not state** (so review can see them): i² = -1;
+how to multiply and divide in the form a + bi; modulus by Pythagoras and argument from the
+quadrant; moduli multiply and arguments add (the DfE gives this only as a typeset formula in
+Appendix B, which cannot be quoted as text); de Moivre's theorem; e^(iθ) = cos θ + i sin θ (also
+typeset only); all nth roots share a modulus and are spaced 2π/n apart; the nth roots of unity add
+up to zero.
+
+**Scope ruling (lead, 2026-12-01).** DfE B11 reads "Use complex roots of unity to solve geometric
+problems". Six B11 items (learning point `properties-of-roots-of-unity`) are algebra with roots of
+unity (their sum, powers of ω): they stay under B11 as the supporting learning point. B11 also has
+five geometric items (learning point `geometric-problems`); the ruling asks for at least three.
 
 ## Still open
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
-- Owner to say which optional papers are taken.
-- Engine support for the answer types listed above.
+- Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.
+- Live marking of complex and matrix answers in the app (marking lane); matrices items wait on it.
+- Complex numbers: 12 blind-answer disagreements and 32 items the engine cannot check, for
+  individual review; 51 adversarial-review failures (a quoted source wanted for standard
+  facts, none a wrong answer), to be cleared by declaring engine-proved facts; fact check not run.

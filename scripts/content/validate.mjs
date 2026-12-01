@@ -624,7 +624,6 @@ export function mathsChecks(items) {
       const { verify, answer } = item;
       let expected;
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -642,6 +641,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { domain: 'complex', solutions: answer.solutions }
+              : { domain: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {

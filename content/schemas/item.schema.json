@@ -649,19 +649,6 @@
         "marks": {
           "$ref": "#/$defs/marks"
         }
-      },
-      "if": {
-        "required": ["verify"],
-        "properties": {
-          "verify": {
-            "required": ["domain"]
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "required": ["steps"]
-        }
       }
     },
     "flashcard": {

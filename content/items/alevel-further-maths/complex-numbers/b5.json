@@ -1,0 +1,1438 @@
+[
+  {
+    "id": "alevel-fm-b5-0001",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b5-lp-modulus",
+    "expected_seconds": 40,
+    "prompt": "Find the modulus of z = -6 + 8i.",
+    "answer": {
+      "value": "10"
+    },
+    "verify": {
+      "expression": "sqrt(6^2 + 8^2)"
+    },
+    "marks": 1,
+    "explanation": "|z| = √((-6)^2 + 8^2) = √(36 + 64) = √100 = 10.",
+    "hint": "The modulus is the distance of the point from the origin on an Argand diagram. Use Pythagoras on the real and imaginary parts.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |-6 + 8i| = 10. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:33Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:31Z",
+          "notes": "model answered \"10\"; expected \"10\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:32Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0002",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-modulus",
+    "expected_seconds": 45,
+    "prompt": "Find the modulus of z = 1 - i. Give your answer to 3 significant figures.",
+    "answer": {
+      "value": "1.41",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "sqrt(1^2 + 1^2)"
+    },
+    "marks": 1,
+    "explanation": "|z| = √(1^2 + (-1)^2) = √2 = 1.41421..., which is 1.41 to 3 significant figures.",
+    "hint": "Use Pythagoras on the real and imaginary parts, then round at the end.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |1 - i| = √2 = 1.41421... The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:33Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:33Z",
+          "notes": "model answered \"1.41\"; expected \"1.41\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:34Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0003",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b5-lp-modulus",
+    "expected_seconds": 40,
+    "prompt": "Find |7 + 24i|.",
+    "answer": {
+      "value": "25"
+    },
+    "verify": {
+      "expression": "sqrt(7^2 + 24^2)"
+    },
+    "marks": 1,
+    "explanation": "|7 + 24i| = √(7^2 + 24^2) = √(49 + 576) = √625 = 25.",
+    "hint": "The modulus is the distance from the origin. Use Pythagoras on the real and imaginary parts.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |7 + 24i| = 25. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:33Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:36Z",
+          "notes": "model answered \"25\"; expected \"25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:45:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0004",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b5-lp-modulus",
+    "expected_seconds": 40,
+    "prompt": "Find the exact value of |2 - 3i|.",
+    "answer": {
+      "expression": "sqrt(13)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "abs(2 - 3i)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "|2 - 3i| = √(2^2 + (-3)^2) = √(4 + 9) = √13.",
+    "hint": "Square the real part and the imaginary part, add them, then take the square root.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |2 - 3i| = √13. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:33Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:57Z",
+          "notes": "model answered \"sqrt(13)\"; expected \"sqrt(13)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:33Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0005",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-argument",
+    "expected_seconds": 45,
+    "prompt": "Find arg z for z = 1 + i. Give the principal argument, where -π < arg z ≤ π.",
+    "answer": {
+      "expression": "pi/4"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(1 + i)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "1 + i is at (1, 1), in the first quadrant. The angle with the positive real axis has tan θ = 1/1, so arg z = π/4.",
+    "hint": "Plot the point and find the angle its line from the origin makes with the positive real axis, measured anticlockwise.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(1 + i) = π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:33Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:59Z",
+          "notes": "model answered \"pi/4\"; expected \"pi/4\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:35Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 1 + i is at (1, 1), is in the first quadrant, and has tan θ = 1/1, but the only quoted source supports converting between Cartesian and modulus-argument form and does not explicitly back these intermediate factual claims. Under the stated rule, factual claims in the explanation need quoted source support.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0006",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-argument",
+    "expected_seconds": 60,
+    "prompt": "Find arg z for z = -1 + √3 i. Give the principal argument, where -π < arg z ≤ π.",
+    "answer": {
+      "expression": "2pi/3"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-1 + sqrt(3)i)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "-1 + √3 i is at (-1, √3), in the second quadrant. The acute angle with the negative real axis has tan = √3/1, so it is π/3. The argument is π - π/3 = 2π/3.",
+    "hint": "Sketch the point first to see which quadrant it is in. Find the acute angle with the real axis, then adjust for the quadrant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-1 + √3 i) = 2π/3. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:02Z",
+          "notes": "model answered \"2pi/3\"; expected \"2pi/3\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:39Z",
+          "notes": "unsupported_claim (explanation): The explanation states that -1 + √3 i is at (-1, √3), is in the second quadrant, has tan = √3/1 for the acute angle, and hence the argument is π - π/3 = 2π/3. These are mathematical claims not explicitly backed by the quoted source. The only cited source supports converting between Cartesian and modulus-argument form, but does not itself provide these specific facts or method steps. Under the stated rules, factual claims in the explanation need a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0007",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-argument",
+    "expected_seconds": 60,
+    "prompt": "Find arg z for z = -2 - 2i. Give the principal argument, where -π < arg z ≤ π.",
+    "answer": {
+      "expression": "-3pi/4"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-2 - 2i)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "-2 - 2i is at (-2, -2), in the third quadrant. The acute angle with the negative real axis is π/4. Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4. (5π/4 is the same direction but is outside the principal range.)",
+    "hint": "Sketch the point first. It is below the real axis, so the principal argument is negative.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-2 - 2i) = -3π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:04Z",
+          "notes": "model answered \"-3pi/4\"; expected \"-3pi/4\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:43Z",
+          "notes": "unsupported_claim (hint): The hint says the point is 'below the real axis', which is a factual mathematical claim not backed by the quoted source. Under the stated rule for hints, new factual claims need quoted source support.; unsupported_claim (explanation): The explanation states '-2 - 2i is at (-2, -2), in the third quadrant', but the quoted source only broadly supports converting Cartesian and modulus-argument forms and does not specifically back these factual claims.; unsupported_claim (explanation): The explanation states 'The acute angle with the negative real axis is π/4', a specific factual claim not supported by the quoted source.; unsupported_claim (explanation): The explanation states 'Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4. (5π/4 is the same direction but is outside the principal range.)' These are factual claims not specifically supported by the quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0008",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-argument",
+    "expected_seconds": 30,
+    "prompt": "Find arg z for z = -5. Give the principal argument, where -π < arg z ≤ π.",
+    "answer": {
+      "expression": "pi"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-5)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "-5 is on the negative real axis, half a turn from the positive real axis, so arg z = π. (-π points the same way but is not in the range -π < arg z ≤ π.)",
+    "hint": "Where is -5 on an Argand diagram? Find the angle from the positive real axis round to that direction.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-5) = π. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:06Z",
+          "notes": "model answered \"pi\"; expected \"pi\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:45Z",
+          "notes": "unsupported_claim (explanation): The explanation states that -5 is on the negative real axis and that its principal argument is π rather than -π. These are mathematical claims not directly backed by the quoted source, which only states that students should convert between Cartesian and modulus-argument form of a complex number.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0009",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-argument",
+    "expected_seconds": 60,
+    "prompt": "z = 3 + 4i. Find arg z in radians, to 3 significant figures.",
+    "answer": {
+      "value": "0.927",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "arg(3 + 4i)",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "3 + 4i is at (3, 4), in the first quadrant, so tan θ = 4/3 and θ = 0.92729... radians, which is 0.927 to 3 significant figures. (53.1 is the same angle in degrees.)",
+    "hint": "The point is in the first quadrant, so the argument is the angle whose tangent is (imaginary part)/(real part). Make sure your calculator is in radians.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(3 + 4i) = 0.92729...; the wrong options are arctan(3/4) = 0.644, the angle in degrees 53.1, and π - 0.927 = 2.21. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:09Z",
+          "notes": "model answered \"0.927 rad\"; expected \"0.927\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:46Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0010",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
+    "expected_seconds": 75,
+    "prompt": "Write z = √3 + i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "2(cos(pi/6) + i sin(pi/6))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "sqrt(3) + i",
+      "domain": "complex",
+      "form": "modulus_argument"
+    },
+    "marks": 1,
+    "explanation": "r = √((√3)^2 + 1^2) = √4 = 2. The point (√3, 1) is in the first quadrant with tan θ = 1/√3, so θ = π/6. So z = 2(cos(π/6) + i sin(π/6)).",
+    "hint": "Find the modulus r with Pythagoras and the argument θ from a sketch, then write r(cos θ + i sin θ).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 2(cos(π/6) + i sin(π/6)) = √3 + i exactly, and none of the three wrong options equals √3 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:11Z",
+          "notes": "model answered \"2(cos(pi/6) + i sin(pi/6))\"; expected \"2(cos(pi/6) + i sin(pi/6))\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:47Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0011",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
+    "expected_seconds": 75,
+    "prompt": "Write z = -1 + i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "sqrt(2)(cos(3pi/4) + i sin(3pi/4))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-1 + i",
+      "domain": "complex",
+      "form": "modulus_argument"
+    },
+    "marks": 1,
+    "explanation": "r = √((-1)^2 + 1^2) = √2. The point (-1, 1) is in the second quadrant, at an acute angle π/4 to the negative real axis, so θ = π - π/4 = 3π/4. So z = √2(cos(3π/4) + i sin(3π/4)).",
+    "hint": "Find the modulus r with Pythagoras. Sketch the point to get the right quadrant for the argument θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: √2(cos(3π/4) + i sin(3π/4)) = -1 + i exactly, and none of the three wrong options equals -1 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:14Z",
+          "notes": "model answered \"sqrt(2)(cos(3pi/4) + i sin(3pi/4))\"; expected \"sqrt(2)(cos(3pi/4) + i sin(3pi/4))\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:48Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0012",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
+    "expected_seconds": 60,
+    "prompt": "Write z = -3i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "3(cos(-pi/2) + i sin(-pi/2))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-3i",
+      "domain": "complex",
+      "form": "modulus_argument"
+    },
+    "marks": 1,
+    "explanation": "-3i is at (0, -3), on the negative imaginary axis. Its distance from the origin is 3 and it is a quarter turn clockwise from the positive real axis, so θ = -π/2. So z = 3(cos(-π/2) + i sin(-π/2)).",
+    "hint": "Where is -3i on an Argand diagram? Its distance from the origin is r, and the angle round from the positive real axis is θ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 3(cos(-π/2) + i sin(-π/2)) = -3i exactly, and none of the three wrong options equals -3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:16Z",
+          "notes": "model answered \"3(cos(-pi/2) + i sin(-pi/2))\"; expected \"3(cos(-pi/2) + i sin(-pi/2))\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:49Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0013",
+    "topic": "alevel-fm-core-b5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-converting-to-cartesian-form",
+    "expected_seconds": 45,
+    "prompt": "z = 4(cos(π/2) + i sin(π/2)). Write z in the form a + bi.",
+    "answer": {
+      "expression": "4i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "4(cos(pi/2) + i sin(pi/2))",
+      "domain": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "cos(π/2) = 0 and sin(π/2) = 1, so z = 4(0 + i × 1) = 4i.",
+    "hint": "Work out cos(π/2) and sin(π/2) exactly, then multiply out the bracket.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 4(cos(π/2) + i sin(π/2)) = 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:18Z",
+          "notes": "model answered \"4i\"; expected \"4i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:51Z",
+          "notes": "unsupported_claim (explanation): The explanation states exact trigonometric values, \"cos(π/2) = 0 and sin(π/2) = 1\", but the only quoted source supports converting between Cartesian and modulus-argument forms and does not explicitly back these trig facts. Under the stated rules, factual claims in the explanation need quoted source support."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0014",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-converting-to-cartesian-form",
+    "expected_seconds": 45,
+    "prompt": "z = 6(cos(π/3) + i sin(π/3)). Find Re(z), the real part of z.",
+    "answer": {
+      "value": "3",
+      "subject": "Re(z)"
+    },
+    "verify": {
+      "expression": "6*cos(pi/3)"
+    },
+    "marks": 1,
+    "explanation": "Re(z) = 6 cos(π/3) = 6 × 1/2 = 3.",
+    "hint": "Multiply out the bracket. The real part is the modulus times the cosine of the argument.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: Re(6(cos(π/3) + i sin(π/3))) = 3. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:17Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:18Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0015",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b5-lp-converting-to-cartesian-form",
+    "expected_seconds": 45,
+    "prompt": "z = 10(cos(-π/6) + i sin(-π/6)). Find Im(z), the imaginary part of z.",
+    "answer": {
+      "value": "-5",
+      "subject": "Im(z)"
+    },
+    "verify": {
+      "expression": "10*sin(-pi/6)"
+    },
+    "marks": 1,
+    "explanation": "Im(z) = 10 sin(-π/6) = 10 × (-1/2) = -5.",
+    "hint": "Multiply out the bracket. The imaginary part is the modulus times the sine of the argument.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: Im(10(cos(-π/6) + i sin(-π/6))) = -5. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:34Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:20Z",
+          "notes": "model answered \"-5\"; expected \"-5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b5-0016",
+    "topic": "alevel-fm-core-b5",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b5-lp-converting-to-cartesian-form",
+    "expected_seconds": 60,
+    "prompt": "z = 2√2(cos(3π/4) + i sin(3π/4)). Find Re(z), the real part of z.",
+    "answer": {
+      "value": "-2",
+      "subject": "Re(z)"
+    },
+    "verify": {
+      "expression": "2*sqrt(2)*cos(3*pi/4)"
+    },
+    "marks": 1,
+    "explanation": "Re(z) = 2√2 cos(3π/4) = 2√2 × (-√2/2) = -(2 × 2)/2 = -2.",
+    "hint": "The real part is the modulus times the cosine of the argument. Think about the sign of cosine in the second quadrant.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+        "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: Re(2√2(cos(3π/4) + i sin(3π/4))) = -2. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:22Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:52:23Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  }
+]

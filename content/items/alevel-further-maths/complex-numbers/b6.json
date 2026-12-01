@@ -1,0 +1,722 @@
+[
+  {
+    "id": "alevel-fm-b6-0001",
+    "topic": "alevel-fm-core-b6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b6-lp-multiplying-in-modulus-argument-form",
+    "expected_seconds": 40,
+    "prompt": "z = 3(cos(π/5) + i sin(π/5)) and w = 4(cos(π/7) + i sin(π/7)). Find |zw|.",
+    "answer": {
+      "value": "12"
+    },
+    "verify": {
+      "expression": "3*4"
+    },
+    "marks": 1,
+    "explanation": "When complex numbers are multiplied, their moduli multiply (and their arguments add). |z| = 3 and |w| = 4, so |zw| = 3 × 4 = 12.",
+    "hint": "When you multiply two complex numbers, what happens to their moduli?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: |zw| = 12. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:16Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:19Z",
+          "notes": "unsupported_claim (explanation): The explanation states the general rule 'When complex numbers are multiplied, their moduli multiply (and their arguments add)'. Although this is standard mathematics, the quoted source only says students should 'Multiply and divide complex numbers in modulus-argument form' and does not explicitly state this rule. Under the instruction that any factual claim in the explanation needs a quoted source, this claim is unsupported by the provided source.; unsupported_claim (hint): The hint relies on the general rule that when two complex numbers are multiplied, their moduli multiply. The quoted source does not explicitly state this rule, only that students should be able to multiply complex numbers in modulus-argument form. Under the given instructions, this is a new factual claim without direct support from the quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0002",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b6-lp-multiplying-in-modulus-argument-form",
+    "expected_seconds": 60,
+    "prompt": "z = 2(cos(π/6) + i sin(π/6)) and w = 5(cos(π/3) + i sin(π/3)). Find zw. Give your answer in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "10(cos(pi/2) + i sin(pi/2))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2(cos(pi/6) + i sin(pi/6)) * 5(cos(pi/3) + i sin(pi/3))",
+      "domain": "complex",
+      "form": "modulus_argument"
+    },
+    "marks": 1,
+    "explanation": "Multiply the moduli: 2 × 5 = 10. Add the arguments: π/6 + π/3 = π/2. So zw = 10(cos(π/2) + i sin(π/2)).",
+    "hint": "To multiply in modulus-argument form, do one thing to the moduli and a different thing to the arguments.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: zw = 10(cos(π/2) + i sin(π/2)) = 10i exactly; none of the wrong options equals 10i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:20Z",
+          "notes": "model answered \"10(cos(pi/2) + i sin(pi/2))\"; expected \"10(cos(pi/2) + i sin(pi/2))\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:52Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0003",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b6-lp-multiplying-in-modulus-argument-form",
+    "expected_seconds": 75,
+    "prompt": "arg z = 2π/3 and arg w = π/2. Find the principal argument of zw, where -π < arg(zw) ≤ π.",
+    "answer": {
+      "expression": "-5pi/6"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(e^(2i pi/3) * e^(i pi/2))",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "Arguments add when you multiply: 2π/3 + π/2 = 7π/6. That is more than π, so subtract 2π: 7π/6 - 2π = -5π/6.",
+    "hint": "Add the arguments. If the total is more than π, take off a full turn to bring it into the principal range.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: the principal argument of the product is -5π/6. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:22Z",
+          "notes": "model answered \"-5pi/6\"; expected \"-5pi/6\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:54Z",
+          "notes": "unsupported_claim (explanation): The explanation states \"Arguments add when you multiply\". Although true mathematically, this claim is not explicitly supported by the quoted source provided. The instructions require factual claims in the explanation to be backed by a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0004",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b6-lp-multiplying-in-modulus-argument-form",
+    "expected_seconds": 75,
+    "prompt": "z = 2(cos(π/4) + i sin(π/4)) and w = 3(cos(π/4) + i sin(π/4)). Find zw. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "6i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2(cos(pi/4) + i sin(pi/4)) * 3(cos(pi/4) + i sin(pi/4))",
+      "domain": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "Multiply the moduli: 2 × 3 = 6. Add the arguments: π/4 + π/4 = π/2. So zw = 6(cos(π/2) + i sin(π/2)) = 6(0 + i) = 6i.",
+    "hint": "Multiply the moduli and add the arguments first. Then work out the cosine and sine exactly.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: zw = 6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:26Z",
+          "notes": "model answered \"3 + 3i\"; expected \"6i\"; maths engine (complex): not the same answer, or not in the asked form"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:55Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0005",
+    "topic": "alevel-fm-core-b6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b6-lp-dividing-in-modulus-argument-form",
+    "expected_seconds": 40,
+    "prompt": "z = 12(cos(3π/5) + i sin(3π/5)) and w = 3(cos(π/5) + i sin(π/5)). Find |z/w|.",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "expression": "12/3"
+    },
+    "marks": 1,
+    "explanation": "When complex numbers are divided, their moduli divide (and their arguments subtract). |z| = 12 and |w| = 3, so |z/w| = 12/3 = 4.",
+    "hint": "When you divide two complex numbers, what happens to their moduli?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: |z/w| = 4. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:31Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:46:33Z",
+          "notes": "unsupported_claim (explanation): The explanation states the general rule 'When complex numbers are divided, their moduli divide (and their arguments subtract)'. The only quoted source says students should 'Multiply and divide complex numbers in modulus-argument form' and does not explicitly state this rule, so this factual claim is not backed by the quoted source.; unsupported_claim (hint): The hint states a general rule about division of complex numbers in modulus-argument form: that something happens to their moduli when dividing. The quoted source only says students should 'Multiply and divide complex numbers in modulus-argument form' and does not explicitly support this rule, so the hint introduces an unsupported factual claim."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0006",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b6-lp-dividing-in-modulus-argument-form",
+    "expected_seconds": 60,
+    "prompt": "z = 8(cos(5π/6) + i sin(5π/6)) and w = 2(cos(π/3) + i sin(π/3)). Find z/w. Give your answer in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
+    "answer": {
+      "expression": "4(cos(pi/2) + i sin(pi/2))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "8(cos(5pi/6) + i sin(5pi/6)) / (2(cos(pi/3) + i sin(pi/3)))",
+      "domain": "complex",
+      "form": "modulus_argument"
+    },
+    "marks": 1,
+    "explanation": "Divide the moduli: 8/2 = 4. Subtract the arguments: 5π/6 - π/3 = 5π/6 - 2π/6 = 3π/6 = π/2. So z/w = 4(cos(π/2) + i sin(π/2)).",
+    "hint": "To divide in modulus-argument form, do one thing to the moduli and a different thing to the arguments.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: z/w = 4(cos(π/2) + i sin(π/2)) = 4i exactly; none of the wrong options equals 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:29Z",
+          "notes": "model answered \"4(cos(pi/2) + i sin(pi/2))\"; expected \"4(cos(pi/2) + i sin(pi/2))\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:56Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0007",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b6-lp-dividing-in-modulus-argument-form",
+    "expected_seconds": 60,
+    "prompt": "arg z = π/4 and arg w = 5π/6. Find arg(z/w). Give the principal argument, where -π < arg(z/w) ≤ π.",
+    "answer": {
+      "expression": "-7pi/12"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(e^(i pi/4) / e^(5i pi/6))",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "Arguments subtract when you divide: π/4 - 5π/6 = 3π/12 - 10π/12 = -7π/12. This is already between -π and π.",
+    "hint": "When you divide, subtract the argument of the bottom from the argument of the top. Use a common denominator.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: arg(z/w) = -7π/12. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:31Z",
+          "notes": "model answered \"-7pi/12\"; expected \"-7pi/12\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:57Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b6-0008",
+    "topic": "alevel-fm-core-b6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b6-lp-dividing-in-modulus-argument-form",
+    "expected_seconds": 75,
+    "prompt": "z = 6(cos π + i sin π) and w = 2(cos(π/2) + i sin(π/2)). Find z/w. Give your answer in the form a + bi.",
+    "answer": {
+      "expression": "3i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "6(cos(pi) + i sin(pi)) / (2(cos(pi/2) + i sin(pi/2)))",
+      "domain": "complex",
+      "form": "cartesian"
+    },
+    "marks": 1,
+    "explanation": "Divide the moduli: 6/2 = 3. Subtract the arguments: π - π/2 = π/2. So z/w = 3(cos(π/2) + i sin(π/2)) = 3(0 + i) = 3i.",
+    "hint": "Divide the moduli and subtract the arguments first. Then work out the cosine and sine exactly.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B6 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+        "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B6). Checked with SymPy: z/w = 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:35Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:33Z",
+          "notes": "model answered \"3i\"; expected \"3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:59Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]
