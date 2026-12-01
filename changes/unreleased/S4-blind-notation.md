@@ -1,0 +1,3 @@
+### Changed
+
+- Verification (S4, follow-up to #433): the blind answer prompt now asks for plain calculator notation, never LaTeX, for number and worked answers. An answer written in LaTeX anyway is read into plain notation before it is compared (`scripts/verify/plain-notation.mjs`: `\frac{3}{8}` is `3/8`, `\sqrt{2}` is `sqrt(2)`, `10^{-4}` is `10^-4`), and the record notes what it was read as. LaTeX it cannot read (cube roots, subscripts, matrices, unbalanced braces) is a mismatch that sends the item to individual review. A plain √ or ± is left to the maths engine (F27). Tests: `plain-notation.test.mjs`, `blind-answer.test.mjs`.

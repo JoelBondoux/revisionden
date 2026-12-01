@@ -899,3 +899,54 @@ test('every bank item passes with its own key, and fails with its letter or form
   assert.deepEqual(own, []);
   assert.deepEqual(wrong, []);
 });
+
+test('worked maths and number prompts ask for plain calculator notation, never LaTeX (S4)', () => {
+  const worked = draftItem('fixture-plain-prompt', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x' },
+    verify: { method: 'expression', expression: 'x' },
+  });
+  for (const item of [worked, { ...mc, type: 'numeric', options: undefined }]) {
+    const { prompt } = blindAnswerPrompt(item);
+    assert.match(prompt, /plain calculator notation/);
+    assert.match(prompt, /never LaTeX/);
+  }
+});
+
+test('an answer written in LaTeX is compared in plain notation (S4)', async () => {
+  const solve = draftItem('fixture-latex-solve', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { solutions: ['1/2', '-3'] },
+    verify: { method: 'solve', equation: 'x' },
+  });
+  assert.equal((await blind(solve, '$x = \\frac{1}{2}, x = -3$')).result, 'pass');
+  const expr = draftItem('fixture-latex-expr', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '18*v/5' },
+    verify: { method: 'expression', expression: 'v*3600/1000' },
+  });
+  const calls = [];
+  const maths = async (checks) => {
+    calls.push(...checks);
+    return checks.map((c) => ({ id: c.id, ok: c.answer === '(18v)/(5)' }));
+  };
+  const r = await runBlindAnswer(expr, said('\\frac{18v}{5}'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(calls[0].answer, '(18v)/(5)');
+  assert.match(r.check.notes, /model answered "\\frac\{18v\}\{5\}" \(read as "\(18v\)\/\(5\)"\)/);
+});
+
+test('LaTeX the check cannot read is a mismatch with a note, never a guess (S4, fail closed)', async () => {
+  const item = draftItem('fixture-latex-unread', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '2' },
+    verify: { method: 'expression', expression: '2' },
+  });
+  const r = await runBlindAnswer(item, said('\\sqrt[3]{8}'), { now: AT, maths: noMaths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /LaTeX the check cannot read/);
+});

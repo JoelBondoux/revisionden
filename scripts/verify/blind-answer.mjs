@@ -1,5 +1,6 @@
 // Pipeline step 3 (docs/VERIFICATION.md): a model from a DIFFERENT provider answers the item
 // without seeing the answer. The step passes only if its answer matches, with high confidence.
+import { plainNotation } from './plain-notation.mjs';
 import { createPythonChecker } from '../content/maths-engine.mjs';
 import { stamp } from './record.mjs';
 import { sameAnswer } from '../../packages/core/src/answer-normalise.ts';
@@ -31,14 +32,20 @@ const SYSTEM =
   'independently. Give only the final answer in "answer". Say "low" confidence if the question ' +
   'is ambiguous, has more than one correct answer, or you are not sure.';
 
+// Plain notation is easier to compare than LaTeX (S4); plainNotation() still reads simple LaTeX.
+const PLAIN =
+  ' Write maths in plain calculator notation (sqrt() for roots, ^ for powers, * and /), never LaTeX.';
+
 const HOW = {
   multiple_choice: 'Reply with the number of the correct option only (for example "2").',
   numeric:
-    'Reply with the number (and unit if needed), written to the accuracy the question asks for.',
+    'Reply with the number (and unit if needed), written to the accuracy the question asks for.' +
+    PLAIN,
   short_answer: 'Reply with a short answer: a word, phrase or value.',
   flashcard: 'Reply with what belongs on the back of this flashcard, as briefly as possible.',
   worked_maths:
-    'Reply with the final answer only: all solutions separated by commas, or the expression.',
+    'Reply with the final answer only: all solutions separated by commas, or the expression.' +
+    PLAIN,
 };
 
 const HOW_FORMULA =
@@ -493,20 +500,25 @@ export async function runBlindAnswer(
     schema: ANSWER_SCHEMA,
     schemaName: 'blind_answer',
   });
-  const formula = item.back_formula ? await formulaVerdict(item, output.answer, maths) : null;
-  let matches = formula ? formula.ok : want.matches(output.answer);
+  // LaTeX read as plain notation (S4); LaTeX it cannot read is a mismatch, never a guess.
+  const answer = plainNotation(output.answer);
+  const unread = answer === null;
+  const formula = item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
+  let matches = !unread && (formula ? formula.ok : want.matches(answer));
   // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
   const engine =
     !matches &&
+    !unread &&
     item.type === 'worked_maths' &&
     typeof item.answer?.expression === 'string' &&
     !isPlainNumber(item.answer.expression)
-      ? await expressionVerdict(item, output.answer, maths)
+      ? await expressionVerdict(item, answer, maths)
       : null;
   if (engine) matches = engine.ok;
   const sure = output.confidence === 'high';
   const notes = [
-    `model answered "${output.answer}"; expected "${formula ? item.back_formula.formula : want.expected}"`,
+    `model answered "${output.answer}"${answer !== null && answer !== String(output.answer) ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
+    ...(unread ? ['answer has LaTeX the check cannot read, so it is not accepted'] : []),
     ...(formula ? formula.notes : []),
     ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
