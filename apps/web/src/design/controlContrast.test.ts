@@ -233,3 +233,27 @@ describe('focus rings and icon-only buttons', () => {
     );
   });
 });
+
+// J19 (W29 sweep, lead): the lesson's XP count was look-coloured words on bare page art, and read
+// 3.52:1 in Garden Grow dark once the page scrolled and the look's glow sat behind it. It sits on
+// a solid surface chip now, in a colour that reads 4.5:1 on that surface in every look.
+describe('the lesson XP count', () => {
+  const xp = rule('features/learn/learn.css', '.lesson__xp');
+  const ink = /(?:^|;)\s*color: var\((--[\w-]+)\);/.exec(xp)?.[1] ?? '';
+
+  it('sits on a solid surface chip', () => {
+    expect(xp).toContain('background: var(--color-surface);');
+  });
+
+  for (const mode of modes)
+    it.each(EFFECT_STYLE_IDS)(`reads on its chip in %s, ${mode}`, (id) => {
+      for (const cb of [false, true]) {
+        const t = palette(id, mode, cb);
+        expect(ink, 'the chip text colour').not.toBe('');
+        expect(
+          contrastRatio(t[ink]!, t['--color-surface']!),
+          `${ink} on the surface${cb ? ' (colour-blind)' : ''}`,
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+});
