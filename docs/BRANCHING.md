@@ -49,8 +49,10 @@ first. Set-up and secrets: `docs/ENVIRONMENTS.md`.
   it changes the page template and rebuilds the page. The merge train runs `pnpm workstreams:build`
   after merging (idempotent, and it never reads the old page, so after a conflict in the page take
   either side and build); on a `train/...` PR the check fails unless the committed page is exactly
-  what the build produces. `pnpm workstreams:check` (in CI) checks the row files and the page (one
-  row per id). G14, G14b.
+  what the build produces. Before building, the train runs
+  `node scripts/workstream-rows.mjs page-only-edits --base origin/dev <merged heads...>`, which names
+  any merged branch that edited the page but no row file (that edit would be lost) and exits 1.
+  `pnpm workstreams:check` (in CI) checks the row files and the page (one row per id). G14, G14b.
 - Every PR adds a changelog fragment, `changes/unreleased/<your-branch>.md` (format in
   `changes/README.md`), instead of editing `CHANGELOG.md`: separate files never conflict. The
   **Changelog fragment** check (`.github/workflows/changelog.yml`) fails a PR into `dev` without

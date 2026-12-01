@@ -10,6 +10,9 @@
 //   node scripts/workstream-rows.mjs check-pr --base <ref> --head <branch>
 //                                               PRs must not edit the page; trains must commit
 //                                               exactly what build produces
+//   node scripts/workstream-rows.mjs page-only-edits --base <ref> <head>...
+//                                               for a train: names merged heads that edited the
+//                                               page but no row file (exit 1 if any)
 //   node scripts/workstream-rows.mjs split      one-off migration: page -> template + row files
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -153,6 +156,17 @@ export function pageCheck({ changed, head, upToDate }) {
   };
 }
 
+/**
+ * For a merge train: which merged heads changed the generated page but no file under
+ * docs/workstreams/. Their row edit would be lost when the train rebuilds the page.
+ * `changesByHead`: { head: [changed paths] }.
+ */
+export function pageOnlyEdits(changesByHead) {
+  return Object.entries(changesByHead)
+    .filter(([, paths]) => paths.includes(PAGE) && !paths.some((p) => p.startsWith(`${ROWS_DIR}/`)))
+    .map(([head]) => head);
+}
+
 async function builtFromDisk() {
   return buildPage(readFileSync(TEMPLATE, 'utf8'), readRows(ROWS_DIR));
 }
@@ -199,8 +213,30 @@ async function main(argv) {
     console.log(`Workstreams: ok (${result.reason}).`);
     return 0;
   }
+  if (command === 'page-only-edits') {
+    const base = value('--base') ?? 'origin/dev';
+    const heads = rest.filter((a, i) => !a.startsWith('--') && rest[i - 1] !== '--base');
+    const changes = Object.fromEntries(
+      heads.map((h) => [
+        h,
+        execFileSync('git', ['diff', '--name-only', `${base}...${h}`], { encoding: 'utf8' })
+          .split('\n')
+          .filter(Boolean),
+      ]),
+    );
+    const lost = pageOnlyEdits(changes);
+    for (const h of lost) {
+      console.error(
+        `::warning::${h} edited ${PAGE} but no file in ${ROWS_DIR}/: its row change is lost when ` +
+          `the page is rebuilt. Ask that session to move it into ${ROWS_DIR}/<ID>.md.`,
+      );
+    }
+    if (!lost.length) console.log('No merged head edited the page without its row file.');
+    return lost.length ? 1 : 0;
+  }
   console.error(
-    'usage: workstream-rows.mjs build | check | check-pr --base <ref> --head <branch> | split',
+    'usage: workstream-rows.mjs build | check | check-pr --base <ref> --head <branch> | ' +
+      'page-only-edits --base <ref> <head>... | split',
   );
   return 2;
 }

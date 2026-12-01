@@ -11,6 +11,7 @@ import {
   formatRowFile,
   rowProblems,
   pageCheck,
+  pageOnlyEdits,
   TEMPLATE,
   ROWS_DIR,
 } from './workstream-rows.mjs';
@@ -161,4 +162,14 @@ test('one command builds the page, and the check covers both the row files and t
   );
   const ignore = readFileSync(new URL('../.prettierignore', import.meta.url), 'utf8');
   assert.match(ignore, /^docs\/workstreams\/_page\.md$/m);
+});
+
+test('a train can name the merged PRs that edited the old page but not their row file', () => {
+  const found = pageOnlyEdits({
+    'feature/S5-x': ['docs/WORKSTREAMS.md', 'content/a.json'],
+    'feature/S6-y': ['docs/WORKSTREAMS.md', 'docs/workstreams/S6.md'],
+    'feature/F1-z': ['apps/web/src/App.tsx'],
+    'feature/G14b': ['docs/WORKSTREAMS.md', 'docs/workstreams/_page.md'],
+  });
+  assert.deepEqual(found, ['feature/S5-x']);
 });
