@@ -108,19 +108,26 @@ test('an item passes with a location citation when its quoted citations pass', a
   assert.match(r.check.notes, /citation 1: location only, not fetched/);
 });
 
-test('an item cited only by location fails the quote check, so it goes to individual review', async () => {
+test('an item cited only by location fails the quote check unless it is marked for individual review', async () => {
   const loc = {
     ...quoted({ url: SPEC_URL }),
     source_type: 'location',
     quote: undefined,
     retrieved_at: undefined,
   };
-  const item = draftItem('fixture-item', [loc]);
-  const [r] = await quoteCheckContent(
-    { items: [{ file: 'a.json', data: item }] },
-    { store: fakeStore(), now: () => AT },
-  );
-  assert.equal(r.result, 'fail');
+  const run = async (item) =>
+    (
+      await quoteCheckContent(
+        { items: [{ file: 'a.json', data: item }] },
+        { store: fakeStore(), now: () => AT },
+      )
+    )[0];
+  assert.equal((await run(draftItem('fixture-item', [loc]))).result, 'fail');
+  // Decision 0013: no quotable source, so a person approves it individually; the check passes and
+  // says why, so the item can reach the review queue.
+  const r = await run(draftItem('fixture-item', [loc], { needs_human_approval: true }));
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /location only: individual review \(decision 0013\)/);
 });
 
 test('a source that cannot be downloaded fails the citation with the reason', async () => {

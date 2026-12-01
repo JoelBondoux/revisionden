@@ -51,7 +51,8 @@ further mathematics subject content), published under the Open Government Licenc
 statements share the board's numbering. Its attribution, used on the About page, is the OGL
 default: "Contains public sector information licensed under the Open Government Licence v3.0."
 An item with no DfE match keeps the location only and is reviewed individually
-(`needs_human_approval: true`). A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
+(`needs_human_approval: true`); its quote check then passes with the note "location only:
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
 quote from a Pearson source.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source

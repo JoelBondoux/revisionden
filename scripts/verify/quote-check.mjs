@@ -75,8 +75,12 @@ export async function quoteCheckContent(content, { store, now = () => new Date()
     for (const c of citations) checked.push(await checkCitation(c, store));
     // A near match never passes on its own: a reviewer confirms it (docs/VERIFICATION.md).
     // Location citations are not checked, but an entry needs at least one quote that passes.
+    // Decision 0013: an item with no quotable source (location citations only) that is marked for
+    // individual review passes, so it can reach a person; it is never batch-sampled.
     const quotes = checked.filter((r) => r.result !== 'location');
-    const result = quotes.length && quotes.every((r) => r.result === 'pass') ? 'pass' : 'fail';
+    const individual = checked.length > 0 && !quotes.length && data.needs_human_approval === true;
+    const result =
+      individual || (quotes.length && quotes.every((r) => r.result === 'pass')) ? 'pass' : 'fail';
     results.push({
       id: data.id,
       kind,
@@ -89,7 +93,9 @@ export async function quoteCheckContent(content, { store, now = () => new Date()
         tool: QUOTE_CHECK_TOOL.name,
         tool_version: QUOTE_CHECK_TOOL.version,
         at: stamp(now()),
-        notes: describe(checked) || 'no citations',
+        notes:
+          (individual ? 'location only: individual review (decision 0013); ' : '') +
+          (describe(checked) || 'no citations'),
       },
     });
   }

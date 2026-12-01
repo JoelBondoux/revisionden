@@ -32,7 +32,8 @@ The owner chose option 3 in that research note: cite by location only.
   Government Licence v3.0." It goes on the app's About or credits page, with a link to the
   licence (routed to workstream L).
 - **No DfE match.** An item whose topic has no DfE statement keeps the Pearson location only, sets
-  `needs_human_approval: true` and is reviewed individually.
+  `needs_human_approval: true` and is reviewed individually. Its quote check passes with the note
+  "location only: individual review", so it reaches the review queue; it is never batch-sampled.
 - **Guard.** `scripts/content/pearson-sources.test.mjs` fails if any item, topic tree, mark scheme
   or diagram carries a quote from a Pearson source, or a Pearson citation that is not a location.
 
