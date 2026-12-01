@@ -182,6 +182,12 @@ def claim(text, **where):
     ("[[1, 2]] != [[1], [2]]", {}),
     ("[[5]] != 5", {}),
     ("[[1 + 10^(-45)]] != [[1]]", {}),          # a tiny exact difference is still a difference
+    ("row(M, 2) = [[3, 4]]", {"M": "[[1, 2], [3, 4]]"}),
+    ("parallel(row(M, 1)^T, row(M, 2)^T)", {"M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]"}),
+    ("not parallel(row(M, 1)^T, row(M, 3)^T)", {"M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]"}),
+    ("1 = 2 or 2 = 2", {}),                      # either part proved is enough
+    ("det(M) = 0 or det(M) = -2", {"M": "[[1, 2], [3, 4]]"}),
+    ("zero(2, 3) * zero(2, 3) != zero(2)", {}),  # something that is not defined equals nothing
 ])
 def test_a_true_claim_is_proved(text, where):
     assert claim(text, **where) is True
@@ -204,6 +210,11 @@ def test_a_true_claim_is_proved(text, where):
     ("det(M) = 0", {"M": "[[1, 2], [3, 4]]"}),
     ("det(M) != -2", {"M": "[[1, 2], [3, 4]]"}),
     ("[[1, 2]] = [[1], [2]]", {}),
+    ("1 = 2 or 2 = 3", {}),                      # every part must be proved false
+    ("parallel(row(M, 1)^T, row(M, 2)^T) or parallel(row(M, 1)^T, row(M, 3)^T) or parallel(row(M, 2)^T, row(M, 3)^T)",
+     {"M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]"}),
+    ("zero(2, 3) * zero(2, 3) = zero(2)", {}),   # something that is not defined equals nothing
+    ("M * (b * M^-1) = b", {"M": "[[1, 2], [3, 4]]", "b": "[[p], [q]]"}),
 ])
 def test_a_false_claim_is_proved_false(text, where):
     assert claim(text, **where) is False
@@ -213,7 +224,7 @@ def test_a_false_claim_is_proved_false(text, where):
     "", "rotation(90)", "A = B = C", "parallel([[1], [2]])", "parallel([[1], [2]], [[1], [2], [3]])",
     "parallel([[1, 2]], [[1, 2]])", "consistent([[1, 2], [3, 4]], [[1], [2], [3]])",
     "consistent([[a, 1], [1, 2]], [[1], [2]])", "defined([[1, 2], [3, 4]] +)", "not", "[[1, 2] = [[1, 2]]",
-    "1 = 2 or 1 = 1", "rotation(90) == rotation(90)",
+    "1 = 2 or", "or 1 = 1", "rotation(90) == rotation(90)", "row([[1, 2]], 2) = [[1]]", "row([[1, 2]]) = [[1]]",
 ])
 def test_a_claim_the_engine_cannot_read_is_an_error_not_an_answer(text):
     with pytest.raises(ValueError):
@@ -249,6 +260,13 @@ def test_a_second_right_option_fails_the_item():
     two_right = [*REFLECT_X["options"][:3], ["stretch(1, -1) = reflection(0)"]]
     result = run(REFLECT_X, options=two_right)
     assert not result["ok"] and "option 4" in result["error"]
+
+
+def test_an_undecided_part_keeps_an_either_or_claim_undecided_unless_another_part_is_proved():
+    close = "[[pi]] = [[3.14159265358979323846264338327950288419716939937510]]"
+    assert claim(f"{close} or 1 = 2") is None
+    assert claim(f"1 = 2 or {close}") is None
+    assert claim(f"{close} or 1 = 1") is True
 
 
 def test_an_option_nobody_can_decide_fails_the_item():

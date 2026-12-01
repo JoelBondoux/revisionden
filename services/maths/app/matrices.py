@@ -13,7 +13,7 @@ an expression may use:
 - ``^n`` for a whole-number power of a square matrix, ``^-1`` or ``inv(M)`` for the inverse,
   ``^T`` for the transpose;
 - ``det(M)``, ``entry(M, row, column)`` (rows and columns counted from 1), ``rank(M)``,
-  ``rows(M)`` and ``cols(M)``, which give numbers;
+  ``rows(M)`` and ``cols(M)``, which give numbers, and ``row(M, n)``, one row as a matrix;
 - matrices the engine works out itself: ``identity(n)``, ``zero(n)`` or ``zero(rows, columns)``,
   and the standard transformations. In the plane (angles in degrees, anticlockwise):
   ``rotation(angle)`` about the origin; ``reflection(angle)`` in the line through the origin at
@@ -46,7 +46,7 @@ MAX_SIZE = 6
 MAX_POWER = 20
 ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().,\[\]\s]+$")
 FUNCTIONS = (
-    "det", "inv", "entry", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
+    "det", "inv", "entry", "row", "rank", "rows", "cols", "identity", "zero", "rotation", "reflection", "enlargement",
     "stretch", "shearx", "sheary", "rotationx", "rotationy", "rotationz", "mirrorx", "mirrory", "mirrorz",
 )
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
@@ -292,6 +292,13 @@ def _call(name: str, arguments: list[Value]) -> Value:
         if not (1 <= row <= matrix.rows and 1 <= column <= matrix.cols):
             raise ValueError(f"A {_size(matrix)} matrix has no entry in row {row}, column {column}")
         return matrix[row - 1, column - 1]
+    if name == "row":
+        matrix = _matrix_argument(name, arguments, 2)
+        if _is_matrix(arguments[1]) or not isinstance(simplify(arguments[1]), Integer):
+            raise ValueError("row(M, n) needs a whole-number row")
+        if not 1 <= int(arguments[1]) <= matrix.rows:
+            raise ValueError(f"A {_size(matrix)} matrix has no row {int(arguments[1])}")
+        return ImmutableMatrix(matrix.row(int(arguments[1]) - 1))
     if name == "identity":
         (size,) = _numbers(name, arguments, (1,))
         return ImmutableMatrix(eye(_whole(name, size, 1, MAX_SIZE)))

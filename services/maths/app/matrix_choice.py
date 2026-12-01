@@ -20,6 +20,8 @@ nothing is taken on trust. A claim is one of:
   ``parallel(M * [[1], [m]], [[1], [m]])`` says the line y = mx is mapped onto itself.
 - ``consistent(M, b)``: the equations M v = b have at least one solution (numbers only).
 - ``not`` in front of ``defined``, ``parallel`` or ``consistent`` claims the opposite.
+- ``... or ...`` between claims: proved when any part is proved, proved false only when every part
+  is proved false. A side of ``=`` that is not defined makes the claim false.
 
 Each claim is decided as proved, proved false, or not decided; equality is the engine's one exact
 rule (``is_zero``), and a difference is proved only by numbers that are clearly apart.
@@ -86,7 +88,10 @@ def _proved_different(a: Value, b: Value) -> bool:
 
 
 def _equal(left: str, right: str, names: Names) -> bool | None:
-    a, b = evaluate(left, names), evaluate(right, names)
+    try:
+        a, b = evaluate(left, names), evaluate(right, names)
+    except NotDefined:
+        return False  # something that is not defined is not equal to anything
     if same_value(a, b):
         return True
     return False if _proved_different(a, b) else None
@@ -141,7 +146,18 @@ def decide(claim: str, names: Names | None = None) -> bool | None:
     """True when the claim is proved, False when it is proved false, None when the engine cannot
     decide. A claim the engine cannot read raises ValueError."""
     names = names or {}
-    text = normalise(claim).strip()
+    parts = re.split(r"\s+or\s+", f" {normalise(claim)} ")
+    if len(parts) == 1:
+        return _decide_one(claim, parts[0], names)
+    # Either/or: proved when any part is proved, proved false only when every part is.
+    results = [_decide_one(claim, part, names) for part in parts]
+    if True in results:
+        return True
+    return False if all(result is False for result in results) else None
+
+
+def _decide_one(claim: str, text: str, names: Names) -> bool | None:
+    text = text.strip()
     negated = re.match(r"^not\s+(.*)$", text, re.DOTALL)
     if negated:
         inner = PREDICATE.match(negated.group(1).strip())
