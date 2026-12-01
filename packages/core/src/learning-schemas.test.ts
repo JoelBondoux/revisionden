@@ -34,6 +34,10 @@ describe('learning schemas', () => {
     const code = 'x = 1\nwhile x < 4\n    x = x * 2\nendwhile\nprint(x)';
     const item = { ...base, type: 'short_answer', prompt: 'What is printed?', code };
     expect(LearnItemSchema.parse(item)).toMatchObject({ code });
+    expect(LearnItemSchema.parse({ ...item, codeLanguage: 'lmc' })).toMatchObject({
+      codeLanguage: 'lmc',
+    });
+    expect(LearnItemSchema.safeParse({ ...item, codeLanguage: 'python' }).success).toBe(false);
     expect(
       LearnItemSchema.safeParse({ ...item, code: Array.from({ length: 31 }, () => 'x').join('\n') })
         .success,

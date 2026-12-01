@@ -1,4 +1,4 @@
-import { programLines } from '@revisionden/core';
+import { programLines, programTitle, type ProgramLanguage } from '@revisionden/core';
 import './program-block.css';
 
 /**
@@ -9,10 +9,11 @@ import './program-block.css';
  * hear "Program, N lines" and the lines, not the numbers; read aloud reads it in words
  * (`programToSpeech`).
  */
-export function ProgramBlock({ code }: { code: string }) {
+export function ProgramBlock({ code, language }: { code: string; language?: ProgramLanguage }) {
   const lines = programLines(code);
-  const name = `Program, ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`;
-  return (
+  const title = programTitle(language);
+  const name = `${title}, ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`;
+  const block = (
     // A scrollable region must be reachable by keyboard to be scrolled (WCAG 2.1.1).
     <section className="program" role="region" aria-label={name} tabIndex={0}>
       <pre className="program__code">
@@ -29,5 +30,15 @@ export function ProgramBlock({ code }: { code: string }) {
         </code>
       </pre>
     </section>
+  );
+  if (!language) return block;
+  // The caption stays put while the code scrolls; the region's name already says it.
+  return (
+    <div className="program-figure">
+      <p className="program__caption" aria-hidden="true">
+        {title}
+      </p>
+      {block}
+    </div>
   );
 }

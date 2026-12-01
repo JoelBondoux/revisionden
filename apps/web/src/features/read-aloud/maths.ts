@@ -2,6 +2,8 @@ import {
   factorPairs,
   parsePowers,
   programLines,
+  programTitle,
+  type ProgramLanguage,
   type LearnItem,
   type PowerPart,
 } from '@revisionden/core';
@@ -100,16 +102,16 @@ function programLineToSpeech(line: string): string {
  * W29: a program read aloud. It is announced with its length, then read line by line in words,
  * with how far each line is indented (four spaces a level), never as a run of symbols.
  */
-export function programToSpeech(code: string): string {
+export function programToSpeech(code: string, language?: ProgramLanguage): string {
   const lines = programLines(code);
   const spoken = lines.map((line, i) => {
-    const depth = Math.round((line.length - line.trimStart().length) / 4);
+    // Little Man Computer pads its label column, which is not indentation.
+    const depth = language === 'lmc' ? 0 : Math.round((line.length - line.trimStart().length) / 4);
     const indent = depth === 0 ? '' : `, ${TIMES[depth] ?? `indented ${depth} times`}`;
     return `Line ${i + 1}${indent}: ${programLineToSpeech(line)}.`;
   });
-  return [`Program, ${lines.length} ${lines.length === 1 ? 'line' : 'lines'}.`, ...spoken].join(
-    ' ',
-  );
+  const count = `${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`;
+  return [`${programTitle(language)}, ${count}.`, ...spoken].join(' ');
 }
 
 /**
@@ -117,9 +119,10 @@ export function programToSpeech(code: string): string {
  * the order shown (`order`, F22), so "Option 2" is the second one on screen.
  */
 export function itemSpeechText(item: LearnItem, order?: readonly number[]): string {
-  if (item.type === 'flashcard') return mathsToSpeech(item.front);
+  const program = item.code ? [programToSpeech(item.code, item.codeLanguage)] : [];
+  if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...program].join(' ');
   const parts = [mathsToSpeech(item.prompt)];
-  if (item.code) parts.push(programToSpeech(item.code));
+  parts.push(...program);
   if (item.type === 'multiple_choice') {
     const shown = order?.length === item.options.length ? order : item.options.map((_, i) => i);
     shown.forEach((index, i) =>

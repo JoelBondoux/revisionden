@@ -64,6 +64,7 @@ export function toLearnItem(row: ItemRow, topicTitle: string): LearnItem {
     ...(helpSteps(row).length > 0 ? { canHelp: true as const } : {}),
     ...(row.contentId ? { contentId: row.contentId } : {}),
     ...(b.code ? { code: b.code } : {}),
+    ...(b.code && b.codeLanguage ? { codeLanguage: b.codeLanguage } : {}),
   };
   const prompt = b.prompt ?? '';
   switch (row.type) {

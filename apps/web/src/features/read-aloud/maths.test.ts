@@ -102,6 +102,34 @@ describe('reading a program aloud', () => {
     );
   });
 
+  it('says which language the program is in, as the screen does', () => {
+    expect(programToSpeech('print(1)', 'pseudocode')).toBe(
+      'Program (OCR pseudocode), 1 line. Line 1: print 1.',
+    );
+  });
+
+  it('reads a Little Man Computer program without calling its label columns indentation', () => {
+    expect(programToSpeech('loop    OUT\n        HLT', 'lmc')).toBe(
+      'Little Man Computer program, 2 lines. Line 1: loop OUT. Line 2: HLT.',
+    );
+  });
+
+  // Codex on #517: a flashcard question's program is read too.
+  it('reads a flashcard question with a program: the front, then the program', () => {
+    expect(
+      itemSpeechText({
+        id: '00000000-0000-4000-8000-00000000000a',
+        topicId: 'test-topic-1',
+        topicTitle: 'Test topic 1',
+        draft: false,
+        type: 'flashcard',
+        front: 'What is printed?',
+        back: '2',
+        code: 'print(2)',
+      }),
+    ).toBe('What is printed? Program, 1 line. Line 1: print 2.');
+  });
+
   it('reads a question with a program: the prompt, then the program, then the options', () => {
     expect(
       itemSpeechText({

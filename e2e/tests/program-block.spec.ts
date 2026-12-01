@@ -25,7 +25,7 @@ const LONG_LINE = `print("${'d'.repeat(51)}")`;
 
 const THIRTY = Array.from({ length: 30 }, (_, i) => `demo_${i + 1} = ${i + 1}`).join('\n');
 
-async function stubLesson(page: Page, code: string) {
+async function stubLesson(page: Page, code: string, codeLanguage?: 'pseudocode' | 'lmc') {
   await page.addInitScript(
     (id) => window.localStorage.setItem('revisionden.studentId', id),
     STUDENT_ID,
@@ -42,6 +42,7 @@ async function stubLesson(page: Page, code: string) {
     type: 'short_answer',
     prompt: 'Demo: what does this program print?',
     code,
+    ...(codeLanguage ? { codeLanguage } : {}),
   };
   await page.route('**/v1/student/learn/lesson**', (route) =>
     route.fulfill({ json: { items: [item], draftContent: false } }),
@@ -68,10 +69,11 @@ const lineLefts = (page: Page) =>
 test('an indented program shows as a numbered monospace block, indentation kept', async ({
   page,
 }) => {
-  await stubLesson(page, INDENTED);
+  await stubLesson(page, INDENTED, 'pseudocode');
   await page.goto('/learn/topic/demo-topic');
-  const program = page.getByRole('region', { name: 'Program, 7 lines' });
+  const program = page.getByRole('region', { name: 'Program (OCR pseudocode), 7 lines' });
   await expect(program).toBeVisible();
+  await expect(page.getByText('Program (OCR pseudocode)', { exact: true })).toBeVisible();
   await expect(program.locator('.program__number')).toHaveText(['1', '2', '3', '4', '5', '6', '7']);
   const font = await program.locator('code').evaluate((el) => getComputedStyle(el).fontFamily);
   expect(font).toMatch(/mono/i);

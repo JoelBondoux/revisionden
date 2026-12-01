@@ -10,12 +10,12 @@ describe('a flashcard with a program', () => {
     mockProgramCard();
     renderRoute('/cards');
     await screen.findByText('Demo: what does this print?');
-    const program = screen.getByRole('region', { name: 'Program, 4 lines' });
+    const program = screen.getByRole('region', { name: 'Program (OCR pseudocode), 4 lines' });
     expect([...program.querySelectorAll('.program__text')].map((l) => l.textContent)).toContain(
       '    demo = demo * 2',
     );
     expect(screen.getByTestId('flip-card')).not.toContainElement(program);
     await userEvent.click(screen.getByTestId('flip-card'));
-    expect(screen.getByRole('region', { name: 'Program, 4 lines' })).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Program (OCR pseudocode), 4 lines' })).toBeVisible();
   });
 });

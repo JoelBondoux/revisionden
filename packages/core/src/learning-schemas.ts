@@ -6,7 +6,7 @@
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
-import { ProgramSchema } from './program';
+import { ProgramLanguageSchema, ProgramSchema } from './program';
 import { RewardCardSchema } from './rewards-schemas';
 import { IdSchema, IsoDateTimeSchema, ModeSchema } from './schemas';
 
@@ -29,6 +29,8 @@ const itemBase = {
   contentId: text.optional(),
   /** A program to trace, shown under the prompt as a numbered code block (W29, `program.ts`). */
   code: ProgramSchema.optional(),
+  /** The program's language, for its caption and read aloud (W29). */
+  codeLanguage: ProgramLanguageSchema.optional(),
 };
 
 export const LearnItemSchema = z.discriminatedUnion('type', [
@@ -265,6 +267,7 @@ export const FlashcardSchema = z.object({
   answerOption: z.number().int().min(0).optional(),
   /** W29: a card made from a program-tracing question carries its program, shown under the front. */
   code: ProgramSchema.optional(),
+  codeLanguage: ProgramLanguageSchema.optional(),
 });
 export type Flashcard = z.infer<typeof FlashcardSchema>;
 

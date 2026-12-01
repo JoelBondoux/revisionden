@@ -598,9 +598,12 @@ Tags: #product #rules #limits #defaults
 - Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
   program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
   of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
-  the content schema is S5's). The app shows it under the prompt as a numbered monospace code
-  block that scrolls inside itself (`apps/web/src/components/ProgramBlock.tsx`); read aloud says
-  "Program, N lines" and reads it line by line in words.
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after

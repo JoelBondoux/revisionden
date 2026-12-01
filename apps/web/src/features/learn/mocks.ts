@@ -238,6 +238,7 @@ export const DEMO_PROGRAM = 'demo = 1\nwhile demo < 4\n    demo = demo * 2\nprin
 const programCard = (): Flashcard => ({
   ...card(4, 'Demo: what does this print?', 'Demo 8', 'wrong_answer'),
   code: DEMO_PROGRAM,
+  codeLanguage: 'pseudocode',
 });
 
 const programQuestion = (): LearnItem =>
@@ -247,6 +248,7 @@ const programQuestion = (): LearnItem =>
     type: 'short_answer',
     prompt: 'Demo: what does this program print?',
     code: DEMO_PROGRAM,
+    codeLanguage: 'pseudocode',
   }) as LearnItem;
 
 const deckCards = () => [

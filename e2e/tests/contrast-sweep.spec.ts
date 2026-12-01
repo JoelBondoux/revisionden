@@ -249,7 +249,7 @@ const OVERLAYS: Overlay[] = [
     open: async (page) => {
       mockProgramQuestion();
       await page.reload();
-      await page.getByRole('region', { name: /^Program, \d+ lines$/ }).waitFor();
+      await page.getByRole('region', { name: /^Program \(OCR pseudocode\), \d+ lines$/ }).waitFor();
       clearProgramMocks();
     },
   },
@@ -259,7 +259,7 @@ const OVERLAYS: Overlay[] = [
     open: async (page) => {
       mockProgramCard();
       await page.reload();
-      await page.getByRole('region', { name: /^Program, \d+ lines$/ }).waitFor();
+      await page.getByRole('region', { name: /^Program \(OCR pseudocode\), \d+ lines$/ }).waitFor();
       clearProgramMocks();
     },
   },

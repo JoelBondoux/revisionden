@@ -36,4 +36,22 @@ describe('a program shown with a question', () => {
     expect(block).toHaveAttribute('tabindex', '0');
     expect(within(block).getByText('print(1)')).toBeInTheDocument();
   });
+
+  // S5: every program says which language it is in (OCR pseudocode or Little Man Computer).
+  it('shows which language the program is in, and includes it in its name', () => {
+    render(<ProgramBlock code={code} language="pseudocode" />);
+    expect(screen.getByText('Program (OCR pseudocode)')).toBeVisible();
+    expect(
+      screen.getByRole('region', { name: 'Program (OCR pseudocode), 5 lines' }),
+    ).toBeInTheDocument();
+  });
+
+  it('names a Little Man Computer program as one, keeping its label columns exactly', () => {
+    render(<ProgramBlock code={'loop    OUT\n        HLT'} language="lmc" />);
+    const block = screen.getByRole('region', { name: 'Little Man Computer program, 2 lines' });
+    expect([...block.querySelectorAll('.program__text')].map((l) => l.textContent)).toEqual([
+      'loop    OUT',
+      '        HLT',
+    ]);
+  });
 });

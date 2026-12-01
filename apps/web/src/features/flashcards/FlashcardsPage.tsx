@@ -145,7 +145,7 @@ function FlipCard({
       {/* W29: a program-tracing card's program sits under the card, not on it: a scrollable block
           inside the turnable card would catch its taps. It stays after the turn (the answer is
           about it). */}
-      {card.code && <ProgramBlock code={card.code} />}
+      {card.code && <ProgramBlock code={card.code} language={card.codeLanguage} />}
       {flipped && revealed && card.explain && onExplain && (
         <Button variant="secondary" className="flip-card__explain" onClick={onExplain}>
           Explain
@@ -382,7 +382,7 @@ function ReviewSession({
             ? [card.back, card.sourceRef].filter(Boolean).join('. ')
             : [
                 card.front,
-                ...(card.code ? [programToSpeech(card.code)] : []),
+                ...(card.code ? [programToSpeech(card.code, card.codeLanguage)] : []),
                 ...(card.options ?? []),
               ].join('. ')
         }

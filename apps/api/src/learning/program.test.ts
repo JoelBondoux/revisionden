@@ -21,6 +21,7 @@ const content: ContentItem = {
   difficulty: 1,
   prompt: 'What does this program print?',
   code,
+  code_language: 'pseudocode',
   answer: { accepted: ['6'] },
   explanation: 'Line 3 adds 1, 2 and 3 to total.',
   source_ref: 'TEST 1.1',
@@ -42,13 +43,13 @@ const row = {
 
 describe('programs with questions in the API (W29)', () => {
   it('keeps the program, newlines and indentation intact, in the stored question', () => {
-    expect(itemBody(content).code).toBe(code);
+    expect(itemBody(content)).toMatchObject({ code, codeLanguage: 'pseudocode' });
     expect(itemBody({ ...content, code: undefined })).not.toHaveProperty('code');
   });
 
   it('serves the program with the question', () => {
     const item = toLearnItem(row, 'Tracing');
-    expect(LearnItemSchema.parse(item)).toMatchObject({ code });
+    expect(LearnItemSchema.parse(item)).toMatchObject({ code, codeLanguage: 'pseudocode' });
   });
 
   it('puts the program on a card made from the question', () => {
@@ -68,6 +69,33 @@ describe('programs with questions in the API (W29)', () => {
     expect(FlashcardSchema.parse(card)).toMatchObject({
       front: 'What does this program print?',
       code,
+      codeLanguage: 'pseudocode',
+    });
+  });
+
+  // Codex on #517: a content flashcard with a program keeps it on Cards too.
+  it('puts the program on a card from a content flashcard with one', () => {
+    const flashRow = {
+      ...row,
+      type: 'flashcard',
+      body: itemBody({ ...content, type: 'flashcard', front: 'What does this print?', back: '6' }),
+    } as unknown as ItemRow;
+    const loaded = {
+      card: {
+        id: '6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4e',
+        origin: 'deck',
+        repetitions: 0,
+        intervalDays: 0,
+        ease: 2.5,
+        dueAt: new Date('2026-12-01T09:00:00Z'),
+      },
+      item: flashRow,
+      topic: { id: 'test-cs-topic', title: 'Tracing', subjectId: 'test-cs' },
+    } as unknown as Loaded;
+    expect(toFlashcard(loaded, new Date('2026-12-01T09:00:00Z'))).toMatchObject({
+      front: 'What does this print?',
+      code,
+      codeLanguage: 'pseudocode',
     });
   });
 });

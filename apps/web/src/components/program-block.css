@@ -2,8 +2,8 @@
  * W29: a program shown with a question. The block scrolls inside itself both ways: a long line
  * sideways (never wrapped mid-line, never pushing the page sideways) and a long program up and
  * down, so the answer and its button still fit one phone screen (a contained scroller, allowed
- * by the one-screen rule). Colours are the surface, border and text tokens every look already
- * passes the contrast sweep with.
+ * by the one-screen rule). Colours are the arena's tokens (J): tested in every look, light and
+ * dark; inside the arena they are the look's page colours (arena.css).
  */
 .program {
   display: block;
@@ -13,10 +13,11 @@
   margin: var(--space-2) 0 var(--space-3);
   overflow: auto;
   overscroll-behavior: contain;
-  border: 2px solid var(--color-border);
+  /* Decorative edge: the block is not a control, so no 3:1 needed (decision 0012). */
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--arena-raised);
+  color: var(--arena-text);
 }
 
 .program__code {
@@ -25,7 +26,15 @@
   width: max-content;
   min-width: 100%;
   box-sizing: border-box;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-family: var(
+    --font-mono,
+    ui-monospace,
+    'SFMono-Regular',
+    Menlo,
+    Consolas,
+    'Liberation Mono',
+    monospace
+  );
   font-size: 0.95em;
   line-height: 1.5;
   white-space: pre;
@@ -38,6 +47,21 @@
   min-width: 2ch;
   margin-right: 1.5ch;
   text-align: right;
-  color: var(--color-text-secondary);
+  color: var(--arena-text-secondary);
   user-select: none;
+}
+
+.program-figure {
+  min-width: 0;
+}
+
+.program__caption {
+  margin: var(--space-2) 0 0;
+  font-size: 0.9em;
+  font-weight: var(--font-weight-extrabold);
+  color: var(--arena-text-secondary);
+}
+
+.program-figure .program {
+  margin-top: var(--space-1);
 }
