@@ -719,3 +719,163 @@ separate facts then combining them is two steps) moves one Geometry item: G21-01
 ("4 sin 90° − 2 cos 0°") 1 → 2. In Number it moves N3-0002, N4-0007, N5-0001, N5-0002, N5-0008, N6-0006,
 N11-0005 and N11-0006 from 1 to 2, and N4-0010 and N5-0003 from 2 to 3 (each against the
 first reading of the rule; the table above shows the change from the original tag).
+
+## Algebra (A1 to A25), 2026-12-01
+
+Pitched against the guide. 129 of 280 items changed (111 down, 18 up).
+Pitched under the guide as closed by the lead after the Number pass (rule (a), reading 2: an operation on the problem always counts, even with times-table arithmetic). Most of the drop is recall and one-operation questions (notation, graph shapes, transformations of graphs, reading a turning point), which are 1s. The main remaining difference is the model counting a whole linear equation, expansion or substitution written on one line as one step ("solve 3(2x − 1) = 21" as a 1), where the guide counts each operation; per the lead, differences with the model are now recorded, not ruled on. Two items are two steps apart: A7-0104 ("f(x) = 4x + 9; find a with f(a) = 1", ours 3, model 1: form the equation, subtract, divide) and A22-0108 ("solve (x − 1)(x − 5) < 0", ours 2, model 4: read the roots, then take the region between them, the taught routine).
+
+| Item     | Old | New |
+| -------- | --- | --- |
+| A1-0104  | 2   | 1   |
+| A1-0107  | 2   | 1   |
+| A1-0108  | 2   | 1   |
+| A2-0101  | 1   | 2   |
+| A2-0103  | 2   | 1   |
+| A2-0104  | 3   | 1   |
+| A2-0107  | 2   | 1   |
+| A2-0111  | 2   | 1   |
+| A2-0112  | 2   | 1   |
+| A3-0104  | 2   | 1   |
+| A3-0107  | 2   | 1   |
+| A3-0108  | 2   | 1   |
+| A4-0101  | 2   | 3   |
+| A4-0103  | 4   | 3   |
+| A4-0104  | 3   | 2   |
+| A4-0105  | 2   | 1   |
+| A4-0106  | 2   | 1   |
+| A4-0108  | 2   | 1   |
+| A4-0110  | 2   | 1   |
+| A4-0111  | 2   | 1   |
+| A4-0112  | 2   | 1   |
+| A5-0104  | 5   | 4   |
+| A5-0105  | 1   | 2   |
+| A6-0103  | 3   | 2   |
+| A6-0104  | 3   | 2   |
+| A7-0102  | 2   | 1   |
+| A7-0103  | 2   | 1   |
+| A7-0108  | 3   | 2   |
+| A7-0109  | 3   | 2   |
+| A7-0110  | 3   | 2   |
+| A7-0113  | 2   | 1   |
+| A8-0103  | 2   | 1   |
+| A8-0105  | 2   | 1   |
+| A8-0107  | 3   | 1   |
+| A9-0104  | 3   | 2   |
+| A9-0105  | 2   | 3   |
+| A9-0106  | 2   | 1   |
+| A9-0107  | 3   | 1   |
+| A9-0108  | 3   | 1   |
+| A9-0109  | 2   | 1   |
+| A9-0112  | 2   | 1   |
+| A10-0101 | 2   | 1   |
+| A10-0102 | 2   | 1   |
+| A10-0103 | 3   | 2   |
+| A10-0104 | 2   | 3   |
+| A10-0105 | 2   | 1   |
+| A10-0106 | 2   | 1   |
+| A10-0107 | 2   | 1   |
+| A11-0102 | 2   | 1   |
+| A11-0104 | 3   | 2   |
+| A11-0105 | 2   | 1   |
+| A11-0106 | 4   | 3   |
+| A11-0110 | 2   | 1   |
+| A12-0104 | 2   | 1   |
+| A12-0105 | 2   | 1   |
+| A12-0106 | 2   | 1   |
+| A12-0107 | 2   | 1   |
+| A12-0108 | 3   | 1   |
+| A12-0111 | 2   | 1   |
+| A13-0101 | 2   | 1   |
+| A13-0102 | 3   | 1   |
+| A13-0103 | 3   | 1   |
+| A13-0104 | 2   | 1   |
+| A13-0105 | 3   | 2   |
+| A13-0106 | 2   | 1   |
+| A13-0107 | 3   | 1   |
+| A13-0108 | 3   | 1   |
+| A13-0109 | 2   | 1   |
+| A13-0110 | 2   | 1   |
+| A13-0111 | 2   | 1   |
+| A14-0102 | 3   | 2   |
+| A14-0103 | 2   | 1   |
+| A14-0104 | 3   | 2   |
+| A14-0105 | 2   | 1   |
+| A14-0106 | 3   | 2   |
+| A14-0110 | 2   | 1   |
+| A15-0103 | 3   | 2   |
+| A15-0105 | 3   | 2   |
+| A15-0106 | 4   | 3   |
+| A15-0109 | 2   | 1   |
+| A16-0103 | 2   | 1   |
+| A16-0105 | 3   | 2   |
+| A16-0111 | 2   | 1   |
+| A17-0101 | 1   | 2   |
+| A17-0102 | 2   | 3   |
+| A17-0103 | 2   | 3   |
+| A17-0104 | 2   | 3   |
+| A17-0107 | 4   | 3   |
+| A18-0105 | 4   | 3   |
+| A18-0106 | 3   | 2   |
+| A18-0109 | 4   | 3   |
+| A18-0111 | 2   | 1   |
+| A18-0112 | 2   | 1   |
+| A19-0101 | 2   | 3   |
+| A19-0103 | 1   | 2   |
+| A19-0104 | 2   | 3   |
+| A19-0106 | 4   | 3   |
+| A19-0107 | 4   | 3   |
+| A19-0108 | 1   | 2   |
+| A19-0109 | 1   | 2   |
+| A20-0101 | 2   | 1   |
+| A20-0102 | 3   | 2   |
+| A20-0104 | 4   | 2   |
+| A20-0106 | 3   | 2   |
+| A20-0108 | 2   | 1   |
+| A21-0101 | 2   | 3   |
+| A21-0103 | 2   | 3   |
+| A21-0105 | 3   | 2   |
+| A21-0106 | 4   | 3   |
+| A21-0107 | 4   | 3   |
+| A22-0102 | 3   | 2   |
+| A22-0105 | 3   | 2   |
+| A22-0107 | 4   | 3   |
+| A22-0111 | 2   | 1   |
+| A22-0112 | 2   | 1   |
+| A23-0101 | 2   | 3   |
+| A23-0103 | 3   | 2   |
+| A23-0104 | 3   | 2   |
+| A23-0105 | 1   | 2   |
+| A23-0108 | 3   | 2   |
+| A24-0103 | 2   | 1   |
+| A24-0107 | 2   | 1   |
+| A24-0108 | 3   | 1   |
+| A24-0109 | 3   | 2   |
+| A25-0102 | 3   | 2   |
+| A25-0104 | 4   | 3   |
+| A25-0106 | 4   | 3   |
+| A25-0107 | 4   | 3   |
+| A25-0110 | 2   | 1   |
+
+**Independent check.** Two samples (offset 1 and offset 2), rated blind by
+`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 34 of 50 and 37 of 50, within one
+step 49 of 50 and 49 of 50 (after the region rule below).
+
+### Rounding is a step (Codex on #556)
+
+A16-0102 (√20, then round to 3 significant figures) and A5-0106 (9π from a given formula, then round
+to 1 decimal place) were first lowered to 1, but the guide counts rounding to an accuracy as a step,
+so both are two steps and keep their original 2. They are no longer in the table above. No other
+Algebra item with a rounded answer is at 1.
+
+### Region, interval or case (lead ruling 2026-12-01)
+
+Deciding a region, interval or case by reasoning (the sign of a quadratic, which root is valid,
+which case applies) is a step and puts the item at 3 or above. Applied across every strand: it
+moves A22-0106 and A22-0108 (quadratic inequalities, 2 → 3), A20-0105 (a change of sign shows an
+interval holds a root, 1 → 3) and A11-0107 (maximum or minimum from the sign of the squared term,
+1 → 3). A21-0106 and A21-0107 (reject the root that does not fit the context) were already 3.
+Items that say which root to give, error intervals and bounds (a fixed rule, not a case split), and
+statistical judgements ("is the dice fair?", "which average is best?") are unchanged. With this,
+nothing in Algebra is two steps from the model but A7-0104 and A17-0102 (ours 3, model 1: the
+counting difference, recorded).
