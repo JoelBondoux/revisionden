@@ -244,9 +244,22 @@ draft. They cite OCR by location only and quote the DfE subject content for comp
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
-Still `draft`; no items yet.
+Still `draft`.
+
+Items, strand B (complex numbers, B1 to B11): 132 draft items in
+`content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
+exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
+(`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
+
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.domain: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)
 
