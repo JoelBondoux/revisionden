@@ -22,8 +22,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -67,14 +79,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:24Z",
           "notes": "model answered \"(x-2)^2+(y+3)^2=25\"; expected \"(x - 2)^2 + (y + 3)^2 = 25\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:26Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -102,8 +106,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -147,14 +163,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:28Z",
           "notes": "model answered \"x^2 + (y - 4)^2 = 7\"; expected \"x^2 + (y - 4)^2 = 7\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:29Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -182,8 +190,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -227,14 +247,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:32Z",
           "notes": "model answered \"(x-1)^2+(y-1)^2=25\"; expected \"(x - 1)^2 + (y - 1)^2 = 25\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:33Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -262,8 +274,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -307,14 +331,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:35Z",
           "notes": "model answered \"5\"; expected \"5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:36Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -342,8 +358,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -387,14 +415,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:38Z",
           "notes": "model answered \"-5\"; expected \"-5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:39Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -422,8 +442,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -467,14 +499,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:42Z",
           "notes": "model answered \"4\"; expected \"4\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:43Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -502,8 +526,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       }
     ],
     "citations": [
@@ -547,14 +583,6 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:58:45Z",
           "notes": "model answered \"4\"; expected \"4\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:46Z",
-          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
         }
       ]
     }
@@ -585,8 +613,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       },
       {
         "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",
@@ -668,8 +708,20 @@
     "checked_by": ["maths-engine", "author"],
     "facts": [
       {
-        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
-        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+        "statement": "Every point at distance r from (a, b) can be written (a + r cos t, b + r sin t) for some angle t, and each such point satisfies (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "Does the point (a + r cos t, b + r sin t) satisfy (x - a)^2 + (y - b)^2 = r^2 for every angle t?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + r*cos(t) - a)^2 + (b + r*sin(t) - b)^2 = r^2"
+        }
+      },
+      {
+        "statement": "The distance from (x, y) to (a, b) is √((x - a)^2 + (y - b)^2), so a point that satisfies (x - a)^2 + (y - b)^2 = r^2 is at distance r from (a, b). Together these give: the circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r, and why?",
+        "engine": {
+          "kind": "identity",
+          "equation": "sqrt((x - a)^2 + (y - b)^2)^2 = (x - a)^2 + (y - b)^2"
+        }
       },
       {
         "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",

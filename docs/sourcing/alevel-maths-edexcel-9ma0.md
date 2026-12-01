@@ -352,11 +352,11 @@ before any item, and no answer was ever checked against an equation typed by S6.
   perpendicular from the centre to a chord bisects the chord", "the radius of a circle at a given
   point on its circumference is perpendicular to the tangent to the circle at that point"), and
   the model items quote "Be able to use straight line models in a variety of contexts".
-- **Unsupported by any cited source** (listed in `facts`, decision 0009), 28 items. 19 have a
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 28 items, all with a
   maths engine proof for every fact: parallel lines have equal gradients; perpendicular gradients
-  multiply to -1; the midpoint formula; cos² t + sin² t = 1; cos 2t = 2cos² t - 1. 9 rest on the
-  meaning of (x - a)² + (y - b)² = r² (centre (a, b), radius r), which the DfE names as a form but
-  does not state, and which has no engine proof: it waits for the fact-check stage.
+  multiply to -1; the midpoint formula; cos² t + sin² t = 1; cos 2t = 2cos² t - 1; and the meaning
+  of (x - a)² + (y - b)² = r², proved with general letters in both directions (every point at
+  distance r from (a, b) satisfies it, and a point that satisfies it is at distance r).
 - **Marking note.** These worked items stay draft, like the calculus ones: an equation "in any
   form" can only be marked through the engine's own method (2x - y + 1 = 0 is right for
   y = 2x + 1 but is not an equal expression).
@@ -367,8 +367,8 @@ before any item, and no answer was ever checked against an equation typed by S6.
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2 Quote check        | 67 pass, all exact                                                                                                                                                    |
 | 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 55 pass, 12 fail (4 model slips, 8 format mismatches; none is an error in the item)                                                      |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 41 pass, 16 fail (15 "unsupported claim" only; 1 reviewer arithmetic slip); 10 items edited after their review have no review record yet |
-| 4b Fact check        | **Not run** (capped): 28 items list `facts`, 19 with an engine proof for every fact                                                                                   |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 34 pass, 16 fail (15 "unsupported claim" only; 1 reviewer arithmetic slip); 17 items edited after their review have no review record yet |
+| 4b Fact check        | **Not run** (capped): 28 items list `facts`, all with an engine proof for every fact                                                                                  |
 | 5 Maths engine       | 67 of 67 pass; 55 worked out by the engine from the question                                                                                                          |
 | 6 Schema and links   | Pass                                                                                                                                                                  |
 
@@ -383,13 +383,14 @@ before any item, and no answer was ever checked against an equation typed by S6.
   y - y1 = m(x - x1), or that a given point lies on a given circle). C1 0112 is filed as a
   factual error, but the reviewer's own substitution is wrong: 2y = 6x + 1 does follow from
   6x - 2y + 1 = 0. Not re-run until the reviewer change (S5) lands.
-- **Changed after the first run (10 items), review not run again yet.** The first review found
+- **Changed after the first run (17 items), review not run again yet.** The first review found
   real improvements, made in place: C1 0119 now gives its unit as pounds per mile (blind answer
   re-run for the new wording: pass); C4 0103's hint no longer calls an angle a time; C3 0108 to
   0111 have hints that mention only what the item uses; C2 0108, 0109, 0111 and 0112 list the
-  midpoint formula as a fact with an engine proof. Their earlier review records no longer
-  describe them and were removed; they will be reviewed with the 16 failures once the reviewer
-  change lands.
+  midpoint formula as a fact with an engine proof. The nine items that rest on the circle form
+  (C2 0101 to 0109) then had that fact split in two and proved by the engine with general
+  letters. The earlier review records of all 17 no longer describe them and were removed (7 of
+  them were passes); they will be reviewed with the 16 failures once the reviewer change lands.
 
 ## Still open
 
