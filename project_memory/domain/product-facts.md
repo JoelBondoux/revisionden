@@ -310,7 +310,8 @@ Tags: #product #rules #limits #defaults
   content data (D7/D8); without it nothing changes. The path breathes gently, still with reduced
   motion and under automation. A locked unit says "Questions for <unit> are on their way. It
   unlocks as soon as they're ready." Code: `apps/web/src/map/`, `apps/web/src/pages/MapPage.tsx`;
-  e2e `e2e/tests/map.spec.ts` (route readability and 3:1 node contrast in every style).
+  e2e `e2e/tests/map.spec.ts` (route readability, 3:1 node contrast, and a done topic's mark 3:1
+  on its node in every style, light and dark, standard and colour-blind: J22).
 - Topic map data (F2, `GET /v1/student/map`): units are the top-level topics of the subject's tree,
   leaf topics in specification order. Locked = a lesson would find no question (UX-3,
   `lessonReadyItem`: servable, typed working only with the maths engine, never pilot steps alone);
