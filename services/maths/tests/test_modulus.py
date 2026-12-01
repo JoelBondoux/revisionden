@@ -125,3 +125,36 @@ def test_the_content_checker_validates_a_modulus_model_solution():
                                                                  "x = 4 or x = -10"],
                         "expected": {"solutions": ["4", "-10"]}})
     assert result == {"id": "w1", "ok": True}
+
+
+# ---- a modulus that cancels (Codex review on #490, fixed in #498) ------------------------------
+
+def test_a_modulus_on_both_sides_still_means_the_equation_is_about_real_numbers():
+    # |x| cancels when the sides are subtracted, leaving x^2 + 1 = 0, which has no real solution.
+    assert solutions_match("|x| + x^2 = |x| - 1", [])
+    assert solutions_match("abs(x) + x^2 = abs(x) - 1", [])
+    assert not solutions_match("|x| + x^2 = |x| - 1", ["1"])
+    assert solutions_match("|x| + x^2 = |x| + 4", ["2", "-2"])
+
+
+def test_a_modulus_that_cancels_inside_one_side_still_counts():
+    assert solutions_match("|x| - |x| + x^2 + 1 = 0", [])
+    assert solutions_match("x^4 = 16 + |x| - |x|", ["2", "-2"])
+
+
+def test_an_answer_key_that_lists_imaginary_roots_for_a_modulus_equation_is_refused():
+    # Without a modulus, x^4 = 16 is solved over the complex numbers and needs all four roots...
+    assert not solutions_match("x^4 = 16", ["2", "-2"])
+    # ...but with one, only the real roots are solutions, so a key with anything else is wrong.
+    assert solutions_match("x^4 + |x| = 16 + |x|", ["2", "-2"])
+    assert not solutions_match("x^4 + |x| = 16 + |x|", ["2", "-2", "2*sqrt(-1)", "-2*sqrt(-1)"])
+    result = run_check({"id": "k", "kind": "solve", "equation": "|x| + x^2 = |x| - 1",
+                        "solutions": ["sqrt(-1)", "-sqrt(-1)"]})
+    assert result["ok"] is False
+
+
+def test_working_lines_whose_modulus_cancels_are_compared_over_the_real_numbers():
+    result = check_working(["|x| + x^4 = |x| + 16", "x = 2 or x = -2"], {"solutions": ["2", "-2"]})
+    assert result.first_wrong_line is None and result.final_answer_correct
+    lost = check_working(["|x| + x^4 = |x| + 16", "x = 2"], {"solutions": ["2", "-2"]})
+    assert lost.first_wrong_line == 1

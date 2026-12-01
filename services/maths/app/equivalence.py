@@ -120,6 +120,18 @@ def _bars(text: str) -> str:
     return out
 
 
+MODULUS = re.compile(r"\||\babs\s*\(")
+
+
+def writes_modulus(text: str) -> bool:
+    """True when the text is written with a modulus, ``|...|`` or ``abs(...)``.
+
+    Decided from the text, before anything is parsed or subtracted: a modulus that cancels
+    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers.
+    """
+    return bool(MODULUS.search(normalise(text)))
+
+
 def _check_powers(expr: Expr) -> None:
     for node in expr.atoms(Pow):
         exponent = node.exp
@@ -213,7 +225,7 @@ def solutions_match(expression: str, answers: list[str], variable: str = "x") ->
     """True when the answers are exactly the solutions of the equation (or expression = 0)."""
     x = Symbol(variable)
     equation = parse_equation(expression)
-    if equation.has(Abs):
+    if writes_modulus(expression):
         # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
         real = Symbol(variable, real=True)
         expected = {simplify(s) for s in solve(equation.subs(x, real), real)}

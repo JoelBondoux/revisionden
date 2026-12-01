@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Abs, Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
-from app.equivalence import parse
+from app.equivalence import parse, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -134,7 +134,8 @@ def _same_sets(a, b) -> bool:
 
 
 def _has_modulus(line: Line) -> bool:
-    return any(eq.zero_form.has(Abs) for eq in line.equations)
+    # From the line as written: a modulus that cancels still makes the line one about real numbers.
+    return writes_modulus(line.text)
 
 
 def _solution_set(line: Line, variable: Symbol, real: bool = False):
