@@ -17,10 +17,7 @@ function watchRatings(): string[] {
   return ratings;
 }
 
-afterEach(() => {
-  server.events.removeAllListeners();
-  vi.restoreAllMocks();
-});
+afterEach(() => server.events.removeAllListeners());
 
 describe('multiple choice flashcards (F20)', () => {
   it('shows the choices on the card front, with no Show answer button', async () => {
@@ -38,11 +35,11 @@ describe('multiple choice flashcards (F20)', () => {
   });
 
   it('shuffles the choices, as multiple choice questions are (F22b)', async () => {
-    // Pinned randomness that moves every choice from where it was stored.
-    vi.spyOn(Math, 'random').mockReturnValue(0);
+    // Pinned randomness that moves every choice from where it was stored (Codex on #500: the
+    // shuffle's randomness is injected, so a Math.random spy would not reach it).
     mockChoiceCard();
     const ratings = watchRatings();
-    renderRoute('/cards');
+    renderRoute('/cards', { rng: () => 0 });
     await screen.findByText('Demo choice question');
     const shown = within(screen.getByRole('group', { name: 'Choose an answer' }))
       .getAllByRole('button')
