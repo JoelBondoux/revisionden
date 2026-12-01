@@ -910,7 +910,9 @@ Tags: #product #rules #limits #defaults
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
   review"; both runs' notes and response ids are kept; no call pins temperature or seed. A
   two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
-  `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
+  `isTwoRunReviewPass` (one definition in `packages/core/src/review-readiness.ts`, re-exported by
+  `scripts/verify/record.mjs`); the validator requires it on verified items, and the review queue
+  offers a draft to a person only with it (a single-run pass counts as a missing review).
   `--single-run` is exploration only and is never recorded. Single-run passes from before stay
   valid on drafts but are checked again under the two-run rule before an item is verified. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
