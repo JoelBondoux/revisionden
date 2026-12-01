@@ -447,7 +447,10 @@ Tags: #product #rules #limits #defaults
 - Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
   (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
   quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
-  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. All pilot content is
+  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. The About
+  page's "Content credits" card (L17) shows the OGL v3.0 default attribution word for word ("Contains
+  public sector information licensed under the Open Government Licence v3.0.", licence linked) and
+  says exam board specifications are referred to by section number only and not copied. All pilot content is
   still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
   recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
