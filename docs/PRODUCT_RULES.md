@@ -90,6 +90,11 @@
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
+  - Within a topic, questions are served easiest first today, with no memory of items already
+    answered. A replacement (F29, `packages/core/src/topic-ranking.ts`) is written but not used
+    yet: the tier filter above first, a level band from topic mastery (below 40% levels 1–2,
+    40–70% levels 2–3, above 70% levels 3–5), unseen items first, and an item answered right in
+    the last 7 days only as a last resort. It waits for the owner's approval.
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)

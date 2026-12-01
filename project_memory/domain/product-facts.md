@@ -154,6 +154,11 @@ Tags: #product #rules #limits #defaults
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Within a topic, lessons and the 5-a-day serve questions easiest first (difficulty, then content
+  id) and do not skip items already answered; mastery picks topics, not level. A replacement rule
+  (tier filter, level band from mastery, unseen first, no right answer repeated within 7 days) is
+  written as `rankTopicItems` in `packages/core/src/topic-ranking.ts` (F29), using the tier rule
+  from `tier.ts`, and awaits owner approval before the API uses it.
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
   similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
