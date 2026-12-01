@@ -22,7 +22,7 @@ from math import prod
 
 from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
-from app.equivalence import parse, writes_modulus
+from app.equivalence import parse, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -125,7 +125,7 @@ def _parse_line(text: str, subject: str | None = None) -> Line:
 
 
 def _same_values(a: Expr, b: Expr) -> bool:
-    return simplify(a - b) == 0
+    return same_value(a, b)
 
 
 def _same_sets(a, b) -> bool:
