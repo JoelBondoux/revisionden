@@ -45,8 +45,10 @@ one recalled fact and gives a new value or expression. Take the shortest routine
 would use.
 
 - Not a step on its own: adding the parts of a ratio, a one-digit total such as 7 + 2, copying a
-  number from the question, squaring a one-digit number, or the square root of a square number
-  below 100.
+  number from the question, squaring a one-digit number, the square root of a square number
+  below 100, a times-table fact up to 10 × 10 or its division (4 × 5, 36 ÷ 9), or a power the DfE
+  content expects pupils to recognise ("recognise powers of 2, 3, 4, 5", N6) with a result up to
+  1000 (2⁵, 3⁴, 4³, 5³). Everything else counts (lead ruling 2026-12-01).
 - One step: finding a fraction of an amount ("2/5 of 600"), or converting one unit (cm to km).
 - Recalling a formula is not a step. Rearranging one makes the item a 3. "Rearranged" means using
   a formula with a different subject from the way it is stated: time or distance from
@@ -67,6 +69,22 @@ would use.
   multiplying ("2000 × 0.9 every year for 3 years" is 0.9³, then × 2000). A power on its own, with
   nothing to multiply ("(5/8)²"), is one step.
 - Where an item's tag follows this rule, it keeps it, even when another rater disagrees.
+
+### Named procedures: a closed list
+
+A named multi-stage procedure counts as two steps for each number it is applied to, so one
+application on its own is a 2; combining the results adds one step only when it is more than
+reading off (lead ruling 2026-12-01). Only these count:
+
+- prime factorisation (by repeated division or a factor tree);
+- the highest common factor or lowest common multiple, by listing or by factor trees;
+- long multiplication and long division (on an item that says "without a calculator" or that
+  must be worked by hand);
+- ordering numbers after converting them to one form (one application per list).
+
+"Prime factorise 360" is a 2; "the LCM of 18 and 30" by factor trees is two applications plus a
+combination, so a 3. Taking the higher or lower powers from factorisations already given is one
+step, not a named procedure.
 
 ### Recalled formulas: a closed list
 
