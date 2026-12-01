@@ -393,6 +393,8 @@ in view without scrolling. At 320 px or 200% text the page may scroll up and dow
     "Comeback!" in the feedback): `--color-primary-edge`, a deeper main colour in light mode and
     the light accent in dark. "+XP" also drops its look's shadow and outranks the look's own
     colour;
+  - **the header XP count** (J19) also sits on a solid `--color-surface` chip, because a look's
+    page art (Garden Grow dark's glow) stays put while the lesson scrolls and can land behind it;
   - **on an arena surface** (a card that paints `--arena-bg`, such as the Lesson complete stat
     cards, W18): `--arena-glow`;
   - never `--arena-gold` as text on the page (it is 1.4:1 on a light page).
