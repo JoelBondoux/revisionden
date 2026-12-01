@@ -291,7 +291,7 @@ Tags: #product #rules #limits #defaults
   map, because three did not keep Home on one 390 × 844 screen with long real topic names; the
   "Friends league · Soon" pill is gone. Pip is a round "Home" button at the top left of every student screen and lesson; in
   a lesson or test he asks "Leave this lesson?" first. He acts about every 8 s, naps 21:00 to 07:00,
-  stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). He wears one item for the current subject
+  stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). Since J19 the header XP count sits on a solid `--color-surface` chip, because a look's page art (Garden Grow dark's glow) stays put while the lesson scrolls and read 3.52:1 behind it. He wears one item for the current subject
   and holds its prop in front of his ring (Pip v3, J15b-2: bigger head leaning out of the ring,
   shoulders only, no arm; Maths a calculator, English Literature a book; soft flag washes for
   French, German and Spanish), plus one of three gently-leaning looks that rotates by day (never
@@ -540,6 +540,14 @@ Tags: #product #rules #limits #defaults
   measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
   formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
+- What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
+  lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
+  one-topic lesson serves the first N, and `selectNextItems` takes each topic's pool in that order,
+  so a pupil is served a topic's easiest items first); the starting test (per topic, the item
+  closest to difficulty 3, `pickStartingTest`); and mistakes (a similar question closest in
+  difficulty, and after a second miss a step down to a lower difficulty on the same topic). It does
+  not feed mastery or XP. The 2026-12-01 re-pitch (most items to 1 or 2) therefore changes what
+  pupils see first in a lesson, not their scores.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
@@ -549,6 +557,13 @@ Tags: #product #rules #limits #defaults
   the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
+  OCR reference pseudocode (2.2.1 (a) to (d)) and Little Man Computer (1.2.4 (c)) programs, from
+  `app/templates/alevel_cs_programs.py`. The program is in the item's `code` field;
+  every question states what it depends on (BRP branches when the accumulator is zero or more, a
+  parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
+  line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
+  until the app shows `code` as a code block (W29).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -593,6 +608,17 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+  the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
+  equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
+  complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
+  modulus_argument, exponential). Used by content validation only: live marking of a typed
+  complex answer and the blind-answer comparison are not wired up yet, so complex items stay
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
@@ -888,8 +914,15 @@ Tags: #product #rules #limits #defaults
   counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
   substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
   definition or convention; standard rules are declared as facts on the item. A review
-  with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
-  tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  with no counted problems passes at any stated confidence (recorded in the notes). The review
+  runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
+  only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
+  review"; both runs' notes and response ids are kept; no call pins temperature or seed. A
+  two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
+  `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
+  `--single-run` is exploration only and is never recorded. Single-run passes from before stay
+  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
   LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
@@ -1240,14 +1273,17 @@ Tags: #product #rules #limits #defaults
   style's own way (hatching, stripes, gloss, stars, dots, leaves, chase light) with a pulsing
   leading edge; off with reduced motion, paused while the tab is hidden
   (`apps/web/src/features/juice/styles/bars.css`).
-- Dev style tester (J12c, owner request 2026-11-26): on the dev environment only, Settings →
-  Effect style offers "Tester: try any style" (all seven styles, Light/Dark, Standard/Colour-blind)
-  marked "Dev only: doesn't unlock anything for real". Turned on by the API alone: `testerStyles`
-  in `GET /v1/student/rewards/effect-styles` only when `ENVIRONMENT=development` and
-  `STYLE_TESTER=true` (dev env in `apps/api/wrangler.toml`; never staging or production, config
-  tested). The tried style is saved on the device as `revisionden.effectStyleTester`, separate from
-  the real choice, ignored unless the server sends the list, and cleared by "Reset to my unlocked
-  style". It grants no reward and changes no unlock.
+- Dev style tester (J12c, owner request 2026-11-26): Settings → Effect style can offer "Tester:
+  try any style" (every style: Doodle Diary plus the nine the server sends, Light/Dark,
+  Standard/Colour-blind) marked "Dev only: doesn't unlock anything for real". Turned on by the API
+  alone: `testerStyles` in `GET /v1/student/rewards/effect-styles` only when
+  `ENVIRONMENT=development` and `STYLE_TESTER=true`. **Off on every deployed environment, dev
+  included** (J20, owner 2026-12-01: the family tests on dev now); it runs only locally, with
+  `STYLE_TESTER=true` in `apps/api/.dev.vars`. A config test checks `apps/api/wrangler.toml` never
+  sets it for dev, staging or production. The tried style is saved on the device as
+  `revisionden.effectStyleTester`, separate from the real choice, ignored unless the server sends
+  the list (so a device that tried a style on dev before J20 shows its earned style at once), and
+  cleared by "Reset to my unlocked style". It grants no reward and changes no unlock.
 
 ## Exam practice (planned)
 

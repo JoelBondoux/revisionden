@@ -113,6 +113,12 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `expanded`) compared with `answer.expression`. Optional `steps` (a model solution) are checked
   line by line.
 
+Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
+allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
+mode yet. Details: `services/maths/README.md`.
+
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
 answer is compared by the maths engine instead of word for word.
@@ -214,6 +220,10 @@ approval.
 Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
 draft. They cite OCR by location only and quote the DfE subject content for computer science
 (lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
+
+Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
+templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
+Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 
