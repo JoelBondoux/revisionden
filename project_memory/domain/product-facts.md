@@ -212,6 +212,10 @@ Tags: #product #rules #limits #defaults
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
   change, and the lesson says it was skipped.
+- A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
+  the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
+  helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
+  as a square root and one `±` in an equation as two solutions.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
