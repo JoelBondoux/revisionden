@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { itemReports, items } from '@revisionden/db';
+import { itemReports, items, reviewerRoles } from '@revisionden/db';
 import { syncContent, type ContentItem } from './learning/content-sync';
 import { quarantinedItemIds } from './routes/quarantine';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
@@ -29,7 +29,10 @@ const REPORTABLE = [
   'versioned-item',
   'double-tap-item',
   'cap-item-later',
+  'shared-item',
   ...Array.from({ length: 20 }, (_, i) => `cap-item-${i + 1}`),
+  ...Array.from({ length: 25 }, (_, i) => `burst-item-${i + 1}`),
+  ...Array.from({ length: 20 }, (_, i) => `fill-item-${i + 1}`),
 ];
 const content = (overrides: ContentItem[] = []) => ({
   topicTrees: [testTopicTree],
@@ -143,5 +146,37 @@ describe('a daily cap on reports that hide items for everyone (F34)', () => {
     const again = await t.signInStudent(spammer.studentId); // the old session has expired
     const later = await report(again, 'cap-item-later');
     expect(await later.json()).toMatchObject({ quarantined: true });
+  });
+});
+
+describe('the daily cap holds under load and only counts reports that hid for everyone (F34)', () => {
+  it('a burst of reports at once from one family hides at most 20 items for everyone', async () => {
+    const kid = await t.familyStudent('burst_kid', [TEST_SUBJECT]);
+    const ids = Array.from({ length: 25 }, (_, i) => `burst-item-${i + 1}`);
+    await Promise.all(ids.map((id) => report(kid.headers, id)));
+    const hidden = await quarantinedItemIds(t.db);
+    expect(ids.filter((id) => hidden.has(id))).toHaveLength(20);
+  });
+
+  it("a family-only report does not keep an item hidden for everyone after another family's report is cleared", async () => {
+    const capped = await t.familyStudent('capped_kid', [TEST_SUBJECT]);
+    for (let i = 1; i <= 20; i++) await report(capped.headers, `fill-item-${i}`);
+    const familyOnly = await report(capped.headers, 'shared-item');
+    expect(await familyOnly.json()).toMatchObject({ quarantined: false });
+    const other = await t.familyStudent('other_kid', [TEST_SUBJECT]);
+    const global = (await (await report(other.headers, 'shared-item')).json()) as {
+      reportId: string;
+      quarantined: boolean;
+    };
+    expect(global.quarantined).toBe(true);
+
+    const reviewer = await t.signInParent();
+    await t.db.insert(reviewerRoles).values({ authUserId: reviewer.userId, role: 'content-lead' });
+    const decided = await t.app.request(
+      `/v1/review/reports/${global.reportId}/decision`,
+      jsonRequest('POST', { decision: 'no_error' }, reviewer.headers),
+    );
+    expect(decided.status).toBe(200);
+    expect((await quarantinedItemIds(t.db)).has('shared-item')).toBe(false);
   });
 });

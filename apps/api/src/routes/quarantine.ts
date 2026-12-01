@@ -1,11 +1,12 @@
 import { Hono } from 'hono';
-import { and, count, eq, gt, ne, sql } from 'drizzle-orm';
+import { and, eq, ne, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   itemReports,
   items,
   quarantinedItems,
   REPORT_REASONS,
+  reportAllowances,
   type Database,
 } from '@revisionden/db';
 import type { AppEnv } from '../context';
@@ -80,6 +81,8 @@ export async function releaseIfNoOpenReports(db: Database, itemId: string, excep
       and(
         eq(itemReports.itemId, itemId),
         eq(itemReports.status, 'open'),
+        // F34: a family-only report (over that family's daily cap) never keeps it hidden for all.
+        eq(itemReports.hidesGlobally, true),
         ne(itemReports.id, exceptReportId),
       ),
     );
@@ -117,7 +120,6 @@ const isUuid = (id: string) => z.string().uuid().safeParse(id).success;
 
 /** F34: reports a family may make in a day that hide an item for every family. */
 export const DAILY_HIDING_REPORTS = 20;
-const DAY_MS = 86_400_000;
 
 /** POST /items/:itemId/reports for a student (under /v1/student) or a parent (under /v1). */
 export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clock: Clock) {
@@ -148,13 +150,19 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
       return c.json({ reportId: earlier.id, quarantined: await isQuarantined(db, itemId) }, 200);
     }
     // F34: over the daily cap the report is kept for triage but hides the item only for this
-    // family (the tier filter's pickableFor leaves out items the family has reported).
-    const since = new Date(clock.now().getTime() - DAY_MS);
-    const [recent] = await db
-      .select({ n: count() })
-      .from(itemReports)
-      .where(and(eq(itemReports.familyId, familyId), gt(itemReports.createdAt, since)));
-    const hides = (recent?.n ?? 0) < DAILY_HIDING_REPORTS;
+    // family (the tier filter's pickableFor leaves out items the family has reported). The
+    // allowance is claimed with one atomic upsert, so a burst of reports can't pass the cap.
+    const day = clock.now().toISOString().slice(0, 10);
+    const claimed = await db
+      .insert(reportAllowances)
+      .values({ familyId, day, used: 1 })
+      .onConflictDoUpdate({
+        target: [reportAllowances.familyId, reportAllowances.day],
+        set: { used: sql`${reportAllowances.used} + 1` },
+        setWhere: sql`${reportAllowances.used} < ${DAILY_HIDING_REPORTS}`,
+      })
+      .returning({ used: reportAllowances.used });
+    const hides = claimed.length > 0;
     // Hide first: even if recording the report fails, no student sees the item meanwhile.
     if (hides) await quarantine(db, itemId, itemVersion, 'report');
     const [report] = await db
@@ -165,6 +173,7 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
         reason: input.reason,
         reportedBy,
         familyId,
+        hidesGlobally: hides,
         createdAt: clock.now(),
       })
       .onConflictDoNothing()

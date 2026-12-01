@@ -1,5 +1,5 @@
 {
-  "id": "0e54b42f-ee06-44af-9a97-5ad37ce38bb3",
+  "id": "ae5442a6-420c-40a9-bf57-6264d3bbfeb5",
   "prevId": "56fc0485-e7d6-458f-ab8c-350e0fe89f1d",
   "version": "7",
   "dialect": "postgresql",
@@ -3714,6 +3714,13 @@
           "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
+        },
+        "hides_globally": {
+          "name": "hides_globally",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
         }
       },
       "indexes": {
@@ -3761,27 +3768,6 @@
             }
           ],
           "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "item_reports_family_created_idx": {
-          "name": "item_reports_family_created_idx",
-          "columns": [
-            {
-              "expression": "family_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -5516,6 +5502,53 @@
           "value": "\"reminder_settings\".\"streak_reminder_time\" ~ '^([01][0-9]|2[0-3]):[0-5][0-9]$'"
         }
       },
+      "isRLSEnabled": false
+    },
+    "public.report_allowances": {
+      "name": "report_allowances",
+      "schema": "",
+      "columns": {
+        "family_id": {
+          "name": "family_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "used": {
+          "name": "used",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "report_allowances_family_id_families_id_fk": {
+          "name": "report_allowances_family_id_families_id_fk",
+          "tableFrom": "report_allowances",
+          "tableTo": "families",
+          "columnsFrom": ["family_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "report_allowances_family_id_day_pk": {
+          "name": "report_allowances_family_id_day_pk",
+          "columns": ["family_id", "day"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.review_batch_items": {
