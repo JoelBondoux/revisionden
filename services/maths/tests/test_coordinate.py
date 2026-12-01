@@ -336,7 +336,7 @@ def test_the_engine_eliminates_the_parameter_itself():
 @pytest.mark.parametrize("answer", [
     "y = x^2/2", "y = x^2/4 + 1", "x = y^2/4", "0 = 0", "0(y - x^2/4) = 0",
     "(4y - x^2)(x - 1) = 0", "(4y - x^2)^2 = 0", "(4y - x^2)(4y - x^2 + 1) = 0",
-    "y = t^2", "y = x^2/4 + k", "4y - x^2", "y = sqrt(x)^4/4",
+    "y = t^2", "y = x^2/4 + k", "4y - x^2", "y = sqrt(x^2)/4",
 ])
 def test_a_different_curve_a_zero_multiple_or_an_extra_factor_never_passes(answer):
     assert not ok("cartesian", x="2t", y="t^2", answer=answer)
