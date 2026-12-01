@@ -56,7 +56,30 @@ would use.
 - Converting two units in one item (metres and seconds) makes it a 3.
 - One step on its own is a 1; one step that needs a recalled formula (pressure = force ÷ area) or
   one unit conversion is a 2. Pure recall with no working is a 1.
+- Applying the same multiplier n times counts as at least two steps: forming the power, then
+  multiplying ("2000 × 0.9 every year for 3 years" is 0.9³, then × 2000). A power on its own, with
+  nothing to multiply ("(5/8)²"), is one step.
 - Where an item's tag follows this rule, it keeps it, even when another rater disagrees.
+
+### Recalled formulas: a closed list
+
+A "recalled formula" is an equation between named measures that the student must remember and the
+question does not give. Only these count (lead ruling 2026-12-01); if a formula is not on this
+list, it is not a formula for pitching, and a rater never has to judge "is this a formula?":
+
+- compound measures: speed = distance ÷ time, density = mass ÷ volume, pressure = force ÷ area;
+- area, volume and perimeter formulas (rectangle, triangle, parallelogram, trapezium, circle,
+  prism, cylinder, cone, sphere, pyramid);
+- Pythagoras' theorem and the trigonometric ratios (sin, cos, tan);
+- gradient = change in y ÷ change in x;
+- compound interest (and repeated percentage change), amount = original × multiplier^n;
+- the quadratic formula.
+
+A strand re-pitch that finds another formula adds it here in the same pull request. Basic facts of
+a topic are not formulas: probabilities sum to 1, expected frequency = probability × trials,
+relative frequency, counting outcomes (6 × 6), multiplying probabilities of independent events,
+angle facts, and what a ratio or percentage means. One step that uses one of these is a 1: "P(late)
+= 0.12, so P(not late) = 0.88" is a 1; "120 N on 0.4 m², find the pressure" is a 2.
 
 Levels 4 and 5 are not about the count: an item is a 4 when the student has to choose the method
 or connect two ideas, whatever the number of steps.
@@ -73,6 +96,8 @@ current tag: the strand-by-strand re-pitch brings tags into line.
 | 1     | `r4-0112`  | Total parts in 3 : 4 : 1. One sum with small numbers: 8.                                                      | no more than one step                 |
 | 1     | `r4-0109`  | 6 : 15 in the form n : 1. One division: 6 ÷ 15 = 0.4.                                                         | exactly one step                      |
 | 2     | `r11-0106` | Pressure from 120 N on 0.4 m². Recalls P = F ÷ A; 120 ÷ 0.4 = 300.                                            | one step with a recalled formula      |
+| 1     | `p4-0111`  | P(bus late) = 0.12; P(not late). 1 − 0.12 = 0.88 (a basic fact, not a formula).                               | exactly one step                      |
+| 2     | `r16-0108` | 2000 × 0.9 every year; value after 3 years. 0.9³ = 0.729; × 2000 = 1458.                                      | same multiplier n times: two steps    |
 | 2     | `r5-0103`  | Sugar in 270 g split 7 : 2. 270 ÷ 9 = 30; 30 × 2 = 60.                                                        | two steps                             |
 | 2     | `r16-0112` | £1000 loses 50% a year; value after 2 years. 1000 ÷ 2 = 500; 500 ÷ 2 = 250.                                   | two steps                             |
 | 2     | `r5-0106`  | Water in 600 ml when 2/5 is juice. 2/5 of 600 = 240; 600 − 240 = 360.                                         | two steps                             |
