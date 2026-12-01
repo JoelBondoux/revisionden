@@ -15,6 +15,9 @@ describe('a flashcard with a program', () => {
       '    demo = demo * 2',
     );
     expect(screen.getByTestId('flip-card')).not.toContainElement(program);
+    // Codex on #517: Explain sits on the card's corner, positioned against the card's wrap, so the
+    // program must sit outside that wrap or the button would cover its last lines.
+    expect(screen.getByTestId('flip-card-wrap')).not.toContainElement(program);
     await userEvent.click(screen.getByTestId('flip-card'));
     expect(screen.getByRole('region', { name: 'Program (OCR pseudocode), 4 lines' })).toBeVisible();
   });

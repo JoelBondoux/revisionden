@@ -146,10 +146,6 @@ function FlipCard({
           </div>
         </div>
       </div>
-      {/* W29: a program-tracing card's program sits under the card, not on it: a scrollable block
-          inside the turnable card would catch its taps. It stays after the turn (the answer is
-          about it). */}
-      <ShownProgram of={card} />
       {flipped && revealed && card.explain && onExplain && (
         <Button variant="secondary" className="flip-card__explain" onClick={onExplain}>
           Explain
@@ -388,6 +384,11 @@ function ReviewSession({
         onChoose={choose}
         onExplain={explaining ? undefined : () => setExplaining(true)}
       />
+      {/* W29: a program-tracing card's program sits under the card, outside it and its wrap: a
+          scrollable block on the card would catch its taps, and inside the wrap the Explain
+          button (placed on the wrap's corner) would cover it (Codex on #517). It stays after
+          the turn, as the answer is about it. */}
+      <ShownProgram of={card} />
       <ReadAloudButton
         text={cardSpeechText(card, flipped, choiceOrder)}
         label="Read the card aloud"
