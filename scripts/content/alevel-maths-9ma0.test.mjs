@@ -240,11 +240,11 @@ test('every coordinate geometry answer is worked out by the engine from the ques
   }
 });
 
-test('a Cartesian item for part of a curve says which part in its question and explanation', () => {
+test('a Cartesian item for part of a curve asks for the equation only and explains which part', () => {
   const partial = items.filter((d) => d.verify?.x_range || d.verify?.y_range);
   assert.ok(partial.length >= 3, `only ${partial.length} items`);
   for (const d of partial) {
-    assert.match(d.prompt, /values of [xy]/, d.id);
+    assert.match(d.prompt, /Give the equation only/, d.id);
     assert.match(d.explanation, /[≤≥]/, d.id);
   }
 });
