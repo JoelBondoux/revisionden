@@ -257,6 +257,11 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
         from app.matrices import check_matrix_working
 
         return WorkingResult(*check_matrix_working(lines, expected))
+    if (expected or {}).get("domain") == "roots":
+        # Opt-in (S7): roots(p, x, expression) and transformed(p, x, m x + c, w).
+        from app.polynomial_roots import check_roots_working
+
+        return WorkingResult(*check_roots_working(lines, expected))
     if (expected or {}).get("form") in ("cartesian", "modulus_argument", "exponential"):
         raise ValueError("a complex form needs domain: complex")
     if not lines:

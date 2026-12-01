@@ -17,6 +17,8 @@ Each check has an ``id`` and a ``kind``:
   ``complex_solve``. Only these read ``i`` as the imaginary unit.
 - Matrices (``app/matrices.py``, opt-in): ``matrix_value``, and ``matrix_choice`` for multiple
   choice (``app/matrix_choice.py``). Only these read square brackets.
+- Roots of polynomials (``app/polynomial_roots.py``, opt-in): ``roots_value`` and
+  ``roots_expression``. Only these read ``roots(p, x, expression)`` and ``transformed(...)``.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -32,7 +34,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import complex_numbers, facts, matrices, matrix_choice
+from app import complex_numbers, facts, matrices, matrix_choice, polynomial_roots
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -123,6 +125,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **complex_numbers.KINDS,
     **matrices.KINDS,
     **matrix_choice.KINDS,
+    **polynomial_roots.KINDS,
 }
 
 
