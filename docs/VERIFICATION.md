@@ -88,7 +88,7 @@ never a board's formula sheet or specification), `engine` (a maths engine proof)
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
 (a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). The
 validator (`pnpm content:validate`) refuses a result marked verified without a passing check for
-its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`), an item that relies
+its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
