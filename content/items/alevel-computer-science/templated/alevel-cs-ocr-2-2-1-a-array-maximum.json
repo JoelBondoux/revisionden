@@ -9,9 +9,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[5]\nnums[0] = 3\nnums[1] = 30\nnums[2] = 10\nnums[3] = 5\nnums[4] = 1\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["30"]
-    },
+    "answer": { "accepted": ["30"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 30, 30, 30, 30, so the program prints 30.",
@@ -55,11 +53,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -87,6 +81,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:33Z",
+          "notes": "model answered \"30\"; expected \"30\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:34Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -101,9 +111,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[5]\nnums[0] = 31\nnums[1] = 30\nnums[2] = 38\nnums[3] = 20\nnums[4] = 35\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["38"]
-    },
+    "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 31, 38, 38, 38, so the program prints 38.",
@@ -147,11 +155,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -179,6 +183,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:36Z",
+          "notes": "model answered \"38\"; expected \"38\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:37Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -193,9 +213,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[5]\nnums[0] = 16\nnums[1] = 38\nnums[2] = 1\nnums[3] = 15\nnums[4] = 18\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["38"]
-    },
+    "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 38, 38, 38, 38, so the program prints 38.",
@@ -239,11 +257,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -271,6 +285,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:40Z",
+          "notes": "model answered \"38\"; expected \"38\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:41Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -285,9 +315,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[4]\nnums[0] = 25\nnums[1] = 18\nnums[2] = 32\nnums[3] = 29\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["32"]
-    },
+    "answer": { "accepted": ["32"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 25, 32, 32, so the program prints 32.",
@@ -331,11 +359,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -363,6 +387,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:43Z",
+          "notes": "model answered \"32\"; expected \"32\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:44Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -377,9 +417,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[5]\nnums[0] = 21\nnums[1] = 1\nnums[2] = 36\nnums[3] = 14\nnums[4] = 17\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["36"]
-    },
+    "answer": { "accepted": ["36"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 21, 36, 36, 36, so the program prints 36.",
@@ -423,11 +461,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -455,6 +489,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:46Z",
+          "notes": "model answered \"36\"; expected \"36\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:47Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -469,9 +519,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[5]\nnums[0] = 10\nnums[1] = 31\nnums[2] = 19\nnums[3] = 33\nnums[4] = 20\nbiggest = nums[0]\nfor i = 1 to 4\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["33"]
-    },
+    "answer": { "accepted": ["33"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 31, 31, 33, 33, so the program prints 33.",
@@ -515,11 +563,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -547,6 +591,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:49Z",
+          "notes": "model answered \"33\"; expected \"33\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:50Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }
@@ -561,9 +621,7 @@
     "prompt": "Array positions are numbered from 0. What does this program print?",
     "code": "array nums[4]\nnums[0] = 27\nnums[1] = 27\nnums[2] = 38\nnums[3] = 17\nbiggest = nums[0]\nfor i = 1 to 3\n    if nums[i] > biggest then\n        biggest = nums[i]\n    endif\nnext i\nprint(biggest)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["38"]
-    },
+    "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
     "explanation": "After each pass, biggest is 27, 38, 38, so the program prints 38.",
@@ -607,11 +665,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-array-maximum",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -639,6 +693,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:52Z",
+          "notes": "model answered \"38\"; expected \"38\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:56Z",
+          "notes": "factual_error (explanation): The explanation says, \"After each pass, biggest is 27, 38, 38\". With the loop `for i = 1 to 3`, there are three passes corresponding to `i = 1, 2, 3`. Starting from `biggest = 27`, after pass 1 (`i = 1`) biggest is 27, after pass 2 (`i = 2`) biggest is 38, and after pass 3 (`i = 3`) biggest remains 38. So these are the values after passes 1 to 3, but the wording \"After each pass\" can be read as including all passes from the start of the algorithm; more precisely, the explanation omits the initial value before any pass. As written, it is inaccurate about the sequence of states across the whole program trace.; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.); confidence medium"
         }
       ]
     }

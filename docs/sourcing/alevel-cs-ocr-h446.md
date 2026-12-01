@@ -252,8 +252,12 @@ committed (public repository); the quote checker caches it outside the repo.
   if ... elseif behave, MOD and DIV, array numbering, recursion, parameter scope, byRef and byVal,
   what a function returns, and what each Little Man Computer instruction does (BRP: zero or more,
   stated in every question that uses it). All 105 need individual approval.
-- The program is in each item's `code` field (lead ruling, 2026-12-01). Model checks: not run yet
-  (the strand waits for the app's code block, W29, and for the blind answer to show the program).
+- The program is in each item's `code` field (lead ruling, 2026-12-01). Model checks, 2026-12-01,
+  with the structured reviewer (#532): 98 of 105 pass both. Blind answer 101 of 105: the 4 misses
+  (one do ... until boundary, three recursion base cases) were traced again by hand and the engine's
+  answer stands. Review 102 of 105: 3 wording points on the explanation (two while loop counts,
+  one array maximum); the answers are not disputed. All 7 stay draft and are listed for individual
+  review.
 
 ## Still open
 

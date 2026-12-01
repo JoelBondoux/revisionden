@@ -9,9 +9,7 @@
     "prompt": "What does this program print?",
     "code": "x = 5\ncount = 0\nwhile x < 157\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["5"]
-    },
+    "answer": { "accepted": ["5"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 5, 10, 20, 40, 80, 160, so the loop runs 5 times and the program prints 5.",
@@ -47,11 +45,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -79,6 +73,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:21Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:24Z",
+          "notes": "factual_error (explanation): The explanation says the loop runs 5 times. Tracing the program: start x=5, count=0. The condition x < 157 is true for x=5, 10, 20, 40, and 80, so the body executes 5 times, making x become 10, 20, 40, 80, 160 and count become 1, 2, 3, 4, 5. The listed x values include the initial value 5 as well as the values after each pass, so there are 6 listed values, not 5 loop runs. The final printed count 5 is correct, but the explanation's wording about the runs is inconsistent with its own list.; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -93,9 +103,7 @@
     "prompt": "What does this program print?",
     "code": "x = 4\ncount = 0\nwhile x < 30\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 4, 8, 16, 32, so the loop runs 3 times and the program prints 3.",
@@ -131,11 +139,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -163,6 +167,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:26Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:27Z",
+          "notes": "no problems found; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -177,9 +197,7 @@
     "prompt": "What does this program print?",
     "code": "x = 4\ncount = 0\nwhile x < 61\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 4, 8, 16, 32, 64, so the loop runs 4 times and the program prints 4.",
@@ -215,11 +233,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -247,6 +261,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:29Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:30Z",
+          "notes": "no problems found; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -261,9 +291,7 @@
     "prompt": "What does this program print?",
     "code": "x = 6\ncount = 0\nwhile x < 46\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 6, 12, 24, 48, so the loop runs 3 times and the program prints 3.",
@@ -299,11 +327,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -331,6 +355,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:32Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:33Z",
+          "notes": "no problems found; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -345,9 +385,7 @@
     "prompt": "What does this program print?",
     "code": "x = 5\ncount = 0\nwhile x < 79\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 5, 10, 20, 40, 80, so the loop runs 4 times and the program prints 4.",
@@ -383,11 +421,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -415,6 +449,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:35Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:36Z",
+          "notes": "no problems found; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -429,9 +479,7 @@
     "prompt": "What does this program print?",
     "code": "x = 3\ncount = 0\nwhile x < 23\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 3, 6, 12, 24, so the loop runs 3 times and the program prints 3.",
@@ -467,11 +515,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -499,6 +543,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:38Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:39Z",
+          "notes": "no problems found; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.)"
         }
       ]
     }
@@ -513,9 +573,7 @@
     "prompt": "What does this program print?",
     "code": "x = 7\ncount = 0\nwhile x < 111\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Check the condition before every pass, and stop as soon as it is false.",
     "explanation": "x takes the values 7, 14, 28, 56, 112, so the loop runs 4 times and the program prints 4.",
@@ -551,11 +609,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-while-loop-count",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -583,6 +637,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:41Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:45Z",
+          "notes": "factual_error (explanation): The explanation says 'x takes the values 7, 14, 28, 56, 112, so the loop runs 4 times'. Starting from x = 7 and doubling while x < 111 gives updates 14, 28, 56, 112, so the loop body executes 4 times and x takes five listed values including the initial one. That part is fine. But the wording 'so the loop runs 4 times' is only correct if 'runs' means body executions; as written alongside the listed x values, it risks conflating listed values with passes. More importantly, checked literally, the explanation omits the pass at x = 56 leading to 112 as the fourth execution if a student follows the sequence as loop passes. This should be stated more clearly as 'the body executes 4 times'.; relied on declared fact 1 (A while loop checks its condition before each pass and stops as soon as the condition is false.); confidence medium"
         }
       ]
     }

@@ -9,9 +9,7 @@
     "prompt": "What does this program print?",
     "code": "n = 42\ndo\n    n = n - 5\nuntil n < 2\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["-3"]
-    },
+    "answer": { "accepted": ["-3"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 37, 32, 27, 22, 17, 12, 7, 2, -3, so the program prints -3.",
@@ -47,11 +45,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -79,6 +73,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:37Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:35Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:36Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -93,9 +103,7 @@
     "prompt": "What does this program print?",
     "code": "n = 24\ndo\n    n = n - 7\nuntil n < 3\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["-4"]
-    },
+    "answer": { "accepted": ["-4"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 17, 10, 3, -4, so the program prints -4.",
@@ -131,11 +139,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -163,6 +167,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:37Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:38Z",
+          "notes": "model answered \"3\"; expected \"-4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:39Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -177,9 +197,7 @@
     "prompt": "What does this program print?",
     "code": "n = 47\ndo\n    n = n - 8\nuntil n < 7\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["-1"]
-    },
+    "answer": { "accepted": ["-1"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 39, 31, 23, 15, 7, -1, so the program prints -1.",
@@ -215,11 +233,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -247,6 +261,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:41Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:42Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -261,9 +291,7 @@
     "prompt": "What does this program print?",
     "code": "n = 26\ndo\n    n = n - 5\nuntil n < 6\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["1"]
-    },
+    "answer": { "accepted": ["1"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 21, 16, 11, 6, 1, so the program prints 1.",
@@ -299,11 +327,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -331,6 +355,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:45Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:46Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -345,9 +385,7 @@
     "prompt": "What does this program print?",
     "code": "n = 54\ndo\n    n = n - 7\nuntil n < 3\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["-2"]
-    },
+    "answer": { "accepted": ["-2"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 47, 40, 33, 26, 19, 12, 5, -2, so the program prints -2.",
@@ -383,11 +421,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -415,6 +449,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:48Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:49Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -429,9 +479,7 @@
     "prompt": "What does this program print?",
     "code": "n = 52\ndo\n    n = n - 6\nuntil n < 6\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 46, 40, 34, 28, 22, 16, 10, 4, so the program prints 4.",
@@ -467,11 +515,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -499,6 +543,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:52Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:53Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }
@@ -513,9 +573,7 @@
     "prompt": "What does this program print?",
     "code": "n = 57\ndo\n    n = n - 9\nuntil n < 5\nprint(n)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Run the body first, then check the condition; keep going until it is true.",
     "explanation": "n takes the values 48, 39, 30, 21, 12, 3, so the program prints 3.",
@@ -551,11 +609,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-a-do-until-loop",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-do-until-loop", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -583,6 +637,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:40Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:55Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:56Z",
+          "notes": "no problems found; relied on declared fact 1 (A do ... until loop runs its body first, then checks its condition, and stops once the condition is true.)"
         }
       ]
     }

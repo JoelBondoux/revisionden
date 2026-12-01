@@ -9,9 +9,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 3\nprocedure bump(count)\n    count = count + 10\n    print(count)\nendprocedure\nbump(4)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["14, 3"]
-    },
+    "answer": { "accepted": ["14, 3"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 4 + 10 = 14; the global count stays 3, so the program prints 14, then 3.",
@@ -47,11 +45,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -79,6 +73,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:59Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:49Z",
+          "notes": "model answered \"14, 3\"; expected \"14, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:56Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -93,9 +103,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 3\nprocedure bump(count)\n    count = count + 9\n    print(count)\nendprocedure\nbump(6)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["15, 3"]
-    },
+    "answer": { "accepted": ["15, 3"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 6 + 9 = 15; the global count stays 3, so the program prints 15, then 3.",
@@ -131,11 +139,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -163,6 +167,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:59Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:58Z",
+          "notes": "model answered \"15, 3\"; expected \"15, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:59Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -177,9 +197,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 9\nprocedure bump(count)\n    count = count + 7\n    print(count)\nendprocedure\nbump(6)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["13, 9"]
-    },
+    "answer": { "accepted": ["13, 9"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 6 + 7 = 13; the global count stays 9, so the program prints 13, then 9.",
@@ -215,11 +233,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -247,6 +261,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:00Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:01Z",
+          "notes": "model answered \"13, 9\"; expected \"13, 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:01Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -261,9 +291,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 3\nprocedure bump(count)\n    count = count + 4\n    print(count)\nendprocedure\nbump(1)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["5, 3"]
-    },
+    "answer": { "accepted": ["5, 3"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 1 + 4 = 5; the global count stays 3, so the program prints 5, then 3.",
@@ -299,11 +327,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -331,6 +355,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:00Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:04Z",
+          "notes": "model answered \"5, 3\"; expected \"5, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:05Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -345,9 +385,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 3\nprocedure bump(count)\n    count = count + 6\n    print(count)\nendprocedure\nbump(1)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["7, 3"]
-    },
+    "answer": { "accepted": ["7, 3"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 1 + 6 = 7; the global count stays 3, so the program prints 7, then 3.",
@@ -383,11 +421,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -415,6 +449,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:00Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:06Z",
+          "notes": "model answered \"7, 3\"; expected \"7, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:07Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -429,9 +479,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 6\nprocedure bump(count)\n    count = count + 8\n    print(count)\nendprocedure\nbump(8)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["16, 6"]
-    },
+    "answer": { "accepted": ["16, 6"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 8 + 8 = 16; the global count stays 6, so the program prints 16, then 6.",
@@ -467,11 +515,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -499,6 +543,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:01Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:10Z",
+          "notes": "model answered \"16, 6\"; expected \"16, 6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:11Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }
@@ -513,9 +573,7 @@
     "prompt": "In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.",
     "code": "global count = 6\nprocedure bump(count)\n    count = count + 8\n    print(count)\nendprocedure\nbump(4)\nprint(count)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["12, 6"]
-    },
+    "answer": { "accepted": ["12, 6"] },
     "marks": 1,
     "hint": "Inside bump, count is the parameter, not the global variable.",
     "explanation": "Inside bump the parameter count is 4 + 8 = 12; the global count stays 6, so the program prints 12, then 6.",
@@ -551,11 +609,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-c-local-and-global",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-c-local-and-global", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -583,6 +637,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:01Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:12Z",
+          "notes": "model answered \"12, 6\"; expected \"12, 6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:30:13Z",
+          "notes": "no problems found; relied on declared fact 1 (A parameter is local to its subroutine: changing it does not change a global variable with the same name.)"
         }
       ]
     }

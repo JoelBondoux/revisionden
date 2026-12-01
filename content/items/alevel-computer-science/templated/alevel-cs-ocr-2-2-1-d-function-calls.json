@@ -9,9 +9,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(9, 8) + area(7, 9))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["135"]
-    },
+    "answer": { "accepted": ["135"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(9, 8) returns 72 and area(7, 9) returns 63, so the program prints 135.",
@@ -47,11 +45,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -79,6 +73,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:05Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:41Z",
+          "notes": "model answered \"135\"; expected \"135\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:42Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -93,9 +103,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(9, 8) + area(3, 7))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["93"]
-    },
+    "answer": { "accepted": ["93"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(9, 8) returns 72 and area(3, 7) returns 21, so the program prints 93.",
@@ -131,11 +139,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -163,6 +167,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:05Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:43Z",
+          "notes": "model answered \"93\"; expected \"93\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:44Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -177,9 +197,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(4, 7) + area(3, 6))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["46"]
-    },
+    "answer": { "accepted": ["46"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(4, 7) returns 28 and area(3, 6) returns 18, so the program prints 46.",
@@ -215,11 +233,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -247,6 +261,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:05Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:45Z",
+          "notes": "model answered \"46\"; expected \"46\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:46Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -261,9 +291,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(2, 6) + area(7, 5))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["47"]
-    },
+    "answer": { "accepted": ["47"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(2, 6) returns 12 and area(7, 5) returns 35, so the program prints 47.",
@@ -299,11 +327,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -331,6 +355,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:48Z",
+          "notes": "model answered \"47\"; expected \"47\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:49Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -345,9 +385,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(3, 9) + area(7, 6))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["69"]
-    },
+    "answer": { "accepted": ["69"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(3, 9) returns 27 and area(7, 6) returns 42, so the program prints 69.",
@@ -383,11 +421,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -415,6 +449,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:51Z",
+          "notes": "model answered \"69\"; expected \"69\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:52Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -429,9 +479,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(9, 2) + area(3, 6))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["36"]
-    },
+    "answer": { "accepted": ["36"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(9, 2) returns 18 and area(3, 6) returns 18, so the program prints 36.",
@@ -467,11 +515,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -499,6 +543,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:07Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:54Z",
+          "notes": "model answered \"36\"; expected \"36\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:55Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }
@@ -513,9 +573,7 @@
     "prompt": "What does this program print?",
     "code": "function area(w, h)\n    return w * h\nendfunction\nprint(area(3, 2) + area(4, 9))",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["42"]
-    },
+    "answer": { "accepted": ["42"] },
     "marks": 1,
     "hint": "Work out each call of area separately, then add the two results.",
     "explanation": "area(3, 2) returns 6 and area(4, 9) returns 36, so the program prints 42.",
@@ -551,11 +609,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-d-function-calls",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-d-function-calls", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -583,6 +637,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:45:07Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:57Z",
+          "notes": "model answered \"42\"; expected \"42\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:58Z",
+          "notes": "no problems found; relied on declared fact 1 (A function returns a value to the place where it was called.)"
         }
       ]
     }

@@ -9,9 +9,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 4)\n    endif\nendprocedure\ncountdown(20)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["20, 16, 12, 8, 4"]
-    },
+    "answer": { "accepted": ["20, 16, 12, 8, 4"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 20, 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.",
@@ -47,11 +45,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -79,6 +73,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:15Z",
+          "notes": "model answered \"20, 16, 12, 8, 4\"; expected \"20, 16, 12, 8, 4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:16Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -93,9 +103,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 4)\n    endif\nendprocedure\ncountdown(17)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["17, 13, 9, 5, 1"]
-    },
+    "answer": { "accepted": ["17, 13, 9, 5, 1"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 17, 13, 9, 5, 1; the next call has n = -3, which is not more than 0, so it stops.",
@@ -131,11 +139,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -163,6 +167,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:18Z",
+          "notes": "model answered \"17, 13, 9, 5, 1\"; expected \"17, 13, 9, 5, 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:19Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -177,9 +197,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 3)\n    endif\nendprocedure\ncountdown(15)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["15, 12, 9, 6, 3"]
-    },
+    "answer": { "accepted": ["15, 12, 9, 6, 3"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 15, 12, 9, 6, 3; the next call has n = 0, which is not more than 0, so it stops.",
@@ -215,11 +233,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -247,6 +261,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:21Z",
+          "notes": "model answered \"15, 12, 9, 6, 3\"; expected \"15, 12, 9, 6, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:22Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -261,9 +291,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 4)\n    endif\nendprocedure\ncountdown(15)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["15, 11, 7, 3"]
-    },
+    "answer": { "accepted": ["15, 11, 7, 3"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 15, 11, 7, 3; the next call has n = -1, which is not more than 0, so it stops.",
@@ -299,11 +327,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -331,6 +355,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:24Z",
+          "notes": "model answered \"15, 11, 7, 3\"; expected \"15, 11, 7, 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:25Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -345,9 +385,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 4)\n    endif\nendprocedure\ncountdown(18)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["18, 14, 10, 6, 2"]
-    },
+    "answer": { "accepted": ["18, 14, 10, 6, 2"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 18, 14, 10, 6, 2; the next call has n = -2, which is not more than 0, so it stops.",
@@ -383,11 +421,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 8
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 8 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -415,6 +449,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:27Z",
+          "notes": "model answered \"18, 14, 10, 6, 2\"; expected \"18, 14, 10, 6, 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:28Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -429,9 +479,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 3)\n    endif\nendprocedure\ncountdown(11)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["11, 8, 5, 2"]
-    },
+    "answer": { "accepted": ["11, 8, 5, 2"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 11, 8, 5, 2; the next call has n = -1, which is not more than 0, so it stops.",
@@ -467,11 +515,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 10
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 10 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -499,6 +543,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:55Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:30Z",
+          "notes": "model answered \"11, 8, 5, 2\"; expected \"11, 8, 5, 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:31Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
@@ -513,9 +573,7 @@
     "prompt": "What does this program print? Give the numbers in order, separated by commas.",
     "code": "procedure countdown(n)\n    if n > 0 then\n        print(n)\n        countdown(n - 4)\n    endif\nendprocedure\ncountdown(16)",
     "code_language": "pseudocode",
-    "answer": {
-      "accepted": ["16, 12, 8, 4"]
-    },
+    "answer": { "accepted": ["16, 12, 8, 4"] },
     "marks": 1,
     "hint": "Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.",
     "explanation": "The calls print 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.",
@@ -551,11 +609,7 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown",
-      "version": 1,
-      "seed": 11
-    },
+    "template": { "id": "alevel-cs-ocr-2-2-1-b-recursive-countdown", "version": 1, "seed": 11 },
     "verification": {
       "status": "draft",
       "version": 2,
@@ -583,6 +637,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:44:55Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:33Z",
+          "notes": "model answered \"16, 12, 8, 4\"; expected \"16, 12, 8, 4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:29:34Z",
+          "notes": "no problems found; relied on declared fact 1 (A recursive subroutine calls itself on a smaller case until it reaches a base case, which does not call itself.)"
         }
       ]
     }
