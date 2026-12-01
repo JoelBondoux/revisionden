@@ -46,6 +46,7 @@ const COMPUTED_METHODS = new Set([
   'tangent',
   'implicit_derivative',
   'parametric_derivative',
+  'differential_equation',
 ]);
 
 async function filesUnder(dir) {

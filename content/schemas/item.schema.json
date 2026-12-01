@@ -211,7 +211,8 @@
                   "partial_fractions",
                   "tangent",
                   "implicit_derivative",
-                  "parametric_derivative"
+                  "parametric_derivative",
+                  "differential_equation"
                 ]
               }
             }
@@ -982,6 +983,37 @@
               },
               "additionalProperties": false,
               "description": "answer.expression is dy/dx in the parameter."
+            },
+            {
+              "type": "object",
+              "required": ["method", "rhs"],
+              "properties": {
+                "method": {
+                  "const": "differential_equation"
+                },
+                "rhs": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "through": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "A point the solution passes through, variable first: [\"0\", \"3\"]."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives y in terms of x and solves dy/dx = rhs: the particular solution through the point, or without one the general solution with exactly one arbitrary constant."
             }
           ]
         },
@@ -1015,7 +1047,8 @@
                       "partial_fractions",
                       "tangent",
                       "implicit_derivative",
-                      "parametric_derivative"
+                      "parametric_derivative",
+                      "differential_equation"
                     ]
                   }
                 }

@@ -23,6 +23,11 @@ Bad input raises ``ValueError``. No AI involved.
 - ``parametric_derivative``: ``x`` and ``y`` in a ``parameter`` (default t), ``answer``; optional
   ``at`` (the answer is then dy/dx at that parameter value).
 
+- ``differential_equation``: ``rhs`` (the equation is dy/dx = rhs, in both letters), ``answer``
+  (y in terms of x); optional ``variable``, ``dependent``, ``subject`` and ``through`` (a point:
+  the particular solution through it). Without ``through`` the answer is the general solution
+  and must hold exactly one arbitrary constant.
+
 In these checks the letter e is Euler's number.
 """
 
@@ -218,7 +223,32 @@ def parametric_derivative(check: dict) -> str | None:
     return f"{check['answer']} is not dy/dx for x = {check['x']}, y = {check['y']}{where}"
 
 
+def differential_equation(check: dict) -> str | None:
+    """The answer y(x) solves dy/dx = ``rhs``: through a point, or with one arbitrary constant."""
+    x = variable_of(check)
+    y = _letter(check, "dependent", "y")
+    if y == x:
+        raise ValueError("dependent must be a different letter from the variable")
+    rhs = read(check["rhs"])
+    answer = answer_of(check)
+    if y in answer.free_symbols:
+        raise ValueError(f"the answer must give {y} in terms of {x} only")
+    equation = f"d{y}/d{x} = {check['rhs']}"
+    if not same(diff(answer, x), rhs.subs(y, answer)):
+        return f"{check['answer']} does not satisfy {equation}"
+    if "through" in check:
+        x0, y0 = (read(v) for v in check["through"])
+        if same(answer.subs(x, x0), y0):
+            return None
+        return f"{check['answer']} does not pass through {tuple(check['through'])}"
+    arbitrary = answer.free_symbols - rhs.free_symbols - {x}
+    if len(arbitrary) == 1 and diff(answer, next(iter(arbitrary))) != 0:
+        return None
+    return f"{check['answer']} is a general solution only with one arbitrary constant"
+
+
 KINDS = {
+    "differential_equation": differential_equation,
     "derivative": derivative,
     "integral": integral,
     "derivative_roots": derivative_roots,
