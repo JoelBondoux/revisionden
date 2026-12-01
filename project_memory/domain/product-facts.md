@@ -1242,14 +1242,17 @@ Tags: #product #rules #limits #defaults
   style's own way (hatching, stripes, gloss, stars, dots, leaves, chase light) with a pulsing
   leading edge; off with reduced motion, paused while the tab is hidden
   (`apps/web/src/features/juice/styles/bars.css`).
-- Dev style tester (J12c, owner request 2026-11-26): on the dev environment only, Settings →
-  Effect style offers "Tester: try any style" (all seven styles, Light/Dark, Standard/Colour-blind)
-  marked "Dev only: doesn't unlock anything for real". Turned on by the API alone: `testerStyles`
-  in `GET /v1/student/rewards/effect-styles` only when `ENVIRONMENT=development` and
-  `STYLE_TESTER=true` (dev env in `apps/api/wrangler.toml`; never staging or production, config
-  tested). The tried style is saved on the device as `revisionden.effectStyleTester`, separate from
-  the real choice, ignored unless the server sends the list, and cleared by "Reset to my unlocked
-  style". It grants no reward and changes no unlock.
+- Dev style tester (J12c, owner request 2026-11-26): Settings → Effect style can offer "Tester:
+  try any style" (every style: Doodle Diary plus the nine the server sends, Light/Dark,
+  Standard/Colour-blind) marked "Dev only: doesn't unlock anything for real". Turned on by the API
+  alone: `testerStyles` in `GET /v1/student/rewards/effect-styles` only when
+  `ENVIRONMENT=development` and `STYLE_TESTER=true`. **Off on every deployed environment, dev
+  included** (J20, owner 2026-12-01: the family tests on dev now); it runs only locally, with
+  `STYLE_TESTER=true` in `apps/api/.dev.vars`. A config test checks `apps/api/wrangler.toml` never
+  sets it for dev, staging or production. The tried style is saved on the device as
+  `revisionden.effectStyleTester`, separate from the real choice, ignored unless the server sends
+  the list (so a device that tried a style on dev before J20 shows its earned style at once), and
+  cleared by "Reset to my unlocked style". It grants no reward and changes no unlock.
 
 ## Exam practice (planned)
 
