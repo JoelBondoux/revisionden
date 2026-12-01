@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMathsEngineClient, MathsEngineError } from './maths-engine';
+import { createMathsEngineClient, MathsEngineError, UnreadableLineError } from './maths-engine';
 
 describe('maths engine client', () => {
   it('posts the lines and the expected answer, and reads the result', async () => {
@@ -37,5 +37,14 @@ describe('maths engine client', () => {
       throw new TypeError('network');
     });
     await expect(down.checkWorking(['x'], { expression: 'x' })).rejects.toThrow(/reached/);
+  });
+
+  it('says which line it could not read, so the student can fix it (F27)', async () => {
+    const engine = createMathsEngineClient('https://maths.example.com', async () =>
+      Response.json({ detail: 'Line 2 could not be read', unreadable_line: 1 }, { status: 400 }),
+    );
+    const err = await engine.checkWorking(['x = 1', 'x @ 2'], { expression: 'x' }).catch((e) => e);
+    expect(err).toBeInstanceOf(UnreadableLineError);
+    expect(err).toMatchObject({ line: 1 });
   });
 });

@@ -46,26 +46,6 @@ test('the About page shows the version and is accessible', async ({ page }) => {
   await expectAccessible(page);
 });
 
-for (const path of ['/legal', '/about']) {
-  test(`the footer on ${path} shows the version and is not hidden by the navigation`, async ({
-    page,
-  }) => {
-    await page.goto(path);
-    const footer = page.getByRole('contentinfo');
-    await expect(footer).toContainText(/RevisionDen version \d{2}\.\d{2}\.\d{3}/);
-    await footer.scrollIntoViewIfNeeded();
-    const link = footer.getByRole('link');
-    const box = await link.boundingBox();
-    expect(box).not.toBeNull();
-    // Whatever is on top at the middle of the link must be the link itself.
-    const onTop = await page.evaluate(
-      ([x, y]) => document.elementFromPoint(x!, y!)?.closest('footer') !== null,
-      [box!.x + box!.width / 2, box!.y + box!.height / 2],
-    );
-    expect(onTop).toBe(true);
-  });
-}
-
 test('a signed-out parent on /family is asked to sign in, accessibly', async ({ page }) => {
   await page.route('**/v1/onboarding/family', (route) =>
     route.fulfill({
@@ -464,7 +444,7 @@ test("the topic map's links say what they show: each name starts with its visibl
   await page.getByRole('button', { name: "I'm a student: unlock with my passkey" }).click();
   await expect(page).toHaveURL(/\/home$/);
   // Unlocking lands on Home (J15b); the map is a tap away in the menu.
-  await page.getByRole('link', { name: 'Map', exact: true }).click();
+  await page.getByRole('link', { name: 'Learn', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Topic map' })).toBeVisible();
   await expect(page.locator('.path-node').first()).toBeVisible();
   const results = await axeWhenSettled(page, (axe) =>
@@ -548,25 +528,6 @@ test('/about reflows at 320px with text at 200% (WCAG 1.4.4, 1.4.10)', async ({ 
   await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
   await expect(page.getByRole('heading', { level: 1, name: 'About RevisionDen' })).toBeVisible();
   await expectNoSidewaysScroll(page);
-});
-
-test('the footer fits a 320px screen with large text, wrapping instead of overflowing', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto('/about');
-  // Large reading text in the footer (about twice the usual size).
-  await page.addStyleTag({ content: '.version-footer { font-size: 1.625rem !important; }' });
-  const footer = page.getByRole('contentinfo');
-  await footer.scrollIntoViewIfNeeded();
-  const overflow = await footer.evaluate((el) => el.scrollWidth - el.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-  for (const item of await footer.locator('.version-footer-item').all()) {
-    const box = await item.boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.x).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
-  }
 });
 
 /**

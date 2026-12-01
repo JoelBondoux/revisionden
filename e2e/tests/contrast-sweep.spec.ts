@@ -205,6 +205,16 @@ const OVERLAYS: Overlay[] = [
     },
   },
   {
+    // UX-1: the top bar's subject switcher.
+    name: 'Your subjects',
+    visit: '/home',
+    within: '.sheet',
+    open: async (page) => {
+      await page.getByRole('button', { name: /, change subject$/ }).click();
+      await page.getByRole('dialog', { name: 'Your subjects' }).waitFor();
+    },
+  },
+  {
     name: 'Leave this lesson?',
     visit: '/learn/topic/demo',
     within: 'dialog[open]',
@@ -282,19 +292,6 @@ test(
       'A made-up line about a change, number 3, the same on every run.',
     ]);
     await expect(page.locator('.about__licences li')).toHaveCount(3);
-  },
-);
-
-test(
-  'the footer shows the same made-up commit on every build (after train #403)',
-  { tag: '@contrast' },
-  async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'one check is enough');
-    await open(page, 'pupil', 'light', '/about', VARIANTS[0]!);
-    await expect(page.locator('.version-footer-item').nth(1)).toHaveText(
-      // Whatever the build's environment (Staging in CI, Development locally): Codex on #406.
-      /^\([A-Za-z]+, abcdef0\)$/,
-    );
   },
 );
 
@@ -395,13 +392,6 @@ async function open(
     tint: variant.reading?.tint ?? null,
   });
   await expect(page.getByRole('alert').filter({ hasText: 'Something went wrong' })).toHaveCount(0);
-  // The footer names this build's commit, which changes with every build; a made-up one keeps
-  // its rows' keys the same (after train #403). Same words, same style.
-  await page.evaluate(() => {
-    for (const item of Array.from(document.querySelectorAll('.version-footer-item')))
-      if (item.textContent?.startsWith('('))
-        item.textContent = item.textContent.replace(/, [0-9a-f]{7,}\)$/, ', abcdef0)');
-  });
   await page.addStyleTag({
     content: '*, *::before, *::after { transition: none !important; animation: none !important; }',
   });

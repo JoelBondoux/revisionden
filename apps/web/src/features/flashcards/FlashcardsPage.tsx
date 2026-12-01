@@ -18,7 +18,7 @@ import { StepThrough } from '../../components/StepThrough';
 import { ArenaProgress } from '../juice';
 import { subjectLabel, useLearnApi, type FlashcardRating } from '../learn/learnApi';
 import { NewRewards } from '../learn/NewRewards';
-import { DraftBanner } from '../learn/parts';
+import { DraftNote } from '../learn/parts';
 import { useServedChoiceOrder } from '../learn/shuffle';
 import { useSound } from '../sound';
 import { ReadAloudButton } from '../read-aloud';
@@ -620,7 +620,6 @@ function FlashcardsScreen({
   ];
   return (
     <div className="flashcards">
-      {overview.draftContent && <DraftBanner />}
       <h1>Cards</h1>
       <div role="tablist" aria-label="Flashcards" className="tabs">
         {tabs.map((t) => (
@@ -662,6 +661,7 @@ function FlashcardsScreen({
         {tab === 'decks' && <DecksPanel overview={overview} />}
         {tab === 'mine' && <MyCardsPanel overview={overview} />}
       </div>
+      {overview.draftContent && <DraftNote />}
     </div>
   );
 }
