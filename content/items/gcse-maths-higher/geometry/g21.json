@@ -294,11 +294,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:22Z",
+          "at": "2026-12-01T07:44:43Z",
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
@@ -306,16 +314,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:25Z",
-          "notes": "unsupported_claim (hint): The hint says, \"Picture a right-angled triangle with two equal shorter sides.\" This introduces a factual method claim about representing 45° using an isosceles right-angled triangle, but the quoted sources only support knowing the exact value of tan 45° and do not support this triangle fact or method.; unsupported_claim (explanation): The explanation says, \"In a right-angled isosceles triangle the opposite and adjacent sides are equal,\" but the quoted sources provided only support knowing the exact value of tan 45°. They do not back up this triangle property, so this factual claim is unsupported by the quoted sources."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:34Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:45Z",
+          "notes": "unsupported_claim (hint): The hint makes a new factual claim: that for 45° one can 'Picture a right-angled triangle with two equal shorter sides.' This relies on the fact that a right-angled isosceles triangle has acute angles of 45°, but that claim is not one of the declared facts and is not supported by any quoted source.; unsupported_claim (explanation): The explanation claims 'In a right-angled isosceles triangle the opposite and adjacent sides are equal'. This is a new factual claim about properties of a right-angled isosceles triangle and is not supported by any quoted source or declared fact.; relied on declared fact 1 (tan 45° = 1)"
         }
       ]
     }
@@ -817,28 +817,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:39Z",
-          "notes": "model answered \"5 cm\"; expected \"5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:45Z",
-          "notes": "unsupported_claim (question): The prompt asks students to work with a 'right-angled triangle' and a 'hypotenuse', but the quoted sources only support knowing exact values of sin/cos for special angles and the trigonometric ratio 'sin θ = opposite ...'. They do not explicitly support the claims/terminology that a hypotenuse is the side used in a right-angled triangle. With the instruction to check every factual claim against the quoted sources, this terminology is not backed by the provided extracts.; unsupported_claim (hint): The hint says 'Use sin = opposite/hypotenuse'. The provided source 2 is quoted only as 'the trigonometric ratios, sin θ = opposite', so the full ratio including '/hypotenuse' is not supported by the quoted text as given.; unsupported_claim (explanation): The explanation uses 'Opposite = hypotenuse × sin 30°'. This rearrangement depends on the full relationship sin θ = opposite/hypotenuse, but the quoted source 2 as supplied supports only 'sin θ = opposite'. So this factual/mathematical claim is not fully backed by the quoted sources.; confidence medium"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:47Z",
+          "notes": "model answered \"5 cm\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:48Z",
+          "notes": "no problems found; relied on declared fact 1 (sin 30° = 1/2)"
         }
       ]
     }
@@ -1012,11 +1012,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:50Z",
+          "at": "2026-12-01T07:44:49Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -1024,16 +1032,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:52Z",
-          "notes": "unsupported_claim (hint): The hint makes a new factual claim, \"An angle of 0° has no opposite side.\" The only quoted source supports knowing the exact value of sin 0°, not claims about sides of a triangle at 0°. This claim is not backed by the provided source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:40Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:50Z",
+          "notes": "unsupported_claim (hint): The hint states, \"An angle of 0° has no opposite side.\" This is a new factual claim not supported by the quoted sources or declared facts. It is also not merely a restatement of the declared fact sin 0° = 0.; relied on declared fact 1 (sin 0° = 0)"
         }
       ]
     }
@@ -1213,28 +1213,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:56Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:58Z",
-          "notes": "unsupported_claim (hint): The hint states a new factual claim, \"tan = sin ÷ cos.\" The cited sources only support knowing exact values of sin, cos, and tan for specified angles; they do not quote the identity tan θ = sin θ / cos θ. Under the instructions, a new factual claim in the hint needs quoted source support."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:42Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:51Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:53Z",
+          "notes": "no problems found; relied on declared fact 1 (tan 0° = 0)"
         }
       ]
     }
