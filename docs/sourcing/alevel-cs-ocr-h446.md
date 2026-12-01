@@ -161,8 +161,7 @@ committed (public repository); the quote checker caches it outside the repo.
   the marked option does). Individual review.
 - Fact fix (Codex on #470, 2026-12-01): the Karnaugh group fact said groups hold 1, 2, 4 or 8
   cells; a four-letter map can also hold a group of 16, so it now says any power of two (1, 2, 4
-  or 8, or 16 on a four-letter map). Karnaugh templates at version 4 (14 items); quote check 14 of
-  14. One run on those 14: blind answer 11 of 14 (the same 3 model errors), review 11 of 14. The 3
+  or 8, or 16 on a four-letter map). Karnaugh templates at version 4 (14 items); quote check 14 of 14. One run on those 14: blind answer 11 of 14 (the same 3 model errors), review 11 of 14. The 3
   review findings call "each other option gives a different map" or the explanation's
   expressions unsupported, which the engine record establishes. Individual review.
 
