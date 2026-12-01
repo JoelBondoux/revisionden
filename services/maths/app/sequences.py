@@ -38,7 +38,7 @@ from sympy import (
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import defined_on, read, real_here, same, value_at, written_here
+from app.calculus import read, real_here, same, value_at, written_domain, written_here
 from app.equivalence import is_zero
 
 X, N = Symbol("x"), Symbol("n")
@@ -268,7 +268,7 @@ def _behaves(check: dict) -> str | None:
         raise ValueError("increasing and decreasing are only proved for an nth-term formula")
     start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
     onwards = Interval(start, oo)
-    if not onwards.is_subset(defined_on(formula, N, onwards)):
+    if not onwards.is_subset(written_domain(check["nth_term"], N, onwards)):
         raise ValueError("the nth term is not defined for every n")
     change = formula.subs(N, N + 1) - formula
     against = solveset(change <= 0 if behaviour == "increasing" else change >= 0, N, onwards)

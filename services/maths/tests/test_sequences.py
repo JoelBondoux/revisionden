@@ -450,3 +450,16 @@ def test_a_number_is_accepted_only_when_every_part_of_it_is_real():
     assert "not defined" in error("series_sum", term="sqrt(r - 3)*sqrt(r - 3)", lower=1, upper=2,
                                   answer="-3")
     assert ok("sequence", nth_term="ln(n) - ln(n) + n", find="term", n=2, answer="2")
+
+
+def test_sequences_use_the_domain_of_the_formula_as_written():
+    # (n^2 - 9)/(n - 3) reads as n + 3, but its 3rd term is not defined.
+    removed = {"nth_term": "(n^2 - 9)/(n - 3)"}
+    assert "not defined" in error("sequence", **removed, find="term", n=3, answer="6")
+    assert ok("sequence", **removed, find="term", n=4, answer="7")
+    assert "not defined" in error("sequence", **removed, behaviour="increasing")
+    assert ok("sequence", **removed, behaviour="increasing", from_term=4)
+    assert "not defined" in error("series_sum", term="(r^2 - 4)/(r - 2)", lower=1, upper=3,
+                                  answer="12")
+    assert "not defined" in error("sequence", first="1", next="x^2/(x - 1) * (x - 1)", find="term",
+                                  n=3, answer="1")
