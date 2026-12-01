@@ -7,10 +7,7 @@
       "code": "B1",
       "description": "Expands one of the squares correctly, for example (2n + 1)^2 = 4n^2 + 4n + 1"
     },
-    {
-      "code": "M1",
-      "description": "Subtracts the expansions correctly to get 8n"
-    },
+    { "code": "M1", "description": "Subtracts the expansions correctly to get 8n" },
     {
       "code": "A1",
       "description": "States that 8n is 8 × n, with n an integer, so the result is a multiple of 8"
@@ -18,16 +15,25 @@
   ],
   "citations": [
     {
-      "source_type": "specification",
+      "source_type": "location",
       "publisher": "Pearson Edexcel",
       "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
       "document_ref": "1MA1 Issue 2 (June 2015)",
       "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-      "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Notation, vocabulary and manipulation, content reference A6 (page 14; PDF page 26)",
+      "location": "1MA1 A6",
+      "supports": ["mark_scheme"]
+    },
+    {
+      "source_type": "dfe_subject_content",
+      "publisher": "DfE",
+      "title": "Mathematics: GCSE subject content and assessment objectives",
+      "document_ref": "DFE-00233-2013 (November 2013)",
+      "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+      "location": "Subject content, Algebra, statement 6 (page 6)",
       "quote": "know the difference between an equation and an identity; argue mathematically to show algebraic expressions are equivalent, and use algebra to support and construct arguments and proofs",
-      "retrieved_at": "2026-11-25",
+      "retrieved_at": "2026-11-27",
       "supports": ["mark_scheme"],
-      "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+      "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
     }
   ],
   "verification": {
@@ -35,20 +41,20 @@
     "version": 1,
     "checks": [
       {
-        "name": "quote-check",
-        "result": "pass",
-        "tool": "revisionden-quote-check",
-        "tool_version": "1.0.0",
-        "at": "2026-11-25T18:06:04Z",
-        "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
-      },
-      {
         "name": "schema",
         "result": "pass",
         "tool": "revisionden-content-validate",
         "tool_version": "00.01.002",
         "notes": "pnpm content:validate: schema, ids and links valid",
         "at": "2026-11-25T19:05:18Z"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-01T02:50:16Z",
+        "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
       }
     ]
   }

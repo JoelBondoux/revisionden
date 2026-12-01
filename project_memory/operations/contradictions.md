@@ -127,9 +127,16 @@
       `qualifications.pearson.com` pages or in the specifications, but the `www.pearson.com` website
       terms (dated 10 July 2025, which the qualifications site links to as its legal notice) reserve
       "text and data mining and training of artificial intelligence and similar technologies" and
-      allow only "personal, non-commercial and class room use". The same question applies to the
-      1MA1 pilot's quoted citations; no new Pearson quotes are added meanwhile. Needs the owner: written permission
-      from Pearson, a legal view, or citing by location without quoted text.
+      allow only "personal, non-commercial and class room use". **Pearson part settled** by the
+      owner's decision 0013 (2026-11-27, `decisions/0013-pearson-location-citations.md`): Pearson
+      is cited by location only and the quoted source is the DfE subject content (Open Government
+      Licence); every 1MA1 citation was re-cited. Still open: the AQA question above.
+- [ ] **Pearson grade-scale quotes in `packages/core/src/target-grades.ts`.** Decision 0013 says
+      no Pearson text is quoted or stored, but `GRADE_SCALES` holds three verbatim quotes from the
+      1MA1 specification (Awarding and reporting, page 31) with the PDF's SHA-256. Not settled in
+      the S4 location-cites PR because `packages/core` belongs to workstream K: the quotes should
+      become a Pearson location (`1MA1 Assessment information`) plus an Ofqual or DfE source (Open
+      Government Licence) for the 9 to 1 scale and the tier grades.
 - [ ] **Reward stats with no data yet.** Milestones for past papers, mock and assessment grades,
       exams sat, weak spots fixed, perfect sets, gifting and the friends league
       are in the catalogue, but nothing records those numbers yet, so the rewards route counts them
