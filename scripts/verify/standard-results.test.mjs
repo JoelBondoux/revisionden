@@ -215,3 +215,35 @@ test('the sign-off list marks a definition for individual approval, not the batc
   };
   assert.match(signOffList(content(def)), /Ready for sign-off: yes, individually \(a definition\)/);
 });
+
+const cite = (over) => ({ ...result().citations[0], ...over });
+
+test('the check shows every official quote, numbered, and uses the validator rule for official', async () => {
+  const r = result();
+  r.citations = [
+    cite({ quote: 'area of a circle = π r 2' }),
+    cite({ publisher: 'Ofqual', url: 'https://example.org/x', quote: 'second official quote' }),
+    cite({
+      publisher: 'Someone',
+      url: 'https://evil.example/gov.uk/page',
+      quote: 'not an official quote',
+    }),
+  ];
+  const p = draws(yes, yes);
+  await runQuoteStatesResult(r, p, { now: AT });
+  assert.match(p.prompts[0].prompt, /Quote 1[^\n]*:\n"area of a circle = π r 2"/);
+  assert.match(p.prompts[0].prompt, /Quote 2[^\n]*:\n"second official quote"/);
+  assert.doesNotMatch(p.prompts[0].prompt, /not an official quote/);
+  const md = signOffList(content(r));
+  assert.match(md, /"second official quote"/);
+  assert.doesNotMatch(md, /not an official quote/);
+});
+
+test('a result with only a look-alike gov.uk url has no official quote to check', async () => {
+  const r = result();
+  r.citations = [cite({ publisher: 'Someone', url: 'https://evil.example/gov.uk' })];
+  await assert.rejects(
+    runQuoteStatesResult(r, draws(yes, yes), { now: AT }),
+    /no quoted DfE or gov\.uk citation/,
+  );
+});

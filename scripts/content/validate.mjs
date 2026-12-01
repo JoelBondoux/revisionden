@@ -107,13 +107,12 @@ export async function loadStandardResults(root) {
 
 // A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
 // sheet or specification (lead ruling 2026-12-01).
-const isOfficialQuote = (c) =>
+export const isOfficialQuote = (c) =>
   Boolean(c.quote) &&
   !isBoardOwnedCitation(c) &&
   (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||
     (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
 
-// The check that backs each route: a result is usable only once that check has passed.
 // What a verified result needs, by route (lead ruling 2026-12-01). Every route ends with the
 // owner's one-batch sign-off of the results list (human-approval). A quote also needs the two-run
 // model check that the quote states the result with nothing added; an engine proof replaces it.

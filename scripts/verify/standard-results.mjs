@@ -3,6 +3,7 @@
 // different provider from the writer, says the quote states the result with nothing added, and
 // (3) the owner signs off the generated one-page list as one batch (a human-approval check). An
 // engine proof replaces (2); definitions keep individual approval.
+import { isOfficialQuote } from '../content/validate.mjs';
 import { writerProviderOf } from './blind-answer.mjs';
 import { stamp, TWO_RUN_PASS } from './record.mjs';
 
@@ -30,32 +31,31 @@ const SYSTEM = [
   'You check a maths result against a quote from an official Department for Education document.',
   'The quote is copied from extracted PDF text, so superscripts may appear as plain digits',
   "(for example 'r 2' for r squared) and symbols may be spaced out.",
-  'Answer one question: does the quoted text state this result, with nothing added?',
+  'Answer one question: do the quoted texts state this result, with nothing added?',
   'The result may reword the quote or use standard notation for the same thing.',
   'List in "added" every condition, formula, case, definition or convention the result states',
   'that the quote does not contain. Mentioning the topic is not stating the result.',
   'If you are unsure, say states: false.',
 ].join(' ');
 
-/** The prompt for one run: our statement and the official quote, nothing else. */
-export const quoteStatesPrompt = (statement, quote) => ({
+/** The prompt for one run: our statement and the official quotes, nothing else. */
+export const quoteStatesPrompt = (statement, quotes) => ({
   system: SYSTEM,
   prompt:
-    `Result:\n${statement}\n\nQuote from the official document:\n"${quote}"\n\n` +
-    'Does the quoted text state this result, with nothing added?',
+    `Result:\n${statement}\n\n` +
+    quotes.map((q, i) => `Quote ${i + 1} from the official document:\n"${q}"`).join('\n\n') +
+    '\n\nDo the quoted texts state this result, with nothing added?',
 });
 
-const officialQuote = (r) =>
-  (r.citations ?? []).find(
-    (c) => c.quote && /department for education|gov\.uk/i.test(`${c.publisher} ${c.url}`),
-  );
+// The same rule the validator uses (DfE, Ofqual or a gov.uk host; never a board's document).
+const officialQuotes = (r) => (r.citations ?? []).filter(isOfficialQuote);
 
 const passed = (r, name) =>
   r.verification?.checks?.some((c) => c.name === name && c.result === 'pass');
 
-async function once(statement, quote, provider) {
+async function once(statement, quotes, provider) {
   const { output, modelVersion, responseId } = await provider.complete({
-    ...quoteStatesPrompt(statement, quote),
+    ...quoteStatesPrompt(statement, quotes),
     schema: QUOTE_STATES_SCHEMA,
     schemaName: 'quote_states_result',
   });
@@ -78,10 +78,10 @@ export async function runQuoteStatesResult(result, provider, { now = () => new D
   if (provider.provider === writer) {
     throw new Error(`the check must come from a different provider from the writer (${writer})`);
   }
-  const quote = officialQuote(result)?.quote;
-  if (!quote) throw new Error(`${result.id} has no quoted DfE or gov.uk citation`);
+  const quotes = officialQuotes(result).map((c) => c.quote);
+  if (!quotes.length) throw new Error(`${result.id} has no quoted DfE or gov.uk citation`);
   const runs = [];
-  for (let i = 0; i < 2; i += 1) runs.push(await once(result.statement, quote, provider));
+  for (let i = 0; i < 2; i += 1) runs.push(await once(result.statement, quotes, provider));
   const ok = runs.filter((r) => r.ok).length;
   const verdict = ok === runs.length ? 'pass' : 'fail';
   const head =
@@ -175,8 +175,9 @@ export function signOffList(content) {
         r.verification?.checks?.some((c) => c.name === n && c.result === 'fail');
       const why = (n) => (failed(n) ? `${n} failed` : `needs ${n}`);
       lines.push(`## ${r.id}`, '', `- Statement: ${r.statement}`, `- Route: ${r.route}`);
-      const q = officialQuote(r);
-      if (q) lines.push(`- Source: ${sourceOf(q)}`, `- Quote: "${q.quote}"`);
+      for (const q of officialQuotes(r)) {
+        lines.push(`- Source: ${sourceOf(q)}`, `- Quote: "${q.quote}"`);
+      }
       const proof = r.verification?.checks?.find(
         (c) => c.name === 'maths-engine' && c.result === 'pass',
       );
