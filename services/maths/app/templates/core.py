@@ -160,8 +160,11 @@ def make_item(template: Template, seed: int, now: str) -> dict:
         "learning_point": template.learning_point,
         "expected_seconds": q.get("expected_seconds", template.expected_seconds),
         "prompt": q["prompt"],
-        "answer": q["answer"],
     }
+    for key in ("code", "code_language"):  # a program shown under the prompt (S5 strand 4)
+        if key in q:
+            item[key] = q[key]
+    item["answer"] = q["answer"]
     for key in ("verify", "steps"):
         if key in q:
             item[key] = q[key]

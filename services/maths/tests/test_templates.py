@@ -469,3 +469,17 @@ def test_the_brackets_question_points_to_the_power_key():
     # F9 (#254) shows powers as superscripts with a "Power" key in answer boxes.
     item = make_item(_template("double-brackets"), 1, NOW)
     assert item["prompt"].endswith(". Use the Power key (^) for powers.")
+
+
+# Lead ruling 2026-12-01 (S5 strand 4): a program travels in the item's own code field, with its
+# language, straight after the prompt.
+def test_a_template_that_writes_code_puts_it_on_the_item_after_the_prompt():
+    template = _broken(_template("double-brackets"),
+                       lambda q: {**q, "code": "x = 1\nprint(x)", "code_language": "pseudocode"})
+    item = make_item(template, 1, NOW)
+    assert item["code"] == "x = 1\nprint(x)" and item["code_language"] == "pseudocode"
+    keys = list(item)
+    assert keys.index("code") == keys.index("prompt") + 1
+    assert keys.index("code_language") == keys.index("code") + 1
+    plain = make_item(_template("double-brackets"), 1, NOW)
+    assert "code" not in plain and "code_language" not in plain

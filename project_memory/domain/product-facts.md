@@ -476,7 +476,7 @@ Tags: #product #rules #limits #defaults
 - Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
   (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
   quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
-  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. The About
+  the 1MA1 numbering; every entry passes the quote check against the DfE PDF (1,027 on dev before Geometry, plus 289 Geometry entries in #426). The About
   page's "Content credits" card (L17) shows the OGL v3.0 default attribution word for word ("Contains
   public sector information licensed under the Open Government Licence v3.0.", licence linked) and
   says exam board specifications are referred to by section number only and not copied. All pilot content is
@@ -490,7 +490,8 @@ Tags: #product #rules #limits #defaults
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
   leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
-  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location only (code and page, no quoted text; lead ruling 2026-12-01); 79 leaves also quote
+  the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
 - A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
@@ -741,6 +742,10 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
+  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of

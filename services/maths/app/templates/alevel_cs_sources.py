@@ -23,7 +23,8 @@ def ocr_location(topic: str) -> dict:
 
     tree = json.loads(_TREE.read_text())
     leaf = next(n for n in leaves(tree["topics"]) if n["id"] == topic)
-    [citation] = leaf["citations"]
+    # The leaf may also quote a DfE line that backs its topic; an item cites the OCR location.
+    [citation] = [c for c in leaf["citations"] if "ocr.org.uk" in c["url"]]
     if citation["source_type"] != "location" or "quote" in citation:
         raise ValueError(f"{topic}: OCR is cited by location only")
     return {**citation, "supports": ["question"]}
