@@ -319,6 +319,17 @@ lists `facts_relied_on`, recorded in the check notes ("relied on declared fact 1
 reliance can be audited. The bar is unchanged: every declared fact still has to pass step 4b, and
 0008 items still go to a person.
 
+**Location-only citations and CS engine checks in the review (S5, agreed with S4, 2026-12-01).**
+A source cited by location only (decision 0013 for Pearson; the lead's ruling of 2026-12-01 for
+OCR) is shown to the reviewer as "cited by location only, by policy; no quoted text". The reviewer
+is told it places the topic in the specification, its missing text is not grounds for
+`outside_specification` or `unsupported_claim`, and it never supports a factual claim: only quoted
+sources, declared facts and definitions, and what the engine checked do. A citation by location
+only does not count as citing a claim. When a CS template item's `maths-engine` check passed
+(tool `revisionden-cs-engine`: the CS engine wrote the answer and the template's recheck agreed by
+a second method), the reviewer is told the CS engine checked the answer, and nothing else, and a
+claim that is what the engine checked is not `unsupported_claim`. A failed check says nothing.
+
 **Number answers in the blind check (S4, 2026-11-27).** A flashcard whose back is a number or a
 fraction, optionally with £ or a unit ("0.1", "1/4", "20 heads", "£121", "180°"), passes when the
 final value of the answer (after its last "=") equals it as a number, so "3/30 = 0.1" matches 0.1;
