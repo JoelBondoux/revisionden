@@ -48,10 +48,11 @@ def _plus_or_minus(text: str) -> str:
 def normalise(text: str) -> str:
     """The text with everyday notation rewritten (see the module notes)."""
     text = DASHES.sub("-", text)
-    text = ROOT_BRACKET.sub("sqrt(", text)
-    text = ROOT_ATOM.sub(r"sqrt(\1)", text)
     text = SUPERSCRIPT.sub(lambda m: "^" + m.group(0).translate(SUPERSCRIPT_DIGITS), text)
     text = TIMES.sub("*", text)
     text = TIMES_X.sub(r"\1*", text)
     text = THOUSANDS.sub(_without_separators, text)
+    # After the separators go, so a grouped number under a root stays one number (√1 225).
+    text = ROOT_BRACKET.sub("sqrt(", text)
+    text = ROOT_ATOM.sub(r"sqrt(\1)", text)
     return _plus_or_minus(text)

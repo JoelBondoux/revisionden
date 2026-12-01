@@ -82,6 +82,10 @@ def test_a_comma_that_is_not_a_thousands_separator_is_still_refused():
     ("√(x + 1)", "sqrt(x + 1)"),
     ("√2.25", "sqrt(2.25)"),
     ("3√5/2", "3sqrt(5)/2"),
+    # Codex on #497: a grouped number under a root is one number (√1 225 is 35, not √1 × 225).
+    ("√1 225", "sqrt(1225)"),
+    ("√1,225", "sqrt(1225)"),
+    ("√12 250 000", "sqrt(12250000)"),
 ])
 def test_a_root_sign_is_a_square_root(written, read):
     assert normalise(written) == read
@@ -89,6 +93,7 @@ def test_a_root_sign_is_a_square_root(written, read):
 
 def test_a_typed_root_is_the_same_value_as_sqrt():
     assert are_equivalent("2√2", "sqrt(8)")
+    assert are_equivalent("√1 225", "35")
     assert check_working(["√8", "2√2"], {"expression": "2*sqrt(2)"}).final_answer_correct
 
 
