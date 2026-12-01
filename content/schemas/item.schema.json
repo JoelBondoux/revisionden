@@ -202,7 +202,32 @@
                   "cs_arithmetic",
                   "cs_base",
                   "cs_signed",
-                  "cs_logic_equivalence"
+                  "cs_logic_equivalence",
+                  "derivative",
+                  "integral",
+                  "derivative_roots",
+                  "compose",
+                  "inverse",
+                  "partial_fractions",
+                  "tangent",
+                  "implicit_derivative",
+                  "parametric_derivative",
+                  "differential_equation",
+                  "line",
+                  "circle",
+                  "circle_tangent",
+                  "intersection",
+                  "cartesian",
+                  "binomial",
+                  "choose",
+                  "sequence",
+                  "series_sum",
+                  "arithmetic",
+                  "geometric",
+                  "triangle",
+                  "sector",
+                  "trig_graph",
+                  "equation"
                 ]
               }
             }
@@ -503,15 +528,628 @@
           "additionalProperties": false
         },
         "verify": {
-          "type": "object",
-          "required": ["expression"],
-          "properties": {
-            "expression": {
-              "$ref": "#/$defs/maths"
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["expression"],
+              "properties": {
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "euler": {
+                  "type": "boolean",
+                  "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Calculation the maths engine evaluates and compares with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "derivative"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the function and compares its value at the point with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "integral"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "lower": {
+                  "$ref": "#/$defs/maths"
+                },
+                "upper": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine works out the definite integral and compares it with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "functions", "composite", "at"],
+              "properties": {
+                "method": {
+                  "const": "compose"
+                },
+                "functions": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 6,
+                  "propertyNames": {
+                    "pattern": "^[a-zA-Z]$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Each function's rule by name, for example {\"f\": \"2x + 3\", \"g\": \"x^2\"}."
+                },
+                "composite": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]{1,6}$",
+                  "description": "The functions in order: fg means f(g(x)), so the right-hand one is applied first."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine builds the composite function and compares its value at the point with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "inverse"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain_point": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.value is the inverse function's value at the point, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation", "point"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "point": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The point's two coordinates, variable first: [\"3\", \"4\"]. It must lie on the curve."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the equation implicitly; answer.value is dy/dx at the point."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y", "at"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "x and y are given in a parameter (default t); answer.value is dy/dx at that parameter value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "line"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "bisects": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "description": "Two points: the line is their perpendicular bisector."
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "gradient": {
+                  "$ref": "#/$defs/maths"
+                },
+                "second_point": {
+                  "$ref": "#/$defs/point"
+                },
+                "parallel_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "perpendicular_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["gradient", "y_intercept", "x_intercept"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The line is given one way: equation; bisects; or through with exactly one of gradient, second_point, parallel_to or perpendicular_to. The engine builds the line; answer.value is the number named by find."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "circle"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "find": {
+                  "enum": ["radius", "centre_x", "centre_y"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). The engine completes the square; answer.value is the number named by find."
+            },
+            {
+              "type": "object",
+              "required": ["method", "at", "find"],
+              "properties": {
+                "method": {
+                  "const": "circle_tangent"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "at": {
+                  "$ref": "#/$defs/point"
+                },
+                "find": {
+                  "enum": ["gradient", "y_intercept", "x_intercept"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.value is the number named by find for the tangent there."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression", "find"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["coefficient", "valid_below", "approximation"]
+                },
+                "power": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.value is the coefficient of x to the power; or the k in |x| < k where the expansion is valid; or the first terms at x = at (an error where the expansion is not valid)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "n"],
+              "properties": {
+                "method": {
+                  "const": "choose"
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "r": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.value is nCr, or n! when r is left out."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "sequence"
+                },
+                "nth_term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "next": {
+                  "$ref": "#/$defs/maths"
+                },
+                "find": {
+                  "enum": ["term", "period"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sequence given by nth_term (a formula in n), or by first and next (the next term in terms of x, the term before). answer.value is the n-th term, or the least number of terms after which the sequence repeats."
+            },
+            {
+              "type": "object",
+              "required": ["method", "term", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "series_sum"
+                },
+                "term": {
+                  "$ref": "#/$defs/maths"
+                },
+                "index": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "lower": {
+                  "type": "integer"
+                },
+                "upper": {
+                  "oneOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "const": "infinity"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Sigma notation: the engine adds the term up from lower to upper. upper may be \"infinity\" only for a geometric term whose ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["term", "sum", "first", "difference", "number_of_terms", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "last": {
+                  "$ref": "#/$defs/maths"
+                },
+                "total": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "An arithmetic sequence given by first and difference, or by two of its terms. answer.value is the number named by find (number_of_terms with last or total; least_n with exactly one of term_above, term_below, sum_above, sum_below)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["term", "sum", "sum_to_infinity", "first", "ratio", "least_n"]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000000
+                },
+                "term_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "term_below": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_above": {
+                  "$ref": "#/$defs/maths"
+                },
+                "sum_below": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "A geometric sequence given by first and ratio, or by two of its terms (with ratio_sign when two ratios are possible). answer.value is the number named by find; sum_to_infinity is an error unless the ratio is between -1 and 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "triangle"
+                },
+                "a": {
+                  "$ref": "#/$defs/maths"
+                },
+                "b": {
+                  "$ref": "#/$defs/maths"
+                },
+                "c": {
+                  "$ref": "#/$defs/maths"
+                },
+                "A": {
+                  "$ref": "#/$defs/maths"
+                },
+                "B": {
+                  "$ref": "#/$defs/maths"
+                },
+                "C": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "case": {
+                  "enum": ["acute", "obtuse"]
+                },
+                "find": {
+                  "enum": ["a", "b", "c", "A", "B", "C", "area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A triangle with sides a, b, c opposite angles A, B, C: give exactly three, at least one a side, and the unit of the angles. The engine chooses the sine rule, the cosine rule or (1/2)ab sin C; answer.value is the side, angle or area named by find. Two sides and an angle not between them that fit two triangles need case (acute or obtuse)."
+            },
+            {
+              "type": "object",
+              "required": ["method", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "sector"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "angle": {
+                  "$ref": "#/$defs/maths"
+                },
+                "arc_length": {
+                  "$ref": "#/$defs/maths"
+                },
+                "area": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["radius", "angle", "arc_length", "area", "perimeter", "segment_area"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A sector given by exactly two of radius, angle, arc_length and area, with the unit of the angle; answer.value is what find names."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "unit", "find"],
+              "properties": {
+                "method": {
+                  "const": "trig_graph"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "unit": {
+                  "enum": ["degrees", "radians"]
+                },
+                "find": {
+                  "enum": ["period", "amplitude", "maximum", "minimum"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "A graph a + b sin(cx + d) (or cos or tan) in x, with the unit x is measured in; answer.value is its period, amplitude, greatest or least value."
             }
-          },
-          "additionalProperties": false,
-          "description": "Calculation the maths engine evaluates and compares with answer.value."
+          ]
         },
         "marks": {
           "$ref": "#/$defs/marks"
@@ -576,6 +1214,14 @@
                 "variable": {
                   "type": "string",
                   "pattern": "^[a-zA-Z]$"
+                },
+                "real": {
+                  "type": "boolean",
+                  "description": "True: only real roots count (x^3 = 8 has the one solution 2). By default complex roots count too."
+                },
+                "euler": {
+                  "type": "boolean",
+                  "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
                 }
               },
               "additionalProperties": false
@@ -595,6 +1241,532 @@
                 }
               },
               "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "derivative"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the function and compares the result with answer.expression."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "integral"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "constant": {
+                  "type": "boolean",
+                  "description": "False: the answer need not end in a constant of integration. Default true."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Indefinite integral: answer.expression is right when its derivative is the function, and it must add a constant of integration."
+            },
+            {
+              "type": "object",
+              "required": ["method", "functions", "composite"],
+              "properties": {
+                "method": {
+                  "const": "compose"
+                },
+                "functions": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 6,
+                  "propertyNames": {
+                    "pattern": "^[a-zA-Z]$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Each function's rule by name, for example {\"f\": \"2x + 3\", \"g\": \"x^2\"}."
+                },
+                "composite": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]{1,6}$",
+                  "description": "The functions in order: fg means f(g(x)), so the right-hand one is applied first."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine builds the composite function and compares it with answer.expression."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "inverse"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "domain_point": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression g is the inverse: f(g(x)) = x and g(f(a)) = a across the branch, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "partial_fractions"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression must equal the expression and be written as partial fractions."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "derivative_roots"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: only roots in this closed interval count. Needed when the derivative is zero endlessly often (sin x)."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions must be exactly the real values, or the values in interval, where the derivative (of that order) is zero: stationary points for order 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "tangent"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "normal": {
+                  "type": "boolean",
+                  "description": "True: the normal at the point instead of the tangent."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the tangent (or normal) to y = function at the point, written as the right-hand side of y = ..."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in both letters, compared on the curve."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in the parameter."
+            },
+            {
+              "type": "object",
+              "required": ["method", "rhs"],
+              "properties": {
+                "method": {
+                  "const": "differential_equation"
+                },
+                "rhs": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "through": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "A point the solution passes through, variable first: [\"0\", \"3\"]."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives y in terms of x and solves dy/dx = rhs: the particular solution through the point, or without one the general solution with exactly one arbitrary constant."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "line"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "bisects": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  },
+                  "description": "Two points: the line is their perpendicular bisector."
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "gradient": {
+                  "$ref": "#/$defs/maths"
+                },
+                "second_point": {
+                  "$ref": "#/$defs/point"
+                },
+                "parallel_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "perpendicular_to": {
+                  "$ref": "#/$defs/maths"
+                },
+                "layout": {
+                  "enum": ["explicit", "integer"],
+                  "description": "explicit: y = ...; integer: ... = 0 with whole-number coefficients."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The line is given one way: equation; bisects; or through with exactly one of gradient, second_point, parallel_to or perpendicular_to. answer.expression is the line's equation in any form (or in the layout asked for)."
+            },
+            {
+              "type": "object",
+              "required": ["method"],
+              "properties": {
+                "method": {
+                  "const": "circle"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). answer.expression is the circle's equation in any form."
+            },
+            {
+              "type": "object",
+              "required": ["method", "at"],
+              "properties": {
+                "method": {
+                  "const": "circle_tangent"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "centre": {
+                  "$ref": "#/$defs/point"
+                },
+                "radius": {
+                  "$ref": "#/$defs/maths"
+                },
+                "through": {
+                  "$ref": "#/$defs/point"
+                },
+                "diameter": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                },
+                "at": {
+                  "$ref": "#/$defs/point"
+                },
+                "layout": {
+                  "enum": ["explicit", "integer"],
+                  "description": "explicit: y = ...; integer: ... = 0 with whole-number coefficients."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The circle is given one way: equation; centre with radius or through; diameter (its two ends); or points (three on it). at is a point on it; answer.expression is the equation of the tangent there."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equations", "find"],
+              "properties": {
+                "method": {
+                  "const": "intersection"
+                },
+                "equations": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "find": {
+                  "enum": ["x", "y"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions are exactly the real x (or y) coordinates where the two curves meet."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y"],
+              "properties": {
+                "method": {
+                  "const": "cartesian"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "parameter_range": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  }
+                },
+                "x_range": {
+                  "$ref": "#/$defs/ranges"
+                },
+                "y_range": {
+                  "$ref": "#/$defs/ranges"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine eliminates the parameter; answer.expression is the Cartesian equation. Where the parametric equations trace only part of that curve, x_range (or y_range) must state the part, and the engine checks it."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "binomial"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 20
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine expands (a + bx)^n itself. answer.expression is the full expansion (a positive whole power), or with terms the first terms in ascending powers of x: exactly those, no more and no fewer."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "arithmetic"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "difference": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "find": {
+                  "enum": ["nth_term", "sum_formula"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term, or the sum of the first n terms, as an expression in n."
+            },
+            {
+              "type": "object",
+              "required": ["method", "find"],
+              "properties": {
+                "method": {
+                  "const": "geometric"
+                },
+                "first": {
+                  "$ref": "#/$defs/maths"
+                },
+                "ratio": {
+                  "$ref": "#/$defs/maths"
+                },
+                "terms": {
+                  "type": "object",
+                  "minProperties": 2,
+                  "maxProperties": 2,
+                  "propertyNames": {
+                    "pattern": "^[1-9][0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Two terms by position: {\"3\": \"11\", \"7\": \"27\"} says the 3rd term is 11 and the 7th is 27."
+                },
+                "ratio_sign": {
+                  "enum": ["positive", "negative"]
+                },
+                "find": {
+                  "enum": ["nth_term"]
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the nth term as an expression in n."
             }
           ]
         },
@@ -605,12 +1777,52 @@
           "items": {
             "$ref": "#/$defs/maths"
           },
-          "description": "Model solution as lines of working; each line is checked by the engine."
+          "description": "Model solution as lines of working; each line is checked by the engine. Only allowed with the solve, expression and derivative_roots methods: the lines of other working are not equal to one another."
         },
         "marks": {
           "$ref": "#/$defs/marks"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["verify"],
+            "properties": {
+              "verify": {
+                "required": ["method"],
+                "properties": {
+                  "method": {
+                    "enum": [
+                      "derivative",
+                      "integral",
+                      "compose",
+                      "inverse",
+                      "partial_fractions",
+                      "tangent",
+                      "implicit_derivative",
+                      "parametric_derivative",
+                      "differential_equation",
+                      "line",
+                      "circle",
+                      "circle_tangent",
+                      "intersection",
+                      "cartesian",
+                      "binomial",
+                      "arithmetic",
+                      "geometric"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": ["steps"]
+            }
+          }
+        }
+      ]
     },
     "flashcard": {
       "required": ["front", "back"],
@@ -736,6 +1948,36 @@
           "description": "Set on the last tile step of the lesson: after it is checked the student is asked the one-tap \"Did this help?\" (no text)."
         }
       }
+    },
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/maths"
+      },
+      "description": "A point as its two coordinates, x first: [\"3\", \"4\"]."
+    },
+    "ranges": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/maths"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     }
   }
 }

@@ -3,7 +3,8 @@
 Reads ``{"checks": [...]}`` as JSON on stdin and writes ``{"results": [...]}`` to stdout.
 Each check has an ``id`` and a ``kind``:
 
-- ``solve``: ``equation``, optional ``variable`` (default x), ``solutions``.
+- ``solve``: ``equation``, optional ``variable`` (default x), ``solutions``; optional ``real``
+  (true: only real roots count, so x^3 = 8 has the one solution 2).
 - ``value``: ``expression`` and ``answer``; optional ``tolerance``, or ``decimal_places`` or
   ``significant_figures`` when the question asks for rounding (the answer must be the value
   rounded half up to that accuracy); optional ``form`` that the answer must be written in
@@ -13,6 +14,21 @@ Each check has an ``id`` and a ``kind``:
 - ``working``: ``lines`` of a model solution and the ``expected`` final answer.
 - ``formula``: ``expected`` and ``given`` formulas (``x = ...``, ``±`` allowed), for flashcards.
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
+- A-Level (``app/calculus.py``, ``app/functions.py``, ``app/partial_fractions.py``):
+  ``derivative``, ``integral``, ``derivative_roots``, ``tangent``, ``implicit_derivative``,
+  ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
+  works the answer out from the function itself. One compared as a number (``at``, or ``lower``
+  and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- A-Level coordinate geometry (``app/coordinate.py``): ``line``, ``circle``, ``circle_tangent``,
+  ``intersection`` and ``cartesian``. The engine builds the line, circle or curve from the
+  question; a number asked of one (``find``) takes rounding as ``value`` does.
+- A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
+  ``series_sum``, ``arithmetic`` and ``geometric``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
+- ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
+  the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -28,16 +44,20 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import facts
+from app import (
+    calculus, coordinate, equation, facts, functions, partial_fractions,
+    sequences, trigonometry,
+)
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
-from app.forms import in_form
+from app.forms import FORMS, in_form
 from app.formula import formulas_match
-from app.working import check_working
+from app.working import check_working, without_subject
 
 
 def _solve(check: dict) -> str | None:
-    if solutions_match(check["equation"], check["solutions"], check.get("variable", "x")):
+    if solutions_match(check["equation"], check["solutions"], check.get("variable", "x"),
+                       real=check.get("real", False), euler=check.get("euler", False)):
         return None
     return f"solutions {check['solutions']} do not solve {check['equation']}"
 
@@ -60,14 +80,16 @@ def _exact_decimal(value) -> Decimal:
 
 def _value(check: dict) -> str | None:
     tolerance = check.get("tolerance")
+    euler = check.get("euler", False)
     if "decimal_places" in check or "significant_figures" in check:
         # The answer may be an expression (6.4*10^8): read it exactly, then compare as a decimal.
-        ok = _rounded(parse(check["expression"], exact=True), check) == _exact_decimal(
+        ok = _rounded(parse(check["expression"], exact=True, euler=euler), check) == _exact_decimal(
             parse(check["answer"], exact=True))
     elif tolerance is None:
-        ok = are_equivalent(check["expression"], check["answer"])
+        ok = are_equivalent(check["expression"], check["answer"], euler=euler)
     else:
-        ok = abs(N(parse(check["expression"]) - parse(check["answer"]))) <= tolerance
+        ok = abs(N(parse(check["expression"], euler=euler)
+                   - parse(check["answer"], euler=euler))) <= tolerance
     if not ok:
         return f"{check['answer']} is not the value of {check['expression']}"
     form = check.get("form")
@@ -107,6 +129,85 @@ def _identity(check: dict) -> str | None:
     return f"{check['equation']} is not true for every value"
 
 
+ROUNDING = ("tolerance", "decimal_places", "significant_figures")
+WRITTEN_FORMS = ("factorised", "expanded", *FORMS)
+
+
+def _written_as(text: str, form: str, subject: str | None) -> bool:
+    """The answer is written in the form asked for, by the rule live marking uses."""
+    right = without_subject(text, subject)
+    if right is None and "=" in text:
+        raise ValueError("a form cannot be enforced on an answer that is an equation")
+    return bool(check_working([text], {"expression": right or text, "form": form,
+                                       **({"subject": subject} if subject else {})}
+                              ).final_answer_correct)
+
+
+def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
+    """An A-Level check that also holds the answer to the form the item asks for.
+
+    Content checking and live marking must agree: a model answer that passes here in the wrong
+    form would be marked wrong for the learner who types it.
+    """
+    def run(check: dict) -> str | None:
+        form = check.get("form")
+        if form is not None and (form not in WRITTEN_FORMS or kind == "partial_fractions"):
+            raise ValueError(f"the form {form!r} cannot be enforced for {kind}")
+        error = work(check)
+        if error is not None or form is None:
+            return error
+        answers = check["solutions"] if "answer" not in check else [check["answer"]]
+        for answer in answers:
+            if not _written_as(answer, form, check.get("subject")):
+                return f"{answer} is not written as {form}"
+        return None
+    return run
+COMPUTED_VALUES = {
+    "derivative": calculus.derivative_value,
+    "integral": calculus.integral_value,
+    "compose": functions.compose_value,
+    "inverse": functions.inverse_value,
+    "implicit_derivative": calculus.implicit_value,
+    "parametric_derivative": calculus.parametric_value,
+    **coordinate.VALUES,
+    **sequences.VALUES,
+    **trigonometry.VALUES,
+}
+
+
+def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
+    """An A-Level check whose answer may be a rounded number, compared as ``value`` compares."""
+    def run(check: dict) -> str | None:
+        # Only rounding or a tolerance makes it a number to compare as one; a form alone (an
+        # answer "as a fraction", "factorised") is checked on the answer as it is written.
+        if not any(key in check for key in ROUNDING):
+            return exact(check)
+        value = COMPUTED_VALUES[kind](check)
+        tolerance = check.get("tolerance")
+        if "decimal_places" in check or "significant_figures" in check:
+            ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
+        elif tolerance is None:
+            ok = is_zero(value - parse(check["answer"], exact=True, euler=True))
+        else:
+            ok = abs(N(value - parse(check["answer"], exact=True, euler=True))) <= tolerance
+        if not ok:
+            return f"{check['answer']} is not the value of this {kind}"
+        form = check.get("form")
+        if form and not in_form(check["answer"], form):
+            return f"{check['answer']} is not written as {form}"
+        return None
+    return run
+
+
+# Every A-Level method: a rounded or toleranced answer is compared as a number, and every answer
+# is held to the form the item asks for.
+_METHODS = {
+    **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS,
+}
+A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
+           for kind, work in _METHODS.items()}
+
 KINDS: dict[str, Callable[[dict], str | None]] = {
     "solve": _solve,
     "value": _value,
@@ -116,6 +217,8 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     "identity": _identity,
     **facts.KINDS,
     **cs_facts.KINDS,
+    **A_LEVEL,
+    **equation.KINDS,
 }
 
 
@@ -125,7 +228,7 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
-    except (ValueError, KeyError, TypeError, ArithmeticError) as err:
+    except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
         "id": check.get("id"), "ok": False, "error": error}
