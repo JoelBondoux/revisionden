@@ -196,7 +196,7 @@
     "id": "gcse-maths-h-r15-0103",
     "topic": "gcse-maths-h-r15",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 50,
     "prompt": "At 9:00 a car is 12 km from home. At 9:40 it is 60 km from home. Work out its average rate of change of distance, in km per minute.",

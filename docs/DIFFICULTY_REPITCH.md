@@ -108,3 +108,76 @@ needs a clearer rule before the other strands are re-pitched.
 | R5-0109  | 3    | 2     | Routine ratio problem: use 1:4, so 30 kg is 4 parts, find 1 part then total 5 parts.                                     |
 | R5-0112  | 1    | 2     | Routine two-step ratio question: find total parts, then the larger share.                                                |
 | R6-0108  | 4    | 2     | It’s a routine one- or two-step algebra setup and solve: use r = 3/4b and r + b = 35 to find b.                          |
+
+### Second pass under the step-count rule, 2026-12-01
+
+The lead adopted a countable 2 / 3 line (see "Counting steps" in [the guide](DIFFICULTY.md)) and
+the Ratio strand was pitched again against it. 55 items changed from the first pass
+(R12-0105 by two steps: the volume ratio is given, so it is a cube root and one multiplication;
+R11-0105 and R11-0107 up one, because they use density with a different subject).
+
+| Item     | Before | Step rule |
+| -------- | ------ | --------- |
+| R1-0102  | 3      | 2         |
+| R1-0104  | 3      | 2         |
+| R1-0106  | 4      | 3         |
+| R1-0108  | 4      | 3         |
+| R2-0102  | 3      | 2         |
+| R2-0108  | 3      | 2         |
+| R3-0102  | 3      | 2         |
+| R3-0104  | 3      | 2         |
+| R3-0108  | 3      | 2         |
+| R4-0104  | 3      | 2         |
+| R5-0105  | 3      | 2         |
+| R5-0107  | 3      | 2         |
+| R5-0108  | 3      | 2         |
+| R5-0109  | 3      | 2         |
+| R6-0104  | 3      | 2         |
+| R6-0107  | 4      | 3         |
+| R6-0108  | 4      | 3         |
+| R7-0104  | 3      | 2         |
+| R7-0108  | 3      | 2         |
+| R8-0102  | 3      | 2         |
+| R8-0104  | 3      | 2         |
+| R8-0105  | 3      | 2         |
+| R9-0106  | 3      | 2         |
+| R9-0107  | 3      | 2         |
+| R10-0102 | 3      | 2         |
+| R10-0103 | 3      | 2         |
+| R10-0104 | 3      | 2         |
+| R10-0105 | 3      | 2         |
+| R10-0106 | 3      | 2         |
+| R10-0108 | 3      | 2         |
+| R10-0109 | 3      | 2         |
+| R11-0105 | 2      | 3         |
+| R11-0107 | 2      | 3         |
+| R12-0102 | 4      | 3         |
+| R12-0103 | 4      | 3         |
+| R12-0105 | 4      | 2         |
+| R13-0102 | 3      | 2         |
+| R13-0103 | 3      | 2         |
+| R13-0104 | 3      | 2         |
+| R13-0105 | 3      | 2         |
+| R13-0106 | 3      | 2         |
+| R14-0102 | 3      | 2         |
+| R14-0103 | 3      | 2         |
+| R14-0104 | 3      | 2         |
+| R14-0105 | 3      | 2         |
+| R14-0108 | 3      | 2         |
+| R15-0103 | 3      | 2         |
+| R16-0101 | 3      | 2         |
+| R16-0102 | 3      | 2         |
+| R16-0103 | 3      | 2         |
+| R16-0104 | 3      | 2         |
+| R16-0105 | 4      | 3         |
+| R16-0106 | 3      | 2         |
+| R16-0108 | 3      | 2         |
+| R16-0110 | 3      | 2         |
+
+**Independent check, second pass.** The same 50-item sample (offset 1) and a fresh 50 (offset 2),
+rated blind by `openai:gpt-5.4-2026-03-05` against the updated guide: exact agreement 29 of 50
+and 30 of 50, within one step 50 of 50 in both, nothing two steps apart. Of the 41
+disagreements, 32 are on the 1 / 2 line and 9 on the 2 / 3 line. The 1 / 2 line is not yet a
+step count ("one routine step with simple numbers" against "at most two steps"): the model rates
+single-step and recall items 1 where we tag 2, and some two-step flashcards 2 where we tag 1. Taken
+to the lead before the other strands are re-pitched.
