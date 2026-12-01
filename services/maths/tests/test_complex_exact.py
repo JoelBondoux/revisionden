@@ -193,3 +193,101 @@ def test_a_line_whose_roots_cannot_all_be_counted_is_refused_in_working():
 def test_equation_lines_follow_exactly_when_they_have_the_same_roots(lines, follows):
     result = working(lines, {"solutions": ["0"]})
     assert (result.first_wrong_line is None) is follows
+
+
+# ---- the decision comes from the equation as written (Codex on #495, second finding) ---------------
+
+@pytest.mark.parametrize("equation,answers", [
+    ("z + arg(z) - arg(z) = 0", ["0"]),            # arg(0) is not defined: the written equation has no roots
+    ("z |z|/|z| = 0", ["0"]),
+    ("z + conj(z) - conj(z) = 1", ["1"]),
+    ("exp(z) - exp(z) + z = 0", ["0"]),
+    ("z + sin(z) = sin(z)", ["0"]),
+    ("z sqrt(z)/sqrt(z) = 4", ["4"]),
+    ("z^(1/2) z^(1/2) = 4", ["4"]),
+    ("z + 2^z - 2^z = 3", ["3"]),
+    ("z + re(z) - re(z) = 2", ["2"]),
+    ("ln(z) - ln(z) + z^2 = 1", ["1", "-1"]),
+    ("z^(-1/2) z^(1/2) z = 5", ["5"]),
+])
+def test_a_function_of_the_unknown_that_cancels_on_reading_still_makes_the_equation_refused(equation, answers):
+    with pytest.raises(ValueError):
+        roots_match(equation, answers)
+    from app.content_check import run_check
+
+    assert not run_check({"id": "c", "kind": "complex_solve", "equation": equation, "solutions": answers})["ok"]
+
+
+@pytest.mark.parametrize("equation,roots,not_roots", [
+    ("(z^2 - 1)/(z - 1) = 0", ["-1"], ["1"]),
+    ("z (z - 2)/(z - 2) = 0", ["0"], ["2"]),
+    ("z/z = 1", [], ["0", "1"]),                                   # true wherever it is defined, so no finite root set
+    ("(z - 1)(z - 3)/((z - 1)(z + 5)) = 0", ["3"], ["1", "-5"]),
+    ("z^2/z = 0", [], ["0"]),
+    ("1/z + z = 1/z + 2", ["2"], ["0"]),                           # the 1/z cancels, but 0 is still excluded
+    ("(z^2 - 4) z^(-1) = 0", ["2", "-2"], ["0"]),
+])
+def test_every_written_denominator_excludes_its_zeros_cancelled_or_not(equation, roots, not_roots):
+    if roots:
+        assert roots_match(equation, roots)
+    for extra in not_roots:
+        try:
+            assert not roots_match(equation, [*roots, extra])
+        except ValueError:
+            pass                                                   # refused is as good as wrong
+    if not roots:
+        try:
+            assert not roots_match(equation, ["1"])
+        except ValueError:
+            pass
+
+
+@pytest.mark.parametrize("equation,roots", [
+    ("z^2 = arg(i)", ["sqrt(pi/2)", "-sqrt(pi/2)"]),               # a function of a number is just a number
+    ("z^2 + |3 + 4i| z = 0", ["0", "-5"]),
+    ("sqrt(3) z = 3", ["sqrt(3)"]),
+    ("e^(i pi) z = 2", ["-2"]),
+    ("z/2 + 1/3 = 0", ["-2/3"]),
+    ("conj(1 + i) z = 2", ["1 + i"]),
+])
+def test_functions_of_numbers_only_do_not_stop_an_equation_being_a_polynomial(equation, roots):
+    assert roots_match(equation, roots)
+    assert not roots_match(equation, [*roots, "7"])
+
+
+def test_the_list_of_restricted_parts_is_shared_not_rewritten_here():
+    """One list of what "restricted as written" means, in equivalence.py, used by complex mode."""
+    import pathlib
+    import re
+
+    from sympy import Symbol
+
+    from app.equivalence import parse, restricted_parts
+
+    z = Symbol("z")
+    parts = list(restricted_parts(parse("z^2 + 1/(z - 1) + sqrt(z) + sin(z) + z^(-2) + 3^(1/2)", evaluate=False)))
+    assert {str(part) for part in parts} == {"1/(z - 1)", "sqrt(z)", "sin(z)", "z**(-2)", "sqrt(3)", "1/2"}
+    assert all(part.has(z) or part.is_number for part in parts)
+    source = (pathlib.Path(__file__).resolve().parent.parent / "app" / "complex_numbers.py").read_text()
+    assert "restricted_parts" in source and not re.search(r"preorder_traversal", source)
+
+
+# ---- the same "as written" rule on lines of working (Codex on #495, second finding) ---------------
+
+@pytest.mark.parametrize("line", [
+    "z + arg(z) - arg(z) = 0", "z |z|/|z| = 0", "z + conj(z) - conj(z) = 1", "exp(z) - exp(z) + z = 0",
+    "ln(z) - ln(z) + z^2 = 1", "z sqrt(z)/sqrt(z) = 4",
+])
+def test_a_working_line_with_a_function_of_the_unknown_is_refused_cancelled_or_not(line):
+    with pytest.raises(ValueError):
+        working([line, "z = 0"], {"solutions": ["0"]})
+    with pytest.raises(ValueError):
+        working(["z = 0", line], {"solutions": ["0"]})
+
+
+def test_a_working_line_keeps_the_zeros_of_its_written_denominators_out():
+    assert working(["(z^2 - 1)/(z - 1) = 0", "z = -1"], {"solutions": ["-1"]}).first_wrong_line is None
+    assert working(["(z^2 - 1)/(z - 1) = 0", "z = 1 or z = -1"], {"solutions": ["-1"]}).first_wrong_line == 1
+    assert working(["1/z + z = 1/z + 2", "z = 2"], {"solutions": ["2"]}).first_wrong_line is None
+    assert working(["z^2/z = 2", "z = 2"], {"solutions": ["2"]}).first_wrong_line is None
+    assert working(["z^2 = 2z", "z^2/z = 2"], {"solutions": ["2"]}).first_wrong_line == 1     # dividing by z loses 0
