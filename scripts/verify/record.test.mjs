@@ -97,3 +97,30 @@ test('isTwoRunPass reads only the check name, a pass and the fixed two-run prefi
   assert.equal(isTwoRunPass({ ...c, notes: 'one run' }, 'quote-states-result'), false);
   assert.equal(isTwoRunPass({ ...c, result: 'fail' }, 'quote-states-result'), false);
 });
+
+test('combineRuns passes only when every run passes, and keeps each run with its response id', async () => {
+  const { combineRuns } = await import('./record.mjs');
+  const run = (passed, notes, responseId, version = 'v1') => ({
+    passed,
+    notes,
+    responseId,
+    version,
+  });
+  const both = combineRuns([run(true, 'ok', 'r1'), run(true, 'fine', 'r2', 'v2')], {
+    unstable: 'reviewer unstable — individual review',
+  });
+  assert.equal(both.result, 'pass');
+  assert.equal(both.notes, '2 of 2 runs passed. | run 1 (r1): ok | run 2 (r2): fine');
+  assert.equal(both.tool_version, 'v1 / v2');
+  const none = combineRuns([run(false, 'bad', 'r1'), run(false, 'bad', undefined)], {
+    unstable: 'x',
+  });
+  assert.equal(none.result, 'fail');
+  assert.equal(none.notes, '2 of 2 runs failed. | run 1 (r1): bad | run 2 (no response id): bad');
+  assert.equal(none.tool_version, 'v1');
+  const split = combineRuns([run(true, 'ok', 'r1'), run(false, 'bad', 'r2')], {
+    unstable: 'model unstable — not verified',
+  });
+  assert.equal(split.result, 'fail');
+  assert.match(split.notes, /^model unstable — not verified: 1 of 2 runs passed\. \| run 1/);
+});

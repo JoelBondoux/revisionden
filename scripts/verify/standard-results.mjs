@@ -5,7 +5,7 @@
 // engine proof replaces (2); definitions keep individual approval.
 import { isOfficialQuote } from '../content/validate.mjs';
 import { writerProviderOf } from './blind-answer.mjs';
-import { stamp, TWO_RUN_PASS } from './record.mjs';
+import { combineRuns, stamp } from './record.mjs';
 
 export const QUOTE_STATES_SCHEMA = {
   type: 'object',
@@ -82,15 +82,11 @@ export async function runQuoteStatesResult(result, provider, { now = () => new D
   if (!quotes.length) throw new Error(`${result.id} has no quoted DfE or gov.uk citation`);
   const runs = [];
   for (let i = 0; i < 2; i += 1) runs.push(await once(result.statement, quotes, provider));
-  const ok = runs.filter((r) => r.ok).length;
-  const verdict = ok === runs.length ? 'pass' : 'fail';
-  const head =
-    ok === runs.length
-      ? TWO_RUN_PASS
-      : ok === 0
-        ? `${runs.length} of ${runs.length} runs failed.`
-        : `model unstable — not verified: ${ok} of ${runs.length} runs passed.`;
-  const each = runs.map((r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.notes}`);
+  const combined = combineRuns(
+    runs.map((r) => ({ ...r, passed: r.ok, version: r.modelVersion })),
+    { unstable: 'model unstable — not verified' },
+  );
+  const verdict = combined.result;
   return {
     id: result.id,
     result: verdict,
@@ -98,9 +94,9 @@ export async function runQuoteStatesResult(result, provider, { now = () => new D
       name: 'quote-states-result',
       result: verdict,
       tool: `${provider.provider}:${provider.model}`,
-      tool_version: [...new Set(runs.map((r) => r.modelVersion))].join(' / '),
+      tool_version: combined.tool_version,
       at: stamp(now()),
-      notes: [head, ...each].join(' | '),
+      notes: combined.notes,
     },
   };
 }
