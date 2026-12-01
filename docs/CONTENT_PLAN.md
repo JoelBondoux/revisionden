@@ -203,6 +203,16 @@ Each cites its leaf by location and quotes the DfE line "Boolean algebra"; every
 and the other named rules, the full adder, the D type flip-flop) and need individual human
 approval.
 
+## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
+
+`content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
+the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
+with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
+quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
+only. The optional papers are awaiting the owner and are not in the tree. Record:
+[`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
+Still `draft`; no items yet.
+
 ## Citation conventions (settled while sourcing the pilot)
 
 - **`url`** points at the document itself (the PDF), not the qualification page, so the
