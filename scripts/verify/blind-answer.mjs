@@ -489,19 +489,19 @@ async function latexVerdict(item, answer, maths) {
   if (item.type === 'worked_maths' && Array.isArray(item.answer?.solutions)) {
     const want = item.answer.solutions;
     const got = solutionsOf(answer);
-    const unused = new Set(got);
+    // Each expected solution needs its own given solution, so a repeat never stands in for a
+    // missing one (Codex on #510).
+    const unused = [...got];
+    let ok = got.length === want.length;
     for (const w of want) {
-      let found = null;
-      for (const g of unused) {
-        if (await engineAgrees(item, w, g, maths)) {
-          found = g;
-          break;
-        }
+      if (!ok) break;
+      let found = -1;
+      for (let k = 0; k < unused.length && found < 0; k++) {
+        if (await engineAgrees(item, w, unused[k], maths)) found = k;
       }
-      if (found === null) break;
-      unused.delete(found);
+      if (found < 0) ok = false;
+      else unused.splice(found, 1);
     }
-    const ok = got.length === want.length && unused.size === 0;
     return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} solutions`] };
   }
   const value = item.answer?.value;

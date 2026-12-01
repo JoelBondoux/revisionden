@@ -1040,3 +1040,28 @@ test('a LaTeX plus-minus never passes against one branch of it (Codex on #510)',
   const n = await runBlindAnswer(negated, said('$-(x/2+1)$'), { now: AT, maths: evaluatingMaths });
   assert.equal(n.result, 'fail');
 });
+
+test('a repeated solution never stands in for a missing one (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-repeat', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { solutions: ['1', '2'] },
+    verify: { method: 'solve', equation: 'x' },
+  });
+  const run = async (answer) =>
+    (await runBlindAnswer(item, said(answer), { now: AT, maths: evaluatingMaths })).result;
+  assert.equal(await run('$x=1, x=1$'), 'fail');
+  assert.equal(await run('$x=2, x=1, x=1$'), 'fail');
+  assert.equal(await run('$x=2, x=1$'), 'pass');
+});
+
+test('a mixed number in LaTeX is never read as a product (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-mixed', undefined, {
+    type: 'numeric',
+    prompt: 'Fixture?',
+    answer: { value: '1' },
+    verify: { expression: '1' },
+  });
+  const r = await runBlindAnswer(item, said('2\\frac{1}{2}'), { now: AT, maths: evaluatingMaths });
+  assert.equal(r.result, 'fail');
+});

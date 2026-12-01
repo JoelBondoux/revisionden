@@ -85,6 +85,9 @@ function convert(text, at, inGroup) {
       const name = /^[a-zA-Z]+/.exec(text.slice(i + 1))?.[0] ?? text[i + 1] ?? '';
       i += 1 + name.length;
       if (FRACTIONS.has(name)) {
+        // A number just before a fraction may be a mixed number ("2\frac{1}{2}" is 2½, not 1), so
+        // it is not guessed either way (Codex on #510).
+        if (/\d\s*$/.test(out)) throw new NotUnderstood();
         const top = group();
         const bottom = group();
         emit(

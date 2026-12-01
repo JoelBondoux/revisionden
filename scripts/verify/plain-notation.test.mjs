@@ -33,7 +33,7 @@ test('every converted group is bracketed, nested ones too (lead ruling on #510)'
 test('a converted group next to anything is joined by an explicit * (Codex and lead on #510)', () => {
   assert.equal(plainNotation('x+\\frac{1}{2}\\frac{3}{4}'), 'x+(1/2)*(3/4)');
   assert.equal(plainNotation('\\frac{3}{8}^{2}'), '(3/8)^(2)');
-  assert.equal(plainNotation('2\\frac{x}{3}'), '2*((x)/(3))');
+  assert.equal(plainNotation('x\\frac{1}{2}'), 'x*(1/2)');
   assert.equal(plainNotation('x = \\frac{1}{2}, x = -\\frac{3}{4}'), 'x = (1/2), x = -(3/4)');
 });
 
@@ -63,6 +63,10 @@ test('anything it does not understand is null, so the answer is a mismatch (fail
     // \pm is two answers, but the expression check reads +- as minus (Codex on #510).
     'x = 2 \\pm \\sqrt{3}',
     'x\\pm1',
+    // A number just before a fraction may be a mixed number (2½), so it is not guessed (Codex on #510).
+    '2\\frac{1}{2}',
+    '2 \\frac{1}{2}',
+    '2\\frac{x}{3}',
     '\\begin{pmatrix}1\\\\2\\end{pmatrix}',
     '\\frac{1}{2',
     '\\binom{5}{2}',
@@ -76,7 +80,7 @@ test('converting LaTeX keeps the value: each case evaluates to its intended valu
   const cases = [
     ['x+\\frac{1}{2}\\frac{3}{4}', (x) => x + 3 / 8],
     ['\\frac{3}{8}^{2}', () => 9 / 64],
-    ['2\\frac{x}{3}', (x) => (2 * x) / 3],
+    ['x\\frac{2}{3}', (x) => (2 * x) / 3],
     ['\\frac{x+1}{x-1}', (x) => (x + 1) / (x - 1)],
     ['\\sqrt{x}\\frac{1}{2}', (x) => Math.sqrt(x) / 2],
     ['x^{2}\\sqrt{4}', (x) => x ** 2 * 2],
