@@ -11,8 +11,14 @@
     "learning_point": "gcse-maths-h-g17-lp-circle",
     "expected_seconds": 35,
     "prompt": "A circle has a diameter of 10 cm. Work out its circumference. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "31.4", "unit": "cm", "decimal_places": 1 },
-    "verify": { "expression": "pi * 10" },
+    "answer": {
+      "value": "31.4",
+      "unit": "cm",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "pi * 10"
+    },
     "marks": 1,
     "explanation": "Circumference = πd = π × 10 = 31.415… ≈ 31.4 cm.",
     "hint": "Use the formula for circumference with the diameter.",
@@ -129,8 +135,14 @@
     "learning_point": "gcse-maths-h-g17-lp-circle",
     "expected_seconds": 35,
     "prompt": "A circle has a radius of 7 cm. Work out its circumference. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "43.98", "unit": "cm", "decimal_places": 2 },
-    "verify": { "expression": "2 * pi * 7" },
+    "answer": {
+      "value": "43.98",
+      "unit": "cm",
+      "decimal_places": 2
+    },
+    "verify": {
+      "expression": "2 * pi * 7"
+    },
     "marks": 1,
     "explanation": "Circumference = 2πr = 2 × π × 7 = 14π = 43.982… ≈ 43.98 cm.",
     "hint": "Use the formula for circumference with the radius.",
@@ -244,8 +256,14 @@
     "learning_point": "gcse-maths-h-g17-lp-circle",
     "expected_seconds": 35,
     "prompt": "A circle has a radius of 5 cm. Work out its area. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "78.5", "unit": "cm²", "decimal_places": 1 },
-    "verify": { "expression": "pi * 5^2" },
+    "answer": {
+      "value": "78.5",
+      "unit": "cm²",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "pi * 5^2"
+    },
     "marks": 1,
     "explanation": "Area = πr² = π × 25 = 78.539… ≈ 78.5 cm².",
     "hint": "Square the radius first, then multiply by π.",
@@ -362,8 +380,14 @@
     "learning_point": "gcse-maths-h-g17-lp-composite",
     "expected_seconds": 50,
     "prompt": "A semicircle has a diameter of 8 cm. Work out its perimeter (the curved edge and the diameter). Give your answer correct to 2 decimal places.",
-    "answer": { "value": "20.57", "unit": "cm", "decimal_places": 2 },
-    "verify": { "expression": "pi * 8 / 2 + 8" },
+    "answer": {
+      "value": "20.57",
+      "unit": "cm",
+      "decimal_places": 2
+    },
+    "verify": {
+      "expression": "pi * 8 / 2 + 8"
+    },
     "marks": 1,
     "explanation": "The curved edge is half the circumference: π × 8 ÷ 2 = 4π = 12.566… cm. Add the diameter: 12.566… + 8 = 20.566… ≈ 20.57 cm.",
     "hint": "Half the circumference, plus the straight edge.",
@@ -477,8 +501,14 @@
     "learning_point": "gcse-maths-h-g17-lp-composite",
     "expected_seconds": 60,
     "prompt": "A shape is a rectangle 10 cm by 6 cm with a semicircle on one of its 6 cm sides (the semicircle’s diameter is that side). Work out the total area. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "74.1", "unit": "cm²", "decimal_places": 1 },
-    "verify": { "expression": "10 * 6 + pi * 3^2 / 2" },
+    "answer": {
+      "value": "74.1",
+      "unit": "cm²",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "10 * 6 + pi * 3^2 / 2"
+    },
     "marks": 3,
     "mark_scheme": ["M1 for 10 × 6 = 60", "M1 for π × 3² ÷ 2", "A1 for 74.1"],
     "explanation": "Rectangle: 10 × 6 = 60 cm². Semicircle of radius 3: π × 3² ÷ 2 = 4.5π = 14.137… cm². Total = 74.137… ≈ 74.1 cm².",
@@ -592,8 +622,15 @@
     "learning_point": "gcse-maths-h-g17-lp-solids",
     "expected_seconds": 45,
     "prompt": "The volume of a sphere is V = 4/3 πr³. Work out the volume of a sphere with radius 3 cm. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "113.1", "unit": "cm³", "decimal_places": 1, "subject": "V" },
-    "verify": { "expression": "4/3 * pi * 3^3" },
+    "answer": {
+      "value": "113.1",
+      "unit": "cm³",
+      "decimal_places": 1,
+      "subject": "V"
+    },
+    "verify": {
+      "expression": "4/3 * pi * 3^3"
+    },
     "marks": 1,
     "explanation": "V = 4/3 × π × 27 = 36π = 113.097… ≈ 113.1 cm³.",
     "hint": "Cube the radius first.",
@@ -685,8 +722,15 @@
     "learning_point": "gcse-maths-h-g17-lp-solids",
     "expected_seconds": 45,
     "prompt": "The volume of a cone is V = 1/3 πr²h. Work out the volume of a cone with radius 4 cm and height 9 cm. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "150.8", "unit": "cm³", "decimal_places": 1, "subject": "V" },
-    "verify": { "expression": "1/3 * pi * 4^2 * 9" },
+    "answer": {
+      "value": "150.8",
+      "unit": "cm³",
+      "decimal_places": 1,
+      "subject": "V"
+    },
+    "verify": {
+      "expression": "1/3 * pi * 4^2 * 9"
+    },
     "marks": 1,
     "explanation": "V = 1/3 × π × 16 × 9 = 48π = 150.796… ≈ 150.8 cm³.",
     "hint": "Square the radius, multiply by the height and π, then divide by 3.",
@@ -778,8 +822,13 @@
     "learning_point": "gcse-maths-h-g17-lp-solids",
     "expected_seconds": 40,
     "prompt": "The volume of a pyramid is 1/3 × area of base × height. A pyramid has a square base of side 6 cm and a height of 10 cm. Work out its volume.",
-    "answer": { "value": "120", "unit": "cm³" },
-    "verify": { "expression": "1/3 * 6^2 * 10" },
+    "answer": {
+      "value": "120",
+      "unit": "cm³"
+    },
+    "verify": {
+      "expression": "1/3 * 6^2 * 10"
+    },
     "marks": 1,
     "explanation": "Area of base = 6 × 6 = 36 cm². V = 1/3 × 36 × 10 = 120 cm³.",
     "hint": "Find the area of the square base first.",
@@ -871,8 +920,15 @@
     "learning_point": "gcse-maths-h-g17-lp-solids",
     "expected_seconds": 45,
     "prompt": "The surface area of a sphere is A = 4πr². Work out the surface area of a sphere with radius 2 cm. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "50.27", "unit": "cm²", "decimal_places": 2, "subject": "A" },
-    "verify": { "expression": "4 * pi * 2^2" },
+    "answer": {
+      "value": "50.27",
+      "unit": "cm²",
+      "decimal_places": 2,
+      "subject": "A"
+    },
+    "verify": {
+      "expression": "4 * pi * 2^2"
+    },
     "marks": 1,
     "explanation": "A = 4 × π × 4 = 16π = 50.265… ≈ 50.27 cm².",
     "hint": "Square the radius, then multiply by 4π.",
@@ -965,8 +1021,13 @@
     "learning_point": "gcse-maths-h-g17-lp-circle",
     "expected_seconds": 45,
     "prompt": "A circle has an area of 49π cm². Work out its radius.",
-    "answer": { "value": "7", "unit": "cm" },
-    "verify": { "expression": "sqrt(49)" },
+    "answer": {
+      "value": "7",
+      "unit": "cm"
+    },
+    "verify": {
+      "expression": "sqrt(49)"
+    },
     "marks": 1,
     "explanation": "πr² = 49π, so r² = 49 and r = 7 cm (a length is positive).",
     "hint": "Divide both sides of πr² = 49π by π.",
@@ -1084,7 +1145,9 @@
     "expected_seconds": 15,
     "front": "Write the formula for the circumference C of a circle with diameter d.",
     "back": "C = πd",
-    "back_formula": { "formula": "C = pi*d" },
+    "back_formula": {
+      "formula": "C = pi*d"
+    },
     "explanation": "The circumference is π times the diameter.",
     "hint": "It uses π and the diameter.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
@@ -1193,7 +1256,9 @@
     "expected_seconds": 15,
     "front": "Write the formula for the circumference C of a circle with radius r.",
     "back": "C = 2πr",
-    "back_formula": { "formula": "C = 2*pi*r" },
+    "back_formula": {
+      "formula": "C = 2*pi*r"
+    },
     "explanation": "The diameter is 2r, so C = π × 2r = 2πr.",
     "hint": "The diameter is twice the radius.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
@@ -1299,7 +1364,9 @@
     "expected_seconds": 15,
     "front": "Write the formula for the area A of a circle with radius r.",
     "back": "A = πr²",
-    "back_formula": { "formula": "A = pi*r^2" },
+    "back_formula": {
+      "formula": "A = pi*r^2"
+    },
     "explanation": "The area of a circle is π times the radius squared.",
     "hint": "It uses π and the radius squared.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
@@ -1404,8 +1471,14 @@
     "learning_point": "gcse-maths-h-g17-lp-composite",
     "expected_seconds": 60,
     "prompt": "A square has sides of 8 cm. A quarter circle of radius 8 cm, centred on one corner of the square, is cut out. Work out the area that is left. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "13.7", "unit": "cm²", "decimal_places": 1 },
-    "verify": { "expression": "8^2 - pi * 8^2 / 4" },
+    "answer": {
+      "value": "13.7",
+      "unit": "cm²",
+      "decimal_places": 1
+    },
+    "verify": {
+      "expression": "8^2 - pi * 8^2 / 4"
+    },
     "marks": 1,
     "explanation": "Square: 8 × 8 = 64 cm². Quarter circle: π × 8² ÷ 4 = 16π = 50.265… cm². Left: 64 - 50.265… = 13.734… ≈ 13.7 cm².",
     "hint": "Subtract the quarter circle from the square.",
@@ -1506,6 +1579,186 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:18:22Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g17-0115",
+    "topic": "gcse-maths-h-g17",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-g17-lp-composite",
+    "expected_seconds": 45,
+    "prompt": "A shape is made from two rectangles that do not overlap. One is 5 cm by 3 cm and the other is 4 cm by 2 cm. Work out the total area of the shape.",
+    "answer": {
+      "value": "23",
+      "unit": "cm²"
+    },
+    "marks": 1,
+    "verify": {
+      "expression": "5*3 + 4*2"
+    },
+    "explanation": "Area of the first rectangle = 5 × 3 = 15 cm². Area of the second = 4 × 2 = 8 cm². Total area = 15 + 8 = 23 cm².",
+    "hint": "Find the area of each rectangle, then add them.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G17",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+        "quote": "areas of circles and composite shapes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G17, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 2 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:36Z",
+          "notes": "model answered \"23 cm^2\"; expected \"23\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:37Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g17-0116",
+    "topic": "gcse-maths-h-g17",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-g17-lp-composite",
+    "expected_seconds": 45,
+    "prompt": "A shape is a square of side 4 cm with a triangle on top. The triangle has a base of 4 cm (the top side of the square) and a perpendicular height of 3 cm. Work out the total area of the shape.",
+    "answer": {
+      "value": "22",
+      "unit": "cm²"
+    },
+    "marks": 1,
+    "verify": {
+      "expression": "4*4 + (1/2)*4*3"
+    },
+    "explanation": "Area of the square = 4 × 4 = 16 cm². Area of the triangle = (1/2) × 4 × 3 = 6 cm². Total area = 16 + 6 = 22 cm².",
+    "hint": "Find the area of the square and the area of the triangle, then add them.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G17",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G17",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+        "quote": "areas of circles and composite shapes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G17, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 2 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:10Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:39Z",
+          "notes": "model answered \"22 cm^2\"; expected \"22\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:41Z",
+          "notes": "no problems found"
         }
       ]
     }
