@@ -304,12 +304,13 @@ tab say so to screen readers.
 
 ## Dev style tester (J12c, owner request 2026-11-26)
 
-On the dev environment only, Settings → Effect style has a dashed "Tester: try any style" box
+When the API allows it (a local run only since J20), Settings → Effect style has a dashed "Tester: try any style" box
 ("Dev only: doesn't unlock anything for real."): any style (all ten), Light or Dark, and
 Standard or Colour-blind colours, applied at once. The API decides: `GET
 /v1/student/rewards/effect-styles` adds `testerStyles` only when `ENVIRONMENT=development` and
-`STYLE_TESTER=true` (set for `env.dev` in `apps/api/wrangler.toml`; a config test checks staging
-and production never set it, and local MSW mocks send it). The web shows the box only when that
+`STYLE_TESTER=true` (set in `apps/api/.dev.vars` for a local run; J20 took it off `env.dev`, and
+a config test checks dev, staging and production never set it in `apps/api/wrangler.toml`; local
+MSW mocks still send it). The web shows the box only when that
 list arrives, so a stray build cannot show it. The style being tried is saved on the device
 (`revisionden.effectStyleTester`), apart from the real choice, and only counts while the server
 still sends the list; "Reset to my unlocked style" clears it. Trying a style grants no reward,
@@ -392,6 +393,8 @@ in view without scrolling. At 320 px or 200% text the page may scroll up and dow
     "Comeback!" in the feedback): `--color-primary-edge`, a deeper main colour in light mode and
     the light accent in dark. "+XP" also drops its look's shadow and outranks the look's own
     colour;
+  - **the header XP count** (J19) also sits on a solid `--color-surface` chip, because a look's
+    page art (Garden Grow dark's glow) stays put while the lesson scrolls and can land behind it;
   - **on an arena surface** (a card that paints `--arena-bg`, such as the Lesson complete stat
     cards, W18): `--arena-glow`;
   - never `--arena-gold` as text on the page (it is 1.4:1 on a light page).

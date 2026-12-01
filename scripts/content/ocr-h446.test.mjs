@@ -131,8 +131,12 @@ test('every A-Level Computer Science item links to an H446 leaf and stays draft'
       data.citations.some((c) => c.url === SPEC_URL && c.source_type === 'location' && !c.quote),
       data.id,
     );
+    // Decision 0013: where no DfE line covers the topic (Little Man Computer, 1.2.4(c)), an item
+    // cites by location only and must wait for individual approval.
+    const locationOnly = data.citations.every((c) => c.source_type === 'location');
     assert.ok(
-      data.citations.some((c) => c.url === DFE_URL && c.quote),
+      data.citations.some((c) => c.url === DFE_URL && c.quote) ||
+        (locationOnly && data.needs_human_approval === true),
       data.id,
     );
   }

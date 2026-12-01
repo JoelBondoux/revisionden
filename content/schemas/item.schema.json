@@ -206,7 +206,10 @@
                   "cs_arithmetic",
                   "cs_base",
                   "cs_signed",
-                  "cs_logic_equivalence"
+                  "cs_logic_equivalence",
+                  "complex_value",
+                  "complex_expression",
+                  "complex_solve"
                 ]
               }
             }
@@ -521,6 +524,9 @@
           "properties": {
             "expression": {
               "$ref": "#/$defs/maths"
+            },
+            "domain": {
+              "$ref": "#/$defs/complex_domain"
             }
           },
           "additionalProperties": false,
@@ -589,9 +595,18 @@
                 "variable": {
                   "type": "string",
                   "pattern": "^[a-zA-Z]$"
+                },
+                "domain": {
+                  "$ref": "#/$defs/complex_domain"
+                },
+                "form": {
+                  "$ref": "#/$defs/complex_form"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "dependentRequired": {
+                "form": ["domain"]
+              }
             },
             {
               "type": "object",
@@ -604,10 +619,30 @@
                   "$ref": "#/$defs/maths"
                 },
                 "form": {
-                  "enum": ["factorised", "expanded"]
+                  "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
+                },
+                "domain": {
+                  "$ref": "#/$defs/complex_domain"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "if": {
+                "required": ["domain"]
+              },
+              "then": {
+                "properties": {
+                  "form": {
+                    "$ref": "#/$defs/complex_form"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "form": {
+                    "enum": ["factorised", "expanded"]
+                  }
+                }
+              }
             }
           ]
         },
@@ -622,6 +657,19 @@
         },
         "marks": {
           "$ref": "#/$defs/marks"
+        }
+      },
+      "if": {
+        "required": ["verify"],
+        "properties": {
+          "verify": {
+            "required": ["domain"]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": ["steps"]
         }
       }
     },
@@ -749,6 +797,14 @@
           "description": "Set on the last tile step of the lesson: after it is checked the student is asked the one-tap \"Did this help?\" (no text)."
         }
       }
+    },
+    "complex_domain": {
+      "const": "complex",
+      "description": "Opt in to complex mode (S7): the maths engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj. Without it, i is an ordinary letter."
+    },
+    "complex_form": {
+      "enum": ["cartesian", "modulus_argument", "exponential"],
+      "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
     }
   }
 }

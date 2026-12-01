@@ -95,7 +95,7 @@ item's review passes, the tool stores the SHA-256 of each relied-on statement in
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
@@ -116,6 +116,11 @@ expression is computation with an empty rule, not a rule.
 | `parallel`       | `lines` (two equations), optional `parallel` (true/false)   | Numeric lines: parallel or not as claimed (gradients and intersection agree). Letter gradients: the lines meet at one point exactly when the gradients differ          |
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
+
+**Complex-number fact proofs (S7).** A fact's `engine` can also be `complex_value`,
+`complex_expression` or `complex_solve` (fields as for the item checks of the same names, under
+"Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
+`{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
@@ -466,6 +471,20 @@ jsonb, so one such character fails the whole content sync (22P05).
 **Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
 may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
+**Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
+`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+stays an ordinary letter). Methods:
+
+| Item                               | Engine check         | Confirms                                                                                        |
+| ---------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------- |
+| numeric                            | `complex_value`      | `answer.value` is the value of `verify.expression` (`abs`, `arg`, `re`, `im`, `conj` allowed)   |
+| worked maths, `method: expression` | `complex_expression` | `answer.expression` is the same complex number, in `verify.form` if set                         |
+| worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
+
+`verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
+-π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
+`steps`. The blind-answer step does not compare complex answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they

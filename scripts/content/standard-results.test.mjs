@@ -6,7 +6,13 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadContent, loadStandardResults, statementHash, validateContent } from './validate.mjs';
+import {
+  immutabilityErrors,
+  loadContent,
+  loadStandardResults,
+  statementHash,
+  validateContent,
+} from './validate.mjs';
 import { citation, draft, quotedCitation, verified } from './test-helpers.mjs';
 
 const subject = {
@@ -347,4 +353,17 @@ test('a verified result cannot keep a failed check', async () => {
       /verified standard result has a failed quote-check check/.test(m),
     ),
   );
+});
+
+test('an edit to a verified standard result needs a higher version', () => {
+  const old = result({ verification: verifiedWith('maths-engine') });
+  const before = withResult(old, []);
+  const edited = { ...old, statement: 'The gradient is rise over run.' };
+  const same = immutabilityErrors(before, withResult(edited, [])).map((e) => e.message);
+  assert.ok(same.some((m) => /verified version 1 was changed; edits need version 2/.test(m)));
+  const bumped = {
+    ...edited,
+    verification: { ...edited.verification, status: 'draft', version: 2 },
+  };
+  assert.deepEqual(immutabilityErrors(before, withResult(bumped, [])), []);
 });
