@@ -1392,11 +1392,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:18:07Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:39Z",
+          "at": "2026-12-01T07:44:22Z",
           "notes": "model answered \"9 cm\"; expected \"9\""
         },
         {
@@ -1404,16 +1412,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:42Z",
-          "notes": "unsupported_claim (hint): The hint states 'The perpendicular from the centre cuts the chord in half.' This is a factual circle-theorem claim not shown by the checked arithmetic, so under the stated rules it needs support from the quoted sources. The cited source only broadly mentions circle theorems and does not explicitly quote this result.; unsupported_claim (explanation): The explanation uses the claim that half the chord is 12 cm, which depends on the unstated theorem that a perpendicular from the centre to a chord bisects the chord. Under the stated rules, this factual claim needs support from the quoted sources, but the quotations provided do not explicitly state it.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:18:07Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:24Z",
+          "notes": "unsupported_claim (explanation): The explanation uses the step “The distance is √(15² - 12²)”, which relies on Pythagoras’ theorem being applied to a right-angled triangle formed by the radius, half-chord, and perpendicular distance. The sources include Pythagoras’ theorem as a topic, but no quoted source or declared fact here states that this specific triangle is right-angled, so this factual claim is not backed by a quoted source or declared fact.; relied on declared fact 1 (The perpendicular from the centre of a circle to a chord bisects the chord.)"
         }
       ]
     }
