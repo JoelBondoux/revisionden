@@ -77,6 +77,24 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
 `pnpm content:validate` uses it to verify every maths answer in `content/`.
 
+A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
+`integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`differential_equation`,
+`compose`, `inverse` and `partial_fractions`. The engine works the
+answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
+`real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
+rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
+Coordinate geometry kinds (`app/coordinate.py`): `line`, `circle`, `circle_tangent`,
+`intersection` and `cartesian`. The engine builds the line, circle, tangent or Cartesian curve
+from how the question gives it, and an answer passes only when it is that same curve. A
+parametrisation that traces only part of its curve must state the part (`x_range` or `y_range`),
+which the engine checks; what it cannot decide is an error.
+
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the
