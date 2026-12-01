@@ -106,8 +106,25 @@ committed (public repository); the quote checker caches it outside the repo.
   - Review fixes made from these results: Karnaugh questions now ask for the simplest sum of
     products (a factored form can have fewer letters), and every item that uses OCR's symbols
     lists their meaning as a fact.
-  - The re-citation (2026-12-01) changed every item, so these results were reset; the review is
-    re-run once the reviewer understands location-only citations.
+  - The re-citation (2026-12-01) changed every item, so these results were reset.
+- Model checks re-run on every item, 2026-12-01, with the location-aware reviewer (#507; OpenAI
+  `gpt-5.4-2026-03-05`): blind answer 54 of 63, adversarial review 29 of 63. Every failure was
+  checked by code; none found a wrong item.
+  - The 9 blind failures (5 truth tables, 2 flip-flop counts, 2 Karnaugh maps) are the model's
+    own errors: a separate evaluator gives every stored answer. They go to individual review.
+  - Karnaugh maps and simplifying (20 failures): the 5 "wrong answer" and 3 "second correct
+    option" claims are false; a brute force over every row shows exactly one option matches each
+    map or expression, the marked one. Most other findings flag the explanation's "each other
+    option is 1 for a different set of inputs" or "the same truth table on all 8 rows": true, and
+    the template's recheck proves them (`_only_right_option`), but the reviewer is only told the
+    engine checked the answer. "No sum of products with fewer letters" is true (exhaustive search)
+    but the recheck tests only that no single letter can be dropped, so it rests on individual
+    review.
+  - Defining a problem, De Morgan and naming the rule (12): the same "other options" claim, and
+    explanation steps about the named rules that go beyond the declared facts; all true.
+  - Flip-flop 01 and full adder 09: the "factual errors" are false (2 changes; sum 0). The
+    wording could be clearer ("0 inputs are 1"; listing Q's start value with its values after each
+    edge): suggestions for individual review.
 
 ## Still open
 
