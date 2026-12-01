@@ -7,8 +7,13 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A length is 12 cm, correct to the nearest centimetre. Write down the upper bound of the length.",
-    "answer": { "value": "12.5", "unit": "cm" },
-    "verify": { "expression": "12 + 1/2" },
+    "answer": {
+      "value": "12.5",
+      "unit": "cm"
+    },
+    "verify": {
+      "expression": "12 + 1/2"
+    },
     "marks": 1,
     "explanation": "Lengths from 11.5 cm up to (but not including) 12.5 cm round to 12 cm. The upper bound is 12.5 cm: half a centimetre above 12 cm.",
     "hint": "The bounds are half of the rounding unit either side of the value. Here the unit is 1 cm.",
@@ -101,8 +106,13 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A mass is 4.6 kg, correct to the nearest 0.1 kg. Write down the lower bound of the mass.",
-    "answer": { "value": "4.55", "unit": "kg" },
-    "verify": { "expression": "46/10 - 5/100" },
+    "answer": {
+      "value": "4.55",
+      "unit": "kg"
+    },
+    "verify": {
+      "expression": "46/10 - 5/100"
+    },
     "marks": 1,
     "explanation": "Masses from 4.55 kg up to (but not including) 4.65 kg round to 4.6 kg. The lower bound is 4.55 kg: 0.05 kg below 4.6 kg.",
     "hint": "The value was rounded to the nearest 0.1 kg. Go half of 0.1 below 4.6.",
@@ -195,8 +205,13 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds",
     "expected_seconds": 30,
     "prompt": "A time is 3.20 seconds, correct to the nearest 0.01 second. Write down the upper bound of the time.",
-    "answer": { "value": "3.205", "unit": "s" },
-    "verify": { "expression": "320/100 + 5/1000" },
+    "answer": {
+      "value": "3.205",
+      "unit": "s"
+    },
+    "verify": {
+      "expression": "320/100 + 5/1000"
+    },
     "marks": 1,
     "explanation": "Times from 3.195 s up to (but not including) 3.205 s round to 3.20 s. The upper bound is 3.205 s: 0.005 s above 3.20 s.",
     "hint": "The value was rounded to the nearest 0.01 second. Go half of 0.01 above 3.20.",
@@ -289,8 +304,13 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 120,
     "prompt": "A rectangle measures 8 cm by 5 cm. Each length is correct to the nearest centimetre. Work out the upper bound for the area of the rectangle.",
-    "answer": { "value": "46.75", "unit": "cm^2" },
-    "verify": { "expression": "(8 + 1/2)*(5 + 1/2)" },
+    "answer": {
+      "value": "46.75",
+      "unit": "cm^2"
+    },
+    "verify": {
+      "expression": "(8 + 1/2)*(5 + 1/2)"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 8.5 × 5.5", "A1 for 46.75"],
     "explanation": "The largest area uses the upper bound of each length: 8.5 cm and 5.5 cm. Upper bound of the area = 8.5 × 5.5 = 46.75 cm².",
@@ -383,7 +403,9 @@
         }
       ]
     },
-    "exact": { "quantity": "area" }
+    "exact": {
+      "quantity": "area"
+    }
   },
   {
     "id": "gcse-maths-h-n16-0005",
@@ -393,8 +415,13 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 60,
     "prompt": "a = 6.2 and b = 2.4, both correct to 1 decimal place. Work out the upper bound of a - b.",
-    "answer": { "expression": "3.9" },
-    "verify": { "method": "expression", "expression": "(62/10 + 5/100) - (24/10 - 5/100)" },
+    "answer": {
+      "expression": "3.9"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(62/10 + 5/100) - (24/10 - 5/100)"
+    },
     "steps": ["(6.2 + 0.05) - (2.4 - 0.05)", "6.25 - 2.35", "3.9"],
     "marks": 2,
     "mark_scheme": ["M1 for 6.25 - 2.35 (upper bound of a minus lower bound of b)", "A1 for 3.9"],
@@ -488,8 +515,14 @@
     "learning_point": "gcse-maths-h-n16-lp-bounds-calculations",
     "expected_seconds": 90,
     "prompt": "A runner runs 100 m, correct to the nearest metre, in 12.5 seconds, correct to 1 decimal place. Work out the lower bound of the runner's average speed. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "7.93", "unit": "m/s", "significant_figures": 3 },
-    "verify": { "expression": "(100 - 1/2)/(125/10 + 5/100)" },
+    "answer": {
+      "value": "7.93",
+      "unit": "m/s",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "(100 - 1/2)/(125/10 + 5/100)"
+    },
     "marks": 3,
     "explanation": "The lowest speed comes from the shortest distance and the longest time. Lower bound of the distance = 99.5 m; upper bound of the time = 12.55 s. Speed = 99.5 ÷ 12.55 = 7.928..., which is 7.93 m/s to 3 significant figures.",
     "hint": "The lowest speed comes from the shortest distance and the longest time. Find those bounds, then divide and round.",
@@ -822,6 +855,274 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:36Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n16-0010",
+    "topic": "gcse-maths-h-n16",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-n16-lp-limits-of-accuracy",
+    "expected_seconds": 25,
+    "prompt": "A rod is 50 cm long, correct to the nearest centimetre. Which of these could be its actual length?",
+    "options": ["49.4 cm", "49.6 cm", "50.5 cm", "51 cm"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "49.6 cm rounds to 50 cm to the nearest centimetre. 49.4 cm rounds to 49 cm, and 50.5 cm and 51 cm round to 51 cm.",
+    "hint": "Round each option to the nearest centimetre. Which one gives 50 cm?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N16",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 16 (page 5)",
+        "quote": "apply and interpret limits of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) from the DfE subject content statement N16, Foundation part only (\"apply and interpret limits of accuracy\"; the bold Higher part, upper and lower bounds, is not used). Each option was checked by rounding it in Python to the stated accuracy: exactly one option rounds to the given value. Decision 0008: the item rests on the standard meaning of rounding to a given accuracy (values from half a unit below up to, but not including, half a unit above round to the value), which the specification names (N15, N16) but does not define, so needs_human_approval is set. The hint is a nudge toward the method and does not state the answer.",
+          "at": "2026-12-01T08:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T08:31:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:08:19Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:21Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:23Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific rounding outcomes for 49.6 cm, 49.4 cm, 50.5 cm and 51 cm. These are factual mathematical claims, but the only quoted source supports applying and interpreting limits of accuracy, not these specific outcomes. The item may rely on the declared rounding definition, but that only directly supports the boundary rule; the individual claims in the explanation are not cited or engine-checked.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n16-0011",
+    "topic": "gcse-maths-h-n16",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-n16-lp-limits-of-accuracy",
+    "expected_seconds": 25,
+    "prompt": "Sam's height is 1.6 m, correct to 1 decimal place. Which of these could be Sam's actual height?",
+    "options": ["1.54 m", "1.66 m", "1.64 m", "1.7 m"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "1.64 m rounds to 1.6 m to 1 decimal place. 1.54 m rounds to 1.5 m, and 1.66 m and 1.7 m round to 1.7 m.",
+    "hint": "Round each option to 1 decimal place. Which one gives 1.6 m?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N16",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 16 (page 5)",
+        "quote": "apply and interpret limits of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) from the DfE subject content statement N16, Foundation part only (\"apply and interpret limits of accuracy\"; the bold Higher part, upper and lower bounds, is not used). Each option was checked by rounding it in Python to the stated accuracy: exactly one option rounds to the given value. Decision 0008: the item rests on the standard meaning of rounding to a given accuracy (values from half a unit below up to, but not including, half a unit above round to the value), which the specification names (N15, N16) but does not define, so needs_human_approval is set. The hint is a nudge toward the method and does not state the answer.",
+          "at": "2026-12-01T08:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T08:31:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:08:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:26Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:29Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific rounding results for 1.64 m, 1.54 m, 1.66 m and 1.7 m. These are factual mathematical claims, but the only quoted source supports the general topic 'apply and interpret limits of accuracy' and does not state these particular results. The declared rounding definition supports boundary behaviour, but not these specific worked claims unless explicitly relied on; as written, the explanation makes uncited factual claims.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n16-0012",
+    "topic": "gcse-maths-h-n16",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-n16-lp-limits-of-accuracy",
+    "expected_seconds": 35,
+    "prompt": "A parcel weighs 2.4 kg, correct to 1 decimal place. Could its actual weight be 2.45 kg?",
+    "options": [
+      "Yes, 2.45 kg rounds to 2.4 kg",
+      "No, 2.45 kg rounds to 2.5 kg",
+      "No, the weight must be exactly 2.4 kg"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "2.45 kg rounds up to 2.5 kg to 1 decimal place, so it cannot be the actual weight of a parcel recorded as 2.4 kg. A recorded value of 2.4 kg covers weights from 2.35 kg up to, but not including, 2.45 kg.",
+    "hint": "Round 2.45 kg to 1 decimal place. Is the answer 2.4 kg?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N16",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 16 (page 5)",
+        "quote": "apply and interpret limits of accuracy",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) from the DfE subject content statement N16, Foundation part only (\"apply and interpret limits of accuracy\"; the bold Higher part, upper and lower bounds, is not used). Each option was checked by rounding it in Python to the stated accuracy: exactly one option rounds to the given value. Decision 0008: the item rests on the standard meaning of rounding to a given accuracy (values from half a unit below up to, but not including, half a unit above round to the value), which the specification names (N15, N16) but does not define, so needs_human_approval is set. The hint is a nudge toward the method and does not state the answer.",
+          "at": "2026-12-01T08:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T08:31:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:08:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:32Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:33Z",
+          "notes": "no problems found"
         }
       ]
     }

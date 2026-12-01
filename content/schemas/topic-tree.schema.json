@@ -86,7 +86,25 @@
           "description": "Specification content references, for example A18."
         },
         "higher_only": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "True when the whole topic is assessed only at Higher tier (bold in the DfE subject content type key)."
+        },
+        "learning_points": {
+          "type": "array",
+          "description": "The finer skills taught under this topic. Items name one in learning_point. A point with tier \"higher\" is Higher tier only; without a tier it is for both tiers.",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "tier": {
+                "enum": ["higher"]
+              }
+            },
+            "additionalProperties": false
+          }
         },
         "citations": {
           "$ref": "common.schema.json#/$defs/citations"
