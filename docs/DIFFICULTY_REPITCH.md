@@ -602,9 +602,120 @@ Most of the drop is recall (names, symmetry, congruence conditions, circle and a
 `openai:gpt-5.4-2026-03-05` against the guide: exact agreement 37 of 50 and 41 of 50, within one
 step 49 of 50 and 49 of 50.
 
+## Number (N1 to N16), 2026-12-01
+
+Pitched against the guide. 97 of 172 items changed (92 down, 5 up).
+The lead ruled on two gaps the Number pass found, now in the guide: times-table facts up to 10 × 10 and the powers of 2, 3, 4 and 5 the DfE content expects pupils to recognise (up to 1000) are not steps on their own; and a closed list of named procedures (prime factorisation, HCF/LCM, long multiplication and division, ordering after conversion) counts two steps per number, so one application is a 2. Two clarifications were also agreed: applying an index law is a step, and rounding to an accuracy is a step. N3-0007 and N6-0001 take the lead's tags (2). Most remaining disagreements are the model counting a two-operation line as one step, or a named procedure as one step; the guide decides both. Two items are two steps apart and keep their tags: N10-0006 (0.1666…, which needs 10x and 100x, a choice of method) and N16-0005 (choosing the upper bound of a and the lower bound of b), both 4s against the model's 2.
+
+| Item     | Old | New |
+| -------- | --- | --- |
+| N1-0002  | 3   | 2   |
+| N1-0003  | 3   | 2   |
+| N1-0007  | 3   | 2   |
+| N1-0008  | 3   | 1   |
+| N2-0002  | 3   | 2   |
+| N2-0003  | 4   | 3   |
+| N2-0005  | 2   | 1   |
+| N2-0006  | 2   | 1   |
+| N2-0007  | 2   | 1   |
+| N2-0008  | 3   | 1   |
+| N2-0009  | 3   | 1   |
+| N2-0010  | 3   | 1   |
+| N2-0011  | 3   | 2   |
+| N3-0001  | 2   | 3   |
+| N3-0003  | 3   | 2   |
+| N3-0004  | 2   | 1   |
+| N3-0006  | 3   | 2   |
+| N3-0009  | 3   | 2   |
+| N4-0003  | 3   | 2   |
+| N4-0004  | 3   | 2   |
+| N4-0007  | 4   | 2   |
+| N4-0010  | 4   | 3   |
+| N4-0012  | 2   | 1   |
+| N5-0002  | 3   | 2   |
+| N5-0003  | 4   | 3   |
+| N5-0004  | 2   | 1   |
+| N5-0005  | 3   | 1   |
+| N5-0006  | 3   | 1   |
+| N6-0002  | 2   | 1   |
+| N6-0003  | 3   | 1   |
+| N6-0005  | 3   | 1   |
+| N6-0006  | 3   | 2   |
+| N6-0007  | 2   | 1   |
+| N7-0002  | 3   | 2   |
+| N7-0003  | 4   | 3   |
+| N7-0004  | 4   | 2   |
+| N7-0005  | 4   | 3   |
+| N7-0006  | 3   | 2   |
+| N7-0007  | 3   | 2   |
+| N7-0008  | 4   | 3   |
+| N8-0001  | 3   | 1   |
+| N8-0002  | 3   | 1   |
+| N8-0003  | 4   | 3   |
+| N8-0004  | 4   | 2   |
+| N8-0005  | 4   | 2   |
+| N8-0006  | 4   | 2   |
+| N8-0007  | 4   | 2   |
+| N8-0008  | 3   | 2   |
+| N8-0009  | 3   | 2   |
+| N8-0010  | 4   | 2   |
+| N8-0011  | 2   | 1   |
+| N8-0012  | 2   | 1   |
+| N8-0013  | 2   | 1   |
+| N8-0014  | 4   | 2   |
+| N8-0015  | 4   | 2   |
+| N9-0001  | 2   | 1   |
+| N9-0002  | 2   | 1   |
+| N9-0003  | 2   | 1   |
+| N9-0006  | 3   | 2   |
+| N9-0007  | 2   | 1   |
+| N10-0004 | 4   | 3   |
+| N10-0005 | 4   | 3   |
+| N10-0006 | 5   | 4   |
+| N11-0001 | 2   | 1   |
+| N11-0002 | 2   | 1   |
+| N11-0003 | 2   | 1   |
+| N11-0004 | 3   | 1   |
+| N11-0005 | 3   | 2   |
+| N11-0006 | 3   | 2   |
+| N12-0001 | 2   | 1   |
+| N12-0002 | 3   | 1   |
+| N12-0003 | 3   | 2   |
+| N12-0004 | 2   | 1   |
+| N12-0005 | 3   | 1   |
+| N12-0006 | 3   | 1   |
+| N13-0001 | 1   | 2   |
+| N13-0002 | 1   | 2   |
+| N13-0004 | 3   | 2   |
+| N13-0005 | 3   | 2   |
+| N13-0006 | 4   | 2   |
+| N14-0004 | 3   | 2   |
+| N14-0005 | 3   | 2   |
+| N14-0006 | 4   | 2   |
+| N14-0007 | 1   | 2   |
+| N14-0008 | 1   | 2   |
+| N15-0001 | 2   | 1   |
+| N15-0002 | 2   | 1   |
+| N15-0004 | 3   | 2   |
+| N15-0005 | 4   | 1   |
+| N15-0006 | 3   | 2   |
+| N15-0007 | 4   | 2   |
+| N16-0001 | 2   | 1   |
+| N16-0002 | 2   | 1   |
+| N16-0003 | 3   | 1   |
+| N16-0004 | 4   | 3   |
+| N16-0006 | 5   | 4   |
+| N16-0012 | 2   | 1   |
+
+**Independent check.** Two samples (offset 1 and offset 2), rated blind by
+`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 36 of 50 and 41 of 50, within one
+step 48 of 50 and 50 of 50.
+
 ### Times-table facts (rule (a), reading 2), 2026-12-01
 
 The lead's ruling on the Number pass (times-table facts and recognised powers add no step as
 plain arithmetic, but an operation on the problem always counts, and evaluating two or more
 separate facts then combining them is two steps) moves one Geometry item: G21-0109
-("4 sin 90° − 2 cos 0°") 1 → 2.
+("4 sin 90° − 2 cos 0°") 1 → 2. In Number it moves N3-0002, N4-0007, N5-0001, N5-0002, N5-0008, N6-0006,
+N11-0005 and N11-0006 from 1 to 2, and N4-0010 and N5-0003 from 2 to 3 (each against the
+first reading of the rule; the table above shows the change from the original tag).

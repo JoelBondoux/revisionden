@@ -294,7 +294,9 @@ FORMS = [
     ("compose", {"functions": {"f": "x - 1", "g": "x^2"}, "composite": "fg"}, "factorised",
      "(x - 1)(x + 1)", "x^2 - 1"),
     ("inverse", {"function": "2x + 0.2", "at": "1"}, "fraction", "2/5", "0.4"),
-    ("tangent", {"function": "x^2", "at": "1"}, "factorised", "2(x - 1/2)", "2x - 1"),
+    # F33: "factorised" means fully over the integers, so 2(x - 1/2) no longer counts; the
+    # tangent to 2x^2 at x = 1, y = 4x - 2, factorises as 2(2x - 1).
+    ("tangent", {"function": "2x^2", "at": "1"}, "factorised", "2(2x - 1)", "4x - 2"),
     ("implicit_derivative", {"equation": "x^2 + y^2 = 25", "point": ["3", "4"]}, "fraction",
      "-3/4", "-0.75"),
     ("parametric_derivative", {"x": "t^2", "y": "2t", "at": "4"}, "fraction", "1/4", "0.25"),
