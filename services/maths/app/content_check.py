@@ -15,7 +15,8 @@ Each check has an ``id`` and a ``kind``:
 - ``formula``: ``expected`` and ``given`` formulas (``x = ...``, ``±`` allowed), for flashcards.
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
 - A-Level (``app/calculus.py``, ``app/functions.py``, ``app/partial_fractions.py``):
-  ``derivative``, ``integral``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
+  ``derivative``, ``integral``, ``derivative_roots``, ``tangent``, ``implicit_derivative``,
+  ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
@@ -122,6 +123,8 @@ COMPUTED_VALUES = {
     "derivative": calculus.derivative_value,
     "integral": calculus.integral_value,
     "compose": functions.compose_value,
+    "implicit_derivative": calculus.implicit_value,
+    "parametric_derivative": calculus.parametric_value,
 }
 
 

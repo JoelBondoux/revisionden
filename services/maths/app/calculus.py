@@ -15,10 +15,18 @@ Bad input raises ``ValueError``. No AI involved.
   solutions must be exactly the real values where that derivative is zero (stationary points
   for order 1).
 
+- ``tangent``: ``function``, ``at``, ``answer`` (the line, as the right-hand side of y = ...);
+  optional ``variable``, ``subject`` and ``normal`` (true: the normal instead).
+- ``implicit_derivative``: ``equation`` in two letters, ``answer``; optional ``variable`` (x),
+  ``dependent`` (y) and ``point`` (the two coordinates: the answer is then dy/dx there; the point
+  must lie on the curve). Without a point the answer is an expression, compared on the curve.
+- ``parametric_derivative``: ``x`` and ``y`` in a ``parameter`` (default t), ``answer``; optional
+  ``at`` (the answer is then dy/dx at that parameter value).
+
 In these checks the letter e is Euler's number.
 """
 
-from sympy import Expr, Integral, Symbol, diff, integrate, simplify, solve
+from sympy import Expr, Integral, Symbol, diff, idiff, integrate, simplify, solve
 
 from app.equivalence import parse
 
@@ -130,4 +138,91 @@ def derivative_roots(check: dict) -> str | None:
     return f"{check['solutions']} are not where the {name} of {check['function']} is zero"
 
 
-KINDS = {"derivative": derivative, "integral": integral, "derivative_roots": derivative_roots}
+def _letter(check: dict, key: str, default: str) -> Symbol:
+    name = check.get(key, default)
+    if not isinstance(name, str) or len(name) != 1 or not name.isalpha():
+        raise ValueError(f"{key} must be one letter")
+    return Symbol(name)
+
+
+def tangent(check: dict) -> str | None:
+    """The answer is the tangent (or, with ``normal``, the normal) at ``at``, as y = this."""
+    x = variable_of(check)
+    function = read(check["function"])
+    point = read(check["at"])
+    gradient = diff(function, x).subs(x, point)
+    name = "tangent"
+    if check.get("normal"):
+        name = "normal"
+        if simplify(gradient) == 0:
+            raise ValueError("the normal there is vertical, so it has no equation y = ...")
+        gradient = -1 / gradient
+    line = gradient * (x - point) + function.subs(x, point)
+    if same(line, answer_of(check)):
+        return None
+    return f"{check['answer']} is not the {name} to y = {check['function']} at {x} = {check['at']}"
+
+
+def implicit_value(check: dict) -> Expr:
+    """dy/dx on the curve ``equation``: an expression in both letters, or its value at ``point``."""
+    x = variable_of(check)
+    y = _letter(check, "dependent", "y")
+    if y == x:
+        raise ValueError("dependent must be a different letter from the variable")
+    left, _, right = check["equation"].partition("=")
+    curve = read(left) - (read(right) if right else 0)
+    slope = idiff(curve, y, x)
+    if "point" not in check:
+        return slope
+    at = dict(zip((x, y), (read(v) for v in check["point"])))
+    if simplify(curve.subs(at)) != 0:
+        raise ValueError(f"the point {check['point']} is not on the curve {check['equation']}")
+    return slope.subs(at)
+
+
+def implicit_derivative(check: dict) -> str | None:
+    value = implicit_value(check)
+    answer = answer_of(check)
+    where = f" at {tuple(check['point'])}" if "point" in check else ""
+    if "point" not in check:
+        # Two forms of dy/dx can differ off the curve yet agree on it: compare on the curve.
+        x = variable_of(check)
+        y = _letter(check, "dependent", "y")
+        left, _, right = check["equation"].partition("=")
+        curve = read(left) - (read(right) if right else 0)
+        branches = solve(curve, y)
+        if branches and all(same(value.subs(y, b), answer.subs(y, b)) for b in branches):
+            return None
+    elif same(value, answer):
+        return None
+    return f"{check['answer']} is not dy/dx on {check['equation']}{where}"
+
+
+def parametric_value(check: dict) -> Expr:
+    """dy/dx for x and y given in a parameter: an expression in it, or its value at ``at``."""
+    t = _letter(check, "parameter", "t")
+    across = diff(read(check["x"]), t)
+    up = diff(read(check["y"]), t)
+    if "at" not in check:
+        return up / across
+    point = read(check["at"])
+    if simplify(across.subs(t, point)) == 0:
+        raise ValueError(f"dx/dt is zero at {t} = {check['at']}, so there is no gradient there")
+    return (up / across).subs(t, point)
+
+
+def parametric_derivative(check: dict) -> str | None:
+    if same(parametric_value(check), answer_of(check)):
+        return None
+    where = f" at {check.get('parameter', 't')} = {check['at']}" if "at" in check else ""
+    return f"{check['answer']} is not dy/dx for x = {check['x']}, y = {check['y']}{where}"
+
+
+KINDS = {
+    "derivative": derivative,
+    "integral": integral,
+    "derivative_roots": derivative_roots,
+    "tangent": tangent,
+    "implicit_derivative": implicit_derivative,
+    "parametric_derivative": parametric_derivative,
+}

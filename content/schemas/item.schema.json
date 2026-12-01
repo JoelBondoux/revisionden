@@ -208,7 +208,10 @@
                   "derivative_roots",
                   "compose",
                   "inverse",
-                  "partial_fractions"
+                  "partial_fractions",
+                  "tangent",
+                  "implicit_derivative",
+                  "parametric_derivative"
                 ]
               }
             }
@@ -624,6 +627,61 @@
               },
               "additionalProperties": false,
               "description": "answer.value is the inverse function's value at the point. Where the function is not one to one, domain_point is any value in its stated domain."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation", "point"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "point": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The point's two coordinates, variable first: [\"3\", \"4\"]. It must lie on the curve."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the equation implicitly; answer.value is dy/dx at the point."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y", "at"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "x and y are given in a parameter (default t); answer.value is dy/dx at that parameter value."
             }
           ]
         },
@@ -856,6 +914,74 @@
               },
               "additionalProperties": false,
               "description": "answer.solutions must be exactly the real values where the derivative (of that order) is zero: stationary points for order 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "tangent"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "normal": {
+                  "type": "boolean",
+                  "description": "True: the normal at the point instead of the tangent."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the tangent (or normal) to y = function at the point, written as the right-hand side of y = ..."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in both letters, compared on the curve."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in the parameter."
             }
           ]
         },
@@ -866,7 +992,7 @@
           "items": {
             "$ref": "#/$defs/maths"
           },
-          "description": "Model solution as lines of working; each line is checked by the engine. Not allowed with the derivative, integral, compose, inverse and partial_fractions methods, whose lines are not equal to one another."
+          "description": "Model solution as lines of working; each line is checked by the engine. Only allowed with the solve, expression and derivative_roots methods: the lines of other working are not equal to one another."
         },
         "marks": {
           "$ref": "#/$defs/marks"
@@ -881,7 +1007,16 @@
                 "required": ["method"],
                 "properties": {
                   "method": {
-                    "enum": ["derivative", "integral", "compose", "inverse", "partial_fractions"]
+                    "enum": [
+                      "derivative",
+                      "integral",
+                      "compose",
+                      "inverse",
+                      "partial_fractions",
+                      "tangent",
+                      "implicit_derivative",
+                      "parametric_derivative"
+                    ]
                   }
                 }
               }
