@@ -6,6 +6,7 @@
 import { z } from 'zod';
 import { DailyLimitTodaySchema } from './daily-limit-schemas';
 import { AREA_MODEL_LIMITS } from './interactive/area-model';
+import { ProgramSchema } from './program';
 import { RewardCardSchema } from './rewards-schemas';
 import { IdSchema, IsoDateTimeSchema, ModeSchema } from './schemas';
 
@@ -26,6 +27,8 @@ const itemBase = {
   canHelp: z.literal(true).optional(),
   /** The item's id in content/ (for example gcse-maths-h-n4-0001), for Learn more links (Q6b). */
   contentId: text.optional(),
+  /** A program to trace, shown under the prompt as a numbered code block (W29, `program.ts`). */
+  code: ProgramSchema.optional(),
 };
 
 export const LearnItemSchema = z.discriminatedUnion('type', [
@@ -260,6 +263,8 @@ export const FlashcardSchema = z.object({
    */
   options: z.array(text).min(2).optional(),
   answerOption: z.number().int().min(0).optional(),
+  /** W29: a card made from a program-tracing question carries its program, shown under the front. */
+  code: ProgramSchema.optional(),
 });
 export type Flashcard = z.infer<typeof FlashcardSchema>;
 

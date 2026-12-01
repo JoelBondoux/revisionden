@@ -45,11 +45,16 @@ import { flashcardStore, toCard, type Loaded } from '../learning/flashcard-store
 import { containsPersonalData, familyProfiles, personalDetails } from '../feedback/routes';
 import type { LearnDeps } from './learn';
 
-function cardText({ card, item }: Loaded): { front: string; back: string } {
+function cardText({ card, item }: Loaded): { front: string; back: string; code?: string } {
   if (!item) return { front: card.front ?? '', back: card.back ?? '' };
   const body = item.body as ItemBody;
   if (item.type === 'flashcard') return { front: body.front ?? '', back: body.back ?? '' };
-  return { front: body.prompt ?? '', back: correctAnswerText(item) };
+  // W29: a program-tracing question's card keeps its program, or its front makes no sense.
+  return {
+    front: body.prompt ?? '',
+    back: correctAnswerText(item),
+    ...(body.code ? { code: body.code } : {}),
+  };
 }
 
 /** F20: a multiple choice question's options and right answer, so the card can be answered. */
