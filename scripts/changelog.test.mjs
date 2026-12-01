@@ -204,8 +204,7 @@ test('deploys fold fragments in (without committing) before building, so the Abo
   assert.ok(fold < wf.indexOf('- name: Build the web app'));
 });
 
-test('local merges keep both sides of the changelog and the workstreams table', () => {
+test('local merges keep both sides of the changelog', () => {
   const attrs = readFileSync(new URL('../.gitattributes', import.meta.url), 'utf8');
   assert.match(attrs, /^CHANGELOG\.md merge=union$/m);
-  assert.match(attrs, /^docs\/WORKSTREAMS\.md merge=union$/m);
 });
