@@ -102,6 +102,28 @@ describe('About page', () => {
     expect(within(licences).getByText(/react 18.3.1/)).toHaveTextContent('MIT');
   });
 
+  it('credits the government content under the Open Government Licence', () => {
+    show();
+    const credits = screen.getByRole('region', { name: 'Content credits' });
+    const link = within(credits).getByRole('link', { name: /Open Government Licence v3\.0/ });
+    // The visible sentence, word for word (the screen-reader "new tab" hint left out).
+    const sentence = link.closest('p')!.cloneNode(true) as HTMLElement;
+    sentence.querySelectorAll('.visually-hidden').forEach((n) => n.remove());
+    expect(sentence.textContent).toBe(
+      'Contains public sector information licensed under the Open Government Licence v3.0.',
+    );
+    expect(link).toHaveAttribute(
+      'href',
+      'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+    );
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(
+      within(credits).getByText(
+        /Exam board specifications are referred to by section number only\. Their text is not copied\./,
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('says so when there is nothing new to show', () => {
     render(
       <MemoryRouter>

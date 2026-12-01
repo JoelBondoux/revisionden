@@ -23,16 +23,34 @@ function fakeFetch(responses) {
   return { fetch, calls };
 }
 
-const URL_A = 'https://qualifications.pearson.com/spec.pdf';
+const URL_A = 'https://assets.publishing.service.gov.uk/spec.pdf';
 
 test('allows only the official exam board and government hosts over https', () => {
   assert.ok(ALLOWED_HOSTS.includes('www.aqa.org.uk'));
-  assert.equal(isAllowedSource('https://www.ocr.org.uk/a.pdf'), true);
+  assert.equal(isAllowedSource('https://www.aqa.org.uk/a.pdf'), true);
   assert.equal(isAllowedSource('https://assets.publishing.service.gov.uk/x.pdf'), true);
+  assert.equal(isAllowedSource('https://www.legislation.gov.uk/ukpga/1985/72/schedule/1'), true);
+  assert.equal(isAllowedSource('https://legislation.gov.uk.example.com/x'), false);
   assert.equal(isAllowedSource('http://www.aqa.org.uk/a.pdf'), false);
   assert.equal(isAllowedSource('https://www.revision-site.example/a'), false);
   assert.equal(isAllowedSource('https://aqa.org.uk.evil.example/a'), false);
   assert.equal(isAllowedSource('not a url'), false);
+});
+
+test('never fetches Pearson documents, because its terms reserve text and data mining', () => {
+  assert.equal(
+    ALLOWED_HOSTS.some((h) => h.endsWith('pearson.com')),
+    false,
+  );
+  assert.equal(isAllowedSource('https://qualifications.pearson.com/spec.pdf'), false);
+});
+
+test('never fetches OCR documents, because OCR gives no permission to reuse them', () => {
+  assert.equal(
+    ALLOWED_HOSTS.some((h) => h.endsWith('ocr.org.uk')),
+    false,
+  );
+  assert.equal(isAllowedSource('https://www.ocr.org.uk/Images/spec.pdf'), false);
 });
 
 test('fetches a source once and then serves it from the cache', async () => {

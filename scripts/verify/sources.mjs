@@ -6,16 +6,20 @@ import { homedir } from 'node:os';
 import { dirname, join, relative, resolve, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-/** Official sources the quote checker may fetch (docs/VERIFICATION.md section 2). */
+/**
+ * Official sources the quote checker may fetch (docs/VERIFICATION.md section 2). Never Pearson:
+ * its terms reserve text and data mining and AI training (decision 0013). Never OCR: it grants no
+ * permission to reuse its specifications (lead ruling 2026-12-01), so OCR is cited by location.
+ */
 export const ALLOWED_HOSTS = [
-  'qualifications.pearson.com',
   'www.aqa.org.uk',
   'filestore.aqa.org.uk',
-  'www.ocr.org.uk',
   'www.eduqas.co.uk',
   'www.wjec.co.uk',
   'www.gov.uk',
   'assets.publishing.service.gov.uk',
+  // UK legislation, for unit definitions only (lead's ruling for S4, 2026-11-27).
+  'www.legislation.gov.uk',
 ];
 
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
