@@ -297,7 +297,11 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
     which normals are parallel (C8-0003, C8-0004, C8-0005, C8-0006).
     Limits to be clear about: a rule "for any matrix" is proved for a general 2 by 2 matrix (C7-0002
     for 3 by 3), not for every size; "only" in an invariant-line answer is proved against the other
-    options offered, not against every possible line.
+    options offered, not against every possible line. A rule about inverses of general matrices
+    (C6-0009 to C6-0011) is proved wherever the inverses exist, which is what those questions say
+    ("non-singular"); the engine does not decide whether an inverse of a matrix of letters exists.
+    C6-0010's engine claims were rewritten on 2026-12-01 to state the inverse in each claim instead
+    of naming it (a stricter engine rule); the question, options and key did not change.
 - **Not engine-worked: 6 multiple-choice items**, for individual review. Each asks what a fact
   means, which the engine cannot derive: what a negative determinant tells you about area and
   orientation (C5-0010, C5-0012), what "singular" means (C6-0004), that a matrix with determinant
