@@ -77,6 +77,10 @@ function convert(text, at, inGroup) {
       out += `(${group()})`;
     } else if (c === '_') {
       throw new NotUnderstood();
+    } else if (c === '^' && /^\s*\\/.test(text.slice(i + 1))) {
+      // A command straight after ^ with no braces ("2^\text{1+1}") would lose the power's
+      // grouping, so it is not guessed (Codex on #510).
+      throw new NotUnderstood();
     } else if (c === '^' && text[i + 1] === '{') {
       i++;
       out += `^(${group()})`;

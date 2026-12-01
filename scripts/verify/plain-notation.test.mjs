@@ -67,6 +67,10 @@ test('anything it does not understand is null, so the answer is a mismatch (fail
     '2\\frac{1}{2}',
     '2 \\frac{1}{2}',
     '2\\frac{x}{3}',
+    // A command straight after ^ with no braces would lose the power's grouping (Codex on #510).
+    '2^\\text{1+1}',
+    '2^\\frac{1}{2}',
+    'x^\\sqrt{4}',
     '\\begin{pmatrix}1\\\\2\\end{pmatrix}',
     '\\frac{1}{2',
     '\\binom{5}{2}',
