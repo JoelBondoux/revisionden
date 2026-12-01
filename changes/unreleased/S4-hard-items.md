@@ -1,6 +1,6 @@
 ### Added
 
-- Content (S4, lead ruling 2026-12-01): 71 new GCSE Maths Higher items so that every topic with Higher-only content has at least 2 hard (difficulty 4 or 5) questions; a new test keeps it that way. 61 are at difficulty 4 and 10 came out at 3. Each was rated blind against the difficulty guide; the results and differences are logged in `docs/DIFFICULTY_REPITCH.md`. The items go through the usual checks and stay drafts until approved.
+- Content (S4, lead ruling 2026-12-01): 65 new GCSE Maths Higher items so that every topic with Higher-only content has at least 2 hard (difficulty 4 or 5) questions; a new test keeps it that way. 56 are at difficulty 4 and 9 came out at 3. Six more (surd and inequality answers in a19, a22, a24 and n8) are held in their own draft PR until the app marks an equivalent form as right, so those four topics are below the floor for now. Each was rated blind against the difficulty guide; the results and differences are logged in `docs/DIFFICULTY_REPITCH.md`. The items go through the usual checks and stay drafts until approved.
 
 ### Fixed
 

@@ -511,7 +511,10 @@ Tags: #product #rules #limits #defaults
   Higher-only learning point, or a DfE statement mixing bold and plain text: 37 topics) has at least
   2 live items at difficulty 4 or 5 (`scripts/content/tiers.test.mjs`). 71 items were written for
   this (`<topic>-02xx`): 61 at 4 and 10 that came out at 3 under the written rule. Blind ratings and
-  the 12 recorded differences are in `docs/DIFFICULTY_REPITCH.md`.
+  the 12 recorded differences are in `docs/DIFFICULTY_REPITCH.md`. Six of them (surd and inequality
+  answers, which the app compares as text) are held in their own draft PR until equivalence-aware
+  marking exists, so 65 are live and a19, a22, a24 and n8 sit below the floor, listed as held in
+  the test (lead ruling 2026-12-01).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
