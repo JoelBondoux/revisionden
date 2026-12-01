@@ -54,6 +54,27 @@ describe('effect style picker', () => {
     expect(await screen.findByRole('radio', { name: /^Pop Burst/ })).toBeEnabled();
   });
 
+  // Flaky on CI (seen on #525): opening while the first check was still in flight dropped the
+  // card's own check, so a style earned since stayed locked.
+  it('still checks again when it opens while an earlier check is in flight', async () => {
+    let finishFirst: (styles: readonly string[]) => void = () => undefined;
+    const load = vi
+      .fn<() => Promise<readonly string[]>>()
+      .mockReturnValueOnce(new Promise((resolve) => (finishFirst = resolve)))
+      .mockResolvedValue(['pop-burst']);
+    const view = (open: boolean) => (
+      <StudentProvider storage={childOnDevice}>
+        <EffectStyleProvider loadUnlocked={load}>{open && <EffectStyleCard />}</EffectStyleProvider>
+      </StudentProvider>
+    );
+    const { rerender } = render(view(false));
+    expect(load).toHaveBeenCalledTimes(1);
+    rerender(view(true));
+    finishFirst([]);
+    expect(await screen.findByRole('radio', { name: /^Pop Burst/ })).toBeEnabled();
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
   it('shows how to unlock a locked style, and it cannot be chosen yet', async () => {
     renderCard(['pop-burst']);
     const starlight = await screen.findByRole('radio', { name: /^Starlight/ });
