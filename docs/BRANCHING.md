@@ -41,12 +41,18 @@ first. Set-up and secrets: `docs/ENVIRONMENTS.md`.
   - put `[major]` for the public launch.
 - The workflow also tags the release (`v00.01.001`), dates the changelog section and merges the
   release commit back into `staging` and `dev`.
-- Every PR updates its own row in `docs/WORKSTREAMS.md`, and only that row. The page has exactly one
-  row per workstream id: CI runs `pnpm workstreams:check`, which fails on a duplicate id
-  (formatting is `pnpm format:check`). After merging `dev` or building a train, run
-  `pnpm workstreams:dedupe` (keeps the newest version of each row, by `git blame`, where the id
-  first appears) and then `pnpm format`. Git no longer union-merges this page (G14), so two edits to
-  the same row show up as a conflict instead of a silent duplicate.
+- Every PR updates its own workstream row file, `docs/workstreams/<ID>.md` (a `section:` line, an
+  `order:` line and the one `| ID | ... |` row), and never `docs/WORKSTREAMS.md`, which is generated
+  from those files and `docs/workstreams/_page.md`. Separate files never conflict. A new workstream
+  adds a new file (leave out `order:` to go last in its section). The **Workstreams page** check
+  (`.github/workflows/workstreams.yml`) fails a PR into `dev` that edits the generated page, unless
+  it changes the page template and rebuilds the page. The merge train runs `pnpm workstreams:build`
+  after merging (idempotent, and it never reads the old page, so after a conflict in the page take
+  either side and build); on a `train/...` PR the check fails unless the committed page is exactly
+  what the build produces. Before building, the train runs
+  `node scripts/workstream-rows.mjs page-only-edits --base origin/dev <merged heads...>`, which names
+  any merged branch that edited the page but no row file (that edit would be lost) and exits 1.
+  `pnpm workstreams:check` (in CI) checks the row files and the page (one row per id). G14, G14b.
 - Every PR adds a changelog fragment, `changes/unreleased/<your-branch>.md` (format in
   `changes/README.md`), instead of editing `CHANGELOG.md`: separate files never conflict. The
   **Changelog fragment** check (`.github/workflows/changelog.yml`) fails a PR into `dev` without
