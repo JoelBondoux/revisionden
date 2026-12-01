@@ -1338,6 +1338,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:53Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve 3/(x + 2) + 1/(x - 1) = 1"
         }
       ]
     }
@@ -1424,6 +1432,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:57Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (2x^2 - 7x - 15)/(x^2 - 25) / ((2x + 3)/(x + 5))"
         }
       ]
     }

@@ -1179,6 +1179,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:53:07Z",
           "notes": "unsupported_claim (explanation): The explanation states that areas scale by the square of the scale factor. This is a factual claim needed to justify 9/4, but the quoted sources provided only mention enlargement including fractional and negative scale factors; they do not state the area scale-factor rule.; unsupported_claim (mark_scheme): The mark scheme awards M1 for the area scale factor 9/4, which relies on the factual claim that area scales with the square of the linear scale factor. That rule is not supported by the quoted sources."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 6*(-3*1/2)^2"
         }
       ]
     }

@@ -1249,6 +1249,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:52:38Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression sqrt(49 + 81 - 126*cos(110*pi/180))"
         }
       ]
     }

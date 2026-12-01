@@ -1717,6 +1717,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:36Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (5/8*4/7)/(5/8*4/7 + 3/8*2/7)"
         }
       ]
     }
@@ -1799,6 +1807,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:31Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (3/5*1/4)/(3/5*1/4 + 2/5*1/2)"
         }
       ]
     }

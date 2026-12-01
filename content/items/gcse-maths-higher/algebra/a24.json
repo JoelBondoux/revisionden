@@ -1148,6 +1148,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:24Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 12/(96/12)^(2/3)"
         }
       ]
     }
@@ -1227,6 +1235,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:28Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 6/(18*sqrt(3)/6)^(1/3)"
         }
       ]
     }

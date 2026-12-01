@@ -1098,6 +1098,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:37Z",
           "notes": "factual_error (explanation): The explanation says 'Solving 2n^2 + 3n + 1 = 1000 gives n = 21.6...'. Solving this equation gives n = (-3 + sqrt(8001)) / 4 ≈ 21.611..., so 21.6 is not a correct stated value to 1 decimal place; it should round to 21.6 only if clearly presented as a rounded approximation, but the ellipsis suggests a continuing decimal from 21.6 rather than 21.611.... This is mathematically inaccurate as written.; confidence medium"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 2*22^2 + 3*22 + 1"
         }
       ]
     }
@@ -1180,6 +1188,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:42Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 1 + sqrt(16)"
         }
       ]
     }
@@ -1263,6 +1279,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:51:49Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (103 - 3)/4"
         }
       ]
     }

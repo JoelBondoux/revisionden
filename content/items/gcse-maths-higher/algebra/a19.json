@@ -981,6 +981,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:50:47Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression sqrt((3 - 2)^2 + (4 - 2)^2)"
         }
       ]
     }
@@ -1059,6 +1067,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:50:54Z",
           "notes": "unsupported_claim (explanation): The explanation states completing the square gives '(x + 1)^2 + 4 - k = 0'. This is mathematically correct, but the instruction requires any factual claim in the explanation to be backed by a quoted source, declared fact/definition, or the engine-checked answer. The supplied quoted sources support the topic area but do not state this algebraic step.; unsupported_claim (explanation): The explanation states 'There is exactly one solution when (x + 1)^2 = 0 is the only option'. Although mathematically valid here, this factual claim is not backed by any quoted source or declared fact.; unsupported_claim (hint): The hint says 'When does a quadratic equation have exactly one solution?' This introduces a factual mathematical claim about quadratics as part of the method, but no quoted source is provided to support it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 5 - (2/2)^2"
         }
       ]
     }

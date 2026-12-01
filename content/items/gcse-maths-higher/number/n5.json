@@ -1071,6 +1071,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:53:41Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 2*5*4*10*10"
         }
       ]
     }
@@ -1153,6 +1161,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:53:44Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3*6*5"
         }
       ]
     }

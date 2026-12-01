@@ -2272,6 +2272,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:55:31Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 35 + 3/2*(35 - 23) + 1"
         }
       ]
     }
@@ -2350,6 +2358,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:55:35Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (8*15 - 6*14 + 6)/2"
         }
       ]
     }
@@ -2433,6 +2449,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:55:39Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (32*65 - 27*60)/5"
         }
       ]
     }
@@ -2511,6 +2535,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:55:47Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 49/(7 - 1)"
         }
       ]
     }

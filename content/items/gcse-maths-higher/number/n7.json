@@ -1146,6 +1146,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:02Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3/(2 - 3/2)"
         }
       ]
     }
@@ -1157,8 +1165,8 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-n7-lp-fractional-indices",
     "expected_seconds": 240,
-    "prompt": "x = 2^p and y = 2^q. Write 8x^2/√y as a single power of 2, giving the power in terms of p and q.",
-    "answer": { "expression": "3 + 2p - q/2" },
+    "prompt": "x = 2^p and y = 2^q. 8x^2/√y = 2^k. Work out k in terms of p and q.",
+    "answer": { "subject": "k", "expression": "3 + 2p - q/2" },
     "verify": { "method": "expression", "expression": "3 + 2p - q/2" },
     "marks": 3,
     "mark_scheme": [
@@ -1215,19 +1223,27 @@
         },
         {
           "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:54:05Z",
-          "notes": "model answered \"2^(3+2*p-q/2)\"; expected \"3 + 2p - q/2\"; maths engine: not the same expression"
-        },
-        {
-          "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:54:06Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T14:41:39Z",
+          "notes": "model answered \"k = 3 + 2p - q/2\"; expected \"3 + 2p - q/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T14:41:54Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EqJL1wQdRgRHgIvoMhq0TA7nus04T): no problems found | run 2 (chatcmpl-EqJLDp8nrtlqt8fU7wrrKo87hJzHR): unsupported_claim (explanation): The explanation states specific index facts such as \"8 = 2^3\", \"x^2 = (2^p)^2 = 2^(2p)\", \"√y = (2^q)^(1/2) = 2^(q/2)\" and the law combining these to give \"2^(3 + 2p - q/2)\". These are factual mathematical claims, but no quoted source states them, and only the final answer was checked by the maths engine."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3 + 2p - q/2"
         }
       ]
     }
@@ -1311,6 +1327,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:10Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve 3^(2*x) - 10*3^x + 9 = 0"
         }
       ]
     }
@@ -1389,6 +1413,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:14Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 1/(4 - 6)"
         }
       ]
     }

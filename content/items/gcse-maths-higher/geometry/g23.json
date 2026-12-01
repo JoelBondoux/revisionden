@@ -1124,6 +1124,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:52:45Z",
           "notes": "unsupported_claim (explanation): The explanation states specific formulae and steps ('Area = ½ × AB × BC × sin B' and 'by the cosine rule...'). The only quoted source supports the general topic 'to calculate the area, sides or angles of any triangle' and does not quote these formulae, so these factual claims are not backed by a quoted source, declared fact, or definition."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression sqrt(64 + 225 - 240*cos(pi/6))"
         }
       ]
     }

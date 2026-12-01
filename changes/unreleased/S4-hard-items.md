@@ -4,4 +4,4 @@
 
 ### What's new
 
-- Higher students get more challenging problem-solving questions on topics such as surds, vectors, iteration, histograms and conditional probability.
+- Higher students get more challenging problem-solving questions on topics such as surds, vectors, iteration, histograms and conditional probability. Blind-answer triage: of 42 blind fails, none has a wrong answer; 39 are the blind model getting a hard item wrong, 2 are answers the check could not read, and 1 (n7-0202) was reworded. Every hard item with a calculation now carries a maths-engine record (63, all pass).

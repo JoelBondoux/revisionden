@@ -1504,6 +1504,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:18Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression sqrt((2 + sqrt(3))^2 + (2 - sqrt(3))^2)"
         }
       ]
     }
@@ -1587,6 +1595,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:23Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 2*(sqrt(5) + 1 + 8/(sqrt(5) + 1))"
         }
       ]
     }
@@ -1669,6 +1685,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:54:27Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression sqrt(7 + 4*sqrt(3))"
         }
       ]
     }

@@ -1211,6 +1211,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:50:13Z",
           "notes": "factual_error (explanation): The expansion is wrong: from y = -((x - 2)^2 - 3), we have (x - 2)^2 - 3 = x^2 - 4x + 4 - 3 = x^2 - 4x + 1, so the intermediate line should be y = -(x^2 - 4x + 1). As written, the explanation says y = -((x - 2)^2 - 3) = -(x^2 - 4x + 1), which omits the simplification of +4 - 3 to +1 inside the brackets and is algebraically inaccurate in that step."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression -((x - 2)^2 - 3)"
         }
       ]
     }
@@ -1293,6 +1301,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:50:19Z",
           "notes": "unsupported_claim (explanation): The explanation states that y = f(x + a) is a translation by a units to the left. This is a factual claim about function transformations, but the only quoted source given is a specification statement that students should 'sketch translations and reflections of a given function'; it does not state this transformation rule explicitly. Since cited-by-location-only sources cannot support factual claims, this claim is unsupported by the quoted sources."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 6/2"
         }
       ]
     }

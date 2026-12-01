@@ -1272,6 +1272,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:52:02Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve 3*(x^2 + 2) - 1 = 23"
         }
       ]
     }
@@ -1351,6 +1359,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:52:08Z",
           "notes": "unsupported_claim (explanation): The explanation states the specific inverse f^-1(x) = (x + 3)/4 and gives the algebraic derivation. The quoted source only supports the general idea of interpreting the reverse process as the inverse function, not this specific factual claim; no quoted source is provided for these detailed algebraic statements.; unsupported_claim (explanation): The explanation states that setting (x + 3)/4 = (x + 1)/2 and solving gives x = 1. Although this is mathematically correct, the explanation makes specific factual claims not backed by any quoted source, declared fact, or engine check of the explanation itself."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve (x + 3)/4 = (x + 1)/2"
         }
       ]
     }
