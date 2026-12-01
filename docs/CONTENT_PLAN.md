@@ -202,6 +202,16 @@ Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 tem
 draft. They cite OCR by location only and quote the DfE subject content for computer science
 (lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
 
+## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
+
+`content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
+the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
+with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
+quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
+only. The optional papers are awaiting the owner and are not in the tree. Record:
+[`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
+Still `draft`; no items yet.
+
 ## Citation conventions (settled while sourcing the pilot)
 
 - **`url`** points at the document itself (the PDF), not the qualification page, so the
