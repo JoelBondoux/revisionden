@@ -91,6 +91,12 @@ export const SPLIT = {
     higher: ['a25-0109', 'a25-0110'],
     both: ['a25-0108'],
   },
+  'g25-lp-vector-recall': {
+    criterion:
+      'vector geometry: parallel vectors as scalar multiples (G25 bold: "use vectors to construct geometric arguments and proofs"), as on the Higher g25-lp-geometry',
+    higher: ['g25-0109'],
+    both: ['g25-0110', 'g25-0111'],
+  },
   'g7-lp-enlarge': {
     criterion: 'a negative scale factor (G7 bold: "and negative")',
     higher: ['g7-0108', 'g7-0109'],
