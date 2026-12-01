@@ -552,10 +552,12 @@ function engineValue(answer) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
+    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    const complex = item.verify?.domain === 'complex';
     if (item.type === 'numeric') {
       const check = {
         id: item.id,
-        kind: 'value',
+        kind: complex ? 'complex_value' : 'value',
         expression: item.verify.expression,
         answer: engineValue(item.answer),
       };
@@ -575,6 +577,27 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (complex) {
+        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
+        const check =
+          verify.method === 'solve'
+            ? {
+                id: item.id,
+                kind: 'complex_solve',
+                equation: verify.equation,
+                variable: verify.variable ?? 'z',
+                solutions: answer.solutions,
+              }
+            : {
+                id: item.id,
+                kind: 'complex_expression',
+                expression: verify.expression,
+                answer: answer.expression,
+              };
+        if (verify.form) check.form = verify.form;
+        checks.push(check);
+        continue;
+      }
       if (verify.method === 'solve') {
         checks.push({
           id: item.id,

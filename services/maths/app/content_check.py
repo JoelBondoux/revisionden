@@ -13,6 +13,8 @@ Each check has an ``id`` and a ``kind``:
 - ``working``: ``lines`` of a model solution and the ``expected`` final answer.
 - ``formula``: ``expected`` and ``given`` formulas (``x = ...``, ``±`` allowed), for flashcards.
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
+- Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
+  ``complex_solve``. Only these read ``i`` as the imaginary unit.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -28,7 +30,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational, simplify
 
-from app import facts
+from app import complex_numbers, facts
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -116,6 +118,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     "identity": _identity,
     **facts.KINDS,
     **cs_facts.KINDS,
+    **complex_numbers.KINDS,
 }
 
 
