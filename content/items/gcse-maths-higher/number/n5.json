@@ -17,28 +17,34 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
-        "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 N5",
+        "supports": ["question"]
       },
       {
-        "source_type": "specification",
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question", "hint"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      },
+      {
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "if there are m ways of doing one task and for each of these, there are n ways of doing another task, then the total number of ways the two tasks can be done is m × n ways",
-        "retrieved_at": "2026-11-25",
-        "supports": ["hint"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 N5",
+        "supports": ["hint"]
       }
     ],
     "verification": {
@@ -52,14 +58,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Hint states the product rule, quoted from spec N5 (citation 2). Answer and every step backed by the maths engine. Mark points written by this session.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:13Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b); citation 2: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -92,6 +90,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-25T17:23:18Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
         }
       ]
     }
@@ -113,28 +119,34 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
-        "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 N5",
+        "supports": ["question"]
       },
       {
-        "source_type": "specification",
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question", "hint"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      },
+      {
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "if there are m ways of doing one task and for each of these, there are n ways of doing another task, then the total number of ways the two tasks can be done is m × n ways",
-        "retrieved_at": "2026-11-25",
-        "supports": ["hint"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 N5",
+        "supports": ["hint"]
       }
     ],
     "verification": {
@@ -148,14 +160,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Hint states the product rule, quoted from spec N5 (citation 2). Answer backed by the maths engine (5 × 10 × 10). Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:15Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b); citation 2: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -188,6 +192,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T03:39:12Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched"
         }
       ]
     }
@@ -209,16 +221,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -232,14 +253,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Answer backed by the maths engine (10 × 9 × 8 × 7); also checked by listing all 4-digit arrangements with itertools.permutations in Python. Hint is procedural. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:16Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -272,6 +285,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T03:39:20Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -293,16 +314,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -316,14 +346,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Answer backed by the maths engine (3 × 2 × 1) and by listing with itertools.permutations in Python. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:17Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -356,6 +378,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:34Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -377,16 +407,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -400,14 +439,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Answer checked by listing in Python: 417, 471, 714, 741. The maths engine confirms 2 × 2 × 1 = 4. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:18Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -440,6 +471,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:36Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -461,16 +500,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -484,14 +532,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Answer checked by listing all 12 outcomes in Python: (1, 4), (2, 3), (3, 2). The maths engine only confirms the stated value. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:19Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -524,6 +564,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:38Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -543,16 +591,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -566,14 +623,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Front cited to spec N5. Back checked in Python: 3 × 5 = 15 by the product rule (spec N5). Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:20Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -598,6 +647,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:39Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -617,16 +674,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -640,14 +706,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Front cited to spec N5. Back checked with itertools.permutations in Python: 24. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:21Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -672,6 +730,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:41Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -691,16 +757,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N5 (page 12; PDF page 24)",
-        "quote": "apply systematic listing strategies, including use of the product rule for counting",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N5",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -714,14 +789,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N5). Front cited to spec N5. Back checked with itertools.permutations in Python: 6. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:22:05Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:22:22Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -746,6 +813,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:14:42Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

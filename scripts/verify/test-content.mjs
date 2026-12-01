@@ -4,10 +4,10 @@
 export function quoted(overrides = {}) {
   return {
     source_type: 'specification',
-    publisher: 'Pearson Edexcel',
+    publisher: 'Fixture board',
     title: 'Fixture specification',
     document_ref: 'FIXTURE-1',
-    url: 'https://qualifications.pearson.com/fixture-spec.pdf',
+    url: 'https://assets.publishing.service.gov.uk/fixture-spec.pdf',
     location: 'page 2',
     quote: 'solve linear equations',
     retrieved_at: '2026-11-24',

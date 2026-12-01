@@ -3,7 +3,8 @@
 Reads ``{"checks": [...]}`` as JSON on stdin and writes ``{"results": [...]}`` to stdout.
 Each check has an ``id`` and a ``kind``:
 
-- ``solve``: ``equation``, optional ``variable`` (default x), ``solutions``.
+- ``solve``: ``equation``, optional ``variable`` (default x), ``solutions``; optional ``real``
+  (true: only real roots count, so x^3 = 8 has the one solution 2).
 - ``value``: ``expression`` and ``answer``; optional ``tolerance``, or ``decimal_places`` or
   ``significant_figures`` when the question asks for rounding (the answer must be the value
   rounded half up to that accuracy); optional ``form`` that the answer must be written in
@@ -13,8 +14,16 @@ Each check has an ``id`` and a ``kind``:
 - ``working``: ``lines`` of a model solution and the ``expected`` final answer.
 - ``formula``: ``expected`` and ``given`` formulas (``x = ...``, ``±`` allowed), for flashcards.
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
+- A-Level (``app/calculus.py``, ``app/functions.py``, ``app/partial_fractions.py``):
+  ``derivative``, ``integral``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
+  works the answer out from the function itself. One compared as a number (``at``, or ``lower``
+  and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
+  the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
+- CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
+  ``cs_logic_equivalence``.
 
 Run it with ``python -m app.content_check`` from ``services/maths``.
 """
@@ -26,7 +35,8 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational, simplify
 
-from app import facts
+from app import calculus, facts, functions, partial_fractions
+from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, parse, parse_equation, solutions_match
 from app.forms import in_form
 from app.formula import formulas_match
@@ -34,7 +44,8 @@ from app.working import check_working
 
 
 def _solve(check: dict) -> str | None:
-    if solutions_match(check["equation"], check["solutions"], check.get("variable", "x")):
+    if solutions_match(check["equation"], check["solutions"], check.get("variable", "x"),
+                       real=check.get("real", False), euler=check.get("euler", False)):
         return None
     return f"solutions {check['solutions']} do not solve {check['equation']}"
 
@@ -57,14 +68,16 @@ def _exact_decimal(value) -> Decimal:
 
 def _value(check: dict) -> str | None:
     tolerance = check.get("tolerance")
+    euler = check.get("euler", False)
     if "decimal_places" in check or "significant_figures" in check:
         # The answer may be an expression (6.4*10^8): read it exactly, then compare as a decimal.
-        ok = _rounded(parse(check["expression"], exact=True), check) == _exact_decimal(
+        ok = _rounded(parse(check["expression"], exact=True, euler=euler), check) == _exact_decimal(
             parse(check["answer"], exact=True))
     elif tolerance is None:
-        ok = are_equivalent(check["expression"], check["answer"])
+        ok = are_equivalent(check["expression"], check["answer"], euler=euler)
     else:
-        ok = abs(N(parse(check["expression"]) - parse(check["answer"]))) <= tolerance
+        ok = abs(N(parse(check["expression"], euler=euler)
+                   - parse(check["answer"], euler=euler))) <= tolerance
     if not ok:
         return f"{check['answer']} is not the value of {check['expression']}"
     form = check.get("form")
@@ -104,6 +117,36 @@ def _identity(check: dict) -> str | None:
     return f"{check['equation']} is not true for every value"
 
 
+AS_NUMBER = ("tolerance", "decimal_places", "significant_figures", "form")
+COMPUTED_VALUES = {
+    "derivative": calculus.derivative_value,
+    "integral": calculus.integral_value,
+    "compose": functions.compose_value,
+}
+
+
+def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
+    """An A-Level check whose answer may be a rounded number, compared as ``value`` compares."""
+    def run(check: dict) -> str | None:
+        if not any(key in check for key in AS_NUMBER):
+            return exact(check)
+        value = COMPUTED_VALUES[kind](check)
+        tolerance = check.get("tolerance")
+        if "decimal_places" in check or "significant_figures" in check:
+            ok = _rounded(value, check) == _exact_decimal(parse(check["answer"], exact=True))
+        elif tolerance is None:
+            ok = simplify(value - parse(check["answer"], euler=True)) == 0
+        else:
+            ok = abs(N(value - parse(check["answer"], euler=True))) <= tolerance
+        if not ok:
+            return f"{check['answer']} is not the value of this {kind}"
+        form = check.get("form")
+        if form and not in_form(check["answer"], form):
+            return f"{check['answer']} is not written as {form}"
+        return None
+    return run
+
+
 KINDS: dict[str, Callable[[dict], str | None]] = {
     "solve": _solve,
     "value": _value,
@@ -112,6 +155,12 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     "formula": _formula,
     "identity": _identity,
     **facts.KINDS,
+    **cs_facts.KINDS,
+    **calculus.KINDS,
+    **functions.KINDS,
+    **partial_fractions.KINDS,
+    **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS}[kind])
+       for kind in COMPUTED_VALUES},
 }
 
 

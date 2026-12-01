@@ -343,8 +343,9 @@ Broken down into tasks when Stage 1 ships, following the same format. Headline o
 
 1. Predicted grade (the stats dashboards are workstream K). Target grades are built (K8). The
    predicted grade waits for verified grade boundaries (docs/VERIFICATION.md) and for mocks and
-   school reports; grade scales for subjects other than GCSE Maths (Edexcel 1MA1) need citing
-   before targets can be set for them.
+   school reports; grade scales for subjects other than GCSE Maths (Edexcel) need citing
+   (from Ofqual, not board text) before targets can be set for them. The Ofqual maths rules apply
+   to every board's GCSE Maths, so other boards could follow with no new source.
 2. Exams, mocks and assessments entry; study plan generator and calendar (editable by both):
    drag sessions between days; detail panel to edit a session; custom rules created from edits,
    toggled and removed, applied by the generator, with conflict warnings (mockup screen 5).
