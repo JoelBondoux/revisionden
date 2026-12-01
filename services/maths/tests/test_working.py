@@ -344,3 +344,35 @@ def test_a_factor_that_is_not_a_polynomial_is_left_as_written():
 def test_a_bracket_inside_a_function_or_over_a_number_is_judged_correctly():
     assert _final("sqrt(x + 1) + 2", "sqrt(x + 1) + 2", "expanded") is True
     assert _final("(x + 1)/2", "x/2 + 1/2", "expanded") is False
+
+
+# F33 follow-up (Codex on #595): bounded work, every supported function, and non-numbers.
+
+
+def test_stacked_powers_in_a_factorised_answer_are_checked_without_repeating_each_factor():
+    from app.equivalence import parse
+    from app.working import _written_factors
+
+    line = "((((1^50)^50)^50)^50)^50*3x(2x - 5)"
+    # Each written factor is looked at once, however high the powers stack (not 50^5 copies).
+    assert len(_written_factors(parse(line, evaluate=False))) <= 4
+    assert _final(line, "6x^2 - 15x", "factorised") is True
+
+
+def test_a_powered_bracket_is_one_factor_for_the_fully_factorised_check():
+    assert _final("(x + 1)^50", "(x + 1)^50", "factorised") is True
+    assert _final("(2x + 2)^3", "8(x + 1)^3", "factorised") is False
+
+
+def test_a_bracket_inside_any_supported_function_is_not_a_bracket_to_expand():
+    for name in ["sinh", "cosh", "tanh", "arsinh", "arcosh", "artanh", "arcsin", "sec", "cot"]:
+        line = f"{name}(x + 1) + 2"
+        assert _final(line, line, "expanded") is True, name
+
+
+def test_a_non_number_in_the_line_or_the_expected_answer_is_never_marked_right():
+    for line in ["x(1/0)", "1/0", "x*(0/0)"]:
+        assert _final(line, "6x^2 - 15x", "factorised") is False, line
+        assert _final(line, "2x - 1", "expanded") is False, line
+    assert _final("3x(2x - 5)", "1/0", "factorised") is False
+    assert _final("2x - 1", "0/0", "expanded") is False

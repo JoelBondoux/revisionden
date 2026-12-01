@@ -35,7 +35,7 @@ from sympy import (
 )
 from sympy.polys.polyerrors import PolynomialError
 
-from app.equivalence import _evaluated, parse, same_value, writes_modulus
+from app.equivalence import _evaluated, is_name, parse, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -212,11 +212,13 @@ def _solved_values(eq: Equation) -> list[Expr]:
 
 
 def _written_factors(tree: Expr) -> list[Expr]:
-    """The factors of a product as written, with ``(x + 3)^2`` read as two ``(x + 3)``."""
+    """The factors of a product as written. A power counts its base's factors once: repeating a
+    factor cannot change whether it splits, and copying it would let ``((1^50)^50)^50`` make
+    millions of entries (Codex on #595). The work grows with the length of the line only."""
     if isinstance(tree, Mul):
         return [f for arg in tree.args for f in _written_factors(arg)]
     if isinstance(tree, Pow) and tree.exp.is_Integer and tree.exp > 0:
-        return _written_factors(tree.base) * int(tree.exp)
+        return _written_factors(tree.base)
     return [tree]
 
 
@@ -246,7 +248,14 @@ def _factorised_fully(text: str) -> bool:
     return len(letters) > 0 and all(_irreducible(f) for f in letters)
 
 
-FUNCTION_BEFORE = re.compile(r"(sqrt|sin|cos|tan|ln|log|exp|abs)$")
+LETTERS_BEFORE = re.compile(r"[A-Za-z]+$")
+
+
+def _function_before(before: str) -> bool:
+    """The text before a bracket ends in a name the reader knows (``is_name``: every supported
+    function, including sinh, arsinh, sec and cot), so the bracket holds its argument."""
+    run = LETTERS_BEFORE.search(before)
+    return bool(run) and any(is_name(run.group()[k:]) for k in range(len(run.group())))
 
 
 def _sum_brackets(text: str):
@@ -275,7 +284,7 @@ def _bracket_multiplied_in_text(text: str) -> bool:
     the text is read instead of the tree."""
     squashed = normalise(text).replace(" ", "")
     for before, after in _sum_brackets(squashed):
-        if FUNCTION_BEFORE.search(before):
+        if _function_before(before):
             continue
         if before and (before[-1].isalnum() or before[-1] in ")*-."):
             return True
