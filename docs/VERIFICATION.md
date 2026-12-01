@@ -97,6 +97,19 @@ again. Relying on a result is not proof that it covers a claim: the reviewer sti
 through the declared-facts pointer check, where a result that does not itself state the claim
 does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
 
+**Verifying a quote-route result** (lead ruling 2026-12-01). A `quote` result becomes verified in
+three steps: (1) `quote-check` passes (the quote is really in the official source); (2) a two-run
+model check, `pnpm content:model-check --result-review <provider> [--only <result id>] [--write]`
+(S5, `scripts/verify/result-quote-review.mjs`), asks one fixed question, "does the quoted text
+state this result, with nothing added?", showing the model the statement and each DfE or gov.uk
+quote; a run passes only if the quote states all of the result, the result adds nothing the quote
+does not say, and the model is highly confident; both runs must pass, and runs that disagree fail
+as "reviewer unstable — individual review"; it records a `quote-review` check with the same two-run
+notes as the adversarial review (`isTwoRunQuoteReviewPass` in `scripts/verify/record.mjs` reads
+only the fixed prefix); it refuses a result without a passing `quote-check` and has no single-run
+mode; (3) the owner signs the list of results once, as a batch. Step 2 never sets a result's
+status.
+
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:
 

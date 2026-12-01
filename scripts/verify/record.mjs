@@ -93,6 +93,40 @@ export function isTwoRunReviewPass(check) {
   );
 }
 
+/** True only for a standard result's quote-review check that passed under the two-run rule. */
+export function isTwoRunQuoteReviewPass(check) {
+  return (
+    check?.name === 'quote-review' &&
+    check.result === 'pass' &&
+    typeof check.notes === 'string' &&
+    check.notes.startsWith(TWO_RUN_PASS)
+  );
+}
+
+/**
+ * The two-run rule for any model check (lead ruling 2026-12-01): separate runs, each
+ * { result, responseId, check: { notes, tool_version } }, pass only if every run passes; runs
+ * that disagree fail as "reviewer unstable — individual review". Returns the combined result,
+ * notes (fixed head, then each run's notes with its response id) and tool version.
+ */
+export function combineRuns(runs) {
+  const passed = runs.filter((r) => r.result === 'pass').length;
+  const head =
+    passed === runs.length
+      ? TWO_RUN_PASS
+      : passed === 0
+        ? `${runs.length} of ${runs.length} runs failed.`
+        : `reviewer unstable — individual review: ${passed} of ${runs.length} runs passed.`;
+  const each = runs.map(
+    (r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.check.notes}`,
+  );
+  return {
+    result: passed === runs.length ? 'pass' : 'fail',
+    notes: [head, ...each].join(' | '),
+    tool_version: [...new Set(runs.map((r) => r.check.tool_version))].join(' / '),
+  };
+}
+
 export function withCheck(data, check) {
   assertWritable(data);
   const checks = data.verification.checks.filter((c) => c.name !== check.name);

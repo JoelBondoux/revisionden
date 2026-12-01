@@ -107,7 +107,7 @@ export async function loadStandardResults(root) {
 
 // A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
 // sheet or specification (lead ruling 2026-12-01).
-const isOfficialQuote = (c) =>
+export const isOfficialQuote = (c) =>
   Boolean(c.quote) &&
   !isBoardOwnedCitation(c) &&
   (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||

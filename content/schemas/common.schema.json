@@ -150,6 +150,7 @@
                   "blind-answer",
                   "blind-marking",
                   "adversarial-review",
+                  "quote-review",
                   "fact-check",
                   "maths-engine",
                   "schema",

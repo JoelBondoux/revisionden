@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // pnpm content:model-check --blind <provider> --review <provider> [--single-run] [--only <id>] [--write]
+// pnpm content:model-check --result-review <provider> [--only <result id>] [--write]
 // Pipeline steps 3 and 4: blind answer by a second provider, then adversarial review.
 // Providers: anthropic, openai, gemini. Keys and model ids come from the environment
 // (ANTHROPIC_API_KEY + VERIFY_ANTHROPIC_MODEL, OPENAI_API_KEY + VERIFY_OPENAI_MODEL,
@@ -10,6 +11,10 @@
 // The review runs twice and passes only if both runs pass (lead ruling 2026-12-01, see
 // docs/VERIFICATION.md). --single-run runs it once for cheap exploration: that run is printed,
 // never recorded, so it can never mark an item as passed review.
+// --result-review <provider> [--only <result id>] runs step 2 of quote-route verification for the
+// shared standard results (content/standard-results/, lead ruling 2026-12-01): two runs ask "does
+// the quoted text state this result, with nothing added?" and record a quote-review check. It
+// runs on its own, never with the item checks, and never sets a result's status.
 // This calls real models and costs money: it never runs in CI.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,6 +24,7 @@ import { runAdversarialReview, runReviewTwice } from './adversarial-review.mjs';
 import { runBlindAnswer } from './blind-answer.mjs';
 import { runBlindMarking } from './blind-marking.mjs';
 import { runFactCheck } from './fact-check.mjs';
+import { runResultQuoteReview } from './result-quote-review.mjs';
 import { createPythonChecker } from '../content/maths-engine.mjs';
 import { replaceInFile } from './content-files.mjs';
 import { providerFromEnv } from './providers.mjs';
@@ -46,11 +52,19 @@ export async function run(argv, deps = {}) {
         'single-run': { type: 'boolean' },
         'fact-check': { type: 'string' },
         'fact-judge': { type: 'string' },
+        'result-review': { type: 'string' },
       },
     }));
   } catch (e) {
     err(e.message);
     return 2;
+  }
+  if (values['result-review']) {
+    if (values.blind || values.review || values['fact-check'] || values['single-run']) {
+      err('--result-review runs on its own, without the item checks.');
+      return 2;
+    }
+    return reviewResults(values, { out, providerFor, now });
   }
   if (!values.blind && !values.review && !values['fact-check']) {
     err(
@@ -141,6 +155,42 @@ export async function run(argv, deps = {}) {
       }
     }
     if (values.write && updated !== data) await replaceInFile(root, file, updated);
+  }
+  return ok ? 0 : 1;
+}
+
+/** Step 2 of quote-route verification for every draft quote-route standard result. */
+async function reviewResults(values, { out, providerFor, now }) {
+  const root = resolve(values.content ?? `${REPO_ROOT}/content`);
+  const content = await loadContent(root);
+  const provider = providerFor(values['result-review']);
+  const entries = (content.standardResults ?? []).flatMap(({ file, data }) =>
+    data.results
+      .filter(
+        (r) =>
+          r.route === 'quote' &&
+          r.verification.status === 'draft' &&
+          (!values.only || r.id === values.only),
+      )
+      .map((r) => ({ file, data: r })),
+  );
+  if (entries.length === 0) {
+    out('No draft quote-route results to check.');
+    return 1;
+  }
+  let ok = true;
+  for (const { file, data } of entries) {
+    try {
+      const r = await runResultQuoteReview(data, provider, { now });
+      out(
+        `${r.result === 'pass' ? 'pass' : 'FAIL'}  ${data.id}  ${r.check.name}  ${r.check.notes}`,
+      );
+      ok &&= r.result === 'pass';
+      if (values.write) await replaceInFile(root, file, withCheck(data, r.check));
+    } catch (e) {
+      out(`ERROR ${data.id}  quote-review  ${e.message}`);
+      ok = false;
+    }
   }
   return ok ? 0 : 1;
 }

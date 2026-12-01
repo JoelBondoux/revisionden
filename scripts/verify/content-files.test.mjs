@@ -49,3 +49,21 @@ test('refuses to write when the id is not in the file', async () => {
     /missing is not in items\/a.json/,
   );
 });
+
+test('replaces one result in a standard results file and keeps the rest', async () => {
+  const root = await setup('items/r.json', {
+    subject: 'fixture',
+    results: [
+      { id: 'one', v: 1 },
+      { id: 'two', v: 1 },
+    ],
+  });
+  await replaceInFile(root, 'items/r.json', { id: 'two', v: 2 });
+  assert.deepEqual(JSON.parse(await readFile(join(root, 'items/r.json'), 'utf8')), {
+    subject: 'fixture',
+    results: [
+      { id: 'one', v: 1 },
+      { id: 'two', v: 2 },
+    ],
+  });
+});

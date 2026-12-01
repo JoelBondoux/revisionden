@@ -289,3 +289,135 @@ test('--single-run needs --review', async () => {
   assert.equal(code, 2);
   assert.match(out.lines.join('\n'), /--single-run/);
 });
+
+// Step 2 of quote-route verification for shared standard results (lead ruling 2026-12-01).
+const quoteResult = (id, over = {}) => ({
+  id,
+  statement: 'Fixture rule.',
+  ask: 'What is the fixture rule?',
+  route: 'quote',
+  citations: [
+    {
+      source_type: 'dfe_subject_content',
+      publisher: 'Department for Education',
+      title: 'Fixture subject content',
+      document_ref: 'DFE-FIXTURE',
+      url: 'https://www.gov.uk/government/publications/fixture',
+      location: 'page 7',
+      quote: 'fixture rule',
+      supports: ['statement'],
+    },
+  ],
+  verification: {
+    status: 'draft',
+    version: 1,
+    checks: [
+      {
+        name: 'quote-check',
+        result: 'pass',
+        tool: 'qc',
+        tool_version: '1',
+        at: '2026-12-01T11:00:00Z',
+      },
+    ],
+  },
+  ...over,
+});
+async function resultsDir(results) {
+  const root = await contentDir([]);
+  await mkdir(join(root, 'standard-results'), { recursive: true });
+  await writeFile(
+    join(root, 'standard-results/gcse-maths.json'),
+    JSON.stringify({ subject: 'gcse-maths', results }),
+  );
+  return root;
+}
+const states = {
+  states_all: true,
+  adds_nothing: true,
+  confidence: 'high',
+  reason: 'It states it.',
+};
+
+test('--result-review runs the two-run quote review on draft quote-route results and --write records it', async () => {
+  const root = await resultsDir([
+    quoteResult('gcse-maths-result-a'),
+    quoteResult('gcse-maths-result-b', { route: 'engine' }),
+  ]);
+  const openai = fake('openai', states);
+  const out = io();
+  const code = await run(['--content', root, '--result-review', 'openai', '--write'], {
+    ...out,
+    providerFor: () => openai,
+  });
+  assert.equal(code, 0);
+  assert.equal(openai.calls, 2);
+  assert.match(
+    out.lines.join('\n'),
+    /pass {2}gcse-maths-result-a {2}quote-review {2}2 of 2 runs passed\./,
+  );
+  assert.doesNotMatch(out.lines.join('\n'), /result-b/);
+  const saved = JSON.parse(await readFile(join(root, 'standard-results/gcse-maths.json'), 'utf8'));
+  assert.equal(saved.subject, 'gcse-maths');
+  const [a, b] = saved.results;
+  assert.deepEqual(
+    a.verification.checks.map((c) => [c.name, c.result]),
+    [
+      ['quote-check', 'pass'],
+      ['quote-review', 'pass'],
+    ],
+  );
+  assert.equal(a.verification.status, 'draft');
+  assert.equal(a.subject, undefined);
+  assert.equal(b.verification.checks.length, 1);
+});
+
+test('--result-review with --only checks one result, and skips verified results', async () => {
+  const root = await resultsDir([
+    quoteResult('gcse-maths-result-a'),
+    quoteResult('gcse-maths-result-b'),
+    quoteResult('gcse-maths-result-c', {
+      verification: { status: 'verified', version: 1, checks: [] },
+    }),
+  ]);
+  const openai = fake('openai', states);
+  const out = io();
+  await run(['--content', root, '--result-review', 'openai', '--only', 'gcse-maths-result-b'], {
+    ...out,
+    providerFor: () => openai,
+  });
+  assert.equal(openai.calls, 2);
+  assert.match(out.lines.join('\n'), /gcse-maths-result-b/);
+  const none = io();
+  const code = await run(
+    ['--content', root, '--result-review', 'openai', '--only', 'gcse-maths-result-c'],
+    { ...none, providerFor: () => openai },
+  );
+  assert.equal(code, 1);
+  assert.match(none.lines.join('\n'), /No draft quote-route results to check\./);
+});
+
+test('--result-review reports a result that cannot be reviewed yet and exits 1', async () => {
+  const root = await resultsDir([
+    quoteResult('gcse-maths-result-a', {
+      verification: { status: 'draft', version: 1, checks: [] },
+    }),
+  ]);
+  const out = io();
+  const code = await run(['--content', root, '--result-review', 'openai'], {
+    ...out,
+    providerFor: () => fake('openai', states),
+  });
+  assert.equal(code, 1);
+  assert.match(
+    out.lines.join('\n'),
+    /ERROR gcse-maths-result-a {2}quote-review .*passing quote-check first/,
+  );
+});
+
+test('--result-review cannot be combined with item checks', async () => {
+  const out = io();
+  const code = await run(['--result-review', 'openai', '--review', 'gemini'], out);
+  assert.equal(code, 2);
+  assert.match(out.lines.join('\n'), /--result-review runs on its own/);
+});

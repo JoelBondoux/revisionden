@@ -4,7 +4,10 @@ import { join } from 'node:path';
 import prettier from 'prettier';
 import { REPO_ROOT } from './sources.mjs';
 
-/** Replaces the entry with data.id in root/file (an item array or a single object) and saves. */
+/**
+ * Replaces the entry with data.id in root/file and saves. The file is an item array, a single
+ * object (a topic tree), or a standard results file ({ subject, results: [...] }).
+ */
 export async function replaceInFile(root, file, data) {
   const path = join(root, file);
   const current = JSON.parse(await readFile(path, 'utf8'));
@@ -13,6 +16,10 @@ export async function replaceInFile(root, file, data) {
     const at = current.findIndex((e) => e.id === data.id);
     if (at < 0) throw new Error(`${data.id} is not in ${file}`);
     next = current.with(at, data);
+  } else if (Array.isArray(current.results)) {
+    const at = current.results.findIndex((e) => e.id === data.id);
+    if (at < 0) throw new Error(`${data.id} is not in ${file}`);
+    next = { ...current, results: current.results.with(at, data) };
   } else if (current.id === data.id) {
     next = data;
   } else {

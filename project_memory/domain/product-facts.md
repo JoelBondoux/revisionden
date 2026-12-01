@@ -903,6 +903,10 @@ Tags: #product #rules #limits #defaults
   route; a verified item may only rely on verified results and stores each statement's SHA-256 in
   `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer change that
   shows results as declared facts is S5's. No results file exists yet; they are added by strand.
+  A `quote` result is verified by (1) a passing `quote-check`, (2) a two-run `quote-review` check
+  (`pnpm content:model-check --result-review <provider>`: "does the quoted text state this result,
+  with nothing added?", both runs must pass, disagreement is not verified) and (3) the owner's
+  one-off batch sign-off.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
