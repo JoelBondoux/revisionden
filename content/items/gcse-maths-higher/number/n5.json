@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 90,
     "prompt": "A café offers 4 starters, 6 main courses and 3 desserts. A meal is one starter, one main course and one dessert. How many different meals can be chosen?",
-    "answer": {
-      "expression": "72"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "4*6*3"
-    },
+    "answer": { "expression": "72" },
+    "verify": { "method": "expression", "expression": "4*6*3" },
     "steps": ["4 * 6 * 3", "24 * 3", "72"],
     "marks": 2,
     "mark_scheme": ["M1 for 4 × 6 × 3", "A1 for 72"],
@@ -115,12 +110,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 60,
     "prompt": "A code is one letter from A, B, C, D or E followed by two digits, each from 0 to 9. Digits may repeat. How many different codes are possible?",
-    "answer": {
-      "value": "500"
-    },
-    "verify": {
-      "expression": "5*10*10"
-    },
+    "answer": { "value": "500" },
+    "verify": { "expression": "5*10*10" },
     "marks": 2,
     "hint": "Multiply the number of choices for each place in the code.",
     "explanation": "There are 5 choices for the letter, 10 for the first digit and 10 for the second digit. Multiply the choices: 5 × 10 × 10 = 500.",
@@ -221,12 +212,8 @@
     "learning_point": "gcse-maths-h-n5-lp-product-rule",
     "expected_seconds": 70,
     "prompt": "A 4-digit PIN uses the digits 0 to 9. No digit may be used more than once. How many different PINs are possible?",
-    "answer": {
-      "value": "5040"
-    },
-    "verify": {
-      "expression": "10*9*8*7"
-    },
+    "answer": { "value": "5040" },
+    "verify": { "expression": "10*9*8*7" },
     "marks": 2,
     "hint": "Each time a digit is used there is one fewer choice for the next place.",
     "explanation": "There are 10 choices for the first digit. No digit can be used again, so then 9, then 8, then 7. Multiply: 10 × 9 × 8 × 7 = 5040.",
@@ -318,12 +305,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 45,
     "prompt": "Three different books are put in a row on a shelf. How many different orders are possible?",
-    "answer": {
-      "value": "6"
-    },
-    "verify": {
-      "expression": "3*2*1"
-    },
+    "answer": { "value": "6" },
+    "verify": { "expression": "3*2*1" },
     "marks": 1,
     "explanation": "There are 3 choices for the first place, then 2 for the second, then 1 for the last. Multiply: 3 × 2 × 1 = 6.",
     "hint": "Count the choices for the first place on the shelf, then the second, then the third, and multiply.",
@@ -415,12 +398,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 60,
     "prompt": "Each of the digits 1, 4 and 7 is used exactly once to make a 3-digit number. How many of these numbers are greater than 400?",
-    "answer": {
-      "value": "4"
-    },
-    "verify": {
-      "expression": "2*2*1"
-    },
+    "answer": { "value": "4" },
+    "verify": { "expression": "2*2*1" },
     "marks": 1,
     "explanation": "To be greater than 400, the first digit must be 4 or 7: that is 2 choices. The other two digits can then go in 2 orders. So 2 × 2 = 4 numbers: 417, 471, 714 and 741.",
     "hint": "For the number to be greater than 400, think about which digits can go first. Then count the ways to arrange the other two.",
@@ -512,12 +491,8 @@
     "learning_point": "gcse-maths-h-n5-lp-systematic-listing",
     "expected_seconds": 60,
     "prompt": "Spinner A is numbered 1, 2 and 3. Spinner B is numbered 1, 2, 3 and 4. Both spinners are spun and the two numbers are added. How many of the possible outcomes give a total of 5?",
-    "answer": {
-      "value": "3"
-    },
-    "verify": {
-      "expression": "3"
-    },
+    "answer": { "value": "3" },
+    "verify": { "expression": "3" },
     "marks": 1,
     "explanation": "List the pairs (A, B) that add to 5: (1, 4), (2, 3) and (3, 2). Spinner A has no 4, so (4, 1) is not possible. That gives 3 outcomes.",
     "hint": "List every pair (spinner A, spinner B) that adds to 5. Check that each number is really on its spinner.",
@@ -1014,6 +989,186 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:02:17Z",
           "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n5-0201",
+    "topic": "gcse-maths-h-n5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n5-lp-product-rule",
+    "expected_seconds": 150,
+    "prompt": "A code is made of 3 different letters chosen from A, B, C, D, E and F, followed by 2 digits from 0 to 9 (the digits may repeat). The first letter must be a vowel. How many different codes are possible?",
+    "answer": { "value": "4000" },
+    "verify": { "expression": "2*5*4*10*10" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 2 × 5 × 4 for the letters",
+      "M1 for 10 × 10 for the digits",
+      "A1 for 4000"
+    ],
+    "explanation": "The first letter is A or E: 2 choices. The second letter can be any of the other 5 letters, the third any of the remaining 4. Each digit has 10 choices. Total: 2 × 5 × 4 × 10 × 10 = 4000.",
+    "hint": "Count the choices for each position in turn, starting with the one that has a rule.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N5; the question is original. Pitched with docs/DIFFICULTY.md at level 4: applies the product rule with a restriction and no repeats, choosing the order to count in. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:40Z",
+          "notes": "model answered \"800\"; expected \"4000\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 2*5*4*10*10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n5-0202",
+    "topic": "gcse-maths-h-n5",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n5-lp-product-rule",
+    "expected_seconds": 150,
+    "prompt": "How many three-digit even numbers can be made from the digits 1, 2, 3, 4, 5, 6 and 7 if no digit is used more than once?",
+    "answer": { "value": "90" },
+    "verify": { "expression": "3*6*5" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 3 choices for the last digit",
+      "M1 for 6 × 5 for the other two",
+      "A1 for 90"
+    ],
+    "explanation": "The number is even, so the last digit is 2, 4 or 6: 3 choices. The first digit can then be any of the other 6, and the middle digit any of the remaining 5. Total: 3 × 6 × 5 = 90.",
+    "hint": "Which position has a restriction? Fill that one first.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N5",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 5 (page 5)",
+        "quote": "apply systematic listing strategies including use of the product rule for counting",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N5; the question is original. Pitched with docs/DIFFICULTY.md at level 4: applies the product rule with a restriction, choosing which position to fill first. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:25Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:43Z",
+          "notes": "model answered \"126\"; expected \"90\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3*6*5"
         }
       ]
     }

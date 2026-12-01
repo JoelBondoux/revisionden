@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-a9-lp-line-equation",
     "expected_seconds": 40,
     "prompt": "Work out the gradient of the straight line through (1, 3) and (4, 12).",
-    "answer": {
-      "value": "3"
-    },
-    "verify": {
-      "expression": "(12 - 3)/(4 - 1)"
-    },
+    "answer": { "value": "3" },
+    "verify": { "expression": "(12 - 3)/(4 - 1)" },
     "marks": 2,
     "mark_scheme": ["M1 for (12 - 3)/(4 - 1)", "A1 for 3"],
     "hint": "Gradient = change in y ÷ change in x between the two points.",
@@ -125,12 +121,8 @@
     "learning_point": "gcse-maths-h-a9-lp-line-equation",
     "expected_seconds": 45,
     "prompt": "Work out the gradient of the straight line through (-2, 5) and (4, -7).",
-    "answer": {
-      "value": "-2"
-    },
-    "verify": {
-      "expression": "(-7 - 5)/(4 - (-2))"
-    },
+    "answer": { "value": "-2" },
+    "verify": { "expression": "(-7 - 5)/(4 - (-2))" },
     "marks": 2,
     "mark_scheme": ["M1 for (-7 - 5)/(4 - (-2))", "A1 for -2"],
     "hint": "Gradient = change in y ÷ change in x. Take the points in the same order on the top and the bottom.",
@@ -243,10 +235,7 @@
     "learning_point": "gcse-maths-h-a9-lp-line-equation",
     "expected_seconds": 90,
     "prompt": "Find the equation of the straight line through (1, 5) and (3, 9). Give your answer in the form y = mx + c.",
-    "answer": {
-      "accepted": ["y = 2x + 3", "y=2x+3"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["y = 2x + 3", "y=2x+3"], "any_order": true },
     "marks": 3,
     "explanation": "Gradient = (9 - 5)/(3 - 1) = 2. Then 5 = 2 × 1 + c, so c = 3: y = 2x + 3.",
     "hint": "Find the gradient from the two points first, then use one of the points to find c.",
@@ -417,14 +406,8 @@
     "learning_point": "gcse-maths-h-a9-lp-line-equation",
     "expected_seconds": 60,
     "prompt": "The line y = mx + 4 passes through the point (3, 19). Work out the value of m.",
-    "answer": {
-      "solutions": ["5"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "19 = 3m + 4",
-      "variable": "m"
-    },
+    "answer": { "solutions": ["5"] },
+    "verify": { "method": "solve", "equation": "19 = 3m + 4", "variable": "m" },
     "steps": ["19 = 3m + 4", "15 = 3m", "m = 5"],
     "marks": 2,
     "mark_scheme": ["M1 for 19 = 3m + 4", "A1 for m = 5"],
@@ -518,9 +501,7 @@
     "expected_seconds": 25,
     "prompt": "Which line is parallel to y = 3x - 2?",
     "options": ["y = -3x + 1", "y = 3x + 5", "y = (1/3)x - 2", "y = -(1/3)x"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Parallel lines have the same gradient. Only y = 3x + 5 has gradient 3.",
     "hint": "Parallel lines have the same gradient.",
@@ -553,10 +534,7 @@
       {
         "statement": "Two straight lines are parallel exactly when they have the same gradient.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
-        "engine": {
-          "kind": "parallel",
-          "lines": ["y = m x + c", "y = n x + d"]
-        }
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
       }
     ],
     "verification": {
@@ -624,9 +602,7 @@
     "expected_seconds": 25,
     "prompt": "Which line is perpendicular to y = 2x + 1?",
     "options": ["y = 2x - 1", "y = -2x + 1", "y = -(1/2)x + 4", "y = (1/2)x + 1"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "Perpendicular gradients multiply to -1: 2 × (-1/2) = -1.",
     "hint": "The gradients of perpendicular lines multiply to give -1.",
@@ -659,10 +635,7 @@
       {
         "statement": "Two straight lines with gradients m and n (both non-zero) are perpendicular exactly when m × n = -1.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are perpendicular?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "verification": {
@@ -729,12 +702,8 @@
     "tier": "higher",
     "expected_seconds": 30,
     "prompt": "Line L has equation y = 4x - 3. Write down the gradient of a line perpendicular to L.",
-    "answer": {
-      "value": "-1/4"
-    },
-    "verify": {
-      "expression": "-1/4"
-    },
+    "answer": { "value": "-1/4" },
+    "verify": { "expression": "-1/4" },
     "marks": 1,
     "mark_scheme": ["B1 for -1/4"],
     "explanation": "Perpendicular gradient = -1 ÷ 4 = -1/4.",
@@ -768,10 +737,7 @@
       {
         "statement": "Two straight lines with gradients m and n (both non-zero) are perpendicular exactly when m × n = -1.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are perpendicular?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "verification": {
@@ -903,10 +869,7 @@
       {
         "statement": "Two straight lines are parallel exactly when they have the same gradient.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
-        "engine": {
-          "kind": "parallel",
-          "lines": ["y = m x + c", "y = n x + d"]
-        }
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
       }
     ],
     "verification": {
@@ -1213,10 +1176,7 @@
       {
         "statement": "Two straight lines with gradients m and n (both non-zero) are perpendicular exactly when m × n = -1.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are perpendicular?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "verification": {
@@ -1283,9 +1243,7 @@
     "expected_seconds": 15,
     "front": "The equation of a straight line with gradient m and y-intercept c",
     "back": "y = mx + c",
-    "back_formula": {
-      "formula": "y = m*x + c"
-    },
+    "back_formula": { "formula": "y = m*x + c" },
     "hint": "The equation shows the gradient as the number multiplying x, and adds the y-intercept on the end.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
     "checked_by": ["author"],
@@ -1368,9 +1326,7 @@
     "expected_seconds": 30,
     "prompt": "Which line is parallel to y = -2x + 5?",
     "options": ["y = -2x - 1", "y = 2x + 5", "y = 5x - 2", "y = (1/2)x + 5"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Parallel lines have the same gradient. In y = mx + c the gradient is m, so y = -2x + 5 has gradient -2. Only y = -2x - 1 also has gradient -2.",
     "hint": "Look at the number in front of x in each equation.",
@@ -1449,6 +1405,189 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:00:51Z",
           "notes": "unsupported_claim (explanation): The explanation states 'In y = mx + c the gradient is m'. Although source 2 says to use the form y = mx + c to identify parallel, it does not explicitly support this factual claim, and no declared fact covers it.; relied on declared fact 1 (Parallel straight lines have the same gradient.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a9-0201",
+    "topic": "gcse-maths-h-a9",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a9-lp-parallel-perpendicular",
+    "expected_seconds": 240,
+    "tier": "higher",
+    "prompt": "A is the point (2, 5) and B is the point (6, -3). Find the equation of the perpendicular bisector of AB. Give your answer in the form y = mx + c.",
+    "answer": { "expression": "x/2 - 1", "subject": "y" },
+    "verify": { "method": "expression", "expression": "x/2 - 1" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the midpoint (4, 1)",
+      "M1 for the gradient of AB = -2",
+      "M1 for the perpendicular gradient 1/2",
+      "A1 for y = x/2 - 1"
+    ],
+    "explanation": "The midpoint of AB is ((2 + 6)/2, (5 + -3)/2) = (4, 1). The gradient of AB is (-3 - 5)/(6 - 2) = -2. A perpendicular line has gradient -1 ÷ -2 = 1/2. So y - 1 = (1/2)(x - 4), which gives y = x/2 - 1.",
+    "hint": "The perpendicular bisector goes through the midpoint of AB and is perpendicular to AB.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A9",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 9 (page 7)",
+        "quote": "use the form y = mx + c to identify parallel and perpendicular lines",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A9; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain that connects midpoint, gradient and the perpendicular-gradient rule. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:12Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:12Z",
+          "notes": "model answered \"y = 1/2*x\"; expected \"x/2 - 1\"; maths engine: not the same expression"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:13Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression x/2 - 1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a9-0202",
+    "topic": "gcse-maths-h-a9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a9-lp-parallel-perpendicular",
+    "expected_seconds": 180,
+    "tier": "higher",
+    "prompt": "Line L passes through the point (3, 4) and is perpendicular to the line 2y = x + 7. Work out the x-coordinate of the point where L crosses the x-axis.",
+    "answer": { "value": "5" },
+    "verify": { "expression": "3 + 4/2" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the gradient of 2y = x + 7 is 1/2",
+      "M1 for y - 4 = -2(x - 3) or y = -2x + 10",
+      "A1 for 5"
+    ],
+    "explanation": "Rearrange 2y = x + 7 to y = x/2 + 7/2, so its gradient is 1/2. L is perpendicular, so its gradient is -2. L: y - 4 = -2(x - 3), so y = -2x + 10. On the x-axis y = 0, so 2x = 10 and x = 5.",
+    "hint": "Rearrange the given line into y = mx + c to read off its gradient.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A9",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A9",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 9 (page 7)",
+        "quote": "use the form y = mx + c to identify parallel and perpendicular lines",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A9; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects rearranging to y = mx + c, the perpendicular-gradient rule and the x-intercept. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:12Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:15Z",
+          "notes": "model answered \"11\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3 + 4/2"
         }
       ]
     }

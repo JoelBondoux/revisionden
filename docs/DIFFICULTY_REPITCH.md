@@ -879,3 +879,59 @@ Items that say which root to give, error intervals and bounds (a fixed rule, not
 statistical judgements ("is the dice fair?", "which average is best?") are unchanged. With this,
 nothing in Algebra is two steps from the model but A7-0104 and A17-0102 (ours 3, model 1: the
 counting difference, recorded).
+
+## Hard items: floor (b), 2026-12-01
+
+Lead ruling: every topic with Higher-only content (a Higher-only learning point, or a DfE statement
+that mixes bold and plain text) has at least 2 live items at difficulty 4 or 5. Before this, 32 of
+the 37 such topics had fewer than 2 (only 22 items in the whole bank sat at 4 or 5). S4 wrote 71
+new items (`<topic>-02xx`), all original, each with a DfE quote and a Pearson location; the floor is
+now a test (`scripts/content/tiers.test.mjs`).
+
+Six of them (a19-0201, a22-0202, a24-0202, n8-0201, n8-0202 and n8-0203) are held back in their own draft pull request (lead ruling 2026-12-01 on #587): their answers are a surd or a pair of inequalities, which the app compares as text, so a correct equivalent form ("-2 + 6√5" for "6√5 - 2") would be marked wrong. They wait for equivalence-aware marking in `packages/core`. Until then a19, a22 and a24 have 1 hard item and n8 has none; the floor test lists these four topics as held and fails once any of them meets the floor again.
+
+**How they were pitched.** Each was rated blind by `openai:gpt-5.4-2026-03-05` against this guide,
+never seeing our tag, and anything it put below 4 was looked at again under the written rule.
+
+- Round 1 (61 items): the model put 38 below 4. Most were routine chains with the method given, so
+  all 38 were rewritten to need a method choice or two connected ideas.
+- Round 2 (38 rewrites): the model put 18 below 4. Ten are level 3 under the rule (one idea,
+  routine steps) and stay in the bank at 3: a14-0201, a25-0202, g7-0201, n6-0201, n7-0201,
+  n7-0202, n8-0201, r16-0202, s4-0201 and s4-0202. Seven tags of 5 came down to 4
+  (a19-0201, g19-0202, g25-0202, r13-0201, r15-0201, r16-0201 and n8-0202: none is a long chain).
+- Round 3 (10 new items for the gaps): the model agreed on 6.
+
+**Recorded differences (the rule wins).** Twelve items stay at 4 where the model said 3, because
+each connects two ideas under the guide's level 4 ("chooses the method or connects two ideas"):
+
+| Item     | Ours | Model | Why it is a 4 under the rule                                          |
+| -------- | ---- | ----- | --------------------------------------------------------------------- |
+| a12-0202 | 4    | 3     | the range of the cosine graph, then simultaneous equations            |
+| a13-0202 | 4    | 3     | completing the square, then the direction of a translation            |
+| g19-0201 | 4    | 3     | spots that the cut-off cone and the whole cone are similar, subtracts |
+| g20-0202 | 4    | 3     | Pythagoras in the plane, then trigonometry in a vertical triangle     |
+| g23-0201 | 4    | 3     | the area formula rearranged for a side, then the cosine rule          |
+| n6-0203  | 4    | 3     | chooses a common power to compare three roots                         |
+| n7-0204  | 4    | 3     | index laws, then simultaneous equations                               |
+| n8-0202  | 4    | 3     | rationalises a denominator, then uses it for a perimeter              |
+| n8-0203  | 4    | 3     | matches rational and surd parts of an expansion                       |
+| r12-0202 | 4    | 3     | same metal so mass follows volume, then the volume scale factor       |
+| r15-0202 | 4    | 3     | average rate as an expression in t, then solves for t                 |
+| s4-0204  | 4    | 3     | the median and the mean linked by an equation                         |
+
+Final: 61 items at 4 and 10 at 3; the model rates 49 of the 61 at 4 or above.
+
+### Blind-answer triage of the hard items (lead ruling 2026-12-01)
+
+42 of the 71 hard items failed the blind answer (one run each, by OpenAI). Every run is kept as recorded; none was re-run for a pass. Each failing item was solved again by hand, and every item with a `verify` calculation now carries a `maths-engine` record naming the calculation the engine checked (63 items, all pass), so an individual reviewer can confirm the answer quickly.
+
+| Finding                                                                  | Items                                                                                                                                                                                                                                                                                                                                                          | Action                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Item correct, blind model wrong (engine-checked)                         | a11-0201, a14-0203, a15-0201, a18-0201, a18-0202, a19-0201, a19-0202, a22-0201, a24-0202, a25-0202, a25-0203, a4-0201, a4-0202, a7-0201, a9-0201, a9-0202, g19-0202, g20-0201, g22-0201, g23-0201, n5-0201, n5-0202, n7-0201, n7-0204, n8-0201, n8-0202, p9-0202, r12-0201, r16-0201, r16-0202, r16-0203, s3-0201, s3-0202, s4-0201, s4-0202, s4-0203, s4-0204 | None; the blind fail stands, for individual review                                                                                                                                                                        |
+| Item correct, blind model wrong (no engine calculation; checked by hand) | g7-0202 (centre (3, 1) from A' = C + k(A − C), k = −2), n6-0202 (30⁴ = 810 000 > 80³ = 512 000, so ∛30 is larger)                                                                                                                                                                                                                                              | None; for individual review                                                                                                                                                                                               |
+| Model answer correct, the check could not read it                        | a22-0202 (answer written in LaTeX), n8-0203 (answer "2 + sqrt(3) cm" not accepted with its unit)                                                                                                                                                                                                                                                               | None to the item; the n8-0203 unit case was a blind-check gap, now fixed in `scripts/verify/blind-answer.mjs` (the item's own unit is dropped before an exact compare)                                                    |
+| Wording invited a different answer form                                  | n7-0202 ("write as a single power of 2" invited 2^(…), the answer is the power)                                                                                                                                                                                                                                                                                | Reworded to "8x^2/√y = 2^k. Work out k in terms of p and q." (answer subject k); blind answer re-run on the new wording passes; its two-run review split (one run flags the index laws as unbacked) and is recorded as is |
+
+The hard items have no wrong answers. Most blind failures are the blind model getting a hard question wrong, which is what level 4 and 5 items are expected to do now and then; they go to individual review rather than batches.
+
+a20-0201 (iterates corrected to 2.0801, 2.1105, 2.1218) was checked again on the corrected version: the blind answer passes; both review runs flag "a root near x = 2.1" in the question as an unbacked claim. It now declares that root as a fact proved by the engine's `sign_change` kind (a root between 2.05 and 2.15, engine pass). The review was run again, once, and both runs still fail: run 1 calls the claim that x = (x^3 + 1)/5 "moves to the other root near 0.2" a factual error, but that iteration settles at 0.2016397, which is the root of x^3 - 5x + 1 = 0 (sympy nsolve: 0.2016397), so that finding is wrong; both runs also flag the iterate values and "all four are rearrangements" as unbacked computations. a20-0201 goes to individual review with these notes.

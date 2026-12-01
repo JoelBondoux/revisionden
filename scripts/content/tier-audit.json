@@ -126,6 +126,24 @@
       "independent": "higher"
     },
     {
+      "id": "a11-0201",
+      "tier": "higher",
+      "skill": "find a quadratic’s y-intercept from its turning point by using the vertex form/completing the square",
+      "dfe": "turning points by completing the square",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a11-0202",
+      "tier": "higher",
+      "skill": "find the turning point/minimum of a quadratic by completing the square",
+      "dfe": "turning points by completing the square",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a12-0101",
       "tier": "both",
       "skill": "identify a reciprocal graph/equation",
@@ -234,6 +252,24 @@
       "independent": "both"
     },
     {
+      "id": "a12-0201",
+      "tier": "higher",
+      "skill": "interpret a sine graph / solve a trigonometric inequality",
+      "dfe": "sin y x",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a12-0202",
+      "tier": "higher",
+      "skill": "interpret transformed cosine graph",
+      "dfe": "y = cos x",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a13-0101",
       "tier": "higher",
       "skill": "identify a vertical translation of a function graph",
@@ -327,6 +363,24 @@
       "id": "a13-0111",
       "tier": "higher",
       "skill": "identify reflection of a function graph",
+      "dfe": "sketch translations and reflections of a given function",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a13-0201",
+      "tier": "higher",
+      "skill": "translate and reflect a function graph",
+      "dfe": "sketch translations and reflections of a given function",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a13-0202",
+      "tier": "higher",
+      "skill": "translate a function graph horizontally",
       "dfe": "sketch translations and reflections of a given function",
       "bold": true,
       "basis": "agreed",
@@ -453,6 +507,24 @@
       "independent": "both"
     },
     {
+      "id": "a14-0201",
+      "tier": "higher",
+      "skill": "use an exponential model to predict a value",
+      "dfe": "exponential graphs",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a14-0203",
+      "tier": "both",
+      "skill": "interpret/solve from a quadratic height-time graph in a real context",
+      "dfe": "plot and interpret graphs ... in real contexts, to find approximate solutions to problems such as simple kinematic problems involving distance, speed and acceleration",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
       "id": "a15-0101",
       "tier": "higher",
       "skill": "find acceleration from a velocity-time graph gradient",
@@ -529,6 +601,24 @@
       "tier": "higher",
       "skill": "interpret acceleration from a velocity-time graph gradient",
       "dfe": "**calculate or estimate gradients of graphs ... and interpret results in cases such as ... velocity-time graphs**",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a15-0201",
+      "tier": "higher",
+      "skill": "area under a velocity-time graph",
+      "dfe": "calculate or estimate gradients of graphs and areas under graphs ... and interpret results in cases such as ... velocity-time graphs",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a15-0202",
+      "tier": "higher",
+      "skill": "find distance from a velocity-time graph/constant acceleration",
+      "dfe": "calculate or estimate gradients of graphs and areas under graphs ... and interpret results in cases such as ... velocity-time graphs",
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
@@ -778,6 +868,25 @@
       "independent": "both"
     },
     {
+      "id": "a18-0201",
+      "tier": "higher",
+      "skill": "solve a quadratic that does not factorise",
+      "dfe": "by using the quadratic formula (A18)",
+      "bold": true,
+      "basis": "dfe-text",
+      "independent": "both",
+      "note": "x^2 + 4x - 35 = 0 does not factorise, so it needs the formula or completing the square, both bold in A18 (as a18-0107)."
+    },
+    {
+      "id": "a18-0202",
+      "tier": "higher",
+      "skill": "solve a quadratic by rearranging and using the quadratic formula",
+      "dfe": "solve quadratic equations (including those that require rearrangement) algebraically ... by using the quadratic formula",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a18-t-quadratic-factorising-01",
       "tier": "both",
       "skill": "solve a quadratic by factorising",
@@ -911,6 +1020,15 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "a19-0202",
+      "tier": "higher",
+      "skill": "solve a linear and a quadratic simultaneous equation algebraically",
+      "dfe": "linear/quadratic",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "a19-t-elimination-01",
@@ -1048,6 +1166,24 @@
       "independent": "higher"
     },
     {
+      "id": "a20-0201",
+      "tier": "higher",
+      "skill": "choose a convergent iterative rearrangement for solving an equation numerically",
+      "dfe": "find approximate solutions to equations numerically using iteration",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a20-0202",
+      "tier": "higher",
+      "skill": "approximate a root numerically by testing values for a sign change",
+      "dfe": "find approximate solutions to equations numerically using iteration",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a22-0101",
       "tier": "both",
       "skill": "solve a linear inequality in one variable",
@@ -1156,6 +1292,15 @@
       "independent": "both"
     },
     {
+      "id": "a22-0201",
+      "tier": "higher",
+      "skill": "solve a quadratic inequality in one variable",
+      "dfe": "quadratic inequalities in one variable",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a24-0101",
       "tier": "both",
       "skill": "recognise triangular numbers",
@@ -1258,6 +1403,15 @@
       "id": "a24-0112",
       "tier": "both",
       "skill": "identify the common ratio of a simple geometric progression",
+      "dfe": "simple geometric progressions",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "a24-0201",
+      "tier": "both",
+      "skill": "use a simple geometric progression to find a term",
       "dfe": "simple geometric progressions",
       "bold": false,
       "basis": "agreed",
@@ -1370,6 +1524,33 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "a25-0201",
+      "tier": "higher",
+      "skill": "find and use the nth term of a quadratic sequence",
+      "dfe": "quadratic",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a25-0202",
+      "tier": "higher",
+      "skill": "find the nth term of a quadratic sequence",
+      "dfe": "quadratic sequences",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a25-0203",
+      "tier": "higher",
+      "skill": "find and use the nth term of a quadratic sequence",
+      "dfe": "quadratic sequences",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "a25-t-linear-nth-term-01",
@@ -1559,6 +1740,24 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "a4-0201",
+      "tier": "higher",
+      "skill": "solve an equation with algebraic fractions",
+      "dfe": "and algebraic fractions",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a4-0202",
+      "tier": "higher",
+      "skill": "simplifying algebraic fractions by factorising and cancelling",
+      "dfe": "algebraic fractions",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "a4-area-0001",
@@ -1895,6 +2094,24 @@
       "independent": "higher"
     },
     {
+      "id": "a7-0201",
+      "tier": "higher",
+      "skill": "form and use a composite function",
+      "dfe": "interpret the succession of two functions as a ‘composite function’",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a7-0202",
+      "tier": "higher",
+      "skill": "solve an equation involving an inverse function",
+      "dfe": "interpret the reverse process as the ‘inverse function’",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "a7-t-composite-function-01",
       "tier": "higher",
       "skill": "evaluate a composite function",
@@ -2066,6 +2283,24 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "a9-0201",
+      "tier": "higher",
+      "skill": "find a perpendicular line's equation",
+      "dfe": "perpendicular lines",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "a9-0202",
+      "tier": "higher",
+      "skill": "find a perpendicular line's gradient and equation",
+      "dfe": "perpendicular lines",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "g10-0101",
@@ -2302,6 +2537,24 @@
       "independent": "both"
     },
     {
+      "id": "g19-0201",
+      "tier": "higher",
+      "skill": "volume scale factor in similar solids",
+      "dfe": "areas and volumes",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g19-0202",
+      "tier": "higher",
+      "skill": "use area scale factor to get volume scale factor in similar solids",
+      "dfe": "areas and volumes",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "g20-0101",
       "tier": "both",
       "skill": "use Pythagoras’ theorem to find the hypotenuse in a right-angled triangle",
@@ -2417,6 +2670,25 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "g20-0201",
+      "tier": "higher",
+      "skill": "using trigonometry in a three-dimensional figure to find an angle",
+      "dfe": "apply them to find angles and lengths in right-angled triangles and three dimensional figures",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g20-0202",
+      "tier": "higher",
+      "skill": "trigonometry and Pythagoras in a 3D figure",
+      "dfe": "in two and three dimensional figures (G20)",
+      "bold": true,
+      "basis": "dfe-text",
+      "independent": "both",
+      "note": "The flagpole and the field form a 3D figure (a vertical triangle on a horizontal diagonal); \"and three\" is bold in G20."
     },
     {
       "id": "g22-0101",
@@ -2536,6 +2808,15 @@
       "independent": "higher"
     },
     {
+      "id": "g22-0201",
+      "tier": "higher",
+      "skill": "use the cosine rule to find a side in a triangle",
+      "dfe": "know and apply the sine rule ... and cosine rule ... to find unknown lengths and angles",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "g23-0101",
       "tier": "higher",
       "skill": "use area formula ab sin C for a triangle",
@@ -2629,6 +2910,15 @@
       "id": "g23-0111",
       "tier": "higher",
       "skill": "find an angle using Area = ab sin C",
+      "dfe": "know and apply Area = ab sin C to calculate the area, sides or angles of any triangle",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g23-0201",
+      "tier": "higher",
+      "skill": "use area = ab sin C to find a side of a triangle",
       "dfe": "know and apply Area = ab sin C to calculate the area, sides or angles of any triangle",
       "bold": true,
       "basis": "agreed",
@@ -2745,6 +3035,25 @@
       "bold": false,
       "basis": "agreed",
       "independent": "both"
+    },
+    {
+      "id": "g25-0201",
+      "tier": "higher",
+      "skill": "decide with vectors whether three points are collinear",
+      "dfe": "use vectors to construct geometric arguments and proofs (G25)",
+      "bold": true,
+      "basis": "dfe-text",
+      "independent": "both",
+      "note": "The item asks the pupil to decide whether A, B and C lie on a line, a geometric argument; the bold G25 clause. Unlike g25-0106 to g25-0109, which only calculate."
+    },
+    {
+      "id": "g25-0202",
+      "tier": "higher",
+      "skill": "use vectors to form a geometric argument with points in given ratios",
+      "dfe": "use vectors to construct geometric arguments and proofs",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "g7-0101",
@@ -2864,6 +3173,34 @@
       "independent": "both"
     },
     {
+      "id": "g7-0201",
+      "tier": "higher",
+      "skill": "enlargement with a negative scale factor",
+      "dfe": "negative scale factors",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g7-0202",
+      "tier": "higher",
+      "skill": "find the centre of an enlargement with a negative scale factor",
+      "dfe": "including fractional and negative scale factors (G7)",
+      "bold": true,
+      "basis": "dfe-text",
+      "independent": "both",
+      "note": "The scale factor here is -2, and finding the centre depends on it; \"and negative\" is bold in G7."
+    },
+    {
+      "id": "g7-0203",
+      "tier": "higher",
+      "skill": "enlargement with negative scale factor / combining such enlargements",
+      "dfe": "negative scale factors",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "g8-0101",
       "tier": "higher",
       "skill": "combining two reflections to find a final image",
@@ -2957,6 +3294,24 @@
       "id": "g8-0111",
       "tier": "higher",
       "skill": "combining translations",
+      "dfe": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g8-0201",
+      "tier": "higher",
+      "skill": "combine two reflections into an equivalent single transformation",
+      "dfe": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "g8-0202",
+      "tier": "higher",
+      "skill": "find invariant points under a combined reflection and rotation",
       "dfe": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
       "bold": true,
       "basis": "agreed",
@@ -3299,6 +3654,25 @@
       "note": "Six outcomes can be listed systematically, which is plain N5; the product rule is the bold clause, and the item does not need it."
     },
     {
+      "id": "n5-0201",
+      "tier": "higher",
+      "skill": "count outcomes using the product rule",
+      "dfe": "including use of the product rule for counting",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n5-0202",
+      "tier": "higher",
+      "skill": "count 90 arrangements with the product rule",
+      "dfe": "including use of the product rule for counting (N5)",
+      "bold": true,
+      "basis": "dfe-text",
+      "independent": "both",
+      "note": "90 outcomes are too many to list; counting them needs the product rule, the bold N5 clause (unlike n5-0011, six outcomes)."
+    },
+    {
       "id": "n5-t-product-rule-01",
       "tier": "higher",
       "skill": "count outcomes using the product rule",
@@ -3435,6 +3809,33 @@
       "independent": "both"
     },
     {
+      "id": "n6-0201",
+      "tier": "higher",
+      "skill": "estimate a square root from an area to get side length and perimeter",
+      "dfe": "estimate powers and roots of any given positive number",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n6-0202",
+      "tier": "higher",
+      "skill": "estimate and compare higher roots of positive numbers",
+      "dfe": "estimate powers and roots of any given positive number",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n6-0203",
+      "tier": "higher",
+      "skill": "estimate and compare roots of positive numbers",
+      "dfe": "estimate powers and roots of any given positive number",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "n7-0001",
       "tier": "higher",
       "skill": "calculate with fractional indices",
@@ -3546,6 +3947,42 @@
       "id": "n7-0013",
       "tier": "both",
       "skill": "negative integer indices",
+      "dfe": "calculate with roots, and with integer indices",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "n7-0201",
+      "tier": "higher",
+      "skill": "use fractional indices to solve an exponential equation",
+      "dfe": "fractional indices",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n7-0202",
+      "tier": "higher",
+      "skill": "fractional index for a square root",
+      "dfe": "**and fractional** indices",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "n7-0203",
+      "tier": "both",
+      "skill": "solve a quadratic in an exponential by substitution with integer indices",
+      "dfe": "calculate with roots, and with integer indices",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "n7-0204",
+      "tier": "both",
+      "skill": "calculate with integer indices",
       "dfe": "calculate with roots, and with integer indices",
       "bold": false,
       "basis": "agreed",
@@ -3849,6 +4286,24 @@
       "independent": "higher"
     },
     {
+      "id": "p9-0201",
+      "tier": "higher",
+      "skill": "conditional probability from given probabilities",
+      "dfe": "calculate and interpret conditional probabilities",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "p9-0202",
+      "tier": "higher",
+      "skill": "conditional probability",
+      "dfe": "calculate and interpret conditional probabilities",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "r12-0101",
       "tier": "higher",
       "skill": "Use similarity scale factor to compare areas",
@@ -3923,6 +4378,24 @@
       "basis": "dfe-text",
       "independent": "both",
       "note": "As r12-0102: the G19 bold relationship."
+    },
+    {
+      "id": "r12-0201",
+      "tier": "higher",
+      "skill": "use similarity scale factors to compare surface areas of similar solids",
+      "dfe": "make links to similarity",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "r12-0202",
+      "tier": "higher",
+      "skill": "use volume scale factor for similar solids",
+      "dfe": "volumes using ratio notation; make links to similarity and scale factors",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
     },
     {
       "id": "r13-0101",
@@ -4064,6 +4537,24 @@
       "independent": "both"
     },
     {
+      "id": "r13-0201",
+      "tier": "higher",
+      "skill": "construct equations for combined direct and inverse proportion",
+      "dfe": "**construct and** interpret equations that describe direct and inverse proportion",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "r13-0202",
+      "tier": "higher",
+      "skill": "construct an inverse proportion equation with a square root and use it to find the percentage change",
+      "dfe": "**construct and** interpret equations that describe direct and inverse proportion",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "r15-0101",
       "tier": "higher",
       "skill": "gradient of a chord / average rate of change",
@@ -4158,6 +4649,24 @@
       "tier": "higher",
       "skill": "find gradient of a chord",
       "dfe": "apply the concepts of average and instantaneous rate of change (gradients of chords and tangents)",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "r15-0201",
+      "tier": "higher",
+      "skill": "instantaneous rate of change from average rate of change",
+      "dfe": "interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of average and instantaneous rate of change",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "r15-0202",
+      "tier": "higher",
+      "skill": "average rate of change from a function",
+      "dfe": "apply the concepts of average and instantaneous rate of change",
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
@@ -4307,6 +4816,33 @@
       "independent": "both"
     },
     {
+      "id": "r16-0201",
+      "tier": "higher",
+      "skill": "work with iterative processes and fixed points",
+      "dfe": "work with general iterative processes",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "r16-0202",
+      "tier": "both",
+      "skill": "compare compound growth over multiple years",
+      "dfe": "solve and interpret the answers in growth and decay problems, including compound interest",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "r16-0203",
+      "tier": "higher",
+      "skill": "work with an iterative process",
+      "dfe": "and work with general iterative processes",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
       "id": "s3-0101",
       "tier": "higher",
       "skill": "calculate frequency density from a class interval and frequency",
@@ -4419,6 +4955,24 @@
       "tier": "higher",
       "skill": "interpret histogram bar area",
       "dfe": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "s3-0201",
+      "tier": "higher",
+      "skill": "interpret a histogram with unequal class intervals to estimate frequency in a range",
+      "dfe": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "s3-0202",
+      "tier": "higher",
+      "skill": "estimate the median from a histogram",
+      "dfe": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
       "bold": true,
       "basis": "agreed",
       "independent": "higher"
@@ -4626,6 +5180,42 @@
       "tier": "both",
       "skill": "find the midpoint of a class interval",
       "dfe": "appropriate graphical representation involving discrete, continuous and grouped data",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0201",
+      "tier": "higher",
+      "skill": "identify quartiles and use interquartile range to test an outlier",
+      "dfe": "quartiles and inter-quartile range",
+      "bold": true,
+      "basis": "agreed",
+      "independent": "higher"
+    },
+    {
+      "id": "s4-0202",
+      "tier": "both",
+      "skill": "use the mean to find totals and missing values",
+      "dfe": "appropriate measures of central tendency (median, mean, mode and modal class)",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0203",
+      "tier": "both",
+      "skill": "use the mean to compare groups and form totals",
+      "dfe": "appropriate measures of central tendency (median, mean, mode and modal class)",
+      "bold": false,
+      "basis": "agreed",
+      "independent": "both"
+    },
+    {
+      "id": "s4-0204",
+      "tier": "both",
+      "skill": "mean equals median for an ordered data set",
+      "dfe": "appropriate measures of central tendency (median, mean, mode and modal class)",
       "bold": false,
       "basis": "agreed",
       "independent": "both"

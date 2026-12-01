@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 50,
     "prompt": "£4000 is invested at 3% compound interest per year. Work out the value of the investment after 2 years.",
-    "answer": {
-      "value": "4243.60",
-      "unit": "£"
-    },
-    "verify": {
-      "expression": "4000 * (103/100)^2"
-    },
+    "answer": { "value": "4243.60", "unit": "£" },
+    "verify": { "expression": "4000 * (103/100)^2" },
     "marks": 2,
     "mark_scheme": ["M1 for 4000 × 1.03²", "A1 for 4243.60"],
     "explanation": "Each year the amount is multiplied by 1.03. After 2 years: 4000 × 1.03² = 4000 × 1.0609 = £4243.60.",
@@ -107,13 +102,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 50,
     "prompt": "A car worth £15 000 loses 20% of its value each year. Work out its value after 3 years.",
-    "answer": {
-      "value": "7680",
-      "unit": "£"
-    },
-    "verify": {
-      "expression": "15000 * (4/5)^3"
-    },
+    "answer": { "value": "7680", "unit": "£" },
+    "verify": { "expression": "15000 * (4/5)^3" },
     "marks": 2,
     "mark_scheme": ["M1 for 15 000 × 0.8³", "A1 for 7680"],
     "explanation": "Losing 20% leaves 80%, so multiply by 0.8 each year: 15 000 × 0.8³ = 15 000 × 0.512 = £7680.",
@@ -206,12 +196,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 50,
     "prompt": "A population of 5000 bacteria grows by 10% each hour. How many bacteria are there after 3 hours?",
-    "answer": {
-      "value": "6655"
-    },
-    "verify": {
-      "expression": "5000 * (11/10)^3"
-    },
+    "answer": { "value": "6655" },
+    "verify": { "expression": "5000 * (11/10)^3" },
     "marks": 1,
     "explanation": "Multiply by 1.1 each hour: 5000 × 1.1³ = 5000 × 1.331 = 6655.",
     "hint": "Use the multiplier for a 10% increase once for each hour.",
@@ -303,14 +289,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 60,
     "prompt": "£2000 is invested at 2.5% compound interest per year. Work out the value after 3 years. Give your answer correct to 2 decimal places.",
-    "answer": {
-      "value": "2153.78",
-      "unit": "£",
-      "decimal_places": 2
-    },
-    "verify": {
-      "expression": "2000 * (41/40)^3"
-    },
+    "answer": { "value": "2153.78", "unit": "£", "decimal_places": 2 },
+    "verify": { "expression": "2000 * (41/40)^3" },
     "marks": 2,
     "mark_scheme": ["M1 for 2000 × 1.025³", "A1 for 2153.78"],
     "explanation": "Multiply by 1.025 each year: 2000 × 1.025³ = 2153.78125, which is £2153.78 to 2 decimal places.",
@@ -404,14 +384,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 120,
     "prompt": "A painting was worth £600. Its value went up by 5% in the first year and by 4% in the second year. Its value after the two years is £v. Work out v.",
-    "answer": {
-      "solutions": ["655.2"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "v = 600*1.05*1.04",
-      "variable": "v"
-    },
+    "answer": { "solutions": ["655.2"] },
+    "verify": { "method": "solve", "equation": "v = 600*1.05*1.04", "variable": "v" },
     "steps": ["v = 600*1.05*1.04", "v = 630*1.04", "v = 655.2"],
     "marks": 3,
     "mark_scheme": ["M1 for 600 × 1.05 (= 630)", "M1 for × 1.04", "A1 for 655.20"],
@@ -505,13 +479,8 @@
     "learning_point": "gcse-maths-h-r16-lp-decay-iteration",
     "expected_seconds": 45,
     "prompt": "The amount of a medicine in the body falls by 30% each hour. A patient has 200 mg in their body. How much is left after 2 hours?",
-    "answer": {
-      "value": "98",
-      "unit": "mg"
-    },
-    "verify": {
-      "expression": "200 * (7/10)^2"
-    },
+    "answer": { "value": "98", "unit": "mg" },
+    "verify": { "expression": "200 * (7/10)^2" },
     "marks": 1,
     "explanation": "Falling by 30% leaves 70%, so multiply by 0.7 each hour: 200 × 0.7² = 200 × 0.49 = 98 mg.",
     "hint": "Find the multiplier for a 30% decrease and use it twice.",
@@ -604,13 +573,8 @@
     "tier": "higher",
     "expected_seconds": 60,
     "prompt": "Use the iteration formula x_(n+1) = (x_n + 6)/2, starting with x_0 = 2. Work out x_1, then x_2, then x_3. What is x_3?",
-    "answer": {
-      "value": "11/2",
-      "subject": "x_3"
-    },
-    "verify": {
-      "expression": "(((2 + 6)/2 + 6)/2 + 6)/2"
-    },
+    "answer": { "value": "11/2", "subject": "x_3" },
+    "verify": { "expression": "(((2 + 6)/2 + 6)/2 + 6)/2" },
     "marks": 1,
     "explanation": "x_1 = (2 + 6)/2 = 4. x_2 = (4 + 6)/2 = 5. x_3 = (5 + 6)/2 = 5.5.",
     "hint": "Put x_0 into the formula to get x_1, then repeat with each new value.",
@@ -702,12 +666,8 @@
     "learning_point": "gcse-maths-h-r16-lp-decay-iteration",
     "expected_seconds": 45,
     "prompt": "A value of 2000 is multiplied by 0.9 at the end of every year. Work out the value at the end of year 3.",
-    "answer": {
-      "value": "1458"
-    },
-    "verify": {
-      "expression": "2000 * (9/10)^3"
-    },
+    "answer": { "value": "1458" },
+    "verify": { "expression": "2000 * (9/10)^3" },
     "marks": 1,
     "explanation": "Multiply by 0.9 once for each year: 2000 × 0.9³ = 2000 × 0.729 = 1458.",
     "hint": "Use the multiplier once for each year, or use a power.",
@@ -800,9 +760,7 @@
     "expected_seconds": 40,
     "prompt": "Which calculation gives the value of £500 after 4 years at 6% compound interest per year?",
     "options": ["500 × 1.06⁴", "500 × 1.06 × 4", "500 + 4 × 30", "500 × 0.06⁴"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "Each year the amount is multiplied by 1.06, so after 4 years it is 500 × 1.06 × 1.06 × 1.06 × 1.06 = 500 × 1.06⁴. 500 + 4 × 30 would be simple interest.",
     "hint": "What do you multiply by each year? How many times?",
@@ -887,13 +845,8 @@
     "learning_point": "gcse-maths-h-r16-lp-compound",
     "expected_seconds": 50,
     "prompt": "An amount grows by 10% each year for 2 years. Work out the overall percentage increase.",
-    "answer": {
-      "value": "21",
-      "unit": "%"
-    },
-    "verify": {
-      "expression": "((11/10)^2 - 1) * 100"
-    },
+    "answer": { "value": "21", "unit": "%" },
+    "verify": { "expression": "((11/10)^2 - 1) * 100" },
     "marks": 1,
     "explanation": "1.1 × 1.1 = 1.21, so the amount becomes 121% of the start. That is an increase of 21%, not 20%, because the second 10% is on a bigger amount.",
     "hint": "Multiply the yearly multipliers together and compare with 1.",
@@ -1236,9 +1189,7 @@
     "expected_seconds": 25,
     "prompt": "An amount grows by 4% each year. What single number do you multiply by for each year?",
     "options": ["0.04", "1.4", "4", "1.04"],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "explanation": "A 4% increase keeps 100% and adds 4%, giving 104% = 1.04.",
     "hint": "Write 100% plus the increase as a decimal.",
@@ -1323,9 +1274,7 @@
     "expected_seconds": 25,
     "prompt": "A medicine in the body falls by 30% each hour. What single number do you multiply by for each hour?",
     "options": ["0.3", "1.3", "0.7", "30"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "A 30% decrease leaves 100% - 30% = 70% = 0.7.",
     "hint": "What percentage is left after the decrease?",
@@ -1480,6 +1429,289 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:03:02Z",
           "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r16-0201",
+    "topic": "gcse-maths-h-r16",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r16-lp-decay-iteration",
+    "expected_seconds": 300,
+    "tier": "higher",
+    "prompt": "A sequence is defined by u_(n+1) = ku_n + 6, where k is a positive constant. u_1 = 4 and u_3 = 10. The terms get closer and closer to a fixed value. Work out this value.",
+    "answer": {
+      "no_subject": "The answer is the value the terms approach, not a single term or k.",
+      "value": "12"
+    },
+    "verify": { "expression": "6/(1 - 1/2)" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for u_2 = 4k + 6 and u_3 = k(4k + 6) + 6",
+      "M1 for 2k^2 + 3k - 2 = 0",
+      "A1 for k = 1/2",
+      "A1 for the limit 12"
+    ],
+    "explanation": "u_2 = 4k + 6 and u_3 = k(4k + 6) + 6 = 4k^2 + 6k + 6 = 10, so 4k^2 + 6k - 4 = 0, 2k^2 + 3k - 2 = 0 and (2k - 1)(k + 2) = 0. k is positive, so k = 1/2. The fixed value L satisfies L = L/2 + 6, so L = 12.",
+    "hint": "Write u_3 in terms of k to find k first.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R16",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 16 (page 9)",
+        "quote": "set up, solve and interpret the answers in growth and decay problems, including compound interest and work with general iterative processes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R16; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain: forms and solves a quadratic for k from an iterative process, then finds its limit. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:41Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:02Z",
+          "notes": "model answered \"6\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 6/(1 - 1/2)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r16-0202",
+    "topic": "gcse-maths-h-r16",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-r16-lp-compound",
+    "expected_seconds": 240,
+    "prompt": "£5000 is invested for 3 years. Option A pays 4% compound interest each year. Option B pays 6% in the first year and 2.5% in each of the next two years, compounded. How much more does the better option give after 3 years? Give your answer correct to 2 decimal places.",
+    "answer": { "value": "56.01", "decimal_places": 2, "unit": "£" },
+    "verify": { "expression": "5000*1.04^3 - 5000*1.06*1.025^2" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 5000 × 1.04^3 = 5624.32",
+      "M1 for 5000 × 1.06 × 1.025^2 = 5568.31",
+      "A1 for £56.01"
+    ],
+    "explanation": "Option A: 5000 × 1.04^3 = £5624.32. Option B: 5000 × 1.06 × 1.025^2 = £5568.31. Option A is better by 5624.32 - 5568.31 = £56.01.",
+    "hint": "Write each option as 5000 times its multipliers, then compare.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R16",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 16 (page 9)",
+        "quote": "set up, solve and interpret the answers in growth and decay problems, including compound interest and work with general iterative processes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R16; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: sets up two compound-interest models with different multipliers and compares them; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:42Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:06Z",
+          "notes": "model answered \"£17.94\"; expected \"56.01\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 5000*1.04^3 - 5000*1.06*1.025^2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r16-0203",
+    "topic": "gcse-maths-h-r16",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r16-lp-decay-iteration",
+    "expected_seconds": 300,
+    "tier": "higher",
+    "prompt": "A loan of £1000 has 2% interest added at the end of each month, and then £100 is repaid. The amount owed after n months is u_n, where u_(n+1) = 1.02u_n - 100 and u_0 = 1000. Work out the amount owed when it first falls below £600. Give your answer correct to 2 decimal places.",
+    "answer": {
+      "no_subject": "The answer is an amount in pounds, not a value of n.",
+      "value": "583.68",
+      "decimal_places": 2,
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "1.02*(1.02*(1.02*(1.02*(1.02*1000 - 100) - 100) - 100) - 100) - 100"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for u_1 = 920 and u_2 = 838.40",
+      "M1 for continuing to u_4 = 670.27 and u_5 = 583.68",
+      "A1 for £583.68"
+    ],
+    "explanation": "u_1 = 1.02 × 1000 - 100 = 920, u_2 = 838.40, u_3 = 755.17, u_4 = 670.27, u_5 = 583.68. The first amount below £600 is £583.68, after 5 months.",
+    "hint": "Apply the rule again and again, using each answer as the next input, and stop when you go below £600.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R16",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R16",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 16 (page 9)",
+        "quote": "set up, solve and interpret the answers in growth and decay problems, including compound interest and work with general iterative processes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R16; the question is original. Pitched with docs/DIFFICULTY.md at level 4: sets up and runs a general iterative process in context, deciding when to stop. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:43Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:10Z",
+          "notes": "model answered \"£597.17\"; expected \"583.68\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:12Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 1.02*(1.02*(1.02*(1.02*(1.02*1000 - 100) - 100) - 100) - 100) - 100"
         }
       ]
     }

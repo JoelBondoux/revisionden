@@ -507,6 +507,14 @@ Tags: #product #rules #limits #defaults
   Foundation (S4, lead ruling 2026-12-01): every learning point taught at Foundation has at least 3
   items a Foundation pupil can see and at least 2 of them at difficulty 1 or 2
   (`scripts/content/tiers.test.mjs`); 48 Foundation easy items were written for this.
+- Hard-item floor (b) (S4, lead ruling 2026-12-01): every GCSE Maths topic with Higher-only content (a
+  Higher-only learning point, or a DfE statement mixing bold and plain text: 37 topics) has at least
+  2 live items at difficulty 4 or 5 (`scripts/content/tiers.test.mjs`). 71 items were written for
+  this (`<topic>-02xx`): 61 at 4 and 10 that came out at 3 under the written rule. Blind ratings and
+  the 12 recorded differences are in `docs/DIFFICULTY_REPITCH.md`. Six of them (surd and inequality
+  answers, which the app compares as text) are held in their own draft PR until equivalence-aware
+  marking exists, so 65 are live and a19, a22, a24 and n8 sit below the floor, listed as held in
+  the test (lead ruling 2026-12-01).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -530,10 +538,10 @@ Tags: #product #rules #limits #defaults
   with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
   Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
   Higher because their only plain-type words are formula symbols). An item may narrow itself with
-  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
-  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  its own `tier: "higher"` (49 items on 25 learning points, with the hard items of 2026-12-01). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (579 items) has a row in
   `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
-  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (539 agreed; 40
   settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
   it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
   scope fails until it has a row;
@@ -957,6 +965,9 @@ Tags: #product #rules #limits #defaults
   two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
+- Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
+  after dropping the item's own unit in any spelling ("cm", "centimetres"); another unit or word
+  never matches (n8-0203).
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem it counts fails the item. The verdict comes
   from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
