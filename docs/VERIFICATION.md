@@ -450,6 +450,10 @@ value, equation lines by their complex roots). The blind-answer step compares a 
 matrix answer with the maths engine, as one line of working in that mode, and fails closed when
 the answer cannot be read or the engine cannot be reached.
 
+**sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
+engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
+behave exactly as those do on every path and are not defined where the reciprocal is not.
+
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
 
