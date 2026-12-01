@@ -38,10 +38,10 @@ from sympy import (
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import read, real_here, same, value_at, written_domain, written_here
+from app.calculus import letter, read, real_here, same, value_at, written_domain, written_here
 from app.equivalence import is_zero
 
-X, N = Symbol("x"), Symbol("n")
+X, N = letter("x"), letter("n")      # the reader's own real variables
 MAX_TERMS = 20          # of an expansion
 MAX_STEPS = 1000        # of a recurrence
 MAX_SUM = 10_000        # terms added, or stepped through for least_n
@@ -301,7 +301,7 @@ def series_sum_value(check: dict) -> Expr:
     name = check.get("index", "r")
     if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name == "e":
         raise ValueError("index must be one letter, not e")
-    index = Symbol(name)
+    index = letter(name)
     term = read(check["term"])
     if not term.free_symbols <= {index}:
         raise ValueError(f"term must be written in {name} only")

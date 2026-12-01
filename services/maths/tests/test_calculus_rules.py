@@ -210,11 +210,11 @@ def test_a_differential_equation_point_needs_every_part_of_the_equation_real():
 # from the written expression, through one routine: calculus.written_domain.
 
 def test_the_written_domain_keeps_what_reading_would_cancel():
-    from sympy import Interval, S, Symbol, oo
+    from sympy import Interval, S, oo
 
-    from app.calculus import written_domain
+    from app.calculus import letter, written_domain
 
-    x = Symbol("x")
+    x = letter("x")
     assert 0 not in written_domain("x^3/x", x) and 1 in written_domain("x^3/x", x)
     assert 1 not in written_domain("(x^2 - 1)/(x - 1)", x)
     assert written_domain("sqrt(x) - sqrt(x)", x) == Interval(0, oo)
@@ -278,3 +278,101 @@ def test_a_differential_equation_respects_the_written_domain():
     assert "not defined" in error("differential_equation", rhs="2x*y/y", through=["1", "0"],
                                   answer="x^2 - 1")
     assert ok("differential_equation", rhs="2x", through=["1", "1"], answer="x^3/x")
+
+
+# --- letters are real numbers (Codex review of the train with #493) ----------------------------
+# A-Level calculus works with real variables. The reader says so once, so ln|x| differentiates
+# to 1/x and is accepted as an integral of 1/x.
+
+def test_the_reader_and_the_variable_agree_that_letters_are_real():
+    from app.calculus import letter, variable_of
+
+    x = letter("x")
+    assert x.is_real and variable_of({}) == x
+    assert read("x^2 + 1").free_symbols == {x}
+    assert read("x^2 + 1", evaluate=False).free_symbols == {x}
+
+
+@pytest.mark.parametrize("function, answer", [
+    ("1/x", "ln(abs(x)) + c"),
+    ("1/x", "ln(x) + c"),                        # as the items state it, for x > 0
+    ("1/(2x + 1)", "ln(abs(2x + 1))/2 + c"),
+    ("tan(x)", "ln(abs(1/cos(x))) + c"),
+    ("tan(x)", "-ln(abs(cos(x))) + c"),
+    ("cos(x)/sin(x)", "ln(abs(sin(x))) + c"),
+    ("2/(x - 3)", "2ln(abs(x - 3)) + c"),
+    ("1/x", "ln(abs(3x)) + c"),
+])
+def test_a_logarithm_of_a_modulus_is_an_integral_of_a_reciprocal(function, answer):
+    assert ok("integral", function=function, answer=answer), (function, answer)
+
+
+def test_wrong_modulus_answers_still_fail():
+    assert not ok("integral", function="1/x", answer="ln(abs(x))")           # no constant
+    assert not ok("integral", function="1/x", answer="abs(ln(x)) + c")
+    assert not ok("integral", function="1/(2x + 1)", answer="ln(abs(2x + 1)) + c")
+    assert not ok("integral", function="tan(x)", answer="ln(abs(cos(x))) + c")
+    assert ok("derivative", function="ln(abs(x))", answer="1/x")
+    assert ok("derivative", function="ln(abs(2x + 1))", answer="2/(2x + 1)")
+    assert ok("derivative", function="abs(x)^2", answer="2x")
+
+
+# --- the answer form is enforced for every method ----------------------------------------------
+# Content checking must not pass a model answer that live marking would mark wrong: an answer
+# asked for "as a fraction" or "factorised" has to be written that way, whatever the method.
+
+FORMS = [
+    ("derivative", {"function": "x^3/3 - x"}, "factorised", "(x - 1)(x + 1)", "x^2 - 1"),
+    ("derivative", {"function": "0.1x"}, "fraction", "1/10", "0.1"),
+    ("derivative", {"function": "0.1x^2", "at": "1"}, "fraction", "1/5", "0.2"),
+    ("integral", {"function": "2x + 1"}, "expanded", "x^2 + x + c", "x(x + 1) + c"),
+    ("integral", {"function": "x", "lower": "0", "upper": "1"}, "fraction", "1/2", "0.5"),
+    ("compose", {"functions": {"f": "x - 1", "g": "x^2"}, "composite": "fg"}, "factorised",
+     "(x - 1)(x + 1)", "x^2 - 1"),
+    ("inverse", {"function": "2x + 0.2", "at": "1"}, "fraction", "2/5", "0.4"),
+    ("tangent", {"function": "x^2", "at": "1"}, "factorised", "2(x - 1/2)", "2x - 1"),
+    ("implicit_derivative", {"equation": "x^2 + y^2 = 25", "point": ["3", "4"]}, "fraction",
+     "-3/4", "-0.75"),
+    ("parametric_derivative", {"x": "t^2", "y": "2t", "at": "4"}, "fraction", "1/4", "0.25"),
+]
+
+
+@pytest.mark.parametrize("kind, check, form, written, not_written", FORMS)
+def test_an_answer_must_be_in_the_form_the_item_asks_for(kind, check, form, written,
+                                                         not_written):
+    assert ok(kind, **check, answer=written, form=form), (kind, written)
+    assert ok(kind, **check, answer=not_written), (kind, not_written)      # right, no form asked
+    assert not ok(kind, **check, answer=not_written, form=form), (kind, not_written)
+
+
+def test_solutions_are_held_to_the_form_too():
+    roots = {"function": "x^2 - 0.3x"}
+    assert ok("derivative_roots", **roots, solutions=["3/20"], form="fraction")
+    assert ok("derivative_roots", **roots, solutions=["0.15"])
+    assert not ok("derivative_roots", **roots, solutions=["0.15"], form="fraction")
+
+
+def test_a_form_the_engine_cannot_enforce_is_refused_not_ignored():
+    assert "form" in error("partial_fractions", expression="1/(x(x + 1))",
+                           answer="1/x - 1/(x + 1)", form="expanded")
+    assert "form" in error("derivative", function="x^2", answer="2x", form="pretty")
+
+
+@pytest.mark.parametrize("kind, check, form, written, not_written", FORMS)
+def test_a_verified_answer_passes_the_live_marking_path(kind, check, form, written, not_written):
+    """Whatever content checking accepts with a form, live marking accepts too."""
+    from app.working import check_working
+
+    for answer in (written, not_written):
+        verified = ok(kind, **check, answer=answer, form=form)
+        live = check_working([answer], {"expression": answer, "form": form}).final_answer_correct
+        assert not verified or live, (kind, answer)
+
+
+def test_a_differential_equation_takes_a_modulus_solution_and_holds_the_form():
+    assert ok("differential_equation", rhs="1/x", through=["-1", "0"], answer="ln(abs(x))")
+    assert ok("differential_equation", rhs="1/x", answer="ln(abs(x)) + c")
+    assert ok("differential_equation", rhs="2x + 1", through=["0", "0"], answer="x(x + 1)",
+              form="factorised")
+    assert not ok("differential_equation", rhs="2x + 1", through=["0", "0"], answer="x^2 + x",
+                  form="factorised")

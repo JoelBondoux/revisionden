@@ -49,9 +49,9 @@ from app import (
 )
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
-from app.forms import in_form
+from app.forms import FORMS, in_form
 from app.formula import formulas_match
-from app.working import check_working
+from app.working import check_working, without_subject
 
 
 def _solve(check: dict) -> str | None:
@@ -128,7 +128,39 @@ def _identity(check: dict) -> str | None:
     return f"{check['equation']} is not true for every value"
 
 
-AS_NUMBER = ("tolerance", "decimal_places", "significant_figures", "form")
+ROUNDING = ("tolerance", "decimal_places", "significant_figures")
+WRITTEN_FORMS = ("factorised", "expanded", *FORMS)
+
+
+def _written_as(text: str, form: str, subject: str | None) -> bool:
+    """The answer is written in the form asked for, by the rule live marking uses."""
+    right = without_subject(text, subject)
+    if right is None and "=" in text:
+        raise ValueError("a form cannot be enforced on an answer that is an equation")
+    return bool(check_working([text], {"expression": right or text, "form": form,
+                                       **({"subject": subject} if subject else {})}
+                              ).final_answer_correct)
+
+
+def _formed(kind: str, work: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
+    """An A-Level check that also holds the answer to the form the item asks for.
+
+    Content checking and live marking must agree: a model answer that passes here in the wrong
+    form would be marked wrong for the learner who types it.
+    """
+    def run(check: dict) -> str | None:
+        form = check.get("form")
+        if form is not None and (form not in WRITTEN_FORMS or kind == "partial_fractions"):
+            raise ValueError(f"the form {form!r} cannot be enforced for {kind}")
+        error = work(check)
+        if error is not None or form is None:
+            return error
+        answers = check["solutions"] if "answer" not in check else [check["answer"]]
+        for answer in answers:
+            if not _written_as(answer, form, check.get("subject")):
+                return f"{answer} is not written as {form}"
+        return None
+    return run
 COMPUTED_VALUES = {
     "derivative": calculus.derivative_value,
     "integral": calculus.integral_value,
@@ -144,7 +176,9 @@ COMPUTED_VALUES = {
 def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict], str | None]:
     """An A-Level check whose answer may be a rounded number, compared as ``value`` compares."""
     def run(check: dict) -> str | None:
-        if not any(key in check for key in AS_NUMBER):
+        # Only rounding or a tolerance makes it a number to compare as one; a form alone (an
+        # answer "as a fraction", "factorised") is checked on the answer as it is written.
+        if not any(key in check for key in ROUNDING):
             return exact(check)
         value = COMPUTED_VALUES[kind](check)
         tolerance = check.get("tolerance")
@@ -163,6 +197,15 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
     return run
 
 
+# Every A-Level method: a rounded or toleranced answer is compared as a number, and every answer
+# is held to the form the item asks for.
+_METHODS = {
+    **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
+    **sequences.KINDS,
+}
+A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
+           for kind, work in _METHODS.items()}
+
 KINDS: dict[str, Callable[[dict], str | None]] = {
     "solve": _solve,
     "value": _value,
@@ -172,15 +215,8 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     "identity": _identity,
     **facts.KINDS,
     **cs_facts.KINDS,
-    **calculus.KINDS,
-    **functions.KINDS,
-    **partial_fractions.KINDS,
+    **A_LEVEL,
     **equation.KINDS,
-    **coordinate.KINDS,
-    **sequences.KINDS,
-    **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS, **coordinate.KINDS,
-                              **sequences.KINDS}[kind])
-       for kind in COMPUTED_VALUES},
 }
 
 
