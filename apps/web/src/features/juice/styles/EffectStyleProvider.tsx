@@ -162,8 +162,11 @@ export function EffectStyleProvider({
     status.current = { for: forStudent, ok: false, busy: true, again: false };
     const settle = (ok: boolean) => {
       const again = status.current.again;
-      status.current = { for: forStudent, ok, busy: false, again: false };
-      if (again) load();
+      // A check still owed counts as not loaded, so if the screen is quiet now (Get help) the
+      // next screen that allows it runs the check instead.
+      status.current = { for: forStudent, ok: ok && !again, busy: false, again: false };
+      // The latest load, so the current screen's quiet setting and student apply.
+      if (again) latestLoad.current();
     };
     loadUnlocked()
       .then((result) => {
@@ -177,6 +180,10 @@ export function EffectStyleProvider({
         if (status.current.for === forStudent) settle(false);
       });
   }, [studentId, quiet, loadUnlocked]);
+  const latestLoad = useRef(load);
+  useEffect(() => {
+    latestLoad.current = load;
+  }, [load]);
 
   // A new student starts from nothing; load for them as soon as the screen allows.
   useEffect(() => {
