@@ -955,11 +955,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:35:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:12Z",
+          "at": "2026-12-01T07:45:32Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -967,16 +975,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:15Z",
-          "notes": "unsupported_claim (question): The statement options and stem use 'did better on average' to refer to comparing medians, but the quoted sources only list measures of central tendency and spread; they do not support the interpretive claim that a higher median means a class 'did better on average'.; unsupported_claim (explanation): The explanation says 'Class A has the higher median (62 > 58), so it did better on average'. The quoted sources support using median as a measure of central tendency, but they do not explicitly support the claim that this means the class 'did better on average'.; unsupported_claim (explanation): The explanation says a smaller interquartile range means the marks were 'more consistent'. The quoted sources support interquartile range as a measure of spread, but do not explicitly support the interpretation 'more consistent'."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T03:35:27Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:34Z",
+          "notes": "unsupported_claim (option 3): The statement 'Class A did better on average' treats the median as showing 'average' performance. The quoted sources support using median as a measure of central tendency, but they do not support the claim that a higher median means a class 'did better on average'.; unsupported_claim (explanation): The explanation says 'Class A has the higher median (62 > 58), so it did better on average'. The sources support median as a measure of central tendency and interquartile range as a measure of spread, but do not back the interpretive claim that a higher median means the class 'did better on average'."
         }
       ]
     }
@@ -1123,11 +1123,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:35:29Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:36Z",
+          "at": "2026-12-01T07:45:36Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -1135,16 +1143,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:38Z",
-          "notes": "unsupported_claim (hint): The hint states 'Middle value.' This is a factual/method claim about what the median is, but the only quoted source lists 'median' under measures of central tendency and does not state that the median is the middle value.; unsupported_claim (explanation): The explanation states 'The middle value is 3.' This relies on the unstated factual claim that the median is found as the middle value, but the quoted source does not define median or give this method."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T03:35:29Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:38Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'The middle value is 3.' The claim that the median is the middle value relies on the standard definition of median, which is declared in Decision 0008 rather than quoted in the sources. This is acceptable only because of the declared standard definition; no additional unsupported claim is present if that definition is relied on."
         }
       ]
     }
