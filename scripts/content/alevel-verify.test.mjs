@@ -360,6 +360,7 @@ test('a differential equation item sends the equation and the point', () => {
     false,
   );
   assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
+});
 
 test('derivative roots can declare the interval the roots must lie in', () => {
   const item = worked(
