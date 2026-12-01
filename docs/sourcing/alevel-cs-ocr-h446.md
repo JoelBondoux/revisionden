@@ -32,9 +32,18 @@ committed (public repository); the quote checker caches it outside the repo.
   no quoted text, as Pearson documents are cited (decision 0013). Each backs `topic` only: it
   shows the topic is in the specification, nothing more. Leaf titles are our own wording.
 - The OCR document is no longer fetched: `www.ocr.org.uk` is not on the quote checker's allowed
-  hosts, and the content validator rejects a quoted OCR citation. The quote check records the
-  tree as "location only, not fetched"; mapping each leaf to a DfE subject content line is left
-  as a follow-up so that no leaf claims more support than a line gives.
+  hosts, and the content validator rejects a quoted OCR citation.
+- DfE lines (2026-12-01, lead's go-ahead): 79 of the 111 leaves also quote the DfE subject content
+  line that genuinely covers their topic, backing `topic` only; for example 1.1.1 and 1.1.2 quote
+  "characteristics of contemporary systems architectures, including processors, storage, input,
+  output and their connectivity", 1.2.1 "the need for and functions of systems software", 1.5
+  the line on moral, social, legal and cultural risks, and 2.3.1(d) "Comparison of complexity of
+  algorithms". The mapping is in the tree itself.
+- 32 leaves stay location only, because no DfE line covers them without stretching: 1.2.2(a),
+  (c) to (f); 1.2.3(a), (b); 1.2.4(c), (d); 1.3.1(a) to (d); 1.3.3(c); 1.3.4(a) to (d); 1.4.2(c);
+  2.1.2(a) to (c); 2.1.3(a) to (c); 2.1.4(a) to (c); 2.1.5(a), (b); 2.2.1(e); 2.2.2(f).
+- Quote check (`pnpm content:quote-check --only alevel-computer-science-ocr-h446`), 2026-12-01:
+  pass; all 79 DfE quotes exact on their stated page, and the 111 OCR citations are location only.
 
 ## Engine notation (appendix 5d, printed pages 32 to 43; PDF pages 38 to 49)
 
@@ -153,4 +162,4 @@ committed (public repository); the quote checker caches it outside the repo.
 
 ## Still open
 
-- Map leaves to DfE subject content lines where a line covers them (follow-up).
+- Nothing open for the topic tree.
