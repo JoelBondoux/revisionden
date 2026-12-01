@@ -527,8 +527,6 @@ test('a number flashcard accepts the same unit in another spelling, or no unit a
   assert.equal(await run('180°', '180 degrees'), 'pass');
   assert.equal(await run('3 hours', '3 hrs'), 'pass');
   assert.equal(await run('24 cm²', '24 cm^2'), 'pass');
-  // A count word is not a unit of measure, so the number alone decides.
-  assert.equal(await run('20 heads', '20 people'), 'pass');
 });
 
 test('a decimal or fraction answer with a different unit fails (Copilot and Codex on #433)', async () => {
@@ -551,9 +549,11 @@ test('when the card names a unit, an unknown unit word fails (Codex on #433)', a
   assert.equal(await run('100 cm', '100 inches'), 'fail');
   assert.equal(await run('100 cm', '100 feet'), 'fail');
   assert.equal(await run('100 cm', '100 widgets'), 'fail');
-  // A card with a count word, or no unit, still judges the number alone.
-  assert.equal(await run('20 heads', '20 people'), 'pass');
-  assert.equal(await run('20', '20 people'), 'pass');
+  // The card's own word (or no word at all) still passes; a different word does not.
+  assert.equal(await run('20 heads', '20 heads'), 'pass');
+  assert.equal(await run('20 heads', '20 head'), 'pass');
+  assert.equal(await run('20 heads', '20'), 'pass');
+  assert.equal(await run('20 heads', '20 people'), 'fail');
 });
 
 test('a percentage answer means its value divided by 100 on a card with no unit (Codex on #433)', async () => {
@@ -581,6 +581,31 @@ test('a tiny percentage never reads as a different number (Codex on #433)', asyn
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
   assert.equal(await run('1', '0.00001%'), 'fail');
   assert.equal(await run('0.0000001', '0.00001%'), 'pass');
+});
+
+test('a word that changes the value never passes as a unit (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('20 heads', '20 thousand'), 'fail');
+  assert.equal(await run('0.1', '0.1 recurring'), 'fail');
+  assert.equal(await run('20', '20 thousand'), 'fail');
+  assert.equal(await run('£121', '121 pounds'), 'pass');
+});
+
+test('a unit on a worked number answer must be the unit the question asks for (Codex on #433)', async () => {
+  const item = draftItem('fixture-worked-unit', undefined, {
+    type: 'worked_maths',
+    prompt: 'How many cm² are there in 3 m²?',
+    answer: { expression: '30000' },
+    verify: { method: 'expression', expression: '3 * 10000' },
+  });
+  const run = async (answer) => (await runBlindAnswer(item, said(answer), { now: AT })).result;
+  assert.equal(await run('30000 square metres'), 'fail');
+  assert.equal(await run('30000 m²'), 'fail');
+  assert.equal(await run('30000 thousand'), 'fail');
+  assert.equal(await run('30000 cm²'), 'pass');
+  assert.equal(await run('30000 square centimetres'), 'pass');
+  assert.equal(await run('30000'), 'pass');
 });
 
 test('radians are not degrees (Copilot on #433)', async () => {
@@ -750,6 +775,15 @@ test('every bank item passes with its own key, and fails with its letter or form
         if ((await blind(item, swapped)).result === 'pass') wrong.push(`${item.id} "${swapped}"`);
       }
     }
+    // A word that changes the value ("20 thousand") never passes (Codex on #433).
+    const number =
+      item.type === 'flashcard'
+        ? /^\s*(-?\d+(?:\.\d+)?)\b/.exec(String(item.back ?? ''))?.[1]
+        : /^-?\d+(?:\.\d+)?$/.test(String(item.answer?.expression ?? ''))
+          ? item.answer.expression
+          : null;
+    if (number && (await blind(item, `${number} thousand`)).result === 'pass')
+      wrong.push(`${item.id} "${number} thousand"`);
     if (item.type === 'worked_maths' && typeof item.answer.expression === 'string') {
       if ((await blind(item, item.answer.expression)).result !== 'pass') own.push(item.id);
       const form = item.answer.form ?? item.verify?.form;

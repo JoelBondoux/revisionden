@@ -91,34 +91,6 @@ function closeEnough(given, expected, tolerance) {
   return Math.abs(a - b) <= (tolerance ?? 1e-9 * Math.max(1, Math.abs(b)));
 }
 
-/**
- * A unit that may follow a number (Codex on #433): a fixed list of symbols, or a word of four or
- * more letters ("people", "minutes", "litres per minute"). One to three letters are never a unit
- * here, so "2n" and "35y" stay algebra and never match "2" or "35".
- */
-const UNIT_TAIL = String.raw`(?:°C?|%|(?:mm|cm|km)(?:[²³]|\^[23])?|kg|mg|ml|km/h|m/s|[A-Za-z]{4,}(?:\s+[A-Za-z]{2,})*)`;
-const WITH_UNIT = new RegExp(String.raw`^(.*?\d)\s*${UNIT_TAIL}$`);
-
-/** `text` without a trailing unit from UNIT_TAIL ("180°" is "180", "2n" stays "2n"). */
-const withoutUnitTail = (text) => WITH_UNIT.exec(text)?.[1] ?? text;
-
-/**
- * The final value of an answer as a plain number, or null (Codex on #433): the text after the last
- * "=", with an optional leading £ and a trailing unit allowed, and nothing else, so "£75" and
- * "3/30 = 0.1" give a number but "75*2", "75^2", "75 or 76" and "2n" do not.
- */
-function plainValue(text) {
-  const t = finalValue(text)
-    .replace(/,(?=\d{3})/g, '')
-    .replace(/^[£$]\s*/, '')
-    .trim();
-  // A percentage is its value divided by 100 ("18%" is 0.18, never 18; Codex on #433).
-  const percent = PERCENT_TAIL.exec(t);
-  const v = (percent ? t.slice(0, percent.index) : withoutUnitTail(t)).trim();
-  if (!isPlainNumber(v)) return null;
-  return percent ? percentOf(v) : v;
-}
-
 const PERCENT_TAIL = /\s*(?:%|per\s?cent)\s*$/i;
 
 /**
@@ -179,6 +151,8 @@ const MEASURE_SPELLINGS = {
   year: ['years', 'yr', 'yrs'],
   '°': ['degree', 'degrees', 'deg'],
   rad: ['radian', 'radians'],
+  '£': ['pound', 'pounds', 'gbp'],
+  pence: [],
   // Imperial units are never the metric unit on a card, so naming one is a mismatch.
   in: ['inch', 'inches'],
   ft: ['foot', 'feet'],
@@ -206,18 +180,72 @@ export function isMeasureUnit(word) {
   return MEASURE.has(String(word).trim().toLowerCase().replace(/\s+/g, ' '));
 }
 
+const tailText = (t) => String(t).trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '');
+const singular = (w) => w.replace(/(?:es|s)$/, '');
+
 /**
- * { value, unit, tail } for "3.6 km/h" (value "3.6", unit "km/h"). The whole number, decimals and
- * fractions included, comes first (Codex on #433), then any words. unit is null when the words are
- * not a unit of measure; tail keeps them, so a card that names a unit can refuse an unknown one.
+ * The final value of an answer as { value, tail, unit }, or null when it is not a number followed
+ * by words (Codex on #433). "£121" is 121 in pounds; "3.6 km/h" is 3.6 with unit km/h; "20 heads"
+ * is 20 with the word "heads" and no unit; "18%" is 18 with unit %. The whole number, decimals and
+ * fractions included, comes first; "75*2", "75 or 76" and "x = 3, 4" are not numbers.
  */
-function splitMeasure(text) {
-  const t = finalValue(text);
-  const m = /^(.*?\d)\s*([A-Za-z°%](?:\^[23]|[^\d])*?)\.?$/.exec(t);
-  if (!m) return { value: String(text), unit: null, tail: '' };
-  const tail = m[2].trim();
-  const unit = MEASURE.get(tail.toLowerCase().replace(/\s+/g, ' ')) ?? null;
-  return { value: unit ? m[1] : String(text), unit, tail };
+function readNumber(text) {
+  let t = finalValue(text).replace(/,(?=\d{3})/g, '');
+  const money = /^[£$]\s*/.exec(t);
+  if (money) t = t.slice(money[0].length);
+  const m = /^(-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*((?:\^[23]|[^\d=])*)$/.exec(t.trim());
+  if (!m) return null;
+  const tail = tailText(m[2]);
+  if (/^\^|[*+()<>]|\b(?:or|and)\b/.test(tail)) return null;
+  const unit = PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? (money ? '£' : null));
+  return { value: m[1].replace(/\s+/g, ''), tail, unit };
+}
+
+/** One to three letters that are not a unit ("2n", "120p") may be algebra, so never a number. */
+const algebraTail = (r) => Boolean(r.tail) && !r.unit && /^[a-z]{1,3}$/.test(r.tail);
+
+/** The unit a question asks for ("How many cm² are there in 3 m²?" asks for cm²), or null. */
+function askedUnit(prompt) {
+  const text = String(prompt ?? '');
+  const patterns = [
+    /how many\s+(.+?)\s+(?:are|is|in|does|do|did|will|would|can|has|have|were|was|make|fit)\b/i,
+    /how many\s+([^?]+?)\s*\?/i,
+    /\b(?:answer|it|this|result)\s+in\s+([^.?,;]+)/i,
+    /\b(?:in|to)\s+([^\s.?,;]+(?:\s+[a-z]+)?)\s*[.?]?\s*$/i,
+  ];
+  for (const re of patterns) {
+    const m = re.exec(text);
+    if (!m) continue;
+    const whole = tailText(m[1]);
+    const unit = MEASURE.get(whole) ?? MEASURE.get(whole.split(' ')[0]);
+    if (unit) return unit;
+  }
+  return null;
+}
+
+/**
+ * Whether answer `a` gives the same number as the key (Codex on #433). A word after the number is
+ * allowed only when it is the key's unit (any spelling), the key's own word ("20 head" for
+ * "20 heads"), or, when the key has no word, the unit the question asks for. Anything else
+ * ("thousand", "recurring", "people" for "heads", "square metres" for cm²) fails. A percentage is
+ * divided by 100 unless the key is itself a percentage.
+ */
+function sameNumber(a, key, prompt) {
+  const got = readNumber(a);
+  if (!got || algebraTail(got)) return false;
+  let value = got.value;
+  const scaled = got.unit === '%' && key.unit !== '%';
+  if (scaled) value = percentOf(value);
+  else if (got.tail) {
+    // Money ("£75", "75 pounds") is fine on a key with no unit or word.
+    if (got.unit === '£' && !key.unit && !key.tail) return closeEnough(value, key.value);
+    if (key.unit) {
+      if (got.unit !== key.unit) return false;
+    } else if (key.tail) {
+      if (got.unit || singular(got.tail) !== singular(key.tail)) return false;
+    } else if (!got.unit || got.unit !== askedUnit(prompt)) return false;
+  }
+  return closeEnough(value, key.value);
 }
 
 /** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
@@ -232,17 +260,6 @@ const NUMBER_FORMS = new Set([
 /** The value after the last "=" ("3/30 = 0.1" gives "0.1"), as text. */
 function finalValue(text) {
   return String(text).split('=').pop().trim();
-}
-
-/**
- * The number on a flashcard back that is a number or fraction, optionally with a leading £ and a
- * trailing unit from UNIT_TAIL ("20 heads", "£121", "180°"); otherwise null, so "2n" is not 2.
- */
-function numberOnBack(back) {
-  const m = /^\s*£?\s*(-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*$/.exec(
-    withoutUnitTail(String(back).trim()),
-  );
-  return m ? m[1].replace(/\s+/g, '') : null;
 }
 
 function sameValue(given, expected) {
@@ -317,26 +334,14 @@ function expectation(item) {
     }
     case 'flashcard': {
       // A number on the back (S4): compare the final value of the answer as a number, so
-      // "3/30 = 0.1" matches 0.1 and "20" matches "20 heads". Words stay word for word.
-      // A unit of measure in the answer must be the card's ("100 km" is not "100 cm"; Codex on
-      // #433); an answer with no unit, or a count word, is judged on the number alone.
-      const back = splitMeasure(item.back);
-      const number = numberOnBack(back.value);
+      // "3/30 = 0.1" matches 0.1 and "20" matches "20 heads". Words stay word for word. Units
+      // and words after the number follow sameNumber (Codex on #433).
+      const key = readNumber(item.back);
+      const numeric = key !== null && !algebraTail(key);
       return {
         expected: item.back,
-        matches: (a) => {
-          if (words(a) === words(item.back)) return true;
-          const got = splitMeasure(a);
-          if (got.unit && back.unit && got.unit !== back.unit) return false;
-          // The card names a unit: any other word after the number is a different unit.
-          if (back.unit && got.tail && !got.unit) return false;
-          const value = plainValue(got.value);
-          if (number === null || value === null) return false;
-          // A percentage on a card with no unit is a fraction of 100: "10%" is 0.1, so "0.1%"
-          // is not 0.1 (Codex on #433).
-          if (got.unit === '%' && !back.unit) return closeEnough(percentOf(value), number);
-          return closeEnough(value, number);
-        },
+        matches: (a) =>
+          words(a) === words(item.back) || (numeric && sameNumber(a, key, item.front)),
       };
     }
     case 'worked_maths':
@@ -366,12 +371,10 @@ function expectation(item) {
             if (!inForm(said, form)) return false;
           }
           if (tight(given) === tight(item.answer.expression)) return true;
-          // A number answer (S4): compare the final value as a number ("£75", "150/2 = 75").
-          return (
-            isPlainNumber(item.answer.expression) &&
-            plainValue(given) !== null &&
-            closeEnough(plainValue(given), item.answer.expression)
-          );
+          // A number answer (S4): compare the final value as a number ("£75", "150/2 = 75"); a
+          // unit must be the one the question asks for (Codex on #433).
+          const key = { value: item.answer.expression, tail: '', unit: null };
+          return isPlainNumber(item.answer.expression) && sameNumber(given, key, item.prompt);
         },
       };
     default:
