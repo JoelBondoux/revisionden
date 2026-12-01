@@ -20,9 +20,9 @@ from sympy import (
     Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root, sign,
     solveset,
 )
-from sympy.calculus.util import continuous_domain, function_range
+from sympy.calculus.util import function_range
 
-from app.calculus import answer_of, read, same, value_at, variable_of
+from app.calculus import answer_of, read, same, value_at, variable_of, written_domain
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -112,7 +112,7 @@ def _branch(check: dict, function: Expr, x: Symbol):
         if not isinstance(ends, list) or len(ends) != 2:
             raise ValueError("domain must be two ends: [lower, upper]")
         within = Interval(read(ends[0]), read(ends[1]))
-    defined = continuous_domain(function, x, within)
+    defined = written_domain(check["function"], x, within)
     stretches = _intervals(defined)
     if "domain_point" in check:
         point = read(check["domain_point"])

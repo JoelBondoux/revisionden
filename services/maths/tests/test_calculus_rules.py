@@ -202,3 +202,79 @@ def test_a_differential_equation_point_needs_every_part_of_the_equation_real():
     assert ok("differential_equation", **cancelling, through=["2", "2"])
     assert "not defined" in error("differential_equation", rhs="1", through=["-4", "-4"],
                                   answer="x + sqrt(x) - sqrt(x)")
+
+
+# --- the domain is taken from the expression as written (Codex review on #493) -----------------
+# Reading x^3/x gives x^2, which is defined at 0; the written function is not. Every rule that
+# uses a domain (stationary points, values, tangents, definite integrals, inverses) takes it
+# from the written expression, through one routine: calculus.written_domain.
+
+def test_the_written_domain_keeps_what_reading_would_cancel():
+    from sympy import Interval, S, Symbol, oo
+
+    from app.calculus import written_domain
+
+    x = Symbol("x")
+    assert 0 not in written_domain("x^3/x", x) and 1 in written_domain("x^3/x", x)
+    assert 1 not in written_domain("(x^2 - 1)/(x - 1)", x)
+    assert written_domain("sqrt(x) - sqrt(x)", x) == Interval(0, oo)
+    assert written_domain("ln(x) - ln(x) + x", x) == Interval.open(0, oo)
+    assert written_domain("x^2 + 3x", x) == S.Reals
+    assert written_domain("x^3/x", x, Interval(1, 2)) == Interval(1, 2)
+    assert -1 not in written_domain("1/(x + 1) + sqrt(x + 5)", x)
+    assert -6 not in written_domain("1/(x + 1) + sqrt(x + 5)", x)
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("derivative", {"function": "x^3/x", "at": "0", "answer": "0"}),
+    ("derivative", {"function": "(x^2 - 1)/(x - 1)", "at": "1", "answer": "1"}),
+    ("derivative", {"function": "x + sqrt(x) - sqrt(x)", "at": "-1", "answer": "1"}),
+    ("derivative", {"function": "x + ln(x) - ln(x)", "at": "-1", "answer": "1"}),
+    ("tangent", {"function": "x^3/x", "at": "0", "answer": "0"}),
+    ("tangent", {"function": "(x^2 - 1)/(x - 1)", "at": "1", "answer": "x + 1"}),
+    ("integral", {"function": "x^3/x", "lower": "-1", "upper": "1", "answer": "2/3"}),
+    ("integral", {"function": "(x^2 - 1)/(x - 1)", "lower": "0", "upper": "2", "answer": "4"}),
+    ("integral", {"function": "x + sqrt(x) - sqrt(x)", "lower": "-1", "upper": "1",
+                  "answer": "0"}),
+    ("compose", {"functions": {"f": "x^3/x", "g": "x - 2"}, "composite": "fg", "at": "2",
+                 "answer": "0"}),
+    ("inverse", {"function": "x^2/x", "at": "0", "answer": "0"}),
+    ("parametric_derivative", {"x": "t^2/t", "y": "t^2", "at": "0", "answer": "0"}),
+])
+def test_a_point_removed_by_the_written_form_is_not_in_the_domain(kind, check):
+    assert "not defined" in error(kind, **check) or "not a value" in error(kind, **check)
+
+
+def test_stationary_points_respect_the_written_domain():
+    assert not ok("derivative_roots", function="x^3/x", solutions=["0"])
+    assert not ok("derivative_roots", function="(x^3 - 3x)(x - 1)/(x - 1)", solutions=["1", "-1"])
+    assert ok("derivative_roots", function="(x^3 - 3x)(x - 1)/(x - 1)", solutions=["-1"])
+    assert not ok("derivative_roots", function="x^2 + ln(x) - ln(x)", solutions=["0"])
+    assert ok("derivative_roots", function="x^3 - 3x", solutions=["1", "-1"])
+
+
+def test_the_same_cases_still_work_away_from_the_removed_point():
+    assert ok("derivative", function="x^3/x", at="2", answer="4")
+    assert ok("tangent", function="(x^2 - 1)/(x - 1)", at="2", answer="x + 1")
+    assert ok("integral", function="x^3/x", lower="1", upper="2", answer="7/3")
+    assert ok("derivative", function="x^3/x", answer="2x")
+
+
+def test_there_is_one_domain_routine():
+    """Only calculus.py asks SymPy for a domain: written_domain, and value_at for an expression
+    the engine derived itself (a derivative has no written form)."""
+    for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
+                 "sequences.py"):
+        path = APP / name
+        if not path.exists():
+            continue
+        calls = len(re.findall(r"continuous_domain\(", path.read_text()))
+        assert calls == (2 if name == "calculus.py" else 0), (name, calls)
+
+
+def test_a_differential_equation_respects_the_written_domain():
+    assert "not defined" in error("differential_equation", rhs="2x", through=["0", "0"],
+                                  answer="x^3/x")
+    assert "not defined" in error("differential_equation", rhs="2x*y/y", through=["1", "0"],
+                                  answer="x^2 - 1")
+    assert ok("differential_equation", rhs="2x", through=["1", "1"], answer="x^3/x")
