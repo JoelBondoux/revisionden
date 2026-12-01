@@ -8,9 +8,7 @@
     "expected_seconds": 20,
     "prompt": "On the probability scale, which probability means an event is impossible?",
     "options": ["1", "0.5", "0", "-1"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "Probabilities go from 0 to 1. A probability of 0 means the event cannot happen.",
     "hint": "Probabilities lie between two end values.",
@@ -18,16 +16,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -42,14 +49,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the item rests on a standard definition (on the 0-1 probability scale, 0 means impossible, 1 means certain and 0.5 means an even chance) that the cited specification point names but does not define, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:12:09Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -74,6 +73,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:12:32Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -87,9 +94,7 @@
     "expected_seconds": 20,
     "prompt": "Which phrase describes a probability of 0.5?",
     "options": ["Even chance", "Certain", "Impossible", "Very unlikely"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "0.5 is halfway between 0 and 1: the event is as likely to happen as not.",
     "hint": "Where is 0.5 on the 0 to 1 scale?",
@@ -97,16 +102,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -121,14 +135,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the item rests on a standard definition (on the 0-1 probability scale, 0 means impossible, 1 means certain and 0.5 means an even chance) that the cited specification point names but does not define, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:22Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -153,6 +159,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:12Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -166,9 +180,7 @@
     "expected_seconds": 25,
     "prompt": "Which of these cannot be a probability?",
     "options": ["0.99", "1.2", "3/4", "0"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Probabilities are on the 0 to 1 scale. 1.2 is greater than 1, so it cannot be a probability.",
     "hint": "Check which value is outside the scale.",
@@ -176,16 +188,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -199,14 +220,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:12:09Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -231,6 +244,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:12:35Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -243,12 +264,8 @@
     "learning_point": "gcse-maths-h-p3-lp-theoretical",
     "expected_seconds": 25,
     "prompt": "A fair 8-sided dice is numbered 1 to 8. Work out the probability of rolling a 3.",
-    "answer": {
-      "value": "1/8"
-    },
-    "verify": {
-      "expression": "1/8"
-    },
+    "answer": { "value": "1/8" },
+    "verify": { "expression": "1/8" },
     "marks": 1,
     "explanation": "There are 8 equally likely outcomes and one of them is 3, so P(3) = 1/8.",
     "hint": "How many equally likely outcomes are there?",
@@ -256,16 +273,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -285,14 +311,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:22Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -325,6 +343,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:20Z",
           "notes": "unsupported_claim (question): The question states 'A fair 8-sided dice is numbered 1 to 8.' The provided source only supports theoretical probability on the 0–1 scale in general and does not specifically support the factual setup that the die is fair or numbered 1 to 8.; unsupported_claim (hint): The hint says 'How many equally likely outcomes are there?' This introduces the factual claim that the outcomes are equally likely. That follows from the die being fair, but the quoted source does not support that claim.; unsupported_claim (explanation): The explanation states 'There are 8 equally likely outcomes'. This is a factual claim about the sample space and equal likelihood, but the quoted source does not back up this specific claim."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -337,13 +363,8 @@
     "learning_point": "gcse-maths-h-p3-lp-theoretical",
     "expected_seconds": 30,
     "prompt": "A bag contains 4 red, 5 green and 11 yellow counters. One counter is taken at random. Work out the probability that it is green. Give your answer as a fraction in its simplest form.",
-    "answer": {
-      "value": "1/4",
-      "form": "simplest_fraction"
-    },
-    "verify": {
-      "expression": "5/20"
-    },
+    "answer": { "value": "1/4", "form": "simplest_fraction" },
+    "verify": { "expression": "5/20" },
     "marks": 1,
     "explanation": "There are 4 + 5 + 11 = 20 counters and 5 are green. P(green) = 5/20 = 1/4.",
     "hint": "Find the total number of counters first.",
@@ -351,16 +372,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -380,14 +410,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -420,6 +442,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:22Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -432,12 +462,8 @@
     "learning_point": "gcse-maths-h-p3-lp-theoretical",
     "expected_seconds": 30,
     "prompt": "A letter is chosen at random from the word MATHS. Work out the probability that it is a vowel.",
-    "answer": {
-      "value": "1/5"
-    },
-    "verify": {
-      "expression": "1/5"
-    },
+    "answer": { "value": "1/5" },
+    "verify": { "expression": "1/5" },
     "marks": 1,
     "explanation": "MATHS has 5 letters and only A is a vowel, so P(vowel) = 1/5.",
     "hint": "Count the letters and the vowels.",
@@ -445,16 +471,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -474,14 +509,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -514,6 +541,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:28Z",
           "notes": "unsupported_claim (question): The question requires identifying vowels in the word MATHS and using that to calculate a theoretical probability, but the only cited source is a broad probability statement about relating relative expected frequencies to theoretical probability on the 0–1 scale. No quoted source is provided to support the specific factual/language claim needed here about which letters count as vowels.; unsupported_claim (hint): The hint says 'Count the letters and the vowels.' This introduces the factual claim/category that some letters in MATHS are vowels, but no quoted source is provided for that claim.; unsupported_claim (explanation): The explanation states 'MATHS has 5 letters and only A is a vowel'. These are factual claims used to justify the answer, but the quoted source only supports theoretical probability generally and does not back up these specific claims."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -526,12 +561,8 @@
     "learning_point": "gcse-maths-h-p3-lp-relative-to-theoretical",
     "expected_seconds": 40,
     "prompt": "A spinner has a theoretical probability of 0.3 of landing on blue. It is spun 150 times. How many blues would you expect?",
-    "answer": {
-      "value": "45"
-    },
-    "verify": {
-      "expression": "0.3 * 150"
-    },
+    "answer": { "value": "45" },
+    "verify": { "expression": "0.3 * 150" },
     "marks": 1,
     "explanation": "Expected number = 0.3 × 150 = 45.",
     "hint": "Multiply the probability by the number of spins.",
@@ -539,16 +570,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -562,14 +602,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -602,6 +634,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:30Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -615,9 +655,7 @@
     "expected_seconds": 30,
     "prompt": "A fair coin is flipped 1000 times. The relative frequency of heads is most likely to be close to which value?",
     "options": ["0.5", "0.1", "1", "0"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "The theoretical probability of heads is 0.5, and with many flips the relative frequency should be close to it.",
     "hint": "What is the theoretical probability of heads?",
@@ -625,28 +663,46 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
-        "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "location": "1MA1 P3",
+        "supports": ["question"]
       },
       {
-        "source_type": "specification",
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
+        "retrieved_at": "2026-11-27",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      },
+      {
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P5 (page 19; PDF page 31)",
+        "location": "1MA1 P5",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 5 (page 11)",
         "quote": "understand that empirical unbiased samples tend towards theoretical probability distributions, with increasing sample size",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -660,14 +716,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b); citation 2: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -692,6 +740,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:32Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -711,16 +767,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -735,14 +800,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the item rests on a standard definition (on the 0-1 probability scale, 0 means impossible, 1 means certain and 0.5 means an even chance) that the cited specification point names but does not define, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -767,6 +824,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:34Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -786,16 +851,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -810,14 +884,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the item rests on a standard definition (on the 0-1 probability scale, 0 means impossible, 1 means certain and 0.5 means an even chance) that the cited specification point names but does not define, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -842,6 +908,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:38Z",
           "notes": "unsupported_claim (hint): The hint 'Bottom of the scale.' introduces the factual claim that an impossible event is at the bottom of the 0–1 probability scale, but the quoted source only says to use 'the 0-1 probability scale' and does not state which events correspond to which positions on it.; unsupported_claim (explanation): The explanation states 'An impossible event is at the bottom of the scale: 0.' The quoted source supports use of the 0–1 probability scale, but does not explicitly support the claim that an impossible event is at the bottom of that scale or has probability 0."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -861,16 +935,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -884,14 +967,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:18:23Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -916,6 +991,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:19:42Z",
           "notes": "unsupported_claim (hint): The hint introduces a specific conversion method, 'Write it over 100 and simplify.' The only quoted source supports using the 0–1 probability scale, not this fraction-conversion method, so this factual claim/method is not backed by the provided source.; unsupported_claim (explanation): The explanation states '0.25 = 25/100 = 1/4.' While mathematically correct, these factual claims are not supported by the only quoted source, which does not cover converting decimals to fractions."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -928,12 +1011,8 @@
     "learning_point": "gcse-maths-h-p3-lp-relative-to-theoretical",
     "expected_seconds": 40,
     "prompt": "A fair dice is rolled 300 times. How many times would you expect it to show a number greater than 4?",
-    "answer": {
-      "value": "100"
-    },
-    "verify": {
-      "expression": "2/6 * 300"
-    },
+    "answer": { "value": "100" },
+    "verify": { "expression": "2/6 * 300" },
     "marks": 1,
     "explanation": "Numbers greater than 4 are 5 and 6: 2 of the 6 outcomes, so P = 2/6 = 1/3. Expected number = 1/3 × 300 = 100.",
     "hint": "Which numbers are greater than 4?",
@@ -941,16 +1020,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 3 (page 11)",
+        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0 - 1 probability scale",
         "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 5. Probability, content reference P3 (page 19; PDF page 31)",
-        "quote": "relate relative expected frequencies to theoretical probability, using appropriate language and the 0-1 probability scale",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -970,14 +1058,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec P3). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:12:10Z",
-          "notes": "citation 1: found on page 31 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -1010,6 +1090,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:12:37Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

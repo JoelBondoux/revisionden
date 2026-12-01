@@ -1,7 +1,8 @@
 """Pilot templates for Pearson Edexcel GCSE Mathematics (1MA1), Higher tier.
 
 Each citation is copied exactly from items already in the same topic whose quote check passed
-(docs/VERIFICATION.md); a test checks that, so no citation is new.
+(docs/VERIFICATION.md); a test checks that, so no citation is new. Pearson is cited by location
+only and the quote comes from the DfE subject content (decision 0013).
 """
 
 import re
@@ -17,21 +18,38 @@ from app.templates.text import bracket, linear, polynomial, signed_term, sum_of,
 
 X, Y = Symbol("x"), Symbol("y")
 
-_SPEC = {
-    "source_type": "specification",
+# Decision 0013: Pearson's terms reserve text and data mining, so its specification is cited by
+# location only. The quoted official source is the DfE subject content (Open Government Licence),
+# whose statements share the 1MA1 numbering (N1 to N16, A1 to A25 and so on).
+_PEARSON = {
+    "source_type": "location",
     "publisher": "Pearson Edexcel",
     "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
     "document_ref": "1MA1 Issue 2 (June 2015)",
     "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/"
            "specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
 }
-_SHA = "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
-_HIGHER = "Higher tier knowledge, skills and understanding"
+_DFE = {
+    "source_type": "dfe_subject_content",
+    "publisher": "DfE",
+    "title": "Mathematics: GCSE subject content and assessment objectives",
+    "document_ref": "DFE-00233-2013 (November 2013)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/"
+           "GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+}
+_DFE_SHA = "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+_SECTION = {"N": "Number", "A": "Algebra", "R": "Ratio, proportion and rates of change",
+            "G": "Geometry and measures", "P": "Probability", "S": "Statistics"}
 
 
-def _cite(location: str, quote: str, retrieved_at: str) -> dict:
-    return {**_SPEC, "location": f"{_HIGHER}, {location}", "quote": quote,
-            "retrieved_at": retrieved_at, "supports": ["question"], "sha256": _SHA}
+def _locate(code: str) -> dict:
+    return {**_PEARSON, "location": f"1MA1 {code}", "supports": ["question"]}
+
+
+def _dfe(code: str, page: int, quote: str) -> dict:
+    location = f"Subject content, {_SECTION[code[0]]}, statement {int(code[1:])} (page {page})"
+    return {**_DFE, "location": location, "quote": quote, "retrieved_at": "2026-11-27",
+            "supports": ["question"], "sha256": _DFE_SHA}
 
 
 def _ref(code: str) -> str:
@@ -107,9 +125,7 @@ EXPAND_DOUBLE_BRACKETS = Template(
     expected_seconds=60,
     marks=2,
     source_ref=_ref("A4"),
-    citations=(_cite("2. Algebra, Notation, vocabulary and manipulation, content reference A4 "
-                     "(page 14; PDF page 26)", "expanding products of two or more binomials",
-                     "2026-11-24"),),
+    citations=(_locate("A4"), _dfe("A4", 6, "expanding products of two or more binomials")),
     params=(IntParam("a", 1, 2), IntParam("b", 1, 3), IntParam("p", -9, 9, exclude=(0,)),
             IntParam("q", -9, 9, exclude=(0,))),
     rules=(
@@ -181,10 +197,11 @@ LINEAR_BOTH_SIDES = Template(
     expected_seconds=50,
     marks=2,
     source_ref=_ref("A17"),
-    citations=(_cite("2. Algebra, Solving equations and inequalities, content reference A17 "
-                     "(page 15; PDF page 27)",
-                     "solve linear equations in one unknown algebraically (including those with "
-                     "the unknown on both sides of the equation)", "2026-11-25"),),
+    citations=(
+        _locate("A17"),
+        _dfe("A17", 7, "solve linear equations in one unknown algebraically (including those "
+                        "with the unknown on both sides of the equation)"),
+    ),
     params=(IntParam("a", 3, 9), IntParam("c", 1, 7), IntParam("b", -12, 12, exclude=(0,)),
             IntParam("s", -6, 9, exclude=(0,))),
     rules=(
@@ -263,10 +280,11 @@ SIMULTANEOUS_ELIMINATION = Template(
     expected_seconds=120,
     marks=3,
     source_ref=_ref("A19"),
-    citations=(_cite("2. Algebra, Solving equations and inequalities, content reference A19 "
-                     "(page 15; PDF page 27)",
-                     "solve two simultaneous equations in two variables (linear/linear or "
-                     "linear/quadratic) algebraically", "2026-11-25"),),
+    citations=(
+        _locate("A19"),
+        _dfe("A19", 7, "solve two simultaneous equations in two variables (linear/linear or "
+                        "linear/quadratic) algebraically"),
+    ),
     params=(IntParam("a1", 1, 6), IntParam("b1", 1, 5), IntParam("a2", 1, 6),
             IntParam("same", 0, 1), IntParam("x0", -5, 6, exclude=(0,)),
             IntParam("y0", -5, 6, exclude=(0,))),
@@ -339,9 +357,7 @@ PERCENTAGE_CHANGE = Template(
     expected_seconds=60,
     marks=2,
     source_ref=_ref("N12"),
-    citations=(_cite("1. Number, Fractions, decimals and percentages, content reference N12 "
-                     "(page 13; PDF page 25)", "interpret fractions and percentages as operators",
-                     "2026-11-25"),),
+    citations=(_locate("N12"), _dfe("N12", 5, "interpret fractions and percentages as operators")),
     params=(IntParam("amount", 20, 900, step=20), IntParam("percent", 5, 45, step=5),
             IntParam("up", 0, 1)),
     rules=(
@@ -428,10 +444,9 @@ STANDARD_FORM_MULTIPLY = Template(
     marks=2,
     source_ref=_ref("N9"),
     citations=(
-        _cite("1. Number, Structure and calculation, content reference N9 (page 12; PDF page 24)",
-              "calculate with and interpret standard form", "2026-11-25"),
-        _cite("1. Number, Structure and calculation, content reference N9 (page 12; PDF page 24)",
-              "where 1 ≤ A < 10 and n is an integer", "2026-11-25"),
+        _locate("N9"),
+        _dfe("N9", 5, "calculate with and interpret standard form"),
+        _dfe("N9", 5, "where 1 ≤ A < 10 and n is an integer"),
     ),
     params=(IntParam("at", 11, 99), IntParam("bt", 11, 99), IntParam("m", 2, 9),
             IntParam("n", 2, 9)),
@@ -494,10 +509,11 @@ QUADRATIC_FACTORISING = Template(
     expected_seconds=60,
     marks=2,
     source_ref=_ref("A18"),
-    citations=(_cite("2. Algebra, Solving equations and inequalities, content reference A18 "
-                     "(page 15; PDF page 27)",
-                     "solve quadratic equations (including those that require rearrangement) "
-                     "algebraically by factorising", "2026-11-25"),),
+    citations=(
+        _locate("A18"),
+        _dfe("A18", 7, "solve quadratic equations (including those that require rearrangement) "
+                        "algebraically by factorising"),
+    ),
     params=(IntParam("r1", -9, 9, exclude=(0,)), IntParam("r2", -9, 9, exclude=(0,))),
     rules=(
         Rule("the roots are different, larger one first", lambda p: p["r1"] > p["r2"]),
@@ -574,8 +590,7 @@ LINEAR_NTH_TERM = Template(
     expected_seconds=45,
     marks=2,
     source_ref=_ref("A25"),
-    citations=(_cite("2. Algebra, Sequences, content reference A25 (page 15; PDF page 27)",
-                     "term of linear and quadratic sequences", "2026-11-25"),),
+    citations=(_locate("A25"), _dfe("A25", 8, "term of linear and quadratic sequences")),
     params=(IntParam("d", -7, 9, exclude=(-1, 0, 1)), IntParam("first", -10, 30, exclude=(0,))),
     rules=(
         Rule("the nth term has a number part", lambda p: _nth(p)[1] != 0),
@@ -645,8 +660,7 @@ RECURRING_DECIMAL = Template(
     expected_seconds=90,
     marks=2,
     source_ref=_ref("N10"),
-    citations=(_cite("1. Number, Fractions, decimals and percentages, content reference N10 "
-                     "(page 13; PDF page 25)", "change recurring decimals", "2026-11-25"),),
+    citations=(_locate("N10"), _dfe("N10", 5, "change recurring decimals")),
     params=(IntParam("a", 1, 9), IntParam("b", 0, 9)),
     rules=(Rule("the two digits are different", lambda p: p["a"] != p["b"]),),
     write=_recurring_write,
@@ -703,9 +717,11 @@ PRODUCT_RULE = Template(
     expected_seconds=60,
     marks=2,
     source_ref=_ref("N5"),
-    citations=(_cite("1. Number, Structure and calculation, content reference N5 (page 12; PDF "
-                     "page 24)", "apply systematic listing strategies, including use of the "
-                     "product rule for counting", "2026-11-25"),),
+    citations=(
+        _locate("N5"),
+        _dfe("N5", 5,
+             "apply systematic listing strategies including use of the product rule for counting"),
+    ),
     params=(IntParam("a", 2, 8), IntParam("b", 2, 9), IntParam("c", 2, 7)),
     rules=(Rule("there are at most 300 meals", lambda p: p["a"] * p["b"] * p["c"] <= 300),),
     write=_count_write,
@@ -775,9 +791,11 @@ COMPOSITE_FUNCTION = Template(
     expected_seconds=60,
     marks=2,
     source_ref=_ref("A7"),
-    citations=(_cite("2. Algebra, Notation, vocabulary and manipulation, content reference A7 "
-                     "(page 14; PDF page 26)", "interpret the succession of two functions as a "
-                     "‘composite function’", "2026-11-25"),),
+    citations=(
+        _locate("A7"),
+        _dfe("A7", 6,
+             "interpret the succession of two functions as a ‘composite function’"),
+    ),
     params=(IntParam("p", 2, 5), IntParam("q", -9, 9, exclude=(0,)), IntParam("r", -5, 5),
             IntParam("k", -4, 5, exclude=(0,)), IntParam("order", 0, 1)),
     rules=(Rule("the answer is at most 200 in size",
