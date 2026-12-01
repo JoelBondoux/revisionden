@@ -71,6 +71,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:22Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:03Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:04Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -147,6 +163,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:23Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:06Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:07Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -223,6 +255,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:23Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:10Z",
+          "notes": "model answered \"7\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:11Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -299,6 +347,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:24Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:13Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:14Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -375,6 +439,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:24Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:17Z",
+          "notes": "model answered \"17\"; expected \"16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:18Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -451,6 +531,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:20Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:21Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }
@@ -527,6 +623,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T06:19:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:24Z",
+          "notes": "model answered \"11\"; expected \"11\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:20:25Z",
+          "notes": "no problems found; relied on declared fact 1 (Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.)"
         }
       ]
     }

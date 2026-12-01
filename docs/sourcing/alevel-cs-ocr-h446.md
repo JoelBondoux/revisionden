@@ -114,6 +114,11 @@ committed (public repository); the quote checker caches it outside the repo.
     brute force over every path). 2 flag the named shortest path (06, 07) as unchecked: true, and
     unique, but the engine checks the length only. 1 (quick sort 01) flags the partition rule,
     which the question itself states.
+- Follow-up (lead, 2026-12-01): the shortest-distance recheck now reads the path the explanation
+  names and proves it runs along the graph's edges from A, has the stated length, which is the
+  shortest, and is the only path of that length (trying every route, not the CS engine); the
+  record says so. Version 2 (7 items); quote check 7 of 7. Model checks on those 7: blind answer 5
+  of 7 (the same 2 model tracing errors), review 7 of 7 (was 3 of 7).
 - Unsupported by any quoted source (listed in `facts`): how each algorithm and data structure
   works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
   binary search trees and their traversals).
