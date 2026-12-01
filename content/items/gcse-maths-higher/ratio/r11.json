@@ -7,8 +7,13 @@
     "learning_point": "gcse-maths-h-r11-lp-speed",
     "expected_seconds": 35,
     "prompt": "A cyclist rides 36 km in 1.5 hours. Work out the cyclist’s average speed in km/h.",
-    "answer": { "value": "24", "unit": "km/h" },
-    "verify": { "expression": "36/1.5" },
+    "answer": {
+      "value": "24",
+      "unit": "km/h"
+    },
+    "verify": {
+      "expression": "36/1.5"
+    },
     "marks": 1,
     "explanation": "Average speed = distance ÷ time = 36 ÷ 1.5 = 24 km/h.",
     "hint": "Divide the distance by the time.",
@@ -101,8 +106,13 @@
     "learning_point": "gcse-maths-h-r11-lp-speed",
     "expected_seconds": 50,
     "prompt": "A train travels at an average speed of 84 km/h for 2 hours 15 minutes. How far does it travel?",
-    "answer": { "value": "189", "unit": "km" },
-    "verify": { "expression": "84 * 2.25" },
+    "answer": {
+      "value": "189",
+      "unit": "km"
+    },
+    "verify": {
+      "expression": "84 * 2.25"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 2 h 15 min = 2.25 h", "A1 for 189"],
     "explanation": "15 minutes = 0.25 hours, so the time is 2.25 hours. Distance = speed × time = 84 × 2.25 = 189 km.",
@@ -196,8 +206,13 @@
     "learning_point": "gcse-maths-h-r11-lp-speed",
     "expected_seconds": 45,
     "prompt": "How long does it take to walk 7.5 km at 5 km/h? Give your answer in minutes.",
-    "answer": { "value": "90", "unit": "minutes" },
-    "verify": { "expression": "7.5/5 * 60" },
+    "answer": {
+      "value": "90",
+      "unit": "minutes"
+    },
+    "verify": {
+      "expression": "7.5/5 * 60"
+    },
     "marks": 1,
     "explanation": "Time = distance ÷ speed = 7.5 ÷ 5 = 1.5 hours. 1.5 × 60 = 90 minutes.",
     "hint": "Divide distance by speed to get hours, then change hours to minutes.",
@@ -290,8 +305,13 @@
     "learning_point": "gcse-maths-h-r11-lp-density-pressure",
     "expected_seconds": 40,
     "prompt": "A block of wood has a mass of 540 g and a volume of 900 cm³. Work out its density in g/cm³.",
-    "answer": { "value": "0.6", "unit": "g/cm³" },
-    "verify": { "expression": "540/900" },
+    "answer": {
+      "value": "0.6",
+      "unit": "g/cm³"
+    },
+    "verify": {
+      "expression": "540/900"
+    },
     "marks": 1,
     "explanation": "Density = mass ÷ volume = 540 ÷ 900 = 0.6 g/cm³.",
     "hint": "Divide the mass by the volume.",
@@ -384,8 +404,13 @@
     "learning_point": "gcse-maths-h-r11-lp-density-pressure",
     "expected_seconds": 40,
     "prompt": "A metal has a density of 8.9 g/cm³. Work out the mass of 20 cm³ of this metal, in grams.",
-    "answer": { "value": "178", "unit": "g" },
-    "verify": { "expression": "8.9 * 20" },
+    "answer": {
+      "value": "178",
+      "unit": "g"
+    },
+    "verify": {
+      "expression": "8.9 * 20"
+    },
     "marks": 1,
     "explanation": "Each cm³ has a mass of 8.9 g, so 20 cm³ has a mass of 8.9 × 20 = 178 g.",
     "hint": "Mass = density × volume.",
@@ -478,8 +503,13 @@
     "learning_point": "gcse-maths-h-r11-lp-density-pressure",
     "expected_seconds": 45,
     "prompt": "A force of 120 newtons acts on an area of 0.4 m². Work out the pressure in N/m².",
-    "answer": { "value": "300", "unit": "N/m²" },
-    "verify": { "expression": "120/0.4" },
+    "answer": {
+      "value": "300",
+      "unit": "N/m²"
+    },
+    "verify": {
+      "expression": "120/0.4"
+    },
     "marks": 1,
     "explanation": "Pressure = force ÷ area = 120 ÷ 0.4 = 300 N/m².",
     "hint": "Divide the force by the area.",
@@ -572,8 +602,14 @@
     "learning_point": "gcse-maths-h-r11-lp-density-pressure",
     "expected_seconds": 120,
     "prompt": "A gold bar has a mass of 3860 g. Gold has a density of 19.3 g/cm³. The volume of the bar is V cm³. Work out V.",
-    "answer": { "solutions": ["200"] },
-    "verify": { "method": "solve", "equation": "(193/10)*V = 3860", "variable": "V" },
+    "answer": {
+      "solutions": ["200"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(193/10)*V = 3860",
+      "variable": "V"
+    },
     "steps": ["(193/10)*V = 3860", "V = 3860/19.3", "V = 200"],
     "marks": 2,
     "mark_scheme": ["M1 for 19.3V = 3860 or 3860 ÷ 19.3", "A1 for 200"],
@@ -668,8 +704,13 @@
     "learning_point": "gcse-maths-h-r11-lp-rates",
     "expected_seconds": 35,
     "prompt": "A worker is paid £11.40 per hour. How much are they paid for working 7.5 hours?",
-    "answer": { "value": "85.50", "unit": "£" },
-    "verify": { "expression": "11.40 * 7.5" },
+    "answer": {
+      "value": "85.50",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "11.40 * 7.5"
+    },
     "marks": 1,
     "explanation": "Pay = rate × hours = 11.40 × 7.5 = £85.50.",
     "hint": "Multiply the hourly rate by the number of hours.",
@@ -762,7 +803,9 @@
     "expected_seconds": 50,
     "prompt": "Which pack of rice is the best value for money?",
     "options": ["500 g for £2.40", "750 g for £3.45", "1000 g for £4.80"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "explanation": "Find the cost of 100 g of each: £2.40 ÷ 5 = 48p, £3.45 ÷ 7.5 = 46p, £4.80 ÷ 10 = 48p. 750 g for £3.45 is cheapest per 100 g.",
     "hint": "Work out the cost of the same amount (say 100 g) for each pack.",
@@ -846,8 +889,13 @@
     "learning_point": "gcse-maths-h-r11-lp-rates",
     "expected_seconds": 35,
     "prompt": "A tap fills a 90 litre tank in 6 minutes. Work out the rate of flow in litres per minute.",
-    "answer": { "value": "15", "unit": "litres per minute" },
-    "verify": { "expression": "90/6" },
+    "answer": {
+      "value": "15",
+      "unit": "litres per minute"
+    },
+    "verify": {
+      "expression": "90/6"
+    },
     "marks": 1,
     "explanation": "Rate = volume ÷ time = 90 ÷ 6 = 15 litres per minute.",
     "hint": "Divide the amount of water by the time taken.",
@@ -1179,6 +1227,63 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T07:45:31Z",
           "notes": "unsupported_claim (hint): The hint says \"Think of the units N/m².\" This introduces the factual claim that pressure can be expressed in N/m². The quoted sources do not support that claim, and decision 0008 only declares the definition pressure = force ÷ area, not the specific unit N/m².; unsupported_claim (explanation): The explanation says \"for example N/m²\". This is a factual claim about the unit of pressure that is not supported by the quoted sources, and is not covered by the declared definition in decision 0008."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r11-0114",
+    "topic": "gcse-maths-h-r11",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-maths-h-r11-lp-speed",
+    "expected_seconds": 30,
+    "prompt": "A runner covers 400 m in 80 seconds. Work out the runner's average speed in m/s.",
+    "answer": {
+      "value": "5",
+      "unit": "m/s"
+    },
+    "marks": 1,
+    "verify": {
+      "expression": "400/80"
+    },
+    "explanation": "Average speed = distance ÷ time = 400 ÷ 80 = 5 m/s.",
+    "hint": "Divide the distance by the time.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R11",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 11 (page 8)",
+        "quote": "use compound units such as speed",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement R11, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 2 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
         }
       ]
     }

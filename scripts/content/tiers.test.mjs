@@ -38,7 +38,7 @@ export const SPLIT = {
   'a9-lp-parallel-perpendicular': {
     criterion: 'perpendicular lines or gradients (A9 bold: "and perpendicular lines")',
     higher: ['a9-0107', 'a9-0108'],
-    both: ['a9-0106', 'a9-0109'],
+    both: ['a9-0106', 'a9-0109', 'a9-0114'],
   },
   'a9-lp-line-cards': {
     criterion: 'perpendicular lines or gradients (A9 bold: "and perpendicular lines")',
@@ -55,18 +55,18 @@ export const SPLIT = {
     criterion:
       'exponential or trigonometric graphs (A12 bold: "exponential functions y = kˣ for positive values of k, and the trigonometric functions")',
     higher: ['a12-0111'],
-    both: ['a12-0109', 'a12-0110'],
+    both: ['a12-0109', 'a12-0110', 'a12-0112'],
   },
   'a14-lp-kinematics': {
     criterion:
       'a turning point found without a graph (A11 bold: "and turning points by completing the square"), or an exponential graph (A14 bold: "and exponential graphs")',
     higher: ['a14-0107'],
-    both: ['a14-0105', 'a14-0106'],
+    both: ['a14-0105', 'a14-0106', 'a14-0112'],
   },
   'a14-lp-context-cards': {
     criterion: 'an exponential graph or model (A14 bold: "and exponential graphs")',
     higher: ['a14-0109'],
-    both: ['a14-0108', 'a14-0110'],
+    both: ['a14-0108', 'a14-0110', 'a14-0111'],
   },
   'a18-lp-factorising': {
     criterion:
@@ -89,18 +89,18 @@ export const SPLIT = {
   'a25-lp-nth-term-cards': {
     criterion: 'the nth term of a quadratic sequence (A25 bold: "and quadratic")',
     higher: ['a25-0109', 'a25-0110'],
-    both: ['a25-0108'],
+    both: ['a25-0108', 'a25-0111', 'a25-0112'],
   },
   'g25-lp-vector-recall': {
     criterion:
       'vector geometry: parallel vectors as scalar multiples (G25 bold: "use vectors to construct geometric arguments and proofs"), as on the Higher g25-lp-geometry',
     higher: ['g25-0109'],
-    both: ['g25-0110', 'g25-0111'],
+    both: ['g25-0110', 'g25-0111', 'g25-0112'],
   },
   'g7-lp-enlarge': {
     criterion: 'a negative scale factor (G7 bold: "and negative")',
     higher: ['g7-0108', 'g7-0109'],
-    both: ['g7-0106', 'g7-0107'],
+    both: ['g7-0106', 'g7-0107', 'g7-0113'],
   },
   'g20-lp-pythagoras': {
     criterion: 'Pythagoras in three dimensions (G20 bold: "and three")',
@@ -111,38 +111,38 @@ export const SPLIT = {
     criterion:
       'a count that needs the product rule: more outcomes than a pupil would list (more than 6) (N5 bold: "including use of the product rule for counting")',
     higher: ['n5-0007', 'n5-0008'],
-    both: ['n5-0009'],
+    both: ['n5-0009', 'n5-0010', 'n5-0011'],
   },
   'n7-lp-index-recall': {
     criterion: 'a fractional index (N7 bold: "and fractional")',
     higher: ['n7-0010', 'n7-0011'],
-    both: ['n7-0009'],
+    both: ['n7-0009', 'n7-0012', 'n7-0013'],
   },
   'r13-lp-interpret': {
     criterion: 'constructing a proportion equation (R13 bold: "construct")',
     higher: ['r13-0108'],
-    both: ['r13-0107', 'r13-0112'],
+    both: ['r13-0107', 'r13-0112', 'r13-0113'],
   },
   'r16-lp-decay-iteration': {
     criterion: 'an iteration formula (R16 bold: "and work with general iterative processes")',
     higher: ['r16-0107'],
-    both: ['r16-0106', 'r16-0108'],
+    both: ['r16-0106', 'r16-0108', 'r16-0115'],
   },
   'r16-lp-growth-recall': {
     criterion: 'an iteration formula (R16 bold: "and work with general iterative processes")',
     higher: ['r16-0113'],
-    both: ['r16-0111', 'r16-0112'],
+    both: ['r16-0111', 'r16-0112', 'r16-0116'],
   },
   's5-lp-describe': {
     criterion: 'the interquartile range (S4 bold: ", quartiles and inter-quartile range")',
     higher: ['s5-0107'],
-    both: ['s5-0106', 's5-0111'],
+    both: ['s5-0106', 's5-0111', 's5-0113'],
   },
   's4-lp-compare': {
     criterion:
       'quartiles or the interquartile range (S4 bold: ", quartiles and inter-quartile range")',
     higher: ['s4-0110', 's4-0117'],
-    both: ['s4-0116'],
+    both: ['s4-0116', 's4-0120', 's4-0121'],
   },
 };
 
@@ -194,4 +194,42 @@ test('a learning point whose every item meets a Higher criterion is Higher as a 
   // (G19 bold: "areas and volumes"), the same skill as the Higher g19-lp-area-volume (Codex on #539).
   assert.equal(points.get('r12-lp-area-volume-sf'), 'higher');
   assert.equal(points.get('r12-lp-sf-recall'), 'higher');
+});
+
+test('every learning point taught at Foundation has at least 3 live items a Foundation pupil can see', async () => {
+  const { topicTrees } = await loadContent(CONTENT);
+  const foundation = new Set();
+  const walk = (node) => {
+    for (const p of node.learning_points ?? []) if (p.tier !== 'higher') foundation.add(p.id);
+    for (const c of node.children ?? node.topics ?? []) walk(c);
+  };
+  for (const { data } of topicTrees) walk(data);
+  const count = new Map();
+  for (const d of await bank()) {
+    if (foundation.has(d.learning_point) && d.tier !== 'higher')
+      count.set(d.learning_point, (count.get(d.learning_point) ?? 0) + 1);
+  }
+  const thin = [...foundation]
+    .filter((lp) => lp.startsWith(P) && (count.get(lp) ?? 0) < 3)
+    .map((lp) => `${short(lp)}: ${count.get(lp) ?? 0}`);
+  assert.deepEqual(thin, []);
+});
+
+test('every learning point taught at Foundation has at least 2 easy (level 1 or 2) items a Foundation pupil can see', async () => {
+  const { topicTrees } = await loadContent(CONTENT);
+  const foundation = new Set();
+  const walk = (node) => {
+    for (const p of node.learning_points ?? []) if (p.tier !== 'higher') foundation.add(p.id);
+    for (const c of node.children ?? node.topics ?? []) walk(c);
+  };
+  for (const { data } of topicTrees) walk(data);
+  const count = new Map();
+  for (const d of await bank()) {
+    if (foundation.has(d.learning_point) && d.tier !== 'higher' && d.difficulty <= 2)
+      count.set(d.learning_point, (count.get(d.learning_point) ?? 0) + 1);
+  }
+  const thin = [...foundation]
+    .filter((lp) => lp.startsWith(P) && (count.get(lp) ?? 0) < 2)
+    .map((lp) => `${short(lp)}: ${count.get(lp) ?? 0}`);
+  assert.deepEqual(thin, []);
 });

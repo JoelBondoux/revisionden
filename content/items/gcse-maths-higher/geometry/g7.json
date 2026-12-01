@@ -7,7 +7,9 @@
     "learning_point": "gcse-maths-h-g7-lp-reflect-rotate",
     "expected_seconds": 30,
     "prompt": "The point (3, 5) is reflected in the x-axis. Write down the coordinates of its image.",
-    "answer": { "accepted": ["(3,-5)"] },
+    "answer": {
+      "accepted": ["(3,-5)"]
+    },
     "marks": 1,
     "explanation": "Reflecting in the x-axis keeps the x-coordinate and changes the sign of the y-coordinate: (3, -5).",
     "hint": "The point moves to the same distance on the other side of the x-axis.",
@@ -91,7 +93,9 @@
     "learning_point": "gcse-maths-h-g7-lp-reflect-rotate",
     "expected_seconds": 30,
     "prompt": "The point (2, -4) is reflected in the y-axis. Write down the coordinates of its image.",
-    "answer": { "accepted": ["(-2,-4)"] },
+    "answer": {
+      "accepted": ["(-2,-4)"]
+    },
     "marks": 1,
     "explanation": "Reflecting in the y-axis keeps the y-coordinate and changes the sign of the x-coordinate: (-2, -4).",
     "hint": "The point moves to the same distance on the other side of the y-axis.",
@@ -175,7 +179,9 @@
     "learning_point": "gcse-maths-h-g7-lp-reflect-rotate",
     "expected_seconds": 35,
     "prompt": "The point (4, 1) is reflected in the line y = x. Write down the coordinates of its image.",
-    "answer": { "accepted": ["(1,4)"] },
+    "answer": {
+      "accepted": ["(1,4)"]
+    },
     "marks": 1,
     "explanation": "Reflecting in y = x swaps the coordinates: (4, 1) becomes (1, 4).",
     "hint": "Points on y = x have equal coordinates. What happens to the two coordinates?",
@@ -259,7 +265,9 @@
     "learning_point": "gcse-maths-h-g7-lp-reflect-rotate",
     "expected_seconds": 40,
     "prompt": "The point (5, 2) is rotated 90° clockwise about the origin. Write down the coordinates of its image.",
-    "answer": { "accepted": ["(2,-5)"] },
+    "answer": {
+      "accepted": ["(2,-5)"]
+    },
     "marks": 1,
     "explanation": "A quarter turn clockwise about the origin takes (x, y) to (y, -x), so (5, 2) goes to (2, -5).",
     "hint": "Sketch the point and turn the line from the origin to it a quarter turn clockwise.",
@@ -343,7 +351,9 @@
     "learning_point": "gcse-maths-h-g7-lp-reflect-rotate",
     "expected_seconds": 30,
     "prompt": "The point (3, -1) is rotated 180° about the origin. Write down the coordinates of its image.",
-    "answer": { "accepted": ["(-3,1)"] },
+    "answer": {
+      "accepted": ["(-3,1)"]
+    },
     "marks": 1,
     "explanation": "A half turn about the origin changes the sign of both coordinates: (-3, 1).",
     "hint": "A half turn sends the point to the opposite side of the origin.",
@@ -427,7 +437,9 @@
     "learning_point": "gcse-maths-h-g7-lp-enlarge",
     "expected_seconds": 30,
     "prompt": "The point (2, 3) is enlarged by scale factor 3 with centre (0, 0). Write down the coordinates of its image.",
-    "answer": { "accepted": ["(6,9)"] },
+    "answer": {
+      "accepted": ["(6,9)"]
+    },
     "marks": 1,
     "explanation": "With centre the origin, multiply both coordinates by the scale factor: (2 × 3, 3 × 3) = (6, 9).",
     "hint": "Multiply the distance from the centre by the scale factor.",
@@ -511,7 +523,9 @@
     "learning_point": "gcse-maths-h-g7-lp-enlarge",
     "expected_seconds": 35,
     "prompt": "The point (4, 6) is enlarged by scale factor 1/2 with centre (0, 0). Write down the coordinates of its image.",
-    "answer": { "accepted": ["(2,3)"] },
+    "answer": {
+      "accepted": ["(2,3)"]
+    },
     "marks": 1,
     "explanation": "Multiply both coordinates by 1/2: (2, 3). A scale factor between 0 and 1 makes the shape smaller.",
     "hint": "Multiply each coordinate by the scale factor.",
@@ -596,7 +610,9 @@
     "tier": "higher",
     "expected_seconds": 40,
     "prompt": "The point (2, 1) is enlarged by scale factor -2 with centre (0, 0). Write down the coordinates of its image.",
-    "answer": { "accepted": ["(-4,-2)"] },
+    "answer": {
+      "accepted": ["(-4,-2)"]
+    },
     "marks": 1,
     "explanation": "Multiply both coordinates by -2: (-4, -2). A negative scale factor puts the image on the other side of the centre.",
     "hint": "A negative scale factor sends the point through the centre and out the other side.",
@@ -681,8 +697,13 @@
     "tier": "higher",
     "expected_seconds": 35,
     "prompt": "A side of a shape is 8 cm long. The shape is enlarged by scale factor -1/2. How long is the matching side of the image?",
-    "answer": { "value": "4", "unit": "cm" },
-    "verify": { "expression": "8 * 1/2" },
+    "answer": {
+      "value": "4",
+      "unit": "cm"
+    },
+    "verify": {
+      "expression": "8 * 1/2"
+    },
     "marks": 1,
     "explanation": "The length is multiplied by the size of the scale factor, 1/2: 8 × 1/2 = 4 cm. The minus sign only turns the image upside down through the centre; lengths are never negative.",
     "hint": "The minus sign changes the position, not the size.",
@@ -1012,6 +1033,59 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T07:45:12Z",
           "notes": "unsupported_claim (explanation): The sentence 'The shape stays the same size.' is a factual claim about rotations preserving size. The provided quoted source mentions rotation as a transformation but does not state this property, and the declared definition only covers that a rotation turns a shape about a fixed centre."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g7-0113",
+    "topic": "gcse-maths-h-g7",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-g7-lp-enlarge",
+    "expected_seconds": 30,
+    "prompt": "The point (1, 4) is enlarged by scale factor 2 with centre (0, 0). Write down the coordinates of its image.",
+    "answer": {
+      "accepted": ["(2,8)", "(2, 8)"]
+    },
+    "marks": 1,
+    "explanation": "With centre (0, 0), multiply each coordinate by the scale factor: (1 × 2, 4 × 2) = (2, 8).",
+    "hint": "Multiply both coordinates by the scale factor.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G7",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G7",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 7 (page 9)",
+        "quote": "identify, describe and construct congruent and similar shapes, including on coordinate axes, by considering rotation, reflection, translation and enlargement",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G7, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
         }
       ]
     }
