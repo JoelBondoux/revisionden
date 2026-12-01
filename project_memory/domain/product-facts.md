@@ -549,6 +549,12 @@ Tags: #product #rules #limits #defaults
   simplest form is asked for; ordinary form is wrong when standard form is asked for).
 - Lines of working are read exactly: decimals become fractions (`1.6` is 16/10), so steps with
   decimals are compared without floating-point rounding (T1, 2026-11-26).
+  Since S7, 2026-12-01 this holds on every engine path (content checks of equivalence, solutions,
+  identities and formulas too): `parse` in `services/maths/app/equivalence.py` is the one way in
+  and always reads a decimal as its exact fraction, so `0.1 + 0.2` equals `0.3` and no comparison
+  is made in floating point. Before that, those content checks read decimals as floating point
+  and could refuse a correct decimal key; live marking was not affected (it already read
+  exactly). Rounding is unchanged: the exact value, half up.
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
   blind check. A number answer whose question names a letter that is not the answer may instead
