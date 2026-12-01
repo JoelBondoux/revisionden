@@ -36,8 +36,13 @@ the student can be asked to retype it (F27).
 How steps are compared: expressions must be identical; equations in one unknown must have the
 same solutions (so losing a root, as in `x^2 = 9` to `x = 3`, is caught); equations in several
 letters (rearranging a formula) must be constant multiples of each other.
-Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
-`(6*10^2)*(1.6*10^8)` without floating-point rounding.
+Decimals are read exactly (as fractions) everywhere, not only in working: `parse` in
+`app/equivalence.py` is the engine's one way in for an expression, and nothing it returns holds a
+floating-point number. So `0.1 + 0.2` equals `0.3`, `(6*1.6)*10^10` equals `(6*10^2)*(1.6*10^8)`,
+and `1/3` never equals `0.3333333333`, on every path. Rounding (`decimal_places`,
+`significant_figures`) takes the exact value and rounds half up; a `tolerance` is still a
+tolerance. New code that reads an expression calls `parse` and compares with `same_value`; tests
+fail if a second reader or a second equality rule appears.
 
 ## Input safety
 
@@ -75,11 +80,16 @@ In complex mode an expression may use `abs(z)` or `|z|`, `arg(z)` (principal val
 multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i sin t)`) and
 `exponential` (`r e^(i t)`), the last two with r > 0 and -π < t ≤ π, so
 `3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
-with a space or `*` between letters (`i y`, `i pi/2`). Values are compared exactly where SymPy can,
-otherwise to 40 decimal places. The same input limits apply, and powers are checked before
-anything is worked out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+with a space or `*` between letters (`i y`, `i pi/2`). Complex mode has no reader or
+equality rule of its own: it is the ordinary reader (`parse`) with these names added, and values
+are compared by the one exact rule (`is_zero`), so nothing is equal because it is close (a long
+decimal is never `pi` or `sqrt(2)`). A root set is right when each answer is proved to satisfy the
+equation, the answers are proved different from one another, and there are as many as the equation
+has distinct roots. The same input limits apply, and powers are checked before anything is worked
+out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
 expected answer has `domain: "complex"`: expression lines follow when they are the same complex
-number, equation lines in one unknown when they have the same complex roots. A final root set is
+number, equation lines in one unknown when they have the same complex roots (every root of each
+line is proved to satisfy the other). A final root set is
 written `z = ... or z = ...`. When a `form` is asked, the reply also carries
 `final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
 marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
