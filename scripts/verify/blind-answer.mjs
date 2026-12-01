@@ -53,7 +53,7 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
-// Items that opt in to complex mode or matrices (S7, verify.domain): how to type the answer so the
+// Items that opt in to complex mode, matrices or roots of polynomials (S7, verify.domain): how to type the answer so the
 // maths engine can read it. Only these items get this line.
 const HOW_DOMAIN = {
   complex:
@@ -63,6 +63,10 @@ const HOW_DOMAIN = {
   matrix:
     'Write a matrix by rows in square brackets, for example [[1, 2], [3, 4]], and a column vector as ' +
     '[[1], [2]]. Write fractions as 1/2.',
+  roots:
+    'Write only the value or expression asked for, in plain calculator notation: ^ for powers and ' +
+    'fractions as 1/2, for example p^2 - 2q, with nothing and no "=" in front of it. Only when ' +
+    'the question asks for an equation, write the equation with every term on the left, ending in = 0.',
 };
 const optedIn = (item) =>
   item.type === 'worked_maths' && Object.hasOwn(HOW_DOMAIN, item.verify?.domain ?? '')

@@ -1,0 +1,1498 @@
+[
+  {
+    "id": "alevel-fm-d1-0001",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 45,
+    "prompt": "The roots of the equation x² − 7x + 3 = 0 are α and β. Find the value of α + β.",
+    "answer": { "value": "7" },
+    "verify": { "expression": "roots(x^2 - 7x + 3, x, alpha + beta)", "domain": "roots" },
+    "marks": 1,
+    "explanation": "Here a = 1 and b = -7, so α + β = -b/a = 7.",
+    "hint": "For ax² + bx + c = 0, the sum of the roots is -b/a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the roots of a quadratic is -b/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:00Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:06Z",
+          "notes": "model answered \"7\"; expected \"7\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0002",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 45,
+    "prompt": "The roots of the equation 2x² + 5x − 6 = 0 are α and β. Find the value of αβ.",
+    "answer": { "value": "-3" },
+    "verify": { "expression": "roots(2x^2 + 5x - 6, x, alpha beta)", "domain": "roots" },
+    "marks": 1,
+    "explanation": "Here a = 2 and c = -6, so αβ = c/a = -6/2 = -3.",
+    "hint": "For ax² + bx + c = 0, the product of the roots is c/a. Remember to divide by a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a quadratic is c/a, with a = 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:01Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:08Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0003",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 45,
+    "prompt": "The roots of the equation x³ − 4x² + 6x − 9 = 0 are α, β and γ. Find the value of α + β + γ.",
+    "answer": { "value": "4" },
+    "verify": {
+      "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha + beta + gamma)",
+      "domain": "roots"
+    },
+    "marks": 1,
+    "explanation": "Here a = 1 and b = -4, so α + β + γ = -b/a = 4.",
+    "hint": "For ax³ + bx² + cx + d = 0, the sum of the roots is -b/a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the roots of a cubic is -b/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:02Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:10Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0004",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 60,
+    "prompt": "The roots of the equation x³ − 4x² + 6x − 9 = 0 are α, β and γ. Find the value of αβ + βγ + γα.",
+    "answer": { "value": "6" },
+    "verify": {
+      "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha beta + beta gamma + gamma alpha)",
+      "domain": "roots"
+    },
+    "marks": 1,
+    "explanation": "Here a = 1 and c = 6, so αβ + βγ + γα = c/a = 6.",
+    "hint": "For ax³ + bx² + cx + d = 0, the sum of the products of the roots taken two at a time is c/a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the products of pairs of roots of a cubic is c/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:03Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:12Z",
+          "notes": "model answered \"6\"; expected \"6\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0005",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 60,
+    "prompt": "The roots of the equation 2x³ + 3x² − x + 10 = 0 are α, β and γ. Find the value of αβγ.",
+    "answer": { "value": "-5" },
+    "verify": {
+      "expression": "roots(2x^3 + 3x^2 - x + 10, x, alpha beta gamma)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "Here a = 2 and d = 10, so αβγ = -d/a = -10/2 = -5.",
+    "hint": "For ax³ + bx² + cx + d = 0, the product of the roots is -d/a. Check the sign and divide by a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a cubic is -d/a, with a = 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:04Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:14Z",
+          "notes": "model answered \"-5\"; expected \"-5\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0006",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 60,
+    "prompt": "The roots of the equation x⁴ − 3x³ + 2x² + 5x − 8 = 0 are α, β, γ and δ. Find the value of α + β + γ + δ.",
+    "answer": { "value": "3" },
+    "verify": {
+      "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha + beta + gamma + delta)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "Here a = 1 and b = -3, so α + β + γ + δ = -b/a = 3.",
+    "hint": "For a quartic ax⁴ + bx³ + ... = 0, the sum of the roots is -b/a, as for a quadratic and a cubic.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The sum of the roots of a quartic is -b/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:05Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:16Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0007",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
+    "expected_seconds": 60,
+    "prompt": "The roots of the equation x⁴ − 3x³ + 2x² + 5x − 8 = 0 are α, β, γ and δ. Find the value of αβγδ.",
+    "answer": { "value": "-8" },
+    "verify": {
+      "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha beta gamma delta)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "Here a = 1 and e = -8, so αβγδ = e/a = -8.",
+    "hint": "For a quartic ax⁴ + bx³ + cx² + dx + e = 0, the product of the roots is e/a. The sign is positive for an even degree.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). The product of the roots of a quartic is e/a. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:06Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:18Z",
+          "notes": "model answered \"-8\"; expected \"-8\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0008",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x² − 5x + 3 = 0 are α and β. Find the value of α² + β².",
+    "answer": { "value": "19" },
+    "verify": { "expression": "roots(x^2 - 5x + 3, x, alpha^2 + beta^2)", "domain": "roots" },
+    "marks": 2,
+    "explanation": "α + β = 5 and αβ = 3. So α² + β² = (α + β)² - 2αβ = 25 - 6 = 19.",
+    "hint": "Write α² + β² using α + β and αβ: it is (α + β)² - 2αβ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses α² + β² = (α + β)² - 2αβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:07Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:20Z",
+          "notes": "model answered \"19\"; expected \"19\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0009",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x³ − 2x² + 5x − 7 = 0 are α, β and γ. Find the value of α² + β² + γ².",
+    "answer": { "value": "-6" },
+    "verify": {
+      "expression": "roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "α + β + γ = 2 and αβ + βγ + γα = 5. So α² + β² + γ² = 2² - 2 × 5 = -6. A negative answer shows that the roots are not all real.",
+    "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:08Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:22Z",
+          "notes": "model answered \"-6\"; expected \"-6\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0010",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x³ − 2x² + 5x − 7 = 0 are α, β and γ. Find the value of 1/α + 1/β + 1/γ. Give an exact answer.",
+    "answer": { "value": "5/7" },
+    "verify": {
+      "expression": "roots(x^3 - 2x^2 + 5x - 7, x, 1/alpha + 1/beta + 1/gamma)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "1/α + 1/β + 1/γ = (βγ + γα + αβ)/(αβγ). Here αβ + βγ + γα = 5 and αβγ = 7, so the value is 5/7.",
+    "hint": "Put the three fractions over the common denominator αβγ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/α = Σαβ/αβγ. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:09Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:25Z",
+          "notes": "model answered \"5/7\"; expected \"5/7\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0011",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 120,
+    "prompt": "The roots of the equation x³ + 3x² − 4x + 2 = 0 are α, β and γ. Find the value of (α + 1)(β + 1)(γ + 1).",
+    "answer": { "value": "-8" },
+    "verify": {
+      "expression": "roots(x^3 + 3x^2 - 4x + 2, x, (alpha + 1)(beta + 1)(gamma + 1))",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "(α + 1)(β + 1)(γ + 1) = αβγ + (αβ + βγ + γα) + (α + β + γ) + 1. Here αβγ = -2, αβ + βγ + γα = -4 and α + β + γ = -3, so the value is -2 - 4 - 3 + 1 = -8.",
+    "hint": "Multiply out the three brackets: you get αβγ, the sum of the products of pairs, the sum of the roots, and 1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Expands the product into the three symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:10Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:28Z",
+          "notes": "model answered \"8\"; expected \"-8\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0012",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x³ + 3x² − 4x + 2 = 0 are α, β and γ. Find the value of α² + β² + γ².",
+    "answer": { "value": "17" },
+    "verify": {
+      "expression": "roots(x^3 + 3x^2 - 4x + 2, x, alpha^2 + beta^2 + gamma^2)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "α + β + γ = -3 and αβ + βγ + γα = -4. So α² + β² + γ² = (-3)² - 2 × (-4) = 9 + 8 = 17.",
+    "hint": "Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα). Take care with the signs.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ with negative values. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:11Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:30Z",
+          "notes": "model answered \"17\"; expected \"17\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0013",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 150,
+    "prompt": "The roots of the equation x³ − 3x² + x + 4 = 0 are α, β and γ. Find the value of α³ + β³ + γ³.",
+    "answer": { "value": "6" },
+    "verify": {
+      "expression": "roots(x^3 - 3x^2 + x + 4, x, alpha^3 + beta^3 + gamma^3)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "Adding α³ = 3α² - α - 4 for the three roots gives Σα³ = 3Σα² - Σα - 12. Here Σα = 3 and Σα² = 3² - 2 × 1 = 7, so Σα³ = 21 - 3 - 12 = 6.",
+    "hint": "Each root satisfies the equation, so α³ = 3α² - α - 4, and the same for β and γ. Add the three equations.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses the equation itself for each root, then the symmetric sums. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:12Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:34Z",
+          "notes": "model answered \"15\"; expected \"6\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0014",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 120,
+    "prompt": "The roots of the equation x⁴ − 2x³ − x² + 3x + 5 = 0 are α, β, γ and δ. Find the value of α² + β² + γ² + δ².",
+    "answer": { "value": "6" },
+    "verify": {
+      "expression": "roots(x^4 - 2x^3 - x^2 + 3x + 5, x, alpha^2 + beta^2 + gamma^2 + delta^2)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "For ax⁴ + bx³ + cx² + ... the sum of the roots is -b/a = 2 and the sum of the products of pairs is c/a = -1. So the sum of the squares is 2² - 2 × (-1) = 6.",
+    "hint": "The same identity works for four roots: the sum of the squares is (sum of the roots)² minus twice the sum of the products of pairs.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σα² = (Σα)² - 2Σαβ for a quartic. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:13Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:37Z",
+          "notes": "model answered \"6\"; expected \"6\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0015",
+    "topic": "alevel-fm-core-d1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
+    "expected_seconds": 120,
+    "prompt": "The roots of the equation 2x³ − 6x² + 3x − 8 = 0 are α, β and γ. Find the value of 1/(αβ) + 1/(βγ) + 1/(γα). Give an exact answer.",
+    "answer": { "value": "3/4" },
+    "verify": {
+      "expression": "roots(2x^3 - 6x^2 + 3x - 8, x, 1/(alpha beta) + 1/(beta gamma) + 1/(gamma alpha))",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "1/(αβ) + 1/(βγ) + 1/(γα) = (γ + α + β)/(αβγ). Here α + β + γ = 6/2 = 3 and αβγ = 8/2 = 4, so the value is 3/4.",
+    "hint": "Put the three fractions over the common denominator αβγ. Remember to divide the coefficients by 2.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Uses Σ1/(αβ) = Σα/αβγ with a leading coefficient of 2. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:14Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:42Z",
+          "notes": "model answered \"-3/8\"; expected \"3/4\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0016",
+    "topic": "alevel-fm-core-d1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x² + px + q = 0 are α and β. Find α² + β² in terms of p and q.",
+    "answer": { "expression": "p^2 - 2q" },
+    "verify": {
+      "method": "expression",
+      "expression": "roots(x^2 + p x + q, x, alpha^2 + beta^2)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "α + β = -p and αβ = q, so α² + β² = (α + β)² - 2αβ = p² - 2q.",
+    "hint": "α + β = -p and αβ = q. Use α² + β² = (α + β)² - 2αβ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:15Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:23:23Z",
+          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0017",
+    "topic": "alevel-fm-core-d1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
+    "expected_seconds": 90,
+    "prompt": "The roots of the equation x² + px + q = 0 are α and β, and q is not 0. Find 1/α + 1/β in terms of p and q.",
+    "answer": { "expression": "-p/q" },
+    "verify": {
+      "method": "expression",
+      "expression": "roots(x^2 + p x + q, x, 1/alpha + 1/beta)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "1/α + 1/β = (α + β)/(αβ). Here α + β = -p and αβ = q, so the value is -p/q.",
+    "hint": "Put the two fractions over the common denominator αβ.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a quadratic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:16Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:23:26Z",
+          "notes": "model answered \"-p/q\"; expected \"-p/q\"; maths engine (roots): same answer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0018",
+    "topic": "alevel-fm-core-d1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
+    "expected_seconds": 120,
+    "prompt": "The roots of the equation x³ + px² + qx + r = 0 are α, β and γ. Find α² + β² + γ² in terms of p, q and r.",
+    "answer": { "expression": "p^2 - 2q" },
+    "verify": {
+      "method": "expression",
+      "expression": "roots(x^3 + p x^2 + q x + r, x, alpha^2 + beta^2 + gamma^2)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "α + β + γ = -p and αβ + βγ + γα = q, so α² + β² + γ² = (-p)² - 2q = p² - 2q. The answer does not involve r.",
+    "hint": "α + β + γ = -p and αβ + βγ + γα = q. Use (α + β + γ)² = α² + β² + γ² + 2(αβ + βγ + γα).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of squares of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:17Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:23:28Z",
+          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-d1-0019",
+    "topic": "alevel-fm-core-d1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
+    "expected_seconds": 120,
+    "prompt": "The roots of the equation x³ + px² + qx + r = 0 are α, β and γ, and r is not 0. Find 1/α + 1/β + 1/γ in terms of p, q and r.",
+    "answer": { "expression": "-q/r" },
+    "verify": {
+      "method": "expression",
+      "expression": "roots(x^3 + p x^2 + q x + r, x, 1/alpha + 1/beta + 1/gamma)",
+      "domain": "roots"
+    },
+    "marks": 2,
+    "explanation": "1/α + 1/β + 1/γ = (αβ + βγ + γα)/(αβγ). Here αβ + βγ + γα = q and αβγ = -r, so the value is -q/r.",
+    "hint": "Put the three fractions over the common denominator αβγ, then use the relations for a cubic.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement D1 (Further algebra and functions); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+        "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE D1). Sum of reciprocals of the roots of a cubic, in letters. The maths engine works the answer out from the polynomial's coefficients, by the relations between roots and coefficients, without solving the equation (verify.domain: roots). Numbers in the hint and explanation were asserted against the same engine when the item was written.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:20:18Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "result": "pass",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "maths-engine",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "result": "pass",
+          "notes": "pnpm content:validate: answer checked (verify.domain: roots)",
+          "at": "2026-12-01T10:20:42Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:21:53Z",
+          "notes": "model answered \"q/r\"; expected \"-q/r\"; maths engine (roots): not the same answer, or not in the asked form"
+        }
+      ]
+    }
+  }
+]

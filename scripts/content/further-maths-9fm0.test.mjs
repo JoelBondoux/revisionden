@@ -101,7 +101,7 @@ const leafIds = new Set(treeLeaves.map(({ node }) => node.id));
 const strandOf = (id) => id.replace(/^alevel-fm-core-([a-i])\d+$/, '$1').toUpperCase();
 
 test('every Further Maths item links to a 9FM0 leaf, stays draft and has a hint and an explanation', () => {
-  assert.ok(items.length >= 215, `only ${items.length} items`);
+  assert.ok(items.length >= 243, `only ${items.length} items`);
   for (const { data } of items) {
     assert.ok(leafIds.has(data.topic), `${data.id} -> ${data.topic}`);
     assert.equal(data.verification.status, 'draft', data.id);
@@ -130,12 +130,28 @@ test('every Further Maths learning point has at least 3 items', () => {
   for (const [point, n] of counts) assert.ok(n >= 3, `${point} has only ${n} items`);
 });
 
-test('every complex numbers (B) and matrices (C) topic has items', () => {
+test('every complex numbers (B) and matrices (C) topic has items, and so do roots of polynomials (D1, D2)', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
     if (['B', 'C'].includes(strandOf(node.id)))
       assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
+  for (const id of ['alevel-fm-core-d1', 'alevel-fm-core-d2'])
+    assert.ok(covered.has(id), `${id} has no items`);
+});
+
+test('roots of polynomials (D1, D2) are all worked out by the engine from the coefficients', () => {
+  const roots = items.filter(({ data }) => strandOf(data.topic) === 'D').map(({ data }) => data);
+  assert.ok(roots.length >= 28, `only ${roots.length} strand D items`);
+  for (const data of roots) {
+    assert.ok(['numeric', 'worked_maths'].includes(data.type), data.id);
+    assert.equal(data.verify.domain, 'roots', data.id);
+    // The engine uses the relations between roots and coefficients; no answer is typed in.
+    assert.match(data.verify.expression, /^(roots|transformed)\(/, data.id);
+  }
+  // A new equation is asked for as an equation, so any non-zero multiple of it is accepted.
+  for (const data of roots.filter((d) => d.topic === 'alevel-fm-core-d2'))
+    assert.match(data.verify.expression, /^transformed\(.* = 0$/, data.id);
 });
 
 // An item is engine-worked when the maths engine derives its answer: numeric and worked maths, and
@@ -144,10 +160,10 @@ const engineWorked = (data) =>
   ['numeric', 'worked_maths'].includes(data.type) ||
   (data.type === 'multiple_choice' && data.verify !== undefined);
 
-test('answers are engine-worked, and typed complex or matrix answers go through their own mode', () => {
+test('answers are engine-worked, and typed complex, matrix or roots answers go through their own mode', () => {
   const worked = items.filter(({ data }) => engineWorked(data));
-  assert.ok(worked.length >= 179, `only ${worked.length} engine-worked items`);
-  const mode = { B: 'complex', C: 'matrix' };
+  assert.ok(worked.length >= 207, `only ${worked.length} engine-worked items`);
+  const mode = { B: 'complex', C: 'matrix', D: 'roots' };
   for (const { data } of items) {
     // A typed answer such as "7 - 2i" is never left to the text matcher.
     assert.notEqual(data.type, 'short_answer', data.id);

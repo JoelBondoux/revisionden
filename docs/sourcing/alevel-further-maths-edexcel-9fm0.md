@@ -363,7 +363,43 @@ and stretches; the 2 × 2 determinant ad - bc and its meaning as an area scale f
 orientation reversed); the 2 × 2 inverse; (AB)^-1 = B^-1 A^-1; the three ways three planes can
 fail to meet at one point.
 
+## Items: roots of polynomials (strand D, D1 and D2)
+
+28 draft items in `content/items/alevel-further-maths/roots-of-polynomials/` (2026-12-01): 19 for
+D1 (sum and product of the roots; symmetric functions of the roots; relations in terms of the
+coefficients) and 9 for D2 (multiples of the roots; roots increased or decreased by a constant; a
+linear change of the roots). 6 learning points, at least 3 items each, every item with a hint and
+an explanation. Each item quotes its leaf's DfE content statement (D1 or D2); 28 of 28 quotes
+exact. D3 to D6 (series) are not written yet: they wait for the shared summation in the maths
+engine.
+
+- **All 28 are worked out by the maths engine** in roots mode (`verify.domain: "roots"`): 15
+  numeric and 13 worked maths (4 answers in letters, 9 equations). No answer is typed in by hand:
+  the engine works each one out from the polynomial's coefficients, by the relations between roots
+  and coefficients, without solving the equation. A new equation (D2) is accepted as any non-zero
+  multiple of the expected one, and must be written as an equation. No multiple choice.
+- **Second method.** Every keyed answer was also recomputed from the numerical roots of the
+  polynomial (40 digits): all 28 agree. For D2 each transformed root was put into the keyed
+  equation and the degree checked.
+- **Blind answer** (OpenAI only, Gemini capped): 20 of 28 agree. The 8 that do not are arithmetic
+  slips by the model, and the key stands on the two methods above; they are listed for individual
+  review, not overridden: D1-0011, D1-0013, D1-0015, D1-0019, D2-0004, D2-0006, D2-0007, D2-0008.
+- One exception, recorded so it is not mistaken for a re-roll: on the first run D1-0016, D1-0017
+  and D1-0018 failed because the instruction this workstream gave the model said to write "an
+  equation ending in = 0" for every roots item, so it wrapped a correct expression in an equation
+  (for example "alpha^2 + beta^2 - p^2 + 2q = 0" for p^2 - 2q). The instruction was corrected to
+  ask for an equation only when the question does, and those three were run once more: all three
+  agree. No other item was run twice.
+- Adversarial review and fact check: not run. The review waits, with strands B and C, for the
+  shared standard results (so it is run once).
+- **Standard facts the cited DfE quotes name but do not state**: the relations themselves (sum of
+  the roots -b/a, sum of products of pairs c/a, and so on with alternating signs), and that
+  substituting x = (w - c)/m gives the equation whose roots are m x + c.
+
 ## Still open
+
+- Roots of polynomials: 8 blind-answer disagreements for individual review; adversarial review
+  and fact check not run; D3 to D6 not written.
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.

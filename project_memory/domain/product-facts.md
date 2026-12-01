@@ -540,6 +540,15 @@ Tags: #product #rules #limits #defaults
   answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
   Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
+- A-Level Further Maths items, roots of polynomials (S7, 2026-12-01): 28 draft items for D1 and D2
+  in `content/items/alevel-further-maths/roots-of-polynomials/`, 6 learning points, at least 3
+  items each, all with a hint and an explanation. All 28 are worked out by the maths engine in
+  roots mode (from the coefficients, without solving the equation): 15 numeric and 13 worked maths
+  (4 answers in letters, 9 equations, each accepted as any non-zero multiple). No multiple choice.
+  All 28 quotes exact. Every key was also recomputed from the numerical roots. Blind answer (OpenAI
+  only): 20 agree, 8 do not (model arithmetic slips, listed in the sourcing record). Adversarial
+  review and fact check not run. D3 to D6 (series) are not written. The blind-answer step compares
+  a roots-mode answer with the maths engine and fails closed if it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
