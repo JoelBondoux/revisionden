@@ -7,7 +7,10 @@
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 45,
     "prompt": "The curve y = x² passes through (1, 1) and (3, 9). Work out the gradient of the chord joining these two points.",
-    "answer": { "value": "4" },
+    "answer": {
+      "value": "4",
+      "no_subject": "The answer is the gradient of a chord; x and y name the curve, not the answer."
+    },
     "verify": { "expression": "(9 - 1)/(3 - 1)" },
     "marks": 1,
     "explanation": "Gradient of the chord = (9 - 1) ÷ (3 - 1) = 8 ÷ 2 = 4.",
@@ -50,20 +53,12 @@
           "at": "2026-11-27T12:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:18Z",
-          "notes": "model answered \"4\"; expected \"4\""
-        },
-        {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
         },
         {
           "name": "schema",
@@ -71,14 +66,22 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-11-27T13:29:53Z",
+          "notes": "model answered \"4\"; expected \"4\""
         },
         {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:19Z",
+          "at": "2026-11-27T13:29:54Z",
           "notes": "no problems found"
         },
         {
@@ -86,7 +89,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:03Z",
+          "at": "2026-12-01T03:34:43Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -100,7 +103,11 @@
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 60,
     "prompt": "The height h metres of a ball t seconds after it is thrown is h = 20t - 5t². Work out the average rate of change of height between t = 1 and t = 2, in metres per second.",
-    "answer": { "value": "5", "unit": "m/s" },
+    "answer": {
+      "value": "5",
+      "unit": "m/s",
+      "no_subject": "The answer is an average rate of change; h and t name the formula, not the answer."
+    },
     "verify": { "expression": "((20*2 - 5*2^2) - (20*1 - 5*1^2))/(2 - 1)" },
     "marks": 1,
     "explanation": "At t = 1, h = 20 - 5 = 15. At t = 2, h = 40 - 20 = 20. Average rate = (20 - 15) ÷ (2 - 1) = 5 m/s.",
@@ -148,7 +155,7 @@
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
         },
         {
           "name": "schema",
@@ -156,14 +163,14 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
         },
         {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:29:34Z",
+          "at": "2026-11-27T13:29:56Z",
           "notes": "model answered \"5 m/s\"; expected \"5\""
         },
         {
@@ -171,7 +178,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:29:34Z",
+          "at": "2026-11-27T13:29:57Z",
           "notes": "no problems found"
         },
         {
@@ -179,7 +186,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -272,7 +279,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:45Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -367,7 +374,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:46Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -460,7 +467,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:47Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -474,7 +481,10 @@
     "learning_point": "gcse-maths-h-r15-lp-instantaneous",
     "expected_seconds": 50,
     "prompt": "A tangent to a curve at the point (1, 6) passes through (3, 2). Work out the instantaneous rate of change of the curve at x = 1.",
-    "answer": { "value": "-2" },
+    "answer": {
+      "value": "-2",
+      "no_subject": "The answer is a rate of change; x = 1 names the point on the curve, not the answer."
+    },
     "verify": { "expression": "(2 - 6)/(3 - 1)" },
     "marks": 1,
     "explanation": "The instantaneous rate of change is the gradient of the tangent: (2 - 6) ÷ (3 - 1) = -4 ÷ 2 = -2.",
@@ -517,20 +527,12 @@
           "at": "2026-11-27T12:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:32Z",
-          "notes": "model answered \"-2\"; expected \"-2\""
-        },
-        {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
         },
         {
           "name": "schema",
@@ -538,14 +540,22 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-11-27T15:00:00Z"
+          "at": "2026-11-27T17:00:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-11-27T13:29:58Z",
+          "notes": "model answered \"-2\"; expected \"-2\""
         },
         {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:23:33Z",
+          "at": "2026-11-27T13:29:59Z",
           "notes": "no problems found"
         },
         {
@@ -553,7 +563,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:48Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -656,7 +666,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:49Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -746,7 +756,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:50Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -829,7 +839,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:51Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -913,7 +923,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:52Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
@@ -996,7 +1006,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:04Z",
+          "at": "2026-12-01T03:34:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
