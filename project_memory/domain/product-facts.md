@@ -573,10 +573,36 @@ Tags: #product #rules #limits #defaults
   calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
   Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
   pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
-  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
-  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  be cited by location only, which is still to do. All eight optional papers are in scope after Core
+  Pure (owner, 2026-12-01) and are not in the tree yet. The maths engine cannot yet check complex numbers, matrices, vectors or
   hyperbolic functions. Draft. Sourcing record:
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
+  `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
+  each, all with a hint and an explanation. 100 are checked by the maths engine: 40 numeric (a
+  real value) and 60 worked maths with a one-line answer in complex mode (a complex number or a
+  root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
+  check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
+  individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
+  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
+- A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
+  `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
+  with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
+  answer is a matrix typed by rows (matrix mode), 27 numeric (a determinant or one entry worked
+  out in matrix mode, or plain arithmetic), and 41 multiple choice whose options carry engine
+  claims (the engine proves the key and disproves every other option). 6 multiple-choice items
+  ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
+  how planes meet); the engine cannot derive those, and they are listed in the sourcing record
+  for individual review. All 115 quotes exact. Blind answer (OpenAI only): 77 agree, 8 do not and
+  each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; 6 of the 33 were changed in
+  answer (a fuller DfE quote on the four 3D items, two rewordings) and wait for one more review.
+  Fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
@@ -609,17 +635,36 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Matrices (S7, 2026-12-01): opt-in per item with `verify.domain: "matrix"`. Matrices are written
+  by rows (`[[1, 2], [3, 4]]`); the engine checks sums, scalar multiples, products, whole-number
+  powers, inverses, transposes, determinants and single entries, and refuses sizes that do not
+  fit or a singular inverse. Lines of working and a typed matrix answer are checked through
+  `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
+  box yet, so matrix items stay draft.
+- Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
+  item counts as engine-checked only when the engine derives its answer. It carries claims for
+  each option (`verify.domain: "matrix"`, `verify.options`); the `matrix_choice` check passes only
+  if every claim of the keyed option is proved and every other option has a claim proved false.
+  The engine works out standard transformation matrices itself (rotation, reflection in a line
+  through the origin, enlargement, stretch, shear, 3D rotation about an axis, reflection in a
+  coordinate plane), and decides defined or not, parallel vectors (invariant lines) and whether
+  equations are consistent. Typed matrix entry in the app is later work, so matrix-valued answers
+  stay multiple choice for now. `services/maths/README.md`, `docs/VERIFICATION.md`.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close. A root set is checked
-  without a solver: the equation must be a polynomial in the unknown, the number of roots is
-  counted from that polynomial, each answer is proved to be a root and the answers are proved
-  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `domain: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+  Complex mode uses the engine's one reader and one exact equality rule: no value is equal
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the

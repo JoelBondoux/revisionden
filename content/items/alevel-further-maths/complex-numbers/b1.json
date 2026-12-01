@@ -1,0 +1,1095 @@
+[
+  {
+    "id": "alevel-fm-b1-0001",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b1-lp-quadratic-complex-roots",
+    "expected_seconds": 60,
+    "prompt": "Solve z^2 + 4z + 13 = 0.",
+    "answer": {
+      "solutions": ["-2 + 3i", "-2 - 3i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^2 + 4z + 13 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "Complete the square: (z + 2)^2 + 9 = 0, so (z + 2)^2 = -9. The square roots of -9 are ±3i, so z + 2 = ±3i and z = -2 ± 3i.",
+    "hint": "Complete the square, or use the quadratic formula. The square root of a negative number gives a multiple of i.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the roots of z^2 + 4z + 13 are exactly -2 ± 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:25Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:23Z",
+          "notes": "model answered \"-2 + 3i, -2 - 3i\"; expected \"-2 + 3i, -2 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:00Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0002",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b1-lp-quadratic-complex-roots",
+    "expected_seconds": 60,
+    "prompt": "Solve z^2 - 6z + 25 = 0.",
+    "answer": {
+      "solutions": ["3 + 4i", "3 - 4i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^2 - 6z + 25 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "The discriminant is (-6)^2 - 4 × 25 = 36 - 100 = -64, and the square roots of -64 are ±8i. So z = (6 ± 8i)/2 = 3 ± 4i.",
+    "hint": "Use the quadratic formula. The discriminant is negative, so write its square root as a multiple of i, then divide every term by 2a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the roots of z^2 - 6z + 25 are exactly 3 ± 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:25Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:26Z",
+          "notes": "model answered \"3 + 4i, 3 - 4i\"; expected \"3 + 4i, 3 - 4i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:01Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0003",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b1-lp-quadratic-complex-roots",
+    "expected_seconds": 75,
+    "prompt": "Solve 2z^2 + 2z + 5 = 0.",
+    "answer": {
+      "solutions": ["-1/2 + (3/2)i", "-1/2 - (3/2)i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2z^2 + 2z + 5 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "The discriminant is 2^2 - 4 × 2 × 5 = 4 - 40 = -36, and the square roots of -36 are ±6i. So z = (-2 ± 6i)/4 = -1/2 ± (3/2)i.",
+    "hint": "Use the quadratic formula with a = 2, and remember to divide both parts of the top by 2a.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the roots of 2z^2 + 2z + 5 are exactly -1/2 ± (3/2)i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:25Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:28Z",
+          "notes": "model answered \"(-1 + 3i)/2, (-1 - 3i)/2\"; expected \"-1/2 + (3/2)i, -1/2 - (3/2)i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:04Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific factual claims about the discriminant and the square roots of -36 (\"The discriminant is 2^2 - 4 × 2 × 5 = 4 - 40 = -36, and the square roots of -36 are ±6i. So z = (-2 ± 6i)/4 = -1/2 ± (3/2)i.\"). These claims are mathematically correct, but no quoted source is provided to support them, and the instructions require any factual claim in the explanation to have a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0004",
+    "topic": "alevel-fm-core-b1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b1-lp-quadratic-complex-roots",
+    "expected_seconds": 60,
+    "prompt": "The equation z^2 - 2z + 10 = 0 has roots a ± bi, where a and b are real and b > 0. Find the value of b.",
+    "answer": {
+      "value": "3",
+      "subject": "b"
+    },
+    "verify": {
+      "expression": "sqrt(4*10 - 2^2)/2"
+    },
+    "marks": 2,
+    "mark_scheme": [
+      "M1 for (z - 1)^2 = -9, or the quadratic formula with discriminant -36",
+      "A1 for b = 3"
+    ],
+    "explanation": "Complete the square: (z - 1)^2 + 9 = 0, so (z - 1)^2 = -9 and z - 1 = ±3i. The roots are 1 ± 3i, so b = 3.",
+    "hint": "Complete the square to get (z - 1)^2 equal to a negative number, then take the square root.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the roots are exactly 1 ± 3i, so b = 3. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:25Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:02Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0005",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-b1-lp-quadratic-complex-roots",
+    "expected_seconds": 30,
+    "prompt": "Solve z^2 + 9 = 0.",
+    "answer": {
+      "solutions": ["3i", "-3i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^2 + 9 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "z^2 = -9. Since i^2 = -1, (3i)^2 = 9 × -1 = -9 and (-3i)^2 = -9 as well. So z = ±3i.",
+    "hint": "Rearrange to z^2 = a negative number. Which numbers square to give a negative number?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the roots of z^2 + 9 are exactly ±3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:30Z",
+          "notes": "model answered \"3i, -3i\"; expected \"3i, -3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:09Z",
+          "notes": "unsupported_claim (hint): The hint asks 'Which numbers square to give a negative number?', which introduces the factual claim that such numbers exist. The only quoted source is a specification statement about solving equations with complex numbers; it does not state this fact explicitly, and the hint must have source support for new factual claims.; unsupported_claim (explanation): The explanation uses the factual claims 'i^2 = -1', '(3i)^2 = 9 × -1 = -9' and '(-3i)^2 = -9'. The quoted source only says students should solve quadratic equations with real coefficients in the complex number topic; it does not explicitly provide these facts, so the explanation's claims are not backed by the quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0006",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b1-lp-cubic-with-known-root",
+    "expected_seconds": 120,
+    "prompt": "z = 2 is a root of z^3 - 4z^2 + 9z - 10 = 0. Find the other two roots.",
+    "answer": {
+      "solutions": ["1 + 2i", "1 - 2i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(z^3 - 4z^2 + 9z - 10)/(z - 2) = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "Dividing by (z - 2) gives z^3 - 4z^2 + 9z - 10 = (z - 2)(z^2 - 2z + 5). Solve z^2 - 2z + 5 = 0: (z - 1)^2 = -4, so z = 1 ± 2i.",
+    "hint": "A root of 2 means (z - 2) is a factor. Divide the cubic by (z - 2), then solve the quadratic that is left.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z - 2)(z^2 - 2z + 5) expands to the cubic, and z^2 - 2z + 5 has roots exactly 1 ± 2i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:33Z",
+          "notes": "model answered \"1 + 2i, 1 - 2i\"; expected \"1 + 2i, 1 - 2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:10Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0007",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b1-lp-cubic-with-known-root",
+    "expected_seconds": 120,
+    "prompt": "z = -1 is a root of z^3 + 3z^2 + 12z + 10 = 0. Find the other two roots.",
+    "answer": {
+      "solutions": ["-1 + 3i", "-1 - 3i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(z^3 + 3z^2 + 12z + 10)/(z + 1) = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "z^3 + 3z^2 + 12z + 10 = (z + 1)(z^2 + 2z + 10). Solve z^2 + 2z + 10 = 0: (z + 1)^2 = -9, so z = -1 ± 3i.",
+    "hint": "A root of -1 means (z + 1) is a factor. Take that factor out, then solve the quadratic that is left.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z + 1)(z^2 + 2z + 10) expands to the cubic, and z^2 + 2z + 10 has roots exactly -1 ± 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:36Z",
+          "notes": "model answered \"-1 + 3i, -1 - 3i\"; expected \"-1 + 3i, -1 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:13Z",
+          "notes": "unsupported_claim (explanation): The factorisation claim `z^3 + 3z^2 + 12z + 10 = (z + 1)(z^2 + 2z + 10)` is a factual step in the explanation, but no quoted source supports this claim. The instructions require any factual claim in the explanation to have a quoted source.; unsupported_claim (explanation): The step `Solve z^2 + 2z + 10 = 0: (z + 1)^2 = -9` is a factual algebraic transformation, but no quoted source supports this claim. The instructions require any factual claim in the explanation to have a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0008",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-b1-lp-cubic-with-known-root",
+    "expected_seconds": 90,
+    "prompt": "z = 3 is a root of z^3 - 3z^2 + 4z - 12 = 0. Find the other two roots.",
+    "answer": {
+      "solutions": ["2i", "-2i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(z^3 - 3z^2 + 4z - 12)/(z - 3) = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "z^3 - 3z^2 + 4z - 12 = z^2(z - 3) + 4(z - 3) = (z - 3)(z^2 + 4). Solve z^2 + 4 = 0: z^2 = -4, so z = ±2i.",
+    "hint": "Take out the factor (z - 3). Here the terms pair up neatly: try factorising the first two terms and the last two terms separately.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z - 3)(z^2 + 4) expands to the cubic, and z^2 + 4 has roots exactly ±2i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:38Z",
+          "notes": "model answered \"2i, -2i\"; expected \"2i, -2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:15Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0009",
+    "topic": "alevel-fm-core-b1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-b1-lp-cubic-with-known-root",
+    "expected_seconds": 120,
+    "prompt": "z = 1 is a root of z^3 - 5z^2 + 17z - 13 = 0. The other two roots are a ± bi, where a and b are real and b > 0. Find the value of b.",
+    "answer": {
+      "value": "3",
+      "subject": "b"
+    },
+    "verify": {
+      "expression": "sqrt(4*13 - 4^2)/2"
+    },
+    "marks": 3,
+    "mark_scheme": ["M1 for dividing by (z - 1)", "A1 for z^2 - 4z + 13", "A1 for b = 3"],
+    "explanation": "z^3 - 5z^2 + 17z - 13 = (z - 1)(z^2 - 4z + 13). Solve z^2 - 4z + 13 = 0: (z - 2)^2 = -9, so z = 2 ± 3i and b = 3.",
+    "hint": "Take out the factor (z - 1), then solve the quadratic that is left by completing the square.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z - 1)(z^2 - 4z + 13) expands to the cubic, and z^2 - 4z + 13 has roots exactly 2 ± 3i. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:05Z",
+          "notes": "model answered \"2√3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:51:06Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:53:51Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0010",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b1-lp-quartic-with-known-factor",
+    "expected_seconds": 150,
+    "prompt": "z^2 + 4 is a factor of z^4 - 2z^3 + 9z^2 - 8z + 20. Solve z^4 - 2z^3 + 9z^2 - 8z + 20 = 0.",
+    "answer": {
+      "solutions": ["2i", "-2i", "1 + 2i", "1 - 2i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^4 - 2z^3 + 9z^2 - 8z + 20 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "z^4 - 2z^3 + 9z^2 - 8z + 20 = (z^2 + 4)(z^2 - 2z + 5). z^2 + 4 = 0 gives z = ±2i. z^2 - 2z + 5 = 0 gives (z - 1)^2 = -4, so z = 1 ± 2i.",
+    "hint": "Divide the quartic by z^2 + 4 to find the other quadratic factor. Then set each quadratic factor equal to zero.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: the factorisation expands to the quartic, whose roots are exactly ±2i and 1 ± 2i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:42Z",
+          "notes": "model answered \"i*2, -i*2, 1 + 2i, 1 - 2i\"; expected \"2i, -2i, 1 + 2i, 1 - 2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:16Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0011",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b1-lp-quartic-with-known-factor",
+    "expected_seconds": 180,
+    "prompt": "1 + i is a root of z^4 - 2z^3 + 3z^2 - 2z + 2 = 0, which has real coefficients. Find all four roots.",
+    "answer": {
+      "solutions": ["1 + i", "1 - i", "i", "-i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^4 - 2z^3 + 3z^2 - 2z + 2 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "The coefficients are real, so 1 - i is also a root. (z - 1 - i)(z - 1 + i) = (z - 1)^2 + 1 = z^2 - 2z + 2. Dividing gives (z^2 - 2z + 2)(z^2 + 1), and z^2 + 1 = 0 gives z = ±i.",
+    "hint": "The coefficients are real, so the conjugate of 1 + i is also a root. Multiply the two matching factors to get a quadratic factor, then divide.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z^2 - 2z + 2)(z^2 + 1) expands to the quartic, whose roots are exactly 1 ± i and ±i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:44Z",
+          "notes": "model answered \"1 + i, 1 - i, i, -i\"; expected \"1 + i, 1 - i, i, -i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:17Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-b1-0012",
+    "topic": "alevel-fm-core-b1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-b1-lp-quartic-with-known-factor",
+    "expected_seconds": 180,
+    "prompt": "2i is a root of z^4 + 2z^3 + 6z^2 + 8z + 8 = 0, which has real coefficients. Find all four roots.",
+    "answer": {
+      "solutions": ["2i", "-2i", "-1 + i", "-1 - i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^4 + 2z^3 + 6z^2 + 8z + 8 = 0",
+      "variable": "z",
+      "domain": "complex"
+    },
+    "marks": 1,
+    "explanation": "The coefficients are real, so -2i is also a root, and (z - 2i)(z + 2i) = z^2 + 4. Dividing gives (z^2 + 4)(z^2 + 2z + 2). z^2 + 2z + 2 = 0 gives (z + 1)^2 = -1, so z = -1 ± i.",
+    "hint": "The coefficients are real, so the conjugate of the given root is also a root. Multiply the two matching factors to get a quadratic factor, then divide by it.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B1 (Complex numbers); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+        "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B1). Checked with SymPy: (z^2 + 4)(z^2 + 2z + 2) expands to the quartic, whose roots are exactly ±2i and -1 ± i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
+          "at": "2026-12-01T04:30:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:50:26Z",
+          "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:47Z",
+          "notes": "model answered \"2i, -2i, -1 + i, -1 - i\"; expected \"2i, -2i, -1 + i, -1 - i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:05:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]
