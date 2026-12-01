@@ -121,6 +121,37 @@ const isUuid = (id: string) => z.string().uuid().safeParse(id).success;
 /** F34: reports a family may make in a day that hide an item for every family. */
 export const DAILY_HIDING_REPORTS = 20;
 
+/**
+ * F34: claims one of the family's reports that hide for everyone today. One atomic upsert, so a
+ * burst of reports at once can't pass the cap (no transactions on the Neon HTTP driver).
+ */
+export async function claimHidingAllowance(db: Database, familyId: string, day: string) {
+  const claimed = await db
+    .insert(reportAllowances)
+    .values({ familyId, day, used: 1 })
+    .onConflictDoUpdate({
+      target: [reportAllowances.familyId, reportAllowances.day],
+      set: { used: sql`${reportAllowances.used} + 1` },
+      setWhere: sql`${reportAllowances.used} < ${DAILY_HIDING_REPORTS}`,
+    })
+    .returning({ used: reportAllowances.used });
+  return claimed.length > 0;
+}
+
+/** Gives back a claim whose report turned out to be a repeat (never below zero). */
+export async function refundHidingAllowance(db: Database, familyId: string, day: string) {
+  await db
+    .update(reportAllowances)
+    .set({ used: sql`${reportAllowances.used} - 1` })
+    .where(
+      and(
+        eq(reportAllowances.familyId, familyId),
+        eq(reportAllowances.day, day),
+        sql`${reportAllowances.used} > 0`,
+      ),
+    );
+}
+
 /** POST /items/:itemId/reports for a student (under /v1/student) or a parent (under /v1). */
 export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clock: Clock) {
   const app = new Hono<AppEnv>();
@@ -153,16 +184,7 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
     // family (the tier filter's pickableFor leaves out items the family has reported). The
     // allowance is claimed with one atomic upsert, so a burst of reports can't pass the cap.
     const day = clock.now().toISOString().slice(0, 10);
-    const claimed = await db
-      .insert(reportAllowances)
-      .values({ familyId, day, used: 1 })
-      .onConflictDoUpdate({
-        target: [reportAllowances.familyId, reportAllowances.day],
-        set: { used: sql`${reportAllowances.used} + 1` },
-        setWhere: sql`${reportAllowances.used} < ${DAILY_HIDING_REPORTS}`,
-      })
-      .returning({ used: reportAllowances.used });
-    const hides = claimed.length > 0;
+    const hides = await claimHidingAllowance(db, familyId, day);
     // Hide first: even if recording the report fails, no student sees the item meanwhile.
     if (hides) await quarantine(db, itemId, itemVersion, 'report');
     const [report] = await db
@@ -179,7 +201,9 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
       .onConflictDoNothing()
       .returning({ id: itemReports.id });
     if (!report) {
-      // Two taps at once: the other one recorded it.
+      // Two taps at once: the other one recorded it, so this one gives its slot back (a repeat
+      // adds nothing, Codex on #598).
+      if (hides) await refundHidingAllowance(db, familyId, day);
       const [other] = await db.select({ id: itemReports.id }).from(itemReports).where(sameReport);
       return c.json({ reportId: other!.id, quarantined: await isQuarantined(db, itemId) }, 200);
     }

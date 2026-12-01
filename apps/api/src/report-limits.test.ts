@@ -1,8 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { itemReports, items, reviewerRoles } from '@revisionden/db';
+import { itemReports, items, reportAllowances, reviewerRoles, students } from '@revisionden/db';
 import { syncContent, type ContentItem } from './learning/content-sync';
-import { quarantinedItemIds } from './routes/quarantine';
+import {
+  claimHidingAllowance,
+  quarantinedItemIds,
+  refundHidingAllowance,
+} from './routes/quarantine';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 import { TEST_SUBJECT, testItems, testTopicTree } from './test/learning-fixtures';
 
@@ -178,5 +182,28 @@ describe('the daily cap holds under load and only counts reports that hid for ev
     );
     expect(decided.status).toBe(200);
     expect((await quarantinedItemIds(t.db)).has('shared-item')).toBe(false);
+  });
+});
+
+describe('a duplicate that loses a race gives its allowance back (F34, Codex on #598)', () => {
+  it('a refunded claim leaves the family with the same number of reports that hide for everyone', async () => {
+    const kid = await t.familyStudent('refund_kid', [TEST_SUBJECT]);
+    const [{ familyId }] = (await t.db
+      .select({ familyId: students.familyId })
+      .from(students)
+      .where(eq(students.id, kid.studentId))) as [{ familyId: string }];
+    const day = t.clock.now().toISOString().slice(0, 10);
+    const used = async () =>
+      (await t.db.select().from(reportAllowances).where(eq(reportAllowances.familyId, familyId)))[0]
+        ?.used ?? 0;
+    expect(await claimHidingAllowance(t.db, familyId, day)).toBe(true);
+    expect(await claimHidingAllowance(t.db, familyId, day)).toBe(true);
+    expect(await used()).toBe(2);
+    await refundHidingAllowance(t.db, familyId, day);
+    expect(await used()).toBe(1);
+    // Never below zero.
+    await refundHidingAllowance(t.db, familyId, day);
+    await refundHidingAllowance(t.db, familyId, day);
+    expect(await used()).toBe(0);
   });
 });
