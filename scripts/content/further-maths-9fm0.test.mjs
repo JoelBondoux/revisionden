@@ -100,7 +100,7 @@ const leafIds = new Set(treeLeaves.map(({ node }) => node.id));
 const strandOf = (id) => id.replace(/^alevel-fm-core-([a-i])\d+$/, '$1').toUpperCase();
 
 test('every Further Maths item links to a 9FM0 leaf, stays draft and has a hint and an explanation', () => {
-  assert.ok(items.length >= 130, `only ${items.length} items`);
+  assert.ok(items.length >= 215, `only ${items.length} items`);
   for (const { data } of items) {
     assert.ok(leafIds.has(data.topic), `${data.id} -> ${data.topic}`);
     assert.equal(data.verification.status, 'draft', data.id);
@@ -129,32 +129,48 @@ test('every Further Maths learning point has at least 3 items', () => {
   for (const [point, n] of counts) assert.ok(n >= 3, `${point} has only ${n} items`);
 });
 
-test('every complex numbers topic (B1 to B11) has items', () => {
+test('every complex numbers (B) and matrices (C) topic has items', () => {
   const covered = new Set(items.map(({ data }) => data.topic));
   for (const { node } of treeLeaves) {
-    if (strandOf(node.id) === 'B') assert.ok(covered.has(node.id), `${node.id} has no items`);
+    if (['B', 'C'].includes(strandOf(node.id)))
+      assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
 });
 
-test('complex-number answers are engine-checked, and typed complex answers go through complex mode', () => {
+test('answers are engine-checked, and typed complex or matrix answers go through their own mode', () => {
   const engineChecked = items.filter(({ data }) => ['numeric', 'worked_maths'].includes(data.type));
-  assert.ok(engineChecked.length >= 100, `only ${engineChecked.length} engine-checked items`);
+  assert.ok(engineChecked.length >= 138, `only ${engineChecked.length} engine-checked items`);
+  const mode = { B: 'complex', C: 'matrix' };
   for (const { data } of items) {
     // A typed answer such as "7 - 2i" is never left to the text matcher.
     assert.notEqual(data.type, 'short_answer', data.id);
-    // A complex answer or root set is worked maths in complex mode; a real value stays numeric.
-    if (data.type === 'worked_maths') assert.equal(data.verify.domain, 'complex', data.id);
+    // A complex answer or root set, or a matrix, is worked maths in its own mode; a real value
+    // stays numeric.
+    if (data.type === 'worked_maths')
+      assert.equal(data.verify.domain, mode[strandOf(data.topic)], data.id);
     if (data.type !== 'multiple_choice') {
       assert.ok(data.checked_by.includes('maths-engine'), data.id);
+      assert.ok(
+        data.verification.checks.some((c) => c.name === 'maths-engine' && c.result === 'pass'),
+        `${data.id} has no maths-engine record`,
+      );
     }
   }
 });
 
-test('the complex-number items the engine cannot check are multiple choice and listed for review', () => {
+test('the items the engine cannot check are multiple choice and listed for review', () => {
   const unchecked = items
     .filter(({ data }) => data.type === 'multiple_choice')
-    .map(({ data }) => data.id.replace('alevel-fm-', '').toUpperCase());
-  assert.ok(unchecked.length <= 32, `${unchecked.length} items are not engine-checked`);
+    .map(({ data }) => ({
+      strand: strandOf(data.topic),
+      id: data.id.replace('alevel-fm-', '').toUpperCase(),
+    }));
+  const cap = { B: 32, C: 47 };
+  for (const [strand, most] of Object.entries(cap)) {
+    const n = unchecked.filter((u) => u.strand === strand).length;
+    assert.ok(n <= most, `${n} strand ${strand} items are not engine-checked`);
+  }
+  assert.ok(unchecked.every((u) => u.strand in cap));
   const record = readFileSync(
     join(
       dirname(fileURLToPath(import.meta.url)),
@@ -162,7 +178,7 @@ test('the complex-number items the engine cannot check are multiple choice and l
     ),
     'utf8',
   );
-  for (const id of unchecked)
+  for (const { id } of unchecked)
     assert.ok(record.includes(id), `${id} is not listed in the sourcing record`);
 });
 

@@ -397,8 +397,9 @@ stays an ordinary letter). Methods:
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
 -π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
-value, equation lines by their complex roots). The blind-answer step does not compare complex
-answers yet.
+value, equation lines by their complex roots). The blind-answer step compares a complex or
+matrix answer with the maths engine, as one line of working in that mode, and fails closed when
+the answer cannot be read or the engine cannot be reached.
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.

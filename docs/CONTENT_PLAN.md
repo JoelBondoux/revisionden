@@ -227,6 +227,13 @@ exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in com
 (`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
 diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
 
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+38 are engine-checked: 11 worked-maths items with a matrix answer and 27 numeric items
+(`verify.domain: "matrix"` where the number comes from a matrix). 47 multiple-choice items cannot
+be engine-checked (recalled matrices, descriptions, invariant lines, planes) and are listed in the
+sourcing record for individual review.
+
 ## Citation conventions (settled while sourcing the pilot)
 
 - **`url`** points at the document itself (the PDF), not the qualification page, so the

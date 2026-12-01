@@ -212,10 +212,94 @@ problems". Six B11 items (learning point `properties-of-roots-of-unity`) are alg
 unity (their sum, powers of ω): they stay under B11 as the supporting learning point. B11 also has
 five geometric items (learning point `geometric-problems`); the ruling asks for at least three.
 
+## Items, strand C (matrices)
+
+`content/items/alevel-further-maths/matrices/c1.json` to `c8.json`: 85 draft items, 21 learning
+points, at least 3 items per learning point, every item with a hint and an explanation. 38 are
+checked by the maths engine; 47 multiple-choice items are not, and are listed below.
+
+| Topic | Items | Learning points | Worked maths (engine) | Numeric (engine) | Multiple choice (not engine-checked) |
+| ----- | ----- | --------------- | --------------------- | ---------------- | ------------------------------------ |
+| C1    | 13    | 3               | 6                     | 3                | 4                                    |
+| C2    | 7     | 2               | 0                     | 1                | 6                                    |
+| C3    | 18    | 4               | 1                     | 4                | 13                                   |
+| C4    | 8     | 2               | 0                     | 1                | 7                                    |
+| C5    | 12    | 3               | 0                     | 10               | 2                                    |
+| C6    | 15    | 4               | 4                     | 5                | 6                                    |
+| C7    | 6     | 2               | 0                     | 3                | 3                                    |
+| C8    | 6     | 1               | 0                     | 0                | 6                                    |
+| Total | 85    | 21              | 11                    | 27               | 47                                   |
+
+**Citations.** As for strand B, each item's first citation is its topic leaf's DfE statement with
+`supports: ["question"]`. A second citation is added where the DfE appendices state the fact in
+words: Appendix A notation 8.2 ("zero matrix") and 8.3 ("identity matrix") for C2, 8.7 (the image
+of a column vector) and the Appendix B statement that AB is the transformation B followed by A for
+C3, and 8.4 ("the inverse of the matrix M") for C6. Quote check, 2026-12-01: 111 of 111 citations
+exact, 0 near matches.
+
+**How the answers were checked.**
+
+- Every item was written with an exact SymPy check of its answer, and each wrong option of a
+  multiple-choice item was checked to be wrong.
+- **Engine-checked: 38 of 85.** 11 worked-maths items whose answer is a matrix (a sum, a multiple,
+  a product, an inverse), typed by rows as `[[1, 2], [3, 4]]` and compared entry by entry with
+  `verify.domain: "matrix"`. 27 numeric items: 20 use matrix mode to work the number out from the
+  matrices in the question (a determinant with `det(...)`, one entry of a product or an inverse
+  with `entry(...)`), and 7 are ordinary arithmetic (for example the k that makes a determinant
+  zero). The same rule as strand B: a single number stays numeric; a matrix answer is worked maths.
+- **Not engine-checked: 47 multiple-choice items**, for individual review. The engine works
+  matrices out; it cannot check these, for a stated reason:
+  - which sums or products exist, and the size of a product (C1-0004, C1-0011, C1-0012), and a
+    statement comparing AB with BA (C1-0013);
+  - a recalled standard matrix or a description of a transformation, where the engine could
+    compare a typed matrix but has nothing to work it out from (C2-0001, C2-0004, C3-0001,
+    C3-0002, C3-0003, C3-0004, C3-0005, C3-0006, C3-0009, C3-0015, C3-0016, C3-0017, C3-0018);
+  - a rule stated for "any matrix A" or in letters (C2-0002, C2-0005, C2-0006, C2-0007, C3-0011,
+    C3-0013, C6-0009, C6-0010, C6-0011), and what a determinant or a singular matrix tells you
+    (C5-0010, C5-0012, C6-0001, C6-0004, C6-0015);
+  - invariant points and invariant lines, whose answers are lines or sets of points (C4-0001,
+    C4-0002, C4-0003, C4-0005, C4-0006, C4-0007, C4-0008);
+  - writing equations as Mv = b, where the answer is a choice of layout (C7-0001, C7-0002,
+    C7-0003), and how three planes meet (C8-0001, C8-0002, C8-0003, C8-0004, C8-0005, C8-0006).
+    Each rests on the SymPy check made at writing time; the grounded-writing note says so.
+- For the lead to decide: nine of the "which matrix represents ..." items (C2-0001, C2-0004,
+  C3-0002, C3-0004, C3-0006, C3-0009, C3-0015, C3-0016, C3-0018) could become typed matrix answers
+  once the app has a matrix entry box. The engine would then mark what a student types, but its
+  check of the key would only compare the key with itself, so they are left as multiple choice
+  rather than counted as engine-checked.
+
+**Model checks** (OpenAI `gpt-5.4-2026-03-05`; Gemini capped).
+
+- Blind answer: 78 of 85 agree. Matrix answers were compared by the maths engine in matrix mode
+  (fail closed). The 7 on record as failed are C1-0013, C3-0014, C4-0002, C5-0004, C7-0005,
+  C7-0006 and C8-0005. Each keyed answer was recomputed independently (four are engine-checked
+  numbers; for the three multiple-choice items the products, the invariant line y = -x and the
+  contradiction x - z = 0 against x - z = 1 were worked again by hand): the model was wrong each
+  time. None was re-run to get a pass.
+- One exception, recorded so it is not mistaken for a re-roll: on the first run five matrix
+  answers (C3-0012, C6-0005, C6-0006, C6-0008, C6-0013) were marked as mismatches although the
+  model's matrix was identical to the key. The cause was this workstream switching the working
+  copy to a branch without matrix mode while the run was in progress, so the engine could not read
+  matrices and failed closed, as designed. Those five were run once more with the engine in place
+  and all agree. Lesson recorded: never switch branches while a model check is running.
+- Adversarial review: **not run** yet; it waits for the reviewer change to reach `dev`, then runs
+  once on all 85.
+- Fact check (step 4b): **not run** (capped). One item lists `facts` and has
+  `needs_human_approval`: C6-0004, the meaning of "singular".
+
+**Standard facts the cited DfE quotes name but do not state**: how matrices are added and
+multiplied and when they conform; the standard matrices for reflections, rotations, enlargements
+and stretches; the 2 × 2 determinant ad - bc and its meaning as an area scale factor (negative:
+orientation reversed); the 2 × 2 inverse; (AB)^-1 = B^-1 A^-1; the three ways three planes can
+fail to meet at one point.
+
 ## Still open
 
 - Pearson location citations (section numbers): see "The Pearson rule" above.
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.
-- Live marking of complex and matrix answers in the app (marking lane); matrices items wait on it.
+- Live marking of complex and matrix answers in the app (marking lane); the app also has no
+  matrix display or entry box yet. Complex and matrix items stay draft until then.
 - Complex numbers: 12 blind-answer disagreements and 32 items the engine cannot check, for
   individual review; adversarial review to run again on 68 changed items; fact check not run.
+- Matrices: 7 blind-answer disagreements and 47 items the engine cannot check, for individual
+  review; adversarial review and fact check not run.
