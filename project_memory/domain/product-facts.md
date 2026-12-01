@@ -480,6 +480,18 @@ Tags: #product #rules #limits #defaults
   by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
+  `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
+  half the DfE prescribes, examined as Core Pure): 9 strands, 54 leaves, one per DfE content
+  statement A1 to I9 (proof, complex numbers, matrices, further algebra and functions, further
+  calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
+  Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
+  pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
+  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
+  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  hyperbolic functions. Draft. Sourcing record:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
