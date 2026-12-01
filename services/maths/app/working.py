@@ -272,7 +272,10 @@ def _sum_brackets(text: str):
             for j, c in enumerate(inside):
                 depth += c == "("
                 depth -= c == ")"
-                if depth == 0 and c in "+-" and j > 0:
+                # Only a + or - after an operand adds or subtracts: after ^, *, / or ( it is a
+                # sign (x^-1, x*-1), so the bracket is not a sum (Codex on #595).
+                after_operand = j > 0 and (inside[j - 1].isalnum() or inside[j - 1] in ").!")
+                if depth == 0 and c in "+-" and after_operand:
                     is_sum = True
             if is_sum:
                 yield text[:start], text[i + 1 :]

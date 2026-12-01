@@ -376,3 +376,11 @@ def test_a_non_number_in_the_line_or_the_expected_answer_is_never_marked_right()
         assert _final(line, "2x - 1", "expanded") is False, line
     assert _final("3x(2x - 5)", "1/0", "factorised") is False
     assert _final("2x - 1", "0/0", "expanded") is False
+
+
+def test_a_minus_sign_that_is_not_a_subtraction_does_not_make_a_bracket_a_sum():
+    # Codex on #595: only a binary + or - inside the bracket makes it a sum to expand.
+    assert _final("2(x^-1) + 3", "2/x + 3", "expanded") is True
+    assert _final("2(x*-1) + 3", "3 - 2x", "expanded") is True
+    assert _final("2(x - 1) + 1", "2x - 1", "expanded") is False
+    assert _final("2(-x + 1) + 1", "3 - 2x", "expanded") is False
