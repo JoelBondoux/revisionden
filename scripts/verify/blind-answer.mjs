@@ -308,7 +308,14 @@ function expectation(item) {
           // The card names a unit: any other word after the number is a different unit.
           if (back.unit && got.tail && !got.unit) return false;
           const value = plainValue(got.value);
-          return number !== null && value !== null && closeEnough(value, number);
+          if (number === null || value === null) return false;
+          // A percentage on a card with no unit is a fraction of 100: "10%" is 0.1, so "0.1%"
+          // is not 0.1 (Codex on #433).
+          if (got.unit === '%' && !back.unit) {
+            const n = toNumber(value);
+            return n !== null && closeEnough(String(n / 100), number);
+          }
+          return closeEnough(value, number);
         },
       };
     }

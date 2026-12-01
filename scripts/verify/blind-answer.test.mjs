@@ -556,6 +556,17 @@ test('when the card names a unit, an unknown unit word fails (Codex on #433)', a
   assert.equal(await run('20', '20 people'), 'pass');
 });
 
+test('a percentage answer means its value divided by 100 on a card with no unit (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('0.1', '0.1%'), 'fail');
+  assert.equal(await run('0.1', '0.1 percent'), 'fail');
+  assert.equal(await run('0.1', '10%'), 'pass');
+  assert.equal(await run('0.1', '0.1'), 'pass');
+  assert.equal(await run('35%', '35%'), 'pass');
+  assert.equal(await run('35%', '35'), 'pass');
+});
+
 test('radians are not degrees (Copilot on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
