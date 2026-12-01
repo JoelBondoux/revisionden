@@ -129,3 +129,22 @@ def test_values_inside_the_domain_still_work():
 
 def test_a_point_that_is_not_a_plain_number_is_an_error():
     assert "not defined" in error("derivative", function="x^2", at="a", answer="2a")
+
+
+# --- the same two rules for differential equations ---------------------------------------------
+
+def test_a_differential_equation_reads_decimals_exactly():
+    assert ok("differential_equation", rhs="0.1", through=["0", "0.2"], answer="0.1x + 0.2")
+    assert ok("differential_equation", rhs="0.3x^2", through=["1", "0.1"], answer="0.1x^3")
+
+
+def test_a_solution_must_be_defined_at_the_point_it_passes_through():
+    # y = sqrt(x) reaches (0, 0), but neither 1/(2y) nor the curve's gradient is defined there.
+    assert "not defined" in error("differential_equation", rhs="1/(2y)", through=["0", "0"],
+                                  answer="sqrt(x)")
+    assert "not defined" in error("differential_equation", rhs="1/x", through=["0", "0"],
+                                  answer="ln(x)")
+    assert "real" in error("differential_equation", rhs="1/(2y)", through=["-4", "sqrt(-4)"],
+                           answer="sqrt(x)")
+    assert ok("differential_equation", rhs="1/(2y)", through=["4", "2"], answer="sqrt(x)")
+    assert ok("differential_equation", rhs="1/x", through=["1", "0"], answer="ln(x)")

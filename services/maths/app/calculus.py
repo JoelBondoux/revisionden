@@ -311,7 +311,14 @@ def differential_equation(check: dict) -> str | None:
         return f"{check['answer']} does not satisfy {equation}"
     if "through" in check:
         x0, y0 = (read(v) for v in check["through"])
-        if same(answer.subs(x, x0), y0):
+        if not (x0.is_real and y0.is_real):
+            raise ValueError("through must be a point with two real coordinates")
+        # The solution, its gradient and the equation must all be defined at the point.
+        height = value_at(answer, x, x0, "the answer")
+        value_at(diff(answer, x), x, x0, "the answer's gradient")
+        if rhs.subs({x: x0, y: y0}).has(zoo, nan, oo, -oo):
+            raise ValueError(f"{equation} is not defined at {tuple(check['through'])}")
+        if same(height, y0):
             return None
         return f"{check['answer']} does not pass through {tuple(check['through'])}"
     arbitrary = answer.free_symbols - rhs.free_symbols - {x}
