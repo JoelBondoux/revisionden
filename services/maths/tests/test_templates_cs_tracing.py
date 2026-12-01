@@ -223,3 +223,60 @@ def test_a_pass_count_also_accepts_the_word_passes():
     for item in generate(_template("bubble-sort-pass-count"), 7, NOW):
         n = item["answer"]["accepted"][0]
         assert f"{n} passes" in item["answer"]["accepted"], item["id"]
+
+
+# Lead, 2026-12-01: the path the explanation names is proved by the recheck (a path along the
+# graph's edges, of the stated length, which is the shortest, and the only one of that length), and
+# the engine record says exactly that.
+DISTANCE = next(t for t in TEMPLATES if t.id.endswith("shortest-distance"))
+
+
+def _checked(seed, change):
+    from app.templates.core import cross_check, draw_params
+    return cross_check(DISTANCE, draw_params(DISTANCE, seed),
+                       change(make_item(DISTANCE, seed, NOW)))
+
+
+def test_the_shortest_distance_record_says_the_named_path_is_checked():
+    for item in generate(DISTANCE, 7, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith(
+            "The recheck established that the answer is the shortest distance from A, and that the "
+            "path the explanation names runs along the graph's edges from A to the end node, has "
+            "that length, and is the only path with that length.")
+
+
+def _named(item):
+    return re.search(r"The shortest path is ([A-F](?:-[A-F])+), of length (\d+)\.",
+                     item["explanation"])
+
+
+def test_a_wrong_named_path_is_caught():
+    def other_path(item):
+        item = dict(item)
+        m = _named(item)
+        nodes = m.group(1).split("-")
+        # swap in a different route: drop a middle node if there is one, else add a detour
+        wrong = nodes[:1] + nodes[2:] if len(nodes) > 2 else nodes[:1] + ["B"] + nodes[1:]
+        item["explanation"] = item["explanation"].replace(m.group(1), "-".join(wrong))
+        return item
+    for seed in range(1, 8):
+        assert _checked(seed, other_path), seed
+
+
+def test_a_wrong_stated_length_is_caught():
+    def longer(item):
+        item = dict(item)
+        m = _named(item)
+        item["explanation"] = item["explanation"].replace(
+            f"of length {m.group(2)}", f"of length {int(m.group(2)) + 1}")
+        return item
+    for seed in range(1, 8):
+        assert _checked(seed, longer), seed
+
+
+def test_the_path_count_finds_a_tie():
+    from app.templates.alevel_cs_tracing import _paths_of_length
+    square = [("A", "B", 1), ("B", "D", 1), ("A", "C", 1), ("C", "D", 1)]
+    assert _paths_of_length(square, "A", "D", 2) == [["A", "B", "D"], ["A", "C", "D"]]
+    assert _paths_of_length(square[:2], "A", "D", 2) == [["A", "B", "D"]]

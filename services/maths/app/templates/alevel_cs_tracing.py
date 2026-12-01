@@ -253,6 +253,29 @@ def _write_distance(p):
     }
 
 
+def _paths_of_length(edges, start: str, end: str, length: int) -> list[list[str]]:
+    """Every simple path from ``start`` to ``end`` whose weights add up to ``length``, by
+    trying every route (not app.cs.tracers)."""
+    graph = {}
+    for a, b, w in edges:
+        graph.setdefault(a, []).append((b, w))
+        graph.setdefault(b, []).append((a, w))
+    found = []
+
+    def walk(path, total):
+        if total > length:
+            return
+        if path[-1] == end:
+            if total == length:
+                found.append(list(path))
+            return
+        for nxt, w in sorted(graph.get(path[-1], [])):
+            if nxt not in path:
+                walk(path + [nxt], total + w)
+    walk([start], 0)
+    return found
+
+
 def _check_distance(p, item):
     m = _match(r"A graph has nodes A to F\. Its edges can be used in either direction, with these "
                r"weights: (.+)\. What is the length of the shortest path from (A) to ([A-F])\?",
@@ -266,7 +289,24 @@ def _check_distance(p, item):
             for x, y in ((a, b), (b, a)):
                 if x in dist and dist[x] + w < dist.get(y, float("inf")):
                     dist[y] = dist[x] + w
-    return _same(item, str(dist[m.group(3)]))
+    end = m.group(3)
+    errors = _same(item, str(dist[end]))
+    # The path the explanation names (lead, 2026-12-01): along the graph's edges from A to the end
+    # node, of the stated length, which is the shortest, and the only path of that length.
+    named = re.search(r"The shortest path is ([A-F](?:-[A-F])+), of length (\d+)\.",
+                      item.get("explanation", ""))
+    if not named:
+        return errors + ["the explanation does not name the path and its length"]
+    nodes, stated = named.group(1).split("-"), int(named.group(2))
+    weight = {frozenset((a, b)): w for a, b, w in edges}
+    steps = list(zip(nodes, nodes[1:]))
+    if nodes[0] != "A" or nodes[-1] != end or any(frozenset(s) not in weight for s in steps):
+        return errors + [f"{named.group(1)} is not a path from A to {end} along the edges"]
+    if sum(weight[frozenset(s)] for s in steps) != stated or stated != dist[end]:
+        return errors + [f"{named.group(1)} does not have the shortest length {dist[end]}"]
+    if _paths_of_length(edges, "A", end, stated) != [nodes]:
+        return errors + [f"{named.group(1)} is not the only path of length {stated}"]
+    return errors
 
 
 def _unique_shortest(p) -> bool:
@@ -512,18 +552,26 @@ ENGINE_NOTE = ("Template cross-check: the CS engine (services/maths/app/cs/trace
                "two agreed.")
 
 
+# Lead ruling 2026-12-01: a record that says exactly what the recheck established, where it
+# checks more than the answer (tied to the check by tests).
+DISTANCE_NOTE = (ENGINE_NOTE + " The recheck established that the answer is the shortest distance "
+                 "from A, and that the path the explanation names runs along the graph's edges "
+                 "from A to the end node, has that length, and is the only path with that length.")
+NOTES = {"shortest-distance": (DISTANCE_NOTE, 2)}
+
+
 def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=120, facts=()):
     topic = f"alevel-cs-ocr-2-3-1-{letter}"
 
     def written(p):
         return {**write(p), "facts": [dict(f) for f in facts]}
     return Template(
-        id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
+        id=f"{topic}-{slug}", version=NOTES.get(slug, (None, 1))[1], topic=topic, learning_point=f"{topic}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref=f"OCR H446 specification 2.3.1({letter})",
         citations=(sources.ocr_location(topic), dict(sources.FOLLOWING_ALGORITHMS)),
         params=tuple(params), rules=tuple(rules), write=written, recheck=recheck,
-        engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
+        engine_tool="revisionden-cs-engine", engine_note=NOTES.get(slug, (ENGINE_NOTE,))[0])
 
 
 def _pass_exists(p) -> bool:
