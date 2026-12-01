@@ -54,6 +54,7 @@ CI fails below the gate. Raising a gate is welcome; lowering one needs a reason 
   on pull requests into `dev` fails without one (label `no-changelog`, or a test- or CI-only
   change, is exempt). `scripts/changelog.test.mjs` covers the fold and the check (G13).
 - Web tests: every `findBy…` and `waitFor` waits up to 5 seconds for a screen's data and each test has 15 seconds (`apps/web/src/test-setup.ts`), so a slow CI runner does not time a test out while it is still loading. No per-file `LOAD` timeout is needed.
+- Web tests: before counting or checking what a screen shows, wait (`findBy…`) for the last part to load, not only its heading. A count taken while later data is still on its way passes on a fast machine and fails on a slow one (the parent home tile count did, until it waited for the child's tiles).
 
 ## 5. Running tests
 
