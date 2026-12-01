@@ -190,3 +190,19 @@ test('the retry helper reruns a failing command until it passes, and gives up af
   );
   assert.equal(readFileSync(counter, 'utf8').trim(), '2');
 });
+
+test('before every Playwright system install, apt fetches from the runner Azure mirror and retries each file (G15)', () => {
+  // On a bad day security.ubuntu.com refuses one runner for minutes (shard 1/4 on #603: three
+  // whole-install retries all failed on the same font packages), so retrying the install is not
+  // enough. The runner's own mirror, azure.archive.ubuntu.com, carries the same pockets.
+  for (const { name, text } of allWorkflows()) {
+    const steps = text.split(/\n(?= {6}- )/);
+    steps.forEach((s, i) => {
+      if (!s.includes('playwright install --with-deps')) return;
+      const before = steps.slice(Math.max(0, i - 3), i).join('\n');
+      assert.match(before, /- name: Fetch Ubuntu packages from the runner mirror/, name);
+      assert.match(before, /security\\?\.ubuntu\\?\.com.*azure\.archive\.ubuntu\.com/, name);
+      assert.match(before, /Acquire::Retries "5"/, name);
+    });
+  }
+});
