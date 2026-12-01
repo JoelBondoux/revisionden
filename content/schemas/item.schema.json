@@ -38,6 +38,10 @@
       "minimum": 1,
       "maximum": 5
     },
+    "tier": {
+      "enum": ["higher"],
+      "description": "Narrows this item to Higher tier when its learning point is for both tiers (a split learning point). An item can never be less restrictive than its learning point."
+    },
     "learning_point": {
       "$ref": "#/$defs/id",
       "description": "Optional finer skill within the topic, e.g. gcse-maths-h-n7-lp-fractional-indices. After a wrong answer the app offers another item with the same learning point (at least 3 per learning point); without one it falls back to the topic."

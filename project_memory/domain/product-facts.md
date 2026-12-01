@@ -499,6 +499,40 @@ Tags: #product #rules #limits #defaults
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446**, confirmed by the owner on
   2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
+- GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
+  Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
+  Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
+  Higher because their only plain-type words are formula symbols). An item may narrow itself with
+  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
+  it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
+  scope fails until it has a row;
+  it can never widen its learning point. Everything else is for both tiers. Source of the split:
+  the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
+  on the content identified by the standard and the underlined type" and "Only the more highly
+  attaining students will be assessed on the content identified by bold type". The validator
+  checks every item's learning point is declared on its topic, and that an item on a topic that
+  declares learning points has one. How a pupil picks a tier in the app
+  is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
+  items, #539).
+- Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
+  quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
+  OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
+  prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
+  at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
+  or two units converted. The 1 / 2 line is
+  counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
+  formula or one unit conversion. A tag that follows the rule stands even when another rater
+  disagrees. A "recalled formula" is only one on the guide's closed list (compound
+  measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
+  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  the guide.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
+  confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
   leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
@@ -606,6 +640,10 @@ Tags: #product #rules #limits #defaults
   in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
   a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
   is refused. Lines of working compare root sets the same way.
+- sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
+  and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
+  `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
+  reciprocal written out and are undefined where it is. `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -823,7 +861,8 @@ Tags: #product #rules #limits #defaults
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
   deletes them before dating the section; deploys fold them into the build's copy so the About
   page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
-  without one, unless it is labelled `no-changelog` or only touches tests or CI.
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
