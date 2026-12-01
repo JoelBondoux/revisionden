@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-r9-0101",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-r9-lp-multiplier",
     "expected_seconds": 25,
     "prompt": "Write down the decimal multiplier for an increase of 8%.",
