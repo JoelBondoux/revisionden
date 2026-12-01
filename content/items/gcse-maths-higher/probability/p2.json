@@ -746,11 +746,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:25Z",
+          "at": "2026-12-01T07:45:14Z",
           "notes": "model answered \"20\"; expected \"20 heads\""
         },
         {
@@ -758,16 +766,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:21:28Z",
-          "notes": "unsupported_claim (hint): The hint states 'Half of the flips.' This introduces the factual claim that for a fair coin, the expected number of heads is half the number of flips, but the quoted source only generally supports calculating expected outcomes from fairness and equally likely events; it does not explicitly state this claim. Under the instruction, new factual claims in the hint need quoted support.; unsupported_claim (explanation): The explanation '1/2 × 40 = 20.' relies on the factual claim that the expected number of heads is found by taking 1/2 of 40. While the arithmetic is correct, the quoted source only generally supports calculating expected outcomes and does not explicitly support this specific claim, so the factual basis is not backed by the provided source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:48Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:17Z",
+          "notes": "unsupported_claim (hint): The hint 'Half of the flips.' makes the factual claim that the expected number of heads is half of 40, which depends on heads having probability 1/2 for a fair coin. That claim is not backed by the quoted sources or the declared fact.; unsupported_claim (explanation): The explanation '1/2 × 40 = 20.' uses the unsupported factual claim that the probability of heads for a fair coin is 1/2. The arithmetic is correct, but the probability claim itself is not supported by the quoted sources or the declared fact."
         }
       ]
     }
@@ -1029,11 +1029,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:38Z",
+          "at": "2026-12-01T07:45:18Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -1041,16 +1049,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:12:42Z",
-          "notes": "unsupported_claim (answer): The marked answer says the coin is 'probably biased towards heads'. The cited sources support using fairness and expected outcomes, and that empirical results tend towards theoretical distributions as sample size increases, but they do not support making an inferential claim that this specific coin is probably biased from one observed sample.; unsupported_claim (explanation): The statement '160 is far more than that in a large number of flips, so the coin is probably biased' goes beyond the quoted specification. The sources support comparing empirical results with theoretical expectations, but do not support the conclusion that the coin is probably biased from this data.; ambiguity (question): The phrase 'Which statement is best?' is subjective here. From the quoted sources students can justify that 160 heads is very different from the expected 100 for a fair coin, but the stronger claim 'probably biased' is not explicitly licensed by the sources, so students may be unsure whether to choose the strongest real-world inference or the statement most closely tied to the specification."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:49Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:21Z",
+          "notes": "unsupported_claim (answer): The marked answer says the coin is 'probably biased towards heads'. The quoted sources support comparing empirical results with expected outcomes for a fair coin and that large samples tend towards theoretical distributions, but they do not support making an inferential claim that this particular coin is probably biased from these data alone.; unsupported_claim (explanation): The statement '160 is far more than that in a large number of flips, so the coin is probably biased' goes beyond the quoted sources. The sources support expected outcomes for a fair coin and tendency towards theoretical distributions as sample size increases, but do not explicitly support concluding probable bias from one observed result.; confidence medium"
         }
       ]
     }
