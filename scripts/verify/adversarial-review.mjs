@@ -1,6 +1,6 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
-// Any problem, or an unsure reviewer, fails the step.
+// Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
 import { stamp } from './record.mjs';
 
 export const PROBLEM_KINDS = [
@@ -12,6 +12,10 @@ export const PROBLEM_KINDS = [
   'unsupported_claim',
   'wording',
 ];
+
+// Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from these structured fields, not
+// the reviewer's free text. A claim the reviewer itself says is backed is not unsupported.
+export const BACKING = ['nothing', 'declared_fact', 'definition', 'engine_record', 'quoted_source'];
 
 export const REVIEW_SCHEMA = {
   type: 'object',
@@ -27,8 +31,14 @@ export const REVIEW_SCHEMA = {
             description: 'question, answer, option N, explanation, hint ...',
           },
           description: { type: 'string' },
+          backed_by: {
+            type: 'string',
+            enum: BACKING,
+            description:
+              'What in this item backs the claim the problem is about: a declared fact, a declared definition, the engine record, a quoted source, or nothing.',
+          },
         },
-        required: ['kind', 'part', 'description'],
+        required: ['kind', 'part', 'description', 'backed_by'],
         additionalProperties: false,
       },
     },
@@ -55,7 +65,8 @@ const SYSTEM = [
   '- unsupported_claim: a claim that the quoted sources do not back up;',
   '- wording: unclear, misleading or unsuitable wording for the age group.',
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report unsupported_claim only when backed_by is "nothing". A backed claim that is false or misapplied is a factual_error.',
+  'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
 
 const PARTS = [
@@ -241,9 +252,17 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
-  const { problems, confidence, facts_relied_on: reliedOn = [] } = output;
-  const sure = confidence === 'high';
-  const result = problems.length === 0 && sure ? 'pass' : 'fail';
+  const { problems: listed, confidence, facts_relied_on: reliedOn = [] } = output;
+  // An unsupported_claim the reviewer itself maps to a backing is not counted; every other
+  // problem is. A missing backed_by counts as "nothing" (older outputs, other providers).
+  const backed = (p) => p.kind === 'unsupported_claim' && (p.backed_by ?? 'nothing') !== 'nothing';
+  const problems = listed.filter((p) => !backed(p));
+  const notCounted = listed
+    .filter(backed)
+    .map((p) => `not counted: ${p.kind} (${p.part}) backed by ${p.backed_by}: ${p.description}`);
+  // A review with no counted problems passes whatever its stated confidence (lead ruling
+  // 2026-12-01); the confidence is recorded for the person who approves the item.
+  const result = problems.length === 0 ? 'pass' : 'fail';
   const found = problems.length
     ? problems.map((p) => `${p.kind} (${p.part}): ${p.description}`).join('; ')
     : 'no problems found';
@@ -257,9 +276,12 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
       tool: `${provider.provider}:${provider.model}`,
       tool_version: modelVersion,
       at: stamp(now()),
-      notes: [found, ...relied(item, reliedOn), ...(sure ? [] : [`confidence ${confidence}`])].join(
-        '; ',
-      ),
+      notes: [
+        found,
+        ...notCounted,
+        ...relied(item, reliedOn),
+        ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
+      ].join('; '),
     },
   };
 }

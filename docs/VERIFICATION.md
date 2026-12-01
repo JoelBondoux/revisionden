@@ -305,8 +305,13 @@ side is compared with the expected one, notation is read strictly so `/ 2a` is n
 answer states every listed condition such as `a ≠ 0` as a whole clause (`a ≠ 0.5` does not count), otherwise it fails for a person to check; worked maths: the same
 solutions in any order (a solution may use other letters, `x = 2a`), or the same expression; an answer written `<subject> = …` counts as its right-hand side when the item declares that `answer.subject`). The reviewer sees the whole item and the
 quoted sources (and, for typed answers, a note of the marking normaliser's rules such as spaces and multiply signs, and for `any_order` items a note not to ask for reordered versions of the accepted answers, so it does not ask for forms marking already accepts; and, for an item with a hint, that a hint is a method nudge judged against what the maths engine really checked (the answer, via `verify.expression`, and a worked item's model solution steps), never the explanation: it must not reveal the answer, must agree with the steps, must be mathematically correct and suitable for the age group, and any new factual claim in it still needs a quoted source). The reviewer also carries out each step of the hint, explanation and model solution literally on the question's numbers, and reports a factual_error if doing exactly what it says gives a wrong value or does not reach the marked answer ("write 2.45 over 100" gives 0.0245). The reviewer is told the explanation is never engine-checked, so it checks the explanation independently and needs a quoted source for any factual claim in it and must report factual errors, a wrong answer, ambiguity, a second correct
-option, content outside the specification, unsupported claims or poor wording; any problem or
-an unsure reviewer fails. Tests use recorded fixtures only.
+option, content outside the specification, unsupported claims or poor wording. The verdict comes
+from structured fields, not the reviewer's free text (lead ruling 2026-12-01): every problem says
+in `backed_by` what in the item backs its claim (`declared_fact`, `definition`, `engine_record`,
+`quoted_source` or `nothing`); an `unsupported_claim` the reviewer itself says is backed is not
+counted (it is kept in the notes as "not counted"), and any other problem fails. A review with no
+counted problems passes whatever confidence it states; a confidence other than high is recorded
+in the notes for the person who approves the item. Tests use recorded fixtures only.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked

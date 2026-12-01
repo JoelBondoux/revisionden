@@ -94,12 +94,76 @@ test('fails and lists every problem the reviewer finds', async () => {
   assert.deepEqual(r.problems, problems);
 });
 
-test('an unsure reviewer fails the item even with no problems listed', async () => {
-  const r = await runAdversarialReview(item, fake({ problems: [], confidence: 'low' }), {
-    now: AT,
-  });
+// Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from structured fields, never the
+// reviewer's free text. A review that lists no problems passes whatever confidence it states; the
+// confidence is recorded so a person can see it.
+test('a review with no problems passes at any stated confidence, and records the confidence', async () => {
+  for (const confidence of ['medium', 'low']) {
+    const r = await runAdversarialReview(item, fake({ problems: [], confidence }), { now: AT });
+    assert.equal(r.result, 'pass', confidence);
+    assert.equal(r.check.notes, `no problems found; confidence ${confidence}`);
+  }
+});
+
+test('the review schema makes every problem say what backs the claim, or that nothing does', () => {
+  const problem = REVIEW_SCHEMA.properties.problems.items;
+  assert.ok(problem.required.includes('backed_by'));
+  assert.deepEqual(problem.properties.backed_by.enum, [
+    'nothing',
+    'declared_fact',
+    'definition',
+    'engine_record',
+    'quoted_source',
+  ]);
+});
+
+test('the reviewer is told an unsupported claim is one that nothing in the item backs', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /backed_by/);
+  assert.match(system, /unsupported_claim only when backed_by is "nothing"/);
+});
+
+const backed = (backed_by, kind = 'unsupported_claim') => ({
+  kind,
+  part: 'explanation',
+  description: `Fixture claim (${backed_by}).`,
+  backed_by,
+});
+
+test('a claim the reviewer itself says is backed is not counted as unsupported', async () => {
+  for (const by of ['declared_fact', 'definition', 'engine_record', 'quoted_source']) {
+    const r = await runAdversarialReview(
+      item,
+      fake({ problems: [backed(by)], confidence: 'high' }),
+      { now: AT },
+    );
+    assert.equal(r.result, 'pass', by);
+    assert.equal(
+      r.check.notes,
+      `no problems found; not counted: unsupported_claim (explanation) backed by ${by}: Fixture claim (${by}).`,
+    );
+  }
+});
+
+test('a claim that nothing backs still fails as unsupported', async () => {
+  const r = await runAdversarialReview(
+    item,
+    fake({ problems: [backed('nothing'), backed('declared_fact')], confidence: 'high' }),
+    { now: AT },
+  );
   assert.equal(r.result, 'fail');
-  assert.equal(r.check.notes, 'no problems found; confidence low');
+  assert.deepEqual(r.problems, [backed('nothing')]);
+  assert.match(r.check.notes, /^unsupported_claim \(explanation\): Fixture claim \(nothing\)\./);
+});
+
+test('any other problem fails even when it names what backs the claim', async () => {
+  // A declared fact that is false or misapplied is a factual_error, not a reason to pass.
+  const r = await runAdversarialReview(
+    item,
+    fake({ problems: [backed('declared_fact', 'factual_error')], confidence: 'high' }),
+    { now: AT },
+  );
+  assert.equal(r.result, 'fail');
 });
 
 test('the reviewer is told when order does not matter, and what that covers', () => {

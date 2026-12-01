@@ -1,0 +1,3 @@
+### Changed
+
+- S5: the adversarial review's verdict now comes from structured fields, not the reviewer's free text (lead ruling 2026-12-01, from S4's GCSE re-run). Every problem says in `backed_by` what in the item backs its claim (`declared_fact`, `definition`, `engine_record`, `quoted_source` or `nothing`). An `unsupported_claim` the reviewer itself says is backed is not counted (kept in the notes as "not counted"), while every other problem still fails. A review with no counted problems passes at any stated confidence, and a confidence other than high is recorded in the notes. Tests: `scripts/verify/adversarial-review.test.mjs`.

@@ -796,7 +796,10 @@ Tags: #product #rules #limits #defaults
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
-  highly confident; any adversarial-review problem fails the item. Real models never run in
+  highly confident; any adversarial-review problem it counts fails the item. The verdict comes
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose own `backed_by`
+  names a declared fact, definition, engine record or quoted source is not counted, and a review
+  with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
