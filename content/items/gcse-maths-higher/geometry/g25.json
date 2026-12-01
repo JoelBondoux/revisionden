@@ -1127,7 +1127,7 @@
     "expected_seconds": 300,
     "tier": "higher",
     "prompt": "OA = a and OB = b. M is the midpoint of OA. P is the point on AB with AP : PB = 2 : 1. The line from M through P is extended to meet the line OB at Q, so that MQ = k × MP. Work out k.",
-    "answer": { "value": "3" },
+    "answer": { "subject": "k", "value": "3" },
     "verify": { "expression": "(1/2)/(1/6)" },
     "marks": 4,
     "mark_scheme": [
@@ -1211,7 +1211,7 @@
     "expected_seconds": 240,
     "tier": "higher",
     "prompt": "OA = a and OB = b. The point C has OC = 3a - 2b. AC = k × AB for a number k. Work out k, and so decide whether A, B and C lie on a straight line.",
-    "answer": { "value": "-2" },
+    "answer": { "subject": "k", "value": "-2" },
     "verify": { "expression": "(3 - 1)/(0 - 1)" },
     "marks": 3,
     "mark_scheme": [

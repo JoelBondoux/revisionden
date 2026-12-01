@@ -1448,7 +1448,12 @@
     "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
     "expected_seconds": 180,
     "prompt": "y is inversely proportional to the square root of x. x is increased by 44%. Work out the percentage decrease in y. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "16.7", "decimal_places": 1, "unit": "%" },
+    "answer": {
+      "no_subject": "The answer is a percentage decrease, not a value of x or y.",
+      "value": "16.7",
+      "decimal_places": 1,
+      "unit": "%"
+    },
     "verify": { "expression": "(1 - 1/sqrt(144/100))*100" },
     "marks": 3,
     "mark_scheme": ["M1 for y = k/√x", "M1 for the multiplier 1/√1.44 = 1/1.2", "A1 for 16.7%"],
@@ -1526,7 +1531,7 @@
     "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
     "expected_seconds": 300,
     "prompt": "y is directly proportional to x^2, and x is inversely proportional to z. When z = 2, x = 6. When x = 6, y = 18. Work out the value of y when z = 3.",
-    "answer": { "value": "8" },
+    "answer": { "subject": "y", "value": "8" },
     "verify": { "expression": "(1/2)*(12/3)^2" },
     "marks": 4,
     "mark_scheme": [

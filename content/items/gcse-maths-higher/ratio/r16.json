@@ -1442,7 +1442,10 @@
     "expected_seconds": 300,
     "tier": "higher",
     "prompt": "A sequence is defined by u_(n+1) = ku_n + 6, where k is a positive constant. u_1 = 4 and u_3 = 10. The terms get closer and closer to a fixed value. Work out this value.",
-    "answer": { "value": "12" },
+    "answer": {
+      "no_subject": "The answer is the value the terms approach, not a single term or k.",
+      "value": "12"
+    },
     "verify": { "expression": "6/(1 - 1/2)" },
     "marks": 4,
     "mark_scheme": [
@@ -1608,7 +1611,12 @@
     "expected_seconds": 300,
     "tier": "higher",
     "prompt": "A loan of £1000 has 2% interest added at the end of each month, and then £100 is repaid. The amount owed after n months is u_n, where u_(n+1) = 1.02u_n - 100 and u_0 = 1000. Work out the amount owed when it first falls below £600. Give your answer correct to 2 decimal places.",
-    "answer": { "value": "583.68", "decimal_places": 2, "unit": "£" },
+    "answer": {
+      "no_subject": "The answer is an amount in pounds, not a value of n.",
+      "value": "583.68",
+      "decimal_places": 2,
+      "unit": "£"
+    },
     "verify": {
       "expression": "1.02*(1.02*(1.02*(1.02*(1.02*1000 - 100) - 100) - 100) - 100) - 100"
     },
