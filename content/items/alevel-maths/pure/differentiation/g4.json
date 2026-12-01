@@ -7,14 +7,8 @@
     "learning_point": "alevel-maths-g4-lp-chain-rule",
     "expected_seconds": 80,
     "prompt": "y = (2x + 1)^5. Find dy/dx.",
-    "answer": {
-      "expression": "10(2x + 1)^4",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "(2x + 1)^5"
-    },
+    "answer": { "expression": "10(2x + 1)^4", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "(2x + 1)^5" },
     "marks": 2,
     "hint": "Use the chain rule: differentiate the outside power, leaving the bracket alone, then multiply by the derivative of the bracket.",
     "explanation": "The outside power gives 5(2x + 1)^4. The bracket 2x + 1 differentiates to 2. Multiplying: dy/dx = 10(2x + 1)^4.",
@@ -97,14 +91,8 @@
     "learning_point": "alevel-maths-g4-lp-chain-rule",
     "expected_seconds": 90,
     "prompt": "y = (x^2 + 3)^4. Find dy/dx.",
-    "answer": {
-      "expression": "8x(x^2 + 3)^3",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "(x^2 + 3)^4"
-    },
+    "answer": { "expression": "8x(x^2 + 3)^3", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "(x^2 + 3)^4" },
     "marks": 2,
     "hint": "Use the chain rule: differentiate the outside power, leaving the bracket alone, then multiply by the derivative of the bracket.",
     "explanation": "The outside power gives 4(x^2 + 3)^3. The bracket x^2 + 3 differentiates to 2x. Multiplying: dy/dx = 8x(x^2 + 3)^3.",
@@ -187,14 +175,8 @@
     "learning_point": "alevel-maths-g4-lp-chain-rule",
     "expected_seconds": 100,
     "prompt": "y = √(4x + 1). Find dy/dx.",
-    "answer": {
-      "expression": "2(4x + 1)^(-1/2)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "sqrt(4x + 1)"
-    },
+    "answer": { "expression": "2(4x + 1)^(-1/2)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "sqrt(4x + 1)" },
     "marks": 2,
     "hint": "Write the square root as the power 1/2. Then use the chain rule: differentiate the outside power and multiply by the derivative of the bracket.",
     "explanation": "y = (4x + 1)^(1/2). The outside power gives (1/2)(4x + 1)^(-1/2). The bracket differentiates to 4. Multiplying: dy/dx = 2(4x + 1)^(-1/2), which can also be written 2/√(4x + 1).",
@@ -235,14 +217,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:44Z",
-          "notes": "model answered \"2/√(4x+1)\"; expected \"2(4x + 1)^(-1/2)\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -265,6 +239,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:10Z",
+          "notes": "model answered \"2/sqrt(4*x+1)\"; expected \"2(4x + 1)^(-1/2)\"; maths engine: same expression"
         }
       ]
     }
@@ -277,14 +259,8 @@
     "learning_point": "alevel-maths-g4-lp-product-rule",
     "expected_seconds": 100,
     "prompt": "y = x e^(2x). Find dy/dx.",
-    "answer": {
-      "expression": "(1 + 2x)e^(2x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x e^(2x)"
-    },
+    "answer": { "expression": "(1 + 2x)e^(2x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "x e^(2x)" },
     "marks": 2,
     "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
     "explanation": "x differentiates to 1 and e^(2x) differentiates to 2e^(2x). The product rule gives dy/dx = 1 × e^(2x) + x × 2e^(2x) = (1 + 2x)e^(2x).",
@@ -325,14 +301,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:47Z",
-          "notes": "model answered \"\\(\\dfrac{dy}{dx} = e^{2x}(1+2x)\\)\"; expected \"(1 + 2x)e^(2x)\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -355,6 +323,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:13Z",
+          "notes": "model answered \"e^(2x)*(1+2x)\"; expected \"(1 + 2x)e^(2x)\"; maths engine: same expression"
         }
       ]
     }
@@ -367,14 +343,8 @@
     "learning_point": "alevel-maths-g4-lp-product-rule",
     "expected_seconds": 100,
     "prompt": "y = x^2 sin x, where x is in radians. Find dy/dx.",
-    "answer": {
-      "expression": "2x sin(x) + x^2 cos(x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x^2 sin(x)"
-    },
+    "answer": { "expression": "2x sin(x) + x^2 cos(x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "x^2 sin(x)" },
     "marks": 2,
     "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
     "explanation": "x^2 differentiates to 2x and sin x differentiates to cos x. The product rule gives dy/dx = 2x sin x + x^2 cos x.",
@@ -415,22 +385,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:50Z",
-          "notes": "model answered \"dy/dx = 2x\\sin x + x^2\\cos x\"; expected \"2x sin(x) + x^2 cos(x)\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:52Z",
-          "notes": "unsupported_claim (explanation): The explanation states that x^2 differentiates to 2x and sin x differentiates to cos x, but the only quoted source given supports use of the product rule and does not explicitly support these derivative facts."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -445,6 +399,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:03Z",
+          "notes": "unsupported_claim (explanation): The explanation states that x^2 differentiates to 2x and sin x differentiates to cos x, but the only quoted source given supports use of the product rule and does not explicitly support these derivative facts.; unsupported_claim (explanation): The explanation states that 'The product rule gives dy/dx = 2x sin x + x^2 cos x.' The cited source supports differentiating using the product rule, but it does not itself state this worked result, so this factual claim is not backed by the quoted source."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:16Z",
+          "notes": "model answered \"dy/dx = 2*x*sin(x) + x^2*cos(x)\"; expected \"2x sin(x) + x^2 cos(x)\""
         }
       ]
     }
@@ -457,14 +427,8 @@
     "learning_point": "alevel-maths-g4-lp-product-rule",
     "expected_seconds": 110,
     "prompt": "y = x^3 ln x, where x > 0. Find dy/dx.",
-    "answer": {
-      "expression": "3x^2 ln(x) + x^2",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x^3 ln(x)"
-    },
+    "answer": { "expression": "3x^2 ln(x) + x^2", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "x^3 ln(x)" },
     "marks": 2,
     "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
     "explanation": "x^3 differentiates to 3x^2 and ln x differentiates to 1/x. The product rule gives dy/dx = 3x^2 ln x + x^3 × 1/x = 3x^2 ln x + x^2.",
@@ -505,22 +469,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:54Z",
-          "notes": "model answered \"\\frac{dy}{dx}=x^2(3\\ln x+1)\"; expected \"3x^2 ln(x) + x^2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:56Z",
-          "notes": "unsupported_claim (explanation): The explanation states that x^3 differentiates to 3x^2 and ln x differentiates to 1/x. The only quoted source supports use of the product rule in general, but does not explicitly back these derivative facts, so these factual claims are unsupported by the provided official source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -535,6 +483,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:06Z",
+          "notes": "unsupported_claim (explanation): The explanation states that x^3 differentiates to 3x^2 and ln x differentiates to 1/x, but the only quoted source supports use of the product rule in general and does not specifically support these derivative facts. These factual claims need quoted source support under the stated rules."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:19Z",
+          "notes": "model answered \"dy/dx = x^2(3ln(x)+1)\"; expected \"3x^2 ln(x) + x^2\"; maths engine: same expression"
         }
       ]
     }
@@ -547,15 +511,8 @@
     "learning_point": "alevel-maths-g4-lp-quotient-rule",
     "expected_seconds": 120,
     "prompt": "y = x/(x + 1). Find the value of dy/dx when x = 1. Give your answer as a fraction.",
-    "answer": {
-      "value": "1/4",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x/(x + 1)",
-      "at": "1"
-    },
+    "answer": { "value": "1/4", "form": "fraction" },
+    "verify": { "method": "derivative", "function": "x/(x + 1)", "at": "1" },
     "marks": 3,
     "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
     "explanation": "The top differentiates to 1 and the bottom differentiates to 1. dy/dx = ((x + 1) - x)/(x + 1)^2 = 1/(x + 1)^2. When x = 1 this is 1/4.",
@@ -604,14 +561,6 @@
           "notes": "model answered \"1/4\"; expected \"1/4\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:01Z",
-          "notes": "unsupported_claim (explanation): The explanation states derivative facts and applies the quotient rule ('The top differentiates to 1 and the bottom differentiates to 1', and the formula used), but the only quoted source is a high-level specification statement that students should differentiate using the quotient rule. It does not explicitly support these factual claims or this worked derivation step by step.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -626,6 +575,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:07Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -638,14 +595,8 @@
     "learning_point": "alevel-maths-g4-lp-quotient-rule",
     "expected_seconds": 120,
     "prompt": "y = (2x + 1)/(x - 1). Find the value of dy/dx when x = 2.",
-    "answer": {
-      "value": "-3"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "(2x + 1)/(x - 1)",
-      "at": "2"
-    },
+    "answer": { "value": "-3" },
+    "verify": { "method": "derivative", "function": "(2x + 1)/(x - 1)", "at": "2" },
     "marks": 3,
     "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
     "explanation": "The top differentiates to 2 and the bottom differentiates to 1. dy/dx = (2(x - 1) - (2x + 1))/(x - 1)^2 = -3/(x - 1)^2. When x = 2 this is -3/1 = -3.",
@@ -728,15 +679,8 @@
     "learning_point": "alevel-maths-g4-lp-quotient-rule",
     "expected_seconds": 130,
     "prompt": "y = x^2/(x + 2). Find the value of dy/dx when x = 1. Give your answer as a fraction.",
-    "answer": {
-      "value": "5/9",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x^2/(x + 2)",
-      "at": "1"
-    },
+    "answer": { "value": "5/9", "form": "fraction" },
+    "verify": { "method": "derivative", "function": "x^2/(x + 2)", "at": "1" },
     "marks": 3,
     "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
     "explanation": "The top differentiates to 2x and the bottom differentiates to 1. dy/dx = (2x(x + 2) - x^2)/(x + 2)^2. When x = 1 this is (6 - 1)/9 = 5/9.",
@@ -819,16 +763,8 @@
     "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
     "expected_seconds": 130,
     "prompt": "The radius of a circular ink stain is increasing at 2 cm per second. The area is A = πr^2. When r = 5 cm, the area is increasing at kπ cm^2 per second. Find the value of k.",
-    "answer": {
-      "value": "20",
-      "subject": "k"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "(5 + 2t)^2",
-      "variable": "t",
-      "at": "0"
-    },
+    "answer": { "value": "20", "subject": "k" },
+    "verify": { "method": "derivative", "function": "(5 + 2t)^2", "variable": "t", "at": "0" },
     "marks": 3,
     "hint": "Use the chain rule to link the rates: multiply the rate of change of the first quantity with respect to the length by the rate at which the length is changing.",
     "explanation": "dA/dr = 2πr, which is 10π when r = 5. dA/dt = dA/dr × dr/dt = 10π × 2 = 20π. So k = 20.",
@@ -911,15 +847,8 @@
     "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
     "expected_seconds": 130,
     "prompt": "The side of a cube, x cm, is increasing at 0.5 cm per second. The volume is V = x^3. Find the rate, in cm^3 per second, at which the volume is increasing when x = 4.",
-    "answer": {
-      "value": "24"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "(4 + t/2)^3",
-      "variable": "t",
-      "at": "0"
-    },
+    "answer": { "value": "24" },
+    "verify": { "method": "derivative", "function": "(4 + t/2)^3", "variable": "t", "at": "0" },
     "marks": 3,
     "hint": "Use the chain rule to link the rates: multiply the rate of change of the first quantity with respect to the length by the rate at which the length is changing.",
     "explanation": "dV/dx = 3x^2, which is 48 when x = 4. dV/dt = dV/dx × dx/dt = 48 × 0.5 = 24. The volume is increasing at 24 cm^3 per second.",
@@ -1002,10 +931,7 @@
     "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
     "expected_seconds": 140,
     "prompt": "The radius of a spherical balloon is increasing at 0.5 cm per second. The volume is V = (4/3)πr^3. When r = 3 cm, the volume is increasing at kπ cm^3 per second. Find the value of k.",
-    "answer": {
-      "value": "18",
-      "subject": "k"
-    },
+    "answer": { "value": "18", "subject": "k" },
     "verify": {
       "method": "derivative",
       "function": "(4/3)(3 + t/2)^3",
