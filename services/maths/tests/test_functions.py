@@ -82,5 +82,5 @@ def test_an_inverse_answer_may_state_its_subject():
 
 def test_an_inverse_value_the_engine_cannot_pin_down_is_an_error_not_a_pass():
     # sin(x) = 0 has endlessly many solutions, so the engine cannot list the candidates.
-    with pytest.raises(ValueError, match="could not find"):
+    with pytest.raises(ValueError, match="declare a domain"):
         inverse({"function": "sin(x)", "at": "0", "domain_point": "0", "answer": "0"})

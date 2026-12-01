@@ -623,10 +623,19 @@
                 },
                 "domain_point": {
                   "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
                 }
               },
               "additionalProperties": false,
-              "description": "answer.value is the inverse function's value at the point. Where the function is not one to one, domain_point is any value in its stated domain."
+              "description": "answer.value is the inverse function's value at the point, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
             },
             {
               "type": "object",
@@ -869,10 +878,19 @@
                 },
                 "domain_point": {
                   "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
                 }
               },
               "additionalProperties": false,
-              "description": "answer.expression g is the inverse when f(g(x)) = x. Where the function is not one to one, domain_point is any value in its stated domain, and g(f(domain_point)) must give it back."
+              "description": "answer.expression g is the inverse: f(g(x)) = x and g(f(a)) = a across the branch, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
             },
             {
               "type": "object",
