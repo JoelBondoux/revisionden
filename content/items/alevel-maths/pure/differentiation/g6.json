@@ -7,9 +7,7 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 60,
     "prompt": "The rate at which a population P grows is proportional to P, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
     "explanation": "The rate of growth of P is dP/dt. \"Proportional to P\" means it equals a constant times P. The population is growing, so the constant is positive: dP/dt = kP.",
@@ -58,20 +56,20 @@
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:09Z",
-          "notes": "unsupported_claim (hint): The hint says, \"Decide whether the quantity is rising or falling to choose the sign.\" The cited source supports constructing simple differential equations in contexts such as population growth, but it does not state this sign-selection rule, so this is a new factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states, \"The population is growing, so the constant is positive.\" The quoted source does not provide this claim about the sign of the constant; it only supports constructing simple differential equations in contexts including population growth."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:05Z",
+          "notes": "unsupported_claim (hint): The hint says, \"Decide whether the quantity is rising or falling to choose the sign.\" The cited source supports constructing simple differential equations in contexts such as population growth, but it does not state this sign-selection rule, so this factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states, \"The rate of growth of P is dP/dt\" and \"'Proportional to P' means it equals a constant times P.\" These are mathematical claims used to justify the answer, but the quoted source only says students should construct simple differential equations in contexts including population growth; it does not explicitly support these claims.; unsupported_claim (explanation): The explanation states, \"The population is growing, so the constant is positive.\" The quoted source does not state this relationship between growth and the sign of the constant, so this claim is not backed by the provided source."
         }
       ]
     },
@@ -85,9 +83,7 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 70,
     "prompt": "A hot drink cools in a room at 20 °C. The rate at which its temperature T falls is proportional to the difference between T and the room temperature, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
     "explanation": "The rate of change of T is dT/dt. It is proportional to the difference T - 20. The drink is hotter than the room and its temperature is falling, so the rate is negative: dT/dt = -k(T - 20).",
@@ -136,20 +132,20 @@
           "notes": "model answered \"2\"; expected \"2\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:14Z",
-          "notes": "unsupported_claim (explanation): The explanation states, \"The drink is hotter than the room,\" but the quoted source only supports constructing simple differential equations in context and does not state any assumptions about the drink initially being hotter than the room. This contextual claim is not backed by the provided source.; unsupported_claim (hint): The hint says, \"Decide whether the quantity is rising or falling to choose the sign.\" This introduces a factual claim about determining the sign from whether the temperature is rising or falling, but the quoted source does not provide this modelling rule or any statement about cooling contexts from which it follows.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:10Z",
+          "notes": "unsupported_claim (question): The context and wording require knowledge of Newton's law of cooling ('the rate at which its temperature T falls is proportional to the difference between T and the room temperature') and specifically the form using room temperature 20°C. The only cited source merely says students should 'construct simple differential equations in pure mathematics and in context' and gives example contexts; it does not support this specific cooling-law claim.; unsupported_claim (answer): Marking option 2 as correct depends on the uncited modelling assumption for cooling that dT/dt is proportional to T−20 with a negative constant. The provided source does not explicitly support this physical law or sign choice in this context.; unsupported_claim (explanation): The explanation states 'The drink is hotter than the room and its temperature is falling', but the prompt only says 'A hot drink cools in a room at 20°C'. While plausible, this contextual claim is not supported by the quoted source, which does not cover Newton's law of cooling or this physical interpretation."
         }
       ]
     },
@@ -168,9 +164,7 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 70,
     "prompt": "Water leaks from a tank. The rate at which the depth h of the water falls is proportional to the square root of h, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
     "explanation": "The rate of change of the depth is dh/dt. It is proportional to √h. The depth is falling, so the rate is negative: dh/dt = -k√h.",
@@ -246,13 +240,8 @@
     "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
     "expected_seconds": 70,
     "prompt": "A population P is modelled by dP/dt = kP, where t is the time in years. When P = 400, the population is growing at 1200 per year. Find the value of k.",
-    "answer": {
-      "value": "3",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "1200/400"
-    },
+    "answer": { "value": "3", "subject": "k" },
+    "verify": { "expression": "1200/400" },
     "marks": 1,
     "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown.",
     "explanation": "Putting dP/dt = 1200 and P = 400 into dP/dt = kP gives 1200 = 400k, so k = 3.",
@@ -335,13 +324,8 @@
     "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
     "expected_seconds": 80,
     "prompt": "The volume V litres of water in a tank is modelled by dV/dt = -k√V, where t is the time in minutes. When V = 25, the volume is falling at 10 litres per minute. Find the value of k.",
-    "answer": {
-      "value": "2",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "10/sqrt(25)"
-    },
+    "answer": { "value": "2", "subject": "k" },
+    "verify": { "expression": "10/sqrt(25)" },
     "marks": 1,
     "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown. A falling volume means dV/dt is negative.",
     "explanation": "The volume is falling at 10 litres per minute, so dV/dt = -10. Putting this and V = 25 into dV/dt = -k√V gives -10 = -5k, so k = 2.",
@@ -424,13 +408,8 @@
     "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
     "expected_seconds": 80,
     "prompt": "The temperature T °C of a drink is modelled by dT/dt = -k(T - 20), where t is the time in minutes. When T = 50, the temperature is falling at 15 °C per minute. Find the value of k.",
-    "answer": {
-      "value": "0.5",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "15/(50 - 20)"
-    },
+    "answer": { "value": "0.5", "subject": "k" },
+    "verify": { "expression": "15/(50 - 20)" },
     "marks": 1,
     "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown. A falling temperature means dT/dt is negative.",
     "explanation": "The temperature is falling at 15 °C per minute, so dT/dt = -15. Putting this and T = 50 into dT/dt = -k(T - 20) gives -15 = -30k, so k = 0.5.",

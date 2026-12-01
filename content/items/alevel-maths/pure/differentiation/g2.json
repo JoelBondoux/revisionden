@@ -7,14 +7,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-powers",
     "expected_seconds": 60,
     "prompt": "y = 3x^4 - 5x^2 + 7. Find dy/dx.",
-    "answer": {
-      "expression": "12x^3 - 10x",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "3x^4 - 5x^2 + 7"
-    },
+    "answer": { "expression": "12x^3 - 10x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "3x^4 - 5x^2 + 7" },
     "marks": 2,
     "hint": "Differentiate one term at a time. For each power of x, multiply by the power and then take one off the power. A constant on its own differentiates to zero.",
     "explanation": "3x^4 differentiates to 12x^3, -5x^2 differentiates to -10x, and the constant 7 differentiates to 0. So dy/dx = 12x^3 - 10x.",
@@ -24,11 +18,7 @@
       {
         "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
         "ask": "What is the derivative of x^n with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "x^n",
-          "answer": "n x^(n - 1)"
-        }
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
       }
     ],
     "citations": [
@@ -74,14 +64,6 @@
           "notes": "model answered \"12x^3 - 10x\"; expected \"12x^3 - 10x\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:40Z",
-          "notes": "unsupported_claim (explanation): The explanation states derivative rules for each term ('3x^4 differentiates to 12x^3', '-5x^2 differentiates to -10x', and 'the constant 7 differentiates to 0') but the only quoted source is a specification statement ('for rational values of n, and related constant multiples, sums and differences'), not a source that explicitly backs these factual claims. Under the stated rules, factual claims in the explanation need quoted source support.; unsupported_claim (hint): The hint states differentiation rules ('For each power of x, multiply by the power and then take one off the power. A constant on its own differentiates to zero.') that are not explicitly supported by the quoted source provided. Under the stated rules for judging hints, this is a new factual claim needing a quoted source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -96,6 +78,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:47Z",
+          "notes": "no problems found; relied on declared fact 1 (x^n differentiates to n x^(n - 1), for any rational n.)"
         }
       ]
     }
@@ -108,14 +98,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-powers",
     "expected_seconds": 90,
     "prompt": "y = 6√x + 4/x. Find dy/dx.",
-    "answer": {
-      "expression": "3x^(-1/2) - 4x^(-2)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "6sqrt(x) + 4/x"
-    },
+    "answer": { "expression": "3x^(-1/2) - 4x^(-2)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "6sqrt(x) + 4/x" },
     "marks": 2,
     "hint": "Write each term as a power of x first: a square root is the power 1/2 and 1/x is the power -1. Then multiply by the power and take one off the power.",
     "explanation": "y = 6x^(1/2) + 4x^(-1). 6x^(1/2) differentiates to 3x^(-1/2) and 4x^(-1) differentiates to -4x^(-2). So dy/dx = 3x^(-1/2) - 4x^(-2), which can also be written 3/√x - 4/x^2.",
@@ -125,11 +109,7 @@
       {
         "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
         "ask": "What is the derivative of x^n with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "x^n",
-          "answer": "n x^(n - 1)"
-        }
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
       }
     ],
     "citations": [
@@ -167,14 +147,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:43Z",
-          "notes": "model answered \"dy/dx = 3/√x - 4/x^2\"; expected \"3x^(-1/2) - 4x^(-2)\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -197,6 +169,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:09Z",
+          "notes": "model answered \"dy/dx = 3/sqrt(x) - 4/x^2\"; expected \"3x^(-1/2) - 4x^(-2)\"; maths engine: same expression"
         }
       ]
     }
@@ -209,14 +189,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-powers",
     "expected_seconds": 80,
     "prompt": "y = x^2(2x - 3). Find dy/dx.",
-    "answer": {
-      "expression": "6x^2 - 6x",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x^2(2x - 3)"
-    },
+    "answer": { "expression": "6x^2 - 6x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "x^2(2x - 3)" },
     "marks": 2,
     "hint": "Multiply out the bracket first so that y is a sum of powers of x. Then differentiate one term at a time.",
     "explanation": "Expanding, y = 2x^3 - 3x^2. 2x^3 differentiates to 6x^2 and -3x^2 differentiates to -6x. So dy/dx = 6x^2 - 6x.",
@@ -226,11 +200,7 @@
       {
         "statement": "x^n differentiates to n x^(n - 1), for any rational n.",
         "ask": "What is the derivative of x^n with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "x^n",
-          "answer": "n x^(n - 1)"
-        }
+        "engine": { "kind": "derivative", "function": "x^n", "answer": "n x^(n - 1)" }
       }
     ],
     "citations": [
@@ -276,14 +246,6 @@
           "notes": "model answered \"dy/dx = 6x^2 - 6x\"; expected \"6x^2 - 6x\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:49Z",
-          "notes": "unsupported_claim (explanation): The explanation states specific differentiation facts ('2x^3 differentiates to 6x^2' and '-3x^2 differentiates to -6x') and an expansion step, but the only quoted source is a high-level specification statement ('for rational values of n, and related constant multiples, sums and differences'). That source supports the topic area but does not explicitly back these factual claims. Under the instruction that any factual claim in the explanation needs a quoted source, these claims are unsupported by the cited source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -298,6 +260,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:48Z",
+          "notes": "no problems found; relied on declared fact 1 (x^n differentiates to n x^(n - 1), for any rational n.)"
         }
       ]
     }
@@ -310,14 +280,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
     "expected_seconds": 60,
     "prompt": "y = 4e^(3x). Find dy/dx.",
-    "answer": {
-      "expression": "12e^(3x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "4e^(3x)"
-    },
+    "answer": { "expression": "12e^(3x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "4e^(3x)" },
     "marks": 2,
     "hint": "e^(kx) differentiates to k times e^(kx). The number in front stays as a multiplier.",
     "explanation": "e^(3x) differentiates to 3e^(3x). Multiplying by 4 gives dy/dx = 12e^(3x).",
@@ -327,11 +291,7 @@
       {
         "statement": "e^(kx) differentiates to k e^(kx).",
         "ask": "What is the derivative of e^(kx) with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "e^(k x)",
-          "answer": "k e^(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
       }
     ],
     "citations": [
@@ -377,14 +337,6 @@
           "notes": "model answered \"12e^(3x)\"; expected \"12e^(3x)\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:53Z",
-          "notes": "unsupported_claim (hint): The hint states the differentiation rule 'e^(kx) differentiates to k times e^(kx)'. The only quoted source supports 'related sums, differences and constant multiples' and does not explicitly support this exponential differentiation rule, so this factual claim is not backed by the provided source.; unsupported_claim (explanation): The explanation states 'e^(3x) differentiates to 3e^(3x)'. This differentiation rule is not supported by the quoted source, which only mentions 'related sums, differences and constant multiples'."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -399,6 +351,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:50Z",
+          "notes": "no problems found; relied on declared fact 1 (e^(kx) differentiates to k e^(kx).)"
         }
       ]
     }
@@ -411,14 +371,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
     "expected_seconds": 70,
     "prompt": "y = e^(2x) - 5 ln x, where x > 0. Find dy/dx.",
-    "answer": {
-      "expression": "2e^(2x) - 5/x",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "e^(2x) - 5ln(x)"
-    },
+    "answer": { "expression": "2e^(2x) - 5/x", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "e^(2x) - 5ln(x)" },
     "marks": 2,
     "hint": "Differentiate one term at a time. e^(kx) differentiates to k times e^(kx), and ln x differentiates to 1/x.",
     "explanation": "e^(2x) differentiates to 2e^(2x). ln x differentiates to 1/x, so -5 ln x differentiates to -5/x. So dy/dx = 2e^(2x) - 5/x.",
@@ -428,20 +382,12 @@
       {
         "statement": "e^(kx) differentiates to k e^(kx).",
         "ask": "What is the derivative of e^(kx) with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "e^(k x)",
-          "answer": "k e^(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
       },
       {
         "statement": "ln x differentiates to 1/x.",
         "ask": "What is the derivative of ln x with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "ln(x)",
-          "answer": "1/x"
-        }
+        "engine": { "kind": "derivative", "function": "ln(x)", "answer": "1/x" }
       }
     ],
     "citations": [
@@ -487,14 +433,6 @@
           "notes": "model answered \"dy/dx = 2e^(2x) - 5/x\"; expected \"2e^(2x) - 5/x\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:57Z",
-          "notes": "unsupported_claim (hint): The hint states that e^(kx) differentiates to k times e^(kx). The only quoted source provided supports use of the derivative of ln x, not differentiation of exponential functions, so this factual claim is not backed by the cited source.; unsupported_claim (explanation): The explanation states that e^(2x) differentiates to 2e^(2x). The only quoted source provided supports use of the derivative of ln x, not differentiation of exponential functions, so this factual claim is not backed by the cited source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -509,6 +447,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:54Z",
+          "notes": "unsupported_claim (explanation): The statement \"e^(2x) differentiates to 2e^(2x)\" is not supported by the quoted official sources. It matches declared standard fact 1, but that fact is not backed by the provided source, which only supports use of the derivative of ln x.; unsupported_claim (explanation): The statement \"ln x differentiates to 1/x\" is not supported by the quoted official sources. Although it matches declared standard fact 2, the only quoted source is a specification statement and does not itself state this derivative rule.; unsupported_claim (explanation): The conclusion \"-5 ln x differentiates to -5/x\" is not directly supported by the quoted official sources, because it additionally uses the constant multiple rule, which is not cited or declared as a standard fact.; relied on declared fact 1 (e^(kx) differentiates to k e^(kx).); relied on declared fact 2 (ln x differentiates to 1/x.); confidence medium"
         }
       ]
     }
@@ -521,14 +467,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
     "expected_seconds": 70,
     "prompt": "y = 3 ln x + e^(-x), where x > 0. Find dy/dx.",
-    "answer": {
-      "expression": "3/x - e^(-x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "3ln(x) + e^(-x)"
-    },
+    "answer": { "expression": "3/x - e^(-x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "3ln(x) + e^(-x)" },
     "marks": 2,
     "hint": "Differentiate one term at a time. ln x differentiates to 1/x, and e^(kx) differentiates to k times e^(kx). Here k is negative.",
     "explanation": "ln x differentiates to 1/x, so 3 ln x differentiates to 3/x. e^(-x) differentiates to -e^(-x). So dy/dx = 3/x - e^(-x).",
@@ -538,20 +478,12 @@
       {
         "statement": "ln x differentiates to 1/x.",
         "ask": "What is the derivative of ln x with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "ln(x)",
-          "answer": "1/x"
-        }
+        "engine": { "kind": "derivative", "function": "ln(x)", "answer": "1/x" }
       },
       {
         "statement": "e^(kx) differentiates to k e^(kx).",
         "ask": "What is the derivative of e^(kx) with respect to x?",
-        "engine": {
-          "kind": "derivative",
-          "function": "e^(k x)",
-          "answer": "k e^(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)" }
       }
     ],
     "citations": [
@@ -589,22 +521,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:00:59Z",
-          "notes": "model answered \"dy/dx = 3/x - e^{-x}\"; expected \"3/x - e^(-x)\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:02Z",
-          "notes": "unsupported_claim (hint): The hint states that e^(kx) differentiates to k times e^(kx), and that here k is negative. The only quoted source supports use of the derivative of ln x; it does not support this exponential differentiation rule, so this new factual claim is unsupported by the cited source.; unsupported_claim (explanation): The explanation states that e^(-x) differentiates to -e^(-x). The only quoted source supports use of the derivative of ln x; it does not support differentiation of exponential functions, so this factual claim is unsupported by the cited source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -619,6 +535,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:58Z",
+          "notes": "unsupported_claim (explanation): The statement \"e^(-x) differentiates to -e^(-x)\" relies on the general rule for differentiating e^(kx), but that rule is not in the quoted official source. It is only a declared standard fact, not a quoted source, so this factual claim in the explanation is unsupported by the cited source.; relied on declared fact 2 (e^(kx) differentiates to k e^(kx).)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:12Z",
+          "notes": "model answered \"dy/dx = 3/x - e^(-x)\"; expected \"3/x - e^(-x)\""
         }
       ]
     }
@@ -631,14 +563,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
     "expected_seconds": 60,
     "prompt": "y = sin 3x, where x is in radians. Find dy/dx.",
-    "answer": {
-      "expression": "3cos(3x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "sin(3x)"
-    },
+    "answer": { "expression": "3cos(3x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "sin(3x)" },
     "marks": 2,
     "hint": "sin kx differentiates to k cos kx.",
     "explanation": "sin kx differentiates to k cos kx. Here k = 3, so dy/dx = 3 cos 3x.",
@@ -648,11 +574,7 @@
       {
         "statement": "sin kx differentiates to k cos kx, with x in radians.",
         "ask": "What is the derivative of sin(kx) with respect to x, with x in radians?",
-        "engine": {
-          "kind": "derivative",
-          "function": "sin(k x)",
-          "answer": "k cos(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "sin(k x)", "answer": "k cos(k x)" }
       }
     ],
     "citations": [
@@ -690,22 +612,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:04Z",
-          "notes": "model answered \"dy/dx = 3\\cos(3x)\"; expected \"3cos(3x)\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:07Z",
-          "notes": "unsupported_claim (hint): The hint states the differentiation rule 'sin kx differentiates to k cos kx.' The only quoted source supports differentiation of trig functions with related sums, differences and constant multiples, but does not explicitly state this rule. Since the hint makes a new factual claim and no quoted source is provided for it, this is unsupported by the supplied sources.; unsupported_claim (explanation): The explanation states the differentiation rule 'sin kx differentiates to k cos kx.' This factual claim is not explicitly backed by the quoted source provided, so it is unsupported."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -720,6 +626,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:00Z",
+          "notes": "no problems found; relied on declared fact 1 (sin kx differentiates to k cos kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:14Z",
+          "notes": "model answered \"3*cos(3*x)\"; expected \"3cos(3x)\""
         }
       ]
     }
@@ -732,14 +654,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
     "expected_seconds": 60,
     "prompt": "y = 4 cos 2x, where x is in radians. Find dy/dx.",
-    "answer": {
-      "expression": "-8sin(2x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "4cos(2x)"
-    },
+    "answer": { "expression": "-8sin(2x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "4cos(2x)" },
     "marks": 2,
     "hint": "cos kx differentiates to -k sin kx. Do not lose the minus sign.",
     "explanation": "cos 2x differentiates to -2 sin 2x. Multiplying by 4 gives dy/dx = -8 sin 2x.",
@@ -749,11 +665,7 @@
       {
         "statement": "cos kx differentiates to -k sin kx, with x in radians.",
         "ask": "What is the derivative of cos(kx) with respect to x, with x in radians?",
-        "engine": {
-          "kind": "derivative",
-          "function": "cos(k x)",
-          "answer": "-k sin(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "cos(k x)", "answer": "-k sin(k x)" }
       }
     ],
     "citations": [
@@ -791,22 +703,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:09Z",
-          "notes": "model answered \"dy/dx = -8\\sin 2x\"; expected \"-8sin(2x)\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:12Z",
-          "notes": "unsupported_claim (hint): The hint states the differentiation rule \"cos kx differentiates to -k sin kx\". This is a factual mathematical claim, but the only quoted source given is \"and related sums, differences and constant multiples\" (G2), which does not explicitly support this trigonometric differentiation rule.; unsupported_claim (explanation): The explanation states \"cos 2x differentiates to -2 sin 2x\". This is a factual mathematical claim, but the only quoted source given is \"and related sums, differences and constant multiples\" (G2), which does not explicitly support this trigonometric differentiation rule."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -821,6 +717,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:01Z",
+          "notes": "no problems found; relied on declared fact 1 (cos kx differentiates to -k sin kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:16Z",
+          "notes": "model answered \"dy/dx = -8sin(2x)\"; expected \"-8sin(2x)\""
         }
       ]
     }
@@ -833,14 +745,8 @@
     "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
     "expected_seconds": 80,
     "prompt": "y = 2 sin 5x - cos x, where x is in radians. Find dy/dx.",
-    "answer": {
-      "expression": "10cos(5x) + sin(x)",
-      "subject": "dy/dx"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "2sin(5x) - cos(x)"
-    },
+    "answer": { "expression": "10cos(5x) + sin(x)", "subject": "dy/dx" },
+    "verify": { "method": "derivative", "function": "2sin(5x) - cos(x)" },
     "marks": 2,
     "hint": "Differentiate one term at a time. sin kx differentiates to k cos kx, and cos x differentiates to -sin x.",
     "explanation": "2 sin 5x differentiates to 10 cos 5x. cos x differentiates to -sin x, so -cos x differentiates to +sin x. So dy/dx = 10 cos 5x + sin x.",
@@ -850,20 +756,12 @@
       {
         "statement": "sin kx differentiates to k cos kx, with x in radians.",
         "ask": "What is the derivative of sin(kx) with respect to x, with x in radians?",
-        "engine": {
-          "kind": "derivative",
-          "function": "sin(k x)",
-          "answer": "k cos(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "sin(k x)", "answer": "k cos(k x)" }
       },
       {
         "statement": "cos kx differentiates to -k sin kx, with x in radians.",
         "ask": "What is the derivative of cos(kx) with respect to x, with x in radians?",
-        "engine": {
-          "kind": "derivative",
-          "function": "cos(k x)",
-          "answer": "-k sin(k x)"
-        }
+        "engine": { "kind": "derivative", "function": "cos(k x)", "answer": "-k sin(k x)" }
       }
     ],
     "citations": [
@@ -901,22 +799,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:14Z",
-          "notes": "model answered \"dy/dx = 10\\cos 5x + \\sin x\"; expected \"10cos(5x) + sin(x)\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:01:17Z",
-          "notes": "unsupported_claim (hint): The hint states derivative facts ('sin kx differentiates to k cos kx' and 'cos x differentiates to -sin x') that are not supported by the quoted source. The only cited source says 'and related sums, differences and constant multiples' and does not explicitly back up these differentiation rules.; unsupported_claim (explanation): The explanation uses unsupported derivative facts: '2 sin 5x differentiates to 10 cos 5x' and 'cos x differentiates to -sin x, so -cos x differentiates to +sin x'. The quoted source only supports sums, differences and constant multiples, not these specific differentiation rules."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -931,6 +813,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method derivative)",
           "at": "2026-12-01T05:01:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:06Z",
+          "notes": "unsupported_claim (explanation): The claim '2 sin 5x differentiates to 10 cos 5x' uses both the derivative of sin(5x) and the constant multiple rule. Only the derivative fact for sin kx is declared; the constant-multiple step is not declared and the cited source is only given as a location, not a quoted claim supporting this exact step.; unsupported_claim (explanation): The claim '-cos x differentiates to +sin x' uses the derivative of cos x together with the effect of a leading negative sign (constant multiple by -1). The derivative of cos kx is declared, but the constant-multiple step is not declared and is not supported by a quoted claim.; unsupported_claim (explanation): The final step 'So dy/dx = 10 cos 5x + sin x' depends on differentiating the sum/difference term by term. Although the source location is given, no quoted claim from the official source is provided to support this step, so under the stated rules this is unsupported.; relied on declared fact 1 (sin kx differentiates to k cos kx, with x in radians.); relied on declared fact 2 (cos kx differentiates to -k sin kx, with x in radians.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:19Z",
+          "notes": "model answered \"dy/dx = 10cos(5x) + sin(x)\"; expected \"10cos(5x) + sin(x)\""
         }
       ]
     }

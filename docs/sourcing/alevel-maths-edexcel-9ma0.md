@@ -241,14 +241,14 @@ hint and an explanation.
 
 ### Checks run (2026-12-01)
 
-| Step                 | Result                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 2 Quote check        | 69 pass, all exact                                                                                                |
-| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 50 pass, 19 fail (7 model slips, 12 format mismatches; none is an error in the item) |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 43 pass, 26 fail (25 "unsupported claim" only; 1 reviewer confusion)                 |
-| 4b Fact check        | **Not run** (capped): 24 items list `facts`, 9 of them with an engine proof                                       |
-| 5 Maths engine       | 54 of 54 numeric and worked items pass; 48 worked out by the engine from the function                             |
-| 6 Schema and links   | Pass                                                                                                              |
+| Step                 | Result                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2 Quote check        | 69 pass, all exact                                                                                                                                           |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 50 pass, 19 fail at first (7 model slips, 12 format mismatches; none is an error in the item); after the re-run 62 pass, 7 fail |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 43 pass, 26 fail at first (25 "unsupported claim" only; 1 reviewer confusion); after the re-run 54 pass, 15 fail                |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`, 9 of them with an engine proof                                                                                  |
+| 5 Maths engine       | 54 of 54 numeric and worked items pass; 48 worked out by the engine from the function                                                                        |
+| 6 Schema and links   | Pass                                                                                                                                                         |
 
 - **Blind answer failures** (not re-run to get a pass; the engine's own calculus agrees with every
   item):
@@ -263,6 +263,15 @@ hint and an explanation.
   hints and explanations, G1 to G3 mostly). G3 0115 is filed as "wrong answer" but its text agrees
   the marked option is right; it is confused by option numbering. Not re-run until the reviewer
   change (S5) lands.
+- **Re-run on 2026-12-01** (once, after the reviewer change #507 and the blind LaTeX fix #510
+  reached dev).
+  - Adversarial review, the 26 failures run again: 11 now pass, 15 still fail. Now 54 pass, 15
+    fail. Still failing: G1 0101, 0102, 0103, 0105, 0106; G2 0105, 0106, 0109; G3 0113, 0114,
+    0115; G4 0105, 0106; G6 0101, 0102. Thirteen are "unsupported claim" (for example the
+    constant-multiple step, or that a chord gradient is close to the tangent's). G1 0102 and
+    G3 0115 are filed as errors but their own text agrees the marked answer is right.
+  - Blind answer, the 12 format-only failures run again as an accuracy fix: all 12 now pass. Now
+    62 pass, 7 fail: the 7 model slips (not re-run).
 
 ## Still open
 
