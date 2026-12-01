@@ -50,7 +50,8 @@ multiplication (`3x`, `(x+1)(x+2)`) and `^` for powers are understood.
 `abs(2x - 1)` and `|2x - 1|` are the same modulus. Bars pair up from left to right, so
 `|x - 1||x + 1|` is a product of two moduli; bars inside bars are refused because `||x| - 3|` can
 be read two ways (write the inner one as `abs(...)`). An equation with a modulus is solved over
-the real numbers (`|2x - 1| = 5` gives 3 and -2). Letters are not assumed real, so `|x|^2` is not
+the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a step with a
+modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
 treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
 `packages/core` does not rewrite them.
 
