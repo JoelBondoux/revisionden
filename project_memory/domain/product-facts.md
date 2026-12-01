@@ -598,8 +598,10 @@ Tags: #product #rules #limits #defaults
   against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
   a constant, with a constant of integration required; definite as a value), `compose`,
   `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
-  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
-  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
+  `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
+  point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
+  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot

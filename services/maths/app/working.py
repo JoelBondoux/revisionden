@@ -22,6 +22,7 @@ from math import prod
 
 from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
+from app.equation import same_equation
 from app.equivalence import parse, reader, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
@@ -237,7 +238,8 @@ def _final_answer_correct(line: Line, expected: dict, read=parse) -> bool:
 def check_working(lines: list[str], expected: dict | None = None) -> WorkingResult:
     """Find the first line (0-based) that does not follow from the previous one.
 
-    ``expected`` is optional: ``{"solutions": [...]}`` for equations, or
+    ``expected`` is optional: ``{"equation": "..."}`` for an answer that is an equation in any
+    form (final line only), ``{"solutions": [...]}`` for equations, or
     ``{"expression": "...", "form": ...}`` for expressions (``factorised``, ``expanded`` or an
     answer form from ``app/forms.py``), either with an
     optional ``subject`` that the final line may state (``t = ...``). ``euler: true`` reads the
@@ -252,6 +254,14 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     # The item's way of reading: e as Euler's number, letters as real numbers (A-Level items).
     read = reader(euler=(expected or {}).get("euler", False), real=(expected or {}).get("real", False))
     parsed = _parse_lines(lines, subject, read)
+    if expected is not None and "equation" in expected:
+        # An answer that is an equation in any form (a line, a circle): only the final line is
+        # marked, as the same relation (app/equation.py). The lines before it are not judged.
+        return WorkingResult(
+            first_wrong_line=None,
+            final_answer_correct=same_equation(expected["equation"], lines[-1],
+                                               euler=expected.get("euler", False)),
+        )
     letter = read(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
     first_wrong = next(
         (i for i in range(1, len(parsed)) if not _follows(parsed[i - 1], parsed[i], letter)),

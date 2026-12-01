@@ -35,11 +35,16 @@ class ExpectedAnswer(BaseModel):
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
+    # An answer that is itself an equation, right in any form (a line, a circle): app/equation.py.
+    equation: str | None = None
 
     @model_validator(mode="after")
     def exactly_one_kind(self):
-        if (self.solutions is None) == (self.expression is None):
-            raise ValueError("Give either solutions or expression")
+        given = [v is not None for v in (self.solutions, self.expression, self.equation)]
+        if sum(given) != 1:
+            if self.equation is None:
+                raise ValueError("Give either solutions or expression")
+            raise ValueError("Give exactly one of solutions, expression or equation")
         return self
 
 
