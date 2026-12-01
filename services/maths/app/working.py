@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import Abs, Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
 from app.equivalence import parse
 from app.forms import FORMS, in_form
@@ -114,8 +114,18 @@ def _same_sets(a, b) -> bool:
     return a == b
 
 
-def _solution_set(line: Line, variable: Symbol):
-    return Union(*(solveset(eq.zero_form, variable, domain=S.Complexes) for eq in line.equations))
+def _has_modulus(line: Line) -> bool:
+    return any(eq.zero_form.has(Abs) for eq in line.equations)
+
+
+def _solution_set(line: Line, variable: Symbol, real: bool = False):
+    """The line's solutions: over the complex numbers, or the real numbers when ``real`` is set.
+
+    A modulus equation is about a real unknown (SymPy cannot invert a modulus over the complex
+    numbers), so a step with a modulus on either side of it is compared over the reals.
+    """
+    domain = S.Reals if real else S.Complexes
+    return Union(*(solveset(eq.zero_form, variable, domain=domain) for eq in line.equations))
 
 
 def _equations_follow(before: Line, after: Line, subject: Symbol | None = None) -> bool:
@@ -125,7 +135,8 @@ def _equations_follow(before: Line, after: Line, subject: Symbol | None = None) 
         return truth[0] == truth[1]
     if len(symbols) == 1:
         (variable,) = symbols
-        return _same_sets(_solution_set(before, variable), _solution_set(after, variable))
+        real = _has_modulus(before) or _has_modulus(after)
+        return _same_sets(_solution_set(before, variable, real), _solution_set(after, variable, real))
     if len(before.equations) != 1 or len(after.equations) != 1:
         return False
     ratio = simplify(before.equations[0].zero_form / after.equations[0].zero_form)
