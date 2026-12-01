@@ -128,7 +128,8 @@ and write answer.value to exactly that accuracy. When the answer is the value of
 function ("make t the subject", "find f^-1(x)"), set answer.subject (e.g. "t" or "f^-1(x)") so
 answers written "t = ..." are accepted.
 Short answers need only one written form: spaces, capitals, minus signs, × or *, ÷, superscripts,
-≤ and √ are matched automatically. Set answer.any_order: true when order does not matter (a
+≤ and √ are matched automatically (and units in their usual spellings, F25). Set
+answer.kind: "hex" for a hexadecimal answer (F24: 0x2F, 2f and 02F all match 2F). Set answer.any_order: true when order does not matter (a
 product, a sum, a list of values, x = 3, y = 2), and answer.units for units the answer may add
 (e.g. ["cm"]). Still list different forms of the value (√32 and 4√2, three and 3).
 Each interchangeable item goes through the pipeline on its own.
@@ -172,6 +173,22 @@ Green before PR: pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm test:
 When a topic set is done, message the lead (session <LEAD>) with: items per topic, any failures
 and why, near matches, and anything the owner must decide.
 ```
+
+## Step 2 progress: S4 Statistics (S1 to S6, 2026-11-27)
+
+67 draft items in `content/items/gcse-maths-higher/statistics/` (s1.json to s6.json): 32 numeric,
+17 multiple choice and 18 flashcards. Citations quote the S points on page 20 (PDF page 32). Data is
+given in the question (frequency tables, quartiles, cumulative frequencies), so no item needs a
+chart; frequency density is defined in the question.
+
+| Step                 | Result                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 67 pass, all exact                                                                             |
+| 3 Blind answer       | OpenAI: 66 pass. s4-0106 fails on the model's arithmetic (the estimated mean is 110 ÷ 10 = 11) |
+| 4 Adversarial review | OpenAI: 56 pass. 11 fail, mostly "unsupported claim"; s5-0106 is an inference the owner judges |
+| 4b Fact check        | Not run (needs Gemini): 9 items list `facts`                                                   |
+| 5 Maths engine       | All 32 numeric items pass                                                                      |
+| 6 Schema and links   | Pass                                                                                           |
 
 ## Step 2 progress: S4 (Ratio, Geometry, Probability, Statistics)
 
