@@ -33,7 +33,8 @@ const envSchema = z
     PASSKEY_RP_ID: z.string().min(1).optional(),
     AUTH_RATE_LIMITER: optionalRateLimiter,
     AI_RATE_LIMITER: optionalRateLimiter,
-    // Development only: also serve unverified (draft) content. Ignored in staging and production.
+    // Development and staging only (owner, 2026-12-01): also serve unverified (draft) content,
+    // each marked as a draft. Ignored in production.
     SERVE_DRAFT_CONTENT: z.enum(['true', 'false']).optional(),
     // Development only (J12c): testers may try every effect style. Ignored in staging and production.
     STYLE_TESTER: z.enum(['true', 'false']).optional(),
@@ -188,7 +189,7 @@ export function parseEnv(env: Record<string, unknown>): AppConfig & { raw: Worke
     ],
     aiGatewayUrl: e.AI_GATEWAY_URL,
     passkeyRpId: e.PASSKEY_RP_ID ?? new URL(e.WEB_ORIGIN).hostname,
-    serveDraftContent: e.ENVIRONMENT === 'development' && e.SERVE_DRAFT_CONTENT === 'true',
+    serveDraftContent: e.ENVIRONMENT !== 'production' && e.SERVE_DRAFT_CONTENT === 'true',
     styleTester: e.ENVIRONMENT === 'development' && e.STYLE_TESTER === 'true',
     friendsEnabled: e.ENVIRONMENT === 'development' && e.FRIENDS_ENABLED === 'true',
     ...(e.MATHS_ENGINE_URL ? { mathsEngineUrl: e.MATHS_ENGINE_URL } : {}),
