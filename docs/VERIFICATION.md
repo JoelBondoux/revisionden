@@ -123,6 +123,10 @@ A numeric answer from these methods takes `tolerance`, `decimal_places`, `signif
 another, so the line-by-line check does not apply, and an unchecked model solution is not allowed;
 the working goes in the explanation. An integral the engine cannot do is an error, never a pass.
 
+A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
+`{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
+differentiates to k e^(kx).
+
 Two options on existing methods, both off by default so nothing else changes: `real: true` on
 `solve` counts only real roots (x^3 + 2 = 10 has the one solution 2; by default complex roots
 count), and `euler: true` on `solve` or on a numeric `verify.expression` reads the letter e as

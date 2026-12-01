@@ -240,3 +240,23 @@ test('the schema refuses a method with the wrong fields', () => {
   );
   assert.equal(schemaOk(worked({ method: 'made_up', function: 'x' }, { expression: 'x' })), false);
 });
+
+test('a fact can be proved by an A-Level engine check', () => {
+  const item = worked(
+    { method: 'derivative', function: '4e^(3x)' },
+    { expression: '12e^(3x)' },
+    {
+      facts: [
+        {
+          statement: 'e^(kx) differentiates to k e^(kx).',
+          ask: 'What is the derivative of e^(kx) with respect to x?',
+          engine: { kind: 'derivative', function: 'e^(k x)', answer: 'k e^(k x)' },
+        },
+      ],
+    },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  const madeUp = structuredClone(item);
+  madeUp.facts[0].engine.kind = 'made_up';
+  assert.equal(schemaOk(madeUp), false);
+});

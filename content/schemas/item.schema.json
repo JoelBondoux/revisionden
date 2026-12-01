@@ -202,7 +202,13 @@
                   "cs_arithmetic",
                   "cs_base",
                   "cs_signed",
-                  "cs_logic_equivalence"
+                  "cs_logic_equivalence",
+                  "derivative",
+                  "integral",
+                  "derivative_roots",
+                  "compose",
+                  "inverse",
+                  "partial_fractions"
                 ]
               }
             }
