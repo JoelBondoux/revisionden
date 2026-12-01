@@ -39,7 +39,6 @@ from sympy import (
     conjugate,
     cos,
     exp,
-    expand,
     im,
     pi,
     re as real_part,
@@ -47,95 +46,29 @@ from sympy import (
     sin,
     solve,
 )
-from sympy.parsing.sympy_parser import parse_expr, rationalize
-
-from app.equivalence import (
-    ALLOWED,
-    FUNCTIONS,
-    MAX_LENGTH,
-    SCIENTIFIC_LITERAL,
-    TRANSFORMATIONS,
-    _bars,
-    _check_powers,
-    _sympy_core,
-)
+from app.equivalence import clearly_different, is_zero, parse
 from app.notation import normalise
 
 FORMS = ("cartesian", "modulus_argument", "exponential")
-COMPLEX_FUNCTIONS = {**FUNCTIONS, "arg": arg, "re": real_part, "im": im, "conj": conjugate}
 # Letters that are not unknowns in complex mode.
 RESERVED = {"i": I, "e": E}
-# Two values are the same when they agree to this many decimal places (worked out to 60 digits).
+COMPLEX_NAMES = {"arg": arg, "re": real_part, "im": im, "conj": conjugate, **RESERVED}
+# Signs and ranges (is the modulus positive, is the argument in range) are decided to this many digits.
 DIGITS = 60
-CLOSE = 10**-40
-
-
-def _names() -> dict:
-    names: dict = {letter: Symbol(letter) for letter in string.ascii_letters}
-    names.update(COMPLEX_FUNCTIONS)
-    names.update(RESERVED)
-    return names
-
-
-def _check_text(text: str) -> None:
-    if not text.strip():
-        raise ValueError("Expression is empty")
-    if len(text) > MAX_LENGTH:
-        raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
-    if not ALLOWED.match(text):
-        raise ValueError(f"Unsupported characters in expression: {text!r}")
-    if SCIENTIFIC_LITERAL.search(text):
-        raise ValueError("Write standard form as a x 10^n, not with e")
-    for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in COMPLEX_FUNCTIONS:
-            raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
 
 
 def parse_complex(text: str, evaluate: bool = True) -> Expr:
     """Parse one untrusted expression in complex mode, or raise ValueError.
 
-    With ``evaluate=False`` the expression keeps the shape it was written in (for form checks).
+    The engine's one reader (``equivalence.parse``) with the names of complex mode added. With
+    ``evaluate=False`` the expression keeps the shape it was written in (for form checks).
     """
-    text = normalise(text)
-    _check_text(text)
-    text = _bars(text)
-    def read(flag: bool) -> Expr:
-        result = parse_expr(
-            text,
-            local_dict=_names(),
-            global_dict={"__builtins__": {}, **_sympy_core()},
-            transformations=TRANSFORMATIONS + (rationalize,),
-            evaluate=flag,
-        )
-        if not isinstance(result, Expr):  # a bare function name such as "arg"
-            raise ValueError(f"Could not read expression: {text!r}")
-        return result
-
-    try:
-        # Read the shape first and check its powers BEFORE anything is evaluated, so that input
-        # such as 9^9^9 is refused instead of being worked out.
-        written = read(False)
-        _check_powers(written)
-        return read(True) if evaluate else written
-    except ValueError:
-        raise
-    except Exception as err:  # SymPy raises many error types for malformed input
-        raise ValueError(f"Could not read expression: {text!r}") from err
-
-
-def _is_zero(difference: Expr) -> bool:
-    """True when the expression is zero: exactly if SymPy can show it, else to 40 decimal places."""
-    if difference.free_symbols:
-        return simplify(expand(difference)) == 0
-    if simplify(difference) == 0:
-        return True
-    value = N(difference, DIGITS)
-    return bool(abs(value) < CLOSE)
+    return parse(text, evaluate=evaluate, names=COMPLEX_NAMES)
 
 
 def complex_equal(a: str, b: str) -> bool:
     """True when two expressions are the same complex number (or the same expression in letters)."""
-    return _is_zero(parse_complex(a) - parse_complex(b))
+    return is_zero(parse_complex(a) - parse_complex(b))
 
 
 def _flat(expr: Expr, kind) -> list[Expr]:
@@ -146,7 +79,7 @@ def _flat(expr: Expr, kind) -> list[Expr]:
 
 
 def _is_real_number(expr: Expr) -> bool:
-    return not expr.free_symbols and _is_zero(im(expr))
+    return not expr.free_symbols and is_zero(im(expr))
 
 
 def _is_positive_real(expr: Expr) -> bool:
@@ -158,9 +91,9 @@ def _is_principal(angle: Expr) -> bool:
     if not _is_real_number(angle):
         return False
     angle = simplify(real_part(angle))
-    if _is_zero(angle + pi):
+    if is_zero(angle + pi):
         return False
-    if _is_zero(angle - pi):
+    if is_zero(angle - pi):
         return True
     return bool(-pi < N(angle, DIGITS)) and bool(N(angle, DIGITS) < pi)
 
@@ -198,7 +131,7 @@ def _modulus_argument(written: Expr) -> bool:
     if len(parts) != 2 or len(sines) != 1 or I not in parts:
         return False
     angle = cosine[0].args[0]
-    if not _is_zero(angle - sines[0].args[0]) or not _is_principal(angle):
+    if not is_zero(angle - sines[0].args[0]) or not _is_principal(angle):
         return False
     modulus = [f for f in factors if f is not brackets[0]]
     return all(_plain(m) for m in modulus) and _is_positive_real(Mul(*modulus))
@@ -246,28 +179,38 @@ def _equation(text: str) -> Expr:
 
 
 def roots_match(equation: str, answers: list[str], variable: str = "z") -> bool:
-    """True when the answers are exactly the distinct complex roots of the equation, in any order."""
+    """True when the answers are exactly the distinct complex roots of the equation, in any order.
+
+    Exact: each answer is proved to satisfy the equation, the answers are proved to be different
+    from one another, and there are as many of them as the equation has distinct roots. A value
+    that is merely close to a root is not a root."""
     if variable in RESERVED or len(variable) != 1 or variable not in string.ascii_letters:
         raise ValueError(f"{variable!r} cannot be the unknown in complex mode")
+    unknown, expression = Symbol(variable), _equation(equation)
     try:
-        expected = [N(root, DIGITS) for root in solve(_equation(equation), Symbol(variable))]
+        expected = solve(expression, unknown)
     except NotImplementedError as err:
         raise ValueError(f"could not solve {equation!r}") from err
-    given = [N(parse_complex(a), DIGITS) for a in answers]
+    given = [parse_complex(a) for a in answers]
     if any(g.free_symbols for g in given) or any(e.free_symbols for e in expected):
         raise ValueError("complex roots must be numbers")
-
-    def distinct(values: list) -> list:
-        kept: list = []
-        for value in values:
-            if not any(abs(value - other) < CLOSE for other in kept):
-                kept.append(value)
-        return kept
-
-    expected = distinct(expected)
-    if len(distinct(given)) != len(given) or len(given) != len(expected):
+    expected = _distinct(expected)
+    if len(_distinct(given)) != len(given) or len(given) != len(expected):
         return False
-    return all(any(abs(e - g) < CLOSE for g in given) for e in expected)
+    return all(is_zero(expression.subs(unknown, g)) for g in given)
+
+
+def _distinct(values: list[Expr]) -> list[Expr]:
+    """The values with repeats removed. Two values are one root when they are proved equal and two
+    roots when they are proved different; if neither can be proved, the check is refused."""
+    kept: list[Expr] = []
+    for value in values:
+        if any(is_zero(value - other) for other in kept):
+            continue
+        if not all(clearly_different(value, other) for other in kept):
+            raise ValueError("could not tell whether two of the roots are the same")
+        kept.append(value)
+    return kept
 
 
 def _value(check: dict) -> str | None:
@@ -320,29 +263,32 @@ ALTERNATIVES = re.compile(r"\s+or\s+|,")
 MAX_LINES = 50
 
 
-def _roots(equations: list[tuple[Expr, Expr]]) -> list | None:
-    """The distinct complex roots of a line of equations in one unknown, as numbers; None when the
-    line has no unknown or more than one."""
+def _roots(equations: list[tuple[Expr, Expr]]) -> tuple[Symbol, list[Expr]] | None:
+    """The unknown and the exact complex roots of a line of equations in one unknown; None when
+    the line has no unknown or more than one."""
     symbols = set().union(*((lhs - rhs).free_symbols for lhs, rhs in equations))
     if len(symbols) != 1:
         return None
     (unknown,) = symbols
-    found: list = []
+    found: list[Expr] = []
     try:
         for lhs, rhs in equations:
-            for root in solve(lhs - rhs, unknown):
-                value = N(root, DIGITS)
-                if value.free_symbols:
-                    return None
-                if not any(abs(value - other) < CLOSE for other in found):
-                    found.append(value)
+            found.extend(solve(lhs - rhs, unknown))
     except NotImplementedError as err:
         raise ValueError("could not solve a line of working") from err
-    return found
+    if any(root.free_symbols for root in found):
+        return None
+    return unknown, found
 
 
-def _same_roots(a: list, b: list) -> bool:
-    return len(a) == len(b) and all(any(abs(x - y) < CLOSE for y in b) for x in a)
+def _solves(equations: list[tuple[Expr, Expr]], unknown: Symbol, root: Expr) -> bool:
+    """True when the root is proved to satisfy one of the line's equations."""
+    return any(is_zero((lhs - rhs).subs(unknown, root)) for lhs, rhs in equations)
+
+
+def _same_set(a: list[Expr], b: list[Expr]) -> bool:
+    """True when two lists of numbers are the same set, each match proved exactly."""
+    return all(any(is_zero(x - y) for y in b) for x in a) and all(any(is_zero(y - x) for x in a) for y in b)
 
 
 def _read_line(text: str) -> tuple[str, Expr | None, list[tuple[Expr, Expr]], list[str]]:
@@ -365,11 +311,14 @@ def _line_follows(before, after) -> bool:
     if (before[1] is None) != (after[1] is None):
         return False  # an expression never follows from an equation, or the other way round
     if before[1] is not None:
-        return _is_zero(before[1] - after[1])
+        return is_zero(before[1] - after[1])
     roots_before, roots_after = _roots(before[2]), _roots(after[2])
-    if roots_before is None or roots_after is None:
+    if roots_before is None or roots_after is None or roots_before[0] != roots_after[0]:
         return False
-    return _same_roots(roots_before, roots_after)
+    # The same roots: every root of each line is proved to satisfy the other line.
+    unknown = roots_before[0]
+    return all(_solves(after[2], unknown, root) for root in roots_before[1]) and all(
+        _solves(before[2], unknown, root) for root in roots_after[1])
 
 
 def _final(line, expected: dict) -> tuple[bool, bool | None]:
@@ -385,22 +334,19 @@ def _final(line, expected: dict) -> tuple[bool, bool | None]:
         for index, (lhs, rhs) in enumerate(equations):
             # Each equation must state a value: <letter> = <number>, either way round.
             if isinstance(lhs, Symbol) and not rhs.free_symbols:
-                values.append(N(rhs, DIGITS))
+                values.append(rhs)
                 written.append(sides_text[2 * index + 1])
             elif isinstance(rhs, Symbol) and not lhs.free_symbols:
-                values.append(N(lhs, DIGITS))
+                values.append(lhs)
                 written.append(sides_text[2 * index])
             else:
                 return False, None
-        wanted = [N(parse_complex(s), DIGITS) for s in expected["solutions"]]
-        distinct: list = []
-        for value in values:
-            if not any(abs(value - other) < CLOSE for other in distinct):
-                distinct.append(value)
-        if len(distinct) != len(values) or not _same_roots(values, wanted):
+        wanted = [parse_complex(s) for s in expected["solutions"]]
+        repeated = any(is_zero(x - y) for i, x in enumerate(values) for y in values[:i])
+        if repeated or len(values) != len(wanted) or not _same_set(values, wanted):
             return False, None
     else:
-        if expression is None or not _is_zero(expression - parse_complex(expected["expression"])):
+        if expression is None or not is_zero(expression - parse_complex(expected["expression"])):
             return False, None
         written = [text]
     if form is None:
