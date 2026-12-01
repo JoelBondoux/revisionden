@@ -784,7 +784,6 @@
     "topic": "gcse-maths-h-g25",
     "type": "flashcard",
     "difficulty": 1,
-    "tier": "higher",
     "learning_point": "gcse-maths-h-g25-lp-vector-recall",
     "expected_seconds": 10,
     "front": "Two vectors where one is a multiple of the other are …",

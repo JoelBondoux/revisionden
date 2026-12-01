@@ -481,7 +481,7 @@ Tags: #product #rules #limits #defaults
   1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
   Foundation (S4, lead ruling 2026-12-01): every learning point taught at Foundation has at least 3
   items a Foundation pupil can see and at least 2 of them at difficulty 1 or 2
-  (`scripts/content/tiers.test.mjs`); 45 Foundation easy items were written for this.
+  (`scripts/content/tiers.test.mjs`); 48 Foundation easy items were written for this.
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -500,12 +500,16 @@ Tags: #product #rules #limits #defaults
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
 - GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
   Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
-  with `tier: "higher"` on the 72 that are Higher only and `higher_only: true` on the 11 wholly
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
   Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
   Higher because their only plain-type words are formula symbols). An item may narrow itself with
-  its own `tier: "higher"` (31 items on 22 split learning points, each with a written Higher criterion
-  quoted from the DfE bold text and every item listed in `scripts/content/tiers.test.mjs`, so a new
-  item on a split point fails until it is classified);
+  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
+  it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
+  scope fails until it has a row;
   it can never widen its learning point. Everything else is for both tiers. Source of the split:
   the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
   on the content identified by the standard and the underlined type" and "Only the more highly
