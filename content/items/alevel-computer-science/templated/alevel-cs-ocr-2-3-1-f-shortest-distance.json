@@ -311,6 +311,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:25Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:31Z",
+          "notes": "wrong_answer (answer): The accepted answer 9 is not correct. Checking paths from A to E: A-C-E = 8+5 = 13, A-B-C-E = 4+4+5 = 13, A-B-D-E = 4+2+3 = 9, and A-B-D-F-E = 4+2+4+2 = 12. So the shortest path length is 9 only if all listed weights are used as given; however A-B-D-E does total 9, so the numeric answer is correct. The issue is that another path A-B-D-E is indeed shortest, so no wrong answer here.; unsupported_claim (question): The item relies on graph shortest-path content, but the quoted OCR source contains no actual quotation ('no quote yet'). The provided official sources therefore do not evidence that this graph/shortest-path content is supported.; unsupported_claim (explanation): The explanation states 'The shortest path is A-B-D-E, of length 9.' This is a factual claim about the graph, but the official sources quoted do not support any graph-theory content because the OCR source has no quote and the DfE source only gives the very broad phrase 'following and writing algorithms'.; confidence medium"
         }
       ]
     }
@@ -378,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:34Z",
+          "notes": "model answered \"17\"; expected \"16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:37Z",
+          "notes": "unsupported_claim (question): The item relies on knowledge of shortest-path algorithms/weighted graph pathfinding, but the cited OCR source provides no actual quotation ('(no quote yet)'). Without a quoted source supporting this specific graph/algorithm content, the question content is not backed by the official sources supplied.; unsupported_claim (explanation): The explanation states 'The shortest path is A-B-D-F, of length 16.' This factual claim is not backed by any quoted official source. The instructions require any factual claim in the explanation to have a quoted source."
         }
       ]
     }
@@ -445,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:40Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:43Z",
+          "notes": "unsupported_claim (question): The item relies on specific graph-theory content (weighted graph shortest path) but the only quoted support is the very general phrase \"following and writing algorithms\". No quoted source is provided that specifically backs graphs, weighted edges, or shortest-path problems.; unsupported_claim (explanation): The statement \"The shortest path is A-C-D, of length 9\" is a factual claim about this graph, but the quoted sources do not support this specific claim. Per the instructions, any factual claim in the explanation needs a quoted source."
         }
       ]
     }
@@ -512,6 +560,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:45Z",
+          "notes": "model answered \"11\"; expected \"11\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:15:49Z",
+          "notes": "unsupported_claim (question): The item tests knowledge of shortest-path calculation on a weighted graph, but the only quoted support is OCR source 1 with no actual quote ('(no quote yet)') and DfE source 2 saying only 'following and writing algorithms'. Without a quoted source explicitly covering shortest-path algorithms or weighted graphs, the graph-specific content is not backed by the provided official sources.; unsupported_claim (explanation): The statement 'The shortest path is A-C-E-F, of length 11' is a factual claim that requires support from the quoted sources under the instructions. The provided sources do not contain a quote supporting this graph-specific claim."
         }
       ]
     }

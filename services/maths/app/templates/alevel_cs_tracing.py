@@ -133,7 +133,7 @@ def _write_bubble_count(p):
     return {
         "prompt": f"{BUBBLE} It stops after the first pass that makes no swaps. List: "
                   f"{_commas(data)}. How many passes does it make, counting that last pass?",
-        "answer": {"accepted": [str(n)]},
+        "answer": {"accepted": [str(n), f"{n} passes"]},
         "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
         "explanation": "Pass by pass: " + "; ".join(
             f"after pass {i + 1}, {_commas(x)}" for i, x in enumerate(run.passes))

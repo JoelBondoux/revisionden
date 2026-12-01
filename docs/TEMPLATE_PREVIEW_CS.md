@@ -876,49 +876,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 22, 57, 47, 46, 43, 59
 - **Explanation:** Pass by pass: after pass 1, 22, 57, 47, 46, 43, 59.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 47, 12, 38, 21, 7, 41. What is the list after pass 2? Give the items separated by commas.
 
 - **Answer:** 12, 21, 7, 38, 41, 47
 - **Explanation:** Pass by pass: after pass 1, 12, 38, 21, 7, 41, 47; after pass 2, 12, 21, 7, 38, 41, 47.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 3. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 38, 48, 41, 17, 58, 56. What is the list after pass 1? Give the items separated by commas.
 
 - **Answer:** 38, 41, 17, 48, 56, 58
 - **Explanation:** Pass by pass: after pass 1, 38, 41, 17, 48, 56, 58.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 10, 59, 29, 8, 9, 11. What is the list after pass 1? Give the items separated by commas.
 
 - **Answer:** 10, 29, 8, 9, 11, 59
 - **Explanation:** Pass by pass: after pass 1, 10, 29, 8, 9, 11, 59.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 5. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 40, 23, 17, 39, 27, 45. What is the list after pass 2? Give the items separated by commas.
 
 - **Answer:** 17, 23, 27, 39, 40, 45
 - **Explanation:** Pass by pass: after pass 1, 23, 17, 39, 27, 40, 45; after pass 2, 17, 23, 27, 39, 40, 45.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 56, 34, 4, 30, 38, 21. What is the list after pass 3? Give the items separated by commas.
 
 - **Answer:** 4, 30, 21, 34, 38, 56
 - **Explanation:** Pass by pass: after pass 1, 34, 4, 30, 38, 21, 56; after pass 2, 4, 30, 34, 21, 38, 56; after pass 3, 4, 30, 21, 34, 38, 56.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. List: 31, 50, 57, 22, 26, 9. What is the list after pass 2? Give the items separated by commas.
 
 - **Answer:** 31, 22, 26, 9, 50, 57
 - **Explanation:** Pass by pass: after pass 1, 31, 50, 22, 26, 9, 57; after pass 2, 31, 22, 26, 9, 50, 57.
 - **Hint:** Work through one pass at a time, writing the list down after each pass.
-- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-bubble-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count (alevel-cs-ocr-2-3-1-f, 7 questions)
 
@@ -978,49 +978,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 11, 12, 26, 37, 48, 20
 - **Explanation:** Pass by pass: after pass 1, 11, 26, 12, 48, 37, 20; after pass 2, 11, 12, 26, 48, 37, 20; after pass 3, 11, 12, 26, 48, 37, 20; after pass 4, 11, 12, 26, 37, 48, 20.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 45, 40, 21, 4, 11, 8. What is the list after pass 3? Give the items separated by commas.
 
 - **Answer:** 4, 21, 40, 45, 11, 8
 - **Explanation:** Pass by pass: after pass 1, 40, 45, 21, 4, 11, 8; after pass 2, 21, 40, 45, 4, 11, 8; after pass 3, 4, 21, 40, 45, 11, 8.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 3. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 58, 40, 48, 52, 29, 54. What is the list after pass 3? Give the items separated by commas.
 
 - **Answer:** 40, 48, 52, 58, 29, 54
 - **Explanation:** Pass by pass: after pass 1, 40, 58, 48, 52, 29, 54; after pass 2, 40, 48, 58, 52, 29, 54; after pass 3, 40, 48, 52, 58, 29, 54.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 20, 22, 16, 33, 29, 36. What is the list after pass 2? Give the items separated by commas.
 
 - **Answer:** 16, 20, 22, 33, 29, 36
 - **Explanation:** Pass by pass: after pass 1, 20, 22, 16, 33, 29, 36; after pass 2, 16, 20, 22, 33, 29, 36.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 5. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 53, 28, 30, 5, 47, 50. What is the list after pass 2? Give the items separated by commas.
 
 - **Answer:** 28, 30, 53, 5, 47, 50
 - **Explanation:** Pass by pass: after pass 1, 28, 53, 30, 5, 47, 50; after pass 2, 28, 30, 53, 5, 47, 50.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 9, 5, 50, 29, 7, 41. What is the list after pass 3? Give the items separated by commas.
 
 - **Answer:** 5, 9, 29, 50, 7, 41
 - **Explanation:** Pass by pass: after pass 1, 5, 9, 50, 29, 7, 41; after pass 2, 5, 9, 50, 29, 7, 41; after pass 3, 5, 9, 29, 50, 7, 41.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 15, 47, 51, 23, 42, 24. What is the list after pass 4? Give the items separated by commas.
 
 - **Answer:** 15, 23, 42, 47, 51, 24
 - **Explanation:** Pass by pass: after pass 1, 15, 47, 51, 23, 42, 24; after pass 2, 15, 47, 51, 23, 42, 24; after pass 3, 15, 23, 47, 51, 42, 24; after pass 4, 15, 23, 42, 47, 51, 24.
 - **Hint:** After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.
-- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-insertion-sort-pass-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-f-quick-sort-partition (alevel-cs-ocr-2-3-1-f, 7 questions)
 
@@ -1029,49 +1029,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 24, 29, 33, 60, 41, 56
 - **Explanation:** The pivot is 33. Smaller: 24, 29. The others: 60, 41, 56. So the list is 24, 29, 33, 60, 41, 56.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 30, 50, 48, 6, 53, 46. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 6, 30, 50, 48, 53, 46
 - **Explanation:** The pivot is 30. Smaller: 6. The others: 50, 48, 53, 46. So the list is 6, 30, 50, 48, 53, 46.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 3. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 53, 48, 55, 5, 19, 38. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 48, 5, 19, 38, 53, 55
 - **Explanation:** The pivot is 53. Smaller: 48, 5, 19, 38. The others: 55. So the list is 48, 5, 19, 38, 53, 55.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 35, 23, 55, 42, 58, 13. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 23, 13, 35, 55, 42, 58
 - **Explanation:** The pivot is 35. Smaller: 23, 13. The others: 55, 42, 58. So the list is 23, 13, 35, 55, 42, 58.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 5. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 26, 20, 36, 33, 49, 22. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 20, 22, 26, 36, 33, 49
 - **Explanation:** The pivot is 26. Smaller: 20, 22. The others: 36, 33, 49. So the list is 20, 22, 26, 36, 33, 49.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 27, 51, 6, 31, 42, 29. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 6, 27, 51, 31, 42, 29
 - **Explanation:** The pivot is 27. Smaller: 6. The others: 51, 31, 42, 29. So the list is 6, 27, 51, 31, 42, 29.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 23, 53, 52, 3, 16, 33. What is the list after the first partition? Give the items separated by commas.
 
 - **Answer:** 3, 16, 23, 53, 52, 33
 - **Explanation:** The pivot is 23. Smaller: 3, 16. The others: 53, 52, 33. So the list is 3, 16, 23, 53, 52, 33.
 - **Hint:** Pick out the items smaller than the first item, keeping their order, then the rest.
-- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-f-t-quick-sort-partition-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-f-binary-search-steps (alevel-cs-ocr-2-3-1-f, 7 questions)
 
@@ -1080,49 +1080,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 51, 11, 34
 - **Explanation:** Step by step: low 0, high 8, mid 4, item 51; low 0, high 3, mid 1, item 11; low 2, high 3, mid 2, item 34. It finds 34 at position 2.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. A binary search looks for 37 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 8, 9, 13, 21, 26, 27, 45, 56, 57, 62, 73, 77. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 27, 57, 45
 - **Explanation:** Step by step: low 0, high 11, mid 5, item 27; low 6, high 11, mid 8, item 57; low 6, high 7, mid 6, item 45. It stops without finding it.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 3. A binary search looks for 93 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 2, 4, 17, 21, 26, 28, 32, 41, 67, 85, 91, 92. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 28, 67, 91, 92
 - **Explanation:** Step by step: low 0, high 11, mid 5, item 28; low 6, high 11, mid 8, item 67; low 9, high 11, mid 10, item 91; low 11, high 11, mid 11, item 92. It stops without finding it.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. A binary search looks for 12 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 12, 21, 38, 46, 61, 78, 81, 83, 90, 96, 99. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 61, 21, 4, 12
 - **Explanation:** Step by step: low 0, high 11, mid 5, item 61; low 0, high 4, mid 2, item 21; low 0, high 1, mid 0, item 4; low 1, high 1, mid 1, item 12. It finds 12 at position 1.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 5. A binary search looks for 8 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 5, 7, 8, 14, 41, 48, 60, 82, 90, 96. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 41, 7, 8
 - **Explanation:** Step by step: low 0, high 9, mid 4, item 41; low 0, high 3, mid 1, item 7; low 2, high 3, mid 2, item 8. It finds 8 at position 2.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. A binary search looks for 83 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 23, 38, 47, 50, 63, 66, 76, 83. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 50, 66, 76, 83
 - **Explanation:** Step by step: low 0, high 8, mid 4, item 50; low 5, high 8, mid 6, item 66; low 7, high 8, mid 7, item 76; low 8, high 8, mid 8, item 83. It finds 83 at position 8.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. A binary search looks for 72 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 36, 42, 65, 66, 88, 89, 91, 92, 93. Which items does it look at, in order? Give them separated by commas.
 
 - **Answer:** 66, 91, 88
 - **Explanation:** Step by step: low 0, high 9, mid 4, item 66; low 5, high 9, mid 7, item 91; low 5, high 6, mid 5, item 88. It stops without finding it.
 - **Hint:** Keep track of low, high and mid at every step.
-- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-binary-search-steps-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-f-shortest-distance (alevel-cs-ocr-2-3-1-f, 7 questions)
 
@@ -1131,49 +1131,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 12
 - **Explanation:** The shortest path is A-B-C-E, of length 12.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 2, B-C 3, B-D 1, C-D 2, C-E 1, D-E 3, D-F 5, E-F 4. What is the length of the shortest path from A to E?
 
 - **Answer:** 3
 - **Explanation:** The shortest path is A-C-E, of length 3.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 3. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 1, A-C 3, B-C 6, B-D 6, C-D 1, C-E 2, D-E 2, D-F 7, E-F 1. What is the length of the shortest path from A to F?
 
 - **Answer:** 6
 - **Explanation:** The shortest path is A-C-E-F, of length 6.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 4. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 4, A-C 8, B-C 4, B-D 2, C-D 6, C-E 5, D-E 3, D-F 4, E-F 2. What is the length of the shortest path from A to E?
 
 - **Answer:** 9
 - **Explanation:** The shortest path is A-B-D-E, of length 9.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 5. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 7, A-C 7, B-C 6, B-D 1, C-D 2, C-E 2, D-E 8, D-F 8, E-F 8. What is the length of the shortest path from A to F?
 
 - **Answer:** 16
 - **Explanation:** The shortest path is A-B-D-F, of length 16.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 6. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 1, B-C 6, B-D 7, C-D 8, C-E 7, D-E 3, D-F 2, E-F 7. What is the length of the shortest path from A to D?
 
 - **Answer:** 9
 - **Explanation:** The shortest path is A-C-D, of length 9.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 2, B-C 5, B-D 4, C-D 4, C-E 2, D-E 2, D-F 7, E-F 7. What is the length of the shortest path from A to F?
 
 - **Answer:** 11
 - **Explanation:** The shortest path is A-C-E-F, of length 11.
 - **Hint:** Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.
-- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-f-t-shortest-distance-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-e-stack-contents (alevel-cs-ocr-2-3-1-e, 7 questions)
 
@@ -1182,49 +1182,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 58, 32
 - **Explanation:** The pops remove 35, 10, 14, in that order. The stack is left holding 58, 32, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, pop, push 38, push 29, pop, push 46, push 57, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 38, 46
 - **Explanation:** The pops remove 4, 29, 57, in that order. The stack is left holding 38, 46, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 3. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 16, push 26, pop, push 7, push 46, push 38, push 60, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 16, 7, 46, 38
 - **Explanation:** The pops remove 26, 60, in that order. The stack is left holding 16, 7, 46, 38, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 6, pop, push 20, pop, push 10, push 18, push 17, push 52. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 10, 18, 17, 52
 - **Explanation:** The pops remove 6, 20, in that order. The stack is left holding 10, 18, 17, 52, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass.
 
 ### 5. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 58, push 32, push 29, pop, push 54, push 14, pop, push 9. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 58, 32, 54, 9
 - **Explanation:** The pops remove 29, 14, in that order. The stack is left holding 58, 32, 54, 9, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, push 28, push 16, pop, pop, pop, push 49, push 50. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 49, 50
 - **Explanation:** The pops remove 16, 28, 4, in that order. The stack is left holding 49, 50, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 60, push 30, push 34, pop, push 59, push 57, pop, push 42. Which items are in the stack now, from bottom to top? Give them separated by commas.
 
 - **Answer:** 60, 30, 59, 42
 - **Explanation:** The pops remove 34, 57, in that order. The stack is left holding 60, 30, 59, 42, bottom to top.
 - **Hint:** Write the stack down after each operation, with the top at the right.
-- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-3-1-e-t-stack-contents-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-e-circular-queue-pointers (alevel-cs-ocr-2-3-1-e, 7 questions)
 
@@ -1233,49 +1233,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 4, 0
 - **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 2. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 32, enqueue 16, dequeue, enqueue 13, enqueue 22, enqueue 57, dequeue, dequeue, enqueue 36. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 3, 1
 - **Explanation:** After 7 enqueues and 3 dequeues, wrapping round after position 4, the front pointer is 3 and the rear pointer is 1.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 3. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 8, dequeue, enqueue 22, enqueue 51, dequeue, dequeue, enqueue 32, enqueue 36, enqueue 8, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 4, 0
 - **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 4. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 37, enqueue 5, dequeue, dequeue, dequeue, enqueue 23, dequeue, enqueue 28, enqueue 20. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 4, 0
 - **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 5. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 36, dequeue, enqueue 56, enqueue 39, enqueue 52, dequeue, dequeue, enqueue 6, enqueue 42, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 4, 0
 - **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 6. A circular queue is stored in an array with 4 positions, numbered 0 to 3. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 3 goes back to 0. It carries out these operations: enqueue 2, dequeue, enqueue 43, dequeue, enqueue 31, enqueue 20, enqueue 13, dequeue, dequeue, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 1, 0
 - **Explanation:** After 5 enqueues and 5 dequeues, wrapping round after position 3, the front pointer is 1 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer fail, adversarial-review fail.
 
 ### 7. A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 39, enqueue 45, enqueue 17, enqueue 31, dequeue, dequeue, dequeue, dequeue, enqueue 32, enqueue 38. What are the front and rear pointers now? Give them as front, rear, separated by commas.
 
 - **Answer:** 4, 0
 - **Explanation:** After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.
 - **Hint:** Keep both pointers written down and update one of them at each operation.
-- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-2-3-1-e-tree-traversal (alevel-cs-ocr-2-3-1-e, 7 questions)
 
@@ -1284,46 +1284,46 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 26, 21, 63, 50, 62, 75, 74
 - **Explanation:** The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 2. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 20, 58, 2, 9, 68, 94, 4. A post-order traversal visits a node's left subtree, then its right subtree, then the node. What does a post-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 4, 9, 2, 94, 68, 58, 20
 - **Explanation:** The root is 20. Walking the tree post-order gives 4, 9, 2, 94, 68, 58, 20.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-02`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 3. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 80, 33, 83, 91, 84, 35, 40. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 80, 33, 35, 40, 83, 91, 84
 - **Explanation:** The root is 80. Walking the tree pre-order gives 80, 33, 35, 40, 83, 91, 84.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-03`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 4. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 55, 52, 82, 9, 86, 80, 11. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 55, 52, 9, 11, 82, 80, 86
 - **Explanation:** The root is 55. Walking the tree pre-order gives 55, 52, 9, 11, 82, 80, 86.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-04`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 5. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 36, 62, 5, 64, 14, 99, 21. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 5, 14, 21, 36, 62, 64, 99
 - **Explanation:** The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-05`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 6. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 72, 58, 59, 62, 11, 95, 47. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 72, 58, 11, 47, 59, 62, 95
 - **Explanation:** The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-06`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-06`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.
 
 ### 7. Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 12, 66, 89, 10, 49, 90, 44. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.
 
 - **Answer:** 10, 12, 44, 49, 66, 89, 90
 - **Explanation:** The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
-- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review fail.

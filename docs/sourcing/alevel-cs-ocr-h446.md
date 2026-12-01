@@ -84,6 +84,18 @@ committed (public repository); the quote checker caches it outside the repo.
   2026-12-01).
 - Quote check, 2026-12-01: the DfE quote is found exactly on page 2; the OCR location citation is
   reported as "no quote yet", as expected until the location-citation type lands.
+- Model checks on every item, 2026-12-01 (OpenAI `gpt-5.4-2026-03-05`): blind answer passed 49
+  of 63 and adversarial review 1 of 63. Every failure was checked; none found a wrong answer:
+  - The 14 blind-answer failures are the model's own tracing errors (for example "5" passes
+    where the list sorts in 4, or a binary search stopping too early). The template's recheck and
+    the tests' separate implementations agree with every stored answer. They go to individual
+    review, not a re-run.
+  - Almost every review failure is `unsupported_claim`: with OCR cited by location only, the
+    one quoted line ("following and writing algorithms") does not state how each algorithm
+    works. That is expected under the ruling; each procedure is listed in `facts` for the
+    fact-check stage. One review (shortest distance, item 04) called 9 wrong and then worked out
+    that 9 is right; a brute force over every path confirms 9.
+  - From the model check: a pass-count answer now also accepts "4 passes".
 - Unsupported by any quoted source (listed in `facts`): how each algorithm and data structure
   works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
   binary search trees and their traversals).

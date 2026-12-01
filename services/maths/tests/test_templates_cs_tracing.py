@@ -97,7 +97,7 @@ def test_the_number_of_bubble_sort_passes_counts_the_pass_with_no_swaps():
     for item in generate(_template("bubble-sort-pass-count"), 7, NOW):
         assert "no swaps" in item["prompt"]
         passes = _bubble(_after(item["prompt"], "List: "))
-        assert item["answer"]["accepted"] == [str(len(passes))]
+        assert item["answer"]["accepted"][0] == str(len(passes))
 
 
 def test_an_insertion_sort_pass_is_recomputed():
@@ -216,3 +216,10 @@ def test_a_tree_question_is_not_a_chain_or_a_copy_of_the_input():
     for item in generate(_template("tree-traversal"), 7, NOW):
         values = _after(item["prompt"], "inserted in this order: ")
         assert _answer_list(item) != values, item["id"]
+
+
+# Model check, 2026-12-01: "4 passes" is a right answer to "How many passes does it make?".
+def test_a_pass_count_also_accepts_the_word_passes():
+    for item in generate(_template("bubble-sort-pass-count"), 7, NOW):
+        n = item["answer"]["accepted"][0]
+        assert f"{n} passes" in item["answer"]["accepted"], item["id"]
