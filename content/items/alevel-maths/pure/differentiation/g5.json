@@ -12,7 +12,9 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "-(2*3)/(2*4)"
+      "method": "implicit_derivative",
+      "equation": "x^2 + y^2 = 25",
+      "point": ["3", "4"]
     },
     "marks": 3,
     "hint": "Differentiate every term with respect to x. A term in y differentiates as usual and is then multiplied by dy/dx. Put the coordinates in, then solve for dy/dx.",
@@ -42,15 +44,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method implicit_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:45Z",
+          "at": "2026-12-01T05:00:30Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -58,7 +60,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:05Z",
+          "at": "2026-12-01T05:00:38Z",
           "notes": "model answered \"-3/4\"; expected \"-3/4\""
         },
         {
@@ -66,7 +68,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:06Z",
+          "at": "2026-12-01T05:00:40Z",
           "notes": "no problems found"
         },
         {
@@ -75,15 +77,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method implicit_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }
@@ -101,7 +103,9 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "-(2*1 + 2)/(1 + 2*2)"
+      "method": "implicit_derivative",
+      "equation": "x^2 + x y + y^2 = 7",
+      "point": ["1", "2"]
     },
     "marks": 4,
     "hint": "Differentiate every term with respect to x. A term in y differentiates as usual and is then multiplied by dy/dx. Put the coordinates in, then solve for dy/dx. The term xy needs the product rule.",
@@ -131,15 +135,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method implicit_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:46Z",
+          "at": "2026-12-01T05:00:31Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -147,7 +151,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:09Z",
+          "at": "2026-12-01T05:00:42Z",
           "notes": "model answered \"-4/5\"; expected \"-4/5\""
         },
         {
@@ -155,7 +159,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:10Z",
+          "at": "2026-12-01T05:00:43Z",
           "notes": "no problems found"
         },
         {
@@ -164,15 +168,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method implicit_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }
@@ -190,7 +194,9 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "-(2*2)/(3*2^2)"
+      "method": "implicit_derivative",
+      "equation": "y^3 + x^2 = 12",
+      "point": ["2", "2"]
     },
     "marks": 3,
     "hint": "Differentiate every term with respect to x. A term in y differentiates as usual and is then multiplied by dy/dx. Put the coordinates in, then solve for dy/dx.",
@@ -220,15 +226,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method implicit_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:46Z",
+          "at": "2026-12-01T05:00:31Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -236,15 +242,15 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:12Z",
-          "notes": "model answered \"-2/3\"; expected \"-1/3\""
+          "at": "2026-12-01T05:00:45Z",
+          "notes": "model answered \"-1\"; expected \"-1/3\""
         },
         {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:13Z",
+          "at": "2026-12-01T05:00:46Z",
           "notes": "no problems found"
         },
         {
@@ -253,15 +259,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method implicit_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }
@@ -279,7 +285,10 @@
       "form": "fraction"
     },
     "verify": {
-      "expression": "2/(2*4)"
+      "method": "parametric_derivative",
+      "x": "t^2",
+      "y": "2t",
+      "at": "4"
     },
     "marks": 3,
     "hint": "Differentiate x and y each with respect to t. Then dy/dx is dy/dt divided by dx/dt. Put in the value of t at the end.",
@@ -309,15 +318,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method parametric_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:47Z",
+          "at": "2026-12-01T05:00:32Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -325,7 +334,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:15Z",
+          "at": "2026-12-01T05:00:48Z",
           "notes": "model answered \"1/4\"; expected \"1/4\""
         },
         {
@@ -333,7 +342,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:16Z",
+          "at": "2026-12-01T05:00:49Z",
           "notes": "no problems found"
         },
         {
@@ -342,15 +351,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method parametric_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }
@@ -367,7 +376,10 @@
       "value": "4"
     },
     "verify": {
-      "expression": "(3*2^2)/3"
+      "method": "parametric_derivative",
+      "x": "3t",
+      "y": "t^3",
+      "at": "2"
     },
     "marks": 3,
     "hint": "Differentiate x and y each with respect to t. Then dy/dx is dy/dt divided by dx/dt. Put in the value of t at the end.",
@@ -397,15 +409,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method parametric_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:48Z",
+          "at": "2026-12-01T05:00:33Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -413,7 +425,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:18Z",
+          "at": "2026-12-01T05:00:51Z",
           "notes": "model answered \"4\"; expected \"4\""
         },
         {
@@ -421,7 +433,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:19Z",
+          "at": "2026-12-01T05:00:52Z",
           "notes": "no problems found"
         },
         {
@@ -430,15 +442,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method parametric_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }
@@ -455,7 +467,10 @@
       "value": "3"
     },
     "verify": {
-      "expression": "(3*2^2)/(2*2)"
+      "method": "parametric_derivative",
+      "x": "t^2 + 1",
+      "y": "t^3",
+      "at": "2"
     },
     "marks": 3,
     "hint": "Differentiate x and y each with respect to t. Then dy/dx is dy/dt divided by dx/dt. Put in the value of t at the end.",
@@ -485,15 +500,15 @@
           "tool": "anthropic:content-session",
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
-          "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "at": "2026-12-01T05:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G5); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method parametric_derivative); this session supplied no derivative for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T03:52:49Z",
+          "at": "2026-12-01T05:00:34Z",
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
@@ -501,7 +516,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:22Z",
+          "at": "2026-12-01T05:00:55Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -509,7 +524,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:22Z",
+          "at": "2026-12-01T05:00:56Z",
           "notes": "no problems found"
         },
         {
@@ -518,15 +533,15 @@
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:56:39Z"
+          "at": "2026-12-01T05:01:51Z"
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:56:39Z"
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method parametric_derivative)",
+          "at": "2026-12-01T05:01:51Z"
         }
       ]
     }

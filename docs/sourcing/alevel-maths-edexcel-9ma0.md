@@ -182,28 +182,36 @@ has a hint and an explanation.
 
 ## Items, Pure: differentiation (G1 to G6)
 
-69 draft items in `content/items/alevel-maths/pure/differentiation/` (`g1.json` to `g6.json`): 33
-numeric, 21 worked maths and 15 multiple choice. 23 learning points, 3 items each. Every item has a
+69 draft items in `content/items/alevel-maths/pure/differentiation/` (`g1.json` to `g6.json`): 27
+numeric, 27 worked maths and 15 multiple choice. 23 learning points, 3 items each. Every item has a
 hint and an explanation.
 
 | Reference | Items | Learning points                                                                                                                                                                     |
 | --------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | G1        | 15    | gradient of a chord; first principles; second derivative; rate of change; convex and concave                                                                                        |
 | G2        | 9     | differentiating powers; exponentials and logarithms; trigonometric functions                                                                                                        |
-| G3        | 21    | gradient at a point; equation of a tangent; gradient of a normal; finding stationary points; nature of stationary points; increasing and decreasing functions; points of inflection |
+| G3        | 21    | gradient at a point; equation of a tangent; equation of a normal; finding stationary points; nature of stationary points; increasing and decreasing functions; points of inflection |
 | G4        | 12    | chain rule; product rule; quotient rule; connected rates of change                                                                                                                  |
 | G5        | 6     | implicit differentiation; parametric differentiation                                                                                                                                |
 | G6        | 6     | writing a differential equation; finding the constant in a differential equation                                                                                                    |
 
-- **The engine cannot differentiate.** For the 48 items whose answer needs a derivative,
-  `verify` holds the derivative written out rule by rule by S6, and the engine confirms the answer
-  equals it (and, for stationary points and points of inflection, solves the equation it gives).
-  That checks the arithmetic, not the differentiation. S6 checked every derivative with SymPy
-  (`diff`, and `idiff` for the implicit items); each item's grounded-writing note says so. The 6 other numeric items (chord gradients, constants in differential equations) are checked by the
-  engine from the question's own numbers. A derivative check in the engine would close this gap
-  without changing any question.
-- **Answers typed as "dy/dx = …"** are accepted on the 15 "Find dy/dx" items (`answer.subject`).
-  This was added after the first blind answers came back written that way.
+- **Answers: the engine does the calculus.** All 54 numeric and worked items pass the maths
+  engine, and none is author-checked. For 48 of them the engine works the answer out from the
+  function in the question (`docs/VERIFICATION.md`, "A-Level verify methods"): `derivative` (30:
+  expressions, values at a point, second derivatives, rates of change and connected rates),
+  `tangent` (6: tangent and normal lines), `derivative_roots` (6: stationary points and points of
+  inflection, with their solving steps checked), `implicit_derivative` (3) and
+  `parametric_derivative` (3). The other 6 (chord gradients, constants in differential equations)
+  are checked from the question's own numbers. The 15 multiple choice items have no engine check;
+  S6 checked the right option and every wrong option with SymPy.
+- **History (lead ruling, 2026-12-01).** These 48 items were first written with the derivative
+  typed in by S6 and only its arithmetic engine-checked. That is not allowed. The engine methods
+  were built first (#493), the items were moved onto them, and all their checks were run fresh.
+  The engine agreed with every answer. Six "find c" and "gradient of the normal" items became
+  "find the equation of the tangent" and "find the equation of the normal".
+- **Connected rates.** The engine differentiates with respect to time: a radius of 5 cm growing at
+  2 cm per second is written 5 + 2t and differentiated at t = 0.
+- **Answers typed as "dy/dx = …" or "y = …"** are accepted (`answer.subject`).
 - **Citations.** One DfE citation per item, `supports: ["question"]`. Five learning points use a
   closer run of words from the same reference (G1 convex and concave; G2 exponentials and
   logarithms, and trigonometric functions; G3 increasing and decreasing, and points of inflection).
@@ -211,34 +219,39 @@ hint and an explanation.
   items quote the plain words next to it; the reviewer notices this.
 - **Conventions stated in the question:** "a stationary point is a point where dy/dx = 0", "x is in
   radians", and the formulae for the area of a circle and the volume of a sphere and a cube.
-- **Unsupported by any cited source** (listed in `facts`, decision 0009), 15 items: convex and
-  concave by the sign of the second derivative (3), perpendicular gradients for a normal (3), the
-  second derivative test (3), increasing and decreasing by the sign of the derivative (3), and
-  points of inflection (3). None has an engine proof (the engine cannot express them).
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 24 items. With a maths
+  engine proof, 9 items (all of G2): the rules for differentiating x^n, e^(kx), ln x, sin kx and
+  cos kx. Without one, 15 items (the engine cannot express them): convex and concave by the sign
+  of the second derivative (3), perpendicular gradients for a normal (3), the second derivative
+  test (3), increasing and decreasing by the sign of the derivative (3), points of inflection (3).
+- **Marking note.** The app checks each line of typed working against the line before, and the
+  lines of a differentiation are not equal to one another. The worked items here stay draft until
+  the app marks the final line only for these methods (routed by the lead).
 
 ### Checks run (2026-12-01)
 
-| Step                 | Result                                                                                                           |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 2 Quote check        | 69 pass, all exact                                                                                               |
-| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 53 pass, 16 fail (7 model slips, 9 format mismatches; none is an error in the item) |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 39 pass, 30 fail (29 "unsupported claim" only; 1 reviewer confusion)                |
-| 4b Fact check        | **Not run** (capped): 15 items list `facts`                                                                      |
-| 5 Maths engine       | 54 of 54 numeric and worked items pass (see the limit above)                                                     |
-| 6 Schema and links   | Pass                                                                                                             |
+| Step                 | Result                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 69 pass, all exact                                                                                                |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 50 pass, 19 fail (7 model slips, 12 format mismatches; none is an error in the item) |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 43 pass, 26 fail (25 "unsupported claim" only; 1 reviewer confusion)                 |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`, 9 of them with an engine proof                                       |
+| 5 Maths engine       | 54 of 54 numeric and worked items pass; 48 worked out by the engine from the function                             |
+| 6 Schema and links   | Pass                                                                                                              |
 
-- **Blind answer failures** (not re-run to get a pass; S6's SymPy check agrees with every item):
-  - Model gave a wrong value: G1 0109, 0111, 0112, 0114; G3 0106, 0113; G5 0103. Example: for the
-    rate of change of A = 5t^2 - t^3/3 at t = 3 it answered 36 (10 × 3 - 3^2 = 21).
-  - Format only, the same answer written another way: G2 0102, 0106, 0107, 0108, 0109 and G4 0103,
-    0104, 0105, 0106 (LaTeX such as `\cos`, a `√` sign, or factors in another order). The blind
-    comparison does not read these forms.
-- **Adversarial review failures.** 29 are "unsupported claim" (differentiation rules stated in
-  hints and explanations, G1 to G4 mostly). G3 0115 is filed as "wrong answer" but its text agrees
-  the marked option is right; it is confused by option numbering.
-- **Changed after the first run, then run again:** the 15 "Find dy/dx" items (answer subject added;
-  blind answer and review run again) and G2 0104 (its quote named only ln x for a question on
-  e^(3x); it now quotes the neighbouring words, and quote check and review were run again).
+- **Blind answer failures** (not re-run to get a pass; the engine's own calculus agrees with every
+  item):
+  - Model gave a wrong value: G1 0109, 0111, 0112, 0114; G3 0109, 0113; G5 0103. Examples: for the
+    rate of change of A = 5t^2 - t^3/3 at t = 3 it answered 36 (10 × 3 - 3^2 = 21); for the normal
+    to y = x^2 - 5x at x = 4 it gave the intercept 28/3 (it is -8/3).
+  - Format only, the same answer written another way: G2 0102, 0106, 0107, 0108, 0109; G3 0105,
+    0107, 0108; G4 0103, 0104, 0105, 0106 (LaTeX such as `\cos` and `\frac`, a `√` sign, or
+    factors in another order). The blind comparison does not read these forms (reported to the
+    lead for S4).
+- **Adversarial review failures.** 25 are "unsupported claim" (differentiation rules stated in
+  hints and explanations, G1 to G3 mostly). G3 0115 is filed as "wrong answer" but its text agrees
+  the marked option is right; it is confused by option numbering. Not re-run until the reviewer
+  change (S5) lands.
 
 ## Still open
 

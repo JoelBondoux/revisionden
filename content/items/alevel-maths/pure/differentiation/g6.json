@@ -7,7 +7,6 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 60,
     "prompt": "The rate at which a population P grows is proportional to P, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "options": ["dP/dt = k/P", "dP/dt = kP", "dP/dt = kt", "P = kt"],
     "answer": {
       "option": 1
     },
@@ -75,7 +74,8 @@
           "at": "2026-12-01T03:56:39Z"
         }
       ]
-    }
+    },
+    "options": ["dP/dt = k/P", "dP/dt = kP", "dP/dt = kt", "P = kt"]
   },
   {
     "id": "alevel-maths-g6-0102",
@@ -85,12 +85,6 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 70,
     "prompt": "A hot drink cools in a room at 20 °C. The rate at which its temperature T falls is proportional to the difference between T and the room temperature, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "options": [
-      "dT/dt = k(T - 20)",
-      "dT/dt = -k/(T - 20)",
-      "dT/dt = -k(T - 20)",
-      "dT/dt = -k(t - 20)"
-    ],
     "answer": {
       "option": 2
     },
@@ -158,7 +152,13 @@
           "at": "2026-12-01T03:56:39Z"
         }
       ]
-    }
+    },
+    "options": [
+      "dT/dt = k(T - 20)",
+      "dT/dt = -k/(T - 20)",
+      "dT/dt = -k(T - 20)",
+      "dT/dt = -k(t - 20)"
+    ]
   },
   {
     "id": "alevel-maths-g6-0103",
@@ -168,7 +168,6 @@
     "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
     "expected_seconds": 70,
     "prompt": "Water leaks from a tank. The rate at which the depth h of the water falls is proportional to the square root of h, where t is the time. Which differential equation models this, where k is a positive constant?",
-    "options": ["dh/dt = k√h", "dh/dt = -kh^2", "dh/dt = -k√t", "dh/dt = -k√h"],
     "answer": {
       "option": 3
     },
@@ -236,7 +235,8 @@
           "at": "2026-12-01T03:56:39Z"
         }
       ]
-    }
+    },
+    "options": ["dh/dt = k√h", "dh/dt = -kh^2", "dh/dt = -k√t", "dh/dt = -k√h"]
   },
   {
     "id": "alevel-maths-g6-0104",

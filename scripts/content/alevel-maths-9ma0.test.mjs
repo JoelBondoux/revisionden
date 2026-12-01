@@ -152,6 +152,7 @@ test('differentiation (G1 to G6) has items for every content reference', () => {
   for (let n = 1; n <= 6; n += 1) {
     assert.ok(perTopic.get(`alevel-maths-g${n}`) >= 6, `G${n} has too few items`);
   }
+});
 
 test('function and partial fraction items are worked out by the engine from the question', () => {
   const methodOf = (d) => d.verify?.method;
@@ -162,4 +163,28 @@ test('function and partial fraction items are worked out by the engine from the 
   const b10 = items.filter((i) => i.topic === 'alevel-maths-b10');
   assert.equal(b10.length, 9);
   for (const d of b10) assert.equal(methodOf(d), 'partial_fractions', d.id);
+});
+
+test('no differentiation answer is checked against a derivative the writer wrote', () => {
+  // Only these learning points compare with numbers taken straight from the question.
+  const fromTheQuestion =
+    /-lp-(gradient-of-a-chord|finding-the-constant-in-a-differential-equation)$/;
+  const calculus = new Set([
+    'derivative',
+    'derivative_roots',
+    'tangent',
+    'implicit_derivative',
+    'parametric_derivative',
+  ]);
+  const engineChecked = items.filter(
+    (d) =>
+      /^alevel-maths-g\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(engineChecked.length >= 54, `only ${engineChecked.length} items`);
+  for (const d of engineChecked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(calculus.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+    const note = d.verification.checks.find((c) => c.name === 'grounded-writing').notes;
+    assert.doesNotMatch(note, /cannot differentiate/, d.id);
+  }
 });
