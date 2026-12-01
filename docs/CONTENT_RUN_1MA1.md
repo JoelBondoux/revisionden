@@ -126,7 +126,8 @@ When a question asks for rounding ("to 2 decimal places", "to 3 significant figu
 nearest whole number"), set answer.decimal_places or answer.significant_figures (not tolerance)
 and write answer.value to exactly that accuracy. When the answer is the value of a letter or
 function ("make t the subject", "find f^-1(x)"), set answer.subject (e.g. "t" or "f^-1(x)") so
-answers written "t = ..." are accepted.
+answers written "t = ..." are accepted. If a number answer's question names a letter that is not
+the answer (a curve, line or class interval), set answer.no_subject to a short reason instead.
 Short answers need only one written form: spaces, capitals, minus signs, × or *, ÷, superscripts,
 ≤ and √ are matched automatically (and units in their usual spellings, F25). Set
 answer.kind: "hex" for a hexadecimal answer (F24: 0x2F, 2f and 02F all match 2F). Set answer.any_order: true when order does not matter (a
@@ -141,8 +142,10 @@ first: 8 - 2 = 6. ..."). Check every number in an explanation with exact arithme
 in the grounded-writing note. Explanations go through the same pipeline as the rest of the item
 (the adversarial review reads them), and a standard fact they state follows decisions 0008 and 0009.
 
-Sources: only Pearson's own documents for 1MA1 (specification, sample assessment materials,
-past papers, mark schemes, examiner reports) and DfE or Ofqual. Get document URLs from the
+Sources (decision 0013): cite Pearson's documents for 1MA1 by location only (`source_type`
+`location`, for example `1MA1 N7`, with no quote), and never download, store or paste Pearson
+text into a working session. Quote the DfE subject content (DFE-00233-2013, Open Government
+Licence), whose statements share the 1MA1 numbering, or Ofqual. Get document URLs from the
 board's site, never guess them. Past papers are cited, never copied: write original questions.
 Never put board PDFs in the repo. No commercial revision sites. No personal data. Never invent
 a fact, citation or quote. Cite only what a quote really supports; maths answers are backed by

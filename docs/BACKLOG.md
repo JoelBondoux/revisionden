@@ -279,6 +279,7 @@ Spec: `docs/GAME_FEEL.md`. Mockup 22.
 - [ ] X2 Board-style paper builder from verified items, matching structure and marks.
 - [ ] X3 Exam player: exam conditions or practice, countdown, per-question timing, review and finish, no feedback until the end.
 - [ ] X4 Results: marks, grade against latest boundaries, pacing chart (time vs target per question), rule-based pacing advice, per-question improvement notes, AI commentary for long answers (double-marked, labelled).
+- [x] X5a Past paper links (lead task "Q7", owner request 2026-11-27): a Past papers page per subject with each board's public past-paper finder, own board first. Self-marking (the rest of X5) still to do.
 - [ ] X5 Official past papers as links: guided self-marking with the board's mark scheme, or per-answer photo marking via Mark my homework; legal review first.
 - [ ] X6 Parent dashboard and study plan integration; "Full past papers" milestones.
 - Tests: timing per question with going back, extra time, time running out, pacing flags (1.5× slow, 0.5× rushed with marks lost), grade from boundaries, no feedback before the end, citations present for every duration and total.
@@ -343,8 +344,9 @@ Broken down into tasks when Stage 1 ships, following the same format. Headline o
 
 1. Predicted grade (the stats dashboards are workstream K). Target grades are built (K8). The
    predicted grade waits for verified grade boundaries (docs/VERIFICATION.md) and for mocks and
-   school reports; grade scales for subjects other than GCSE Maths (Edexcel 1MA1) need citing
-   before targets can be set for them.
+   school reports; grade scales for subjects other than GCSE Maths (Edexcel) need citing
+   (from Ofqual, not board text) before targets can be set for them. The Ofqual maths rules apply
+   to every board's GCSE Maths, so other boards could follow with no new source.
 2. Exams, mocks and assessments entry; study plan generator and calendar (editable by both):
    drag sessions between days; detail panel to edit a session; custom rules created from edits,
    toggled and removed, applied by the generator, with conflict warnings (mockup screen 5).

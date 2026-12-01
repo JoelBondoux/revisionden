@@ -190,10 +190,12 @@ sweep does not cover. Data comes from the web app's own mock handlers
   and the first three focus rings, measured on screenshots. At each scroll stop only what is
   fully on show is measured: a line cut by the edge of the screen, or a part under the bottom nav
   or a header, waits for a stop where it shows in full (stops overlap by a fifth of a screen).
+  Text inside a closed `<details>` (outside its summary) is not drawn, so it is not measured until
+  the section is open; SVG text (chart labels) is inked by `fill` and judged on its own fill colour.
   Each row records the stop it was read at (`@ 640`). Before measuring, it waits for animations and for
   fonts: a look's font loads the first time the look is shown. Focus rings are read twice (a ring counts as failing only when
   both readings fail it, so one caught mid-animation cannot flake the run). When the focused
-  control is itself invisible (an answer's hidden radio), the ring is looked for around its label.
+  control is itself invisible (an answer's hidden radio), the ring is looked for around its label. A radio's row is named after its question (`radio: <legend>`), not its own option: options are shuffled on every serve (F22), so the first one in tab order changes from run to run.
   Text too faint to sample is a failure, not a skip (decision 0012). Nightly with every variant
   (`CONTRAST_VARIANTS=1`, 12 shards; also on a pull request labelled `contrast-variants`), and
   with the standard palette on demand, on pull requests

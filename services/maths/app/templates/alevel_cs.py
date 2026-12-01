@@ -557,7 +557,9 @@ TWOS_PLACES = _fact(
     "their usual place values 64, 32, 16, 8, 4, 2 and 1.",
     "In 8-bit two's complement binary, what is the place value of each bit?")
 TWOS_NEGATE = _fact(
-    "To make the two's complement negative of a binary number, invert every bit and then add 1.",
+    "To make the two's complement negative of a binary number, invert every bit and then add 1. "
+    "This works for every value except the most negative (-128 in 8 bits), which has no positive "
+    "partner in the same number of bits.",
     "How do you find the two's complement negative of a binary number?")
 SIGN_MAGNITUDE = _fact(
     "In sign and magnitude binary the leftmost bit is the sign (1 for negative, 0 for positive) "
