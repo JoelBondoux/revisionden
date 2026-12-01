@@ -33,7 +33,7 @@ export interface GradeScale {
 
 /**
  * Ofqual's rules for every GCSE (9 to 1), on gov.uk under the Open Government Licence v3.0. Owner
- * ruling (Q8, 2026-12-01): no exam board text is quoted or stored here, so the scale is cited from
+ * ruling (Q8, 2026-12-01; decision 0013): no exam board text is quoted or stored here, so the scale is cited from
  * the regulator, not from a board's specification.
  */
 const OFQUAL_GCSE_QUALIFICATION_LEVEL = {
