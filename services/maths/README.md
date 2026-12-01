@@ -39,11 +39,21 @@ Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi`, `+ - * / ^ ( )`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
 multiplication (`3x`, `(x+1)(x+2)`) and `^` for powers are understood.
+
+## Modulus
+
+`abs(2x - 1)` and `|2x - 1|` are the same modulus. Bars pair up from left to right, so
+`|x - 1||x + 1|` is a product of two moduli; bars inside bars are refused because `||x| - 3|` can
+be read two ways (write the inner one as `abs(...)`). An equation with a modulus is solved over
+the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a step with a
+modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
+treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
+`packages/core` does not rewrite them.
 
 ## Content checks
 
