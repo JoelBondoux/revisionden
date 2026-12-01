@@ -29,6 +29,10 @@
             "enum": ["quote", "engine", "fact-check", "definition"],
             "description": "How the result is backed, in order of preference: quote (a DfE or gov.uk quote that states it), engine (a maths engine proof), fact-check (the decision-0009 fact-check, run once for the result), definition (a decision-0008 definition, approved individually)."
           },
+          "engine": {
+            "$ref": "item.schema.json#/properties/facts/items/properties/engine",
+            "description": "For route engine: the maths engine check that proves the result, in the same form as an item fact's engine. The proof only proves the check given, so the owner's sign-off judges that it captures the result."
+          },
           "citations": { "$ref": "common.schema.json#/$defs/citations" },
           "needs_human_approval": {
             "type": "boolean",
