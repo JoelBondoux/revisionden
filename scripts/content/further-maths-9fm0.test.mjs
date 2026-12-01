@@ -234,3 +234,11 @@ test('Further Maths items for the optional papers do not exist yet', () => {
     assert.match(file, /items\/alevel-further-maths\//, file);
   }
 });
+
+test('docs/WORKSTREAMS.md has exactly one S7 row', () => {
+  const table = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../../docs/WORKSTREAMS.md'),
+    'utf8',
+  );
+  assert.equal(table.split('\n').filter((line) => line.startsWith('| S7 ')).length, 1);
+});
