@@ -326,9 +326,12 @@ is told it places the topic in the specification, its missing text is not ground
 `outside_specification` or `unsupported_claim`, and it never supports a factual claim: only quoted
 sources, declared facts and definitions, and what the engine checked do. A citation by location
 only does not count as citing a claim. When a CS template item's `maths-engine` check passed
-(tool `revisionden-cs-engine`: the CS engine wrote the answer and the template's recheck agreed by
-a second method), the reviewer is told the CS engine checked the answer, and nothing else, and a
-claim that is what the engine checked is not `unsupported_claim`. A failed check says nothing.
+(tool `revisionden-cs-engine`), the reviewer is shown that check's own record of what the
+template's recheck established, word for word (for example, for a Boolean choice question, that
+the marked option and no other has the truth table the question describes), and told the engine
+checked nothing else; a claim that is what the engine established is not `unsupported_claim`.
+Each template writes its own record, and the maths engine tests tie every statement in it to the
+check that backs it (lead ruling, 2026-12-01). A failed check says nothing.
 
 **Number answers in the blind check (S4, 2026-11-27).** A flashcard whose back is a number or a
 fraction, optionally with £ or a unit ("0.1", "1/4", "20 heads", "£121", "180°"), passes when the
@@ -391,6 +394,10 @@ any control character other than tab and newline with a space, and `pnpm content
 any that reach content by hand, naming the field (for example
 `control character U+0000 in verification.checks[5].notes`). Postgres cannot store `\u0000` in
 jsonb, so one such character fails the whole content sync (22P05).
+
+**Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
+may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
+nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

@@ -397,17 +397,28 @@ const csChecked = (result) =>
     },
   });
 
-test('the reviewer is told the CS engine checked the answer only when its recheck passed', () => {
+// Lead ruling 2026-12-01: tell the reviewer exactly what the recheck established for this item,
+// nothing more: the CS engine check's own record (written per template, tied to its check by
+// services/maths tests), shown word for word.
+test('the reviewer sees what the CS engine established, word for word, only when its recheck passed', () => {
   const passed = reviewPrompt(csChecked('pass')).prompt;
   assert.match(
     passed,
-    /The CS engine has checked the answer \(it computed it and an independent recheck by a second method agreed\), and nothing else\./,
+    /The CS engine checked this item\. Its record of what its recheck established: "The CS engine wrote the answer and a second method agreed\." It checked nothing else\./,
   );
   const failed = reviewPrompt(csChecked('fail')).prompt;
-  assert.doesNotMatch(failed, /engine has checked/);
+  assert.doesNotMatch(failed, /CS engine checked this item/);
   const otherTool = csChecked('pass');
   otherTool.verification.checks[0].tool = 'revisionden-maths-templates';
-  assert.doesNotMatch(reviewPrompt(otherTool).prompt, /engine has checked/);
+  assert.doesNotMatch(reviewPrompt(otherTool).prompt, /CS engine checked this item/);
+});
+
+test('a CS item with no declared facts still sees what the engine established (S4)', () => {
+  const plain = csChecked('pass');
+  assert.equal(plain.facts, undefined);
+  const { prompt } = reviewPrompt(plain);
+  assert.match(prompt, /Its record of what its recheck established/);
+  assert.doesNotMatch(prompt, /Declared standard facts/);
 });
 
 test('a claim the engine checked is not unsupported, alongside declared facts', () => {
@@ -415,10 +426,10 @@ test('a claim the engine checked is not unsupported, alongside declared facts', 
   const { prompt } = reviewPrompt(withBoth);
   assert.match(
     prompt,
-    /matches a declared fact or definition, or is what the engine checked, is not unsupported_claim/,
+    /matches a declared fact or definition, or is what the engine established, is not unsupported_claim/,
   );
   assert.match(prompt, /neither cited nor declared/);
   assert.match(prompt, /A citation by location only does not count as citing a claim\./);
   const factsOnly = reviewPrompt(withFacts).prompt;
-  assert.doesNotMatch(factsOnly, /or is what the engine checked/);
+  assert.doesNotMatch(factsOnly, /or is what the engine established/);
 });
