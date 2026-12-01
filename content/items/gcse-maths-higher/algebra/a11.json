@@ -915,5 +915,161 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-a11-0202",
+    "topic": "gcse-maths-h-a11",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a11-lp-turning-points",
+    "expected_seconds": 180,
+    "prompt": "The minimum value of y = x^2 + bx + 20 is 4, and b is positive. Work out the value of b.",
+    "answer": { "value": "8" },
+    "verify": { "expression": "sqrt(4*(20 - 4))" },
+    "marks": 3,
+    "mark_scheme": ["M1 for (x + b/2)^2 + 20 - b^2/4", "M1 for 20 - b^2/4 = 4", "A1 for b = 8"],
+    "explanation": "Complete the square: x^2 + bx + 20 = (x + b/2)^2 + 20 - b^2/4. The minimum value is 20 - b^2/4. So 20 - b^2/4 = 4, b^2/4 = 16 and b^2 = 64. b is positive, so b = 8.",
+    "hint": "Complete the square with b left as a letter. What is the minimum value of a squared bracket?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A11",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 11 (page 7)",
+        "quote": "deduce roots algebraically and turning points by completing the square",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A11; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects completing the square with the minimum value, then solves for b and chooses the positive root. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:49:57Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:49:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a11-0201",
+    "topic": "gcse-maths-h-a11",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a11-lp-turning-points",
+    "expected_seconds": 180,
+    "prompt": "The curve y = x^2 + px + q has a turning point at (3, -5). Work out where the curve crosses the y-axis. Give the y-coordinate.",
+    "answer": { "value": "4" },
+    "verify": { "expression": "3^2 - 5" },
+    "marks": 3,
+    "mark_scheme": ["M1 for y = (x - 3)^2 - 5", "M1 for expanding to x^2 - 6x + 4", "A1 for 4"],
+    "explanation": "A turning point at (3, -5) means the completed-square form is y = (x - 3)^2 - 5. Expanding gives y = x^2 - 6x + 9 - 5 = x^2 - 6x + 4. The curve crosses the y-axis where x = 0, so y = 4.",
+    "hint": "Write the curve in completed-square form using the turning point, then expand.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A11",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A11",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 11 (page 7)",
+        "quote": "deduce roots algebraically and turning points by completing the square",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A11; the question is original. Pitched with docs/DIFFICULTY.md at level 4: works backwards from the turning point to the completed-square form, then connects it to the y-intercept. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:49:53Z",
+          "notes": "model answered \"-14\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:49:54Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
   }
 ]

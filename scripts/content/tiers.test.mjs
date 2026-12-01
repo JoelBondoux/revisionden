@@ -118,3 +118,23 @@ test('every learning point taught at Foundation has at least 2 easy (level 1 or 
     .map(([lp]) => `${short(lp)}: ${count.get(lp) ?? 0}`);
   assert.deepEqual(thin, []);
 });
+
+// Hard-item floor (b) (S4, lead ruling 2026-12-01): every topic with Higher-only content (a
+// Higher-only learning point, or a DfE statement that mixes bold and plain text) has at least 2
+// live items at difficulty 4 or 5.
+test('every topic with Higher-only content has at least 2 hard (level 4 or 5) items', async () => {
+  const { gcse, pointTier } = await bank();
+  const topicOf = (lp) => short(lp).split('-')[0];
+  const topics = new Set(MIXED);
+  for (const [lp, t] of pointTier) if (lp.startsWith(P) && t === 'higher') topics.add(topicOf(lp));
+  const hard = new Map();
+  for (const d of gcse) {
+    if (d.difficulty < 4) continue;
+    hard.set(short(d.topic), (hard.get(short(d.topic)) ?? 0) + 1);
+  }
+  const thin = [...topics]
+    .sort()
+    .filter((t) => (hard.get(t) ?? 0) < 2)
+    .map((t) => `${t}: ${hard.get(t) ?? 0}`);
+  assert.deepEqual(thin, []);
+});

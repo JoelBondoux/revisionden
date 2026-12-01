@@ -1429,5 +1429,248 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-n8-0201",
+    "topic": "gcse-maths-h-n8",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-n8-lp-exact-surds",
+    "expected_seconds": 240,
+    "prompt": "A right-angled triangle has shorter sides of (2 + √3) cm and (2 - √3) cm. Work out the exact length of the hypotenuse.",
+    "answer": { "value": "sqrt(14)", "unit": "cm" },
+    "verify": { "expression": "sqrt((2 + sqrt(3))^2 + (2 - sqrt(3))^2)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for (2 + √3)^2 = 7 + 4√3", "M1 for (2 - √3)^2 = 7 - 4√3", "A1 for √14"],
+    "explanation": "By Pythagoras, h^2 = (2 + √3)^2 + (2 - √3)^2 = (4 + 4√3 + 3) + (4 - 4√3 + 3) = 14. So h = √14 cm.",
+    "hint": "Use Pythagoras and expand each bracket carefully.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N8",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 8 (page 5)",
+        "quote": "calculate exactly with fractions, surds and multiples of π; simplify surd expressions involving squares",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N8; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects Pythagoras with expanding surd brackets; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:32Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:17Z",
+          "notes": "model answered \"sqrt(8) cm\"; expected \"sqrt(14)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:18Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n8-0202",
+    "topic": "gcse-maths-h-n8",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n8-lp-rationalise",
+    "expected_seconds": 300,
+    "prompt": "A rectangle has width (√5 + 1) cm and area 8 cm². Work out its perimeter. Give your answer in the form a + b√5, where a and b are integers.",
+    "answer": { "value": "6*sqrt(5) - 2", "unit": "cm" },
+    "verify": { "expression": "2*(sqrt(5) + 1 + 8/(sqrt(5) + 1))" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for length = 8/(√5 + 1)",
+      "M1 for rationalising to 2√5 - 2",
+      "M1 for 2(√5 + 1 + 2√5 - 2)",
+      "A1 for 6√5 - 2"
+    ],
+    "explanation": "Length = 8/(√5 + 1). Multiply the top and bottom by √5 - 1: 8(√5 - 1)/(5 - 1) = 2√5 - 2. Perimeter = 2(width + length) = 2(√5 + 1 + 2√5 - 2) = 2(3√5 - 1) = 6√5 - 2 cm.",
+    "hint": "Find the length first, as a fraction with a surd in the denominator.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N8",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 8 (page 5)",
+        "quote": "rationalise denominators",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N8; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain: sets up the division, rationalises the denominator, then uses the result for the perimeter. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:33Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:22Z",
+          "notes": "model answered \"4 + 4*sqrt(5) cm\"; expected \"6*sqrt(5) - 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:23Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n8-0203",
+    "topic": "gcse-maths-h-n8",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n8-lp-exact-surds",
+    "expected_seconds": 300,
+    "prompt": "A square has an area of (7 + 4√3) cm². Its side is (a + √3) cm, where a is a whole number. Work out the side length.",
+    "answer": { "value": "2 + sqrt(3)", "unit": "cm" },
+    "verify": { "expression": "sqrt(7 + 4*sqrt(3))" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for (a + √3)^2 = a^2 + 3 + 2a√3",
+      "M1 for 2a = 4 or a^2 + 3 = 7",
+      "A1 for 2 + √3"
+    ],
+    "explanation": "(a + √3)^2 = a^2 + 2a√3 + 3. Matching with 7 + 4√3: the surd parts give 2a = 4, so a = 2, and the whole-number parts check: 4 + 3 = 7. The side is (2 + √3) cm.",
+    "hint": "Expand (a + √3)^2 and compare it with 7 + 4√3.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N8",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 8 (page 5)",
+        "quote": "calculate exactly with fractions, surds and multiples of π; simplify surd expressions involving squares",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N8; the question is original. Pitched with docs/DIFFICULTY.md at level 4: works backwards from an expanded surd, matching the rational and surd parts. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:26Z",
+          "notes": "model answered \"2 + sqrt(3) cm\"; expected \"2 + sqrt(3)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:27Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
   }
 ]

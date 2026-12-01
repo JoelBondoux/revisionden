@@ -1169,5 +1169,88 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-g22-0201",
+    "topic": "gcse-maths-h-g22",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g22-lp-choose-rule",
+    "expected_seconds": 300,
+    "prompt": "A ship sails 7 km on a bearing of 050°. It then sails 9 km on a bearing of 120°. Work out how far the ship is from where it started. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "13.2", "decimal_places": 1, "unit": "km" },
+    "verify": { "expression": "sqrt(49 + 81 - 126*cos(110*pi/180))" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the angle between the two legs = 110°",
+      "M1 for d^2 = 7^2 + 9^2 - 2 × 7 × 9 × cos 110°",
+      "M1 for d^2 = 173.09...",
+      "A1 for 13.2 km"
+    ],
+    "explanation": "At the turning point, the bearing back to the start is 050° + 180° = 230°. The angle between the direction back (230°) and the new direction (120°) is 230° - 120° = 110°. By the cosine rule, d^2 = 49 + 81 - 126 cos 110° = 173.09..., so d = 13.16 km = 13.2 km.",
+    "hint": "Sketch the journey with north lines at each point. Find the angle inside the triangle at the turning point.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G22",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G22",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 22 (page 10)",
+        "quote": "and cosine rule",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G22; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects bearings (finding the angle in the triangle) with choosing the cosine rule. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:37Z",
+          "notes": "model answered \"14.5 km\"; expected \"13.2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:38Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
   }
 ]

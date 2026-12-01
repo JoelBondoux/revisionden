@@ -1145,5 +1145,171 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-a18-0201",
+    "topic": "gcse-maths-h-a18",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a18-lp-formula",
+    "expected_seconds": 240,
+    "prompt": "A rectangle has length (x + 5) cm and width (x - 1) cm. Its area is 30 cm². Work out the value of x. Give your answer correct to 2 decimal places.",
+    "answer": { "value": "4.24", "decimal_places": 2 },
+    "verify": { "expression": "-2 + sqrt(39)" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for (x + 5)(x - 1) = 30",
+      "M1 for x^2 + 4x - 35 = 0",
+      "M1 for the quadratic formula",
+      "A1 for 4.24 (the negative root rejected)"
+    ],
+    "explanation": "(x + 5)(x - 1) = 30 gives x^2 + 4x - 5 = 30, so x^2 + 4x - 35 = 0. This does not factorise. x = (-4 ± √(16 + 140))/2 = -2 ± √39. -2 - √39 is negative and would make the width negative, so x = -2 + √39 = 4.244... = 4.24.",
+    "hint": "Write an equation for the area, then rearrange it so one side is 0.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising, by completing the square and by using the quadratic formula",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A18; the question is original. Pitched with docs/DIFFICULTY.md at level 4: sets up a quadratic from a context, chooses the formula, and decides which root is valid. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:38Z",
+          "notes": "model answered \"3.62 cm\"; expected \"4.24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:39Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a18-0202",
+    "topic": "gcse-maths-h-a18",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a18-lp-formula",
+    "expected_seconds": 240,
+    "prompt": "The diagonal of a rectangle is 9 cm. The length is 2 cm more than the width. Work out the width. Give your answer correct to 2 decimal places.",
+    "answer": { "value": "5.28", "decimal_places": 2, "unit": "cm" },
+    "verify": { "expression": "(-4 + sqrt(16 + 8*77))/4" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for w^2 + (w + 2)^2 = 81",
+      "M1 for 2w^2 + 4w - 77 = 0",
+      "M1 for the quadratic formula",
+      "A1 for 5.28 cm"
+    ],
+    "explanation": "By Pythagoras, w^2 + (w + 2)^2 = 81, so 2w^2 + 4w + 4 = 81 and 2w^2 + 4w - 77 = 0. w = (-4 ± √(16 + 616))/4. The width is positive, so w = (-4 + √632)/4 = 5.284... = 5.28 cm.",
+    "hint": "Call the width w. Which theorem links the sides of a rectangle to its diagonal?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A18",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A18",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 18 (page 7)",
+        "quote": "solve quadratic equations (including those that require rearrangement) algebraically by factorising, by completing the square and by using the quadratic formula",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A18; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects Pythagoras with solving a quadratic by the formula, then chooses the valid root. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:58Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:42Z",
+          "notes": "model answered \"5.61 cm\"; expected \"5.28\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:43Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
   }
 ]

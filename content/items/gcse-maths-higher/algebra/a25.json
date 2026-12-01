@@ -7,10 +7,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 45,
     "prompt": "Find an expression for the nth term of the sequence 5, 8, 11, 14, ...",
-    "answer": {
-      "accepted": ["3n + 2", "5 + 3(n - 1)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["3n + 2", "5 + 3(n - 1)"], "any_order": true },
     "marks": 2,
     "explanation": "The terms go up by 3, so start with 3n: 3, 6, 9, ... Add 2.",
     "hint": "Find the common difference, then compare the sequence with that number times n.",
@@ -94,10 +91,7 @@
     "learning_point": "gcse-maths-h-a25-lp-linear-nth",
     "expected_seconds": 60,
     "prompt": "Find an expression for the nth term of the sequence 20, 16, 12, 8, ...",
-    "answer": {
-      "accepted": ["24 - 4n", "20 - 4(n - 1)", "4(6 - n)"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["24 - 4n", "20 - 4(n - 1)", "4(6 - n)"], "any_order": true },
     "marks": 2,
     "explanation": "The terms go down by 4 each time, so the nth term starts -4n. When n = 1, -4n = -4, and the first term is 20, so add 24: the nth term is 24 - 4n. Check: n = 2 gives 24 - 8 = 16.",
     "hint": "The terms go down by the same amount each time, so the nth term has a negative multiple of n in it.",
@@ -182,9 +176,7 @@
     "expected_seconds": 25,
     "prompt": "Which is the nth term of the sequence 7, 12, 17, 22, ...?",
     "options": ["5n + 2", "5n + 7", "7n + 5", "n + 5"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "The terms go up by 5, so 5n; 5 × 1 + 2 = 7.",
     "hint": "Find the common difference, then check which expression gives 7 when n = 1.",
@@ -355,10 +347,7 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 90,
     "prompt": "Find an expression for the nth term of the quadratic sequence 4, 7, 12, 19, 28, ...",
-    "answer": {
-      "accepted": ["n^2 + 3", "n² + 3", "n^2+3", "n²+3"],
-      "any_order": true
-    },
+    "answer": { "accepted": ["n^2 + 3", "n² + 3", "n^2+3", "n²+3"], "any_order": true },
     "marks": 2,
     "explanation": "The differences are 3, 5, 7, 9 and the second difference is 2, so the nth term starts with n^2. Subtract n^2 (1, 4, 9, 16, 25) from the terms: 3, 3, 3, 3, 3. So the nth term is n^2 + 3.",
     "hint": "Find the second difference, start with n^2, and look at what is left when you take n^2 away from each term.",
@@ -443,9 +432,7 @@
     "expected_seconds": 25,
     "prompt": "Which is the nth term of the quadratic sequence 3, 9, 19, 33, 51, ...?",
     "options": ["2n^2 + 1", "n^2 + 2", "2n^2 + 2n - 1", "4n - 1"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "The second difference is 4, so start with 2n^2: 2, 8, 18, 32, 50. Each term is 1 more, so 2n^2 + 1.",
     "hint": "Find the second difference: half of it is the number in front of n^2.",
@@ -529,14 +516,8 @@
     "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
     "expected_seconds": 120,
     "prompt": "The nth term of a quadratic sequence is an^2 + b. The 1st term is 5 and the 3rd term is 21. Work out a.",
-    "answer": {
-      "solutions": ["2"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "9a + (5 - a) = 21",
-      "variable": "a"
-    },
+    "answer": { "solutions": ["2"] },
+    "verify": { "method": "solve", "equation": "9a + (5 - a) = 21", "variable": "a" },
     "steps": ["9a + (5 - a) = 21", "8a + 5 = 21", "8a = 16", "a = 2"],
     "marks": 3,
     "mark_scheme": ["M1 for a + b = 5 and 9a + b = 21", "M1 for 8a = 16", "A1 for a = 2"],
@@ -1034,6 +1015,254 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:01:28Z",
           "notes": "unsupported_claim (hint): The hint states, \"Each term is a multiple of the same number.\" This is a factual mathematical claim about the sequence, but no quoted source supports that claim, and the hint must have quoted support for new factual claims.; unsupported_claim (explanation): The explanation states, \"The terms are the multiples of 5: 5 × 1, 5 × 2, 5 × 3, ...\" This is a factual claim about the sequence, but the quoted sources only support deducing expressions generally and do not support this specific claim."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a25-0201",
+    "topic": "gcse-maths-h-a25",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
+    "expected_seconds": 300,
+    "prompt": "The first four terms of a quadratic sequence are 6, 15, 28, 45. Work out the value of the first term in the sequence that is greater than 1000.",
+    "answer": { "value": "1035" },
+    "verify": { "expression": "2*22^2 + 3*22 + 1" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for nth term 2n^2 + 3n + 1",
+      "M1 for setting up or testing 2n^2 + 3n + 1 > 1000",
+      "M1 for the 21st term 946 and the 22nd term 1035",
+      "A1 for 1035"
+    ],
+    "explanation": "Second difference 4, so the nth term starts 2n^2; the rest is 3n + 1, giving 2n^2 + 3n + 1. Solving 2n^2 + 3n + 1 = 1000 gives n = 21.6..., so test n = 21 and 22: the 21st term is 946 and the 22nd term is 1035. The first term greater than 1000 is 1035.",
+    "hint": "Find the nth term, then work out roughly which term number gives 1000.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A25",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 25 (page 8)",
+        "quote": "term of linear and quadratic sequences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A25; the question is original. Pitched with docs/DIFFICULTY.md at level 4: deduces the nth term, then chooses a way (an equation or trials) to locate the first term past 1000. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:05Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:33Z",
+          "notes": "model answered \"1035\"; expected \"1035\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:37Z",
+          "notes": "factual_error (explanation): The explanation says 'Solving 2n^2 + 3n + 1 = 1000 gives n = 21.6...'. Solving this equation gives n = (-3 + sqrt(8001)) / 4 ≈ 21.611..., so 21.6 is not a correct stated value to 1 decimal place; it should round to 21.6 only if clearly presented as a rounded approximation, but the ellipsis suggests a continuing decimal from 21.6 rather than 21.611.... This is mathematically inaccurate as written.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a25-0202",
+    "topic": "gcse-maths-h-a25",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
+    "expected_seconds": 300,
+    "prompt": "Sequence A begins 3, 8, 15, 24, 35, ... Sequence B has nth term 4n + 15. For one value of n the nth terms of the two sequences are equal. Work out this value of n.",
+    "answer": { "value": "5" },
+    "verify": { "expression": "1 + sqrt(16)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the nth term of A: n^2 + 2n",
+      "M1 for n^2 - 2n - 15 = 0",
+      "A1 for n = 5"
+    ],
+    "explanation": "Sequence A has second difference 2, so its nth term is n^2 + 2n. Setting n^2 + 2n = 4n + 15 gives n^2 - 2n - 15 = 0, so (n - 5)(n + 3) = 0. n must be positive, so n = 5 (both 5th terms are 35).",
+    "hint": "Find the nth term of sequence A first, then set the two nth terms equal.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A25",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 25 (page 8)",
+        "quote": "term of linear and quadratic sequences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A25; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: deduces a quadratic nth term and connects it with a second sequence by solving an equation; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:41Z",
+          "notes": "model answered \"7\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a25-0203",
+    "topic": "gcse-maths-h-a25",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a25-lp-quadratic-nth",
+    "expected_seconds": 300,
+    "prompt": "A quadratic sequence begins 2, 9, 20, 35, ... Two consecutive terms of the sequence differ by exactly 103. The smaller of these terms is the nth term. Work out n.",
+    "answer": { "value": "25" },
+    "verify": { "expression": "(103 - 3)/4" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the nth term 2n^2 + n - 1",
+      "M1 for (n + 1)th term - nth term = 4n + 3",
+      "M1 for 4n + 3 = 103",
+      "A1 for n = 25"
+    ],
+    "explanation": "Second difference 4, so the nth term starts 2n^2; the rest (0, 1, 2, 3) is n - 1, so the nth term is 2n^2 + n - 1. The difference between the (n + 1)th and nth terms is 2(n + 1)^2 + (n + 1) - 1 - (2n^2 + n - 1) = 4n + 3. So 4n + 3 = 103 and n = 25. (Or: the differences 7, 11, 15, ... go up by 4, giving 4n + 3.)",
+    "hint": "Find a rule for the difference between one term and the next.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A25",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A25",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 25 (page 8)",
+        "quote": "term of linear and quadratic sequences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A25; the question is original. Pitched with docs/DIFFICULTY.md at level 4: deduces the nth term and connects it with an expression for the gap between consecutive terms. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:07Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:48Z",
+          "notes": "model answered \"17\"; expected \"25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:49Z",
+          "notes": "no problems found"
         }
       ]
     }

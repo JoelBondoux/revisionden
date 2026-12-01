@@ -874,3 +874,42 @@ Items that say which root to give, error intervals and bounds (a fixed rule, not
 statistical judgements ("is the dice fair?", "which average is best?") are unchanged. With this,
 nothing in Algebra is two steps from the model but A7-0104 and A17-0102 (ours 3, model 1: the
 counting difference, recorded).
+
+## Hard items: floor (b), 2026-12-01
+
+Lead ruling: every topic with Higher-only content (a Higher-only learning point, or a DfE statement
+that mixes bold and plain text) has at least 2 live items at difficulty 4 or 5. Before this, 32 of
+the 37 such topics had fewer than 2 (only 22 items in the whole bank sat at 4 or 5). S4 wrote 71
+new items (`<topic>-02xx`), all original, each with a DfE quote and a Pearson location; the floor is
+now a test (`scripts/content/tiers.test.mjs`).
+
+**How they were pitched.** Each was rated blind by `openai:gpt-5.4-2026-03-05` against this guide,
+never seeing our tag, and anything it put below 4 was looked at again under the written rule.
+
+- Round 1 (61 items): the model put 38 below 4. Most were routine chains with the method given, so
+  all 38 were rewritten to need a method choice or two connected ideas.
+- Round 2 (38 rewrites): the model put 18 below 4. Ten are level 3 under the rule (one idea,
+  routine steps) and stay in the bank at 3: a14-0201, a25-0202, g7-0201, n6-0201, n7-0201,
+  n7-0202, n8-0201, r16-0202, s4-0201 and s4-0202. Seven tags of 5 came down to 4
+  (a19-0201, g19-0202, g25-0202, r13-0201, r15-0201, r16-0201 and n8-0202: none is a long chain).
+- Round 3 (10 new items for the gaps): the model agreed on 6.
+
+**Recorded differences (the rule wins).** Twelve items stay at 4 where the model said 3, because
+each connects two ideas under the guide's level 4 ("chooses the method or connects two ideas"):
+
+| Item     | Ours | Model | Why it is a 4 under the rule                                          |
+| -------- | ---- | ----- | --------------------------------------------------------------------- |
+| a12-0202 | 4    | 3     | the range of the cosine graph, then simultaneous equations            |
+| a13-0202 | 4    | 3     | completing the square, then the direction of a translation            |
+| g19-0201 | 4    | 3     | spots that the cut-off cone and the whole cone are similar, subtracts |
+| g20-0202 | 4    | 3     | Pythagoras in the plane, then trigonometry in a vertical triangle     |
+| g23-0201 | 4    | 3     | the area formula rearranged for a side, then the cosine rule          |
+| n6-0203  | 4    | 3     | chooses a common power to compare three roots                         |
+| n7-0204  | 4    | 3     | index laws, then simultaneous equations                               |
+| n8-0202  | 4    | 3     | rationalises a denominator, then uses it for a perimeter              |
+| n8-0203  | 4    | 3     | matches rational and surd parts of an expansion                       |
+| r12-0202 | 4    | 3     | same metal so mass follows volume, then the volume scale factor       |
+| r15-0202 | 4    | 3     | average rate as an expression in t, then solves for t                 |
+| s4-0204  | 4    | 3     | the median and the mean linked by an equation                         |
+
+Final: 61 items at 4 and 10 at 3; the model rates 49 of the 61 at 4 or above.

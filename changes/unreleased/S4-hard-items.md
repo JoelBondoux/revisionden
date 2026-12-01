@@ -1,0 +1,7 @@
+### Added
+
+- Content (S4, lead ruling 2026-12-01): 71 new GCSE Maths Higher items so that every topic with Higher-only content has at least 2 hard (difficulty 4 or 5) questions; a new test keeps it that way. 61 are at difficulty 4 and 10 came out at 3. Each was rated blind against the difficulty guide; the results and differences are logged in `docs/DIFFICULTY_REPITCH.md`. The items go through the usual checks and stay drafts until approved.
+
+### What's new
+
+- Higher students get more challenging problem-solving questions on topics such as surds, vectors, iteration, histograms and conditional probability.

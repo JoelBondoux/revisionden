@@ -160,6 +160,10 @@ Rules of thumb:
   (three or four lines) is a 4; a 5 needs a longer chain.
 - Foundation tier covers grades 1 to 5, so every learning point taught at Foundation should have
   items at difficulty 1 and 2, not only 3 and above.
+- Every topic with Higher-only content (a Higher-only learning point, or a DfE statement that mixes
+  bold and plain text) has at least 2 items at difficulty 4 or 5 (floor (b), lead ruling
+  2026-12-01; checked by `scripts/content/tiers.test.mjs`). The hard items and their blind ratings
+  are logged in `docs/DIFFICULTY_REPITCH.md`.
 
 ## Tiers
 

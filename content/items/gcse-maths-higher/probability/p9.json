@@ -1637,5 +1637,170 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-p9-0202",
+    "topic": "gcse-maths-h-p9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-p9-lp-tree",
+    "expected_seconds": 240,
+    "prompt": "A bag has 5 red and 3 blue counters. Two counters are taken at random without replacement. Given that the two counters are the same colour, work out the probability that both are red.",
+    "answer": { "value": "10/13" },
+    "verify": { "expression": "(5/8*4/7)/(5/8*4/7 + 3/8*2/7)" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for P(both red) = 20/56",
+      "M1 for P(both blue) = 6/56",
+      "M1 for 20/56 ÷ 26/56",
+      "A1 for 10/13"
+    ],
+    "explanation": "P(both red) = 5/8 × 4/7 = 20/56 and P(both blue) = 3/8 × 2/7 = 6/56. So P(same colour) = 26/56. Given the same colour, P(both red) = 20/56 ÷ 26/56 = 20/26 = 10/13.",
+    "hint": "Draw a tree diagram. Which outcomes are 'the same colour'?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference P9",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P9",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 9 (page 11)",
+        "quote": "calculate and interpret conditional probabilities through representation using expected frequencies with two-way tables, tree diagrams and Venn diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement P9; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain: combined probabilities without replacement, then a conditional probability from them. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:34Z",
+          "notes": "model answered \"5/8\"; expected \"10/13\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:36Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-p9-0201",
+    "topic": "gcse-maths-h-p9",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-p9-lp-tree",
+    "expected_seconds": 240,
+    "prompt": "At a school, 60% of students walk to school. 1/4 of the students who walk have a pet, and 1/2 of the students who do not walk have a pet. A student with a pet is chosen at random. Work out the probability that this student walks to school.",
+    "answer": { "value": "3/7" },
+    "verify": { "expression": "(3/5*1/4)/(3/5*1/4 + 2/5*1/2)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for P(walk and pet) = 0.15",
+      "M1 for P(pet) = 0.15 + 0.2 = 0.35",
+      "A1 for 3/7"
+    ],
+    "explanation": "Imagine 100 students: 60 walk and 15 of them have a pet; 40 do not walk and 20 of them have a pet. So 35 students have a pet, and 15 of these walk. The probability is 15/35 = 3/7.",
+    "hint": "Imagine 100 students and work out how many are in each group, or draw a tree diagram.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference P9",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 P9",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Probability, statement 9 (page 11)",
+        "quote": "calculate and interpret conditional probabilities through representation using expected frequencies with two-way tables, tree diagrams and Venn diagrams",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement P9; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a reversed conditional probability: builds the tree or expected frequencies, then conditions on the second event. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:30Z",
+          "notes": "model answered \"3/7\"; expected \"3/7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:31Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
   }
 ]
