@@ -556,31 +556,34 @@ test('when the card names a unit, an unknown unit word fails (Codex on #433)', a
   assert.equal(await run('20 heads', '20 people'), 'fail');
 });
 
-test('a percentage answer means its value divided by 100 on a card with no unit (Codex on #433)', async () => {
+test('a percentage passes only against a percentage key; anything else goes to a person (lead ruling, #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  // Fail closed: a converted form is a mismatch for individual review, never an automatic pass.
+  assert.equal(await run('0.1', '10%'), 'fail');
   assert.equal(await run('0.1', '0.1%'), 'fail');
   assert.equal(await run('0.1', '0.1 percent'), 'fail');
-  assert.equal(await run('0.1', '10%'), 'pass');
+  assert.equal(await run('1', '0.00001%'), 'fail');
   assert.equal(await run('0.1', '0.1'), 'pass');
   assert.equal(await run('35%', '35%'), 'pass');
+  assert.equal(await run('35%', '35 percent'), 'pass');
   assert.equal(await run('35%', '35'), 'pass');
-});
-
-test('a worked number answer given as a percentage is divided by 100 (Codex on #433)', async () => {
-  const run = async (answer) =>
+  const worked = async (answer) =>
     (await runBlindAnswer(workedNumber, said(answer), { now: AT })).result;
-  assert.equal(await run('75%'), 'fail');
-  assert.equal(await run('75 percent'), 'fail');
-  assert.equal(await run('7500%'), 'pass');
-  assert.equal(await run('75'), 'pass');
+  assert.equal(await worked('75%'), 'fail');
+  assert.equal(await worked('7500%'), 'fail');
+  assert.equal(await worked('75'), 'pass');
 });
 
-test('a tiny percentage never reads as a different number (Codex on #433)', async () => {
+test('money passes only against a money key or a question that asks for pounds (Codex on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
-  assert.equal(await run('1', '0.00001%'), 'fail');
-  assert.equal(await run('0.0000001', '0.00001%'), 'pass');
+  assert.equal(await run('100 cm', '£100'), 'fail');
+  assert.equal(await run('100 cm', '$100'), 'fail');
+  assert.equal(await run('20 heads', '£20'), 'fail');
+  assert.equal(await run('£121', '121 pounds'), 'pass');
+  assert.equal(await run('£121', '£121'), 'pass');
+  assert.equal(await run('£121', '121'), 'pass');
 });
 
 test('a word that changes the value never passes as a unit (Codex on #433)', async () => {
@@ -589,7 +592,6 @@ test('a word that changes the value never passes as a unit (Codex on #433)', asy
   assert.equal(await run('20 heads', '20 thousand'), 'fail');
   assert.equal(await run('0.1', '0.1 recurring'), 'fail');
   assert.equal(await run('20', '20 thousand'), 'fail');
-  assert.equal(await run('£121', '121 pounds'), 'pass');
 });
 
 test('a unit on a worked number answer must be the unit the question asks for (Codex on #433)', async () => {
@@ -613,7 +615,6 @@ test('a percentage never stands in for a unit or a counted word (Codex on #433)'
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
   assert.equal(await run('100 cm', '10000%'), 'fail');
   assert.equal(await run('20 heads', '2000%'), 'fail');
-  assert.equal(await run('0.1', '10%'), 'pass');
 });
 
 test('a number flashcard answer must be in the same form as the card (Codex on #433)', async () => {
@@ -649,11 +650,13 @@ const workedNumber = draftItem('fixture-worked-number', undefined, {
 });
 
 test('a worked answer that is a number compares the final value as a number, without the engine (S4)', async () => {
-  assert.equal((await runBlindAnswer(workedNumber, said('£75'), { now: AT })).result, 'pass');
+  assert.equal((await runBlindAnswer(workedNumber, said('75'), { now: AT })).result, 'pass');
   assert.equal(
     (await runBlindAnswer(workedNumber, said('150/2 = 75'), { now: AT })).result,
     'pass',
   );
+  // Fail closed: money on a key with no unit goes to a person (lead ruling, #433).
+  assert.equal((await runBlindAnswer(workedNumber, said('£75'), { now: AT })).result, 'fail');
   assert.equal((await runBlindAnswer(workedNumber, said('£76'), { now: AT })).result, 'fail');
 });
 
@@ -703,7 +706,7 @@ test('a number answer must be a whole number value, not an expression or a choic
   }
   assert.equal(
     (await runBlindAnswer(workedNumber, said('75 pounds'), { now: AT, maths: noMaths })).result,
-    'pass',
+    'fail',
   );
   assert.equal(
     (await runBlindAnswer(card('20 heads'), said('20 or 21'), { now: AT })).result,
@@ -780,6 +783,50 @@ const asDecimal = (fraction) => {
   return Number.isFinite(d) && String(d).length < 12 ? String(d) : null;
 };
 
+/**
+ * Answers that are not provably the key's number (lead ruling on #433: the blind check fails
+ * closed): another unit, "thousand", "recurring", a percentage, money, another form, an extra
+ * word. Each one must be a mismatch for every number key in the bank.
+ */
+function mutations(number, tail) {
+  const out = [
+    `${number} thousand`,
+    `${number} recurring`,
+    `${number} apples`,
+    `${number} ${/^k/i.test(tail) ? 'mm' : 'km'}`,
+  ];
+  if (!/%|per\s?cent/i.test(tail)) out.push(`${number}%`);
+  if (!/^(?:£|pounds?)$/i.test(tail)) out.push(`£${number}`);
+  const decimal = asDecimal(number);
+  out.push(decimal ?? `${Number(number) * 2}/2`);
+  return out;
+}
+
+test('every number key in the bank refuses answers that are not provably it (lead ruling, #433)', async () => {
+  const wrong = [];
+  let keys = 0;
+  for (const item of bankItems) {
+    let number = null;
+    let tail = '';
+    if (item.type === 'flashcard' && !item.back_formula) {
+      const m = /^\s*(£?)\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)\s*(.*?)\s*$/.exec(String(item.back));
+      if (m && !lettersDropped(item.back)) [number, tail] = [m[2], m[1] || m[3]];
+    } else if (
+      item.type === 'worked_maths' &&
+      /^-?\d+(?:\.\d+)?(?:\/\d+)?$/.test(String(item.answer?.expression ?? ''))
+    ) {
+      number = item.answer.expression;
+    }
+    if (!number) continue;
+    keys += 1;
+    for (const answer of mutations(number, tail)) {
+      if ((await blind(item, answer)).result === 'pass') wrong.push(`${item.id} "${answer}"`);
+    }
+  }
+  assert.ok(keys > 20, `only ${keys} number keys found`);
+  assert.deepEqual(wrong, []);
+});
+
 test('every bank item passes with its own key, and fails with its letter or form dropped', async () => {
   const wrong = [];
   const own = [];
@@ -789,28 +836,7 @@ test('every bank item passes with its own key, and fails with its letter or form
       const dropped = lettersDropped(item.back);
       if (dropped && (await blind(item, dropped)).result === 'pass')
         wrong.push(`${item.id} "${dropped}"`);
-      // The same number in a different unit is wrong (Codex on #433: "100 km" for "100 cm").
-      const unit = /^\s*(-?[\d.,/\s]*\d)\s*([^\d\s].*?)\s*$/.exec(String(item.back));
-      if (unit && isMeasureUnit(unit[2])) {
-        const swapped = `${unit[1]} ${/^k/i.test(unit[2]) ? 'mm' : 'km'}`;
-        if ((await blind(item, swapped)).result === 'pass') wrong.push(`${item.id} "${swapped}"`);
-      }
     }
-    // A card that shows a fraction wants that fraction, not its decimal (Codex on #433).
-    if (item.type === 'flashcard' && !item.back_formula) {
-      const asDec = asDecimal(item.back);
-      if (asDec && (await blind(item, asDec)).result === 'pass')
-        wrong.push(`${item.id} "${asDec}"`);
-    }
-    // A word that changes the value ("20 thousand") never passes (Codex on #433).
-    const number =
-      item.type === 'flashcard'
-        ? /^\s*(-?\d+(?:\.\d+)?)\b/.exec(String(item.back ?? ''))?.[1]
-        : /^-?\d+(?:\.\d+)?$/.test(String(item.answer?.expression ?? ''))
-          ? item.answer.expression
-          : null;
-    if (number && (await blind(item, `${number} thousand`)).result === 'pass')
-      wrong.push(`${item.id} "${number} thousand"`);
     if (item.type === 'worked_maths' && typeof item.answer.expression === 'string') {
       if ((await blind(item, item.answer.expression)).result !== 'pass') own.push(item.id);
       const form = item.answer.form ?? item.verify?.form;

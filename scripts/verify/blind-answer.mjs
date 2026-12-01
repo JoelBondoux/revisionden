@@ -94,25 +94,6 @@ function closeEnough(given, expected, tolerance) {
 const PERCENT_TAIL = /\s*(?:%|per\s?cent)\s*$/i;
 
 /**
- * A plain number divided by 100, as exact text with no exponent ("0.00001" gives "0.0000001",
- * never "1e-7", which the number reader would take as 1; Codex on #433).
- */
-function percentOf(v) {
-  const t = String(v).replace(/\s+/g, '');
-  if (t.includes('/')) {
-    const [a, b] = t.split('/');
-    return `${a}/${Number(b) * 100}`;
-  }
-  const sign = t.startsWith('-') ? '-' : '';
-  const [int, frac = ''] = t.replace(/^-/, '').split('.');
-  const digits = int.padStart(3, '0') + frac;
-  const point = digits.length - frac.length - 2;
-  const whole = digits.slice(0, point).replace(/^0+(?=\d)/, '');
-  const rest = digits.slice(point).replace(/0+$/, '');
-  return sign + (rest ? `${whole}.${rest}` : whole);
-}
-
-/**
  * Units of measure and their spellings (Codex on #433): a number flashcard answer that names a
  * unit must name the same one as the back of the card ("100 km" is not "100 cm"). Count words such
  * as "heads" or "people" are not units of measure, so they never block a match.
@@ -224,45 +205,28 @@ function askedUnit(prompt) {
 }
 
 /**
- * Whether answer `a` gives the same number as the key (Codex on #433). A word after the number is
- * allowed only when it is the key's unit (any spelling), the key's own word ("20 head" for
- * "20 heads"), or, when the key has no word, the unit the question asks for. Anything else
- * ("thousand", "recurring", "people" for "heads", "square metres" for cm²) fails. A percentage is
- * divided by 100 unless the key is itself a percentage.
+ * Whether answer `a` is, provably, the key's number (lead ruling on #433: the blind check fails
+ * closed). It passes only when the answer reads fully as a number, has the same value, is in the
+ * same form (the same fraction for a fraction key, no fraction otherwise), and after the number
+ * carries either nothing, the key's own unit or word in a known spelling ("100 centimetres" for
+ * "100 cm", "20 head" for "20 heads"), or, when the key has no word, the unit the question asks
+ * for. Anything else (another unit, money or a percentage against a key without one, "thousand",
+ * "recurring", a different form, text the reader cannot parse) is a mismatch, which sends the item
+ * to individual review: a false mismatch costs a person a minute, a false pass hides a wrong key.
  */
 function sameNumber(a, key, prompt) {
   const got = readNumber(a);
   if (!got || algebraTail(got)) return false;
-  let value = got.value;
-  const scaled = got.unit === '%' && key.unit !== '%';
-  // A percentage is a plain proportion: it never stands in for a unit or a counted word.
-  if (scaled && (key.unit || key.tail)) return false;
-  if (scaled) value = percentOf(value);
-  else if (got.tail) {
-    // Money ("£75", "75 pounds") is fine on a key with no unit or word.
-    if (got.unit === '£' && !key.unit && !key.tail) return closeEnough(value, key.value);
+  const fraction = (v) => v.includes('/');
+  if (fraction(key.value) ? got.value !== key.value : fraction(got.value)) return false;
+  if (got.unit || got.tail) {
     if (key.unit) {
       if (got.unit !== key.unit) return false;
     } else if (key.tail) {
       if (got.unit || singular(got.tail) !== singular(key.tail)) return false;
     } else if (!got.unit || got.unit !== askedUnit(prompt)) return false;
   }
-  return closeEnough(value, key.value);
-}
-
-/**
- * Whether answer `a` is written in the same form as a flashcard's number (Codex on #433): a card
- * that shows a fraction wants that fraction ("3/4", never "0.75" or "6/8"); a card that shows a
- * decimal or whole number wants no fraction ("0.125", never "1/8"). A percentage of a card with
- * no unit is its own form and is judged by sameNumber.
- */
-function sameForm(a, key) {
-  const got = readNumber(a);
-  if (!got) return false;
-  if (got.unit === '%' && key.unit !== '%') return true;
-  const fraction = (v) => v.includes('/');
-  if (fraction(key.value)) return got.value === key.value;
-  return !fraction(got.value);
+  return closeEnough(got.value, key.value);
 }
 
 /** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
@@ -358,8 +322,7 @@ function expectation(item) {
       return {
         expected: item.back,
         matches: (a) =>
-          words(a) === words(item.back) ||
-          (numeric && sameForm(a, key) && sameNumber(a, key, item.front)),
+          words(a) === words(item.back) || (numeric && sameNumber(a, key, item.front)),
       };
     }
     case 'worked_maths':
