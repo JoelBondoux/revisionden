@@ -193,6 +193,7 @@
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 3,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a18-lp-factorising",
     "expected_seconds": 60,
     "prompt": "Solve x^2 = 5x",

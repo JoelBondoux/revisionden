@@ -717,6 +717,7 @@
     "topic": "gcse-maths-h-r13",
     "type": "multiple_choice",
     "difficulty": 1,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-r13-lp-interpret",
     "expected_seconds": 35,
     "prompt": "Which equation shows that P is inversely proportional to the square of r? (k is a constant.)",
