@@ -1,4 +1,4 @@
-import { itemSpeechText, mathsToSpeech } from './maths';
+import { itemSpeechText, mathsToSpeech, programToSpeech } from './maths';
 
 describe('reading maths aloud', () => {
   it.each([
@@ -73,5 +73,75 @@ describe('reading maths aloud', () => {
     expect(
       itemSpeechText({ ...base, type: 'flashcard', front: 'What is π?', back: 'About 3.14' }),
     ).toBe('What is pi?');
+  });
+});
+
+// W29: program-tracing questions. A program is announced, then read line by line in words.
+describe('reading a program aloud', () => {
+  const code = [
+    'total = 0',
+    'for i = 1 to 3',
+    '    if i != 2:',
+    '        total = total + i',
+    '',
+    'print(total)',
+  ].join('\n');
+
+  it('announces the program and its length, then reads each line in words', () => {
+    expect(programToSpeech(code)).toBe(
+      'Program, 6 lines. Line 1: total equals 0. Line 2: for i equals 1 to 3. ' +
+        'Line 3, indented: if i is not equal to 2. ' +
+        'Line 4, indented twice: total equals total plus i. Line 5: blank. Line 6: print total.',
+    );
+  });
+
+  it('reads comparisons and assignment arrows as words, not symbols', () => {
+    expect(programToSpeech('x ← y * 2\nwhile x <= 10 and y == 3')).toBe(
+      'Program, 2 lines. Line 1: x becomes y times 2. ' +
+        'Line 2: while x is less than or equal to 10 and y is equal to 3.',
+    );
+  });
+
+  it('says which language the program is in, as the screen does', () => {
+    expect(programToSpeech('print(1)', 'pseudocode')).toBe(
+      'Program (OCR pseudocode), 1 line. Line 1: print 1.',
+    );
+  });
+
+  it('reads a Little Man Computer program without calling its label columns indentation', () => {
+    expect(programToSpeech('loop    OUT\n        HLT', 'lmc')).toBe(
+      'Little Man Computer program, 2 lines. Line 1: loop OUT. Line 2: HLT.',
+    );
+  });
+
+  // Codex on #517: a flashcard question's program is read too.
+  it('reads a flashcard question with a program: the front, then the program', () => {
+    expect(
+      itemSpeechText({
+        id: '00000000-0000-4000-8000-00000000000a',
+        topicId: 'test-topic-1',
+        topicTitle: 'Test topic 1',
+        draft: false,
+        type: 'flashcard',
+        front: 'What is printed?',
+        back: '2',
+        code: 'print(2)',
+      }),
+    ).toBe('What is printed? Program, 1 line. Line 1: print 2.');
+  });
+
+  it('reads a question with a program: the prompt, then the program, then the options', () => {
+    expect(
+      itemSpeechText({
+        id: '00000000-0000-4000-8000-000000000009',
+        topicId: 'test-topic-1',
+        topicTitle: 'Test topic 1',
+        draft: false,
+        type: 'multiple_choice',
+        prompt: 'What is printed?',
+        code: 'print(1 + 1)',
+        options: ['1', '2'],
+      }),
+    ).toBe('What is printed? Program, 1 line. Line 1: print 1 plus 1. Option 1: 1. Option 2: 2.');
   });
 });

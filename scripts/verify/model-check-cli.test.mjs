@@ -227,3 +227,65 @@ test('the fact-check sees the blind answer recorded earlier in the same run', as
     /ERROR fixture-fact {2}fact-check {2}.*different provider from the blind answer/,
   );
 });
+
+// Lead ruling 2026-12-01 (variance study): --review runs the review twice and records it only as
+// a two-run result. --single-run is for cheap exploration: it prints one run and never records it,
+// so it can never mark an item as passed review.
+test('--review runs the review twice for each item and records the two-run result', async () => {
+  const root = await contentDir([item]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 0);
+  assert.equal(reviewer.calls, 2);
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  const review = saved.verification.checks.find((c) => c.name === 'adversarial-review');
+  assert.equal(review.result, 'pass');
+  assert.match(review.notes, /^2 of 2 runs passed\./);
+});
+
+test('--single-run runs the review once, prints it as exploratory and never records it', async () => {
+  const root = await contentDir([item]);
+  const before = await readFile(join(root, 'items/f.json'), 'utf8');
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', '--single-run', '--write'], {
+    ...out,
+    providerFor: () => reviewer,
+  });
+  assert.equal(reviewer.calls, 1);
+  assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
+  assert.match(out.lines.join('\n'), /single run, not recorded/);
+  assert.doesNotMatch(out.lines.join('\n'), /^pass {2}fixture-a {2}adversarial-review/m);
+  assert.equal(code, 1, 'a single run is never a pass');
+});
+
+test('--single-run still records the blind answer it was asked for', async () => {
+  const root = await contentDir([item]);
+  const providers = {
+    openai: fake('openai', { answer: 'fixture answer', confidence: 'high', reasoning: '' }),
+    gemini: fake('gemini', { problems: [], confidence: 'high' }),
+  };
+  await run(
+    ['--content', root, '--blind', 'openai', '--review', 'gemini', '--single-run', '--write'],
+    { ...io(), providerFor: (name) => providers[name] },
+  );
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.deepEqual(
+    saved.verification.checks.map((c) => c.name),
+    ['blind-answer'],
+  );
+});
+
+test('--single-run needs --review', async () => {
+  const out = io();
+  const code = await run(['--blind', 'openai', '--single-run'], {
+    ...out,
+    providerFor: () => null,
+  });
+  assert.equal(code, 2);
+  assert.match(out.lines.join('\n'), /--single-run/);
+});

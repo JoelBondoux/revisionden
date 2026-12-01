@@ -1,4 +1,14 @@
-import { factorPairs, parsePowers, type LearnItem, type PowerPart } from '@revisionden/core';
+import {
+  factorPairs,
+  parsePowers,
+  programLines,
+  programTitle,
+  type ProgramLanguage,
+  type Flashcard,
+  type LearnItem,
+  type ProgramSource,
+  type PowerPart,
+} from '@revisionden/core';
 
 const UNIT_WORDS: Record<string, string> = {
   mm: 'millimetres',
@@ -66,13 +76,75 @@ export function mathsToSpeech(text: string): string {
     .trim();
 }
 
+/** Program symbols read as words first, before the maths rules (W29). */
+const PROGRAM_RULES: Rule[] = [
+  [/==/g, ' is equal to '],
+  [/!=|<>|≠/g, ' is not equal to '],
+  [/<=/g, ' is less than or equal to '],
+  [/>=/g, ' is greater than or equal to '],
+  [/←|<-/g, ' becomes '],
+  [/%/g, ' mod '],
+  [/\s\/\s/g, ' divided by '],
+  // Brackets, quotes and colons are punctuation to the eye: read the words between them.
+  [/[()[\]{}:;"'`]/g, ' '],
+];
+
+const TIMES = ['', 'indented', 'indented twice'];
+
+function programLineToSpeech(line: string): string {
+  if (line.trim() === '') return 'blank';
+  let spoken = line;
+  for (const [pattern, replacement] of PROGRAM_RULES) {
+    spoken = spoken.replace(pattern, replacement as string);
+  }
+  return mathsToSpeech(spoken);
+}
+
+/**
+ * W29: a program read aloud. It is announced with its length, then read line by line in words,
+ * with how far each line is indented (four spaces a level), never as a run of symbols.
+ */
+export function programToSpeech(code: string, language?: ProgramLanguage): string {
+  const lines = programLines(code);
+  const spoken = lines.map((line, i) => {
+    // Little Man Computer pads its label column, which is not indentation.
+    const depth = language === 'lmc' ? 0 : Math.round((line.length - line.trimStart().length) / 4);
+    const indent = depth === 0 ? '' : `, ${TIMES[depth] ?? `indented ${depth} times`}`;
+    return `Line ${i + 1}${indent}: ${programLineToSpeech(line)}.`;
+  });
+  const count = `${lines.length} ${lines.length === 1 ? 'line' : 'lines'}`;
+  return [`${programTitle(language)}, ${count}.`, ...spoken].join(' ');
+}
+
+/**
+ * The one way read aloud says a question's or card's program (W29, lead): the same source as
+ * `ShownProgram`, so a program on screen is always read, and only then.
+ */
+export function programSpeech(of: ProgramSource): string[] {
+  return of.code ? [programToSpeech(of.code, of.codeLanguage)] : [];
+}
+
+/** What read aloud says for a card: its front, program and options (in the order shown), or its back. */
+export function cardSpeechText(
+  card: Pick<Flashcard, 'front' | 'back' | 'sourceRef' | 'options' | 'code' | 'codeLanguage'>,
+  flipped: boolean,
+  order?: readonly number[],
+): string {
+  if (flipped) return [card.back, card.sourceRef].filter(Boolean).join('. ');
+  return [card.front, ...programSpeech(card), ...(order ?? []).map((i) => card.options![i]!)].join(
+    '. ',
+  );
+}
+
 /**
  * What read aloud says for a question: the prompt, then any options or unit. Options are read in
  * the order shown (`order`, F22), so "Option 2" is the second one on screen.
  */
 export function itemSpeechText(item: LearnItem, order?: readonly number[]): string {
-  if (item.type === 'flashcard') return mathsToSpeech(item.front);
+  const program = programSpeech(item);
+  if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...program].join(' ');
   const parts = [mathsToSpeech(item.prompt)];
+  parts.push(...program);
   if (item.type === 'multiple_choice') {
     const shown = order?.length === item.options.length ? order : item.options.map((_, i) => i);
     shown.forEach((index, i) =>

@@ -79,6 +79,24 @@ match, with high confidence throughout. Items whose facts all pass go into norma
 that fails or cannot be proved keeps `needs_human_approval` for individual review. An engine proof
 only proves the check given, so reviewers check that it captures the fact.
 
+**Shared standard results** (S4 declaration pass, lead ruling 2026-12-01). A rule many items rely
+on is declared once in `content/standard-results/<subject>.json` (schema
+`standard-results.schema.json`, one schema for every subject) as `{ id, statement, ask, route,
+citations?, needs_human_approval?, verification }`, and items name it in `relies_on`. The `route`
+records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
+never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
+(the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). The
+validator (`pnpm content:validate`) refuses a result marked verified without a passing check for
+its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+on an unknown result, and a verified item that relies on a result that is not verified. When an
+item's review passes, the tool stores the SHA-256 of each relied-on statement in
+`verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
+whose stored hash differs from the current statement is stale and refused until it is reviewed
+again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
+through the declared-facts pointer check, where a result that does not itself state the claim
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:
 
@@ -90,6 +108,11 @@ only proves the check given, so reviewers check that it captures the fact.
 | `parallel`       | `lines` (two equations), optional `parallel` (true/false)   | Numeric lines: parallel or not as claimed (gradients and intersection agree). Letter gradients: the lines meet at one point exactly when the gradients differ          |
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
+
+**Complex-number fact proofs (S7).** A fact's `engine` can also be `complex_value`,
+`complex_expression` or `complex_solve` (fields as for the item checks of the same names, under
+"Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
+`{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
@@ -234,13 +257,13 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                      |
-| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256 |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review (providers: `anthropic`, `openai`, `gemini`); costs money     |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)   |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)              |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                         |
+| Command                                                | Step | What it does                                                                                                                                               |
+| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
 
 `--write` only changes draft content: verified versions are immutable.
 
@@ -305,8 +328,46 @@ side is compared with the expected one, notation is read strictly so `/ 2a` is n
 answer states every listed condition such as `a ≠ 0` as a whole clause (`a ≠ 0.5` does not count), otherwise it fails for a person to check; worked maths: the same
 solutions in any order (a solution may use other letters, `x = 2a`), or the same expression; an answer written `<subject> = …` counts as its right-hand side when the item declares that `answer.subject`). The reviewer sees the whole item and the
 quoted sources (and, for typed answers, a note of the marking normaliser's rules such as spaces and multiply signs, and for `any_order` items a note not to ask for reordered versions of the accepted answers, so it does not ask for forms marking already accepts; and, for an item with a hint, that a hint is a method nudge judged against what the maths engine really checked (the answer, via `verify.expression`, and a worked item's model solution steps), never the explanation: it must not reveal the answer, must agree with the steps, must be mathematically correct and suitable for the age group, and any new factual claim in it still needs a quoted source). The reviewer also carries out each step of the hint, explanation and model solution literally on the question's numbers, and reports a factual_error if doing exactly what it says gives a wrong value or does not reach the marked answer ("write 2.45 over 100" gives 0.0245). The reviewer is told the explanation is never engine-checked, so it checks the explanation independently and needs a quoted source for any factual claim in it and must report factual errors, a wrong answer, ambiguity, a second correct
-option, content outside the specification, unsupported claims or poor wording; any problem or
-an unsure reviewer fails. Tests use recorded fixtures only.
+option, content outside the specification, unsupported claims or poor wording. The verdict comes
+from structured fields, not the reviewer's free text (lead ruling 2026-12-01). The reviewer lists
+every claim no quoted source states, even one it thinks is backed, and every problem says
+in `backed_by` what in the item backs its claim (`declared_fact`, `definition`, `engine_record`,
+`quoted_source` or `nothing`) and in `backed_ref` which fact or source it means. The code checks
+the pointer on the item: a declared fact must exist at that number, a definition must be declared
+(decision 0008), the engine record must be present and passing, and a quoted source must exist at
+that number with quoted text (never a citation by location only). An `unsupported_claim` whose
+pointer resolves is not counted (it is kept in the notes as "not counted: … backed by
+declared_fact 2"); a missing or unresolved pointer counts as unbacked and fails, and any other
+problem fails. A step that only computes with the item's own numbers or expressions (arithmetic,
+substitution, rearranging) is not a sourced fact: the reviewer tags it `computation` and names in
+`rule` any rule, definition or convention it uses, and the code exempts it only when `rule` is
+empty; one that names a rule (the gradient rule, the sine ratio, what fg(x) means, how bearings are
+written) needs a resolving backing like an `unsupported_claim`, so standard rules are declared as
+facts or definitions on the item. Computation is still checked for correctness, by the engine
+record or the reviewer's literal factual_error check. A review with no
+counted problems passes whatever confidence it states; a confidence other than high is recorded
+in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
+calls and passes only if both runs pass. If they disagree, the check fails with the notes
+"reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
+both runs' notes, each with the provider's own response id ("run 1 (chatcmpl-…): …"), so a later
+reader can see they were separate draws. A two-run pass is the only review whose notes start with
+the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS` in `scripts/verify/record.mjs`), and code
+reads it with `isTwoRunReviewPass(check)`, never by parsing the rest of the notes. The content
+validator uses it: a verified item needs a two-run review pass. No call pins its sampling
+(temperature or seed).
+`--single-run` runs the review once for cheap exploration: that run is printed and never recorded,
+so it can never mark an item as passed review. The reason is a variance study on a fixed sample of
+40 of S4's 172 GCSE items (seed 532; gpt-5.4, review only, 2026-12-01): the same code run twice
+flipped 10 of 40 verdicts (25%; 7 pass to fail, 3 fail to pass). Every flip came from
+`unsupported_claim`: the code's decision was consistent, but the model listed different borderline
+claims each time (a factorisation stated in an explanation, a restated definition); `wrong_answer`
+was stable. Pinning temperature 0 and a seed made the runs agree (1 flip in 40) but only froze one
+draw: 6 items passed both pinned runs and failed an unpinned one. Two unpinned runs that must both
+pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" recorded from a
+single run before this rule stays valid on a draft, but the item is checked again under the two-run
+rule before anyone marks it verified.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
@@ -402,6 +463,24 @@ jsonb, so one such character fails the whole content sync (22P05).
 **Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
 may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
+**Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
+`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+stays an ordinary letter). Methods:
+
+| Item                               | Engine check         | Confirms                                                                                        |
+| ---------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------- |
+| numeric                            | `complex_value`      | `answer.value` is the value of `verify.expression` (`abs`, `arg`, `re`, `im`, `conj` allowed)   |
+| worked maths, `method: expression` | `complex_expression` | `answer.expression` is the same complex number, in `verify.form` if set                         |
+| worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
+
+`verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
+-π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
+`steps`. The blind-answer step does not compare complex answers yet.
+
+**sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
+engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
+behave exactly as those do on every path and are not defined where the reciprocal is not.
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
