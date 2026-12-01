@@ -21,16 +21,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -44,14 +53,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Correct option and explanation checked with exact fractions in Python: 0.6 < 5/8 = 0.625 < 0.65 < 2/3; each wrong option is out of order. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:33Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -76,6 +77,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:12:49Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -102,16 +111,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -125,14 +143,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Correct option and explanation checked with exact fractions in Python: -3 < -1.25 < -0.5 < -2/5 = -0.4 < 0.2; each wrong option is out of order. Explanation reworded to state the comparison directly, after the adversarial review twice misread it. Lead ruling: keep as is for the owner's hand review. The adversarial review failed it 3 times by contradicting itself (it called option 0 wrong, then gave option 0's list as the correct order); the order -3 < -1.25 < -0.5 < -2/5 < 0.2 was checked with exact fractions. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:34Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -157,6 +167,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:13Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     },
@@ -179,16 +197,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -202,14 +229,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Correct option and explanation checked with exact fractions in Python: -0.75 < -0.71 < -7/10 < -2/3. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:35Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -234,6 +253,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:14Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -255,16 +282,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -278,14 +314,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Correct option and explanation checked with exact fractions in Python: 7/20 = 0.35 < 3/8 = 0.375 < 0.38 < 0.4. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:36Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -310,6 +338,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:16Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -331,16 +367,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -354,14 +399,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Each statement evaluated with exact fractions in Python: only 0.3 < 1/3 is true. Meaning of the symbols is the standard one named in the cited spec point. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:37Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -386,6 +423,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:17Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -407,16 +452,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -430,14 +484,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Checked with exact fractions in Python: 3/4 = 0.75, so only = is true among the options (≤ and ≥ are deliberately not offered). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:39Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -462,6 +508,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:19Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -483,16 +537,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -506,14 +569,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Each statement evaluated with exact fractions in Python: only 5/6 > 0.8 is true. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:40Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -538,6 +593,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:21Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -559,16 +622,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -582,14 +654,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Checked with exact fractions in Python: -5/4 = -1.25 < -1.2, so only < is true among the options (≤ and ≠ are deliberately not offered). Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:41Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -614,6 +678,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:22Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -633,16 +705,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -656,14 +737,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Front cited to spec N1. Back checked in Python: -3 > -7. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:42Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -688,6 +761,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:24Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:31Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -707,16 +788,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -730,14 +820,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Front cited to spec N1. Back checked in Python: 0.405 < 0.45. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:43Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -762,6 +844,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:26Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:31Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -781,16 +871,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 1. Number, Structure and calculation, content reference N1 (page 12; PDF page 24)",
-        "quote": "order positive and negative integers, decimals and fractions; use the symbols =, ≠, <, >, ≤, ≥",
-        "retrieved_at": "2026-11-25",
+        "location": "1MA1 N1",
+        "supports": ["front"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 1 (page 4)",
+        "quote": "order positive and negative integers, decimals and fractions; use the symbols",
+        "retrieved_at": "2026-11-27",
         "supports": ["front"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -804,14 +903,6 @@
           "result": "pass",
           "notes": "Written by this session from the spec excerpt only. Question scope cited (spec N1). Front cited to spec N1. Back checked with exact fractions in Python: 2/3 > 0.6. Explanation added (S3-N2): its arithmetic was checked with exact fractions in Python. Hint added (S3-N-H): a nudge toward the method only, written from this item's explanation and worked steps under the same cited specification point; it does not state the answer.",
           "at": "2026-11-25T17:18:15Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:18:44Z",
-          "notes": "citation 1: found on page 24 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -836,6 +927,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T10:13:27Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:31Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 4 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
