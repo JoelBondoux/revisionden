@@ -26,7 +26,14 @@ test('fractions become bracketed calculator division, nested ones too', () => {
   assert.equal(plainNotation('\\frac{3}{8}'), '3/8');
   assert.equal(plainNotation('-\\frac{1}{2}'), '-1/2');
   assert.equal(plainNotation('\\dfrac{x+1}{2}'), '(x+1)/(2)');
-  assert.equal(plainNotation('\\frac{1}{\\frac{1}{2}}'), '(1)/(1/2)');
+  assert.equal(plainNotation('\\frac{1}{\\frac{1}{2}}'), '(1)/((1/2))');
+});
+
+test('a fraction inside a longer expression keeps its own brackets (Codex on #510)', () => {
+  assert.equal(plainNotation('x+\\frac{1}{2}\\frac{3}{4}'), 'x+(1/2)(3/4)');
+  assert.equal(plainNotation('\\frac{3}{8}^{2}'), '(3/8)^2');
+  assert.equal(plainNotation('2\\frac{x}{3}'), '2((x)/(3))');
+  assert.equal(plainNotation('x = \\frac{1}{2}, x = -\\frac{3}{4}'), 'x = 1/2, x = -3/4');
 });
 
 test('roots, powers, signs and constants become calculator notation', () => {

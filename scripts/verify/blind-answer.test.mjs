@@ -950,3 +950,17 @@ test('LaTeX the check cannot read is a mismatch with a note, never a guess (S4, 
   assert.equal(r.result, 'fail');
   assert.match(r.check.notes, /LaTeX the check cannot read/);
 });
+
+test('fractions next to each other never pass against a key that ran them together (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-adjacent', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x+1/23/4' },
+    verify: { method: 'expression', expression: 'x+1/23/4' },
+  });
+  const r = await runBlindAnswer(item, said('x+\\frac{1}{2}\\frac{3}{4}'), {
+    now: AT,
+    maths: noMaths,
+  });
+  assert.equal(r.result, 'fail');
+});

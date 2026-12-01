@@ -69,9 +69,10 @@ function convert(text, at, inGroup) {
       if (FRACTIONS.has(name)) {
         const top = group();
         const bottom = group();
-        // A plain number over a plain number stays a plain fraction ("3/8"), as answers write it.
+        // A fraction is one bracketed unit, so it never runs into what is next to it ("x+(1/2)(3/4)",
+        // "(3/8)^2"; Codex on #510). unwrapValues() drops the outer brackets where it stands alone.
         out +=
-          NUMBER.test(top) && NUMBER.test(bottom) ? `${top}/${bottom}` : `(${top})/(${bottom})`;
+          NUMBER.test(top) && NUMBER.test(bottom) ? `(${top}/${bottom})` : `((${top})/(${bottom}))`;
       } else if (name === 'sqrt') {
         out += `sqrt(${group()})`;
       } else if (WORDS.has(name)) {
@@ -93,6 +94,49 @@ function convert(text, at, inGroup) {
   return [out, i];
 }
 
+/** The inside of text when one bracket pair encloses all of it, else null. */
+function enclosed(text) {
+  if (!text.startsWith('(') || !text.endsWith(')')) return null;
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')') depth--;
+    if (depth === 0 && i < text.length - 1) return null;
+  }
+  return text.slice(1, -1);
+}
+
+/** Splits text at a separator ("," or "=" or "/") outside brackets. */
+function topLevel(text, separator) {
+  const parts = [''];
+  let depth = 0;
+  for (const c of text) {
+    if (c === '(') depth++;
+    else if (c === ')') depth--;
+    if (c === separator && depth === 0) parts.push('');
+    else parts[parts.length - 1] += c;
+  }
+  return parts;
+}
+
+/**
+ * A fraction that is a whole value on its own loses its outer brackets: the whole answer, or one
+ * solution in a list ("x = (1/2), x = -(3/4)" reads "x = 1/2, x = -3/4"), as answers write it.
+ */
+function unwrapValues(text) {
+  return topLevel(text, ',')
+    .map((part) => {
+      const sides = topLevel(part, '=');
+      const last = sides.pop();
+      const lead = /^\s*-?/.exec(last)[0];
+      const inner = enclosed(last.slice(lead.length).trim());
+      const value = inner !== null && topLevel(inner, '/').length > 1 ? inner : null;
+      const tail = value === null ? last : `${lead}${value}${/\s*$/.exec(last)[0]}`;
+      return [...sides, tail].join('=');
+    })
+    .join(',');
+}
+
 const DELIMITED = [/^\s*\$([^$]+)\$\s*$/s, /^\s*\\\((.*)\\\)\s*$/s, /^\s*\\\[(.*)\\\]\s*$/s];
 
 /** The answer in plain notation, unchanged when it has no LaTeX, or null when not understood. */
@@ -102,7 +146,7 @@ export function plainNotation(answer) {
   // Braces and "_" are LaTeX too ("x^{2}", "x_{1}"), even with no backslash.
   if (!wrapped && !/[\\{}_]/.test(text)) return text;
   try {
-    return convert(wrapped ? wrapped[1] : text, 0, false)[0].trim();
+    return unwrapValues(convert(wrapped ? wrapped[1] : text, 0, false)[0].trim());
   } catch (error) {
     if (error instanceof NotUnderstood) return null;
     throw error;
