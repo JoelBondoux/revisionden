@@ -31,17 +31,18 @@ Licence v3.0.
 
 | Difficulty | What the item asks                                                                                                  | Pitched toward         |
 | ---------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| 1          | Recall a fact, definition or notation, or one routine step with simple numbers.                                     | the grade 2 descriptor |
-| 2          | A routine procedure of at most two steps, even when it uses a recalled formula or definition.                       | the grade 2 descriptor |
+| 1          | Recall with no working, or exactly one step.                                                                        | the grade 2 descriptor |
+| 2          | Two steps, or one step that needs a recalled formula or one unit conversion.                                        | the grade 2 descriptor |
 | 3          | Three or more routine steps, or a formula rearranged, or two units converted.                                       | the grade 5 descriptor |
 | 4          | A multi-step problem where the student chooses the method or connects two ideas, or interprets a result in context. | between grade 5 and 8  |
 | 5          | A substantial chain of reasoning: an extended problem, a longer proof, or a "show that" argument.                   | the grade 8 descriptor |
 
 ### Counting steps
 
-The line between 2 and 3 is a step count, so two people pitching the same item agree. A step is
-one line of working a careful student would write: it applies one operation or one recalled fact
-and gives a new value or expression. Take the shortest routine method a student would use.
+Levels 1 to 3 are a step count (lead rulings 2026-12-01), so two people pitching the same item
+agree. A step is one line of working a careful student would write: it applies one operation or
+one recalled fact and gives a new value or expression. Take the shortest routine method a student
+would use.
 
 - Not a step on its own: adding the parts of a ratio, a one-digit total such as 7 + 2, copying a
   number from the question, squaring a one-digit number, or the square root of a square number
@@ -53,6 +54,9 @@ and gives a new value or expression. Take the shortest routine method a student 
   new price = original × multiplier. Putting numbers into y = kx or y = k/x² and solving for k is
   not a rearrangement.
 - Converting two units in one item (metres and seconds) makes it a 3.
+- One step on its own is a 1; one step that needs a recalled formula (pressure = force ÷ area) or
+  one unit conversion is a 2. Pure recall with no working is a 1.
+- Where an item's tag follows this rule, it keeps it, even when another rater disagrees.
 
 Levels 4 and 5 are not about the count: an item is a 4 when the student has to choose the method
 or connect two ideas, whatever the number of steps.
@@ -66,9 +70,11 @@ current tag: the strand-by-strand re-pitch brings tags into line.
 | Level | Item       | What the student does                                                                                         | Why this level                        |
 | ----- | ---------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | 1     | `r1-0111`  | Flashcard: how many cm³ in 1 litre? Recalls 1000.                                                             | recall, no working                    |
-| 1     | `r4-0112`  | Total parts in 3 : 4 : 1. One sum with small numbers: 8.                                                      | one step, simple numbers              |
+| 1     | `r4-0112`  | Total parts in 3 : 4 : 1. One sum with small numbers: 8.                                                      | no more than one step                 |
+| 1     | `r4-0109`  | 6 : 15 in the form n : 1. One division: 6 ÷ 15 = 0.4.                                                         | exactly one step                      |
 | 2     | `r11-0106` | Pressure from 120 N on 0.4 m². Recalls P = F ÷ A; 120 ÷ 0.4 = 300.                                            | one step with a recalled formula      |
 | 2     | `r5-0103`  | Sugar in 270 g split 7 : 2. 270 ÷ 9 = 30; 30 × 2 = 60.                                                        | two steps                             |
+| 2     | `r16-0112` | £1000 loses 50% a year; value after 2 years. 1000 ÷ 2 = 500; 500 ÷ 2 = 250.                                   | two steps                             |
 | 2     | `r5-0106`  | Water in 600 ml when 2/5 is juice. 2/5 of 600 = 240; 600 − 240 = 360.                                         | two steps                             |
 | 3     | `r1-0108`  | Speed v m/s as km/h. Metres to kilometres and seconds to hours: 3.6v.                                         | two units converted                   |
 | 3     | `r6-0108`  | Red is 3/4 of blue, 35 beads, use b. Writes 3/4 b + b = 35; 7/4 b = 35; b = 20.                               | three steps (relation is given)       |
