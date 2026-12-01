@@ -1,1 +1,1 @@
-- Content (S4): Ratio pitched a third time with the 1 / 2 line counted too: 61 more `difficulty` changes. Blind check: exact 40/50 and 42/50; one item two steps apart (R16-0108), kept under the written rule and noted in the log.
+- Content (S4): Ratio pitched a third time with the 1 / 2 line counted too: 61 more `difficulty` changes. Blind check: exact 40/50 and 42/50; then 7 compound-change items corrected under the lead's repeated-multiplier ruling (R16-0108 to 2, six others to 3).
