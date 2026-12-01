@@ -55,9 +55,9 @@ PASSKEY_RP_ID = "dev.revisionden.com"
 # Dev and staging: also serve draft questions (each marked as a draft) so the family can try
 # them. The API ignores this in production, and the config test checks production never sets it.
 SERVE_DRAFT_CONTENT = "true"
-# Dev only (J12c): testers may try every effect style in Settings; nothing is unlocked for real.
-# The API ignores this outside development, and the config test checks staging and production.
-STYLE_TESTER = "true"
+# STYLE_TESTER (J12c) is not set here: the family tests on dev now (J20, owner 2026-12-01), so
+# the style tester runs only locally, through apps/api/.dev.vars. The config test checks it stays
+# unset on dev, staging and production.
 # Dev only (FL, lead 2026-11-26): the friends league, until the policies are updated and the
 # owner's solicitor has reviewed them. The API ignores this outside development, and the config
 # test checks staging and production.

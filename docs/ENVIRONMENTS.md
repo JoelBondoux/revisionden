@@ -312,9 +312,10 @@ Set it in `apps/api/.dev.vars` to try the drafts locally. Load content into a da
 `DATABASE_URL=... pnpm --filter @revisionden/api content:sync`.
 
 `STYLE_TESTER` (workstream J) works the same way: off unless `true`, and only when `ENVIRONMENT`
-is `development`. The dev Worker sets it so testers see "Tester: try any style" in Settings →
-Effect style (any effect style and theme, nothing unlocked for real); a config test fails if
-staging or production set it.
+is `development`. It shows "Tester: try any style" in Settings → Effect style (any effect style
+and theme, nothing unlocked for real). No deployed Worker sets it, dev included, since the family
+tests on dev (J20, owner 2026-12-01); a config test fails if dev, staging or production set it.
+Set it in `apps/api/.dev.vars` to use the tester locally.
 
 `FRIENDS_ENABLED` (workstream FL, lead ruling 2026-11-26) works the same way: the friends league
 (friends, codes, the league and the parent Friends page) exists only in development until

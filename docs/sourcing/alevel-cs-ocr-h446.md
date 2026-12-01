@@ -239,6 +239,29 @@ committed (public repository); the quote checker caches it outside the repo.
   works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
   binary search trees and their traversals).
 
+## Items, strand 4 (program tracing)
+
+- 105 template items (15 templates) for 2.2.1 (a) to (d) and 1.2.4 (c). Answers come from the
+  CS engine's pseudocode interpreter and Little Man Computer, each rechecked by the template's own
+  Python (see `docs/TEMPLATES.md`).
+- Citations: 2.2.1 items cite their leaf by location and quote the DfE subject content line
+  "fundamentals of programming" (paragraph 4, PDF page 1). No DfE line covers Little Man Computer
+  (#499 left 1.2.4 (c) location only), so its 21 items cite by location only and wait for
+  individual approval (decision 0013). Quote check, 2026-12-01: 105 of 105 pass.
+- Unsupported by any quoted source (listed in `facts`): how OCR's for, while, do ... until and
+  if ... elseif behave, MOD and DIV, array numbering, recursion, parameter scope, byRef and byVal,
+  what a function returns, and what each Little Man Computer instruction does (BRP: zero or more,
+  stated in every question that uses it). All 105 need individual approval.
+- The program is in each item's `code` field (lead ruling, 2026-12-01). Model checks, 2026-12-01,
+  with the structured reviewer (#532): 98 of 105 pass both. Blind answer 101 of 105: the 4 misses
+  (one do ... until boundary, three recursion base cases) were traced again by hand and the engine's
+  answer stands. Review 102 of 105: 3 wording points on the explanation (two while loop counts,
+  one array maximum); the answers are not disputed. Second run, same day (lead ruling): the while
+  loop and array maximum explanations were reworded (version 2: the starting value is kept apart
+  from the values after each pass, and the recheck checks every number they state), and their 14
+  items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
+  blind misses stay recorded for individual review with the hand trace above.
+
 ## Still open
 
 - Nothing open for the topic tree.
