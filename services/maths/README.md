@@ -201,7 +201,11 @@ coefficients, which is what the topic is.
   `gamma`, `delta`, as many as the degree. The expression must be a function of the whole set of
   roots: one that changes when the roots are renamed (`alpha - beta`) is refused, as is one that
   leaves a root's name out of a symmetric pattern. Other letters in the coefficients stay letters,
-  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`.
+  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`. With letters the answer is for
+  the general case: the letters stand for values where the equation keeps its degree and the
+  answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
+  is refused. An expression of degree more than 16 in the roots is refused before any work is
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere.
 - `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
   `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
   for `m` (not 0) and `c`.
