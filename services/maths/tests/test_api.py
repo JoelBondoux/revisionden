@@ -83,3 +83,10 @@ def test_check_working_accepts_a_declared_subject():
     )
     assert response.status_code == 200
     assert response.json()["final_answer_correct"] is True
+
+
+def test_check_working_can_be_told_how_the_item_reads_e_and_letters():
+    body = {"lines": ["exp(x)"], "expected": {"expression": "e^x", "euler": True, "real": True}}
+    assert client.post("/check-working", json=body).json()["final_answer_correct"] is True
+    body["expected"] = {"expression": "e^x"}
+    assert client.post("/check-working", json=body).json()["final_answer_correct"] is False

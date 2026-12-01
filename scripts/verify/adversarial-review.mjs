@@ -1,7 +1,7 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
 // Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
-import { stamp } from './record.mjs';
+import { stamp, TWO_RUN_PASS } from './record.mjs';
 
 export const PROBLEM_KINDS = [
   'factual_error',
@@ -75,7 +75,7 @@ const SYSTEM = [
   '- outside_specification: the content goes beyond the cited specification;',
   '- unsupported_claim: a claim that the quoted sources do not back up;',
   '- wording: unclear, misleading or unsuitable wording for the age group;',
-  "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Leave rule empty for every other kind.",
+  "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule. Leave rule empty for every other kind.",
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
   'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
@@ -107,7 +107,24 @@ function definitionOf(item) {
 }
 
 /** The prompt for the reviewer: the whole item including its answer, plus the cited quotes. */
-export function reviewPrompt(item) {
+/**
+ * The facts an item may rely on, numbered as the reviewer sees them: the item's own declared
+ * facts, then each standard result in its relies_on that exists and is verified (lead ruling
+ * 2026-12-01, format agreed with S4 on #570). Unverified, missing or unlisted results are left
+ * out, so a claim leaning on them stays unbacked.
+ */
+export function declaredFacts(item, standardResults = new Map()) {
+  const own = (Array.isArray(item.facts) ? item.facts : []).map((f) => ({
+    statement: f.statement,
+  }));
+  const results = (Array.isArray(item.relies_on) ? item.relies_on : [])
+    .map((id) => standardResults.get(id))
+    .filter((r) => r && r.verification?.status === 'verified')
+    .map((r) => ({ statement: r.statement, resultId: r.id, route: r.route }));
+  return [...own, ...results];
+}
+
+export function reviewPrompt(item, { standardResults } = {}) {
   const shown = Object.fromEntries(
     PARTS.filter((k) => item[k] !== undefined).map((k) => [k, item[k]]),
   );
@@ -195,16 +212,27 @@ export function reviewPrompt(item) {
   // a matching claim is checked elsewhere (step 4b, or a person), so it is not "unsupported", but
   // a false or misapplied one is still an error, and anything neither cited nor declared still
   // needs a source.
-  const facts = Array.isArray(item.facts) ? item.facts : [];
+  const allFacts = declaredFacts(item, standardResults);
+  const ownCount = allFacts.filter((f) => !f.resultId).length;
   const definition = item.needs_human_approval ? definitionOf(item) : null;
+  const factLine = (f, i) =>
+    f.resultId
+      ? `${i + 1}. ${f.statement} (standard result ${f.resultId}; route: ${f.route})`
+      : `${i + 1}. ${f.statement}`;
   const declared =
-    facts.length || definition
+    allFacts.length || definition
       ? [
           '',
-          ...(facts.length
+          ...(ownCount
             ? [
                 'Declared standard facts (each is checked separately at step 4b, the fact check):',
-                ...facts.map((f, i) => `${i + 1}. ${f.statement}`),
+                ...allFacts.slice(0, ownCount).map(factLine),
+              ]
+            : []),
+          ...(allFacts.length > ownCount
+            ? [
+                `Shared standard results this item relies on (each verified once for every item that uses it), numbered as declared facts${ownCount ? ' after the ones above' : ''}:`,
+                ...allFacts.map(factLine).slice(ownCount),
               ]
             : []),
           ...(definition
@@ -212,7 +240,7 @@ export function reviewPrompt(item) {
                 `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
               ]
             : []),
-          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item. A declared fact or standard result backs only the claim it states: one that does not itself state the claim does not back it. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
         ]
       : [];
   // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
@@ -252,11 +280,16 @@ export function reviewPrompt(item) {
 }
 
 /** Audit notes for the declared facts the reviewer relied on ("relied on declared fact 1 (...)"). */
-function relied(item, numbers) {
-  const facts = Array.isArray(item.facts) ? item.facts : [];
+function relied(item, numbers, standardResults) {
+  const facts = declaredFacts(item, standardResults);
   return numbers
     .filter((n) => Number.isInteger(n) && n >= 1 && n <= facts.length)
-    .map((n) => `relied on declared fact ${n} (${facts[n - 1].statement})`);
+    .map((n) => {
+      const f = facts[n - 1];
+      return f.resultId
+        ? `relied on standard result ${f.resultId} (declared fact ${n})`
+        : `relied on declared fact ${n} (${f.statement})`;
+    });
 }
 
 /**
@@ -264,13 +297,17 @@ function relied(item, numbers) {
  * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
  * citation by location only never backs a claim.
  */
-export function backing(item, problem) {
+export function backing(item, problem, { standardResults } = {}) {
   const ref = problem.backed_ref;
   const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
   switch (problem.backed_by) {
     case 'declared_fact': {
-      const facts = Array.isArray(item.facts) ? item.facts : [];
-      return inRange(facts) ? `declared_fact ${ref}` : null;
+      const facts = declaredFacts(item, standardResults);
+      if (!inRange(facts)) return null;
+      const f = facts[ref - 1];
+      return f.resultId
+        ? `declared_fact ${ref} (standard result ${f.resultId})`
+        : `declared_fact ${ref}`;
     }
     case 'definition':
       return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
@@ -293,9 +330,17 @@ export function backing(item, problem) {
 }
 
 /** Runs the adversarial review for one item: { id, result, problems, check }. */
-export async function runAdversarialReview(item, provider, { now = () => new Date() } = {}) {
-  const { output, modelVersion } = await provider.complete({
-    ...reviewPrompt(item),
+export async function runAdversarialReview(
+  item,
+  provider,
+  { now = () => new Date(), standardResults } = {},
+) {
+  const {
+    output,
+    modelVersion,
+    responseId = null,
+  } = await provider.complete({
+    ...reviewPrompt(item, { standardResults }),
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
@@ -309,7 +354,7 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() === '';
   const needsSource = (p) =>
     p.kind === 'unsupported_claim' || (p.kind === 'computation' && !pureComputation(p));
-  const backed = (p) => needsSource(p) && backing(item, p) !== null;
+  const backed = (p) => needsSource(p) && backing(item, p, { standardResults }) !== null;
   const exempt = (p) => pureComputation(p) || backed(p);
   const problems = listed.filter((p) => !exempt(p));
   const notCounted = listed
@@ -317,7 +362,7 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     .map((p) =>
       pureComputation(p)
         ? `not counted: ${p.kind} (${p.part}): ${p.description}`
-        : `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p)}: ${p.description}`,
+        : `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p, { standardResults })}: ${p.description}`,
     );
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.
@@ -339,6 +384,7 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     id: item.id,
     result,
     problems,
+    responseId,
     check: {
       name: 'adversarial-review',
       result,
@@ -348,9 +394,49 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
       notes: [
         found,
         ...notCounted,
-        ...relied(item, reliedOn),
+        ...relied(item, reliedOn, standardResults),
         ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
       ].join('; '),
+    },
+  };
+}
+
+/**
+ * The review as the pipeline records it (lead ruling 2026-12-01, variance study): two separate
+ * runs, which pass only if both pass. If they disagree the review fails as "reviewer unstable —
+ * individual review". Both runs' notes are kept, each with the provider's response id, so a
+ * later reader can see they were separate draws. One run alone is never a review pass.
+ */
+export async function runReviewTwice(
+  item,
+  provider,
+  { now = () => new Date(), standardResults } = {},
+) {
+  const runs = [];
+  for (let i = 0; i < 2; i += 1)
+    runs.push(await runAdversarialReview(item, provider, { now, standardResults }));
+  const passed = runs.filter((r) => r.result === 'pass').length;
+  const result = passed === runs.length ? 'pass' : 'fail';
+  const head =
+    passed === runs.length
+      ? TWO_RUN_PASS
+      : passed === 0
+        ? `${runs.length} of ${runs.length} runs failed.`
+        : `reviewer unstable — individual review: ${passed} of ${runs.length} runs passed.`;
+  const each = runs.map(
+    (r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.check.notes}`,
+  );
+  const versions = [...new Set(runs.map((r) => r.check.tool_version))];
+  return {
+    id: item.id,
+    result,
+    problems: runs.flatMap((r) => r.problems),
+    runs,
+    check: {
+      ...runs[runs.length - 1].check,
+      result,
+      tool_version: versions.join(' / '),
+      notes: [head, ...each].join(' | '),
     },
   };
 }

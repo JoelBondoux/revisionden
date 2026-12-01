@@ -1786,3 +1786,768 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.
 - **Hint:** Draw the tree first, one insertion at a time, then walk it.
 - Seed 7, difficulty 3, `alevel-cs-ocr-2-3-1-e-t-tree-traversal-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-for-loop-total (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 150
+- **Explanation:** total takes the values 20, 45, 75, 110, 150, so the program prints 150.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** total takes the values 6, 14, 24, 36, so the program prints 36.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 75
+- **Explanation:** total takes the values 5, 15, 30, 50, 75, so the program prints 75.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 60
+- **Explanation:** total takes the values 6, 15, 27, 42, 60, so the program prints 60.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 40
+- **Explanation:** total takes the values 4, 10, 18, 28, 40, so the program prints 40.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 18
+- **Explanation:** total takes the values 3, 9, 18, so the program prints 18.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 60
+- **Explanation:** total takes the values 4, 12, 24, 40, 60, so the program prints 60.
+- **Hint:** Write down total after each pass of the loop, with the value of i for that pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-for-loop-total-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-while-loop-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 5
+- **Explanation:** x starts at 5. The loop body runs 5 times, and x becomes 10, 20, 40, 80, 160. Then 160 < 157 is false, so the loop stops and the program prints 5.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 4. The loop body runs 3 times, and x becomes 8, 16, 32. Then 32 < 30 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 4. The loop body runs 4 times, and x becomes 8, 16, 32, 64. Then 64 < 61 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 6. The loop body runs 3 times, and x becomes 12, 24, 48. Then 48 < 46 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 5. The loop body runs 4 times, and x becomes 10, 20, 40, 80. Then 80 < 79 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** x starts at 3. The loop body runs 3 times, and x becomes 6, 12, 24. Then 24 < 23 is false, so the loop stops and the program prints 3.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** x starts at 7. The loop body runs 4 times, and x becomes 14, 28, 56, 112. Then 112 < 111 is false, so the loop stops and the program prints 4.
+- **Hint:** Check the condition before every pass, and stop as soon as it is false.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-while-loop-count-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-if-elseif-branch (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 59 is less than 68 but 59 >= 56, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 49 is less than 66 but 49 >= 47, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 2, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 33 is less than 42, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the word without quotation marks.
+
+- **Answer:** high
+- **Explanation:** 86 >= 83, so the program prints high.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 4, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 40 is less than 49, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 5, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the word without quotation marks.
+
+- **Answer:** middle
+- **Explanation:** 51 is less than 68 but 51 >= 49, so the program prints middle.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the word without quotation marks.
+
+- **Answer:** low
+- **Explanation:** 36 is less than 45, so the program prints low.
+- **Hint:** Test the conditions from the top and stop at the first one that is true.
+- Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-a-t-if-elseif-branch-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-nested-loop-count (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 21
+- **Explanation:** For i = 3 to 8 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 10
+- **Explanation:** For i = 1 to 4 the inner loop runs this many times: 4, 3, 2, 1; so the program prints 10.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 6
+- **Explanation:** For i = 2 to 4 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 21
+- **Explanation:** For i = 2 to 7 the inner loop runs this many times: 6, 5, 4, 3, 2, 1; so the program prints 21.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** For i = 2 to 6 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** For i = 3 to 7 the inner loop runs this many times: 5, 4, 3, 2, 1; so the program prints 15.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 6
+- **Explanation:** For i = 3 to 5 the inner loop runs this many times: 3, 2, 1; so the program prints 6.
+- **Hint:** Count how many times the inner loop runs for each value of i, then add them up.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-nested-loop-count-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-do-until-loop (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** -3
+- **Explanation:** n takes the values 37, 32, 27, 22, 17, 12, 7, 2, -3, so the program prints -3.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** -4
+- **Explanation:** n takes the values 17, 10, 3, -4, so the program prints -4.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** -1
+- **Explanation:** n takes the values 39, 31, 23, 15, 7, -1, so the program prints -1.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 1
+- **Explanation:** n takes the values 21, 16, 11, 6, 1, so the program prints 1.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** -2
+- **Explanation:** n takes the values 47, 40, 33, 26, 19, 12, 5, -2, so the program prints -2.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 4
+- **Explanation:** n takes the values 46, 40, 34, 28, 22, 16, 10, 4, so the program prints 4.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 3
+- **Explanation:** n takes the values 48, 39, 30, 21, 12, 3, so the program prints 3.
+- **Hint:** Run the body first, then check the condition; keep going until it is true.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-do-until-loop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-digit-sum (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 15
+- **Explanation:** total takes the values 3, 8, 9, 15, so the program prints 15.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 16
+- **Explanation:** total takes the values 4, 13, 16, so the program prints 16.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 11
+- **Explanation:** total takes the values 3, 6, 9, 11, so the program prints 11.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 20
+- **Explanation:** total takes the values 4, 10, 18, 20, so the program prints 20.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 28
+- **Explanation:** total takes the values 5, 11, 19, 28, so the program prints 28.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 17
+- **Explanation:** total takes the values 6, 12, 17, so the program prints 17.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 24
+- **Explanation:** total takes the values 7, 11, 19, 24, so the program prints 24.
+- **Hint:** n MOD 10 is the last digit of n, and n DIV 10 drops that digit.
+- Seed 7, difficulty 3, `alevel-cs-ocr-2-2-1-a-t-digit-sum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-a-array-maximum (alevel-cs-ocr-2-2-1-a, 7 questions)
+
+### 1. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 30
+- **Explanation:** biggest starts as nums[0] = 3. After the pass for each i from 1 to 4, biggest is 30, 30, 30, 30, so the program prints 30.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 31. After the pass for each i from 1 to 4, biggest is 31, 38, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 16. After the pass for each i from 1 to 4, biggest is 38, 38, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** biggest starts as nums[0] = 25. After the pass for each i from 1 to 3, biggest is 25, 32, 32, so the program prints 32.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** biggest starts as nums[0] = 21. After the pass for each i from 1 to 4, biggest is 21, 36, 36, 36, so the program prints 36.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 33
+- **Explanation:** biggest starts as nums[0] = 10. After the pass for each i from 1 to 4, biggest is 31, 31, 33, 33, so the program prints 33.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. Array positions are numbered from 0. What does this program print?
+
+- **Answer:** 38
+- **Explanation:** biggest starts as nums[0] = 27. After the pass for each i from 1 to 3, biggest is 27, 38, 38, so the program prints 38.
+- **Hint:** Keep track of biggest as i goes through the positions after the first.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-a-t-array-maximum-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-b-recursive-function (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** f(1) to f(4) are 5, 11, 20, 32, so the program prints 32.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 1, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 45
+- **Explanation:** f(1) to f(5) are 3, 9, 18, 30, 45, so the program prints 45.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 2, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 22
+- **Explanation:** f(1) to f(4) are 4, 8, 14, 22, so the program prints 22.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 3, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 30
+- **Explanation:** f(1) to f(5) are 2, 6, 12, 20, 30, so the program prints 30.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 4, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 32
+- **Explanation:** f(1) to f(5) are 4, 8, 14, 22, 32, so the program prints 32.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 5, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 19
+- **Explanation:** f(1) to f(3) are 4, 10, 19, so the program prints 19.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 6, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 46
+- **Explanation:** f(1) to f(5) are 4, 10, 19, 31, 46, so the program prints 46.
+- **Hint:** Work out f(1) first, then use it to work out f(2), and so on up to the call.
+- Seed 8, difficulty 3, `alevel-cs-ocr-2-2-1-b-t-recursive-function-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-b-recursive-countdown (alevel-cs-ocr-2-2-1-b, 7 questions)
+
+### 1. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 20, 16, 12, 8, 4
+- **Explanation:** The calls print 20, 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 17, 13, 9, 5, 1
+- **Explanation:** The calls print 17, 13, 9, 5, 1; the next call has n = -3, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 15, 12, 9, 6, 3
+- **Explanation:** The calls print 15, 12, 9, 6, 3; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 15, 11, 7, 3
+- **Explanation:** The calls print 15, 11, 7, 3; the next call has n = -1, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 18, 14, 10, 6, 2
+- **Explanation:** The calls print 18, 14, 10, 6, 2; the next call has n = -2, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 8, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 11, 8, 5, 2
+- **Explanation:** The calls print 11, 8, 5, 2; the next call has n = -1, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 10, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-10`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the numbers in order, separated by commas.
+
+- **Answer:** 16, 12, 8, 4
+- **Explanation:** The calls print 16, 12, 8, 4; the next call has n = 0, which is not more than 0, so it stops.
+- **Hint:** Follow each call: it prints n, then calls countdown again with a smaller n, until n is not more than 0.
+- Seed 11, difficulty 2, `alevel-cs-ocr-2-2-1-b-t-recursive-countdown-11`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-c-local-and-global (alevel-cs-ocr-2-2-1-c, 7 questions)
+
+### 1. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 3
+- **Explanation:** Inside bump the parameter count is 4 + 10 = 14; the global count stays 3, so the program prints 14, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 15, 3
+- **Explanation:** Inside bump the parameter count is 6 + 9 = 15; the global count stays 3, so the program prints 15, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 13, 9
+- **Explanation:** Inside bump the parameter count is 6 + 7 = 13; the global count stays 9, so the program prints 13, then 9.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 5, 3
+- **Explanation:** Inside bump the parameter count is 1 + 4 = 5; the global count stays 3, so the program prints 5, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 7, 3
+- **Explanation:** Inside bump the parameter count is 1 + 6 = 7; the global count stays 3, so the program prints 7, then 3.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 16, 6
+- **Explanation:** Inside bump the parameter count is 8 + 8 = 16; the global count stays 6, so the program prints 16, then 6.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program the parameter count is local to bump. What does the program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 12, 6
+- **Explanation:** Inside bump the parameter count is 4 + 8 = 12; the global count stays 6, so the program prints 12, then 6.
+- **Hint:** Inside bump, count is the parameter, not the global variable.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-c-t-local-and-global-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-d-by-ref-and-by-val (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 15, 2
+- **Explanation:** a refers to x, so x becomes 13 + 2 = 15; b is a copy, so y stays 2. The program prints 15, then 2.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 1, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 19, 4
+- **Explanation:** a refers to x, so x becomes 15 + 4 = 19; b is a copy, so y stays 4. The program prints 19, then 4.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 2, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 8, 5
+- **Explanation:** a refers to x, so x becomes 3 + 5 = 8; b is a copy, so y stays 5. The program prints 8, then 5.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 3, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 6
+- **Explanation:** a refers to x, so x becomes 8 + 6 = 14; b is a copy, so y stays 6. The program prints 14, then 6.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 4, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 19, 6
+- **Explanation:** a refers to x, so x becomes 13 + 6 = 19; b is a copy, so y stays 6. The program prints 19, then 6.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 5, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 10, 5
+- **Explanation:** a refers to x, so x becomes 5 + 5 = 10; b is a copy, so y stays 5. The program prints 10, then 5.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 6, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print? Give the two numbers in order, separated by commas.
+
+- **Answer:** 14, 9
+- **Explanation:** a refers to x, so x becomes 5 + 9 = 14; b is a copy, so y stays 9. The program prints 14, then 9.
+- **Hint:** a is the caller's x itself, but b is only a copy of y.
+- Seed 7, difficulty 2, `alevel-cs-ocr-2-2-1-d-t-by-ref-and-by-val-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-2-2-1-d-function-calls (alevel-cs-ocr-2-2-1-d, 7 questions)
+
+### 1. What does this program print?
+
+- **Answer:** 135
+- **Explanation:** area(9, 8) returns 72 and area(7, 9) returns 63, so the program prints 135.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 1, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. What does this program print?
+
+- **Answer:** 93
+- **Explanation:** area(9, 8) returns 72 and area(3, 7) returns 21, so the program prints 93.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 2, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. What does this program print?
+
+- **Answer:** 46
+- **Explanation:** area(4, 7) returns 28 and area(3, 6) returns 18, so the program prints 46.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 3, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. What does this program print?
+
+- **Answer:** 47
+- **Explanation:** area(2, 6) returns 12 and area(7, 5) returns 35, so the program prints 47.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 4, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. What does this program print?
+
+- **Answer:** 69
+- **Explanation:** area(3, 9) returns 27 and area(7, 6) returns 42, so the program prints 69.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 5, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. What does this program print?
+
+- **Answer:** 36
+- **Explanation:** area(9, 2) returns 18 and area(3, 6) returns 18, so the program prints 36.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 6, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. What does this program print?
+
+- **Answer:** 42
+- **Explanation:** area(3, 2) returns 6 and area(4, 9) returns 36, so the program prints 42.
+- **Hint:** Work out each call of area separately, then add the two results.
+- Seed 7, difficulty 1, `alevel-cs-ocr-2-2-1-d-t-function-calls-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-arithmetic (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. This Little Man Computer program is given the inputs 30 then 32. What does it output?
+
+- **Answer:** 43
+- **Explanation:** The accumulator holds 32 + 30 = 62, then 62 - 19 = 43, so it outputs 43.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. This Little Man Computer program is given the inputs 49 then 10. What does it output?
+
+- **Answer:** 40
+- **Explanation:** The accumulator holds 10 + 49 = 59, then 59 - 19 = 40, so it outputs 40.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. This Little Man Computer program is given the inputs 17 then 25. What does it output?
+
+- **Answer:** 34
+- **Explanation:** The accumulator holds 25 + 17 = 42, then 42 - 8 = 34, so it outputs 34.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. This Little Man Computer program is given the inputs 23 then 18. What does it output?
+
+- **Answer:** 23
+- **Explanation:** The accumulator holds 18 + 23 = 41, then 41 - 18 = 23, so it outputs 23.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. This Little Man Computer program is given the inputs 21 then 16. What does it output?
+
+- **Answer:** 17
+- **Explanation:** The accumulator holds 16 + 21 = 37, then 37 - 20 = 17, so it outputs 17.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. This Little Man Computer program is given the inputs 20 then 49. What does it output?
+
+- **Answer:** 62
+- **Explanation:** The accumulator holds 49 + 20 = 69, then 69 - 7 = 62, so it outputs 62.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. This Little Man Computer program is given the inputs 49 then 27. What does it output?
+
+- **Answer:** 60
+- **Explanation:** The accumulator holds 27 + 49 = 76, then 76 - 16 = 60, so it outputs 60.
+- **Hint:** Track the accumulator line by line; first and extra are mailboxes.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-4-c-t-lmc-arithmetic-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-countdown (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 17, 13, 9, 5, 1
+- **Explanation:** It outputs 17, 13, 9, 5, 1; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 12, 9, 6, 3, 0
+- **Explanation:** It outputs 12, 9, 6, 3, 0; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 21, 16, 11, 6, 1
+- **Explanation:** It outputs 21, 16, 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 11, 6, 1
+- **Explanation:** It outputs 11, 6, 1; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 20, 16, 12, 8, 4, 0
+- **Explanation:** It outputs 20, 16, 12, 8, 4, 0; the next value is -4, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 28, 23, 18, 13, 8, 3
+- **Explanation:** It outputs 28, 23, 18, 13, 8, 3; the next value is -2, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program BRP branches when the accumulator is zero or more. What does this Little Man Computer program output? Give the numbers in order, separated by commas.
+
+- **Answer:** 22, 17, 12, 7, 2
+- **Explanation:** It outputs 22, 17, 12, 7, 2; the next value is -3, which is below zero, so BRP does not branch and the program halts.
+- **Hint:** After each OUT, take step away and check whether the accumulator is still zero or more.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-countdown-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-4-c-lmc-bigger (alevel-cs-ocr-1-2-4-c, 7 questions)
+
+### 1. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?
+
+- **Answer:** 67
+- **Explanation:** After SUB first the accumulator holds 67 - 23 = 44, so BRP branches to showb and the program outputs 67.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 2. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?
+
+- **Answer:** 38
+- **Explanation:** After SUB first the accumulator holds 15 - 38 = -23, so BRP does not branch and the program outputs 38.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 3. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?
+
+- **Answer:** 76
+- **Explanation:** After SUB first the accumulator holds 76 - 49 = 27, so BRP branches to showb and the program outputs 76.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 4. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?
+
+- **Answer:** 67
+- **Explanation:** After SUB first the accumulator holds 67 - 56 = 11, so BRP branches to showb and the program outputs 67.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 5. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?
+
+- **Answer:** 69
+- **Explanation:** After SUB first the accumulator holds 69 - 50 = 19, so BRP branches to showb and the program outputs 69.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 6. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?
+
+- **Answer:** 35
+- **Explanation:** After SUB first the accumulator holds 35 - 20 = 15, so BRP branches to showb and the program outputs 35.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+### 7. In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?
+
+- **Answer:** 22
+- **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.
+- **Hint:** After SUB first, the accumulator holds the second input minus the first.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.

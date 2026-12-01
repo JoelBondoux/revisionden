@@ -1,6 +1,6 @@
 """Red/green tests for lines of working in complex mode (workstream S7, E2b).
 
-An expected answer opts in with ``domain: "complex"``. Without it, working is checked exactly as
+An expected answer opts in with ``mode: "complex"``. Without it, working is checked exactly as
 before and ``i`` is an ordinary letter.
 """
 import pytest
@@ -11,7 +11,7 @@ from app.main import app
 from app.working import check_working
 
 client = TestClient(app)
-COMPLEX = {"domain": "complex"}
+COMPLEX = {"mode": "complex"}
 
 
 # ---- one-line answers (how a student's typed answer arrives) ---------------------------------
@@ -114,7 +114,7 @@ def test_a_complex_form_without_the_opt_in_is_refused():
         check_working(["-1 + 2i"], {"expression": "-1 + 2i", "form": "cartesian"})
     except ValueError:
         return
-    raise AssertionError("a complex form needs domain: complex")
+    raise AssertionError("a complex form needs mode: complex")
 
 
 def test_bad_input_in_complex_mode_is_an_error_not_a_pass():
@@ -136,7 +136,7 @@ def test_bad_input_in_complex_mode_is_an_error_not_a_pass():
 def test_the_content_checker_validates_a_complex_model_solution():
     check = {"id": "w", "kind": "working",
              "lines": ["z^2 - 2z + 5 = 0", "(z - 1)^2 = -4", "z = 1 + 2i or z = 1 - 2i"],
-             "expected": {"domain": "complex", "solutions": ["1 + 2i", "1 - 2i"]}}
+             "expected": {"mode": "complex", "solutions": ["1 + 2i", "1 - 2i"]}}
     assert run_check(check) == {"id": "w", "ok": True}
     check["lines"][1] = "(z - 1)^2 = 4"
     assert run_check(check)["ok"] is False
@@ -144,7 +144,7 @@ def test_the_content_checker_validates_a_complex_model_solution():
 
 def test_the_api_marks_a_complex_answer_and_reports_the_form():
     body = {"lines": ["(-5 + 10i)/5"],
-            "expected": {"domain": "complex", "expression": "(3 + 4i)/(1 - 2i)", "form": "cartesian"}}
+            "expected": {"mode": "complex", "expression": "(3 + 4i)/(1 - 2i)", "form": "cartesian"}}
     response = client.post("/check-working", json=body)
     assert response.status_code == 200
     assert response.json() == {"first_wrong_line": None, "final_answer_correct": False,
@@ -159,22 +159,22 @@ def test_the_api_reply_for_real_working_is_exactly_as_before():
     body = {"lines": ["2x + 3 = 7", "x = 2"], "expected": {"solutions": ["2"]}}
     assert client.post("/check-working", json=body).json() == {
         "first_wrong_line": None, "final_answer_correct": True}
-    body = {"lines": ["2i - 1"], "expected": {"domain": "complex", "expression": "-1 + 2i"}}
+    body = {"lines": ["2i - 1"], "expected": {"mode": "complex", "expression": "-1 + 2i"}}
     assert client.post("/check-working", json=body).json() == {
         "first_wrong_line": None, "final_answer_correct": True}
 
 
-def test_the_api_refuses_a_complex_form_without_the_opt_in_and_any_other_domain():
+def test_the_api_refuses_a_complex_form_without_the_opt_in_and_any_other_mode():
     bad_form = {"lines": ["-1 + 2i"], "expected": {"expression": "-1 + 2i", "form": "cartesian"}}
     assert client.post("/check-working", json=bad_form).status_code == 422
-    bad_domain = {"lines": ["1"], "expected": {"expression": "1", "domain": "matrix"}}
+    bad_domain = {"lines": ["1"], "expected": {"expression": "1", "mode": "matrix"}}
     assert client.post("/check-working", json=bad_domain).status_code == 422
 
 
 # ---- assumptions about the input, each pinned (lead, 2026-12-01: the assumptions table) ----------
 
 def test_a_root_set_names_one_unknown_not_a_different_letter_for_each_root():
-    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    wanted = {"mode": "complex", "solutions": ["1", "2"]}
     assert check_working(["z = 1 or z = 2"], wanted).final_answer_correct is True
     assert check_working(["w = 2 or w = 1"], wanted).final_answer_correct is True
     for line in ["z = 1 or w = 2", "z = 1, 2 = w", "a = 1 or b = 2"]:
@@ -189,9 +189,9 @@ def test_a_line_is_held_to_the_same_length_limit_as_any_expression_before_it_is_
     line = " or ".join(f"z^{50 - k % 9} = {k + 2}" for k in range(count))
     started = time.monotonic()
     with pytest.raises(ValueError, match="longer than 200 characters"):
-        check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]})
+        check_working([line, "z = 1"], {"mode": "complex", "solutions": ["1"]})
     with pytest.raises(ValueError, match="longer than 200 characters"):
-        check_working([", ".join(f"z = {k}" for k in range(3 * count))], {"domain": "complex", "solutions": ["1"]})
+        check_working([", ".join(f"z = {k}" for k in range(3 * count))], {"mode": "complex", "solutions": ["1"]})
     assert time.monotonic() - started < 1
 
 
@@ -201,7 +201,7 @@ def test_the_longest_line_allowed_is_still_checked_in_reasonable_time():
     line = " or ".join(f"z^{50 - k} = {k + 2}" for k in range(16))
     assert len(line) <= 200
     started = time.monotonic()
-    assert check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]}).first_wrong_line == 1
+    assert check_working([line, "z = 1"], {"mode": "complex", "solutions": ["1"]}).first_wrong_line == 1
     assert time.monotonic() - started < 10
 
 
@@ -210,12 +210,12 @@ def test_the_longest_line_allowed_is_still_checked_in_reasonable_time():
     ("0/0", {"expression": "0/0"}), ("z = 0/0", {"solutions": ["0/0"]}),
 ])
 def test_a_value_that_is_not_a_number_is_never_a_right_answer_even_against_itself(line, wanted):
-    assert check_working([line], {"domain": "complex", **wanted}).final_answer_correct is False
+    assert check_working([line], {"mode": "complex", **wanted}).final_answer_correct is False
 
 
 @pytest.mark.parametrize("line", ["z = z", "1 = 1", "z + w = 3", "e^(i pi) = -1", "z - z = 0"])
 def test_an_equation_line_without_exactly_one_unknown_never_follows_or_leads_anywhere(line):
-    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    wanted = {"mode": "complex", "solutions": ["1", "2"]}
     assert check_working([line, "z = 1 or z = 2"], wanted).first_wrong_line == 1
     assert check_working(["z^2 - 3z + 2 = 0", line, "z = 1 or z = 2"], wanted).first_wrong_line == 1
 
@@ -224,11 +224,11 @@ def test_an_equation_line_without_exactly_one_unknown_never_follows_or_leads_any
                                   "z = 1 or 2"])
 def test_a_line_that_is_not_equations_joined_by_or_or_commas_is_an_error(line):
     with pytest.raises(ValueError):
-        check_working([line], {"domain": "complex", "solutions": ["1", "2"]})
+        check_working([line], {"mode": "complex", "solutions": ["1", "2"]})
 
 
 def test_a_root_set_must_state_values_and_state_each_once():
-    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    wanted = {"mode": "complex", "solutions": ["1", "2"]}
     for line in ["z - 1 = 0 or z = 2", "z = 1 or z = 1 or z = 2", "z = 1", "z = 1 or z = 2 or z = 3", "z = w or z = 2"]:
         assert check_working([line], wanted).final_answer_correct is False, line
 
@@ -238,9 +238,19 @@ def test_too_many_lines_or_too_large_a_power_is_refused_before_any_work_is_done(
 
     started = time.monotonic()
     with pytest.raises(ValueError, match="at most 50 lines"):
-        check_working(["z = 1"] * 51, {"domain": "complex", "solutions": ["1"]})
+        check_working(["z = 1"] * 51, {"mode": "complex", "solutions": ["1"]})
     for line in ["z^51 = 1", "z^999 = 1", "(1 + i)^(10^6)", "z^(2^9) = 1"]:
         with pytest.raises(ValueError, match="[Ee]xponents"):
-            check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]})
-    assert check_working(["z = 1"] * 50, {"domain": "complex", "solutions": ["1"]}).final_answer_correct is True
+            check_working([line, "z = 1"], {"mode": "complex", "solutions": ["1"]})
+    assert check_working(["z = 1"] * 50, {"mode": "complex", "solutions": ["1"]}).final_answer_correct is True
     assert time.monotonic() - started < 5
+
+
+def test_the_old_spelling_of_the_opt_in_is_refused_not_read_as_real_working():
+    """``domain`` used to switch the mode. Left in, it must not be silently ignored: the line would
+    be read with i as a letter and marked as real working."""
+    for expected in [{"domain": "complex", "expression": "-1 + 2i"}, {"domain": "matrix", "expression": "1"}]:
+        with pytest.raises(ValueError, match="mode"):
+            check_working(["2i - 1"], expected)
+        assert client.post("/check-working", json={"lines": ["2i - 1"], "expected": expected}).status_code == 422
+        assert run_check({"id": "w", "kind": "working", "lines": ["2i - 1"], "expected": expected})["ok"] is False
