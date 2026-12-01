@@ -286,7 +286,7 @@
     "id": "gcse-maths-h-r2-0104",
     "topic": "gcse-maths-h-r2",
     "type": "short_answer",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r2-lp-map-scale",
     "expected_seconds": 50,
     "prompt": "A map scale says 2 cm represents 1 km. Write this scale as a ratio in the form 1 : n.",

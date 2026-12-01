@@ -489,7 +489,7 @@
     "id": "gcse-maths-h-r10-0106",
     "topic": "gcse-maths-h-r10",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-r10-lp-inverse",
     "expected_seconds": 50,
     "prompt": "A tank is filled in 45 minutes by 4 identical pipes. How long would 6 of these pipes take to fill it?",
