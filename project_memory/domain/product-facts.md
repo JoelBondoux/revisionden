@@ -105,6 +105,8 @@ Tags: #product #rules #limits #defaults
   text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- A-Level target boards (owner, 2026-11-27): Maths and Further Maths = Pearson Edexcel, Computer
+  Science = OCR H446, Physics = AQA.
 - OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
   OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
   republish specification text outside OCR centres ("All rights reserved"; centres' internal use
@@ -495,6 +497,8 @@ Tags: #product #rules #limits #defaults
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
   approval; A18-0002 after it was compared by formula, #111). The topic tree's 2 near matches (A22,
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446**, confirmed by the owner on
+  2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
 - GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
   Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
   with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
@@ -588,6 +592,10 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
+  and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
+  `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
+  reciprocal written out and are undefined where it is. `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -653,13 +661,28 @@ Tags: #product #rules #limits #defaults
   denary answers are `numeric` items, marked by value (1.1250 is 1.125), with a place-value sum
   the maths engine re-evaluates; hexadecimal answers also accept a `0x` prefix or a leading 0.
   Items whose hint or explanation states a rule the specification does not (two's complement
-  place values, normalisation, shift and mask rules) list `facts` and need individual human
-  approval (decision 0009); 70 of the 119.
+  place values, normalisation, shift and mask rules, hexadecimal digit values) list `facts` and
+  need individual human approval (decision 0009); 98 of the 119.
+- A-Level Computer Science items, strand 2 (S5, 2026-11-27): 63 draft template items for Boolean
+  algebra (1.4.3 (a) to (e)) from `app/templates/alevel_cs_boolean.py`. A Boolean expression is
+  never marked as free text: a question asks for a column of bits, one bit, a count, or one of four
+  options (`multiple_choice`) of which exactly one is equivalent. Truth tables list rows in
+  counting order, top row first; Karnaugh maps use the order 00, 01, 11, 10 for rows and columns,
+  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval. Each cites its leaf by location and quotes the DfE line "Boolean algebra".
 - A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
   tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
   procedure it depends on; list answers are written with commas. Citations: OCR by location only,
   plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
   2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
+- Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
+  program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
+  of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -782,12 +805,16 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
+  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
+  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
   deletes them before dating the section; deploys fold them into the build's copy so the About
   page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
-  without one, unless it is labelled `no-changelog` or only touches tests or CI.
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
@@ -853,7 +880,14 @@ Tags: #product #rules #limits #defaults
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
-  highly confident; any adversarial-review problem fails the item. Real models never run in
+  highly confident; any adversarial-review problem it counts fails the item. The verdict comes
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
+  `backed_ref` point at something the item really has (a declared fact by number, a declared
+  definition, a passing engine record, or a quoted, not location-only, source by number) is not
+  counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
+  substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
+  definition or convention; standard rules are declared as facts on the item. A review
+  with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
