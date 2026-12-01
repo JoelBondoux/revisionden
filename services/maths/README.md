@@ -125,7 +125,7 @@ worked maths with `method: "expression"`).
 - Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
-- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`. Matrices the engine works out itself:
+- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`; one row as a matrix: `row(M, n)`. Matrices the engine works out itself:
   `identity(n)`, `zero(n)` or `zero(rows, columns)`, and the standard transformations, with angles
   in degrees, anticlockwise: `rotation(angle)` about the origin; `reflection(angle)` in the line
   through the origin at that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis,
@@ -152,8 +152,9 @@ and an option the engine cannot decide fails.
 | `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
 | `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
 | `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
+| `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
 
-Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
 fraction that is not 0), never to prove them equal.
 
 ## Content checks

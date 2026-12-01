@@ -421,7 +421,7 @@ multiple-choice item is counted as engine-checked only when the engine derives i
 option must be proved, and every other option must have a claim that is proved false, so a wrong
 key, a second right option, and an option the engine cannot decide all fail validation. Claims are
 `X = Y`, `X != Y`, `defined(X)`, `parallel(u, v)` and `consistent(M, b)` (with `not` in front of
-the last three), and may use the transformation matrices the engine works out itself
+the last three, and `or` between claims), and may use the transformation matrices the engine works out itself
 (`rotation(90)`, `reflection(45)`, `enlargement(3)`, `rotationz(90)`, `mirrorx()` and so on; list
 in `services/maths/README.md`). A claim with letters is a statement about every value of the
 letters. Multiple-choice items without `verify` are not engine-checked and are listed for
