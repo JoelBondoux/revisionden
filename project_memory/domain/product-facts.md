@@ -475,8 +475,10 @@ Tags: #product #rules #limits #defaults
   record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
   immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
 - Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
-- Items may carry `learning_point` (finer skill id; at least 3 items per learning point, for
-  similar-question retries) and `expected_seconds` (5 to 900; slower than twice it is shaky).
+- Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
+  for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
+  whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
+  1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -761,6 +763,9 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
+  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
+  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and

@@ -48,11 +48,11 @@ from sympy import (
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
-from app.calculus import read, real_here, written_domain
+from app.calculus import letter, read, real_here, written_domain
 from app.equation import same_equation
 from app.equivalence import is_zero
 
-X, Y = Symbol("x"), Symbol("y")
+X, Y = letter("x"), letter("y")      # the reader's own real variables
 Line = tuple[Expr, Expr, Expr]      # (a, b, c): ax + by + c = 0
 Circle = tuple[Expr, Expr, Expr]    # (centre x, centre y, radius squared)
 
@@ -339,7 +339,7 @@ def _parameter(check: dict) -> Symbol:
     name = check.get("parameter", "t")
     if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name in "xye":
         raise ValueError("parameter must be one letter, not x, y or e")
-    return Symbol(name)
+    return letter(name)
 
 
 def _rational(expr: Expr, t: Symbol, u: Symbol) -> Expr:
