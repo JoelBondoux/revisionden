@@ -21,16 +21,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -51,14 +60,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Every point (x, y) maps to (x, y + 3). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:04Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -91,6 +92,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:17:08Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -117,16 +126,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -147,14 +165,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Every point (x, y) maps to (x + 2, y). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
           "at": "2026-11-25T18:04:51Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T18:05:12Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -187,6 +197,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:17:26Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -213,16 +231,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -243,14 +270,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Every point (x, y) maps to (x - 4, y). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
           "at": "2026-11-25T18:04:51Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T18:05:13Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -283,6 +302,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:17:35Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -303,16 +330,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -333,14 +369,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). (x, y) maps to (x, y - 4): (3, 5) to (3, 1). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:06Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -373,6 +401,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:17:44Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -400,16 +436,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -431,14 +476,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Solutions and every step backed by the maths engine. The new equation y = x^2 - 9 uses the translation rule y = f(x) - 10: Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Lead ruling 2026-11-25: the last adversarial-review finding is left for the owner to judge (see that check); needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009).",
           "at": "2026-11-25T18:18:47Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T18:18:52Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -479,6 +516,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T11:32:26Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -505,16 +550,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -535,14 +589,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Every point (x, y) maps to (x, -y). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:08Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -575,6 +621,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:18:15Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -601,16 +655,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -631,14 +694,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Every point (x, y) maps to (-x, y). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009).",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:08Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -671,6 +726,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-26T11:32:36Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -693,16 +756,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -723,14 +795,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). (x, y) maps to (-x, y). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
           "at": "2026-11-25T18:55:48Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T18:56:02Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -763,6 +827,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:18:37Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -782,16 +854,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -812,14 +893,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:10Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -852,6 +925,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:18:45Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -871,16 +952,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -901,14 +991,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
           "at": "2026-11-25T17:26:22Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T17:27:11Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -941,6 +1023,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:18:55Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -960,16 +1050,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "location": "Higher tier knowledge, skills and understanding, 2. Algebra, Graphs, content reference A13 (page 14; PDF page 26)",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
         "quote": "sketch translations and reflections of a given function",
-        "retrieved_at": "2026-11-25",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "facts": [
@@ -990,14 +1089,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited specification point only. Question scope cited (spec A13). Standard result not stated in the cited sources (decision 0008 applied to a standard fact): needs individual human approval. The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval. Standard facts listed in facts for the fact-check stage (decision 0009). Its standard fact passed the fact check (engine proof and matching blind statement), so it no longer needs individual approval (decision 0009). Explanation added (S3-N2): written from the same cited specification point; any arithmetic in it was checked with exact fractions in Python.",
           "at": "2026-11-25T18:04:51Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-25T18:05:15Z",
-          "notes": "citation 1: found on page 26 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "blind-answer",
@@ -1030,6 +1121,14 @@
           "tool_version": "gemini-2.5-pro",
           "at": "2026-11-26T11:19:03Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:06Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

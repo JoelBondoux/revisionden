@@ -142,8 +142,10 @@ first: 8 - 2 = 6. ..."). Check every number in an explanation with exact arithme
 in the grounded-writing note. Explanations go through the same pipeline as the rest of the item
 (the adversarial review reads them), and a standard fact they state follows decisions 0008 and 0009.
 
-Sources: only Pearson's own documents for 1MA1 (specification, sample assessment materials,
-past papers, mark schemes, examiner reports) and DfE or Ofqual. Get document URLs from the
+Sources (decision 0013): cite Pearson's documents for 1MA1 by location only (`source_type`
+`location`, for example `1MA1 N7`, with no quote), and never download, store or paste Pearson
+text into a working session. Quote the DfE subject content (DFE-00233-2013, Open Government
+Licence), whose statements share the 1MA1 numbering, or Ofqual. Get document URLs from the
 board's site, never guess them. Past papers are cited, never copied: write original questions.
 Never put board PDFs in the repo. No commercial revision sites. No personal data. Never invent
 a fact, citation or quote. Cite only what a quote really supports; maths answers are backed by

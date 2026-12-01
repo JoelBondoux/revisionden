@@ -26,8 +26,11 @@
             "ofqual",
             "required_practical",
             "grade_boundaries",
-            "other_authoritative"
-          ]
+            "legislation",
+            "other_authoritative",
+            "location"
+          ],
+          "description": "location: a document cited by its code and section only, with no quote (for example a Pearson specification, whose terms reserve text and data mining; docs/VERIFICATION.md section 2)."
         },
         "publisher": {
           "type": "string",
@@ -82,7 +85,34 @@
         "quote": ["retrieved_at"],
         "retrieved_at": ["quote"]
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source_type": {
+                "const": "location"
+              }
+            },
+            "required": ["source_type"]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["quote"]
+                },
+                {
+                  "required": ["retrieved_at"]
+                },
+                {
+                  "required": ["sha256"]
+                }
+              ]
+            }
+          }
+        }
+      ]
     },
     "citations": {
       "type": "array",
