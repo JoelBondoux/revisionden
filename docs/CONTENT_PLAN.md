@@ -113,6 +113,13 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `expanded`) compared with `answer.expression`. Optional `steps` (a model solution) are checked
   line by line.
 
+- A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
+  methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
+  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
+  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  and `solve` and a numeric expression take `euler: true` (e is Euler's number).
+
 Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
