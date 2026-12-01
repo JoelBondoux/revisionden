@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { hasPowers, showsPowers, type LearnItem, type Progress } from '@revisionden/core';
 import { Button } from '../../components/Button';
 import { MathText } from '../../components/MathText';
+import { ShownProgram } from '../../components/ProgramBlock';
 import { Pill } from '../../components/Pill';
 import { ProgressBar } from '../../components/ProgressBar';
 import { AreaModelStep } from '../interactive';
@@ -90,6 +91,7 @@ function FlashcardCheck({
       <p className="question__prompt">
         <MathText text={item.front} subject={item.topicId} />
       </p>
+      <ShownProgram of={item} />
       {revealed ? (
         <>
           <p className="question__reveal">
@@ -177,6 +179,7 @@ function TextAnswer({
       <p className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </p>
+      <ShownProgram of={item} />
       <div className="field">
         <label className="field__label" htmlFor={id}>
           Your answer
@@ -232,6 +235,7 @@ function MultipleChoiceInput({
       <legend className="question__prompt">
         <MathText text={item.prompt} subject={item.topicId} />
       </legend>
+      <ShownProgram of={item} />
       <div className="answer-grid">
         {order.map((index) => {
           const option = item.options[index]!;
@@ -293,6 +297,7 @@ export function ItemInput({
           <p className="question__prompt">
             <MathText text={item.prompt} subject={item.topicId} />
           </p>
+          <ShownProgram of={item} />
           <label className="field">
             <span className="field__label">
               {item.type === 'worked_maths' ? 'Your working (one step per line)' : 'Your answer'}
@@ -324,7 +329,12 @@ export function ItemInput({
         </div>
       );
     case 'area_model':
-      return <AreaModelStep item={item} draft={text} disabled={disabled} onChange={onChange} />;
+      return (
+        <>
+          <ShownProgram of={item} />
+          <AreaModelStep item={item} draft={text} disabled={disabled} onChange={onChange} />
+        </>
+      );
     default:
       return <TextAnswer item={item} text={text} disabled={disabled} onChange={onChange} />;
   }

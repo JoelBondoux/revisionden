@@ -85,6 +85,53 @@ committed (public repository); the quote checker caches it outside the repo.
   template's independent recheck agreed; every floating point item is also hand-checkable in
   `docs/TEMPLATE_PREVIEW_CS.md`.
 
+## Items, strand 3 (algorithm tracing)
+
+- 63 template items (9 templates) for 2.3.1 (e) and (f).
+- Citations (lead ruling 2026-12-01, `docs/research/ocr-terms-2026-11.md`): each item cites its
+  OCR leaf by location only (code and page, the leaf's own citation; no quoted text) and quotes the DfE
+  _GCE AS and A level subject content for computer science_ (DFE-00359-2014, April 2014, Open
+  Government Licence v3.0), paragraph 4: "following and writing algorithms" (page 2). Source:
+  https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf,
+  SHA-256 `c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9` (fetched
+  2026-12-01).
+- Quote check, 2026-12-01: all 63 items pass. The DfE quote is found exactly on page 2, and the
+  OCR location citation is skipped.
+- Model checks on every item, 2026-12-01, before the citations matched the tree (OpenAI
+  `gpt-5.4-2026-03-05`): blind answer passed 49
+  of 63 and adversarial review 1 of 63. Every failure was checked; none found a wrong answer:
+  - The 14 blind-answer failures are the model's own tracing errors (for example "5" passes
+    where the list sorts in 4, or a binary search stopping too early). The template's recheck and
+    the tests' separate implementations agree with every stored answer. They go to individual
+    review, not a re-run.
+  - Almost every review failure is `unsupported_claim`: with OCR cited by location only, the
+    one quoted line ("following and writing algorithms") does not state how each algorithm
+    works. That is expected under the ruling; each procedure is listed in `facts` for the
+    fact-check stage. One review (shortest distance, item 04) called 9 wrong and then worked out
+    that 9 is right; a brute force over every path confirms 9.
+  - From the model check: a pass-count answer now also accepts "4 passes".
+  - Matching the OCR citation to the tree's own location citation changed every item, so these
+    results were reset; the 1 of 63 above is not counted as a pass.
+- Model checks re-run on every item, 2026-12-01, with the location-aware reviewer (#507; OpenAI
+  `gpt-5.4-2026-03-05`): blind answer 49 of 63, adversarial review 56 of 63. Every failure was
+  checked by code; none found a wrong item.
+  - The 14 blind failures (5 circular queues, 3 binary searches, 3 pass counts, 1 bubble sort
+    pass, 2 shortest distances) are the model's own tracing errors: separate implementations
+    give every stored answer. They go to individual review.
+  - Review: 4 "factual errors" are false (circular queue 06 ends at front 1, rear 0; insertion
+    sort 01's passes are right; shortest distance 01 and 05 are the unique shortest paths, by a
+    brute force over every path). 2 flag the named shortest path (06, 07) as unchecked: true, and
+    unique, but the engine checks the length only. 1 (quick sort 01) flags the partition rule,
+    which the question itself states.
+- Follow-up (lead, 2026-12-01): the shortest-distance recheck now reads the path the explanation
+  names and proves it runs along the graph's edges from A, has the stated length, which is the
+  shortest, and is the only path of that length (trying every route, not the CS engine); the
+  record says so. Version 2 (7 items); quote check 7 of 7. Model checks on those 7: blind answer 5
+  of 7 (the same 2 model tracing errors), review 7 of 7 (was 3 of 7).
+- Unsupported by any quoted source (listed in `facts`): how each algorithm and data structure
+  works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
+  binary search trees and their traversals).
+
 ## Items, strand 4 (program tracing)
 
 - 105 template items (15 templates) for 2.2.1 (a) to (d) and 1.2.4 (c). Answers come from the

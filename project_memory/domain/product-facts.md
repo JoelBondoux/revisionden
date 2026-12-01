@@ -475,8 +475,10 @@ Tags: #product #rules #limits #defaults
   record (`docs/VERIFICATION.md`); verified content needs quotes and every pipeline check, and is
   immutable (edits create a new version). `pnpm content:validate --audit <id>` prints the audit trail.
 - Diagrams are SVG drawn by code from verified data; no AI-generated or raster teaching images.
-- Items may carry `learning_point` (finer skill id; at least 3 items per learning point, for
-  similar-question retries) and `expected_seconds` (5 to 900; slower than twice it is shaky).
+- Every item carries `learning_point` (finer skill id; at least 3 live items per learning point,
+  for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
+  whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
+  1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -567,6 +569,12 @@ Tags: #product #rules #limits #defaults
   simplest form is asked for; ordinary form is wrong when standard form is asked for).
 - Lines of working are read exactly: decimals become fractions (`1.6` is 16/10), so steps with
   decimals are compared without floating-point rounding (T1, 2026-11-26).
+  Since S7, 2026-12-01 this holds on every engine path (content checks of equivalence, solutions,
+  identities and formulas too): `parse` in `services/maths/app/equivalence.py` is the one way in
+  and always reads a decimal as its exact fraction, so `0.1 + 0.2` equals `0.3` and no comparison
+  is made in floating point. Before that, those content checks read decimals as floating point
+  and could refuse a correct decimal key; live marking was not affected (it already read
+  exactly). Rounding is unchanged: the exact value, half up.
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
   blind check. A number answer whose question names a letter that is not the answer may instead
@@ -614,6 +622,20 @@ Tags: #product #rules #limits #defaults
   Items whose hint or explanation states a rule the specification does not (two's complement
   place values, normalisation, shift and mask rules) list `facts` and need individual human
   approval (decision 0009); 70 of the 119.
+- A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
+  tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
+  procedure it depends on; list answers are written with commas. Citations: OCR by location only,
+  plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
+  2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
+- Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
+  program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
+  of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -736,6 +758,9 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
+- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
+  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
+  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
@@ -1067,6 +1092,9 @@ Tags: #product #rules #limits #defaults
 - Settled in J17x part 3 (W21b CI contrast list): every typing box without its own class (text, number, date, time and
   the other text-like types, untyped inputs, textareas) has a 2px `--color-control-edge` border (`design/base.css`,
   zero specificity). Starlight's dark secondary text is #e4e0ff.
+- Settled in J17x part 4 (W21b painted list): the map's unit arrows are drawn chevron icons; a `.btn` never
+  shrinks below its words or grows past its row (`flex-shrink: 0`, `max-width: 100%`), and the parent friends
+  rows wrap, so a squeezed "Remove" no longer spills onto the red Block button.
 - Settled in J17y (student report "touch areas don't match the buttons", Galaxy Fold 7 open, 750×832): a pressed
   button only sinks, at most 3px (`translateY`, or `translate` up to 3px each way for hard-shadow looks), with
   no squash or shrink (`apps/web/src/design/press.test.ts`). The report was filed at 05:01 on 26 Nov, 23

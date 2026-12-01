@@ -206,6 +206,10 @@ its leaf by location and quotes the DfE subject content for computer science (Op
 Licence); every DfE quote is exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
 human approval (decision 0009).
 
+Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
+draft. They cite OCR by location only and quote the DfE subject content for computer science
+(lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
+
 Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
 templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
 Computer items cite by location only. All 105 list `facts` and need individual human approval.

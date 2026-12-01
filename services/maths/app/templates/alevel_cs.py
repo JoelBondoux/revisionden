@@ -16,6 +16,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 from app.cs import bases, floating
+from app.templates import alevel_cs_tracing
 from app.templates import alevel_cs_programs
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
@@ -662,5 +663,7 @@ TEMPLATES = [
        difficulty=2, seconds=90, facts=(MASK_RULES,)),
 ]
 
+# Strand 3: algorithm tracing (2.3.1 (e) and (f)), in its own module.
+TEMPLATES += alevel_cs_tracing.TEMPLATES
 # Strand 4: program tracing (2.2.1 (a) to (d), 1.2.4 (c)), in alevel_cs_programs.
 TEMPLATES += alevel_cs_programs.TEMPLATES

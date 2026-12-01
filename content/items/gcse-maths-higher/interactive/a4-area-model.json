@@ -2,6 +2,7 @@
   {
     "id": "gcse-maths-h-a4-area-0001",
     "topic": "gcse-maths-h-a4",
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "area_model",
     "mode": "explore",
     "difficulty": 1,
@@ -48,6 +49,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:07Z",
+          "notes": "area_model items have no single answer to compare; needs human approval"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:09Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific factual claims: '2 × 3 = 6', '2 + 3 = 5', and 'x^2 + 5x + 6 = (x + 2)(x + 3)'. The only quoted source says only 'factorising quadratic expressions of the form' and does not support these numerical or algebraic claims. No declared facts or maths-engine check are provided for the explanation, so these claims are unsupported under the stated rules."
         }
       ]
     }
@@ -55,6 +72,7 @@
   {
     "id": "gcse-maths-h-a4-area-0002",
     "topic": "gcse-maths-h-a4",
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "area_model",
     "mode": "guided",
     "difficulty": 1,
@@ -102,6 +120,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:09Z",
+          "notes": "area_model items have no single answer to compare; needs human approval"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:12Z",
+          "notes": "unsupported_claim (explanation): The explanation states the specific factorisation x^2 + 6x + 8 = (x + 2)(x + 4). This is a factual mathematical claim, but the only quoted source given is the general specification phrase 'factorising quadratic expressions of the form', which does not support this specific claim. No engine check is available, so this needs quoted support or should not be presented as a sourced factual claim under the stated policy."
         }
       ]
     }
@@ -109,6 +143,7 @@
   {
     "id": "gcse-maths-h-a4-area-0003",
     "topic": "gcse-maths-h-a4",
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
     "type": "area_model",
     "mode": "guided",
     "difficulty": 1,
@@ -157,6 +192,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:12Z",
+          "notes": "area_model items have no single answer to compare; needs human approval"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:15Z",
+          "notes": "unsupported_claim (hint): The hint states, \"Three pairs of numbers multiply to 12. Only one of them adds to 8.\" These are factual mathematical claims, but no quoted source supports them, and the hint must be judged against quoted sources for new factual claims.; unsupported_claim (explanation): The explanation states, \"2 × 6 = 12 and 2 + 6 = 8, so x^2 + 8x + 12 = (x + 2)(x + 6).\" The arithmetic and factorisation claims are mathematically correct, but they are factual claims not backed by any quoted source."
         }
       ]
     }
@@ -212,6 +263,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:16Z",
+          "notes": "model answered \"(x+4)(x+5)\"; expected \"(x + 4)(x + 5)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:17Z",
+          "notes": "no problems found"
         }
       ]
     }

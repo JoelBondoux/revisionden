@@ -786,11 +786,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:21Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:28Z",
+          "at": "2026-12-01T07:45:32Z",
           "notes": "model answered \"20\"; expected \"20\""
         },
         {
@@ -798,16 +806,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:30Z",
-          "notes": "unsupported_claim (hint): The hint states the formula 'Total = mean × number of values.' The only quoted source given is 'apply statistics to describe a population', which does not explicitly support this factual claim or method.; unsupported_claim (explanation): The explanation uses the calculation '4 × 5 = 20' as the method for finding the total from the mean and number of values. The quoted source does not explicitly support the underlying claim that total equals mean multiplied by the number of values."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:21Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:34Z",
+          "notes": "unsupported_claim (explanation): The explanation states \"4 × 5 = 20.\" This arithmetic claim is not supported by a quoted source, a declared fact/definition, or an engine check. The declared standard definition only covers mean/median/mode/range definitions, not this multiplication fact."
         }
       ]
     }
@@ -1105,28 +1105,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:19Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:22Z",
-          "notes": "ambiguity (question): The phrase 'most sensible conclusion about all voters' is vague and subjective. More than one option could seem 'sensible' depending on how cautiously a student interprets inference from a sample. The specification supports inferring properties from a sample while knowing limitations, but the wording does not clearly ask for the best statistical inference.; unsupported_claim (explanation): The explanation says 'it will not be exactly 55%.' The cited sources support making inferences from a sample and knowing the limitations of sampling, but they do not support the absolute claim that the population proportion will not be exactly 55%. It could in fact be exactly 55% by chance."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:21Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:35Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:36Z",
+          "notes": "no problems found"
         }
       ]
     }

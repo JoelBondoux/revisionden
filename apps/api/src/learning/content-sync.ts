@@ -49,6 +49,9 @@ export interface ContentItem {
   mark_scheme?: string[];
   /** Maths flashcards: the back as a formula, with the conditions it needs. */
   back_formula?: { formula: string; conditions?: string[] };
+  /** A-Level Computer Science program tracing: the program, shown under the prompt (W29). */
+  code?: string;
+  code_language?: string;
   [key: string]: unknown;
 }
 
@@ -69,6 +72,10 @@ export interface ItemBody {
   mode?: 'explore' | 'guided';
   quadratic?: { b: number; c: number };
   askHelped?: true;
+  /** W29: a program to trace, shown under the prompt (newlines and indentation kept). */
+  code?: string;
+  /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
+  codeLanguage?: 'pseudocode' | 'lmc';
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -98,6 +105,11 @@ export function itemBody(item: ContentItem): ItemBody {
     mode: item.type === 'area_model' ? (item.mode as ItemBody['mode']) : undefined,
     quadratic: item.type === 'area_model' ? (item.quadratic as ItemBody['quadratic']) : undefined,
     askHelped: item.type === 'area_model' && item.ask_helped === true ? true : undefined,
+    code: item.code,
+    codeLanguage:
+      item.code_language === 'pseudocode' || item.code_language === 'lmc'
+        ? item.code_language
+        : undefined,
   });
 }
 

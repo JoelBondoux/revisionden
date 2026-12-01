@@ -140,3 +140,14 @@ test('every A-Level Computer Science item links to an H446 leaf and stays draft'
     );
   }
 });
+
+test('algorithm tracing items cite OCR by location only (no quoted OCR text)', () => {
+  const items = content.items.filter(({ data }) => data.topic.startsWith('alevel-cs-ocr-2-3-1-'));
+  assert.ok(items.length >= 56, `only ${items.length} items`);
+  for (const { data } of items) {
+    for (const c of data.citations.filter((c) => c.url === SPEC_URL)) {
+      assert.equal(c.quote, undefined, data.id);
+      assert.match(c.location, /2\.3\.1/, data.id);
+    }
+  }
+});
