@@ -75,7 +75,8 @@ committed (public repository); the quote checker caches it outside the repo.
   location only).
 - Unsupported by any cited source (listed in `facts`, decision 0009): two's complement place
   values and negation, sign and magnitude, the meaning of the mantissa bits, the normalisation
-  rule, shift fill rules, and AND/OR/XOR. These 70 items need individual human approval.
+  rule, shift fill rules, AND/OR/XOR, and hexadecimal digit values (the 28 hexadecimal items,
+  2026-12-01). These 98 items need individual human approval.
 - Model checks on a sample of 17 (one per template; OpenAI `gpt-5.4-2026-03-05` for blind answer
   and adversarial review, while Gemini is capped): see the PR for results.
 - Model checks re-run on a sample of 17 (the first item of each template), 2026-12-01, with the

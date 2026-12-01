@@ -196,7 +196,7 @@ it. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). 
 Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in
 `content/items/alevel-computer-science/templated/` (`docs/TEMPLATES.md`), all draft. Each cites
 its leaf by location and quotes the DfE subject content for computer science (Open Government
-Licence); every DfE quote is exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
+Licence); every DfE quote is exact. 98 of them state a rule no cited source states, so they list `facts` and need individual
 human approval (decision 0009).
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)

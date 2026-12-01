@@ -605,8 +605,8 @@ Tags: #product #rules #limits #defaults
   denary answers are `numeric` items, marked by value (1.1250 is 1.125), with a place-value sum
   the maths engine re-evaluates; hexadecimal answers also accept a `0x` prefix or a leading 0.
   Items whose hint or explanation states a rule the specification does not (two's complement
-  place values, normalisation, shift and mask rules) list `facts` and need individual human
-  approval (decision 0009); 70 of the 119.
+  place values, normalisation, shift and mask rules, hexadecimal digit values) list `facts` and
+  need individual human approval (decision 0009); 98 of the 119.
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
