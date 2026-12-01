@@ -325,7 +325,9 @@ Product owner decision, 2026-11-25: **parent view only**.
 - **Starting test** per subject: about 5 minutes (300 seconds, up to 10 questions), Test mode
   (no feedback until the end). One question per topic before a second from any topic, middle
   difficulty (3) preferred; no flashcards or long answers. Its answers set the first mastery for
-  each topic it covers.
+  each topic it covers. When time runs out it takes no more answers at once, waits for an answer
+  still being saved (saved or not), then marks what was answered: an answer given in time always
+  counts.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.

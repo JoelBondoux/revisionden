@@ -421,3 +421,190 @@ Most of the drop is recall and reading-off questions (choosing a chart, sampling
 **Independent check.** Two samples (offset 1 and offset 2), rated blind by
 `openai:gpt-5.4-2026-03-05` against the guide: exact agreement 41 of 50 and 41 of 50, within one
 step 50 of 50 and 50 of 50.
+
+## Geometry and measures (G1 to G25), 2026-12-01
+
+Pitched against the guide. 168 of 289 items changed (157 down, 11 up).
+Most of the drop is recall (names, symmetry, congruence conditions, circle and angle facts used in one step), which are 1s. The guide's closed list gains arc length and sector area, the sine and cosine rules and ½ab sin C, and its rearrangement line now says which uses of Pythagoras, trigonometry and the sector formulas are rearrangements. Remaining disagreements are mostly the model counting a two-operation line as one step, or treating a formula printed in the question as recalled; the guide's rule decides both. Two items are two steps apart and keep their tags: G25-0107 (OM for the midpoint of AB; ours 3, model 1) is three steps as taught (AB, half of it, add to OA), and G23-0104 (area of an equilateral triangle from its side; ours 4, model 2) needs the student to choose a method (½ab sin C, or the height by Pythagoras), which is what makes a 4.
+
+| Item     | Old | New |
+| -------- | --- | --- |
+| G1-0101  | 2   | 1   |
+| G1-0102  | 2   | 1   |
+| G1-0103  | 2   | 1   |
+| G1-0104  | 2   | 1   |
+| G1-0105  | 2   | 1   |
+| G1-0106  | 2   | 1   |
+| G1-0111  | 2   | 1   |
+| G2-0101  | 2   | 1   |
+| G2-0102  | 2   | 1   |
+| G2-0103  | 3   | 1   |
+| G2-0104  | 2   | 1   |
+| G2-0105  | 2   | 1   |
+| G2-0106  | 2   | 1   |
+| G2-0107  | 3   | 1   |
+| G2-0108  | 2   | 1   |
+| G2-0109  | 2   | 1   |
+| G2-0110  | 3   | 1   |
+| G3-0104  | 2   | 1   |
+| G3-0105  | 3   | 1   |
+| G3-0106  | 1   | 2   |
+| G3-0107  | 2   | 1   |
+| G3-0108  | 3   | 2   |
+| G3-0109  | 3   | 1   |
+| G3-0114  | 2   | 1   |
+| G4-0101  | 2   | 1   |
+| G4-0102  | 3   | 1   |
+| G4-0103  | 3   | 1   |
+| G4-0104  | 3   | 1   |
+| G4-0105  | 2   | 1   |
+| G4-0107  | 3   | 1   |
+| G4-0108  | 3   | 1   |
+| G4-0111  | 2   | 1   |
+| G5-0101  | 2   | 1   |
+| G5-0102  | 2   | 1   |
+| G5-0103  | 3   | 1   |
+| G5-0104  | 3   | 1   |
+| G5-0105  | 3   | 1   |
+| G5-0106  | 4   | 1   |
+| G5-0109  | 2   | 1   |
+| G6-0103  | 3   | 2   |
+| G6-0104  | 3   | 1   |
+| G6-0106  | 3   | 1   |
+| G6-0107  | 4   | 1   |
+| G6-0108  | 4   | 3   |
+| G6-0111  | 2   | 1   |
+| G7-0101  | 2   | 1   |
+| G7-0102  | 2   | 1   |
+| G7-0103  | 3   | 1   |
+| G7-0104  | 3   | 1   |
+| G7-0105  | 2   | 1   |
+| G7-0106  | 2   | 1   |
+| G7-0107  | 3   | 1   |
+| G7-0108  | 4   | 1   |
+| G7-0109  | 3   | 1   |
+| G8-0102  | 3   | 2   |
+| G8-0104  | 3   | 2   |
+| G8-0105  | 4   | 2   |
+| G8-0106  | 2   | 1   |
+| G8-0107  | 3   | 1   |
+| G8-0108  | 3   | 1   |
+| G8-0109  | 2   | 1   |
+| G8-0110  | 2   | 1   |
+| G9-0102  | 2   | 1   |
+| G9-0103  | 2   | 1   |
+| G9-0107  | 2   | 1   |
+| G10-0101 | 3   | 1   |
+| G10-0102 | 3   | 2   |
+| G10-0103 | 3   | 1   |
+| G10-0104 | 3   | 1   |
+| G10-0105 | 3   | 2   |
+| G10-0106 | 2   | 1   |
+| G10-0107 | 4   | 1   |
+| G10-0109 | 2   | 1   |
+| G11-0103 | 2   | 1   |
+| G11-0107 | 2   | 1   |
+| G11-0108 | 2   | 1   |
+| G11-0110 | 1   | 2   |
+| G12-0102 | 2   | 1   |
+| G12-0103 | 2   | 1   |
+| G12-0104 | 3   | 1   |
+| G12-0105 | 3   | 1   |
+| G12-0108 | 2   | 1   |
+| G13-0101 | 2   | 1   |
+| G13-0102 | 2   | 1   |
+| G13-0103 | 3   | 1   |
+| G13-0104 | 2   | 1   |
+| G13-0106 | 3   | 1   |
+| G14-0101 | 1   | 2   |
+| G14-0102 | 1   | 2   |
+| G14-0104 | 3   | 2   |
+| G14-0106 | 3   | 2   |
+| G14-0109 | 1   | 2   |
+| G15-0101 | 3   | 1   |
+| G15-0102 | 3   | 1   |
+| G15-0104 | 2   | 1   |
+| G15-0105 | 2   | 1   |
+| G15-0106 | 3   | 2   |
+| G15-0107 | 3   | 2   |
+| G16-0101 | 1   | 2   |
+| G16-0105 | 1   | 2   |
+| G16-0106 | 3   | 2   |
+| G16-0107 | 3   | 2   |
+| G16-0109 | 2   | 1   |
+| G16-0110 | 1   | 2   |
+| G16-0111 | 1   | 2   |
+| G16-0112 | 1   | 2   |
+| G17-0105 | 4   | 3   |
+| G17-0106 | 3   | 1   |
+| G17-0107 | 3   | 1   |
+| G17-0108 | 3   | 1   |
+| G17-0109 | 3   | 1   |
+| G17-0110 | 4   | 3   |
+| G17-0114 | 4   | 3   |
+| G18-0101 | 3   | 2   |
+| G18-0102 | 3   | 2   |
+| G18-0103 | 3   | 2   |
+| G18-0104 | 4   | 3   |
+| G18-0105 | 4   | 3   |
+| G18-0106 | 4   | 3   |
+| G18-0107 | 2   | 1   |
+| G18-0111 | 4   | 3   |
+| G18-0112 | 3   | 2   |
+| G18-0113 | 2   | 1   |
+| G18-0114 | 3   | 1   |
+| G18-0115 | 3   | 2   |
+| G19-0102 | 3   | 2   |
+| G19-0103 | 3   | 2   |
+| G19-0105 | 4   | 3   |
+| G19-0106 | 4   | 2   |
+| G19-0107 | 2   | 1   |
+| G19-0109 | 2   | 1   |
+| G19-0110 | 2   | 1   |
+| G19-0111 | 2   | 1   |
+| G19-0112 | 3   | 1   |
+| G20-0103 | 3   | 2   |
+| G20-0104 | 4   | 3   |
+| G20-0107 | 4   | 3   |
+| G20-0108 | 4   | 3   |
+| G21-0104 | 2   | 1   |
+| G21-0105 | 2   | 1   |
+| G21-0106 | 2   | 1   |
+| G21-0107 | 2   | 1   |
+| G21-0109 | 3   | 1   |
+| G22-0101 | 4   | 3   |
+| G22-0102 | 4   | 3   |
+| G22-0104 | 4   | 3   |
+| G22-0105 | 4   | 3   |
+| G22-0107 | 2   | 1   |
+| G22-0108 | 2   | 1   |
+| G22-0109 | 2   | 1   |
+| G22-0111 | 2   | 1   |
+| G22-0112 | 2   | 1   |
+| G22-0113 | 4   | 3   |
+| G23-0101 | 3   | 2   |
+| G23-0102 | 3   | 2   |
+| G23-0103 | 4   | 2   |
+| G23-0105 | 4   | 3   |
+| G23-0106 | 4   | 3   |
+| G23-0107 | 2   | 1   |
+| G23-0108 | 1   | 2   |
+| G23-0111 | 4   | 3   |
+| G24-0102 | 2   | 1   |
+| G24-0105 | 3   | 2   |
+| G24-0106 | 3   | 2   |
+| G25-0105 | 3   | 1   |
+| G25-0106 | 3   | 1   |
+| G25-0107 | 4   | 3   |
+| G25-0108 | 3   | 1   |
+
+**Independent check.** Two samples (offset 1 and offset 2), rated blind by
+`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 37 of 50 and 41 of 50, within one
+step 49 of 50 and 49 of 50.
+
+### Times-table facts (rule (a), reading 2), 2026-12-01
+
+The lead's ruling on the Number pass (times-table facts and recognised powers add no step as
+plain arithmetic, but an operation on the problem always counts, and evaluating two or more
+separate facts then combining them is two steps) moves one Geometry item: G21-0109
+("4 sin 90° − 2 cos 0°") 1 → 2.
