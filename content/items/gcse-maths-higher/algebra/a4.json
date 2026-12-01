@@ -572,6 +572,7 @@
     "type": "multiple_choice",
     "difficulty": 3,
     "learning_point": "gcse-maths-h-a4-lp-factorise",
+    "tier": "higher",
     "expected_seconds": 25,
     "prompt": "Factorise 2x^2 + 7x + 3",
     "options": ["(2x + 1)(x + 3)", "(2x + 3)(x + 1)", "(2x + 7)(x + 3)", "(x + 1)(x + 3)"],

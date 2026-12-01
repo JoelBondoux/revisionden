@@ -670,6 +670,7 @@
     "type": "numeric",
     "difficulty": 4,
     "learning_point": "gcse-maths-h-a14-lp-kinematics",
+    "tier": "higher",
     "expected_seconds": 90,
     "prompt": "A ball is thrown upwards. Its height after t seconds is h = 20t - 5t^2 metres. Work out the greatest height it reaches.",
     "answer": { "value": "20", "unit": "m" },

@@ -99,6 +99,7 @@
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "gcse-maths-h-a18-lp-factorising",
+    "tier": "higher",
     "expected_seconds": 90,
     "prompt": "Solve 2x^2 - 7x + 3 = 0",
     "answer": { "solutions": ["1/2", "3"] },

@@ -493,6 +493,23 @@ Tags: #product #rules #limits #defaults
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
   approval; A18-0002 after it was compared by formula, #111). The topic tree's 2 near matches (A22,
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
+- GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
+  Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
+  Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
+  Higher because their only plain-type words are formula symbols). An item may narrow itself with
+  its own `tier: "higher"` (12 items, on split learning points such as factorising ax² + bx + c);
+  it can never widen its learning point. Everything else is for both tiers. Source of the split:
+  the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
+  on the content identified by the standard and the underlined type" and "Only the more highly
+  attaining students will be assessed on the content identified by bold type". The validator
+  checks every item's learning point is declared on its topic. How a pupil picks a tier in the app
+  is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
+  items, #(this PR)).
+- Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
+  quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
+  OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
+  prediction.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0

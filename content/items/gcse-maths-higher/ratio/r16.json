@@ -570,6 +570,7 @@
     "type": "numeric",
     "difficulty": 4,
     "learning_point": "gcse-maths-h-r16-lp-decay-iteration",
+    "tier": "higher",
     "expected_seconds": 60,
     "prompt": "Use the iteration formula x_(n+1) = (x_n + 6)/2, starting with x_0 = 2. Work out x_1, then x_2, then x_3. What is x_3?",
     "answer": { "value": "11/2", "subject": "x_3" },
