@@ -2,7 +2,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { and, eq, inArray } from 'drizzle-orm';
 import { attempts, enrolments, flashcards, items } from '@revisionden/db';
 import type { StudentTier } from '@revisionden/core';
-import { syncContent, type ContentItem, type ContentTopicTree } from './learning/content-sync';
+import {
+  assertTierFlags,
+  auditTierFlags,
+  syncContent,
+  type ContentItem,
+  type ContentTopicTree,
+} from './learning/content-sync';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 
 type H = Record<string, string>;
@@ -260,4 +266,23 @@ describe('no path serves a Higher-only item to a Foundation or Not sure pupil (F
       expect(higherIn(lesson).sort()).toEqual([...higherIds].sort());
     });
   }
+});
+
+describe('tier audit after content sync (F32, fails closed)', () => {
+  it('finds nothing wrong straight after a sync', async () => {
+    expect(await auditTierFlags(t.db, { topicTrees: [tree], items: content })).toEqual([]);
+  });
+
+  it('names a Higher-only item whose stored flag says it is for both tiers, and refuses', async () => {
+    await t.db
+      .update(items)
+      .set({ higherOnly: false })
+      .where(eq(items.contentId, 'tier-lp-higher-1'));
+    const synced = { topicTrees: [tree], items: content };
+    expect(await auditTierFlags(t.db, synced)).toEqual(['tier-lp-higher-1']);
+    await expect(assertTierFlags(t.db, synced)).rejects.toThrow(/tier-lp-higher-1/);
+    // A sync puts it right again.
+    await syncContent(t.db, synced);
+    expect(await auditTierFlags(t.db, synced)).toEqual([]);
+  });
 });
