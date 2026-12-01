@@ -46,7 +46,8 @@ from sympy import (
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
-from app.calculus import read
+from app.calculus import read, real_here
+from app.equivalence import is_zero
 
 X, Y = Symbol("x"), Symbol("y")
 Line = tuple[Expr, Expr, Expr]      # (a, b, c): ax + by + c = 0
@@ -54,7 +55,7 @@ Circle = tuple[Expr, Expr, Expr]    # (centre x, centre y, radius squared)
 
 
 def _zero(value: Expr) -> bool:
-    return simplify(value) == 0
+    return is_zero(value)
 
 
 def _number(value, name: str) -> Expr:
@@ -62,9 +63,14 @@ def _number(value, name: str) -> Expr:
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"{name} must be a number")
     number = read(str(value))
-    if number.free_symbols or number.is_real is not True or number.is_finite is not True:
+    if number.free_symbols:
         raise ValueError(f"{name} must be a real number")
-    return number
+    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
+    try:
+        real_here(read(str(value), evaluate=False), what=name)
+        return real_here(number, what=name)
+    except ValueError as err:
+        raise ValueError(f"{name} must be a real number") from err
 
 
 def _point(value, name: str) -> tuple[Expr, Expr]:

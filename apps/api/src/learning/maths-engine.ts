@@ -23,6 +23,16 @@ export interface MathsEngine {
 /** The engine could not be reached or refused the input. */
 export class MathsEngineError extends Error {}
 
+/**
+ * A line of working the engine could not read (F27), for example a stray symbol. It is not a
+ * wrong answer: the student is asked to retype that line. `line` is 0-based.
+ */
+export class UnreadableLineError extends MathsEngineError {
+  constructor(readonly line: number) {
+    super(`The maths engine could not read line ${line + 1}`);
+  }
+}
+
 export function createMathsEngineClient(
   baseUrl: string,
   fetchFn: typeof fetch = (...args) => fetch(...args),
@@ -39,6 +49,12 @@ export function createMathsEngineClient(
         });
       } catch {
         throw new MathsEngineError('The maths engine could not be reached');
+      }
+      if (res.status === 400) {
+        const refusal = (await res.json().catch(() => ({}))) as { unreadable_line?: unknown };
+        if (typeof refusal.unreadable_line === 'number') {
+          throw new UnreadableLineError(refusal.unreadable_line);
+        }
       }
       if (!res.ok) throw new MathsEngineError(`The maths engine replied with ${res.status}`);
       const body = (await res.json()) as {

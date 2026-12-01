@@ -34,11 +34,12 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 
 from sympy import (
     Abs, Expr, Integer, Interval, Poly, Pow, S, Symbol, binomial as choose_number, expand,
-    factorial, nan, oo, real_root, sign, simplify, solve, solveset, zoo,
+    factorial, oo, real_root, sign, simplify, solve, solveset,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import defined_on, read, same, value_at
+from app.calculus import defined_on, read, real_here, same, value_at, written_here
+from app.equivalence import is_zero
 
 X, N = Symbol("x"), Symbol("n")
 MAX_TERMS = 20          # of an expansion
@@ -57,17 +58,25 @@ def _real(text, name: str) -> Expr:
     if isinstance(text, bool) or not isinstance(text, (int, float, str)):
         raise ValueError(f"{name} must be a number")
     number = read(str(text))
-    if number.free_symbols or number.is_real is not True or number.is_finite is not True:
+    if number.free_symbols:
         raise ValueError(f"{name} must be a real number")
-    return number
+    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
+    try:
+        written_here(str(text), {}, name)
+        return real_here(number, what=name)
+    except ValueError as err:
+        raise ValueError(f"{name} must be a real number") from err
 
 
-def _at_whole(expr: Expr, letter: Symbol, k: int, what: str) -> Expr:
-    """The expression at a whole-number position: it only has to be defined there, not between."""
-    value = expr.subs(letter, Integer(k))
-    if value.has(zoo, nan, oo, -oo) or value.is_real is not True:
-        raise ValueError(f"{what} is not defined at {letter} = {k}")
-    return value
+def _at_whole(expr: Expr, letter: Symbol, k: int, what: str, written: str | None = None) -> Expr:
+    """The expression at a whole-number position: it only has to be defined there, not between.
+
+    Every part must be real there, in the expression as the item writes it.
+    """
+    at = {letter: Integer(k)}
+    if written is not None:
+        written_here(written, at, what)
+    return real_here(expr, at, what)
 
 
 def _find(check: dict, allowed: tuple[str, ...]) -> str:
@@ -176,7 +185,7 @@ def _rule(check: dict):
         formula = read(check["nth_term"])
         if not formula.free_symbols <= {N}:
             raise ValueError("nth_term must be a formula in n only")
-        return formula, lambda n: _at_whole(formula, N, n, "the nth term")
+        return formula, lambda n: _at_whole(formula, N, n, "the nth term", check["nth_term"])
     if "first" not in check or "next" not in check:
         raise ValueError("a recurrence needs both first and next")
     first, step = _real(check["first"], "first"), read(check["next"])
@@ -188,7 +197,7 @@ def _rule(check: dict):
             raise ValueError(f"a recurrence is followed for at most {MAX_STEPS} terms")
         value = first
         for _ in range(n - 1):
-            value = value_at(step, X, value, "the next term")
+            value = value_at(step, X, value, "the next term", written=check["next"])
             if value.is_real is not True:
                 raise ValueError("the next term is not defined as a real number")
         return value
@@ -211,7 +220,7 @@ def _period(check: dict) -> int:
         if formula is not None:
             position = Symbol("n", integer=True, positive=True)
             shifted = formula.subs(N, position + p) - formula.subs(N, position)
-            if simplify(shifted) != 0:
+            if not is_zero(shifted):
                 raise ValueError("could not prove that the sequence repeats for every n")
         return p
     raise ValueError(f"the sequence is not periodic within {MAX_PERIOD} terms")
@@ -304,9 +313,10 @@ def series_sum_value(check: dict) -> Expr:
             raise ValueError("a sum to infinity is only worked out for a geometric term")
         if (Abs(ratio) < 1) != True:  # noqa: E712
             raise ValueError(f"the sum does not converge: its ratio {ratio} is not between -1 and 1")
-        return _at_whole(term, index, lower, "the first term") / (1 - ratio)
+        return _at_whole(term, index, lower, "the first term", check["term"]) / (1 - ratio)
     upper = _whole(check.get("upper"), "upper", lower, lower + MAX_SUM - 1)
-    return sum((_at_whole(term, index, k, "a term") for k in range(lower, upper + 1)),
+    return sum((_at_whole(term, index, k, "a term", check["term"])
+                for k in range(lower, upper + 1)),
                S.Zero)
 
 
@@ -469,8 +479,7 @@ def geometric(check: dict) -> str | None:
         a, r = _geometric(check)
         position = Symbol("n", integer=True, positive=True)
         answer = read(check["answer"])
-        if answer.free_symbols <= {N} and simplify(
-                (a * r ** (N - 1) - answer).subs(N, position)) == 0:
+        if answer.free_symbols <= {N} and is_zero((a * r ** (N - 1) - answer).subs(N, position)):
             return None
         return f"{check['answer']} is not the nth term"
     return _compare(check, geometric_value(check), f"the {check['find'].replace('_', ' ')}")

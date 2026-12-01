@@ -54,6 +54,7 @@ CI fails below the gate. Raising a gate is welcome; lowering one needs a reason 
   on pull requests into `dev` fails without one (label `no-changelog`, or a test- or CI-only
   change, is exempt). `scripts/changelog.test.mjs` covers the fold and the check (G13).
 - Web tests: every `findBy…` and `waitFor` waits up to 5 seconds for a screen's data and each test has 15 seconds (`apps/web/src/test-setup.ts`), so a slow CI runner does not time a test out while it is still loading. No per-file `LOAD` timeout is needed.
+- Web tests: before counting or checking what a screen shows, wait (`findBy…`) for the last part to load, not only its heading. A count taken while later data is still on its way passes on a fast machine and fails on a slow one (the parent home tile count did, until it waited for the child's tiles).
 
 ## 5. Running tests
 
@@ -216,7 +217,8 @@ sweep does not cover. Data comes from the web app's own mock handlers
   apt source (G12).
 - **Steady screens:** anything that changes with every build is held to made-up values, so a
   row's place and key never move with the changelog: `/about` keeps three made-up What's new lines
-  and three licences, and the version footer shows a made-up commit (W21c).
+  and three licences (W21c). (The version footer, which also needed a made-up commit, is gone:
+  UX-1 moved the version line to About only.)
 - **Known failures:** `e2e/tests/contrast-known.json`. A test fails on anything new and on a
   listed failure that is now fixed, so a fix removes its lines in the same change. To refresh the
   list after a fix: run the sweep with `CONTRAST_UPDATE=1` (add `CONTRAST_SWEEP=1` for tier 2),

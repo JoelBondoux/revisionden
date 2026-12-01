@@ -31,7 +31,16 @@ describe('Parent home', () => {
 
   // J15a (owner, 2026-11-26): the full-width rows become themed buttons with short labels.
   it('shows its links as button tiles with short labels, Get help kept calm', async () => {
+    // The chosen child's tiles arrive with the children list, after the heading. Answer it late,
+    // as a slow CI runner can, so the test must wait for them rather than count only the family
+    // tiles (8). Returning nothing hands the request on to the usual mock.
+    server.use(
+      http.get('*/v1/students', async () => {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }),
+    );
     await open();
+    await screen.findByRole('region', { name: 'demo_fox' });
     const tiles = document.querySelectorAll('.button-tile');
     expect(tiles.length).toBeGreaterThanOrEqual(10);
     expect(document.querySelector('.link-tile')).toBeNull();

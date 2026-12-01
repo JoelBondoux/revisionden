@@ -543,3 +543,13 @@ def test_decimals_in_curves_are_exact():
     assert ok("cartesian", x="t", y="0.1t^2 + 0.2", answer="10y = x^2 + 2")
     assert ok("intersection", equations=["y = 0.1x + 0.2", "y = 0.3"], find="x", solutions=["1"])
     assert ok("line", through=[0.1, 0.2], second_point=[0.4, 0.5], answer="y = x + 0.1")
+
+
+def test_a_coordinate_is_accepted_only_when_every_part_of_it_is_real():
+    # sqrt(-4)*sqrt(-4) is -4 only because two values that are not real multiply to a real one.
+    for bad in ("sqrt(-4)*sqrt(-4)", "ln(-1) - ln(-1)", "1/0 - 1/0", "sqrt(-1)"):
+        assert error("line", through=[bad, 1], gradient=2,
+                     answer="y = 2x").startswith("could not check"), bad
+        assert error("circle", centre=[0, bad], radius=3,
+                     answer="x^2 + y^2 = 9").startswith("could not check"), bad
+    assert ok("line", through=["sqrt(4)", "ln(e)"], gradient=2, answer="y = 2x - 3")

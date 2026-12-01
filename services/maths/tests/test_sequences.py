@@ -437,3 +437,16 @@ def test_two_named_terms_must_pin_the_sequence_down():
 ])
 def test_a_count_of_terms_must_be_a_whole_number(kind, check):
     assert "whole number" in error(kind, answer="1", **check)
+
+
+def test_a_number_is_accepted_only_when_every_part_of_it_is_real():
+    for bad in ("sqrt(-4)*sqrt(-4)", "ln(-1) - ln(-1)", "sqrt(-1)", "1/0"):
+        error("arithmetic", first=bad, difference="2", find="term", n=2, answer="1")
+        error("geometric", first="3", ratio=bad, find="term", n=2, answer="1")
+        error("sequence", first=bad, next="x + 1", find="term", n=2, answer="1")
+    # A term whose parts are not real is not defined, even when they would cancel.
+    assert "not defined" in error("sequence", nth_term="ln(n - 5) - ln(n - 5) + n", find="term",
+                                  n=2, answer="2")
+    assert "not defined" in error("series_sum", term="sqrt(r - 3)*sqrt(r - 3)", lower=1, upper=2,
+                                  answer="-3")
+    assert ok("sequence", nth_term="ln(n) - ln(n) + n", find="term", n=2, answer="2")
