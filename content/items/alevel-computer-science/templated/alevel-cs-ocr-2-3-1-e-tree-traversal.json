@@ -1,0 +1,487 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-01",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 26, 63, 50, 75, 62, 21, 74. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["26, 21, 63, 50, 62, 75, 74"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:03Z",
+          "notes": "model answered \"26, 21, 63, 50, 62, 75, 74\"; expected \"26, 21, 63, 50, 62, 75, 74\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:07Z",
+          "notes": "unsupported_claim (question): The item relies on specific facts about binary search trees and pre-order traversal (that smaller values go left, larger values go right, and that pre-order visits node, then left subtree, then right subtree), but the only quoted sources provided do not contain those definitions. Source 1 has '(no quote yet)' and source 2 only says 'following and writing algorithms', which does not support these specific claims.; unsupported_claim (hint): The hint 'Draw the tree first, one insertion at a time, then walk it.' assumes and refers to the BST construction/traversal method, but the quoted sources do not support these specific factual claims because source 1 has no quote and source 2 is too general.; unsupported_claim (explanation): The explanation states 'The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.' These are factual claims about BST insertion and pre-order traversal, but the quoted sources do not back them up: source 1 has no quote and source 2 is only a general statement about algorithms."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-02",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 20, 58, 2, 9, 68, 94, 4. A post-order traversal visits a node's left subtree, then its right subtree, then the node. What does a post-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["4, 9, 2, 94, 68, 58, 20"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 20. Walking the tree post-order gives 4, 9, 2, 94, 68, 58, 20.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-03",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 80, 33, 83, 91, 84, 35, 40. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["80, 33, 35, 40, 83, 91, 84"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 80. Walking the tree pre-order gives 80, 33, 35, 40, 83, 91, 84.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-04",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 55, 52, 82, 9, 86, 80, 11. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["55, 52, 9, 11, 82, 80, 86"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 55. Walking the tree pre-order gives 55, 52, 9, 11, 82, 80, 86.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-05",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 36, 62, 5, 64, 14, 99, 21. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["5, 14, 21, 36, 62, 64, 99"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-06",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 72, 58, 59, 62, 11, 95, 47. A pre-order traversal visits a node, then its left subtree, then its right subtree. What does a pre-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["72, 58, 11, 47, 59, 62, 95"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-tree-traversal-07",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-tree-traversal",
+    "expected_seconds": 150,
+    "prompt": "Numbers are added to an empty binary search tree, smaller values going to the left and larger values to the right, inserted in this order: 12, 66, 89, 10, 49, 90, 44. A in-order traversal visits a node's left subtree, then the node, then its right subtree. What does a in-order traversal of the tree output? Give the numbers separated by commas.",
+    "answer": { "accepted": ["10, 12, 44, 49, 66, 89, 90"] },
+    "marks": 1,
+    "hint": "Draw the tree first, one insertion at a time, then walk it.",
+    "explanation": "The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.",
+    "facts": [
+      {
+        "statement": "In a binary search tree, smaller values go to the left of a node and larger values to the right. A pre-order traversal visits the node, then the left subtree, then the right; in-order visits left, node, right; post-order visits left, right, node.",
+        "ask": "How are values placed in a binary search tree, and in what order do pre-order, in-order and post-order traversals visit the nodes?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  }
+]

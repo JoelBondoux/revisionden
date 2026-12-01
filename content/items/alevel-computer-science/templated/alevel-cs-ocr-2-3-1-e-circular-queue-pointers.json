@@ -1,0 +1,583 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-01",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 31, enqueue 42, dequeue, enqueue 18, dequeue, enqueue 17, enqueue 12, dequeue, dequeue, enqueue 39. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["4, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:06:47Z",
+          "notes": "model answered \"4, 4\"; expected \"4, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:06:50Z",
+          "notes": "unsupported_claim (question): The item tests specific behaviour of a circular queue with front starting at 0 and rear at -1, including wrap-around pointer updates, but the provided official sources do not quote any content about queues or circular queues. Source 1 has '(no quote yet)' and Source 2 only quotes the very general phrase 'following and writing algorithms', which does not support these specific queue rules.; unsupported_claim (explanation): The explanation states specific facts about circular queue behaviour ('After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.'), but the quoted sources do not provide support for these queue-specific claims."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-02",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 32, enqueue 16, dequeue, enqueue 13, enqueue 22, enqueue 57, dequeue, dequeue, enqueue 36. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["3, 1"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 7 enqueues and 3 dequeues, wrapping round after position 4, the front pointer is 3 and the rear pointer is 1.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:06:53Z",
+          "notes": "model answered \"3, 0\"; expected \"3, 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:06:55Z",
+          "notes": "unsupported_claim (question): The item relies on specific circular queue behaviour (initial front = 0, rear = -1; enqueue increments rear then stores; dequeue removes at front then increments front; wrap from 4 to 0), but the quoted sources do not include any supporting wording about queues or circular queues. The only quoted support is 'following and writing algorithms', which is too general to back these detailed queue rules.; unsupported_claim (explanation): The explanation states 'After 7 enqueues and 3 dequeues, wrapping round after position 4, the front pointer is 3 and the rear pointer is 1.' The queue-specific claims about pointer movement and wrap-around are not supported by the quoted sources provided."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-03",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 8, dequeue, enqueue 22, enqueue 51, dequeue, dequeue, enqueue 32, enqueue 36, enqueue 8, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["4, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:06:57Z",
+          "notes": "model answered \"3, 4\"; expected \"4, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:01Z",
+          "notes": "unsupported_claim (question): The item relies on specific operational conventions for a circular queue (front starts at 0, rear at -1, enqueue/dequeue pointer movement rules, and wrap-around from 4 to 0), but the quoted sources only support the broad topic of following algorithms and do not provide these queue conventions. With source 1 containing no quote and source 2 only saying 'following and writing algorithms', these factual setup claims are not backed by the quoted official sources.; unsupported_claim (explanation): The explanation states 'After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.' The counting is correct for this sequence, but the queue behaviour and wrap-around rule it relies on are not backed by the quoted sources provided."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-04",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 34, enqueue 37, enqueue 5, dequeue, dequeue, dequeue, enqueue 23, dequeue, enqueue 28, enqueue 20. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["4, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:03Z",
+          "notes": "model answered \"4, 4\"; expected \"4, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:06Z",
+          "notes": "unsupported_claim (question): The item relies on specific operational rules for a circular queue (initial front pointer 0, rear pointer -1; enqueue increments rear then stores; dequeue removes at front then increments front; wrap from 4 to 0), but the quoted official sources do not provide these rules. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not support these detailed queue conventions.; unsupported_claim (explanation): The explanation's claim 'After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0' depends on circular-queue pointer conventions that are not supported by the quoted sources."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-05",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 36, dequeue, enqueue 56, enqueue 39, enqueue 52, dequeue, dequeue, enqueue 6, enqueue 42, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["4, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:08Z",
+          "notes": "model answered \"3, 0\"; expected \"4, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:11Z",
+          "notes": "unsupported_claim (question): The item relies on specific rules for a circular queue implementation (front starts at 0, rear at -1, enqueue/dequeue pointer movement, and wraparound from 4 to 0), but the quoted sources do not provide these details. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not back up these concrete queue conventions.; unsupported_claim (explanation): The explanation states 'After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.' The quoted sources do not support the queue-pointer conventions or wraparound behaviour used here, so these factual claims are unsupported by the provided official sources."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-06",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 4 positions, numbered 0 to 3. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 3 goes back to 0. It carries out these operations: enqueue 2, dequeue, enqueue 43, dequeue, enqueue 31, enqueue 20, enqueue 13, dequeue, dequeue, dequeue. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["1, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 5 enqueues and 5 dequeues, wrapping round after position 3, the front pointer is 1 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:13Z",
+          "notes": "model answered \"1, 2\"; expected \"1, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:20Z",
+          "notes": "unsupported_claim (question): The question relies on specific circular queue semantics (initial front = 0, rear = -1; enqueue increments rear then stores; dequeue increments front after removal; wrap from 3 to 0), but the provided official sources only support the broad area of 'following and writing algorithms' and do not quote any source text about queues or these pointer conventions.; unsupported_claim (explanation): The explanation states 'After 5 enqueues and 5 dequeues, wrapping round after position 3, the front pointer is 1 and the rear pointer is 0.' The queue-specific claim about wrapping and pointer behaviour is not backed by the quoted sources.; factual_error (explanation): The explanation's count is wrong. The listed operations are 5 enqueues and 5 dequeues? Actually they are 5 enqueues (enqueue 2, 43, 31, 20, 13) and 5 dequeues, but carrying them out from front = 0 and rear = -1 gives final pointers front = 1, rear = 0 only if dequeues from an empty queue are allowed without error. The explanation does not address the queue becoming empty after the second dequeue, so its summary is incomplete/misleading for the stated algorithm.; ambiguity (question): The item does not state what happens if a dequeue is attempted when the queue is empty. Following the given operations, after 'enqueue 2, dequeue, enqueue 43, dequeue' the queue is empty, so later dequeues may depend on the convention used for empty queues. Students could reasonably expect an underflow rule to be stated.; second_correct_option (answer): Under a common circular-queue convention where front and rear are reset when the queue becomes empty, the same sequence can end with different pointer values from 1,0. Because the item does not specify the empty-queue convention, more than one final pointer pair may be defensible.; confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-circular-queue-pointers-07",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-circular-queue-pointers",
+    "expected_seconds": 150,
+    "prompt": "A circular queue is stored in an array with 5 positions, numbered 0 to 4. The front pointer starts at 0 and the rear pointer at -1. An enqueue moves the rear pointer on one place and stores the item there; a dequeue removes the item at the front and moves the front pointer on one place. Moving on from position 4 goes back to 0. It carries out these operations: enqueue 39, enqueue 45, enqueue 17, enqueue 31, dequeue, dequeue, dequeue, dequeue, enqueue 32, enqueue 38. What are the front and rear pointers now? Give them as front, rear, separated by commas.",
+    "answer": { "accepted": ["4, 0"] },
+    "marks": 1,
+    "hint": "Keep both pointers written down and update one of them at each operation.",
+    "explanation": "After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0.",
+    "facts": [
+      {
+        "statement": "A queue is first in, first out; in a circular queue the front and rear pointers move on one place at each dequeue and enqueue, wrapping from the last position back to the first.",
+        "ask": "How do the front and rear pointers of a circular queue change?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-circular-queue-pointers v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-circular-queue-pointers (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:23Z",
+          "notes": "model answered \"4, 0\"; expected \"4, 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:07:26Z",
+          "notes": "unsupported_claim (question): The detailed queue behaviour in the prompt (array with 5 positions numbered 0 to 4, front starting at 0, rear at -1, enqueue/dequeue pointer movement, and wrap-around from 4 to 0) is not backed by the quoted sources. The OCR source provides no quote, and the DfE quote only says 'following and writing algorithms', which does not support these specific implementation rules.; unsupported_claim (explanation): The explanation's claim 'After 6 enqueues and 4 dequeues, wrapping round after position 4, the front pointer is 4 and the rear pointer is 0' relies on specific circular-queue rules and initial pointer conventions that are not supported by the quoted sources."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,513 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-01",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 6, B-C 1, B-D 2, C-D 7, C-E 9, D-E 9, D-F 8, E-F 5. What is the length of the shortest path from A to E?",
+    "answer": {
+      "accepted": ["12"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-B-C-E, of length 12.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-02",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 2, B-C 3, B-D 1, C-D 2, C-E 1, D-E 3, D-F 5, E-F 4. What is the length of the shortest path from A to E?",
+    "answer": {
+      "accepted": ["3"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-C-E, of length 3.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-03",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 1, A-C 3, B-C 6, B-D 6, C-D 1, C-E 2, D-E 2, D-F 7, E-F 1. What is the length of the shortest path from A to F?",
+    "answer": {
+      "accepted": ["6"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-C-E-F, of length 6.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-04",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 4, A-C 8, B-C 4, B-D 2, C-D 6, C-E 5, D-E 3, D-F 4, E-F 2. What is the length of the shortest path from A to E?",
+    "answer": {
+      "accepted": ["9"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-B-D-E, of length 9.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-05",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 7, A-C 7, B-C 6, B-D 1, C-D 2, C-E 2, D-E 8, D-F 8, E-F 8. What is the length of the shortest path from A to F?",
+    "answer": {
+      "accepted": ["16"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-B-D-F, of length 16.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-06",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 6, A-C 1, B-C 6, B-D 7, C-D 8, C-E 7, D-E 3, D-F 2, E-F 7. What is the length of the shortest path from A to D?",
+    "answer": {
+      "accepted": ["9"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-C-D, of length 9.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-shortest-distance-07",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-shortest-distance",
+    "expected_seconds": 180,
+    "prompt": "A graph has nodes A to F. Its edges can be used in either direction, with these weights: A-B 2, A-C 2, B-C 5, B-D 4, C-D 4, C-E 2, D-E 2, D-F 7, E-F 7. What is the length of the shortest path from A to F?",
+    "answer": {
+      "accepted": ["11"]
+    },
+    "marks": 1,
+    "hint": "Keep the shortest distance found so far to each node, starting from A, and update it whenever a shorter route turns up.",
+    "explanation": "The shortest path is A-C-E-F, of length 11.",
+    "facts": [
+      {
+        "statement": "Dijkstra's algorithm finds the shortest path from a start node by repeatedly visiting the unvisited node with the smallest known distance and updating its neighbours' distances.",
+        "ask": "How does Dijkstra's algorithm find shortest paths?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-shortest-distance",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-shortest-distance v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-shortest-distance (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,513 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-01",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 34 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 6, 11, 34, 38, 51, 58, 67, 84, 88. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["51, 11, 34"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 8, mid 4, item 51; low 0, high 3, mid 1, item 11; low 2, high 3, mid 2, item 34. It finds 34 at position 2.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-02",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 37 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 8, 9, 13, 21, 26, 27, 45, 56, 57, 62, 73, 77. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["27, 57, 45"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 11, mid 5, item 27; low 6, high 11, mid 8, item 57; low 6, high 7, mid 6, item 45. It stops without finding it.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-03",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 93 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 2, 4, 17, 21, 26, 28, 32, 41, 67, 85, 91, 92. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["28, 67, 91, 92"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 11, mid 5, item 28; low 6, high 11, mid 8, item 67; low 9, high 11, mid 10, item 91; low 11, high 11, mid 11, item 92. It stops without finding it.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-04",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 12 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 12, 21, 38, 46, 61, 78, 81, 83, 90, 96, 99. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["61, 21, 4, 12"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 11, mid 5, item 61; low 0, high 4, mid 2, item 21; low 0, high 1, mid 0, item 4; low 1, high 1, mid 1, item 12. It finds 12 at position 1.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-05",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 8 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 5, 7, 8, 14, 41, 48, 60, 82, 90, 96. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["41, 7, 8"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 9, mid 4, item 41; low 0, high 3, mid 1, item 7; low 2, high 3, mid 2, item 8. It finds 8 at position 2.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-06",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 83 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 23, 38, 47, 50, 63, 66, 76, 83. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["50, 66, 76, 83"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 8, mid 4, item 50; low 5, high 8, mid 6, item 66; low 7, high 8, mid 7, item 76; low 8, high 8, mid 8, item 83. It finds 83 at position 8.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-f-t-binary-search-steps-07",
+    "topic": "alevel-cs-ocr-2-3-1-f",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-2-3-1-f-lp-binary-search-steps",
+    "expected_seconds": 150,
+    "prompt": "A binary search looks for 72 in this list, which is in ascending order. Positions are numbered from 0. It starts with low = 0 and high = the last position, looks at the item at mid = (low + high) DIV 2, and then moves low to mid + 1 or high to mid - 1 until it finds the item or low is greater than high. List: 4, 36, 42, 65, 66, 88, 89, 91, 92, 93. Which items does it look at, in order? Give them separated by commas.",
+    "answer": {
+      "accepted": ["66, 91, 88"]
+    },
+    "marks": 1,
+    "hint": "Keep track of low, high and mid at every step.",
+    "explanation": "Step by step: low 0, high 9, mid 4, item 66; low 5, high 9, mid 7, item 91; low 5, high 6, mid 5, item 88. It stops without finding it.",
+    "facts": [
+      {
+        "statement": "A binary search on an ordered list looks at the middle item, then discards the half that cannot hold the target, until it finds the item or nothing is left.",
+        "ask": "How does a binary search work?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(f)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "specification",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"]
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-2-3-1-f-binary-search-steps",
+      "version": 1,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-f-binary-search-steps v1",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-f-binary-search-steps (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        }
+      ]
+    }
+  }
+]
