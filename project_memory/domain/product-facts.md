@@ -152,6 +152,13 @@ Tags: #product #rules #limits #defaults
 - Parent focus adds the points to the focus subject's share before normalising; a subject's base
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
+- Within a topic, lessons and the 5-a-day serve questions easiest first (difficulty, then content
+  id) and do not skip items already answered; mastery picks topics, not level. Lessons and the
+  5-a-day do not read the pupil's tier yet (stored per subject in `enrolments.tier`: foundation,
+  higher, none, not_sure; a parent can change it, a pupil only from Not sure). A replacement rule
+  (tier filter, level band from mastery, unseen first, no right answer repeated within 7 days) is
+  written as `rankTopicItems` in `packages/core/src/topic-ranking.ts` (F29) and awaits owner
+  approval before the API uses it.
 - Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
   50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
   365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only

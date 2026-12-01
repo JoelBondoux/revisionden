@@ -87,6 +87,12 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Within a topic, questions are served easiest first today, with no memory of items already
+    answered. A replacement (F29, `packages/core/src/topic-ranking.ts`) is written but not used
+    yet: tier filter first (a Foundation pupil never gets a Higher-only item), a level band from
+    topic mastery (below 40% levels 1–2, 40–70% levels 2–3, above 70% levels 3–5), unseen items
+    first, and an item answered right in the last 7 days only as a last resort. It waits for the
+    owner's approval.
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)

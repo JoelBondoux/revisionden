@@ -58,3 +58,4 @@ export * from './powers';
 export * from './league';
 export * from './league-schemas';
 export * from './past-papers';
+export * from './topic-ranking';
