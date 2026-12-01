@@ -978,49 +978,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** **(A ∧ C) ∨ (¬B ∧ C)** | A ∨ (¬B ∧ C) | (A ∧ C) ∨ C | (A ∧ C) ∨ ¬B
 - **Explanation:** (A ∧ C) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 0; A = 1: 0 1 1 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** **(A ∧ B) ∨ (¬B ∧ C)** | (A ∨ B) ∧ (¬B ∨ C) | B ∨ (¬B ∧ C) | A ∨ (¬B ∧ C)
 - **Explanation:** (A ∧ B) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 0; A = 1: 0 1 1 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** (A ∧ C) ∨ ¬B | (A ∧ C) ∨ ¬A | **(A ∧ C) ∨ (¬A ∧ ¬B)** | (¬A ∧ C) ∨ (¬A ∧ ¬B)
 - **Explanation:** (A ∧ C) ∨ (¬A ∧ ¬B) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 1; A = 1: 1 0 0 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** ¬A ∨ ¬B | A ∨ (¬B ∧ ¬C) | **¬A ∨ (¬B ∧ ¬C)** | ¬A ∨ (B ∧ ¬C)
 - **Explanation:** ¬A ∨ (¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 0 0 1 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** B ∧ (¬A ∨ ¬C) | B ∨ ¬C | B ∨ ¬A | **B ∨ (¬A ∧ ¬C)**
 - **Explanation:** B ∨ (¬A ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 0 0 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** (A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C) | ¬A ∧ ¬B ∧ ¬C | A ∧ B ∧ ¬C | **(A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C)**
 - **Explanation:** (A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 0; A = 1: 1 1 0 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** ¬A ∧ C | ¬B | ¬B ∧ (¬A ∨ C) | **¬B ∨ (¬A ∧ C)**
 - **Explanation:** ¬B ∨ (¬A ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 8, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 8, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-08`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -1029,49 +1029,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬B ∧ ¬D) | **(A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B ∧ ¬D)** | (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬D) | (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B)
 - **Explanation:** (A ∧ ¬B ∧ D) ∨ (¬A ∧ B ∧ D) ∨ (¬A ∧ ¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-01`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 2. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 1 1 1; AB = 01: 0 1 1 0; AB = 11: 0 0 0 0; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** **(¬A ∧ D) ∨ (A ∧ ¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C)** | (¬A ∧ D) ∨ (¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) | (¬A ∧ D) ∨ (A ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) | (¬A ∧ D) ∨ (A ∧ ¬B) ∨ (¬A ∧ ¬B ∧ C)
 - **Explanation:** (¬A ∧ D) ∨ (A ∧ ¬B ∧ ¬D) ∨ (¬A ∧ ¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-02`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 3. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 1 0 1; AB = 01: 1 1 1 1; AB = 11: 0 1 0 0; AB = 10: 1 1 0 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** (¬A ∧ B) ∨ (¬B ∧ ¬D) | (¬A ∧ B) ∨ (¬C ∧ D) | **(¬A ∧ B) ∨ (¬C ∧ D) ∨ (¬B ∧ ¬D)** | (¬A ∨ B) ∧ (¬C ∨ D) ∧ (¬B ∨ ¬D)
 - **Explanation:** (¬A ∧ B) ∨ (¬C ∧ D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-03`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 4. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 0; AB = 01: 1 0 0 1; AB = 11: 1 1 0 1; AB = 10: 1 1 0 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** **(A ∧ ¬C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D)** | (A ∧ C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D) | (A ∧ ¬C) ∨ (¬B ∧ ¬D) ∨ (¬C ∧ ¬D) | (A ∧ ¬C) ∨ (B ∧ D) ∨ (¬C ∧ ¬D)
 - **Explanation:** (A ∧ ¬C) ∨ (B ∧ ¬D) ∨ (¬C ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-04`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 5. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 0 1; AB = 01: 1 1 1 1; AB = 11: 1 1 0 0; AB = 10: 0 0 0 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (A ∧ C ∧ ¬D) | **(B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ ¬D)** | (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C ∧ ¬D) | (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ D)
 - **Explanation:** (B ∧ ¬C) ∨ (¬A ∧ B) ∨ (¬A ∧ C ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-05`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 6. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 1 0 0 1; AB = 01: 0 0 0 0; AB = 11: 1 0 0 1; AB = 10: 1 0 0 1. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** ¬D ∨ (¬B ∧ ¬D) | A ∨ (¬B ∧ ¬D) | **(A ∧ ¬D) ∨ (¬B ∧ ¬D)** | (A ∧ ¬D) ∨ ¬D
 - **Explanation:** (A ∧ ¬D) ∨ (¬B ∧ ¬D) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-06`. Checks: grounded-writing pass, maths-engine pass.
 
 ### 7. This Karnaugh map shows the output Q for inputs A, B, C and D. The rows are AB in the order 00, 01, 11, 10; the columns are CD in the order 00, 01, 11, 10. AB = 00: 0 0 1 1; AB = 01: 0 0 0 0; AB = 11: 1 1 1 1; AB = 10: 0 0 1 0. Which expression gives Q as its simplest sum of products?
 
 - **Answer:** (¬A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | (A ∧ ¬B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | (A ∧ B) ∨ (B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) | **(A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C)**
 - **Explanation:** (A ∧ B) ∨ (¬B ∧ C ∧ D) ∨ (¬A ∧ ¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.
 - **Hint:** Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.
-- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 4, `alevel-cs-ocr-1-4-3-b-t-karnaugh-map-four-letters-07`. Checks: grounded-writing pass, maths-engine pass.
 
 ## alevel-cs-ocr-1-4-3-c-de-morgan (alevel-cs-ocr-1-4-3-c, 7 questions)
 
@@ -1080,49 +1080,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** A ∨ ¬B | ¬A ∧ ¬B | A ∧ B | **¬A ∧ B**
 - **Explanation:** ¬(A ∨ ¬B) becomes ¬A ∧ B: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Using De Morgan's laws, which of these is equivalent to ¬(B ∨ C)?
 
 - **Answer:** B ∨ C | ¬B ∧ C | **¬B ∧ ¬C** | B ∧ ¬C
 - **Explanation:** ¬(B ∨ C) becomes ¬B ∧ ¬C: each part inside the bracket is negated and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 3. Using De Morgan's laws, which of these is equivalent to ¬(¬A ∨ ¬B)?
 
 - **Answer:** A ∧ ¬B | **A ∧ B** | ¬A ∧ B | A ∨ B
 - **Explanation:** ¬(¬A ∨ ¬B) becomes A ∧ B: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 4. Using De Morgan's laws, which of these is equivalent to ¬(A ∧ ¬C)?
 
 - **Answer:** ¬A ∨ ¬C | A ∨ C | ¬A ∧ C | **¬A ∨ C**
 - **Explanation:** ¬(A ∧ ¬C) becomes ¬A ∨ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 5. Using De Morgan's laws, which of these is equivalent to ¬(¬B ∨ C)?
 
 - **Answer:** **B ∧ ¬C** | B ∧ C | ¬B ∧ ¬C | B ∨ ¬C
 - **Explanation:** ¬(¬B ∨ C) becomes B ∧ ¬C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 6. Using De Morgan's laws, which of these is equivalent to ¬(¬B ∨ ¬C)?
 
 - **Answer:** **B ∧ C** | B ∨ C | ¬B ∧ ¬C | ¬B ∨ ¬C
 - **Explanation:** ¬(¬B ∨ ¬C) becomes B ∧ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. Using De Morgan's laws, which of these is equivalent to ¬(A ∨ ¬C)?
 
 - **Answer:** ¬A ∧ ¬C | **¬A ∧ C** | A ∧ C | ¬A ∨ C
 - **Explanation:** ¬(A ∨ ¬C) becomes ¬A ∧ C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
-- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 8, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-08`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ## alevel-cs-ocr-1-4-3-c-name-the-rule (alevel-cs-ocr-1-4-3-c, 7 questions)
 

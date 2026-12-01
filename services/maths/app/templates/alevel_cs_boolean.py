@@ -689,9 +689,9 @@ NOTATION = _fact(
     "OR).",
     "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?")
 KMAP_GROUPS = _fact(
-    "In a Karnaugh map, each group of 1s must be a rectangle of 1, 2, 4 or 8 cells, groups may "
-    "wrap around the edges of the map, and each group gives one term of the simplified "
-    "expression.",
+    "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of "
+    "two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of "
+    "the map, and each group gives one term of the simplified expression.",
     "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the "
     "edges, and what does each group give?")
 DE_MORGAN = _fact(
@@ -750,7 +750,7 @@ ESTABLISHED = {
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
 # 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
-VERSION = {"karnaugh-map-three-letters": 3, "karnaugh-map-four-letters": 3, "de-morgan": 3}
+VERSION = {"karnaugh-map-three-letters": 4, "karnaugh-map-four-letters": 4, "de-morgan": 3}
 METHOD["name-the-rule"] = f"{_AST}, and the shapes of the two expressions"
 METHOD["full-adder"] = "binary arithmetic"
 METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"

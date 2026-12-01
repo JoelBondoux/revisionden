@@ -183,6 +183,17 @@ def test_an_item_that_uses_the_symbols_lists_the_notation_as_a_fact():
             assert any("∧ means AND" in f["statement"] for f in item.get("facts", [])), item["id"]
 
 
+# Codex on #470: the group-size rule must hold for every map it is attached to. On a map with n
+# letters a group can be any power of two up to 2**n cells, so a four-letter map allows 16.
+def test_the_karnaugh_group_fact_allows_every_group_size_the_map_can_hold():
+    for template in [t for t in BOOLEAN if _slug(t).startswith("karnaugh")]:
+        letters = 4 if "four" in _slug(template) else 3
+        for item in generate(template, 2, NOW):
+            [fact] = [f["statement"] for f in item["facts"] if "Karnaugh" in f["statement"]]
+            sizes = {int(n) for n in re.findall(r"\b\d+\b", fact)}
+            assert {2 ** k for k in range(letters + 1)} <= sizes, (item["id"], fact)
+
+
 # Lead ruling 2026-12-01: the reviewer is shown each item's engine record word for word, so the
 # record must state exactly what the template's recheck establishes, and each statement is tied to
 # the check that backs it: break the item the way the statement rules out and the recheck fails.

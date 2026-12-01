@@ -1,3 +1,7 @@
 ### Added
 
 - S5: A-Level Computer Science strand 2, Boolean algebra (OCR H446 1.4.3 (a) to (e), draft): 63 template items from `services/maths/app/templates/alevel_cs_boolean.py` (truth tables, simplifying, Karnaugh maps with three and four letters, De Morgan's laws, naming the rule, defining a problem, full adders, D type flip-flops). Expressions are never marked as free text: a question asks for a bit column, a bit, a count or one of four options (`multiple_choice`, exactly one equivalent). `core.make_item` copies `options`; the preview shows them. The owner confirmed OCR H446, so the board is no longer marked provisional, and product facts record the A-Level target boards. Tests: `services/maths/tests/test_templates_cs_boolean.py`, `test_templates_cs.py`, `scripts/content/ocr-h446.test.mjs`. Each item cites its topic leaf by location only and quotes the DfE subject content line "Boolean algebra" (lead ruling 2026-12-01); all 63 pass the quote check. Each template now records exactly what its recheck established (for a choice question, that the marked option and no other matches), shown to the reviewer word for word; a test ties each statement to its check (template version 2).
+
+### Fixed
+
+- S5: the declared Karnaugh map fact now allows every group size a map can hold: any power of two, including 16 on a four-letter map (Codex on #470). Karnaugh templates at version 4; test `test_the_karnaugh_group_fact_allows_every_group_size_the_map_can_hold`.
