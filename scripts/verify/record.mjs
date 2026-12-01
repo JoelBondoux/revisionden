@@ -77,6 +77,22 @@ const cleanCheck = (check) =>
  * A copy of the content with this check replacing any earlier check of the same name. Model
  * output in the check is cleaned of control characters first.
  */
+/**
+ * The fixed start of a two-run adversarial review pass (lead ruling 2026-12-01). Code reads this,
+ * never the rest of the notes, to tell a two-run pass from an older single-run pass.
+ */
+export const TWO_RUN_PASS = '2 of 2 runs passed.';
+
+/** True only for an adversarial-review check that passed under the two-run rule. */
+export function isTwoRunReviewPass(check) {
+  return (
+    check?.name === 'adversarial-review' &&
+    check.result === 'pass' &&
+    typeof check.notes === 'string' &&
+    check.notes.startsWith(TWO_RUN_PASS)
+  );
+}
+
 export function withCheck(data, check) {
   assertWritable(data);
   const checks = data.verification.checks.filter((c) => c.name !== check.name);

@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import {
   reviewPrompt,
   runAdversarialReview,
+  runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
+import { isTwoRunReviewPass } from './record.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
 const fake = (output) => ({
@@ -60,6 +62,7 @@ test('the reviewer is asked about every kind of problem the protocol names', () 
     'outside_specification',
     'unsupported_claim',
     'wording',
+    'computation',
   ]);
   const { system } = reviewPrompt(item);
   for (const kind of PROBLEM_KINDS) assert.match(system, new RegExp(kind));
@@ -94,12 +97,41 @@ test('fails and lists every problem the reviewer finds', async () => {
   assert.deepEqual(r.problems, problems);
 });
 
-test('an unsure reviewer fails the item even with no problems listed', async () => {
-  const r = await runAdversarialReview(item, fake({ problems: [], confidence: 'low' }), {
-    now: AT,
-  });
-  assert.equal(r.result, 'fail');
-  assert.equal(r.check.notes, 'no problems found; confidence low');
+// Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from structured fields, never the
+// reviewer's free text. A review that lists no problems passes whatever confidence it states; the
+// confidence is recorded so a person can see it.
+test('a review with no problems passes at any stated confidence, and records the confidence', async () => {
+  for (const confidence of ['medium', 'low']) {
+    const r = await runAdversarialReview(item, fake({ problems: [], confidence }), { now: AT });
+    assert.equal(r.result, 'pass', confidence);
+    assert.equal(r.check.notes, `no problems found; confidence ${confidence}`);
+  }
+});
+
+test('the review schema makes every problem say what backs the claim, or that nothing does', () => {
+  const problem = REVIEW_SCHEMA.properties.problems.items;
+  assert.ok(problem.required.includes('backed_by'));
+  assert.ok(problem.required.includes('backed_ref'));
+  assert.ok(problem.required.includes('rule'));
+  assert.equal(problem.properties.rule.type, 'string');
+  assert.equal(problem.properties.backed_ref.type, 'integer');
+  assert.deepEqual(problem.properties.backed_by.enum, [
+    'nothing',
+    'declared_fact',
+    'definition',
+    'engine_record',
+    'quoted_source',
+  ]);
+});
+
+test('the reviewer is told an unsupported claim is one that nothing in the item backs', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /backed_by/);
+  // The reviewer lists every claim no quoted text states, with its backing, and the code decides:
+  // a reviewer that silently drops a claim it thinks is backed bypasses the pointer check (#532).
+  assert.match(system, /Report every claim that no quoted source states as unsupported_claim/);
+  assert.match(system, /the pipeline checks the backing/);
+  assert.doesNotMatch(system, /only when backed_by is "nothing"/);
 });
 
 test('the reviewer is told when order does not matter, and what that covers', () => {
@@ -259,7 +291,10 @@ test('the reviewer sees declared facts and is told they are checked at step 4b (
   assert.match(prompt, /Declared standard facts/);
   assert.match(prompt, /1\. Angles on a straight line add up to 180°\./);
   assert.match(prompt, /2\. Vertically opposite angles are equal\./);
-  assert.match(prompt, /not unsupported_claim/);
+  assert.match(
+    prompt,
+    /is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item/,
+  );
   assert.match(prompt, /false or misapplied/);
   assert.match(prompt, /neither cited nor declared/);
   assert.match(prompt, /facts_relied_on/);
@@ -426,12 +461,161 @@ test('a claim the engine checked is not unsupported, alongside declared facts', 
   const { prompt } = reviewPrompt(withBoth);
   assert.match(
     prompt,
-    /matches a declared fact or definition, or is what the engine established, is not unsupported_claim/,
+    /matches a declared fact or definition, or is what the engine established, is backed: if you list it, give that backing in backed_by and backed_ref/,
   );
   assert.match(prompt, /neither cited nor declared/);
   assert.match(prompt, /A citation by location only does not count as citing a claim\./);
   const factsOnly = reviewPrompt(withFacts).prompt;
   assert.doesNotMatch(factsOnly, /or is what the engine established/);
+});
+
+// Lead ruling 2026-12-01 (#532): backed_by is the model's claim, so it must point at something the
+// code can check on the item. If the pointer is missing or does not resolve, the claim is unbacked.
+const claim = (backed_by, backed_ref, kind = 'unsupported_claim') => ({
+  kind,
+  part: 'explanation',
+  description: 'Fixture claim.',
+  backed_by,
+  backed_ref,
+});
+const verdict = async (target, problem) =>
+  runAdversarialReview(target, fake({ problems: [problem], confidence: 'high' }), { now: AT });
+const definitionItem = noted(
+  'Question scope cited (spec A3). The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval.',
+);
+
+test('the reviewer is told to point at the declared fact or quoted source by its number', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /backed_ref/);
+  assert.match(system, /never a source cited by location only/);
+});
+
+test('a claim backed by something the item really has is not counted', async () => {
+  const cases = [
+    [withFacts, claim('declared_fact', 2), 'declared_fact 2'],
+    [definitionItem, claim('definition', 0), 'definition'],
+    [csChecked('pass'), claim('engine_record', 0), 'engine_record'],
+    [item, claim('quoted_source', 1), 'quoted_source 1'],
+  ];
+  for (const [target, problem, label] of cases) {
+    const r = await verdict(target, problem);
+    assert.equal(r.result, 'pass', label);
+    assert.match(
+      r.check.notes,
+      new RegExp(
+        `not counted: unsupported_claim \\(explanation\\) backed by ${label}: Fixture claim\\.`,
+      ),
+    );
+  }
+});
+
+test('a pointer that does not resolve leaves the claim unbacked, so it fails', async () => {
+  const withoutQuote = draftItem('fixture-no-quote', [quoted(), quoted({ quote: undefined })]);
+  const cases = [
+    [withFacts, claim('declared_fact', 3), 'no declared fact 3'],
+    [withFacts, claim('declared_fact', 0), 'no fact number'],
+    [item, claim('declared_fact', 1), 'no declared facts at all'],
+    [item, claim('definition', 0), 'no declared definition'],
+    [csChecked('fail'), claim('engine_record', 0), 'engine record failed'],
+    [item, claim('engine_record', 0), 'no engine record'],
+    [csChecked('pass'), claim('quoted_source', 1), 'citation 1 is location only'],
+    [item, claim('quoted_source', 5), 'no citation 5'],
+    [withoutQuote, claim('quoted_source', 2), 'citation 2 has no quote'],
+    [
+      item,
+      { kind: 'unsupported_claim', part: 'explanation', description: 'Old output.' },
+      'no backed_by',
+    ],
+  ];
+  for (const [target, problem, label] of cases) {
+    const r = await verdict(target, problem);
+    assert.equal(r.result, 'fail', label);
+    assert.doesNotMatch(r.check.notes, /not counted/, label);
+  }
+});
+
+test('a claim the reviewer says nothing backs fails', async () => {
+  const r = await verdict(withFacts, claim('nothing', 0));
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /^unsupported_claim \(explanation\): Fixture claim\./);
+});
+
+test('any other problem fails even when it points at a real backing', async () => {
+  // A declared fact that is false or misapplied is a factual_error, not a reason to pass.
+  const r = await verdict(withFacts, claim('declared_fact', 1, 'factual_error'));
+  assert.equal(r.result, 'fail');
+});
+
+test('a claimed backing that does not resolve is recorded with the failing claim, for audit', async () => {
+  const r = await verdict(withFacts, claim('declared_fact', 3));
+  assert.equal(r.result, 'fail');
+  assert.match(
+    r.check.notes,
+    /^unsupported_claim \(explanation\): Fixture claim\. \(claimed backing declared_fact 3 does not resolve\)/,
+  );
+});
+
+// Lead ruling 2026-12-01 (#532): a step that only computes with the item's own numbers or
+// expressions is not a sourced fact. The reviewer tags it "computation" and names any rule it uses;
+// the code, not the model, exempts it, and only when it names no rule, definition or convention.
+const computation = (rule, extra = {}) => ({
+  kind: 'computation',
+  part: 'explanation',
+  description: 'Fixture step.',
+  backed_by: 'nothing',
+  backed_ref: 0,
+  rule,
+  ...extra,
+});
+
+test('the reviewer is told to tag a step that only computes as computation and name any rule it uses', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /computation: a step that only computes with this item's own numbers/);
+  assert.match(system, /name in rule the rule, definition or convention it uses/);
+});
+
+test("a step that only computes with the item's numbers is not counted", async () => {
+  const r = await verdict(item, computation(''));
+  assert.equal(r.result, 'pass');
+  assert.equal(
+    r.check.notes,
+    'no problems found; not counted: computation (explanation): Fixture step.',
+  );
+});
+
+test('a computation step that names a rule, definition or convention still needs a backing', async () => {
+  for (const rule of [
+    'gradient = change in y ÷ change in x',
+    'sin = opposite ÷ hypotenuse',
+    'fg(x) means f(g(x))',
+    'East is 090°',
+  ]) {
+    const r = await verdict(item, computation(rule));
+    assert.equal(r.result, 'fail', rule);
+    assert.match(
+      r.check.notes,
+      new RegExp(
+        `^computation \\(explanation\\): Fixture step\\. \\(uses ${rule.replace(/[()]/g, '\\$&')}\\)`,
+      ),
+      rule,
+    );
+  }
+});
+
+test('a computation step whose rule resolves to a declared fact is not counted', async () => {
+  const r = await verdict(
+    withFacts,
+    computation('angles on a line', { backed_by: 'declared_fact', backed_ref: 1 }),
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /not counted: computation \(explanation\) backed by declared_fact 1/);
+});
+
+test('a computation step with no rule field counts, so the model cannot skip naming its rule', async () => {
+  const noRule = computation('');
+  delete noRule.rule;
+  const r = await verdict(item, noRule);
+  assert.equal(r.result, 'fail');
 });
 
 test('the reviewer sees a program shown in code, with its language (S5 strand 4)', () => {
@@ -446,4 +630,94 @@ test('the reviewer sees a program shown in code, with its language (S5 strand 4)
   const { prompt } = reviewPrompt(withCode);
   assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
   assert.match(prompt, /"code_language": "pseudocode"/);
+});
+
+// Lead ruling 2026-12-01 (variance study: the same code flipped 10 of 40 verdicts between two
+// runs): a review passes only if two separate runs both pass; if they disagree it fails as
+// "reviewer unstable — individual review", and both runs' notes and response ids are kept.
+const draws = (...outputs) => ({
+  provider: 'openai',
+  model: 'openai-fixture-model',
+  calls: 0,
+  async complete() {
+    const output = outputs[this.calls];
+    this.calls += 1;
+    return { output, modelVersion: 'openai-fixture-model-001', responseId: `resp-${this.calls}` };
+  },
+});
+const clean = { problems: [], confidence: 'high' };
+const flagged = { problems: [claim('nothing', 0)], confidence: 'high' };
+
+test('the review runs twice, as two separate calls, and passes only when both runs pass', async () => {
+  const provider = draws(clean, clean);
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.equal(provider.calls, 2);
+  assert.equal(r.result, 'pass');
+  assert.equal(r.check.result, 'pass');
+  assert.equal(r.check.name, 'adversarial-review');
+  assert.match(r.check.notes, /^2 of 2 runs passed\./);
+  assert.match(r.check.notes, /run 1 \(resp-1\): no problems found/);
+  assert.match(r.check.notes, /run 2 \(resp-2\): no problems found/);
+});
+
+test('two failing runs fail, keeping both runs notes', async () => {
+  const r = await runReviewTwice(item, draws(flagged, flagged), { now: AT });
+  assert.equal(r.check.result, 'fail');
+  assert.match(r.check.notes, /^2 of 2 runs failed\./);
+  assert.match(
+    r.check.notes,
+    /run 1 \(resp-1\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+  assert.match(
+    r.check.notes,
+    /run 2 \(resp-2\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+});
+
+test('runs that disagree fail as reviewer unstable, whichever run passed', async () => {
+  for (const [first, second] of [
+    [clean, flagged],
+    [flagged, clean],
+  ]) {
+    const r = await runReviewTwice(item, draws(first, second), { now: AT });
+    assert.equal(r.result, 'fail');
+    assert.equal(r.check.result, 'fail');
+    assert.match(r.check.notes, /^reviewer unstable — individual review: 1 of 2 runs passed\./);
+    assert.match(r.check.notes, /run 1 \(resp-1\): /);
+    assert.match(r.check.notes, /run 2 \(resp-2\): /);
+    assert.match(r.check.notes, /unsupported_claim \(explanation\): Fixture claim\./);
+    assert.match(r.check.notes, /no problems found/);
+  }
+});
+
+test('a run without a response id is still told apart by its number', async () => {
+  const provider = {
+    provider: 'openai',
+    model: 'm',
+    async complete() {
+      return { output: clean, modelVersion: 'm-1' };
+    },
+  };
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.match(r.check.notes, /run 1 \(no response id\): .*run 2 \(no response id\): /);
+});
+
+test('one run reports its response id', async () => {
+  const r = await runAdversarialReview(item, draws(clean), { now: AT });
+  assert.equal(r.responseId, 'resp-1');
+});
+
+test('only the two-run review records a pass that code reads as a two-run pass', async () => {
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, clean), { now: AT })).check),
+    true,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, flagged), { now: AT })).check),
+    false,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runAdversarialReview(item, draws(clean), { now: AT })).check),
+    false,
+  );
 });
