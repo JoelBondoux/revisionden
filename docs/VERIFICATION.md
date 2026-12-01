@@ -153,6 +153,16 @@ the working goes in the explanation. An integral the engine cannot do is an erro
 answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
 other checks in the run.
 
+**The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
+optional `euler`). Two equations are the same relation when one side minus the other, for one, is
+a non-zero constant multiple of the same for the other, exactly, and both are restricted as
+written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
+2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
+multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
+Anything unreadable fails closed. It is the comparison for any answer that is an equation "in any
+form", in the blind-answer check and elsewhere. Live marking reaches it through the working
+check: an expected answer `{"equation": "..."}` marks the final line only, with this rule.
+
 Two rules hold for every one of these methods:
 
 - **Exact decimals.** Every method reads its expressions through one reader

@@ -217,7 +217,8 @@
                   "circle",
                   "circle_tangent",
                   "intersection",
-                  "cartesian"
+                  "cartesian",
+                  "equation"
                 ]
               }
             }
