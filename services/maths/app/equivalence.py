@@ -267,6 +267,27 @@ def _sympy_core() -> dict:
     }
 
 
+# Letters as real variables, for items that work in the real numbers (A-Level calculus), so that
+# sqrt(x^2) is |x| and ln|x| differentiates to 1/x. Said once, here.
+REAL_LETTERS = {name: Symbol(name, real=True) for name in string.ascii_letters}
+
+
+def reader(euler: bool = False, real: bool = False):
+    """The reader for one way of reading an item: ``read(text, evaluate=True)``.
+
+    Content checking and live marking must read an item the same way, so both get their reader
+    here: ``euler`` makes the letter e Euler's number, ``real`` makes every letter a real number.
+    With neither it is ``parse`` as it has always been.
+    """
+    if not isinstance(euler, bool) or not isinstance(real, bool):
+        raise ValueError("euler and real must be true or false")
+    functions = REAL_LETTERS if real else None
+
+    def read(text: str, evaluate: bool = True) -> Expr:
+        return parse(text, evaluate=evaluate, exact=True, euler=euler, functions=functions)
+    return read
+
+
 def parse_equation(text: str, euler: bool = False) -> Expr:
     """Parse ``lhs = rhs`` into ``lhs - rhs``, or a plain expression into itself."""
     parts = text.split("=")

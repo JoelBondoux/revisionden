@@ -32,6 +32,9 @@ class ExpectedAnswer(BaseModel):
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
+    # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
+    euler: bool = False
+    real: bool = False
     # An answer that is itself an equation, right in any form (a line, a circle): app/equation.py.
     equation: str | None = None
 

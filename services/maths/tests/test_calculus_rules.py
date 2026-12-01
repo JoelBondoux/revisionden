@@ -68,10 +68,11 @@ def test_every_a_level_module_reads_expressions_through_the_one_exact_reader():
             continue
         source = path.read_text()
         calls = re.findall(r"(?<![\w.])parse\((.*)", source)
+        # calculus.read is equivalence.reader(euler=True, real=True): the reader live marking
+        # is given too, so no A-Level module calls the parser itself.
+        assert calls == [], f"{name} calls parse directly: {calls}"
         if name == "calculus.py":
-            assert len(calls) == 1 and "exact=True" in calls[0], calls
-        else:
-            assert calls == [], f"{name} calls parse directly: {calls}"
+            assert "_READ = reader(euler=True, real=True)" in source
         assert not re.search(r"parse_expr\(|sympify\(|Float\(", source), name
 
 
