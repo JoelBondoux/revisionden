@@ -96,6 +96,14 @@ whose stored hash differs from the current statement is stale and refused until 
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
 does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
+shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
+after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
+A `declared_fact` pointer at that number resolves (noted as "backed by declared_fact N (standard
+result <id>)"); an unverified, missing or unlisted result is not shown, so a claim leaning on it
+stays unbacked. The hashes are written only on a two-run review pass, and only for the results the reviewer saw
+(verified at review time), never on a fail or a `--single-run`. The prompt also says that substituting the item's own numbers into its own
+expression is computation with an empty rule, not a rule.
 
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:
