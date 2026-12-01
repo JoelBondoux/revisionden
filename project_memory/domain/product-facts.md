@@ -1071,6 +1071,9 @@ Tags: #product #rules #limits #defaults
 - Settled in J17x part 3 (W21b CI contrast list): every typing box without its own class (text, number, date, time and
   the other text-like types, untyped inputs, textareas) has a 2px `--color-control-edge` border (`design/base.css`,
   zero specificity). Starlight's dark secondary text is #e4e0ff.
+- Settled in J17x part 4 (W21b painted list): the map's unit arrows are drawn chevron icons; a `.btn` never
+  shrinks below its words or grows past its row (`flex-shrink: 0`, `max-width: 100%`), and the parent friends
+  rows wrap, so a squeezed "Remove" no longer spills onto the red Block button.
 - Settled in J17y (student report "touch areas don't match the buttons", Galaxy Fold 7 open, 750×832): a pressed
   button only sinks, at most 3px (`translateY`, or `translate` up to 3px each way for hard-shadow looks), with
   no squash or shrink (`apps/web/src/design/press.test.ts`). The report was filed at 05:01 on 26 Nov, 23

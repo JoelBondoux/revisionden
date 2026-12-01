@@ -233,3 +233,19 @@ describe('focus rings and icon-only buttons', () => {
     );
   });
 });
+
+// J17x part 4 (W21b painted sweep): in a row that could not wrap, a squeezed "Remove" button's
+// word spilled onto the red Block button beside it (2.2 to 2.8:1 in the wide-font looks).
+describe('buttons in a crowded row', () => {
+  it('never squeeze narrower than their words, and never grow wider than their row', () => {
+    const btn = rule('components/components.css', '.btn');
+    expect(btn).toContain('flex-shrink: 0;');
+    expect(btn).toContain('max-width: 100%;');
+  });
+
+  it('wrap onto the next line in the parent friends list instead of squeezing', () => {
+    expect(rule('features/league/league.css', '.league-check, .league-friend')).toContain(
+      'flex-wrap: wrap;',
+    );
+  });
+});
