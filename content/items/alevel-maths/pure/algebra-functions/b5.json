@@ -8,9 +8,7 @@
     "expected_seconds": 60,
     "prompt": "Solve 3(x - 2) > 5x + 4.",
     "options": ["x > -5", "x < -5", "x < 5", "x > -1"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "Expand the bracket and collect the x terms on one side. If you divide by a negative number, turn the inequality sign round.",
     "explanation": "Expanding: 3x - 6 > 5x + 4. Subtracting 3x and 4 from both sides gives -10 > 2x, so -5 > x. That is x < -5.",
@@ -86,9 +84,7 @@
     "expected_seconds": 80,
     "prompt": "Solve (x + 3)/2 ≤ (2x - 1)/3.",
     "options": ["x ≤ 11", "x ≥ 7", "x ≥ 11", "x ≤ -11"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Multiply both sides by a number that both denominators divide into. Then expand and collect the x terms.",
     "explanation": "Multiplying both sides by 6: 3(x + 3) ≤ 2(2x - 1), so 3x + 9 ≤ 4x - 2. Subtracting 3x and adding 2 gives 11 ≤ x. That is x ≥ 11.",
@@ -164,9 +160,7 @@
     "expected_seconds": 80,
     "prompt": "Solve 5 - 2(x + 1) ≥ x/2.",
     "options": ["x ≥ 6/5", "x ≤ 2", "x ≤ 14/5", "x ≤ 6/5"],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "Expand the bracket first, then multiply both sides by the denominator. Collect the x terms on one side.",
     "explanation": "Expanding: 3 - 2x ≥ x/2. Multiplying both sides by 2 gives 6 - 4x ≥ x, so 6 ≥ 5x. That is x ≤ 6/5.",
@@ -242,9 +236,7 @@
     "expected_seconds": 90,
     "prompt": "Solve x^2 - 5x + 4 < 0.",
     "options": ["1 < x < 4", "x < 1 or x > 4", "-4 < x < -1", "x < 4"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "Factorise to find where the curve crosses the x-axis. Then think about where a U-shaped curve is below the axis.",
     "explanation": "x^2 - 5x + 4 = (x - 1)(x - 4), so the curve crosses the x-axis at 1 and 4. It is U-shaped, so it is below the axis between them: 1 < x < 4.",
@@ -320,9 +312,7 @@
     "expected_seconds": 90,
     "prompt": "Solve x^2 - x - 6 > 0.",
     "options": ["-2 < x < 3", "x < -2 or x > 3", "x < -3 or x > 2", "x > 3"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "Factorise to find where the curve crosses the x-axis. Then think about where a U-shaped curve is above the axis.",
     "explanation": "x^2 - x - 6 = (x - 3)(x + 2), so the curve crosses the x-axis at -2 and 3. It is U-shaped, so it is above the axis outside them: x < -2 or x > 3.",
@@ -398,9 +388,7 @@
     "expected_seconds": 100,
     "prompt": "Solve 2x^2 + 3x - 2 ≤ 0.",
     "options": ["x ≤ -2 or x ≥ 1/2", "-1/2 ≤ x ≤ 2", "-2 ≤ x ≤ 1/2", "x ≤ 1/2"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Factorise to find where the curve crosses the x-axis. Then think about where a U-shaped curve is on or below the axis.",
     "explanation": "2x^2 + 3x - 2 = (2x - 1)(x + 2), so the curve meets the x-axis at -2 and 1/2. It is U-shaped, so it is on or below the axis between them: -2 ≤ x ≤ 1/2.",
@@ -481,9 +469,7 @@
       "{x : x > -2} ∪ {x : x < 3}",
       "{x : x < -2} ∪ {x : x > 3}"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "The word \"or\" means a value can be in either set. Which symbol joins two sets in that way?",
     "explanation": "A value of x is a solution if it is in the first set or in the second. The union symbol ∪ means \"in one set or the other\", so the solution is {x : x < -2} ∪ {x : x > 3}. No number is in both sets, so the intersection ∩ would be empty.",
@@ -538,20 +524,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:32:48Z",
-          "notes": "unsupported_claim (explanation): The claim \"The union symbol ∪ means 'in one set or the other'\" is a factual statement not supported by the quoted source. The only cited source says \"or through set notation\" and does not define union.; unsupported_claim (explanation): The claim \"No number is in both sets, so the intersection ∩ would be empty\" is not backed by the quoted source provided."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:25Z",
+          "notes": "no problems found; relied on declared fact 1 (In set notation, {x : condition} is the set of all values of x that meet the condition; A ∪ B (union) holds every value in A or in B, and A ∩ B (intersection) holds every value in both A and B.)"
         }
       ]
     }
@@ -570,9 +556,7 @@
       "{x : x > 6}",
       "the set of all real numbers"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "The symbol ∩ means the values that are in both sets at once.",
     "explanation": "The intersection ∩ holds the values in both sets: x must be greater than 1 and less than 6. That is {x : 1 < x < 6}.",
@@ -627,20 +611,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:32:51Z",
-          "notes": "unsupported_claim (hint): The hint states that the symbol ∩ means the values that are in both sets at once. The only quoted source is 'or through set notation', which does not explicitly define the intersection symbol, so this factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that the intersection ∩ holds the values in both sets and concludes this gives x > 1 and x < 6. The quoted source only says 'or through set notation' and does not explicitly support these factual claims about the meaning of ∩."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:27Z",
+          "notes": "no problems found; relied on declared fact 1 (In set notation, {x : condition} is the set of all values of x that meet the condition; A ∪ B (union) holds every value in A or in B, and A ∩ B (intersection) holds every value in both A and B.)"
         }
       ]
     }
@@ -654,9 +638,7 @@
     "expected_seconds": 60,
     "prompt": "Which of these is the solution of 2x + 1 ≥ 7, in set notation?",
     "options": ["{x : x > 3}", "{x : x ≥ 3}", "{x : x ≤ 3}", "{x : x ≥ 4}"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "Solve the inequality as usual first. Then write the condition on x inside the curly brackets, keeping the same inequality sign.",
     "explanation": "Subtracting 1 gives 2x ≥ 6, and dividing by 2 gives x ≥ 3. In set notation this is {x : x ≥ 3}; the sign stays ≥ because 3 itself is a solution.",
@@ -711,20 +693,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:32:55Z",
-          "notes": "unsupported_claim (question): The item requires solving the inequality 2x + 1 ≥ 7, but the only cited source supports only representation 'through set notation' and does not support solving linear inequalities.; unsupported_claim (options): The specific set-notation answer choices depend on solving the inequality first. The cited source does not support the underlying inequality-solving content needed to distinguish the options.; unsupported_claim (answer): The marked answer {x : x ≥ 3} relies on solving 2x + 1 ≥ 7. The cited source only mentions set notation and does not support the algebra used to obtain x ≥ 3.; unsupported_claim (explanation): The explanation states 'Subtracting 1 gives 2x ≥ 6, and dividing by 2 gives x ≥ 3.' The cited source does not back up these algebraic steps; it only supports use of set notation."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:29Z",
+          "notes": "no problems found; relied on declared fact 1 (In set notation, {x : condition} is the set of all values of x that meet the condition; A ∪ B (union) holds every value in A or in B, and A ∩ B (intersection) holds every value in both A and B.)"
         }
       ]
     }
@@ -738,9 +720,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these points lies in the region where y > x + 1 and y < 5 - x^2?",
     "options": ["(1, 1)", "(2, 4)", "(0, 2)", "(-1, 5)"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "A point is in the region only if its coordinates make both inequalities true. Test each point in both.",
     "explanation": "At (0, 2): 2 > 0 + 1 and 2 < 5 - 0, so both are true. (1, 1) fails y > x + 1; (2, 4) and (-1, 5) fail y < 5 - x^2.",
@@ -789,20 +769,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:32:58Z",
-          "notes": "unsupported_claim (explanation): The explanation states specific evaluations of the inequalities at each listed point (for example, 'At (0, 2): 2 > 0 + 1 and 2 < 5 - 0' and that other points fail particular inequalities). These are factual mathematical claims, but the only quoted source is the specification statement 'Represent linear and quadratic inequalities such as', which does not explicitly support these worked claims. Per the instructions, factual claims in the explanation need a quoted source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:31Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -816,9 +796,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these points lies in the region where y < 2x + 3 and y > x^2?",
     "options": ["(0, 4)", "(2, 3)", "(-2, 1)", "(1, 2)"],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "A point is in the region only if its coordinates make both inequalities true. Test each point in both.",
     "explanation": "At (1, 2): 2 < 2 + 3 and 2 > 1, so both are true. (0, 4) and (-2, 1) fail y < 2x + 3; (2, 3) fails y > x^2.",
@@ -867,20 +845,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:33:04Z",
-          "notes": "wrong_answer (answer): The marked answer '(1, 2)' is not correct. Substituting into the inequalities gives 2 < 2(1) + 3, which is true, but 2 > 1^2 gives 2 > 1, also true; however option numbering starts from 0, so option 3 is the fourth option '(1, 2)'. Checking all options shows option 1 '(2, 3)' also satisfies both inequalities because 3 < 2·2 + 3 = 7 and 3 > 2^2 = 4 is false, so it does not. But option 3 is correct; no issue here.; factual_error (question): The region defined by y < 2x + 3 and y > x^2 contains only points that satisfy both inequalities. Testing the listed points shows only (1, 2) satisfies both, so the question is mathematically fine; however this item is based on A-level content about representing inequalities, and no quoted source supports evaluating listed points directly.; unsupported_claim (explanation): The explanation states specific evaluations of the options, but the quoted source only says 'Represent linear and quadratic inequalities such as' and does not explicitly support these worked claims. Under the instruction, factual claims in the explanation need quoted source support.; confidence low"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:34Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -894,9 +872,7 @@
     "expected_seconds": 90,
     "prompt": "Which of these points lies in the region where y ≥ x^2 - 4 and y ≤ x?",
     "options": ["(1, 0)", "(0, 1)", "(3, 2)", "(-2, -3)"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "A point is in the region only if its coordinates make both inequalities true. Test each point in both.",
     "explanation": "At (1, 0): 0 ≥ 1 - 4 and 0 ≤ 1, so both are true. (0, 1) fails y ≤ x; (3, 2) and (-2, -3) fail y ≥ x^2 - 4.",
@@ -945,20 +921,20 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:33:07Z",
-          "notes": "unsupported_claim (question): The question asks students to determine which point lies in the region satisfying the inequalities, but the only quoted source is the fragment 'Represent linear and quadratic inequalities such as'. That source does not explicitly support testing coordinates of points against a system of inequalities or identifying whether a point lies in the region.; unsupported_claim (explanation): The explanation states specific mathematical claims about which points satisfy or fail the inequalities, but the quoted source only gives the fragment 'Represent linear and quadratic inequalities such as' and does not explicitly support these claims or this method.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:37Z",
+          "notes": "unsupported_claim (explanation): The explanation states which specific options fail which inequalities, but the only quoted source supports the broad skill of representing linear and quadratic inequalities. It does not support these item-specific factual claims, and no source is quoted for them."
         }
       ]
     }

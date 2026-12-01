@@ -7,14 +7,8 @@
     "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
     "expected_seconds": 120,
     "prompt": "Expand and simplify (x + 2)(x - 3)(x + 1).",
-    "answer": {
-      "expression": "x^3 - 7x - 6"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x + 2)(x - 3)(x + 1)",
-      "form": "expanded"
-    },
+    "answer": { "expression": "x^3 - 7x - 6" },
+    "verify": { "method": "expression", "expression": "(x + 2)(x - 3)(x + 1)", "form": "expanded" },
     "steps": [
       "(x + 2)(x - 3)(x + 1)",
       "(x^2 - x - 6)(x + 1)",
@@ -69,14 +63,6 @@
           "notes": "model answered \"x^3 - 7x - 6\"; expected \"x^3 - 7x - 6\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:30:41Z",
-          "notes": "wrong_answer (answer): The expansion of (x + 2)(x - 3)(x + 1) is x^3 - 7x - 6, not x^3 - 7x - 6. First (x + 2)(x - 3) = x^2 - x - 6, then (x^2 - x - 6)(x + 1) = x^3 + x^2 - x^2 - x - 6x - 6 = x^3 - 7x - 6. However, checking by a different pairing: (x - 3)(x + 1) = x^2 - 2x - 3, then multiplying by (x + 2) gives x^3 - 5x - 6, so the marked answer is incorrect.; factual_error (explanation): The explanation's multiplication is wrong. From (x^2 - x - 6)(x + 1), expanding gives x^3 + x^2 - x^2 - x - 6x - 6, which simplifies to x^3 - 7x - 6 by cancellation of the x^2 terms and combining -x and -6x. But direct expansion of the original expression gives (x - 3)(x + 1) = x^2 - 2x - 3 and then (x + 2)(x^2 - 2x - 3) = x^3 - 5x - 6, so the worked explanation is inconsistent with the original question.; factual_error (steps): The model solution steps lead to x^3 - 7x - 6, but this is not the correct expansion of (x + 2)(x - 3)(x + 1). Expanding the original brackets correctly gives x^3 - 5x - 6, so the shown steps are not valid for this question."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -91,6 +77,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:27Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific algebraic equalities such as '(x + 2)(x - 3) = x^2 - x - 6' and 'which simplifies to x^3 - 7x - 6'. The only quoted source is a specification statement about manipulating polynomials, not a source that explicitly backs these factual claims, so under the stated rules these claims are unsupported by the quoted sources.; confidence medium"
         }
       ]
     }
@@ -103,9 +97,7 @@
     "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
     "expected_seconds": 130,
     "prompt": "Expand and simplify (2x - 1)(x + 4)(x - 2).",
-    "answer": {
-      "expression": "2x^3 + 3x^2 - 18x + 8"
-    },
+    "answer": { "expression": "2x^3 + 3x^2 - 18x + 8" },
     "verify": {
       "method": "expression",
       "expression": "(2x - 1)(x + 4)(x - 2)",
@@ -165,14 +157,6 @@
           "notes": "model answered \"2x^3 + 3x^2 - 18x + 8\"; expected \"2x^3 + 3x^2 - 18x + 8\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:30:48Z",
-          "notes": "unsupported_claim (question): The item is only supported by the quoted A-level source about manipulating polynomials algebraically. That source supports the skill but does not support the specific numerical/algebraic claim in the question '(2x - 1)(x + 4)(x - 2)'. Under the stated rule, factual claims in the item need quoted source support.; unsupported_claim (answer): The stated answer '2x^3 + 3x^2 - 18x + 8' is mathematically correct, but as a factual claim it is not backed by the quoted source. The source supports the skill area, not this specific result.; unsupported_claim (explanation): The explanation contains specific algebraic claims such as '(2x - 1)(x + 4) = 2x^2 + 7x - 4' and the subsequent expansion. These are mathematically correct, but no quoted source is provided for these factual claims.; unsupported_claim (steps): The model solution steps state specific intermediate expressions, for example '(2x^2 + 7x - 4)(x - 2)' and '2x^3 - 4x^2 + 7x^2 - 14x - 4x + 8'. These are mathematically correct, but they are factual claims not backed by the quoted source.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -187,6 +171,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:29Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -199,14 +191,8 @@
     "learning_point": "alevel-maths-b6-lp-expanding-three-brackets",
     "expected_seconds": 130,
     "prompt": "Expand and simplify (x + 3)^2 (x - 1).",
-    "answer": {
-      "expression": "x^3 + 5x^2 + 3x - 9"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x + 3)^2 (x - 1)",
-      "form": "expanded"
-    },
+    "answer": { "expression": "x^3 + 5x^2 + 3x - 9" },
+    "verify": { "method": "expression", "expression": "(x + 3)^2 (x - 1)", "form": "expanded" },
     "steps": [
       "(x + 3)^2 (x - 1)",
       "(x^2 + 6x + 9)(x - 1)",
@@ -295,14 +281,8 @@
     "learning_point": "alevel-maths-b6-lp-factor-theorem",
     "expected_seconds": 110,
     "prompt": "f(x) = x^3 + ax^2 - 4x + 4. Given that (x - 2) is a factor of f(x), find the value of a.",
-    "answer": {
-      "solutions": ["-1"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "2^3 + a*2^2 - 4*2 + 4 = 0",
-      "variable": "a"
-    },
+    "answer": { "solutions": ["-1"] },
+    "verify": { "method": "solve", "equation": "2^3 + a*2^2 - 4*2 + 4 = 0", "variable": "a" },
     "steps": ["2^3 + a*2^2 - 4*2 + 4 = 0", "4a + 4 = 0", "4a = -4", "a = -1"],
     "marks": 2,
     "hint": "By the factor theorem, a factor (x - k) means f(k) = 0. Put that value of x into f(x) and set the result equal to zero.",
@@ -392,9 +372,7 @@
     "learning_point": "alevel-maths-b6-lp-factor-theorem",
     "expected_seconds": 110,
     "prompt": "f(x) = 2x^3 - x^2 + ax + 6. Given that (x + 1) is a factor of f(x), find the value of a.",
-    "answer": {
-      "solutions": ["3"]
-    },
+    "answer": { "solutions": ["3"] },
     "verify": {
       "method": "solve",
       "equation": "2*(-1)^3 - (-1)^2 + a*(-1) + 6 = 0",
@@ -489,14 +467,8 @@
     "learning_point": "alevel-maths-b6-lp-factor-theorem",
     "expected_seconds": 110,
     "prompt": "f(x) = x^3 + 3x^2 + ax - 10. Given that (x - 2) is a factor of f(x), find the value of a.",
-    "answer": {
-      "solutions": ["-5"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "2^3 + 3*2^2 + a*2 - 10 = 0",
-      "variable": "a"
-    },
+    "answer": { "solutions": ["-5"] },
+    "verify": { "method": "solve", "equation": "2^3 + 3*2^2 + a*2 - 10 = 0", "variable": "a" },
     "steps": ["2^3 + 3*2^2 + a*2 - 10 = 0", "2a + 10 = 0", "2a = -10", "a = -5"],
     "marks": 2,
     "hint": "By the factor theorem, a factor (x - k) means f(k) = 0. Put that value of x into f(x) and set the result equal to zero.",
@@ -552,14 +524,6 @@
           "notes": "model answered \"-7\"; expected \"-5\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:31:04Z",
-          "notes": "unsupported_claim (hint): The hint states 'By the factor theorem, a factor (x - k) means f(k) = 0.' This is a factual claim about the factor theorem, but the only quoted source given is a specification statement that says students should 'use of the factor theorem'; it does not itself state this theorem. Per the instructions, new factual claims need a quoted source.; unsupported_claim (explanation): The explanation states 'Since (x - 2) is a factor, f(2) = 0.' This is a factual claim using the factor theorem, but the quoted source only says 'use of the factor theorem' and does not explicitly give this result. Under the stated rules, this needs a quoted source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -574,6 +538,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:31Z",
+          "notes": "no problems found; relied on declared fact 1 (The factor theorem: (x - k) is a factor of the polynomial f(x) exactly when f(k) = 0.)"
         }
       ]
     }
@@ -586,9 +558,7 @@
     "learning_point": "alevel-maths-b6-lp-factorising-cubics",
     "expected_seconds": 150,
     "prompt": "(x - 1) is a factor of x^3 - 6x^2 + 11x - 6. Factorise x^3 - 6x^2 + 11x - 6 completely.",
-    "answer": {
-      "expression": "(x - 1)(x - 2)(x - 3)"
-    },
+    "answer": { "expression": "(x - 1)(x - 2)(x - 3)" },
     "verify": {
       "method": "expression",
       "expression": "x^3 - 6x^2 + 11x - 6",
@@ -677,9 +647,7 @@
     "learning_point": "alevel-maths-b6-lp-factorising-cubics",
     "expected_seconds": 150,
     "prompt": "(x + 2) is a factor of x^3 + 2x^2 - 9x - 18. Factorise x^3 + 2x^2 - 9x - 18 completely.",
-    "answer": {
-      "expression": "(x + 2)(x - 3)(x + 3)"
-    },
+    "answer": { "expression": "(x + 2)(x - 3)(x + 3)" },
     "verify": {
       "method": "expression",
       "expression": "x^3 + 2x^2 - 9x - 18",
@@ -768,9 +736,7 @@
     "learning_point": "alevel-maths-b6-lp-factorising-cubics",
     "expected_seconds": 160,
     "prompt": "(x - 2) is a factor of 2x^3 - 3x^2 - 3x + 2. Factorise 2x^3 - 3x^2 - 3x + 2 completely.",
-    "answer": {
-      "expression": "(x - 2)(2x - 1)(x + 1)"
-    },
+    "answer": { "expression": "(x - 2)(2x - 1)(x + 1)" },
     "verify": {
       "method": "expression",
       "expression": "2x^3 - 3x^2 - 3x + 2",
@@ -817,14 +783,6 @@
           "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:31:14Z",
-          "notes": "model answered \"(x - 2)(x + 1)(2x - 1)\"; expected \"(x - 2)(2x - 1)(x + 1)\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -847,6 +805,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer and every step checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:38Z",
+          "notes": "model answered \"(x - 2)(x + 1)(2x - 1)\"; expected \"(x - 2)(2x - 1)(x + 1)\"; maths engine: same expression"
         }
       ]
     }
@@ -859,13 +825,8 @@
     "learning_point": "alevel-maths-b6-lp-algebraic-division",
     "expected_seconds": 140,
     "prompt": "Divide x^3 + 2x^2 - 5x - 6 by (x - 2).",
-    "answer": {
-      "expression": "x^2 + 4x + 3"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x^3 + 2x^2 - 5x - 6)/(x - 2)"
-    },
+    "answer": { "expression": "x^2 + 4x + 3" },
+    "verify": { "method": "expression", "expression": "(x^3 + 2x^2 - 5x - 6)/(x - 2)" },
     "marks": 2,
     "hint": "Use long division, or write the cubic as (x - 2)(x^2 + bx + c) and compare terms. Start with the x^3 term.",
     "explanation": "x^3 + 2x^2 - 5x - 6 = (x - 2)(x^2 + 4x + 3). Check: x^3 + 4x^2 + 3x - 2x^2 - 8x - 6 = x^3 + 2x^2 - 5x - 6. So the quotient is x^2 + 4x + 3, with no remainder.",
@@ -948,13 +909,8 @@
     "learning_point": "alevel-maths-b6-lp-algebraic-division",
     "expected_seconds": 140,
     "prompt": "Divide 2x^3 + 5x^2 - 4x - 3 by (x + 3).",
-    "answer": {
-      "expression": "2x^2 - x - 1"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(2x^3 + 5x^2 - 4x - 3)/(x + 3)"
-    },
+    "answer": { "expression": "2x^2 - x - 1" },
+    "verify": { "method": "expression", "expression": "(2x^3 + 5x^2 - 4x - 3)/(x + 3)" },
     "marks": 2,
     "hint": "Use long division, or write the cubic as (x + 3)(2x^2 + bx + c) and compare terms. Start with the x^3 term.",
     "explanation": "2x^3 + 5x^2 - 4x - 3 = (x + 3)(2x^2 - x - 1). Check: 2x^3 - x^2 - x + 6x^2 - 3x - 3 = 2x^3 + 5x^2 - 4x - 3. So the quotient is 2x^2 - x - 1, with no remainder.",
@@ -1037,13 +993,8 @@
     "learning_point": "alevel-maths-b6-lp-algebraic-division",
     "expected_seconds": 140,
     "prompt": "Divide x^3 - 7x + 6 by (x - 1).",
-    "answer": {
-      "expression": "x^2 + x - 6"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x^3 - 7x + 6)/(x - 1)"
-    },
+    "answer": { "expression": "x^2 + x - 6" },
+    "verify": { "method": "expression", "expression": "(x^3 - 7x + 6)/(x - 1)" },
     "marks": 2,
     "hint": "There is no x^2 term, so treat it as 0x^2 when you divide. Start with the x^3 term.",
     "explanation": "x^3 - 7x + 6 = (x - 1)(x^2 + x - 6). Check: x^3 + x^2 - 6x - x^2 - x + 6 = x^3 - 7x + 6. So the quotient is x^2 + x - 6, with no remainder.",
@@ -1126,13 +1077,8 @@
     "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
     "expected_seconds": 100,
     "prompt": "Simplify (x^2 - 9)/(x^2 + x - 6).",
-    "answer": {
-      "expression": "(x - 3)/(x - 2)"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x^2 - 9)/(x^2 + x - 6)"
-    },
+    "answer": { "expression": "(x - 3)/(x - 2)" },
+    "verify": { "method": "expression", "expression": "(x^2 - 9)/(x^2 + x - 6)" },
     "marks": 2,
     "hint": "Factorise the top and the bottom. Then cancel a bracket that appears in both.",
     "explanation": "The top is (x - 3)(x + 3) and the bottom is (x + 3)(x - 2). Cancelling (x + 3) leaves (x - 3)/(x - 2).",
@@ -1215,13 +1161,8 @@
     "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
     "expected_seconds": 100,
     "prompt": "Simplify (2x^2 + 5x - 3)/(x^2 + 3x).",
-    "answer": {
-      "expression": "(2x - 1)/x"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(2x^2 + 5x - 3)/(x^2 + 3x)"
-    },
+    "answer": { "expression": "(2x - 1)/x" },
+    "verify": { "method": "expression", "expression": "(2x^2 + 5x - 3)/(x^2 + 3x)" },
     "marks": 2,
     "hint": "Factorise the top and the bottom. Then cancel a bracket that appears in both.",
     "explanation": "The top is (2x - 1)(x + 3) and the bottom is x(x + 3). Cancelling (x + 3) leaves (2x - 1)/x.",
@@ -1254,28 +1195,12 @@
           "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B6); no Pearson document was read. Answer backed by the maths engine (equivalent to the expression in the question).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:31:31Z",
-          "notes": "model answered \"\\frac{2x-1}{x}\"; expected \"(2x - 1)/x\""
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T03:32:15Z",
           "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:32:50Z",
-          "notes": "unsupported_claim (explanation): The explanation states specific factorisations: 'The top is (2x - 1)(x + 3) and the bottom is x(x + 3).' These are factual mathematical claims, but no quoted source is provided to support them. Per the instructions, any factual claim in the explanation needs a quoted source."
         },
         {
           "name": "schema",
@@ -1292,6 +1217,22 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:34Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific factorisations: 'The top is (2x - 1)(x + 3) and the bottom is x(x + 3).' These are factual mathematical claims not backed by a quoted source, and the explanation has not been independently sourced.; unsupported_claim (explanation): The explanation states 'Cancelling (x + 3) leaves (2x - 1)/x.' This is a factual mathematical step not backed by a quoted source."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:40Z",
+          "notes": "model answered \"(2x-1)/x\"; expected \"(2x - 1)/x\""
         }
       ]
     }
@@ -1304,13 +1245,8 @@
     "learning_point": "alevel-maths-b6-lp-simplifying-rational-expressions",
     "expected_seconds": 100,
     "prompt": "Simplify (x^2 - 4x)/(x^2 - 16).",
-    "answer": {
-      "expression": "x/(x + 4)"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "(x^2 - 4x)/(x^2 - 16)"
-    },
+    "answer": { "expression": "x/(x + 4)" },
+    "verify": { "method": "expression", "expression": "(x^2 - 4x)/(x^2 - 16)" },
     "marks": 2,
     "hint": "Factorise the top and the bottom. The bottom is a difference of two squares.",
     "explanation": "The top is x(x - 4) and the bottom is (x - 4)(x + 4). Cancelling (x - 4) leaves x/(x + 4).",

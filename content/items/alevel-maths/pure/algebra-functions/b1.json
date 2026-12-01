@@ -7,12 +7,8 @@
     "learning_point": "alevel-maths-b1-lp-fractional-indices",
     "expected_seconds": 40,
     "prompt": "Evaluate 27^(2/3).",
-    "answer": {
-      "value": "9"
-    },
-    "verify": {
-      "expression": "27^(2/3)"
-    },
+    "answer": { "value": "9" },
+    "verify": { "expression": "27^(2/3)" },
     "marks": 1,
     "hint": "The bottom of the index tells you which root to take, and the top tells you the power. Take the root first.",
     "explanation": "The index 2/3 means the cube root, squared. The cube root of 27 is 3, and 3^2 = 9.",
@@ -61,14 +57,6 @@
           "notes": "model answered \"9\"; expected \"9\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:30:16Z",
-          "notes": "unsupported_claim (hint): The hint states a general rule for fractional indices: 'The bottom of the index tells you which root to take, and the top tells you the power. Take the root first.' The only quoted source given is that students should 'Understand and use the laws of indices for all rational exponents'; it does not explicitly support this stated method, and the hint makes a new factual claim without a quoted source.; unsupported_claim (explanation): The explanation states 'The index 2/3 means the cube root, squared.' This is a factual interpretation of a rational exponent, but the only quoted source provided is the broad statement 'Understand and use the laws of indices for all rational exponents', which does not explicitly support this claim.; unsupported_claim (explanation): The explanation states 'The cube root of 27 is 3'. This factual claim is mathematically correct, but no quoted source is provided to support it, and the instructions require any factual claim in the explanation to have a quoted source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -83,6 +71,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:28Z",
+          "notes": "unsupported_claim (hint): The hint states a general rule for fractional indices: 'The bottom of the index tells you which root to take, and the top tells you the power. Take the root first.' This is a factual mathematical claim, but the only quoted source is a specification statement ('Understand and use the laws of indices for all rational exponents'), not a source that explicitly supports this rule or wording.; unsupported_claim (explanation): The explanation states the rule 'The index 2/3 means the cube root, squared.' This is a factual mathematical claim, but the quoted source only gives the specification point about using laws of indices and does not explicitly support this stated rule.; unsupported_claim (explanation): The explanation states 'The cube root of 27 is 3, and 3^2 = 9.' These factual mathematical claims are not backed by any quoted source. The instructions require any factual claim in the explanation to have a quoted source."
         }
       ]
     }
@@ -95,12 +91,8 @@
     "learning_point": "alevel-maths-b1-lp-fractional-indices",
     "expected_seconds": 40,
     "prompt": "Evaluate 16^(3/4).",
-    "answer": {
-      "value": "8"
-    },
-    "verify": {
-      "expression": "16^(3/4)"
-    },
+    "answer": { "value": "8" },
+    "verify": { "expression": "16^(3/4)" },
     "marks": 1,
     "hint": "Take the fourth root first, then raise the result to the power on top of the index.",
     "explanation": "The index 3/4 means the fourth root, cubed. The fourth root of 16 is 2, and 2^3 = 8.",
@@ -183,12 +175,8 @@
     "learning_point": "alevel-maths-b1-lp-fractional-indices",
     "expected_seconds": 40,
     "prompt": "Evaluate 32^(3/5).",
-    "answer": {
-      "value": "8"
-    },
-    "verify": {
-      "expression": "32^(3/5)"
-    },
+    "answer": { "value": "8" },
+    "verify": { "expression": "32^(3/5)" },
     "marks": 1,
     "hint": "Take the fifth root first, then raise the result to the power on top of the index.",
     "explanation": "The index 3/5 means the fifth root, cubed. The fifth root of 32 is 2, and 2^3 = 8.",
@@ -271,13 +259,8 @@
     "learning_point": "alevel-maths-b1-lp-negative-fractional-indices",
     "expected_seconds": 50,
     "prompt": "Evaluate 8^(-2/3). Give your answer as a fraction.",
-    "answer": {
-      "value": "1/4",
-      "form": "fraction"
-    },
-    "verify": {
-      "expression": "8^(-2/3)"
-    },
+    "answer": { "value": "1/4", "form": "fraction" },
+    "verify": { "expression": "8^(-2/3)" },
     "marks": 1,
     "hint": "A negative index means \"one over\" the positive power. Work out the positive power first.",
     "explanation": "First 8^(2/3): the cube root of 8 is 2, and 2^2 = 4. The negative index means one over this, so the answer is 1/4.",
@@ -360,13 +343,8 @@
     "learning_point": "alevel-maths-b1-lp-negative-fractional-indices",
     "expected_seconds": 50,
     "prompt": "Evaluate 25^(-3/2). Give your answer as a fraction.",
-    "answer": {
-      "value": "1/125",
-      "form": "fraction"
-    },
-    "verify": {
-      "expression": "25^(-3/2)"
-    },
+    "answer": { "value": "1/125", "form": "fraction" },
+    "verify": { "expression": "25^(-3/2)" },
     "marks": 1,
     "hint": "A negative index means \"one over\" the positive power. For the positive power, take the square root first.",
     "explanation": "First 25^(3/2): the square root of 25 is 5, and 5^3 = 125. The negative index means one over this, so the answer is 1/125.",
@@ -449,13 +427,8 @@
     "learning_point": "alevel-maths-b1-lp-negative-fractional-indices",
     "expected_seconds": 50,
     "prompt": "Evaluate (4/9)^(-1/2). Give your answer as a fraction.",
-    "answer": {
-      "value": "3/2",
-      "form": "fraction"
-    },
-    "verify": {
-      "expression": "(4/9)^(-1/2)"
-    },
+    "answer": { "value": "3/2", "form": "fraction" },
+    "verify": { "expression": "(4/9)^(-1/2)" },
     "marks": 1,
     "hint": "The negative index turns the fraction upside down. Then take the square root of the top and of the bottom.",
     "explanation": "The negative index flips 4/9 to 9/4. The power 1/2 is a square root: √9 = 3 and √4 = 2, so the answer is 3/2.",
@@ -504,14 +477,6 @@
           "notes": "model answered \"3/2\"; expected \"3/2\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:30:50Z",
-          "notes": "unsupported_claim (hint): The hint states that a negative index 'turns the fraction upside down' and then instructs taking square roots of numerator and denominator. These are mathematical claims/method facts, but no quoted source is provided to support them beyond the broad specification statement about using laws of indices for rational exponents.; unsupported_claim (explanation): The explanation claims that the negative index flips 4/9 to 9/4 and that the power 1/2 means a square root, with √9 = 3 and √4 = 2. These factual mathematical claims are not backed by a quoted source; the only source given is the broad specification statement about laws of indices."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -526,6 +491,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:30Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -538,14 +511,8 @@
     "learning_point": "alevel-maths-b1-lp-combining-indices",
     "expected_seconds": 45,
     "prompt": "√5 × 5^2 = 5^n. Find the value of n. Give your answer as a fraction.",
-    "answer": {
-      "value": "5/2",
-      "form": "fraction",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "log(sqrt(5) * 5^2) / log(5)"
-    },
+    "answer": { "value": "5/2", "form": "fraction", "subject": "n" },
+    "verify": { "expression": "log(sqrt(5) * 5^2) / log(5)" },
     "marks": 1,
     "hint": "Write the square root as a power of the same number. When you multiply powers of the same number, add the indices.",
     "explanation": "A square root is the power 1/2, so the left side is 5^(1/2) × 5^2. Adding the indices: 1/2 + 2 = 5/2.",
@@ -628,14 +595,8 @@
     "learning_point": "alevel-maths-b1-lp-combining-indices",
     "expected_seconds": 45,
     "prompt": "7^3 ÷ 7^(1/3) = 7^n. Find the value of n. Give your answer as a fraction.",
-    "answer": {
-      "value": "8/3",
-      "form": "fraction",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "log(7^3 / 7^(1/3)) / log(7)"
-    },
+    "answer": { "value": "8/3", "form": "fraction", "subject": "n" },
+    "verify": { "expression": "log(7^3 / 7^(1/3)) / log(7)" },
     "marks": 1,
     "hint": "When you divide powers of the same number, subtract the indices. Write the whole number as thirds first.",
     "explanation": "Dividing powers of the same number subtracts the indices: 3 - 1/3 = 9/3 - 1/3 = 8/3.",
@@ -718,14 +679,8 @@
     "learning_point": "alevel-maths-b1-lp-combining-indices",
     "expected_seconds": 45,
     "prompt": "(3^(3/4))^2 = 3^n. Find the value of n. Give your answer as a fraction.",
-    "answer": {
-      "value": "3/2",
-      "form": "fraction",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "log((3^(3/4))^2) / log(3)"
-    },
+    "answer": { "value": "3/2", "form": "fraction", "subject": "n" },
+    "verify": { "expression": "log((3^(3/4))^2) / log(3)" },
     "marks": 1,
     "hint": "For a power of a power, multiply the indices. Then cancel the fraction down.",
     "explanation": "A power of a power multiplies the indices: 3/4 × 2 = 6/4, which cancels to 3/2.",
