@@ -5,6 +5,7 @@ The engine reads every decimal as an exact fraction at its one way in (``equival
 no comparison is ever made in floating point. These tests push decimal pairs through every path
 that compares values, and check that nothing the parser returns holds a floating-point number.
 """
+import ast
 import pathlib
 import re
 
@@ -158,12 +159,16 @@ def test_only_one_place_in_the_engine_turns_text_into_an_expression():
 
 
 def test_no_comparison_is_made_outside_the_one_equality_rule():
-    """``simplify(a - b) == 0`` written out anywhere but ``is_zero`` would be a second rule."""
+    """``simplify(a - b) == 0`` written out anywhere but inside ``is_zero`` would be a second rule."""
     second = re.compile(r"simplify\([^\n]*\)\s*(==|!=)\s*0")
-    found = {}
+    source = (APP / "equivalence.py").read_text()
+    rule = next(node for node in ast.walk(ast.parse(source))
+                if isinstance(node, ast.FunctionDef) and node.name == "is_zero")
+    found = []
     for path in sorted(APP.rglob("*.py")):
-        hits = [line.strip() for line in path.read_text().splitlines() if second.search(line)]
-        if hits:
-            found[path.relative_to(APP).as_posix()] = hits
-    assert list(found) == ["equivalence.py"], found
-    assert len(found["equivalence.py"]) == 2, found  # both inside is_zero
+        for number, line in enumerate(path.read_text().splitlines(), start=1):
+            inside_the_rule = path.name == "equivalence.py" and rule.lineno <= number <= rule.end_lineno
+            if second.search(line) and not inside_the_rule:
+                found.append(f"{path.relative_to(APP).as_posix()}:{number}: {line.strip()}")
+    assert found == []
+    assert second.search(source), "is_zero itself should still be where the comparison is made"
