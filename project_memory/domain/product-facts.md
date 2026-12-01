@@ -869,6 +869,14 @@ Tags: #product #rules #limits #defaults
   Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
   `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
   wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
+  `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
+  (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
+  `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
+  Items name results in `relies_on`. A result counts as verified only with a passing check for its
+  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer change that
+  shows results as declared facts is S5's. No results file exists yet; they are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be

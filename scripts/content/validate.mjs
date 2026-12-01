@@ -1,4 +1,5 @@
 // Validates the content folder: schemas, unique ids, links between files, and maths answers.
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
@@ -20,6 +21,7 @@ const FOLDERS = {
   markSchemes: 'mark-schemes',
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
+  standardResults: 'standard-results',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -28,6 +30,7 @@ const SCHEMA_FOR = {
   markSchemes: 'markScheme',
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
+  standardResults: 'standardResults',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
@@ -56,6 +59,7 @@ export async function loadContent(root) {
     markSchemes: [],
     diagrams: [],
     learnLinks: [],
+    standardResults: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -84,6 +88,90 @@ export async function loadContent(root) {
     }
   }
   return content;
+}
+
+/** SHA-256 (hex) of a standard result's statement; items store it in verification.relies_on_hashes. */
+export function statementHash(result) {
+  return createHash('sha256').update(result.statement, 'utf8').digest('hex');
+}
+
+/** The shared standard results under root/standard-results, as a Map of id to result. */
+export async function loadStandardResults(root) {
+  const map = new Map();
+  for (const path of await jsonFiles(join(root, FOLDERS.standardResults))) {
+    const data = JSON.parse(await readFile(path, 'utf8'));
+    for (const r of data.results ?? []) map.set(r.id, { ...r, subject: data.subject });
+  }
+  return map;
+}
+
+// A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
+// sheet or specification (lead ruling 2026-12-01).
+const isOfficialQuote = (c) =>
+  Boolean(c.quote) &&
+  !isBoardOwnedCitation(c) &&
+  (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||
+    (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
+
+// The check that backs each route: a result is usable only once that check has passed.
+const ROUTE_CHECK = {
+  quote: 'quote-check',
+  engine: 'maths-engine',
+  'fact-check': 'fact-check',
+  definition: 'human-approval',
+};
+
+/** Shared standard results and the items that rely on them (S4 declaration pass). */
+function standardResultErrors(content) {
+  const errors = [];
+  const subjects = new Set(content.subjects.map(({ data }) => data.id));
+  const results = new Map();
+  for (const { file, data } of content.standardResults ?? []) {
+    if (!subjects.has(data.subject)) {
+      errors.push({ file, message: `unknown subject ${data.subject}` });
+    }
+    for (const r of data.results) {
+      const fail = (message) => errors.push({ file, id: r.id, message });
+      if (!r.id.startsWith(`${data.subject}-result-`)) {
+        fail(`a standard result id must start with ${data.subject}-result-`);
+      }
+      if (results.has(r.id)) fail(`standard result ${r.id} is declared more than once`);
+      results.set(r.id, r);
+      if (r.route === 'definition' && r.needs_human_approval !== true) {
+        fail('a definition needs needs_human_approval: true (individual approval)');
+      }
+      if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
+        fail('the quote route needs a quoted DfE or gov.uk citation');
+      }
+      const check = ROUTE_CHECK[r.route];
+      const ok = r.verification.checks.some((c) => c.name === check && c.result === 'pass');
+      if (r.verification.status === 'verified' && !ok) {
+        fail(`a verified ${r.route} result needs a passing ${check} check`);
+      }
+    }
+  }
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const relies = item.relies_on ?? [];
+    const hashes = item.verification?.relies_on_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!relies.includes(id)) fail(`stores a hash for ${id}, which it does not rely on`);
+    }
+    for (const id of relies) {
+      const r = results.get(id);
+      if (!r) {
+        fail(`relies on unknown standard result ${id}`);
+        continue;
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (r.verification.status !== 'verified') fail(`relies on ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for ${id}; re-run the review`);
+      else if (hashes[id] !== statementHash(r)) {
+        fail(`standard result ${id} has changed since it was checked; re-run the review`);
+      }
+    }
+  }
+  return errors;
 }
 
 function* walkTopics(nodes) {
@@ -713,7 +801,12 @@ export async function validateContent(content, { checkMaths, validators = create
     ...schemaErrors(content, validators),
   ];
   if (errors.length) return errors;
-  errors.push(...linkErrors(content), ...citationErrors(content), ...learnLinkErrors(content));
+  errors.push(
+    ...linkErrors(content),
+    ...citationErrors(content),
+    ...learnLinkErrors(content),
+    ...standardResultErrors(content),
+  );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);
 }
