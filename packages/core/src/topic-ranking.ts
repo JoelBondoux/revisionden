@@ -3,8 +3,8 @@
  * used by the API).
  *
  * 1. Tier. A Foundation pupil never gets a Higher-only item. This is a hard filter applied before
- *    anything else, so no group below can return one. Not sure counts as Higher (nothing hidden)
- *    until the owner decides otherwise (`NOT_SURE_SEES_HIGHER`); untiered subjects have no filter.
+ *    anything else, so no group below can return one. The rule is `allowedForTier` in `tier.ts`
+ *    (F30): Not sure counts as Foundation until a tier is chosen; untiered subjects have no filter.
  * 2. Level band from the topic's mastery: below 40% levels 1 to 2; 40% to 70% levels 2 to 3;
  *    above 70% levels 3 to 5. An item with no level counts as 3.
  * 3. Order, best first:
@@ -21,14 +21,11 @@
  * input is never saved, so the item stays "not yet answered".
  */
 import type { Rng } from './rng';
+import { allowedForTier, type StudentTier } from './tier';
 import { DAY_MS } from './spaced-repetition';
 
 export const RECENT_CORRECT_DAYS = 7;
 export const DEFAULT_LEVEL = 3;
-/** Owner decision pending: whether a pupil whose tier is Not sure sees Higher-only items. */
-export const NOT_SURE_SEES_HIGHER = true;
-
-export type StudentTier = 'foundation' | 'higher' | 'none' | 'not_sure';
 
 export interface RankableItem {
   itemId: string;
@@ -64,14 +61,6 @@ export function levelBand(mastery: number): LevelBand {
   if (mastery < 40) return { min: 1, max: 2 };
   if (mastery <= 70) return { min: 2, max: 3 };
   return { min: 3, max: 5 };
-}
-
-/** Whether a pupil on this tier may be served the item at all. */
-export function allowedForTier(higherOnly: boolean, studentTier: StudentTier): boolean {
-  if (!higherOnly) return true;
-  if (studentTier === 'foundation') return false;
-  if (studentTier === 'not_sure') return NOT_SURE_SEES_HIGHER;
-  return true;
 }
 
 function shuffled<T>(list: readonly T[], rng: Rng): T[] {

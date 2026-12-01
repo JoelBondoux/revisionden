@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createRng } from './rng';
 import { DAY_MS } from './spaced-repetition';
+import type { StudentTier } from './tier';
 import {
-  allowedForTier,
   levelBand,
   rankTopicItems,
   RECENT_CORRECT_DAYS,
   type LastAnswer,
   type RankableItem,
-  type StudentTier,
 } from './topic-ranking';
 
 const NOW = 1_800_000_000_000;
@@ -51,18 +50,8 @@ describe('level band from topic mastery', () => {
 });
 
 describe('tier filter', () => {
-  it('keeps Higher-only items from a Foundation pupil and allows everything else', () => {
-    expect(allowedForTier(true, 'foundation')).toBe(false);
-    expect(allowedForTier(false, 'foundation')).toBe(true);
-    expect(allowedForTier(true, 'higher')).toBe(true);
-    expect(allowedForTier(true, 'none')).toBe(true);
-  });
-
-  it('treats a pupil whose tier is Not sure like Higher, so no content is hidden', () => {
-    expect(allowedForTier(true, 'not_sure')).toBe(true);
-  });
-
-  it('never returns a Higher-only item to a Foundation pupil, whatever group it would fall in', () => {
+  // The tier rule itself (allowedForTier, Not sure as Foundation) is tested in tier.test.ts.
+  it('never returns a Higher-only item to a Foundation or Not sure pupil, whatever its group', () => {
     const items: RankableItem[] = [
       { itemId: 'h-unseen-in-band', level: 1, higherOnly: true },
       { itemId: 'h-seen-wrong', level: 1, higherOnly: true },
@@ -75,11 +64,11 @@ describe('tier filter', () => {
       'h-recent-correct': { answeredAt: ago(1), correct: true },
       'f-recent-correct': { answeredAt: ago(1), correct: true },
     };
-    for (const mastery of [0, 50, 90]) {
-      for (let seed = 1; seed <= 20; seed++) {
-        expect(rank(items, { tier: 'foundation', mastery, history, seed })).toEqual([
-          'f-recent-correct',
-        ]);
+    for (const tier of ['foundation', 'not_sure'] as const) {
+      for (const mastery of [0, 50, 90]) {
+        for (let seed = 1; seed <= 20; seed++) {
+          expect(rank(items, { tier, mastery, history, seed })).toEqual(['f-recent-correct']);
+        }
       }
     }
   });

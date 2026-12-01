@@ -16,9 +16,6 @@ import string
 
 from sympy import (
     Abs,
-    Expr,
-    Pow,
-    Symbol,
     acos,
     acosh,
     asin,
@@ -28,13 +25,22 @@ from sympy import (
     cos,
     cosh,
     exp,
+    expand,
+    Expr,
+    Function,
+    I,
     log,
+    N,
     pi,
+    Pow,
+    preorder_traversal,
+    Rational,
     simplify,
     sin,
     sinh,
     solve,
     sqrt,
+    Symbol,
     tan,
     tanh,
 )
@@ -75,6 +81,18 @@ FUNCTIONS = {
     "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
+# Reciprocal trigonometric functions (S7, for A-Level Maths). They are not functions of their own
+# here: the text is rewritten to the reciprocal before it is read, so sec(x) and 1/cos(x) are the
+# same thing to every check, evaluated or as written, and the division is there to be seen.
+RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
+MAX_REWRITTEN = 2000
+
+
+def is_name(word: str, extra=()) -> bool:
+    """True when a run of letters is a name the reader knows (a function, pi, or sec, cosec, cot),
+    or one of the ``extra`` names an opt-in mode adds for this reading (complex mode: ``arg``).
+    The one rule for this: anything that splits or checks runs of letters asks here."""
+    return word in FUNCTIONS or word in RECIPROCALS or word in extra
 
 
 def _names() -> dict:
@@ -83,7 +101,7 @@ def _names() -> dict:
     return names
 
 
-def _check_text(text: str) -> None:
+def _check_text(text: str, extra=()) -> None:
     if not text.strip():
         raise ValueError("Expression is empty")
     if len(text) > MAX_LENGTH:
@@ -93,8 +111,43 @@ def _check_text(text: str) -> None:
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
     for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in FUNCTIONS:
+        if len(word) > 1 and not is_name(word, extra):
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
+
+
+def _reciprocals(text: str) -> str:
+    """Rewrite ``sec(...)``, ``cosec(...)`` and ``cot(...)`` as the reciprocals they are."""
+    out, index = "", 0
+    while index < len(text):
+        word = re.match(r"[a-zA-Z]+", text[index:])
+        if not word:
+            out += text[index]
+            index += 1
+            continue
+        name, after = word.group(0), index + len(word.group(0))
+        if name not in RECIPROCALS:
+            out += name
+            index = after
+            continue
+        opening = after + len(text[after:]) - len(text[after:].lstrip())
+        if opening >= len(text) or text[opening] != "(":
+            raise ValueError(f"Write {name} with brackets: {name}(x)")
+        depth, closing = 0, opening
+        while closing < len(text):
+            depth += {"(": 1, ")": -1}.get(text[closing], 0)
+            if depth == 0:
+                break
+            closing += 1
+        if depth != 0:
+            raise ValueError(f"Unmatched bracket after {name} in {text!r}")
+        inside = _reciprocals(text[opening + 1:closing])
+        if not inside.strip():
+            raise ValueError(f"{name}() needs something inside its brackets")
+        out += RECIPROCALS[name].format(inside)
+        if len(out) > MAX_REWRITTEN:
+            raise ValueError("Expression is too long once sec, cosec and cot are written out")
+        index = closing + 1
+    return out
 
 
 def _bars(text: str) -> str:
@@ -144,7 +197,8 @@ def _check_powers(expr: Expr) -> None:
 
 
 def parse(
-    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False
+    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
+    names: dict | None = None,
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
 
@@ -156,13 +210,17 @@ def parse(
     fraction it writes (0.1 is 1/10, 2.675 is 2675/1000): nothing it returns holds a
     floating-point number, so no comparison or rounding is ever made in floating point.
     ``exact`` is kept so existing callers still work; it no longer changes anything.
+
+    ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
+    ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
-    text = normalise(text)
-    _check_text(text)
-    text = _bars(text)
-    names = {**_names(), **(functions or {})}
+    typed = normalise(text)
+    _check_text(typed, names or ())
+    # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
+    text = _reciprocals(_bars(typed))
+    names = {**_names(), **(functions or {}), **(names or {})}
     try:
         unevaluated = parse_expr(
             text,
@@ -172,7 +230,7 @@ def parse(
             evaluate=False,
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
-            raise ValueError(f"Could not read expression: {text!r}")
+            raise ValueError(f"Could not read expression: {typed!r}")
         _check_powers(unevaluated)
         if not evaluate:
             return unevaluated
@@ -186,7 +244,7 @@ def parse(
     except ValueError:
         raise
     except Exception as err:  # SymPy raises many error types for malformed input
-        raise ValueError(f"Could not read expression: {text!r}") from err
+        raise ValueError(f"Could not read expression: {typed!r}") from err
 
 
 def _sympy_core() -> dict:
@@ -215,17 +273,53 @@ def parse_equation(text: str) -> Expr:
     return parse(parts[0]) - parse(parts[1])
 
 
+def _evaluated(tree: Expr) -> Expr:
+    """An unevaluated tree, evaluated in the ordinary way."""
+    return tree.func(*[_evaluated(argument) for argument in tree.args]) if tree.args else tree
+
+
+def restricted_parts(tree: Expr):
+    """The parts of an unevaluated expression that limit where it is defined, each evaluated.
+
+    The one list of what "restricted as written" means, for every mode: every power with a
+    negative or fractional (or non-numeric) exponent, so every denominator and root, and every
+    function applied to something (ln, tan, arg, a modulus). Whether a part would cancel when the
+    whole expression is read makes no difference: ``x^3/x`` reads as ``x^2``, but as written it
+    is not defined at 0. Shared with the A-Level Maths checks (``app/calculus.py``).
+    """
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part.func(*[_evaluated(argument) for argument in part.args])
+
+
 def is_zero(difference: Expr) -> bool:
-    """True when an expression is zero. The engine's one rule for "the same value": every path
-    that compares two values (equivalence, working lines, final answers, content checks,
-    solution sets, formulas) asks this, so they cannot disagree."""
-    if simplify(difference) == 0:
-        return True
-    # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
-    # (ln(3)/2): SymPy shows these are equal only once both are written as logarithms.
+    """True when an expression is proved to be zero. The engine's one rule for "the same value":
+    every path that compares two values (equivalence, working lines, final answers, content
+    checks, solution sets, formulas, complex mode, matrices) asks this, so they cannot disagree.
+
+    Every step is exact. Nothing is ever zero because it is small: a value that cannot be proved
+    to be zero is not zero."""
+    forms = [difference]
+    if difference.has(I):
+        # Complex numbers (complex mode only: ordinary input has no imaginary unit). Written out
+        # in real and imaginary parts, or with every sine and cosine as an exponential.
+        forms += [expand(difference, complex=True), difference.rewrite(exp)]
     if not difference.free_symbols and difference.has(asinh, acosh, atanh):
-        return simplify(difference.rewrite(log)) == 0
-    return False
+        # A number written with an inverse hyperbolic function (artanh(1/2)) against its
+        # logarithm (ln(3)/2): SymPy shows these are equal only once both are logarithms.
+        forms.append(difference.rewrite(log))
+    return any(simplify(form) == 0 for form in forms)
+
+
+def clearly_different(a: Expr, b: Expr) -> bool:
+    """True when two numbers are proved to be different: worked out to 60 digits, they are more
+    than 10^-40 apart. This can prove a difference, never an equality (that is ``is_zero``)."""
+    difference = a - b
+    if difference.free_symbols:
+        return False
+    return bool(abs(N(difference, 60)) > Rational(1, 10**40))
 
 
 def same_value(a: Expr, b: Expr) -> bool:

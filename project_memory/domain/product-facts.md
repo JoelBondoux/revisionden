@@ -105,6 +105,8 @@ Tags: #product #rules #limits #defaults
   text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- A-Level target boards (owner, 2026-11-27): Maths and Further Maths = Pearson Edexcel, Computer
+  Science = OCR H446, Physics = AQA.
 - OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
   OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
   republish specification text outside OCR centres ("All rights reserved"; centres' internal use
@@ -153,12 +155,19 @@ Tags: #product #rules #limits #defaults
   share follows how weak its topics are. Weak spots (below 60% mastery) come first; never more
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Within a topic, lessons and the 5-a-day serve questions easiest first (difficulty, then content
-  id) and do not skip items already answered; mastery picks topics, not level. Lessons and the
-  5-a-day do not read the pupil's tier yet (stored per subject in `enrolments.tier`: foundation,
-  higher, none, not_sure; a parent can change it, a pupil only from Not sure). A replacement rule
+  id) and do not skip items already answered; mastery picks topics, not level. A replacement rule
   (tier filter, level band from mastery, unseen first, no right answer repeated within 7 days) is
-  written as `rankTopicItems` in `packages/core/src/topic-ranking.ts` (F29) and awaits owner
-  approval before the API uses it.
+  written as `rankTopicItems` in `packages/core/src/topic-ranking.ts` (F29), using the tier rule
+  from `tier.ts`, and awaits owner approval before the API uses it.
+- Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
+  one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
+  similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
+  out of their topic list. An item is Higher-only when its own `tier`, its learning point's
+  `tier` or its topic (or a topic above it) `higher_only` says so, stored as `items.higher_only`
+  at content sync. The pupil's tier is per subject (`enrolments.tier`: foundation, higher, none,
+  not_sure; a parent can change it, a pupil only from Not sure). Not sure counts as Foundation
+  until a tier is chosen (`NOT_SURE_SEES_HIGHER = false` in `packages/core/src/tier.ts`).
+  Flashcards the pupil already holds from Higher-only items are hidden, not deleted, while their tier excludes them.
 - Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
   50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
   365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only
@@ -205,11 +214,12 @@ Tags: #product #rules #limits #defaults
   two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
 - 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
 - Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
-  development (never staging or production), marked by one slim line at the very bottom of
+  development or staging (never production; staging since the owner's decision of 2026-12-01 that
+  the family tests there), marked by one slim line at the very bottom of
   lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
   `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
-  CONTENT" banner at the top); the dev Worker has it on
-  so the family can try the pilot on dev.revisionden.com; quarantined and
+  CONTENT" banner at the top); the dev and staging Workers have it on
+  so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
   Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
@@ -287,7 +297,7 @@ Tags: #product #rules #limits #defaults
   map, because three did not keep Home on one 390 × 844 screen with long real topic names; the
   "Friends league · Soon" pill is gone. Pip is a round "Home" button at the top left of every student screen and lesson; in
   a lesson or test he asks "Leave this lesson?" first. He acts about every 8 s, naps 21:00 to 07:00,
-  stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). He wears one item for the current subject
+  stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). Since J19 the header XP count sits on a solid `--color-surface` chip, because a look's page art (Garden Grow dark's glow) stays put while the lesson scrolls and read 3.52:1 behind it. He wears one item for the current subject
   and holds its prop in front of his ring (Pip v3, J15b-2: bigger head leaning out of the ring,
   shoulders only, no arm; Maths a calculator, English Literature a book; soft flag washes for
   French, German and Spanish), plus one of three gently-leaning looks that rotates by day (never
@@ -502,6 +512,48 @@ Tags: #product #rules #limits #defaults
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
   approval; A18-0002 after it was compared by formula, #111). The topic tree's 2 near matches (A22,
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446**, confirmed by the owner on
+  2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
+- GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
+  Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
+  Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
+  Higher because their only plain-type words are formula symbols). An item may narrow itself with
+  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
+  it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
+  scope fails until it has a row;
+  it can never widen its learning point. Everything else is for both tiers. Source of the split:
+  the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
+  on the content identified by the standard and the underlined type" and "Only the more highly
+  attaining students will be assessed on the content identified by bold type". The validator
+  checks every item's learning point is declared on its topic, and that an item on a topic that
+  declares learning points has one. How a pupil picks a tier in the app
+  is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
+  items, #539).
+- Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
+  quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
+  OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
+  prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
+  at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
+  or two units converted. The 1 / 2 line is
+  counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
+  formula or one unit conversion. A tag that follows the rule stands even when another rater
+  disagrees. A "recalled formula" is only one on the guide's closed list (compound
+  measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
+  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  the guide.
+- What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
+  lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
+  one-topic lesson serves the first N, and `selectNextItems` takes each topic's pool in that order,
+  so a pupil is served a topic's easiest items first); the starting test (per topic, the item
+  closest to difficulty 3, `pickStartingTest`); and mistakes (a similar question closest in
+  difficulty, and after a second miss a step down to a lower difficulty on the same topic). It does
+  not feed mastery or XP. The 2026-12-01 re-pitch (most items to 1 or 2) therefore changes what
+  pupils see first in a lesson, not their scores.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
@@ -511,6 +563,13 @@ Tags: #product #rules #limits #defaults
   the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
+  OCR reference pseudocode (2.2.1 (a) to (d)) and Little Man Computer (1.2.4 (c)) programs, from
+  `app/templates/alevel_cs_programs.py`. The program is in the item's `code` field;
+  every question states what it depends on (BRP branches when the accumulator is zero or more, a
+  parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
+  line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
+  until the app shows `code` as a code block (W29).
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
@@ -555,6 +614,21 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+  the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
+  equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
+  complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
+  modulus_argument, exponential). Used by content validation only: live marking of a typed
+  complex answer and the blind-answer comparison are not wired up yet, so complex items stay
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+- sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
+  and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
+  `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
+  reciprocal written out and are undefined where it is. `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -620,8 +694,14 @@ Tags: #product #rules #limits #defaults
   denary answers are `numeric` items, marked by value (1.1250 is 1.125), with a place-value sum
   the maths engine re-evaluates; hexadecimal answers also accept a `0x` prefix or a leading 0.
   Items whose hint or explanation states a rule the specification does not (two's complement
-  place values, normalisation, shift and mask rules) list `facts` and need individual human
-  approval (decision 0009); 70 of the 119.
+  place values, normalisation, shift and mask rules, hexadecimal digit values) list `facts` and
+  need individual human approval (decision 0009); 98 of the 119.
+- A-Level Computer Science items, strand 2 (S5, 2026-11-27): 63 draft template items for Boolean
+  algebra (1.4.3 (a) to (e)) from `app/templates/alevel_cs_boolean.py`. A Boolean expression is
+  never marked as free text: a question asks for a column of bits, one bit, a count, or one of four
+  options (`multiple_choice`) of which exactly one is equivalent. Truth tables list rows in
+  counting order, top row first; Karnaugh maps use the order 00, 01, 11, 10 for rows and columns,
+  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval. Each cites its leaf by location and quotes the DfE line "Boolean algebra".
 - A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
   tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
   procedure it depends on; list answers are written with commas. Citations: OCR by location only,
@@ -766,7 +846,8 @@ Tags: #product #rules #limits #defaults
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
   deletes them before dating the section; deploys fold them into the build's copy so the About
   page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
-  without one, unless it is labelled `no-changelog` or only touches tests or CI.
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
@@ -829,11 +910,33 @@ Tags: #product #rules #limits #defaults
   Engine fact proofs: `identity`, `transformation`, `implication`, `sign_change`, `parallel`,
   `trig_value`, `graph_measure` (`services/maths/app/facts.py`). The judge compares meaning, not
   wording; `pnpm evals fact-judge` must refuse every different-fact pair.
+- Shared standard results (S4, lead ruling 2026-12-01): a rule declared once in
+  `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
+  (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
+  `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
+  Items name results in `relies_on`. A result counts as verified only with a passing check for its
+  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer change that
+  shows results as declared facts is S5's. No results file exists yet; they are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
-  highly confident; any adversarial-review problem fails the item. Real models never run in
-  tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  highly confident; any adversarial-review problem it counts fails the item. The verdict comes
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
+  `backed_ref` point at something the item really has (a declared fact by number, a declared
+  definition, a passing engine record, or a quoted, not location-only, source by number) is not
+  counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
+  substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
+  definition or convention; standard rules are declared as facts on the item. A review
+  with no counted problems passes at any stated confidence (recorded in the notes). The review
+  runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
+  only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
+  review"; both runs' notes and response ids are kept; no call pins temperature or seed. A
+  two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
+  `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
+  `--single-run` is exploration only and is never recorded. Single-run passes from before stay
+  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
   LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
@@ -985,7 +1088,7 @@ Tags: #product #rules #limits #defaults
 - Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
   (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
   60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the
-  normal A4 questions; item type `area_model`; draft until verified, so dev only for now. The
+  normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,
@@ -1184,14 +1287,17 @@ Tags: #product #rules #limits #defaults
   style's own way (hatching, stripes, gloss, stars, dots, leaves, chase light) with a pulsing
   leading edge; off with reduced motion, paused while the tab is hidden
   (`apps/web/src/features/juice/styles/bars.css`).
-- Dev style tester (J12c, owner request 2026-11-26): on the dev environment only, Settings →
-  Effect style offers "Tester: try any style" (all seven styles, Light/Dark, Standard/Colour-blind)
-  marked "Dev only: doesn't unlock anything for real". Turned on by the API alone: `testerStyles`
-  in `GET /v1/student/rewards/effect-styles` only when `ENVIRONMENT=development` and
-  `STYLE_TESTER=true` (dev env in `apps/api/wrangler.toml`; never staging or production, config
-  tested). The tried style is saved on the device as `revisionden.effectStyleTester`, separate from
-  the real choice, ignored unless the server sends the list, and cleared by "Reset to my unlocked
-  style". It grants no reward and changes no unlock.
+- Dev style tester (J12c, owner request 2026-11-26): Settings → Effect style can offer "Tester:
+  try any style" (every style: Doodle Diary plus the nine the server sends, Light/Dark,
+  Standard/Colour-blind) marked "Dev only: doesn't unlock anything for real". Turned on by the API
+  alone: `testerStyles` in `GET /v1/student/rewards/effect-styles` only when
+  `ENVIRONMENT=development` and `STYLE_TESTER=true`. **Off on every deployed environment, dev
+  included** (J20, owner 2026-12-01: the family tests on dev now); it runs only locally, with
+  `STYLE_TESTER=true` in `apps/api/.dev.vars`. A config test checks `apps/api/wrangler.toml` never
+  sets it for dev, staging or production. The tried style is saved on the device as
+  `revisionden.effectStyleTester`, separate from the real choice, ignored unless the server sends
+  the list (so a device that tried a style on dev before J20 shows its earned style at once), and
+  cleared by "Reset to my unlocked style". It grants no reward and changes no unlock.
 
 ## Exam practice (planned)
 
