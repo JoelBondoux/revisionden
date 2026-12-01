@@ -65,7 +65,7 @@ jobs:
       - name: Drop the unsigned Microsoft apt source
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
       - name: Install Chromium for Playwright
-        run: pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
+        run: bash scripts/retry.sh 3 20 pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
       - name: Use the shared build
         uses: actions/download-artifact@v4
         with:
@@ -103,7 +103,7 @@ jobs:
       - name: Drop the unsigned Microsoft apt source
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
       - name: Install Chromium for Playwright
-        run: pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
+        run: bash scripts/retry.sh 3 20 pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
       - name: Use the shared build
         uses: actions/download-artifact@v4
         with:
