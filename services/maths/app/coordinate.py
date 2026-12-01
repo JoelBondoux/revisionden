@@ -3,7 +3,8 @@
 Each check takes a dict and returns ``None`` when the answer is right, or the reason it is not.
 Bad input, and anything the engine cannot decide, raises ``ValueError``: it never passes. No AI
 involved. The letters are always x and y. A point is ``[x, y]``; a number may be text ("1/2",
-"sqrt(7)").
+"sqrt(7)"). Everything is read by ``calculus.read``: decimals are exact fractions and the letter e
+is Euler's number.
 
 - ``line``: the line is given one way: ``equation``; or ``bisects`` (two points: their
   perpendicular bisector); or ``through`` (a point) with exactly one of ``gradient``,
@@ -45,7 +46,7 @@ from sympy import (
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
-from app.equivalence import parse
+from app.calculus import read
 
 X, Y = Symbol("x"), Symbol("y")
 Line = tuple[Expr, Expr, Expr]      # (a, b, c): ax + by + c = 0
@@ -60,7 +61,7 @@ def _number(value, name: str) -> Expr:
     """A real number from JSON (a number, or text such as "1/2" or "sqrt(7)")."""
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         raise ValueError(f"{name} must be a number")
-    number = parse(str(value), exact=True)
+    number = read(str(value))
     if number.free_symbols or number.is_real is not True or number.is_finite is not True:
         raise ValueError(f"{name} must be a real number")
     return number
@@ -82,7 +83,7 @@ def _sides(text: str, name: str) -> tuple[str, str]:
 def _polynomial(text: str, name: str) -> Poly:
     """An equation in x and y as the polynomial left - right, or an error when it is not one."""
     left, right = _sides(text, name)
-    difference = expand(parse(left, exact=True) - parse(right, exact=True))
+    difference = expand(read(left) - read(right))
     if not difference.free_symbols <= {X, Y}:
         raise ValueError(f"{name} must be an equation in x and y only")
     try:
@@ -169,16 +170,16 @@ def _line_number(check: dict, line: Line) -> Expr:
 def _in_layout(text: str, layout: str) -> bool:
     left, right = _sides(text, "answer")
     if layout == "explicit":
-        return left.strip() == "y" and Y not in parse(right, exact=True).free_symbols
+        return left.strip() == "y" and Y not in read(right).free_symbols
     # integer: everything on the left, equal to zero, with whole-number coefficients.
-    if parse(right, exact=True) != 0:
+    if read(right) != 0:
         return False
-    return all(c.is_integer for c in Poly(expand(parse(left, exact=True)), X, Y).coeffs())
+    return all(c.is_integer for c in Poly(expand(read(left)), X, Y).coeffs())
 
 
 def _line_answer(check: dict, line: Line) -> str | None:
     if "find" in check:
-        if _zero(_line_number(check, line) - parse(check["answer"], exact=True)):
+        if _zero(_line_number(check, line) - read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the line"
     layout = check.get("layout")
@@ -264,7 +265,7 @@ def circle_value(check: dict) -> Expr:
 
 def circle(check: dict) -> str | None:
     if "find" in check:
-        if _zero(circle_value(check) - parse(check["answer"], exact=True)):
+        if _zero(circle_value(check) - read(check["answer"])):
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the circle"
     a, b, r2 = _circle_of(check)
@@ -315,7 +316,7 @@ def intersection(check: dict) -> str | None:
             raise ValueError("could not tell whether a meeting point is real")
         if all(real) and not any(_zero(point[wanted] - v) for v in values):
             values.append(point[wanted])
-    given = [parse(text, exact=True) for text in check["solutions"]]
+    given = [read(text) for text in check["solutions"]]
     if len(given) == len(values) and all(any(_zero(g - v) for v in values) for g in given) and all(
             any(_zero(g - v) for g in given) for v in values):
         return None
@@ -407,9 +408,9 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     """(axis name, the values the parametrisation reaches on it), or None for the whole curve."""
     domain = _parameter_domain(check)
     if degree(curve, Y) == 1:
-        axis, reach = "x", parse(check["x"])
+        axis, reach = "x", read(check["x"])
     elif degree(curve, X) == 1:
-        axis, reach = "y", parse(check["y"])
+        axis, reach = "y", read(check["y"])
     else:
         # Not a graph. Each point comes from one parameter value only when the curve is traced
         # once, and then an unrestricted parameter reaches all of it (bar a few single points).
@@ -428,7 +429,7 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
 def cartesian(check: dict) -> str | None:
     t = _parameter(check)
     u = Symbol("u_")
-    px, py = parse(check["x"]), parse(check["y"])
+    px, py = read(check["x"]), read(check["y"])
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
     curve, traced = _curve(_rational(px, t, u), _rational(py, t, u), u)
@@ -442,7 +443,7 @@ def cartesian(check: dict) -> str | None:
 
     left, right = _sides(check["answer"], "answer")
     wrong = f"{check['answer']} is not the curve"
-    top = fraction(cancel(together(parse(left, exact=True) - parse(right, exact=True))))[0]
+    top = fraction(cancel(together(read(left) - read(right))))[0]
     if top == 0 or not top.free_symbols <= {X, Y} or not top.is_polynomial(X, Y):
         return wrong
     quotient, remainder = div(top, curve, X, Y)
