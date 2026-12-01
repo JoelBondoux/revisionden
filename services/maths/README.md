@@ -96,6 +96,10 @@ Sequences and series kinds (`app/sequences.py`): `binomial`, `choose`, `sequence
 fractions, adds a sum term by term and finds the terms of an arithmetic or geometric sequence. A
 sum to infinity or a binomial approximation outside its condition is an error.
 
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the

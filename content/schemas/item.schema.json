@@ -223,7 +223,8 @@
                   "sequence",
                   "series_sum",
                   "arithmetic",
-                  "geometric"
+                  "geometric",
+                  "equation"
                 ]
               }
             }

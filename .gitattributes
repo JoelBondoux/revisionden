@@ -1,3 +1,3 @@
-# Let local merges keep both sides of these append-mostly files (G13).
+# Let local merges keep both sides of the changelog (G13). Not WORKSTREAMS.md: a union merge
+# there keeps both versions of a changed row and silently duplicates it (G14).
 CHANGELOG.md merge=union
-docs/WORKSTREAMS.md merge=union

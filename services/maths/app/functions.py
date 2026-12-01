@@ -22,7 +22,7 @@ from sympy import (
 )
 from sympy.calculus.util import function_range
 
-from app.calculus import answer_of, read, same, value_at, variable_of, written_domain
+from app.calculus import answer_of, differentiate, read, same, value_at, variable_of, written_domain
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -83,7 +83,7 @@ def _turning_points(function: Expr, x: Symbol, stretch: Interval):
     A stationary point of inflection (x = 0 for x^3) is not one: the gradient is zero there but
     has the same sign on both sides, so the function is still one to one across it.
     """
-    gradient = diff(function, x)
+    gradient = differentiate(function, x)
     flat = solveset(gradient, x, domain=stretch)
     if flat != S.EmptySet and not flat.is_FiniteSet:
         raise ValueError("the function turns endlessly often: declare a domain it is one to one on")

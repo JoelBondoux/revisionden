@@ -164,6 +164,16 @@ other checks in the run.
 is an error. Conditions are enforced, not assumed: a sum to infinity needs a ratio strictly between
 -1 and 1, and a binomial approximation needs x strictly inside the range of validity.
 
+**The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
+optional `euler`). Two equations are the same relation when one side minus the other, for one, is
+a non-zero constant multiple of the same for the other, exactly, and both are restricted as
+written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
+2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
+multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
+Anything unreadable fails closed. It is the comparison for any answer that is an equation "in any
+form", in the blind-answer check and elsewhere. Live marking reaches it through the working
+check: an expected answer `{"equation": "..."}` marks the final line only, with this rule.
+
 Two rules hold for every one of these methods:
 
 - **Exact decimals.** Every method reads its expressions through one reader
@@ -183,6 +193,15 @@ Two rules hold for every one of these methods:
   is real and finite there (`real_here`): ln(-1) = ln(-1) does not put (-1, -1) on the curve
   ln x = ln y, because the two sides agree only through values that are not real. Each side of an
   equation is checked on its own.
+- **Letters are real numbers.** The reader says so once (`calculus.read`, `calculus.letter`), so the
+  derivative of ln|x| is 1/x and ln|x| + c is accepted as an integral of 1/x, as are
+  ln|2x + 1|/2 and -ln|cos x| for their functions. ln x + c is accepted too, on the x > 0 the
+  item states.
+- **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
+  expanded), every method holds the model answer to it, by the same rule live marking uses; a
+  form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
+  worked item's model answer through the live-marking check as one typed line, so an answer
+  cannot be verified here and then marked wrong for the learner who types it.
 
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
