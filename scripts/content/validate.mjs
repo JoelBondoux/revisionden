@@ -326,11 +326,14 @@ function workedFormErrors(item) {
 const wordCount = (text) => text.trim().split(/\s+/).length;
 
 // Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
-// document (by publisher or by web address) is cited by location only, never quoted.
-const PEARSON_HOST = /(^|\.)pearson\.com$/i;
-export function isPearsonCitation(c) {
-  if (/pearson|edexcel/i.test(c.publisher ?? '')) return true;
-  return URL.canParse(c.url) && PEARSON_HOST.test(new URL(c.url).hostname);
+// document (by publisher or by web address) is cited by location only, never quoted. Lead ruling
+// 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR grants no permission to republish its
+// specifications, so OCR documents are cited the same way.
+const BOARD_PUBLISHER = /pearson|edexcel|\bocr\b/i;
+const BOARD_HOST = /(^|\.)(pearson\.com|ocr\.org\.uk)$/i;
+export function isBoardOwnedCitation(c) {
+  if (BOARD_PUBLISHER.test(c.publisher ?? '')) return true;
+  return URL.canParse(c.url) && BOARD_HOST.test(new URL(c.url).hostname);
 }
 const isLocation = (c) => c.source_type === 'location';
 
@@ -414,8 +417,8 @@ function citationErrors(content) {
         if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
           fail('a location citation has no quote, retrieved_at or sha256');
         }
-        if (isPearsonCitation(c) && (!isLocation(c) || c.quote)) {
-          fail('Pearson sources are cited by location only, with no quote (decision 0013)');
+        if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
+          fail('Pearson and OCR sources are cited by location only, with no quote (decision 0013)');
         }
         if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
           fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
