@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -480,6 +480,17 @@ function verificationErrors(kind, file, data) {
   }
   if (!verification.reviewed_by) fail('verified content needs reviewed_by (a reviewer role)');
   const passed = (name) => verification.checks.some((c) => c.name === name && c.result === 'pass');
+  // Lead ruling 2026-12-01 (docs/VERIFICATION.md): the review must have passed under the two-run
+  // rule; a pass recorded from one run is checked again before the item is verified.
+  if (
+    kind === 'items' &&
+    passed('adversarial-review') &&
+    !verification.checks.some(isTwoRunReviewPass)
+  ) {
+    fail(
+      'verified items need a two-run adversarial review pass ("2 of 2 runs passed."); check a single-run pass again first',
+    );
+  }
   // Decision 0009: a fact that fails the fact-check keeps the item for individual review, so a
   // failed fact-check is allowed only with needs_human_approval and a passing human-approval.
   const factFailAllowed = data.needs_human_approval === true && passed('human-approval');
