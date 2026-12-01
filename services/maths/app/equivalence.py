@@ -14,7 +14,30 @@ the symbols and functions listed here can be reached.
 import re
 import string
 
-from sympy import Abs, Expr, Pow, Symbol, cos, exp, log, pi, simplify, sin, solve, sqrt, tan
+from sympy import (
+    Abs,
+    Expr,
+    Pow,
+    Symbol,
+    acos,
+    acosh,
+    asin,
+    asinh,
+    atan,
+    atanh,
+    cos,
+    cosh,
+    exp,
+    log,
+    pi,
+    simplify,
+    sin,
+    sinh,
+    solve,
+    sqrt,
+    tan,
+    tanh,
+)
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication,
@@ -40,6 +63,16 @@ FUNCTIONS = {
     "exp": exp,
     "pi": pi,
     "abs": Abs,
+    # Hyperbolic and inverse functions, under the names A-Level uses (S7).
+    "sinh": sinh,
+    "cosh": cosh,
+    "tanh": tanh,
+    "arsinh": asinh,
+    "arcosh": acosh,
+    "artanh": atanh,
+    "arcsin": asin,
+    "arccos": acos,
+    "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
 
@@ -85,6 +118,18 @@ def _bars(text: str) -> str:
         then = "*" if re.match(r"\s*[0-9a-zA-Z(]", after) else ""
         out += f"{before}abs({inside}){then}{after}"
     return out
+
+
+MODULUS = re.compile(r"\||\babs\s*\(")
+
+
+def writes_modulus(text: str) -> bool:
+    """True when the text is written with a modulus, ``|...|`` or ``abs(...)``.
+
+    Decided from the text, before anything is parsed or subtracted: a modulus that cancels
+    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers.
+    """
+    return bool(MODULUS.search(normalise(text)))
 
 
 def _check_powers(expr: Expr) -> None:
@@ -166,14 +211,21 @@ def parse_equation(text: str) -> Expr:
 
 def are_equivalent(a: str, b: str) -> bool:
     """True when two expressions are mathematically identical."""
-    return simplify(parse(a) - parse(b)) == 0
+    difference = parse(a) - parse(b)
+    if simplify(difference) == 0:
+        return True
+    # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
+    # (ln(3)/2): SymPy shows these are equal only once both are written as logarithms.
+    if not difference.free_symbols and difference.has(asinh, acosh, atanh):
+        return simplify(difference.rewrite(log)) == 0
+    return False
 
 
 def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
     """True when the answers are exactly the solutions of the equation (or expression = 0)."""
     x = Symbol(variable)
     equation = parse_equation(expression)
-    if equation.has(Abs):
+    if writes_modulus(expression):
         # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
         real = Symbol(variable, real=True)
         expected = {simplify(s) for s in solve(equation.subs(x, real), real)}

@@ -385,13 +385,13 @@ test('a Pearson citation that quotes Pearson text fails', async () => {
     retrieved_at: '2026-11-24',
   });
   const errors = await check([{ ...numericItem, citations: [quotedPearson, quotedCitation()] }]);
-  assert.match(messages(errors), /Pearson sources are cited by location only, with no quote/);
+  assert.match(messages(errors), /sources are cited by location only, with no quote/);
 });
 
 test('a Pearson citation that is not of type location fails, even without a quote', async () => {
   const spec = pearsonLocation({ source_type: 'specification' });
   const errors = await check([{ ...numericItem, citations: [spec, quotedCitation()] }]);
-  assert.match(messages(errors), /Pearson sources are cited by location only/);
+  assert.match(messages(errors), /sources are cited by location only/);
 });
 
 test('a citation on a Pearson web address counts as Pearson whatever the publisher says', async () => {
@@ -400,7 +400,16 @@ test('a citation on a Pearson web address counts as Pearson whatever the publish
     url: 'https://qualifications.pearson.com/x.pdf',
   });
   const errors = await check([{ ...numericItem, citations: [hidden] }]);
-  assert.match(messages(errors), /Pearson sources are cited by location only/);
+  assert.match(messages(errors), /sources are cited by location only/);
+});
+
+test('an OCR citation that quotes OCR text fails (lead ruling 2026-12-01)', async () => {
+  const quotedOcr = quotedCitation({
+    publisher: 'Cambridge OCR',
+    url: 'https://www.ocr.org.uk/Images/spec.pdf',
+  });
+  const errors = await check([{ ...numericItem, citations: [quotedOcr] }]);
+  assert.match(messages(errors), /Pearson and OCR sources are cited by location only/);
 });
 
 test('a location citation may not carry a quote', async () => {

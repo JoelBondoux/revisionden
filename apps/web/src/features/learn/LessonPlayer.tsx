@@ -18,6 +18,7 @@ import { Card } from '../../components/Card';
 import { CloseIcon } from '../../components/icons';
 import { MathText } from '../../components/MathText';
 import { ReadAloudButton, itemSpeechText } from '../read-aloud';
+import { useServedOptionOrder } from './shuffle';
 import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
 import {
   ArenaProgress,
@@ -45,6 +46,7 @@ import {
   type OptionMark,
 } from './parts';
 import { SetComplete } from './SetComplete';
+import { typedRow, UnreadableLineNote } from './unreadable';
 
 /** What read aloud says for the feedback box: the verdict, the answer and the explanation. */
 function feedbackSpeech(result: LearnAttemptResponse): string {
@@ -223,6 +225,8 @@ export function LessonPlayer({
   const [reaction, setReaction] = useState<AnswerReactionEvent | null>(null);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState(false);
+  /** A line of typed working the engine could not read (F27): retype it, nothing recorded. */
+  const [unreadableLine, setUnreadableLine] = useState<number | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [totals, setTotals] = useState({ correct: 0, marked: 0, xp: 0 });
   const [combo, setCombo] = useState(0);
@@ -253,6 +257,9 @@ export function LessonPlayer({
   // F16: a bug report names the question on screen (its content id, never its text).
   const onScreen = done ? undefined : queue[index]?.item;
   useOnScreenContent(onScreen ? (onScreen.contentId ?? onScreen.id) : undefined);
+  // F22: one option order per serve (a retry of the same item gets a fresh one), shared by the
+  // answers and read aloud so the spoken option numbers match the screen (Codex on #448).
+  const optionOrder = useServedOptionOrder(queue[index]?.item, index);
 
   if (items.length === 0) {
     return (
@@ -279,6 +286,7 @@ export function LessonPlayer({
   async function submit(value: Answer) {
     setChecking(true);
     setError(false);
+    setUnreadableLine(null);
     try {
       const marked = await api.submitAttempt({
         itemId: item.id,
@@ -291,6 +299,10 @@ export function LessonPlayer({
       });
       if ('unmarked' in marked) {
         setSkipped(true);
+        return;
+      }
+      if ('unreadable' in marked) {
+        setUnreadableLine(typedRow(typeof draft === 'string' ? draft : '', marked.line));
         return;
       }
       // Learning from mistakes (F5, owner guardrails): one retry per point and 2 per lesson, a
@@ -369,6 +381,7 @@ export function LessonPlayer({
     setHelped(false);
     setResult(null);
     setSkipped(false);
+    setUnreadableLine(null);
     setMiss(null);
     setComeback(false);
     shownAt.current = Date.now();
@@ -425,10 +438,11 @@ export function LessonPlayer({
       {comeBackNote(entry) && <p className="lesson__comeback">{comeBackNote(entry)}</p>}
       {/* The question and its answers: a calm stage each effect style keeps plain (J10a2). */}
       <div className="lesson__stage">
-        <ReadAloudButton text={itemSpeechText(item)} label="Read the question aloud" />
-        <Shake key={item.id} active={result?.correct === false}>
+        <ReadAloudButton text={itemSpeechText(item, optionOrder)} label="Read the question aloud" />
+        <Shake key={`${item.id}-${index}`} active={result?.correct === false}>
           <ItemInput
-            key={item.id}
+            key={`${item.id}-${index}`}
+            optionOrder={optionOrder}
             item={item}
             draft={draft}
             disabled={result !== null || skipped || checking}
@@ -462,6 +476,7 @@ export function LessonPlayer({
             Couldn&apos;t check that answer. Please try again.
           </p>
         )}
+        {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
         {skipped && (
           <p role="status" className="feedback">
             We can&apos;t mark typed working right now, so this one&apos;s skipped. No XP lost.
