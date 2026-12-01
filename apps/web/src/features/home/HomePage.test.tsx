@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { server } from '../../mocks/server';
 import { renderRoute } from '../../test/render';
@@ -102,14 +102,22 @@ describe('Home', () => {
     );
   });
 
+  // Staging (FRIENDS_ENABLED off): the league answers 404, so Home shows no place pill at all,
+  // checked once that answer has arrived (J's new-pupil walk-through, 2026-12-01).
   it('shows no friends league pill where friends are not available yet (UX-1)', async () => {
+    let answered = false;
     server.use(
-      http.get('*/v1/student/league', () =>
-        HttpResponse.json({ error: { code: 'friends_not_available' } }, { status: 404 }),
-      ),
+      http.get('*/v1/student/league', () => {
+        answered = true;
+        return HttpResponse.json({ error: { code: 'friends_not_available' } }, { status: 404 });
+      }),
     );
     renderRoute('/home');
     await screen.findByRole('list', { name: 'Fix these' });
+    await waitFor(() => expect(answered).toBe(true));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.queryByRole('link', { name: /^You're .* this week$/ })).not.toBeInTheDocument();
+    expect(screen.queryByText(/League: not started/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Friends league/)).not.toBeInTheDocument();
     expect(screen.queryByText('Soon')).not.toBeInTheDocument();
   });
