@@ -1,0 +1,223 @@
+"""Trigonometry checks for content: the engine solves the triangle or the sector itself.
+
+Each check takes a dict and returns ``None`` when the answer is right, or the reason it is not.
+Bad input, and anything the engine cannot decide, raises ``ValueError``: it never passes. No AI
+involved. Everything is read by ``calculus.read`` (decimals are exact fractions).
+
+- ``triangle``: sides ``a``, ``b``, ``c`` and the angles opposite them ``A``, ``B``, ``C``. Give
+  exactly three, at least one a side, and the ``unit`` of the angles (``degrees`` or ``radians``).
+  ``find`` is one of the other three, or ``area``. The engine chooses the cosine rule, the sine
+  rule or (1/2)ab sin C itself. Lengths that make no triangle, or angles that reach 180 degrees,
+  are errors. Two sides and an angle that is not between them can fit two triangles: that is an
+  error unless ``case`` says whether the unknown angle opposite the other given side is ``acute``
+  or ``obtuse``.
+- ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
+  of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
+  must be more than zero and at most a full turn.
+"""
+
+from sympy import Expr, acos, asin, cos, pi, simplify, sin, sqrt
+
+from app.calculus import read, real_here, written_here
+from app.equivalence import same_value
+
+SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
+UNITS = ("degrees", "radians")
+
+
+def _is(relation) -> bool:
+    """A SymPy comparison that is known to hold."""
+    return relation == True  # noqa: E712  (a SymPy relation, not a Python bool)
+
+
+def _number(check: dict, name: str) -> Expr:
+    text = check[name]
+    if not isinstance(text, str):
+        raise ValueError(f"{name} must be a number written as text")
+    number = read(text)
+    if number.free_symbols:
+        raise ValueError(f"{name} must be a real number")
+    try:
+        written_here(text, {}, name)
+        return real_here(number, what=name)
+    except ValueError as err:
+        raise ValueError(f"{name} must be a real number") from err
+
+
+def _positive(check: dict, name: str) -> Expr:
+    number = _number(check, name)
+    if not _is(number > 0):
+        raise ValueError(f"{name} must be more than zero")
+    return number
+
+
+def _unit(check: dict) -> str:
+    if check.get("unit") not in UNITS:
+        raise ValueError("unit must be degrees or radians")
+    return check["unit"]
+
+
+def _radians(value: Expr, unit: str) -> Expr:
+    return value * pi / 180 if unit == "degrees" else value
+
+
+def _in_unit(value: Expr, unit: str) -> Expr:
+    return simplify(value * 180 / pi) if unit == "degrees" else simplify(value)
+
+
+def _compare(check: dict, value: Expr, what: str) -> str | None:
+    if same_value(value, read(check["answer"])):
+        return None
+    return f"{check['answer']} is not {what}"
+
+
+# --- triangles --------------------------------------------------------------------------------
+
+def _other(names: tuple[str, ...], *known: str) -> list[str]:
+    return [name for name in names if name not in known]
+
+
+def _angle_from_sides(opposite: Expr, first: Expr, second: Expr) -> Expr:
+    return acos((first**2 + second**2 - opposite**2) / (2 * first * second))
+
+
+def _solve_triangle(check: dict) -> tuple[dict, dict]:
+    """Every side and every angle (in radians) of the triangle the check gives."""
+    given_sides = [name for name in SIDES if name in check]
+    given_angles = [name for name in ANGLES if name in check]
+    if len(given_sides) + len(given_angles) != 3 or not given_sides:
+        raise ValueError("a triangle needs exactly three of its sides and angles, "
+                         "at least one of them a side")
+    case = check.get("case")
+    if case not in (None, "acute", "obtuse"):
+        raise ValueError("case must be acute or obtuse")
+    sides = {name: _positive(check, name) for name in given_sides}
+    angles = {}
+    if given_angles:
+        unit = _unit(check)
+        for name in given_angles:
+            angles[name] = _radians(_positive(check, name), unit)
+            if not _is(angles[name] < pi):
+                raise ValueError(f"angle {name} must be less than 180 degrees")
+    ambiguous = False
+    if len(sides) == 3:
+        a, b, c = (sides[name] for name in SIDES)
+        if not (_is(a + b > c) and _is(a + c > b) and _is(b + c > a)):
+            raise ValueError("these three lengths do not make a triangle")
+    elif len(sides) == 2:
+        [angle_name] = given_angles
+        [missing] = _other(SIDES, *given_sides)
+        first, second = (sides[name] for name in given_sides)
+        if angle_name.lower() == missing:      # the angle between the two sides: cosine rule
+            sides[missing] = sqrt(first**2 + second**2 - 2 * first * second * cos(
+                angles[angle_name]))
+        else:                                   # an angle opposite one of them: sine rule
+            opposite = sides[angle_name.lower()]
+            [other_side] = _other(tuple(given_sides), angle_name.lower())
+            sine = sides[other_side] * sin(angles[angle_name]) / opposite
+            if _is(sine > 1):
+                raise ValueError("no triangle has these two sides and this angle")
+            if not _is(sine <= 1):
+                raise ValueError("could not tell whether these make a triangle")
+            acute = asin(sine)
+            fits = [candidate for candidate in ([acute] if _is(sine >= 1) else [acute, pi - acute])
+                    if _is(angles[angle_name] + candidate < pi)]
+            if not fits:
+                raise ValueError("no triangle has these two sides and this angle")
+            if len(fits) == 2:
+                ambiguous = True
+                if case is None:
+                    raise ValueError("two triangles fit these two sides and this angle: say "
+                                     "which with case (acute or obtuse)")
+                chosen = fits[0] if case == "acute" else fits[1]
+            else:
+                chosen = fits[0]
+            angles[other_side.upper()] = chosen
+            last = pi - angles[angle_name] - chosen
+            sides[missing] = opposite * sin(last) / sin(angles[angle_name])
+    else:
+        [side_name] = given_sides
+        [missing_angle] = _other(ANGLES, *given_angles)
+        last = pi - sum(angles.values())
+        if not _is(last > 0):
+            raise ValueError("the two angles reach 180 degrees, so there is no triangle")
+        angles[missing_angle] = last
+        ratio = sides[side_name] / sin(angles[side_name.upper()])
+        for name in _other(SIDES, side_name):
+            sides[name] = ratio * sin(angles[name.upper()])
+    if case is not None and not ambiguous:
+        raise ValueError("case is only for two sides and an angle that fit two triangles")
+    for name in ANGLES:
+        if name not in angles:
+            others = _other(SIDES, name.lower())
+            angles[name] = _angle_from_sides(sides[name.lower()], sides[others[0]], sides[others[1]])
+    return sides, angles
+
+
+def triangle_value(check: dict) -> Expr:
+    find = check.get("find")
+    if find not in (*SIDES, *ANGLES, "area"):
+        raise ValueError("find must be a side (a, b, c), an angle (A, B, C) or area")
+    if find in check:
+        raise ValueError(f"{find} is given, so it cannot be what the question asks for")
+    unit = _unit(check) if find in ANGLES else None
+    sides, angles = _solve_triangle(check)
+    if find == "area":
+        return simplify(sides["a"] * sides["b"] * sin(angles["C"]) / 2)
+    if find in SIDES:
+        return simplify(sides[find])
+    return _in_unit(angles[find], unit)
+
+
+def triangle(check: dict) -> str | None:
+    return _compare(check, triangle_value(check), f"{check['find']} for this triangle")
+
+
+# --- sectors ----------------------------------------------------------------------------------
+
+SECTOR_GIVEN = ("radius", "angle", "arc_length", "area")
+
+
+def sector_value(check: dict) -> Expr:
+    given = [name for name in SECTOR_GIVEN if name in check]
+    if len(given) != 2:
+        raise ValueError("a sector needs exactly two of radius, angle, arc_length and area")
+    unit = _unit(check)
+    find = check.get("find")
+    if find not in (*SECTOR_GIVEN, "perimeter", "segment_area"):
+        raise ValueError("find must be radius, angle, arc_length, area, perimeter or segment_area")
+    if find in given:
+        raise ValueError(f"{find} is given, so it cannot be what the question asks for")
+    known = {name: _positive(check, name) for name in given}
+    if "angle" in known:
+        known["angle"] = _radians(known["angle"], unit)
+    if "radius" in known and "angle" in known:
+        radius, angle = known["radius"], known["angle"]
+    elif "radius" in known:
+        radius = known["radius"]
+        angle = known["arc_length"] / radius if "arc_length" in known else 2 * known["area"] / radius**2
+    elif "angle" in known:
+        angle = known["angle"]
+        radius = known["arc_length"] / angle if "arc_length" in known else sqrt(2 * known["area"] / angle)
+    else:
+        radius = 2 * known["area"] / known["arc_length"]
+        angle = known["arc_length"] / radius
+    if not _is(angle <= 2 * pi):
+        raise ValueError("the angle of a sector must be at most a full turn")
+    answers = {
+        "radius": radius,
+        "angle": _in_unit(angle, unit),
+        "arc_length": radius * angle,
+        "area": radius**2 * angle / 2,
+        "perimeter": 2 * radius + radius * angle,
+        "segment_area": radius**2 * (angle - sin(angle)) / 2,
+    }
+    return simplify(answers[find])
+
+
+def sector(check: dict) -> str | None:
+    return _compare(check, sector_value(check), f"the {check['find'].replace('_', ' ')}")
+
+
+KINDS = {"triangle": triangle, "sector": sector}
+VALUES = {"triangle": triangle_value, "sector": sector_value}
