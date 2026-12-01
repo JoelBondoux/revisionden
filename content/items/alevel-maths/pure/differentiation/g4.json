@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "alevel-maths-g4-0101",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-chain-rule",
+    "expected_seconds": 80,
+    "prompt": "y = (2x + 1)^5. Find dy/dx.",
+    "answer": {
+      "expression": "10(2x + 1)^4",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "5(2x + 1)^4 * 2"
+    },
+    "marks": 2,
+    "hint": "Use the chain rule: differentiate the outside power, leaving the bracket alone, then multiply by the derivative of the bracket.",
+    "explanation": "The outside power gives 5(2x + 1)^4. The bracket 2x + 1 differentiates to 2. Multiplying: dy/dx = 10(2x + 1)^4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:34Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:46Z",
+          "notes": "model answered \"10(2x+1)^4\"; expected \"10(2x + 1)^4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0102",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-chain-rule",
+    "expected_seconds": 90,
+    "prompt": "y = (x^2 + 3)^4. Find dy/dx.",
+    "answer": {
+      "expression": "8x(x^2 + 3)^3",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "4(x^2 + 3)^3 * 2x"
+    },
+    "marks": 2,
+    "hint": "Use the chain rule: differentiate the outside power, leaving the bracket alone, then multiply by the derivative of the bracket.",
+    "explanation": "The outside power gives 4(x^2 + 3)^3. The bracket x^2 + 3 differentiates to 2x. Multiplying: dy/dx = 8x(x^2 + 3)^3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:35Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:49Z",
+          "notes": "model answered \"8x(x^2+3)^3\"; expected \"8x(x^2 + 3)^3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:52Z",
+          "notes": "unsupported_claim (explanation): The explanation states method claims about differentiation ('The outside power gives 4(x^2 + 3)^3' and 'The bracket x^2 + 3 differentiates to 2x') without a quoted source backing those specific claims. The only cited source supports use of the chain rule in general, not these particular worked statements."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0103",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-chain-rule",
+    "expected_seconds": 100,
+    "prompt": "y = √(4x + 1). Find dy/dx.",
+    "answer": {
+      "expression": "2(4x + 1)^(-1/2)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(1/2)(4x + 1)^(-1/2) * 4"
+    },
+    "marks": 2,
+    "hint": "Write the square root as the power 1/2. Then use the chain rule: differentiate the outside power and multiply by the derivative of the bracket.",
+    "explanation": "y = (4x + 1)^(1/2). The outside power gives (1/2)(4x + 1)^(-1/2). The bracket differentiates to 4. Multiplying: dy/dx = 2(4x + 1)^(-1/2), which can also be written 2/√(4x + 1).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:36Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:54Z",
+          "notes": "model answered \"2/√(4x+1)\"; expected \"2(4x + 1)^(-1/2)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:56Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific derivative steps and identities, including rewriting y = √(4x + 1) as (4x + 1)^(1/2), differentiating the outside power to (1/2)(4x + 1)^(-1/2), differentiating the bracket to 4, and the equivalent form 2/√(4x + 1). The only quoted source supports use of the chain rule in general, but does not back these specific factual claims. Per the instructions, any factual claim in the explanation needs a quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0104",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-product-rule",
+    "expected_seconds": 100,
+    "prompt": "y = x e^(2x). Find dy/dx.",
+    "answer": {
+      "expression": "(1 + 2x)e^(2x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "1*e^(2x) + x*2e^(2x)"
+    },
+    "marks": 2,
+    "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
+    "explanation": "x differentiates to 1 and e^(2x) differentiates to 2e^(2x). The product rule gives dy/dx = 1 × e^(2x) + x × 2e^(2x) = (1 + 2x)e^(2x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:37Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:59Z",
+          "notes": "model answered \"\\frac{dy}{dx}=e^{2x}(1+2x)\"; expected \"(1 + 2x)e^(2x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0105",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-product-rule",
+    "expected_seconds": 100,
+    "prompt": "y = x^2 sin x, where x is in radians. Find dy/dx.",
+    "answer": {
+      "expression": "2x sin(x) + x^2 cos(x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2x*sin(x) + x^2*cos(x)"
+    },
+    "marks": 2,
+    "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
+    "explanation": "x^2 differentiates to 2x and sin x differentiates to cos x. The product rule gives dy/dx = 2x sin x + x^2 cos x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:38Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:02Z",
+          "notes": "model answered \"dy/dx = 2x\\sin x + x^2\\cos x\"; expected \"2x sin(x) + x^2 cos(x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:04Z",
+          "notes": "unsupported_claim (explanation): The explanation states that x^2 differentiates to 2x and sin x differentiates to cos x, but the only quoted source given supports differentiation using the product rule and does not explicitly support these derivative facts. Under the stated checking rules, these factual claims need quoted source support."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0106",
+    "topic": "alevel-maths-g4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-product-rule",
+    "expected_seconds": 110,
+    "prompt": "y = x^3 ln x, where x > 0. Find dy/dx.",
+    "answer": {
+      "expression": "3x^2 ln(x) + x^2",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3x^2*ln(x) + x^3*(1/x)"
+    },
+    "marks": 2,
+    "hint": "Use the product rule: differentiate the first part and multiply by the second, then add the first part times the derivative of the second.",
+    "explanation": "x^3 differentiates to 3x^2 and ln x differentiates to 1/x. The product rule gives dy/dx = 3x^2 ln x + x^3 × 1/x = 3x^2 ln x + x^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:39Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:06Z",
+          "notes": "model answered \"\\frac{dy}{dx}=x^2(3\\ln x+1)\"; expected \"3x^2 ln(x) + x^2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:08Z",
+          "notes": "unsupported_claim (explanation): The explanation states factual derivative rules ('x^3 differentiates to 3x^2' and 'ln x differentiates to 1/x') and applies the product rule, but the only quoted source supports the question at topic level ('Differentiate using the product rule...') and does not explicitly back these specific claims. Under the stated checking rule, factual claims in the explanation need quoted source support."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0107",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-quotient-rule",
+    "expected_seconds": 120,
+    "prompt": "y = x/(x + 1). Find the value of dy/dx when x = 1. Give your answer as a fraction.",
+    "answer": {
+      "value": "1/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "((1 + 1)*1 - 1*1)/(1 + 1)^2"
+    },
+    "marks": 3,
+    "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
+    "explanation": "The top differentiates to 1 and the bottom differentiates to 1. dy/dx = ((x + 1) - x)/(x + 1)^2 = 1/(x + 1)^2. When x = 1 this is 1/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:40Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:29Z",
+          "notes": "model answered \"1/4\"; expected \"1/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0108",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g4-lp-quotient-rule",
+    "expected_seconds": 120,
+    "prompt": "y = (2x + 1)/(x - 1). Find the value of dy/dx when x = 2.",
+    "answer": {
+      "value": "-3"
+    },
+    "verify": {
+      "expression": "((2 - 1)*2 - (2*2 + 1)*1)/(2 - 1)^2"
+    },
+    "marks": 3,
+    "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
+    "explanation": "The top differentiates to 2 and the bottom differentiates to 1. dy/dx = (2(x - 1) - (2x + 1))/(x - 1)^2 = -3/(x - 1)^2. When x = 2 this is -3/1 = -3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:40Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:33Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:34Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0109",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-quotient-rule",
+    "expected_seconds": 130,
+    "prompt": "y = x^2/(x + 2). Find the value of dy/dx when x = 1. Give your answer as a fraction.",
+    "answer": {
+      "value": "5/9",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "((1 + 2)*(2*1) - 1^2*1)/(1 + 2)^2"
+    },
+    "marks": 3,
+    "hint": "Use the quotient rule: (bottom × derivative of top - top × derivative of bottom), all divided by the bottom squared. Then put in the value of x.",
+    "explanation": "The top differentiates to 2x and the bottom differentiates to 1. dy/dx = (2x(x + 2) - x^2)/(x + 2)^2. When x = 1 this is (6 - 1)/9 = 5/9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:41Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:37Z",
+          "notes": "model answered \"5/9\"; expected \"5/9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:38Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0110",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
+    "expected_seconds": 130,
+    "prompt": "The radius of a circular ink stain is increasing at 2 cm per second. The area is A = πr^2. When r = 5 cm, the area is increasing at kπ cm^2 per second. Find the value of k.",
+    "answer": {
+      "value": "20",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "2*5*2"
+    },
+    "marks": 3,
+    "hint": "Use the chain rule to link the rates: multiply the rate of change of the first quantity with respect to the length by the rate at which the length is changing.",
+    "explanation": "dA/dr = 2πr, which is 10π when r = 5. dA/dt = dA/dr × dr/dt = 10π × 2 = 20π. So k = 20.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:42Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:40Z",
+          "notes": "model answered \"20\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0111",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
+    "expected_seconds": 130,
+    "prompt": "The side of a cube, x cm, is increasing at 0.5 cm per second. The volume is V = x^3. Find the rate, in cm^3 per second, at which the volume is increasing when x = 4.",
+    "answer": {
+      "value": "24"
+    },
+    "verify": {
+      "expression": "3*4^2*(1/2)"
+    },
+    "marks": 3,
+    "hint": "Use the chain rule to link the rates: multiply the rate of change of the first quantity with respect to the length by the rate at which the length is changing.",
+    "explanation": "dV/dx = 3x^2, which is 48 when x = 4. dV/dt = dV/dx × dx/dt = 48 × 0.5 = 24. The volume is increasing at 24 cm^3 per second.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:43Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:43Z",
+          "notes": "model answered \"24 cm^3/s\"; expected \"24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g4-0112",
+    "topic": "alevel-maths-g4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g4-lp-connected-rates-of-change",
+    "expected_seconds": 140,
+    "prompt": "The radius of a spherical balloon is increasing at 0.5 cm per second. The volume is V = (4/3)πr^3. When r = 3 cm, the volume is increasing at kπ cm^3 per second. Find the value of k.",
+    "answer": {
+      "value": "18",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "4*3^2*(1/2)"
+    },
+    "marks": 3,
+    "hint": "Use the chain rule to link the rates: multiply the rate of change of the first quantity with respect to the length by the rate at which the length is changing.",
+    "explanation": "dV/dr = 4πr^2, which is 36π when r = 3. dV/dt = dV/dr × dr/dt = 36π × 0.5 = 18π. So k = 18.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+        "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G4); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:44Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:47Z",
+          "notes": "model answered \"18 cm^3/s\"; expected \"18\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  }
+]

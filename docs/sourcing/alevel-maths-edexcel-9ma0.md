@@ -169,6 +169,66 @@ has a hint and an explanation.
   check that a typed inverse or composite is right from the definition of f (items ask for values
   or expanded forms instead); "solve" counts complex roots; no partial fractions form check.
 
+## Items, Pure: differentiation (G1 to G6)
+
+69 draft items in `content/items/alevel-maths/pure/differentiation/` (`g1.json` to `g6.json`): 33
+numeric, 21 worked maths and 15 multiple choice. 23 learning points, 3 items each. Every item has a
+hint and an explanation.
+
+| Reference | Items | Learning points                                                                                                                                                                     |
+| --------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| G1        | 15    | gradient of a chord; first principles; second derivative; rate of change; convex and concave                                                                                        |
+| G2        | 9     | differentiating powers; exponentials and logarithms; trigonometric functions                                                                                                        |
+| G3        | 21    | gradient at a point; equation of a tangent; gradient of a normal; finding stationary points; nature of stationary points; increasing and decreasing functions; points of inflection |
+| G4        | 12    | chain rule; product rule; quotient rule; connected rates of change                                                                                                                  |
+| G5        | 6     | implicit differentiation; parametric differentiation                                                                                                                                |
+| G6        | 6     | writing a differential equation; finding the constant in a differential equation                                                                                                    |
+
+- **The engine cannot differentiate.** For the 48 items whose answer needs a derivative,
+  `verify` holds the derivative written out rule by rule by S6, and the engine confirms the answer
+  equals it (and, for stationary points and points of inflection, solves the equation it gives).
+  That checks the arithmetic, not the differentiation. S6 checked every derivative with SymPy
+  (`diff`, and `idiff` for the implicit items); each item's grounded-writing note says so. The 6 other numeric items (chord gradients, constants in differential equations) are checked by the
+  engine from the question's own numbers. A derivative check in the engine would close this gap
+  without changing any question.
+- **Answers typed as "dy/dx = …"** are accepted on the 15 "Find dy/dx" items (`answer.subject`).
+  This was added after the first blind answers came back written that way.
+- **Citations.** One DfE citation per item, `supports: ["question"]`. Five learning points use a
+  closer run of words from the same reference (G1 convex and concave; G2 exponentials and
+  logarithms, and trigonometric functions; G3 increasing and decreasing, and points of inflection).
+  The sentence in G2 that names e^(kx), sin kx and cos kx is typeset and cannot be quoted, so those
+  items quote the plain words next to it; the reviewer notices this.
+- **Conventions stated in the question:** "a stationary point is a point where dy/dx = 0", "x is in
+  radians", and the formulae for the area of a circle and the volume of a sphere and a cube.
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 15 items: convex and
+  concave by the sign of the second derivative (3), perpendicular gradients for a normal (3), the
+  second derivative test (3), increasing and decreasing by the sign of the derivative (3), and
+  points of inflection (3). None has an engine proof (the engine cannot express them).
+
+### Checks run (2026-12-01)
+
+| Step                 | Result                                                                                                           |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 69 pass, all exact                                                                                               |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 53 pass, 16 fail (7 model slips, 9 format mismatches; none is an error in the item) |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 39 pass, 30 fail (29 "unsupported claim" only; 1 reviewer confusion)                |
+| 4b Fact check        | **Not run** (capped): 15 items list `facts`                                                                      |
+| 5 Maths engine       | 54 of 54 numeric and worked items pass (see the limit above)                                                     |
+| 6 Schema and links   | Pass                                                                                                             |
+
+- **Blind answer failures** (not re-run to get a pass; S6's SymPy check agrees with every item):
+  - Model gave a wrong value: G1 0109, 0111, 0112, 0114; G3 0106, 0113; G5 0103. Example: for the
+    rate of change of A = 5t^2 - t^3/3 at t = 3 it answered 36 (10 × 3 - 3^2 = 21).
+  - Format only, the same answer written another way: G2 0102, 0106, 0107, 0108, 0109 and G4 0103,
+    0104, 0105, 0106 (LaTeX such as `\cos`, a `√` sign, or factors in another order). The blind
+    comparison does not read these forms.
+- **Adversarial review failures.** 29 are "unsupported claim" (differentiation rules stated in
+  hints and explanations, G1 to G4 mostly). G3 0115 is filed as "wrong answer" but its text agrees
+  the marked option is right; it is confused by option numbering.
+- **Changed after the first run, then run again:** the 15 "Find dy/dx" items (answer subject added;
+  blind answer and review run again) and G2 0104 (its quote named only ln x for a question on
+  e^(3x); it now quotes the neighbouring words, and quote check and review were run again).
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation

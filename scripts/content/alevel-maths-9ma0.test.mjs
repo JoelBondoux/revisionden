@@ -146,3 +146,10 @@ test('algebra and functions (B1 to B11) has items for every content reference', 
     assert.ok(perTopic.get(`alevel-maths-b${n}`) >= 6, `B${n} has too few items`);
   }
 });
+
+test('differentiation (G1 to G6) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 6; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-g${n}`) >= 6, `G${n} has too few items`);
+  }
+});

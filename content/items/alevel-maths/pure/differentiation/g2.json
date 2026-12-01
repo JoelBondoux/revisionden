@@ -1,0 +1,812 @@
+[
+  {
+    "id": "alevel-maths-g2-0101",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 60,
+    "prompt": "y = 3x^4 - 5x^2 + 7. Find dy/dx.",
+    "answer": {
+      "expression": "12x^3 - 10x",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3*4x^3 - 5*2x"
+    },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. For each power of x, multiply by the power and then take one off the power. A constant on its own differentiates to zero.",
+    "explanation": "3x^4 differentiates to 12x^3, -5x^2 differentiates to -10x, and the constant 7 differentiates to 0. So dy/dx = 12x^3 - 10x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:06Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:46Z",
+          "notes": "model answered \"12x^3 - 10x\"; expected \"12x^3 - 10x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:49Z",
+          "notes": "unsupported_claim (hint): The hint states derivative rules ('multiply by the power and then take one off the power' and 'A constant on its own differentiates to zero'). The only quoted source is a high-level specification statement about differentiation of rational powers and related sums/differences; it does not explicitly support these factual method claims.; unsupported_claim (explanation): The explanation states specific derivative facts ('3x^4 differentiates to 12x^3', '-5x^2 differentiates to -10x', and 'the constant 7 differentiates to 0'). These are mathematically correct, but the quoted source does not explicitly back these factual claims; it only gives a broad specification statement."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0102",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 90,
+    "prompt": "y = 6√x + 4/x. Find dy/dx.",
+    "answer": {
+      "expression": "3x^(-1/2) - 4x^(-2)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "6*(1/2)x^(-1/2) + 4*(-1)x^(-2)"
+    },
+    "marks": 2,
+    "hint": "Write each term as a power of x first: a square root is the power 1/2 and 1/x is the power -1. Then multiply by the power and take one off the power.",
+    "explanation": "y = 6x^(1/2) + 4x^(-1). 6x^(1/2) differentiates to 3x^(-1/2) and 4x^(-1) differentiates to -4x^(-2). So dy/dx = 3x^(-1/2) - 4x^(-2), which can also be written 3/√x - 4/x^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:07Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:51Z",
+          "notes": "model answered \"3/√x - 4/x^2\"; expected \"3x^(-1/2) - 4x^(-2)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0103",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-powers",
+    "expected_seconds": 80,
+    "prompt": "y = x^2(2x - 3). Find dy/dx.",
+    "answer": {
+      "expression": "6x^2 - 6x",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2*3x^2 - 3*2x"
+    },
+    "marks": 2,
+    "hint": "Multiply out the bracket first so that y is a sum of powers of x. Then differentiate one term at a time.",
+    "explanation": "Expanding, y = 2x^3 - 3x^2. 2x^3 differentiates to 6x^2 and -3x^2 differentiates to -6x. So dy/dx = 6x^2 - 6x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "for rational values of n, and related constant multiples, sums and differences",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:08Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:54Z",
+          "notes": "model answered \"dy/dx = 6x^2 - 6x\"; expected \"6x^2 - 6x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:57Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific differentiation results ('2x^3 differentiates to 6x^2' and '-3x^2 differentiates to -6x') and the expansion 'y = 2x^3 - 3x^2', but the only quoted source is the broad specification statement 'for rational values of n, and related constant multiples, sums and differences'. That source supports the topic area but does not explicitly back these worked factual claims, so under the stated rule that any factual claim in the explanation needs a quoted source, these claims are unsupported by the quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0104",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 60,
+    "prompt": "y = 4e^(3x). Find dy/dx.",
+    "answer": {
+      "expression": "12e^(3x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "4*3e^(3x)"
+    },
+    "marks": 2,
+    "hint": "e^(kx) differentiates to k times e^(kx). The number in front stays as a multiplier.",
+    "explanation": "e^(3x) differentiates to 3e^(3x). Multiplying by 4 gives dy/dx = 12e^(3x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:55:44Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:55:59Z",
+          "notes": "model answered \"12e^(3x)\"; expected \"12e^(3x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:01Z",
+          "notes": "unsupported_claim (hint): The hint states the differentiation rule 'e^(kx) differentiates to k times e^(kx)'. The only quoted source provided supports 'related sums, differences and constant multiples' and does not quote or support this exponential differentiation rule, so this factual claim is unsupported by the cited source.; unsupported_claim (explanation): The explanation states 'e^(3x) differentiates to 3e^(3x)'. The quoted source provided only supports 'related sums, differences and constant multiples' and does not support this differentiation rule for exponentials, so this factual claim is unsupported by the cited source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0105",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 70,
+    "prompt": "y = e^(2x) - 5 ln x, where x > 0. Find dy/dx.",
+    "answer": {
+      "expression": "2e^(2x) - 5/x",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2e^(2x) - 5*(1/x)"
+    },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. e^(kx) differentiates to k times e^(kx), and ln x differentiates to 1/x.",
+    "explanation": "e^(2x) differentiates to 2e^(2x). ln x differentiates to 1/x, so -5 ln x differentiates to -5/x. So dy/dx = 2e^(2x) - 5/x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "Understand and use the derivative of ln x",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:10Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:04Z",
+          "notes": "model answered \"2e^(2x) - 5/x\"; expected \"2e^(2x) - 5/x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:06Z",
+          "notes": "unsupported_claim (hint): The hint states that e^(kx) differentiates to k times e^(kx), but the only quoted source supports understanding and use of the derivative of ln x. No quoted source is provided for the differentiation rule for e^(kx).; unsupported_claim (explanation): The explanation states that e^(2x) differentiates to 2e^(2x), but the only quoted source supports understanding and use of the derivative of ln x. No quoted source is provided for this derivative rule."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0106",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-exponentials-and-logarithms",
+    "expected_seconds": 70,
+    "prompt": "y = 3 ln x + e^(-x), where x > 0. Find dy/dx.",
+    "answer": {
+      "expression": "3/x - e^(-x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3*(1/x) + (-1)e^(-x)"
+    },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. ln x differentiates to 1/x, and e^(kx) differentiates to k times e^(kx). Here k is negative.",
+    "explanation": "ln x differentiates to 1/x, so 3 ln x differentiates to 3/x. e^(-x) differentiates to -e^(-x). So dy/dx = 3/x - e^(-x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "Understand and use the derivative of ln x",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:11Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:08Z",
+          "notes": "model answered \"dy/dx = 3/x - e^{-x}\"; expected \"3/x - e^(-x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:10Z",
+          "notes": "unsupported_claim (hint): The hint states that \"e^(kx) differentiates to k times e^(kx).\" The only quoted source supports use of the derivative of ln x, not differentiation of exponential functions, so this factual claim is not backed by the provided source.; unsupported_claim (explanation): The explanation states that \"e^(-x) differentiates to -e^(-x).\" The quoted source only supports use of the derivative of ln x, and does not support this exponential differentiation rule."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0107",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 60,
+    "prompt": "y = sin 3x, where x is in radians. Find dy/dx.",
+    "answer": {
+      "expression": "3cos(3x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "3cos(3x)"
+    },
+    "marks": 2,
+    "hint": "sin kx differentiates to k cos kx.",
+    "explanation": "sin kx differentiates to k cos kx. Here k = 3, so dy/dx = 3 cos 3x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:12Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:12Z",
+          "notes": "model answered \"dy/dx = 3\\cos 3x\"; expected \"3cos(3x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:15Z",
+          "notes": "unsupported_claim (hint): The hint states the differentiation rule 'sin kx differentiates to k cos kx.' The only quoted source given is 'and related sums, differences and constant multiples', which does not explicitly support this trigonometric differentiation rule, so this factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states the differentiation rule 'sin kx differentiates to k cos kx.' The quoted source provided does not explicitly support this rule, so this claim is unsupported by the cited official source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0108",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 60,
+    "prompt": "y = 4 cos 2x, where x is in radians. Find dy/dx.",
+    "answer": {
+      "expression": "-8sin(2x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "4*(-2sin(2x))"
+    },
+    "marks": 2,
+    "hint": "cos kx differentiates to -k sin kx. Do not lose the minus sign.",
+    "explanation": "cos 2x differentiates to -2 sin 2x. Multiplying by 4 gives dy/dx = -8 sin 2x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:13Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:17Z",
+          "notes": "model answered \"dy/dx = -8\\sin 2x\"; expected \"-8sin(2x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:20Z",
+          "notes": "unsupported_claim (hint): The hint states the differentiation rule 'cos kx differentiates to -k sin kx'. This is a factual mathematical claim not supported by the only quoted source, which mentions only 'related sums, differences and constant multiples' and does not quote the trigonometric differentiation rule.; unsupported_claim (explanation): The explanation states 'cos 2x differentiates to -2 sin 2x'. This factual claim is not backed by the quoted source, which does not include the trigonometric differentiation rule."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g2-0109",
+    "topic": "alevel-maths-g2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g2-lp-differentiating-trigonometric-functions",
+    "expected_seconds": 80,
+    "prompt": "y = 2 sin 5x - cos x, where x is in radians. Find dy/dx.",
+    "answer": {
+      "expression": "10cos(5x) + sin(x)",
+      "subject": "dy/dx"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "2*5cos(5x) - (-sin(x))"
+    },
+    "marks": 2,
+    "hint": "Differentiate one term at a time. sin kx differentiates to k cos kx, and cos x differentiates to -sin x.",
+    "explanation": "2 sin 5x differentiates to 10 cos 5x. cos x differentiates to -sin x, so -cos x differentiates to +sin x. So dy/dx = 10 cos 5x + sin x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+        "quote": "and related sums, differences and constant multiples",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G2); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:14Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:22Z",
+          "notes": "model answered \"dy/dx = 10\\cos(5x) + \\sin(x)\"; expected \"10cos(5x) + sin(x)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:56:25Z",
+          "notes": "unsupported_claim (hint): The hint states derivative facts ('sin kx differentiates to k cos kx' and 'cos x differentiates to -sin x'), but the only quoted source given is 'related sums, differences and constant multiples'. No cited source supports these specific differentiation rules.; unsupported_claim (explanation): The explanation uses unsupported derivative facts: '2 sin 5x differentiates to 10 cos 5x' and 'cos x differentiates to -sin x'. The only quoted source supports sums, differences and constant multiples, not the derivative rules for sin(kx) or cos(x)."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,508 @@
+[
+  {
+    "id": "alevel-maths-g6-0101",
+    "topic": "alevel-maths-g6",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
+    "expected_seconds": 60,
+    "prompt": "The rate at which a population P grows is proportional to P, where t is the time. Which differential equation models this, where k is a positive constant?",
+    "options": ["dP/dt = k/P", "dP/dt = kP", "dP/dt = kt", "P = kt"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
+    "explanation": "The rate of growth of P is dP/dt. \"Proportional to P\" means it equals a constant times P. The population is growing, so the constant is positive: dP/dt = kP.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. No engine check applies to this item type. The item turns a sentence into symbols, so there is no calculation to check; this session checked each option against the wording by reading. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:50Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:06Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:09Z",
+          "notes": "unsupported_claim (hint): The hint says, \"Decide whether the quantity is rising or falling to choose the sign.\" The cited source supports constructing simple differential equations in contexts such as population growth, but it does not state this sign-selection rule, so this is a new factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states, \"The population is growing, so the constant is positive.\" The quoted source does not provide this claim about the sign of the constant; it only supports constructing simple differential equations in contexts including population growth."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g6-0102",
+    "topic": "alevel-maths-g6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
+    "expected_seconds": 70,
+    "prompt": "A hot drink cools in a room at 20 °C. The rate at which its temperature T falls is proportional to the difference between T and the room temperature, where t is the time. Which differential equation models this, where k is a positive constant?",
+    "options": [
+      "dT/dt = k(T - 20)",
+      "dT/dt = -k/(T - 20)",
+      "dT/dt = -k(T - 20)",
+      "dT/dt = -k(t - 20)"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
+    "explanation": "The rate of change of T is dT/dt. It is proportional to the difference T - 20. The drink is hotter than the room and its temperature is falling, so the rate is negative: dT/dt = -k(T - 20).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. No engine check applies to this item type. The item turns a sentence into symbols, so there is no calculation to check; this session checked each option against the wording by reading. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:51Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:11Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:14Z",
+          "notes": "unsupported_claim (explanation): The explanation states, \"The drink is hotter than the room,\" but the quoted source only supports constructing simple differential equations in context and does not state any assumptions about the drink initially being hotter than the room. This contextual claim is not backed by the provided source.; unsupported_claim (hint): The hint says, \"Decide whether the quantity is rising or falling to choose the sign.\" This introduces a factual claim about determining the sign from whether the temperature is rising or falling, but the quoted source does not provide this modelling rule or any statement about cooling contexts from which it follows.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g6-0103",
+    "topic": "alevel-maths-g6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g6-lp-writing-a-differential-equation",
+    "expected_seconds": 70,
+    "prompt": "Water leaks from a tank. The rate at which the depth h of the water falls is proportional to the square root of h, where t is the time. Which differential equation models this, where k is a positive constant?",
+    "options": ["dh/dt = k√h", "dh/dt = -kh^2", "dh/dt = -k√t", "dh/dt = -k√h"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "A \"rate\" is a derivative with respect to time. \"Proportional to\" means \"equals a constant times\". Decide whether the quantity is rising or falling to choose the sign.",
+    "explanation": "The rate of change of the depth is dh/dt. It is proportional to √h. The depth is falling, so the rate is negative: dh/dt = -k√h.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. No engine check applies to this item type. The item turns a sentence into symbols, so there is no calculation to check; this session checked each option against the wording by reading. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:51Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:16Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g6-0104",
+    "topic": "alevel-maths-g6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
+    "expected_seconds": 70,
+    "prompt": "A population P is modelled by dP/dt = kP, where t is the time in years. When P = 400, the population is growing at 1200 per year. Find the value of k.",
+    "answer": {
+      "value": "3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "1200/400"
+    },
+    "marks": 1,
+    "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown.",
+    "explanation": "Putting dP/dt = 1200 and P = 400 into dP/dt = kP gives 1200 = 400k, so k = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:52Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:19Z",
+          "notes": "model answered \"3 year^-1\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:20Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g6-0105",
+    "topic": "alevel-maths-g6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
+    "expected_seconds": 80,
+    "prompt": "The volume V litres of water in a tank is modelled by dV/dt = -k√V, where t is the time in minutes. When V = 25, the volume is falling at 10 litres per minute. Find the value of k.",
+    "answer": {
+      "value": "2",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "10/sqrt(25)"
+    },
+    "marks": 1,
+    "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown. A falling volume means dV/dt is negative.",
+    "explanation": "The volume is falling at 10 litres per minute, so dV/dt = -10. Putting this and V = 25 into dV/dt = -k√V gives -10 = -5k, so k = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:53Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:24Z",
+          "notes": "model answered \"2 min⁻¹\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g6-0106",
+    "topic": "alevel-maths-g6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g6-lp-finding-the-constant-in-a-differential-equation",
+    "expected_seconds": 80,
+    "prompt": "The temperature T °C of a drink is modelled by dT/dt = -k(T - 20), where t is the time in minutes. When T = 50, the temperature is falling at 15 °C per minute. Find the value of k.",
+    "answer": {
+      "value": "0.5",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "15/(50 - 20)"
+    },
+    "marks": 1,
+    "hint": "Put the values you are given into the differential equation. That leaves an equation with k as the only unknown. A falling temperature means dT/dt is negative.",
+    "explanation": "The temperature is falling at 15 °C per minute, so dT/dt = -15. Putting this and T = 50 into dT/dt = -k(T - 20) gives -15 = -30k, so k = 0.5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+        "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G6); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:54Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:27Z",
+          "notes": "model answered \"0.5 min⁻¹\"; expected \"0.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:28Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  }
+]

@@ -466,8 +466,11 @@ Tags: #product #rules #limits #defaults
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
   DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
   (B1 to B11), 117 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 39 learning
-  points with 3 items each, every item with a hint and an explanation; 24 list `facts` and the
-  fact-check stage has not been run. Rule for this subject: no
+  points with 3 items each; and differentiation (G1 to G6), 69 draft items in
+  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each. Every
+  item has a hint and an explanation. 39 items list `facts` and the fact-check stage has not been
+  run. The maths engine cannot differentiate yet, so derivative answers are engine-checked for
+  arithmetic only and the differentiation is author-checked with SymPy. Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a

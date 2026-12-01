@@ -1,0 +1,1895 @@
+[
+  {
+    "id": "alevel-maths-g3-0101",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-g3-lp-gradient-at-a-point",
+    "expected_seconds": 60,
+    "prompt": "Find the gradient of the curve y = x^3 - 2x at the point where x = 2.",
+    "answer": {
+      "value": "10"
+    },
+    "verify": {
+      "expression": "3*2^2 - 2"
+    },
+    "marks": 2,
+    "hint": "The gradient of a curve at a point is the value of dy/dx there. Differentiate first, then put in the value of x.",
+    "explanation": "dy/dx = 3x^2 - 2. When x = 2 this is 12 - 2 = 10.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:15Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:05Z",
+          "notes": "model answered \"10\"; expected \"10\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:09Z",
+          "notes": "unsupported_claim (hint): The hint states 'The gradient of a curve at a point is the value of dy/dx there.' This is a factual mathematical claim not directly supported by the quoted source, which only says 'Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points.' Under the stated rules, this needs a quoted source.; unsupported_claim (explanation): The explanation gives the derivative 'dy/dx = 3x^2 - 2' and uses it to find the gradient. These are factual mathematical claims not explicitly backed by the quoted source provided, which does not state differentiation rules such as d(x^3)/dx = 3x^2 or d(-2x)/dx = -2."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0102",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-gradient-at-a-point",
+    "expected_seconds": 70,
+    "prompt": "Find the gradient of the curve y = 4x^2 - 1/x at the point where x = 1.",
+    "answer": {
+      "value": "9"
+    },
+    "verify": {
+      "expression": "8*1 + 1/1^2"
+    },
+    "marks": 2,
+    "hint": "Write 1/x as a power of x before you differentiate. Then put in the value of x.",
+    "explanation": "y = 4x^2 - x^(-1), so dy/dx = 8x + x^(-2) = 8x + 1/x^2. When x = 1 this is 8 + 1 = 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:15Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:11Z",
+          "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:12Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0103",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g3-lp-gradient-at-a-point",
+    "expected_seconds": 70,
+    "prompt": "Find the gradient of the curve y = 2x^3 - 9x^2 + 5 at the point where x = -1.",
+    "answer": {
+      "value": "24"
+    },
+    "verify": {
+      "expression": "6*(-1)^2 - 18*(-1)"
+    },
+    "marks": 2,
+    "hint": "The gradient of a curve at a point is the value of dy/dx there. Take care with the signs when you put in the negative value of x.",
+    "explanation": "dy/dx = 6x^2 - 18x. When x = -1 this is 6 + 18 = 24.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:16Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:14Z",
+          "notes": "model answered \"24\"; expected \"24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0104",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-equation-of-a-tangent",
+    "expected_seconds": 130,
+    "prompt": "The tangent to the curve y = x^2 + 3x at the point where x = 1 has equation y = mx + c. Find the value of c.",
+    "answer": {
+      "value": "-1",
+      "subject": "c"
+    },
+    "verify": {
+      "expression": "(1^2 + 3*1) - (2*1 + 3)*1"
+    },
+    "marks": 3,
+    "hint": "Find the y-coordinate and the gradient at the point. Then use y - y1 = m(x - x1) and rearrange to the form y = mx + c.",
+    "explanation": "When x = 1, y = 4. dy/dx = 2x + 3, so the gradient there is 5. The tangent is y - 4 = 5(x - 1), which is y = 5x - 1. So c = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:17Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:17Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:18Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0105",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-g3-lp-equation-of-a-tangent",
+    "expected_seconds": 140,
+    "prompt": "The tangent to the curve y = 6/x at the point where x = 2 has equation y = mx + c. Find the value of c.",
+    "answer": {
+      "value": "6",
+      "subject": "c"
+    },
+    "verify": {
+      "expression": "6/2 - (-6/2^2)*2"
+    },
+    "marks": 3,
+    "hint": "Find the y-coordinate and the gradient at the point. Then use y - y1 = m(x - x1) and rearrange to the form y = mx + c.",
+    "explanation": "When x = 2, y = 3. dy/dx = -6/x^2, so the gradient there is -6/4 = -3/2. The tangent is y - 3 = -3/2 (x - 2), which is y = -3x/2 + 6. So c = 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:18Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:20Z",
+          "notes": "model answered \"6\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0106",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-equation-of-a-tangent",
+    "expected_seconds": 130,
+    "prompt": "The tangent to the curve y = x^3 at the point where x = 2 has equation y = mx + c. Find the value of c.",
+    "answer": {
+      "value": "-16",
+      "subject": "c"
+    },
+    "verify": {
+      "expression": "2^3 - (3*2^2)*2"
+    },
+    "marks": 3,
+    "hint": "Find the y-coordinate and the gradient at the point. Then use y - y1 = m(x - x1) and rearrange to the form y = mx + c.",
+    "explanation": "When x = 2, y = 8. dy/dx = 3x^2, so the gradient there is 12. The tangent is y - 8 = 12(x - 2), which is y = 12x - 16. So c = -16.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:19Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:24Z",
+          "notes": "model answered \"-8\"; expected \"-16\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:25Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0107",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-gradient-of-a-normal",
+    "expected_seconds": 90,
+    "prompt": "Find the gradient of the normal to the curve y = x^2 at the point where x = 2. Give your answer as a fraction.",
+    "answer": {
+      "value": "-1/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "-1/(2*2)"
+    },
+    "marks": 2,
+    "hint": "The normal is perpendicular to the tangent. Find the gradient of the tangent first, then use the fact that perpendicular gradients multiply to -1.",
+    "explanation": "dy/dx = 2x, so the gradient of the tangent at x = 2 is 4. The gradient of the normal is -1 divided by this, which is -1/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A normal to a curve is perpendicular to the tangent at that point, and when two lines are perpendicular (and neither is vertical) their gradients multiply to give -1.",
+        "ask": "How is the gradient of the normal to a curve at a point related to the gradient of the tangent at that point?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:20Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:27Z",
+          "notes": "model answered \"-1/4\"; expected \"-1/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:28Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0108",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-gradient-of-a-normal",
+    "expected_seconds": 90,
+    "prompt": "Find the gradient of the normal to the curve y = x^3 - x at the point where x = 1. Give your answer as a fraction.",
+    "answer": {
+      "value": "-1/2",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "-1/(3*1^2 - 1)"
+    },
+    "marks": 2,
+    "hint": "The normal is perpendicular to the tangent. Find the gradient of the tangent first, then use the fact that perpendicular gradients multiply to -1.",
+    "explanation": "dy/dx = 3x^2 - 1, so the gradient of the tangent at x = 1 is 2. The gradient of the normal is -1 divided by this, which is -1/2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A normal to a curve is perpendicular to the tangent at that point, and when two lines are perpendicular (and neither is vertical) their gradients multiply to give -1.",
+        "ask": "How is the gradient of the normal to a curve at a point related to the gradient of the tangent at that point?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:21Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:31Z",
+          "notes": "model answered \"-1/2\"; expected \"-1/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:32Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0109",
+    "topic": "alevel-maths-g3",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-gradient-of-a-normal",
+    "expected_seconds": 90,
+    "prompt": "Find the gradient of the normal to the curve y = x^2 - 5x at the point where x = 4. Give your answer as a fraction.",
+    "answer": {
+      "value": "-1/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "-1/(2*4 - 5)"
+    },
+    "marks": 2,
+    "hint": "The normal is perpendicular to the tangent. Find the gradient of the tangent first, then use the fact that perpendicular gradients multiply to -1.",
+    "explanation": "dy/dx = 2x - 5, so the gradient of the tangent at x = 4 is 3. The gradient of the normal is -1 divided by this, which is -1/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A normal to a curve is perpendicular to the tangent at that point, and when two lines are perpendicular (and neither is vertical) their gradients multiply to give -1.",
+        "ask": "How is the gradient of the normal to a curve at a point related to the gradient of the tangent at that point?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the answer equals it. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:21Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:34Z",
+          "notes": "model answered \"-1/3\"; expected \"-1/3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:35Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0110",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g3-lp-finding-stationary-points",
+    "expected_seconds": 110,
+    "prompt": "A stationary point of a curve is a point where dy/dx = 0. Find the x-coordinates of the stationary points of the curve y = x^3 - 12x.",
+    "answer": {
+      "solutions": ["2", "-2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x^2 - 12 = 0"
+    },
+    "steps": ["3x^2 - 12 = 0", "3x^2 = 12", "x^2 = 4", "x = 2 or x = -2"],
+    "marks": 3,
+    "hint": "Differentiate, put dy/dx equal to zero and solve the quadratic. Dividing through by a common factor first makes it easier.",
+    "explanation": "dy/dx = 3x^2 - 12. Setting this equal to zero: 3x^2 = 12, so x^2 = 4 and x = 2 or x = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:22Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:37Z",
+          "notes": "model answered \"-2, 2\"; expected \"2, -2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:38Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0111",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-finding-stationary-points",
+    "expected_seconds": 120,
+    "prompt": "A stationary point of a curve is a point where dy/dx = 0. Find the x-coordinates of the stationary points of the curve y = x^3 - 3x^2 - 9x + 1.",
+    "answer": {
+      "solutions": ["3", "-1"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x^2 - 6x - 9 = 0"
+    },
+    "steps": ["3x^2 - 6x - 9 = 0", "x^2 - 2x - 3 = 0", "(x - 3)(x + 1) = 0", "x = 3 or x = -1"],
+    "marks": 3,
+    "hint": "Differentiate, put dy/dx equal to zero and solve the quadratic. Dividing through by a common factor first makes it easier.",
+    "explanation": "dy/dx = 3x^2 - 6x - 9. Setting this equal to zero and dividing by 3: x^2 - 2x - 3 = 0. Factorising, (x - 3)(x + 1) = 0, so x = 3 or x = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:23Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:40Z",
+          "notes": "model answered \"-1, 3\"; expected \"3, -1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0112",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-finding-stationary-points",
+    "expected_seconds": 120,
+    "prompt": "A stationary point of a curve is a point where dy/dx = 0. Find the x-coordinates of the stationary points of the curve y = 2x^3 + 3x^2 - 12x.",
+    "answer": {
+      "solutions": ["1", "-2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "6x^2 + 6x - 12 = 0"
+    },
+    "steps": ["6x^2 + 6x - 12 = 0", "x^2 + x - 2 = 0", "(x - 1)(x + 2) = 0", "x = 1 or x = -2"],
+    "marks": 3,
+    "hint": "Differentiate, put dy/dx equal to zero and solve the quadratic. Dividing through by a common factor first makes it easier.",
+    "explanation": "dy/dx = 6x^2 + 6x - 12. Setting this equal to zero and dividing by 6: x^2 + x - 2 = 0. Factorising, (x - 1)(x + 2) = 0, so x = 1 or x = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:24Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:43Z",
+          "notes": "model answered \"-2, 1\"; expected \"1, -2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0113",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-nature-of-stationary-points",
+    "expected_seconds": 80,
+    "prompt": "The curve y = x^3 - 12x has a stationary point where x = 2. What kind of stationary point is it?",
+    "options": [
+      "A maximum, because d^2y/dx^2 is positive there",
+      "A minimum, because d^2y/dx^2 is positive there",
+      "A minimum, because d^2y/dx^2 is negative there",
+      "A maximum, because d^2y/dx^2 is negative there"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "Find d^2y/dx^2 and work out its value at the stationary point. Its sign tells you which kind of point it is.",
+    "explanation": "dy/dx = 3x^2 - 12 and d^2y/dx^2 = 6x. When x = 2 this is 12, which is positive. A positive second derivative at a stationary point means a minimum.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "At a stationary point, a positive second derivative means the point is a minimum and a negative second derivative means it is a maximum.",
+        "ask": "How does the sign of the second derivative at a stationary point show whether it is a maximum or a minimum?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:25Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:47Z",
+          "notes": "model answered \"3\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:49Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'A positive second derivative at a stationary point means a minimum.' The only quoted source supports applying differentiation to find maxima, minima and stationary points, but it does not specifically state the second derivative test, so this claim is not backed by the provided source.; unsupported_claim (hint): The hint says 'Its sign tells you which kind of point it is.' This invokes the second derivative test. The quoted source does not explicitly support this claim, so it is not backed by the provided source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0114",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-nature-of-stationary-points",
+    "expected_seconds": 80,
+    "prompt": "The curve y = x^3 - 3x^2 - 9x + 1 has a stationary point where x = -1. What kind of stationary point is it?",
+    "options": [
+      "A minimum, because d^2y/dx^2 is negative there",
+      "A maximum, because d^2y/dx^2 is positive there",
+      "A maximum, because d^2y/dx^2 is negative there",
+      "A minimum, because d^2y/dx^2 is positive there"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "Find d^2y/dx^2 and work out its value at the stationary point. Its sign tells you which kind of point it is.",
+    "explanation": "dy/dx = 3x^2 - 6x - 9 and d^2y/dx^2 = 6x - 6. When x = -1 this is -12, which is negative. A negative second derivative at a stationary point means a maximum.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "At a stationary point, a positive second derivative means the point is a minimum and a negative second derivative means it is a maximum.",
+        "ask": "How does the sign of the second derivative at a stationary point show whether it is a maximum or a minimum?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:26Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:51Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:54Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific derivative results and the second-derivative test conclusion ('dy/dx = 3x^2 - 6x - 9', 'd^2y/dx^2 = 6x - 6', and that a negative second derivative at a stationary point means a maximum'), but the only quoted source is a broad specification statement about applying differentiation. It does not explicitly back these factual claims, and the instructions require such claims to be supported by a quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0115",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-nature-of-stationary-points",
+    "expected_seconds": 80,
+    "prompt": "The curve y = 12x - x^3 has a stationary point where x = -2. What kind of stationary point is it?",
+    "options": [
+      "A maximum, because d^2y/dx^2 is positive there",
+      "A minimum, because d^2y/dx^2 is negative there",
+      "A maximum, because d^2y/dx^2 is negative there",
+      "A minimum, because d^2y/dx^2 is positive there"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Find d^2y/dx^2 and work out its value at the stationary point. Its sign tells you which kind of point it is.",
+    "explanation": "dy/dx = 12 - 3x^2 and d^2y/dx^2 = -6x. When x = -2 this is 12, which is positive. A positive second derivative at a stationary point means a minimum.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "At a stationary point, a positive second derivative means the point is a minimum and a negative second derivative means it is a maximum.",
+        "ask": "How does the sign of the second derivative at a stationary point show whether it is a maximum or a minimum?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:27Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:53:56Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:00Z",
+          "notes": "wrong_answer (answer): The marked answer is option 3, but option 3 is 'A minimum, because d^2y/dx^2 is positive there' only if counted from 1. The item states options are numbered from 0, so option 3 is actually the fourth option. However the stationary point at x = -2 is a minimum because d^2y/dx^2 = -6x = 12 > 0, so the correct 0-based option index is 3 only because the text matches the fourth option. This creates inconsistency risk with the answer field formatting.; wording (answer): The answer field is potentially confusing: it gives option 3 together with the text 'A minimum, because d^2y/dx^2 is positive there'. Since the prompt separately warns that options are numbered from 0, this should be made completely unambiguous in the item itself to avoid misreading by students or authors.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0116",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g3-lp-increasing-and-decreasing-functions",
+    "expected_seconds": 70,
+    "prompt": "For which values of x is the function f(x) = x^2 - 6x + 1 increasing?",
+    "options": ["x > 3", "x < 3", "x > 6", "x > 0"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A function is increasing where its derivative is positive. Differentiate, then solve an inequality.",
+    "explanation": "f'(x) = 2x - 6. The function is increasing where 2x - 6 > 0, which is x > 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A function is increasing on an interval where its derivative is positive, and decreasing where its derivative is negative.",
+        "ask": "How does the sign of the derivative show whether a function is increasing or decreasing?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Identify where functions are increasing or decreasing",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:28Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:02Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:04Z",
+          "notes": "unsupported_claim (hint): The hint introduces the claim 'A function is increasing where its derivative is positive.' The only quoted source says students should 'Identify where functions are increasing or decreasing' and does not explicitly support this derivative criterion, so this factual claim is not backed by the provided source.; unsupported_claim (explanation): The explanation uses unsupported calculus claims not present in the quoted source, namely that f'(x)=2x-6 and that the function is increasing where 2x-6>0. The provided source only states 'Identify where functions are increasing or decreasing' and does not explicitly support these derivative-based steps."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0117",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-increasing-and-decreasing-functions",
+    "expected_seconds": 80,
+    "prompt": "For which values of x is the function f(x) = x^3 - 3x decreasing?",
+    "options": ["x < -1 or x > 1", "-1 < x < 1", "x < 1", "-3 < x < 3"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "A function is decreasing where its derivative is negative. Differentiate, then solve a quadratic inequality.",
+    "explanation": "f'(x) = 3x^2 - 3. The function is decreasing where 3x^2 - 3 < 0, so x^2 < 1, which is -1 < x < 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A function is increasing on an interval where its derivative is positive, and decreasing where its derivative is negative.",
+        "ask": "How does the sign of the derivative show whether a function is increasing or decreasing?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Identify where functions are increasing or decreasing",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:29Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:06Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0118",
+    "topic": "alevel-maths-g3",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-g3-lp-increasing-and-decreasing-functions",
+    "expected_seconds": 70,
+    "prompt": "For which values of x is the function f(x) = 12x - x^2 increasing?",
+    "options": ["x > 6", "x < 12", "x < 6", "x > 0"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A function is increasing where its derivative is positive. Differentiate, then solve an inequality. Take care when you divide by a negative number.",
+    "explanation": "f'(x) = 12 - 2x. The function is increasing where 12 - 2x > 0, so 12 > 2x, which is x < 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "A function is increasing on an interval where its derivative is positive, and decreasing where its derivative is negative.",
+        "ask": "How does the sign of the derivative show whether a function is increasing or decreasing?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "Identify where functions are increasing or decreasing",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:30Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:09Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:09Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0119",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-points-of-inflection",
+    "expected_seconds": 90,
+    "prompt": "The curve y = x^3 - 6x^2 + 4 has one point of inflection. Find its x-coordinate.",
+    "answer": {
+      "solutions": ["2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "6x - 12 = 0"
+    },
+    "steps": ["6x - 12 = 0", "6x = 12", "x = 2"],
+    "marks": 2,
+    "hint": "At a point of inflection the second derivative changes sign. Differentiate twice and find where the second derivative is zero.",
+    "explanation": "dy/dx = 3x^2 - 12x and d^2y/dx^2 = 6x - 12. This is zero when x = 2, and it changes from negative to positive there, so x = 2 is the point of inflection.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A point of inflection is a point on a curve where the second derivative changes sign, so the curve changes between convex and concave; for a cubic curve this is where the second derivative is zero.",
+        "ask": "What is a point of inflection of a curve, in terms of its second derivative?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "points of inflection",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:31Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:12Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:14Z",
+          "notes": "unsupported_claim (question): The item asks students to find a point of inflection, but the only quoted source given is the specification statement 'points of inflection'. No source is quoted to support the specific claim in the question that the curve 'has one point of inflection'.; unsupported_claim (explanation): The explanation states 'it changes from negative to positive there'. This is a new factual claim about the sign of the second derivative around x = 2, but no quoted source is provided to back this claim as required."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0120",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-points-of-inflection",
+    "expected_seconds": 90,
+    "prompt": "The curve y = x^3 + 9x^2 has one point of inflection. Find its x-coordinate.",
+    "answer": {
+      "solutions": ["-3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "6x + 18 = 0"
+    },
+    "steps": ["6x + 18 = 0", "6x = -18", "x = -3"],
+    "marks": 2,
+    "hint": "At a point of inflection the second derivative changes sign. Differentiate twice and find where the second derivative is zero.",
+    "explanation": "dy/dx = 3x^2 + 18x and d^2y/dx^2 = 6x + 18. This is zero when x = -3, and it changes from negative to positive there, so x = -3 is the point of inflection.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A point of inflection is a point on a curve where the second derivative changes sign, so the curve changes between convex and concave; for a cubic curve this is where the second derivative is zero.",
+        "ask": "What is a point of inflection of a curve, in terms of its second derivative?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "points of inflection",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:32Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:15Z",
+          "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:18Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the second derivative 'changes from negative to positive' at x = -3. The only quoted source supports 'points of inflection' in general and does not specifically support this sign-change test, so this is a new factual claim without source backing.; unsupported_claim (hint): The hint states 'At a point of inflection the second derivative changes sign.' The quoted source only supports 'points of inflection' and does not provide this specific criterion, so this is a new factual claim without source backing."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-g3-0121",
+    "topic": "alevel-maths-g3",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-g3-lp-points-of-inflection",
+    "expected_seconds": 90,
+    "prompt": "The curve y = 2x^3 - 3x^2 + x has one point of inflection. Find its x-coordinate.",
+    "answer": {
+      "solutions": ["1/2"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "12x - 6 = 0"
+    },
+    "steps": ["12x - 6 = 0", "12x = 6", "x = 1/2"],
+    "marks": 2,
+    "hint": "At a point of inflection the second derivative changes sign. Differentiate twice and find where the second derivative is zero.",
+    "explanation": "dy/dx = 6x^2 - 6x + 1 and d^2y/dx^2 = 12x - 6. This is zero when x = 1/2, and it changes from negative to positive there, so x = 1/2 is the point of inflection.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference G3",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "A point of inflection is a point on a curve where the second derivative changes sign, so the curve changes between convex and concave; for a cubic curve this is where the second derivative is zero.",
+        "ask": "What is a point of inflection of a curve, in terms of its second derivative?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+        "quote": "points of inflection",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference G3); no Pearson document was read. The maths engine cannot differentiate, so verify.expression is the derivative written out rule by rule by this session and the engine confirms the solutions of the equation it gives. The differentiation itself was checked with SymPy (diff) by this session, as was every number in the explanation.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:52:33Z",
+          "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:20Z",
+          "notes": "model answered \"1/2\"; expected \"1/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:54:22Z",
+          "notes": "unsupported_claim (explanation): The explanation states that d^2y/dx^2 = 12x - 6 'changes from negative to positive' at x = 1/2. The quoted source only supports 'points of inflection' in general and does not back this specific sign-change claim."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:56:39Z"
+        }
+      ]
+    }
+  }
+]
