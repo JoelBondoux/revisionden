@@ -978,7 +978,14 @@ Tags: #product #rules #limits #defaults
   hint, mark scheme, exemplars and checks.
 - Report a problem stores only item, version and a reason (no free text) and hides the item at
   once (status `quarantined` in `items`, kept through content syncs; restored on "no error";
-  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item. The
+  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item.
+  Limits (F34, lead 2026-12-01): one report per family per item version (unique index; a repeat
+  answers 200 with the first report), and `DAILY_HIDING_REPORTS` = 20 reports per family per UTC day hide an item
+  for everyone (claimed with one atomic upsert on `report_allowances`, so a burst can't pass it); past that the report is recorded (triage still sees it)
+  but hides the item only for that family (`hides_globally` false, so it never keeps the item
+  hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
+  later, so a newer item version lifts it). A report of a content id not in the database is
+  refused (404). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan

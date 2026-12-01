@@ -3,6 +3,8 @@ import { devices, reviewerRoles, studentSessions } from '@revisionden/db';
 import { isQuarantined, quarantinedItemIds } from './routes/quarantine';
 import { STUDENT_COOKIE } from './routes/devices';
 import { hashToken } from './tokens';
+import { syncContent } from './learning/content-sync';
+import { testItems, testTopicTree } from './test/learning-fixtures';
 import { AVATAR, createTestContext, jsonRequest, type TestContext } from './test/helpers';
 
 let t: TestContext;
@@ -15,6 +17,17 @@ beforeEach(async () => {
       randomSeed: () => 42,
       onConfirmedError: async (job) => void confirmed.push(job),
     },
+  });
+  // Reports must name an item in the database (F34): the made-up item the tests report.
+  await syncContent(t.db, {
+    topicTrees: [testTopicTree],
+    items: [
+      {
+        ...testItems[0]!,
+        id: 'fixture-item',
+        verification: { status: 'verified', version: 2, checks: [] },
+      },
+    ],
   });
 });
 afterEach(async () => {
@@ -135,9 +148,11 @@ describe('deciding reports', () => {
   });
 
   it('no error: the item comes back once no open report is left', async () => {
+    // Two families report it (one family's repeat report counts once, F34).
     const { student } = await parentWithStudent();
+    const { student: otherFamily } = await parentWithStudent();
     const first = (await (await report(student.headers)).json()) as { reportId: string };
-    const second = (await (await report(student.headers)).json()) as { reportId: string };
+    const second = (await (await report(otherFamily.headers)).json()) as { reportId: string };
     const headers = await reviewer();
     const decide = (id: string) =>
       t.app.request(
