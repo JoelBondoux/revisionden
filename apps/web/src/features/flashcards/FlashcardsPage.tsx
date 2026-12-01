@@ -19,6 +19,7 @@ import { ArenaProgress } from '../juice';
 import { subjectLabel, useLearnApi, type FlashcardRating } from '../learn/learnApi';
 import { NewRewards } from '../learn/NewRewards';
 import { DraftNote } from '../learn/parts';
+import { useServedChoiceOrder } from '../learn/shuffle';
 import { useSound } from '../sound';
 import { ReadAloudButton } from '../read-aloud';
 import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
@@ -52,6 +53,7 @@ function FlipCard({
   flipped,
   revealed,
   chosen,
+  order,
   onTurn,
   onChoose,
   onExplain,
@@ -60,6 +62,8 @@ function FlipCard({
   flipped: boolean;
   revealed: boolean;
   chosen: number | null;
+  /** F22b: the order to show the choices in (their stored positions); stored order if unset. */
+  order?: number[];
   onTurn: () => void;
   onChoose: (option: number) => void;
   /** Opens the Explain steps; left out while they are open. */
@@ -105,7 +109,7 @@ function FlipCard({
                 its height and nothing below the card moves (Codex on #441). */}
             {choice && (
               <div role="group" aria-label="Choose an answer" className="flip-card__choices">
-                {card.options!.map((option, index) => (
+                {(order ?? card.options!.map((_, i) => i)).map((index) => (
                   <button
                     key={index}
                     type="button"
@@ -113,7 +117,7 @@ function FlipCard({
                     disabled={flipped}
                     onClick={() => onChoose(index)}
                   >
-                    <MathText text={option} subject={card.subjectId} />
+                    <MathText text={card.options![index]!} subject={card.subjectId} />
                   </button>
                 ))}
               </div>
@@ -206,6 +210,13 @@ function ReviewSession({
   const [revealed, setRevealed] = useState(false);
   /** F20: the choice tapped on a multiple choice card. */
   const [chosen, setChosen] = useState<number | null>(null);
+  /** F22b: a choice card shows its choices shuffled, fresh each time it is served. */
+  const served = queue[index];
+  const choiceOrder = useServedChoiceOrder(
+    served && isChoiceCard(served) ? served.options : undefined,
+    served?.id,
+    index,
+  );
   const [explaining, setExplaining] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<'start' | 'review' | 'finish' | null>(null);
@@ -367,6 +378,7 @@ function ReviewSession({
         flipped={flipped}
         revealed={revealed}
         chosen={chosen}
+        order={choiceOrder}
         onTurn={turn}
         onChoose={choose}
         onExplain={explaining ? undefined : () => setExplaining(true)}
@@ -375,7 +387,7 @@ function ReviewSession({
         text={
           flipped
             ? [card.back, card.sourceRef].filter(Boolean).join('. ')
-            : [card.front, ...(card.options ?? [])].join('. ')
+            : [card.front, ...(choiceOrder ?? []).map((i) => card.options![i]!)].join('. ')
         }
         label="Read the card aloud"
       />

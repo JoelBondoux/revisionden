@@ -181,7 +181,8 @@ Tags: #product #rules #limits #defaults
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, working 20,
   long answer 30; part marks earn part.
 - Multiple choice options are shuffled each serve (F22; "None/All/Both/Neither of …" stay last);
-  marking uses the option's original position, never where it was shown.
+  marking uses the option's original position, never where it was shown. A flashcard made from a
+  multiple choice question shuffles its choices the same way (F22b).
 - The 14 original rewards keep their ids and avatar items (the 100-day streak unlocks two: crown
   and Alien skin). They are now part of the five-year catalogue (see "Rewards progression").
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, worked maths
@@ -287,9 +288,12 @@ Tags: #product #rules #limits #defaults
   focus stays in it. The student's avatar on the Me item sits in its own ring, head leaning out. The map's
   Today strip moved to Home: the map is now topics only. Code: `apps/web/src/features/home/`,
   `apps/web/src/features/juice/pip/`; e2e `e2e/tests/home.spec.ts`.
-- Map layout (J15c, the winding map from the owner-approved all-themes mockup, revision 5): a big
-  subject box (Pip dressed for the subject, Change) that opens Subject selection; then one unit at
-  a time in a sideways pager (swipe, arrows, arrow keys, dots). Each unit's route is generated from
+- Map layout (J15c, the winding map from the owner-approved all-themes mockup, revision 5; header
+  slimmed in UX-2): one compact line, the subject and level on the top bar's subject chip
+  ("Maths · Higher ▾", name "Maths · Higher, change subject") opening Your subjects; on the map it
+  is the only subject control (the top bar shows the streak there instead), and the path starts in
+  the top third of a 412 x 915 phone; then one unit at a time in a sideways pager (swipe, arrows, arrow keys, dots under the
+  unit heading). Each unit's route is generated from
   a seed (subject + unit) and climbs from the first topic at the bottom to the unit challenge at
   the top, opening on the current topic (the next mission's topic, with a "You are here" tag).
   On a short phone where the unit's scroller runs on under the bottom nav (320 x 640), the
@@ -324,8 +328,12 @@ Tags: #product #rules #limits #defaults
   device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
   map; a subject the student no longer takes falls back to the API default. Cards' deck is not
   split by subject, so switching there changes only what Home and Learn show. Picker and sheet
-  order: the current subject, then the others with questions (in the order the family added them),
-  then the coming-soon ones folded into one "N more subjects coming soon" line.
+  order (lead's ruling): subjects the student has practised, most recent first (`/map` sends
+  `lastPractisedAt` per subject, the time of the last answer, or null), then the others with
+  questions in the order the family added them, then the coming-soon ones folded into one "N more
+  subjects coming soon" line (a current coming-soon subject stays at the top). Pupils cannot add
+  subjects (a parent's choice, `/parent/subjects/:studentId`), so the picker ends "Want a different
+  subject? Ask a parent", linking to `/ask-a-parent`.
 - Daily flashcard limit (F11, owner 2026-11-26): 20 review cards a day (`DAILY_CARD_LIMIT`),
   "10 more" on request (`EXTRA_CARDS`). Badge and "Due today" show today's remaining (0–20).
   Order: relearning, most overdue for its interval, then weak spots, then recent wrong answers.
@@ -538,6 +546,9 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
+  `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
+  the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -735,6 +746,14 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
+  source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
+  by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
+  and it never supports a factual claim: only quoted sources, declared facts and definitions, and
+  what the engine established do. For a CS template item whose `revisionden-cs-engine` check
+  passed, the reviewer sees that check's own record of what the recheck established, word for word,
+  and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
+  engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
   `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
@@ -782,7 +801,11 @@ Tags: #product #rules #limits #defaults
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem fails the item. Real models never run in
-  tests or CI.
+  tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
+  bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
+  LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
+  S4, lead ruling on #510).
 - Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
   in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
 - Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,

@@ -115,17 +115,31 @@ export function reviewPrompt(item) {
   // What the maths engine really checked (mathsChecks in scripts/content/validate.mjs): a numeric
   // answer against verify.expression; a worked answer, and its model solution steps when it has
   // them. Never the explanation or the hint, so the reviewer must not be told they were checked.
-  const checked =
-    item.type === 'numeric'
+  // A CS template item (S5) is checked by the CS engine: it wrote the answer and the template's
+  // recheck recomputed it by a second method. Only a passing check says so (agreed with S4).
+  const csCheck = (item.verification?.checks ?? []).find(
+    (c) => c.name === 'maths-engine' && c.tool === 'revisionden-cs-engine' && c.result === 'pass',
+  );
+  const csChecked = Boolean(csCheck);
+  const checked = csChecked
+    ? 'the answer'
+    : item.type === 'numeric'
       ? 'the answer'
       : item.type === 'worked_maths'
         ? Array.isArray(item.steps) && item.steps.length > 0
           ? 'the answer and the model solution steps'
           : 'the answer'
         : null;
-  const engine = checked
-    ? `The maths engine has checked ${checked}, and nothing else.`
-    : 'The maths engine has not checked this item.';
+  // Lead ruling 2026-12-01: say exactly what the recheck established for this item, from the
+  // check's own record (each template writes it; services/maths tests tie it to the check).
+  const engine = csChecked
+    ? `The CS engine checked this item. Its record of what its recheck established: "${csCheck.notes ?? 'the answer was computed and a second method agreed.'}" It checked nothing else.`
+    : checked
+      ? `The maths engine has checked ${checked}, and nothing else.`
+      : 'The maths engine has not checked this item.';
+  // A CS item always says what its engine checked, so a correct computed answer is not reported
+  // as unsupported (blind failures still go to individual review, lead ruling 2026-11-27).
+  const engineNote = csChecked ? ['', engine] : [];
   // A hint nudges the method: what the engine checked backs it, not necessarily the specification
   // text. A new fact in it still needs a source (rule 7).
   const hint =
@@ -175,13 +189,25 @@ export function reviewPrompt(item) {
                 `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
               ]
             : []),
-          'A claim that matches a declared fact or definition is not unsupported_claim. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared. List in facts_relied_on the numbers of the declared facts you relied on.',
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is not unsupported_claim. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
         ]
       : [];
+  // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
+  // no quoted text by policy. It places the question in the specification; it is no reason to
+  // fail the item, but it never backs a factual claim.
+  const located = item.citations.some((c) => c.source_type === 'location');
+  const location = located
+    ? [
+        '',
+        'Some sources are cited by location only, by policy: the publisher does not allow its text to be quoted, so no quoted text is shown. Such a source shows where the topic sits in the specification. Its missing text is not grounds for outside_specification or unsupported_claim. It never supports a factual claim: only quoted sources, declared facts and definitions, and what the engine checked do.',
+      ]
+    : [];
   const sources = item.citations.map(
     (c, i) =>
       `${i + 1}. ${c.publisher}, ${c.title} (${c.document_ref}), ${c.location}; supports ${c.supports.join(', ')}:\n` +
-      `   "${c.quote ?? '(no quote yet)'}"`,
+      (c.source_type === 'location'
+        ? '   (cited by location only, by policy; no quoted text)'
+        : `   "${c.quote ?? '(no quote yet)'}"`),
   );
   return {
     system: SYSTEM,
@@ -189,10 +215,12 @@ export function reviewPrompt(item) {
       `Item:\n${JSON.stringify(shown, null, 2)}`,
       ...numbering,
       ...typed,
+      ...engineNote,
       ...hint,
       ...explanation,
       ...order,
       ...declared,
+      ...location,
       '',
       'Official sources:',
       ...sources,
