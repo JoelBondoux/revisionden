@@ -617,7 +617,7 @@ Tags: #product #rules #limits #defaults
   the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
   `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
-  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay

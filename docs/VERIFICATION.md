@@ -225,10 +225,10 @@ Two rules hold for every one of these methods:
   as f(g(x)) with f = sqrt(x)^2 and g = -1 is an error, not -1 (`calculus.parts_domain`, the
   one place parts become a domain). Not covered: `implicit_derivative` as an expression, which
   has two letters; it is compared on the curve by algebra only (recorded limit).
-  Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
-  as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
-  so counts as expanded. Content validation matches live marking on this rather than being
-  stricter than what the learner is held to.
+  `expanded` follows the live-marking rule (F33): no bracketed sum is left in the answer as
+  written, so 2(x - 1) + 1 is not expanded and 2x - 1 is. Content validation and live marking
+  share this one rule. (This replaces the limit recorded earlier on 2026-12-01, when such an
+  answer still counted as expanded.)
 
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
