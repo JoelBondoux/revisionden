@@ -1,6 +1,10 @@
 [
   {
     "id": "gcse-maths-h-g17-0101",
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 2,
@@ -115,6 +119,10 @@
   },
   {
     "id": "gcse-maths-h-g17-0102",
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 2,
@@ -229,6 +237,7 @@
   },
   {
     "id": "gcse-maths-h-g17-0103",
+    "relies_on": ["gcse-maths-result-circle-area"],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 2,
@@ -343,6 +352,10 @@
   },
   {
     "id": "gcse-maths-h-g17-0104",
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 3,
@@ -457,6 +470,7 @@
   },
   {
     "id": "gcse-maths-h-g17-0105",
+    "relies_on": ["gcse-maths-result-circle-area"],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 3,
@@ -944,6 +958,7 @@
   },
   {
     "id": "gcse-maths-h-g17-0110",
+    "relies_on": ["gcse-maths-result-circle-area"],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 3,
@@ -1058,6 +1073,10 @@
   },
   {
     "id": "gcse-maths-h-g17-0111",
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g17",
     "type": "flashcard",
     "difficulty": 1,
@@ -1163,6 +1182,10 @@
   },
   {
     "id": "gcse-maths-h-g17-0112",
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g17",
     "type": "flashcard",
     "difficulty": 1,
@@ -1268,6 +1291,7 @@
   },
   {
     "id": "gcse-maths-h-g17-0113",
+    "relies_on": ["gcse-maths-result-circle-area"],
     "topic": "gcse-maths-h-g17",
     "type": "flashcard",
     "difficulty": 1,
@@ -1373,6 +1397,7 @@
   },
   {
     "id": "gcse-maths-h-g17-0114",
+    "relies_on": ["gcse-maths-result-circle-area"],
     "topic": "gcse-maths-h-g17",
     "type": "numeric",
     "difficulty": 3,
