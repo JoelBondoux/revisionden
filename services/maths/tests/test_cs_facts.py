@@ -80,7 +80,7 @@ def test_the_item_schema_allows_exactly_the_engine_fact_kinds():
     import json
     from pathlib import Path
 
-    from app import facts
+    from app import calculus, facts, functions, partial_fractions
     from app.cs import facts as cs_facts
 
     schema = json.loads((Path(__file__).resolve().parents[3]
@@ -88,8 +88,9 @@ def test_the_item_schema_allows_exactly_the_engine_fact_kinds():
     allowed = set(schema["properties"]["facts"]["items"]["properties"]["engine"]["properties"]
                   ["kind"]["enum"])
     assert set(cs_facts.KINDS) <= allowed
+    a_level = set(calculus.KINDS) | set(functions.KINDS) | set(partial_fractions.KINDS)
     assert allowed - {"identity", "value", "solve", "expression", "formula"} == set(
-        facts.KINDS) | set(cs_facts.KINDS)
+        facts.KINDS) | set(cs_facts.KINDS) | a_level
 
 
 @pytest.mark.parametrize("expression", ["(2 + 3", "2 ^ -1", "7 DIV 0", "7 MOD 0", "2 3", "2 +",
