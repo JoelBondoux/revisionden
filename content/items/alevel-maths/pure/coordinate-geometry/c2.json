@@ -1,0 +1,1556 @@
+[
+  {
+    "id": "alevel-maths-c2-0101",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-c2-lp-equation-of-a-circle",
+    "expected_seconds": 70,
+    "prompt": "Find the equation of the circle with centre (2, -3) and radius 5.",
+    "answer": {
+      "expression": "(x - 2)^2 + (y + 3)^2 = 25"
+    },
+    "verify": {
+      "method": "circle",
+      "centre": ["2", "-3"],
+      "radius": "5"
+    },
+    "marks": 2,
+    "hint": "A circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2. Take care with the signs inside the brackets.",
+    "explanation": "Using (x - a)^2 + (y - b)^2 = r^2 with a = 2, b = -3 and r = 5: (x - 2)^2 + (y + 3)^2 = 25. The bracket for y has a plus sign because y - (-3) = y + 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:19Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:24Z",
+          "notes": "model answered \"(x-2)^2+(y+3)^2=25\"; expected \"(x - 2)^2 + (y + 3)^2 = 25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:26Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0102",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c2-lp-equation-of-a-circle",
+    "expected_seconds": 70,
+    "prompt": "Find the equation of the circle with centre (0, 4) and radius √7.",
+    "answer": {
+      "expression": "x^2 + (y - 4)^2 = 7"
+    },
+    "verify": {
+      "method": "circle",
+      "centre": ["0", "4"],
+      "radius": "sqrt(7)"
+    },
+    "marks": 2,
+    "hint": "A circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2. Take care with the signs inside the brackets.",
+    "explanation": "Using (x - a)^2 + (y - b)^2 = r^2 with a = 0, b = 4 and r = √7: x^2 + (y - 4)^2 = 7, because (√7)^2 = 7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:21Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:28Z",
+          "notes": "model answered \"x^2 + (y - 4)^2 = 7\"; expected \"x^2 + (y - 4)^2 = 7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:29Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0103",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-equation-of-a-circle",
+    "expected_seconds": 110,
+    "prompt": "A circle has centre (1, 1) and passes through the point (4, 5). Find the equation of the circle.",
+    "answer": {
+      "expression": "(x - 1)^2 + (y - 1)^2 = 25"
+    },
+    "verify": {
+      "method": "circle",
+      "centre": ["1", "1"],
+      "through": ["4", "5"]
+    },
+    "marks": 3,
+    "hint": "The radius is the distance from the centre to any point on the circle. Find r^2 from the two points, then use (x - a)^2 + (y - b)^2 = r^2.",
+    "explanation": "The radius squared is the squared distance from (1, 1) to (4, 5): (4 - 1)^2 + (5 - 1)^2 = 9 + 16 = 25. So the circle is (x - 1)^2 + (y - 1)^2 = 25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:22Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:32Z",
+          "notes": "model answered \"(x-1)^2+(y-1)^2=25\"; expected \"(x - 1)^2 + (y - 1)^2 = 25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:33Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0104",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-completing-the-square-for-a-circle",
+    "expected_seconds": 120,
+    "prompt": "A circle has equation x^2 + y^2 - 4x + 6y - 12 = 0. Find the radius of the circle.",
+    "answer": {
+      "value": "5"
+    },
+    "verify": {
+      "method": "circle",
+      "equation": "x^2 + y^2 - 4x + 6y - 12 = 0",
+      "find": "radius"
+    },
+    "marks": 3,
+    "hint": "Complete the square for the x terms and for the y terms separately. This gives the form (x - a)^2 + (y - b)^2 = r^2, with centre (a, b) and radius r.",
+    "explanation": "Completing the square: x^2 - 4x = (x - 2)^2 - 4 and y^2 + 6y = (y + 3)^2 - 9. So (x - 2)^2 + (y + 3)^2 - 4 - 9 - 12 = 0, which is (x - 2)^2 + (y + 3)^2 = 25. The radius is √25 = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "completing the square to find the centre and radius of a circle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:23Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:35Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:36Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0105",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-completing-the-square-for-a-circle",
+    "expected_seconds": 120,
+    "prompt": "A circle has equation x^2 + y^2 + 10x - 2y + 10 = 0. Find the x-coordinate of the centre of the circle.",
+    "answer": {
+      "value": "-5"
+    },
+    "verify": {
+      "method": "circle",
+      "equation": "x^2 + y^2 + 10x - 2y + 10 = 0",
+      "find": "centre_x"
+    },
+    "marks": 3,
+    "hint": "Complete the square for the x terms and for the y terms separately. This gives the form (x - a)^2 + (y - b)^2 = r^2, with centre (a, b) and radius r.",
+    "explanation": "Completing the square: x^2 + 10x = (x + 5)^2 - 25 and y^2 - 2y = (y - 1)^2 - 1. So (x + 5)^2 + (y - 1)^2 = 25 + 1 - 10 = 16. The centre is (-5, 1), so its x-coordinate is -5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "completing the square to find the centre and radius of a circle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:24Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:38Z",
+          "notes": "model answered \"-5\"; expected \"-5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:39Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0106",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-completing-the-square-for-a-circle",
+    "expected_seconds": 110,
+    "prompt": "A circle has equation x^2 + y^2 - 8y - 9 = 0. Find the y-coordinate of the centre of the circle.",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "method": "circle",
+      "equation": "x^2 + y^2 - 8y - 9 = 0",
+      "find": "centre_y"
+    },
+    "marks": 3,
+    "hint": "Complete the square for the x terms and for the y terms separately. This gives the form (x - a)^2 + (y - b)^2 = r^2, with centre (a, b) and radius r.",
+    "explanation": "There is no x term, so only the y terms need completing: y^2 - 8y = (y - 4)^2 - 16. So x^2 + (y - 4)^2 = 16 + 9 = 25. The centre is (0, 4), so its y-coordinate is 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "completing the square to find the centre and radius of a circle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:25Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:42Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:43Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0107",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-completing-the-square-for-a-circle",
+    "expected_seconds": 120,
+    "prompt": "A circle has equation x^2 + y^2 + 6x - 4y - 3 = 0. Find the radius of the circle.",
+    "answer": {
+      "value": "4"
+    },
+    "verify": {
+      "method": "circle",
+      "equation": "x^2 + y^2 + 6x - 4y - 3 = 0",
+      "find": "radius"
+    },
+    "marks": 3,
+    "hint": "Complete the square for the x terms and for the y terms separately. This gives the form (x - a)^2 + (y - b)^2 = r^2, with centre (a, b) and radius r.",
+    "explanation": "Completing the square: x^2 + 6x = (x + 3)^2 - 9 and y^2 - 4y = (y - 2)^2 - 4. So (x + 3)^2 + (y - 2)^2 = 9 + 4 + 3 = 16. The radius is √16 = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "completing the square to find the centre and radius of a circle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:27Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:45Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:46Z",
+          "notes": "no problems found; relied on declared fact 1 (The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0108",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-angle-in-a-semicircle",
+    "expected_seconds": 150,
+    "prompt": "The points P(1, 2), Q(7, 10) and R(1, 10) lie on a circle. Angle PRQ is a right angle. Find the equation of the circle.",
+    "answer": {
+      "expression": "(x - 4)^2 + (y - 6)^2 = 25"
+    },
+    "verify": {
+      "method": "circle",
+      "points": [
+        ["1", "2"],
+        ["7", "10"],
+        ["1", "10"]
+      ]
+    },
+    "marks": 4,
+    "hint": "The angle in a semicircle is a right angle. So if a triangle in a circle has a right angle, the side opposite that angle is a diameter. The centre is the midpoint of the diameter.",
+    "explanation": "The angle at R is a right angle, so PQ is a diameter. The centre is the midpoint of PQ: ((1 + 7)/2, (2 + 10)/2) = (4, 6). The radius squared is the squared distance from (4, 6) to P: 3^2 + 4^2 = 25. So the circle is (x - 4)^2 + (y - 6)^2 = 25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      },
+      {
+        "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",
+        "ask": "What are the coordinates of the midpoint of the points (a, b) and (c, d)?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + c)/2 - a = c - (a + c)/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the angle in a semicircle is a right angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:28Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:49Z",
+          "notes": "model answered \"(x-4)^2+(y-6)^2=25\"; expected \"(x - 4)^2 + (y - 6)^2 = 25\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0109",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-angle-in-a-semicircle",
+    "expected_seconds": 150,
+    "prompt": "The points P(-2, 0), Q(4, 8) and R(4, 0) lie on a circle. Angle PRQ is a right angle. Find the equation of the circle.",
+    "answer": {
+      "expression": "(x - 1)^2 + (y - 4)^2 = 25"
+    },
+    "verify": {
+      "method": "circle",
+      "points": [
+        ["-2", "0"],
+        ["4", "8"],
+        ["4", "0"]
+      ]
+    },
+    "marks": 4,
+    "hint": "The angle in a semicircle is a right angle. So if a triangle in a circle has a right angle, the side opposite that angle is a diameter. The centre is the midpoint of the diameter.",
+    "explanation": "The angle at R is a right angle, so PQ is a diameter. The centre is the midpoint of PQ: ((-2 + 4)/2, (0 + 8)/2) = (1, 4). The radius squared is the squared distance from (1, 4) to P: 3^2 + 4^2 = 25. So the circle is (x - 1)^2 + (y - 4)^2 = 25.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The circle with centre (a, b) and radius r has equation (x - a)^2 + (y - b)^2 = r^2.",
+        "ask": "What is the equation of the circle with centre (a, b) and radius r?"
+      },
+      {
+        "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",
+        "ask": "What are the coordinates of the midpoint of the points (a, b) and (c, d)?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + c)/2 - a = c - (a + c)/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the angle in a semicircle is a right angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:29Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:57Z",
+          "notes": "model answered \"(x-1)^2+(y-4)^2=25\"; expected \"(x - 1)^2 + (y - 4)^2 = 25\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0110",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c2-lp-angle-in-a-semicircle",
+    "expected_seconds": 160,
+    "prompt": "The points P(0, 0), Q(8, 6) and R(1, 7) lie on a circle. The gradient of PR is 7 and the gradient of QR is -1/7. Find the radius of the circle.",
+    "answer": {
+      "value": "5"
+    },
+    "verify": {
+      "method": "circle",
+      "points": [
+        ["0", "0"],
+        ["8", "6"],
+        ["1", "7"]
+      ],
+      "find": "radius"
+    },
+    "marks": 4,
+    "hint": "Multiply the two gradients: if the answer is -1 the lines are perpendicular, so the angle at R is a right angle. The side opposite a right angle in a circle is a diameter.",
+    "explanation": "The gradients multiply to 7 × (-1/7) = -1, so PR and QR are perpendicular and the angle at R is a right angle. So PQ is a diameter. Its length is √(8^2 + 6^2) = √100 = 10, so the radius is 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the angle in a semicircle is a right angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:31Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:03Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:06Z",
+          "notes": "unsupported_claim (hint): The statement 'The side opposite a right angle in a circle is a diameter' is a new factual claim not covered by the declared fact or the quoted source. The only quoted source says 'the angle in a semicircle is a right angle', which is the converse direction from diameter to right angle, not right angle to diameter.; unsupported_claim (explanation): The step 'So PQ is a diameter' is not backed by the quoted source. The source supports 'the angle in a semicircle is a right angle', but this uses the converse: if an angle subtended by a chord is a right angle, then that chord is a diameter.; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0111",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-perpendicular-from-the-centre-to-a-chord",
+    "expected_seconds": 150,
+    "prompt": "The points A(1, 2) and B(5, 4) lie on a circle. Find the equation of the straight line through the centre of the circle that is perpendicular to the chord AB. Give your answer in the form y = mx + c.",
+    "answer": {
+      "expression": "y = -2x + 9"
+    },
+    "verify": {
+      "method": "line",
+      "bisects": [
+        ["1", "2"],
+        ["5", "4"]
+      ],
+      "layout": "explicit"
+    },
+    "marks": 4,
+    "hint": "The perpendicular from the centre to a chord bisects the chord. So this line passes through the midpoint of the chord and is perpendicular to it.",
+    "explanation": "The line passes through the midpoint of AB, which is ((1 + 5)/2, (2 + 4)/2) = (3, 3). The gradient of AB is (4 - 2)/(5 - 1) = 1/2, so the perpendicular gradient is -2. So y - 3 = -2(x - 3), which gives y = -2x + 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      },
+      {
+        "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",
+        "ask": "What are the coordinates of the midpoint of the points (a, b) and (c, d)?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + c)/2 - a = c - (a + c)/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the perpendicular from the centre to a chord bisects the chord",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:32Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:10Z",
+          "notes": "model answered \"y = -2x + 8\"; expected \"y = -2x + 9\"; maths engine: not the same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0112",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c2-lp-perpendicular-from-the-centre-to-a-chord",
+    "expected_seconds": 170,
+    "prompt": "The points A(-2, 1) and B(4, 5) lie on a circle. Find the equation of the straight line through the centre of the circle that is perpendicular to the chord AB. Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": {
+      "expression": "3x + 2y - 9 = 0"
+    },
+    "verify": {
+      "method": "line",
+      "bisects": [
+        ["-2", "1"],
+        ["4", "5"]
+      ],
+      "layout": "integer"
+    },
+    "marks": 4,
+    "hint": "The perpendicular from the centre to a chord bisects the chord. So this line passes through the midpoint of the chord and is perpendicular to it.",
+    "explanation": "The line passes through the midpoint of AB, which is ((-2 + 4)/2, (1 + 5)/2) = (1, 3). The gradient of AB is (5 - 1)/(4 + 2) = 2/3, so the perpendicular gradient is -3/2. So y - 3 = -(3/2)(x - 1). Multiplying by 2, 2y - 6 = -3x + 3, so 3x + 2y - 9 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      },
+      {
+        "statement": "The midpoint of the points (a, b) and (c, d) is ((a + c)/2, (b + d)/2): each coordinate is halfway between the two.",
+        "ask": "What are the coordinates of the midpoint of the points (a, b) and (c, d)?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(a + c)/2 - a = c - (a + c)/2"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the perpendicular from the centre to a chord bisects the chord",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:33Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:16Z",
+          "notes": "model answered \"3x + 2y + 1 = 0\"; expected \"3x + 2y - 9 = 0\"; maths engine: not the same expression"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0113",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-perpendicular-from-the-centre-to-a-chord",
+    "expected_seconds": 100,
+    "prompt": "The points A(0, 4) and B(6, 0) lie on a circle. A straight line passes through the centre of the circle and is perpendicular to the chord AB. Find the gradient of this line. Give your answer as a fraction.",
+    "answer": {
+      "value": "3/2",
+      "form": "fraction"
+    },
+    "verify": {
+      "method": "line",
+      "bisects": [
+        ["0", "4"],
+        ["6", "0"]
+      ],
+      "find": "gradient"
+    },
+    "marks": 2,
+    "hint": "Find the gradient of the chord first. The line is perpendicular to the chord, so the two gradients multiply to give -1.",
+    "explanation": "The gradient of AB is (0 - 4)/(6 - 0) = -2/3. A perpendicular line has gradient 3/2, because (-2/3) × (3/2) = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the perpendicular from the centre to a chord bisects the chord",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:34Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:21Z",
+          "notes": "model answered \"3/2\"; expected \"3/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:23Z",
+          "notes": "unsupported_claim (question): The question relies on the fact that a line through the centre of a circle perpendicular to a chord is the perpendicular bisector of that chord, so its gradient can be found from the chord alone. The only quoted source states this for a perpendicular from the centre to a chord, but the item does not cite any source connecting that to the requested line beyond the circle context. More directly, the explanation and hint solve the problem using only the general fact about perpendicular gradients, not the cited circle theorem.; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.); confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0114",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-tangent-to-a-circle",
+    "expected_seconds": 150,
+    "prompt": "The point (3, 4) lies on the circle x^2 + y^2 = 25. Find the equation of the tangent to the circle at this point. Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": {
+      "expression": "3x + 4y - 25 = 0"
+    },
+    "verify": {
+      "method": "circle_tangent",
+      "equation": "x^2 + y^2 = 25",
+      "at": ["3", "4"],
+      "layout": "integer"
+    },
+    "marks": 4,
+    "hint": "The tangent is perpendicular to the radius at the point where it touches the circle. Find the gradient of the radius first, then the perpendicular gradient.",
+    "explanation": "The centre is (0, 0), so the radius to (3, 4) has gradient 4/3. The tangent is perpendicular to it, so its gradient is -3/4. So y - 4 = -(3/4)(x - 3). Multiplying by 4, 4y - 16 = -3x + 9, so 3x + 4y - 25 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the radius of a circle at a given point on its circumference is perpendicular to the tangent to the circle at that point",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle_tangent); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:35Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:26Z",
+          "notes": "model answered \"3x + 4y - 25 = 0\"; expected \"3x + 4y - 25 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:28Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0115",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c2-lp-tangent-to-a-circle",
+    "expected_seconds": 170,
+    "prompt": "The point (5, 3) lies on the circle (x - 2)^2 + (y + 1)^2 = 25. Find the equation of the tangent to the circle at this point. Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": {
+      "expression": "3x + 4y - 27 = 0"
+    },
+    "verify": {
+      "method": "circle_tangent",
+      "equation": "(x - 2)^2 + (y + 1)^2 = 25",
+      "at": ["5", "3"],
+      "layout": "integer"
+    },
+    "marks": 4,
+    "hint": "The tangent is perpendicular to the radius at the point where it touches the circle. Find the gradient of the radius first, then the perpendicular gradient.",
+    "explanation": "The centre is (2, -1), so the radius to (5, 3) has gradient (3 + 1)/(5 - 2) = 4/3. The tangent has gradient -3/4. So y - 3 = -(3/4)(x - 5). Multiplying by 4, 4y - 12 = -3x + 15, so 3x + 4y - 27 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the radius of a circle at a given point on its circumference is perpendicular to the tangent to the circle at that point",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle_tangent); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:36Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:30Z",
+          "notes": "model answered \"3x + 4y - 27 = 0\"; expected \"3x + 4y - 27 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:33Z",
+          "notes": "unsupported_claim (question): The prompt states that the point (5, 3) lies on the circle (x - 2)^2 + (y + 1)^2 = 25, but the quoted source only supports the radius-tangent perpendicular fact and does not support this specific claim. The point does satisfy the equation, but this factual claim is not backed by a quoted source or a declared fact.; unsupported_claim (explanation): The explanation states 'The centre is (2, -1)'. This is mathematically correct from the circle's equation, but that claim is not backed by the quoted source or a declared fact.; unsupported_claim (explanation): The explanation states that the radius to (5, 3) has gradient (3 + 1)/(5 - 2) = 4/3. This is mathematically correct, but the claim about how to compute that gradient is not backed by the quoted source or a declared fact.; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0116",
+    "topic": "alevel-maths-c2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-tangent-to-a-circle",
+    "expected_seconds": 110,
+    "prompt": "The point (3, 5) lies on the circle (x - 1)^2 + (y - 2)^2 = 13. Find the gradient of the tangent to the circle at this point. Give your answer as a fraction.",
+    "answer": {
+      "value": "-2/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "method": "circle_tangent",
+      "equation": "(x - 1)^2 + (y - 2)^2 = 13",
+      "at": ["3", "5"],
+      "find": "gradient"
+    },
+    "marks": 3,
+    "hint": "The tangent is perpendicular to the radius at the point where it touches the circle. Find the gradient of the radius first, then the perpendicular gradient.",
+    "explanation": "The centre is (1, 2), so the radius to (3, 5) has gradient (5 - 2)/(3 - 1) = 3/2. The tangent is perpendicular to the radius, so its gradient is -2/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": {
+          "kind": "identity",
+          "equation": "1*1 + m*(-1/m) = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "the radius of a circle at a given point on its circumference is perpendicular to the tangent to the circle at that point",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method circle_tangent); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:37Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:36Z",
+          "notes": "model answered \"-1/3\"; expected \"-2/3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:39Z",
+          "notes": "unsupported_claim (explanation): The statement 'The centre is (1, 2)' is a factual claim used in the solution, but it is not covered by the declared fact or the quoted official source. No source is provided for identifying the centre from the equation (x - 1)^2 + (y - 2)^2 = 13.; unsupported_claim (explanation): The step 'the radius to (3, 5) has gradient (5 - 2)/(3 - 1) = 3/2' uses the formula for gradient between two points, but that formula is not supported by the declared fact or the quoted official source.; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0117",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-where-a-line-meets-a-circle",
+    "expected_seconds": 150,
+    "prompt": "The line y = x + 1 meets the circle x^2 + y^2 = 25 at two points. Find the x-coordinates of these points.",
+    "answer": {
+      "solutions": ["3", "-4"]
+    },
+    "verify": {
+      "method": "intersection",
+      "equations": ["y = x + 1", "x^2 + y^2 = 25"],
+      "find": "x"
+    },
+    "marks": 4,
+    "hint": "Substitute the equation of the line into the equation of the circle. This gives a quadratic in x: its solutions are the x-coordinates where the line meets the circle.",
+    "explanation": "Substituting y = x + 1: x^2 + (x + 1)^2 = 25, so 2x^2 + 2x + 1 = 25 and x^2 + x - 12 = 0. This factorises as (x - 3)(x + 4) = 0, so x = 3 or x = -4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:39Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:41Z",
+          "notes": "model answered \"3, -4\"; expected \"3, -4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:42Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0118",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c2-lp-where-a-line-meets-a-circle",
+    "expected_seconds": 130,
+    "prompt": "The line y = 2x meets the circle x^2 + y^2 = 20 at two points. Find the x-coordinates of these points.",
+    "answer": {
+      "solutions": ["2", "-2"]
+    },
+    "verify": {
+      "method": "intersection",
+      "equations": ["y = 2x", "x^2 + y^2 = 20"],
+      "find": "x"
+    },
+    "marks": 3,
+    "hint": "Substitute the equation of the line into the equation of the circle. This gives a quadratic in x: its solutions are the x-coordinates where the line meets the circle.",
+    "explanation": "Substituting y = 2x: x^2 + 4x^2 = 20, so 5x^2 = 20 and x^2 = 4. So x = 2 or x = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:40Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:44Z",
+          "notes": "model answered \"2,-2\"; expected \"2, -2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:46Z",
+          "notes": "unsupported_claim (explanation): The explanation states that substituting y = 2x into x^2 + y^2 = 20 gives x^2 + 4x^2 = 20, then 5x^2 = 20 and x^2 = 4, but the only quoted source is a high-level specification statement about using the equation of a circle. It does not explicitly support these algebraic steps, and the instructions require any factual claim in the explanation to have a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c2-0119",
+    "topic": "alevel-maths-c2",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c2-lp-where-a-line-meets-a-circle",
+    "expected_seconds": 150,
+    "prompt": "The line x + y = 4 meets the circle x^2 + y^2 = 8 at exactly one point. Find the x-coordinate of this point.",
+    "answer": {
+      "solutions": ["2"]
+    },
+    "verify": {
+      "method": "intersection",
+      "equations": ["x + y = 4", "x^2 + y^2 = 8"],
+      "find": "x"
+    },
+    "marks": 4,
+    "hint": "Substitute the equation of the line into the equation of the circle. This gives a quadratic in x: its solutions are the x-coordinates where the line meets the circle.",
+    "explanation": "Substituting y = 4 - x: x^2 + (4 - x)^2 = 8, so 2x^2 - 8x + 16 = 8 and x^2 - 4x + 4 = 0. This is (x - 2)^2 = 0, so x = 2 only. The repeated root shows that the line is a tangent to the circle.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+        "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C2); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:41Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:48Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:50Z",
+          "notes": "unsupported_claim (explanation): The statement 'The repeated root shows that the line is a tangent to the circle' is a new factual claim not supported by the quoted source. The only cited source supports using the equation of a circle, but does not back up this tangent criterion."
+        }
+      ]
+    }
+  }
+]

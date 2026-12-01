@@ -502,9 +502,11 @@ Tags: #product #rules #limits #defaults
   points with 3 items each; and differentiation (G1 to G6), 69 draft items in
   `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each; and
   integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
-  learning points with 3 items each. Every item has a hint and an explanation, and every numeric
+  learning points with 3 items each. Coordinate geometry (C1 to C4): 67 draft items in
+  `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with 3 or 4 items
+  each. Every item has a hint and an explanation, and every numeric
   or worked answer is worked out or checked by the maths engine from the question itself (none is
-  author-checked). 65 items list `facts` (37 with an engine proof) and the fact-check stage has
+  author-checked). 93 items list `facts` (56 with an engine proof) and the fact-check stage has
   not been run. Worked items that use the A-Level engine methods stay draft until the app marks
   them through the engine (final line only; indefinite integrals by the `integral` method). Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data

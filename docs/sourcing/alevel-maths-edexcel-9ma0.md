@@ -320,6 +320,77 @@ S6.
   ln|y|, as the reviewer rightly asked; (3) the three "using a solution" prompts now state the
   differential equation the formula solves, so they sit squarely under H8.
 
+## Items, Pure: coordinate geometry (C1 to C4)
+
+67 draft items in `content/items/alevel-maths/pure/coordinate-geometry/` (`c1.json` to `c4.json`):
+19 numeric and 48 worked maths. 21 learning points, 3 or 4 items each. Every item has a hint and
+an explanation. Written engine-first: the coordinate geometry methods (`line`, `circle`,
+`circle_tangent`, `intersection`, `cartesian`; `services/maths/app/coordinate.py`) were built
+before any item, and no answer was ever checked against an equation typed by S6.
+
+| Reference | Items | Learning points                                                                                                                                                             |
+| --------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1        | 22    | equation from a point and a gradient; line through two points; gradient and intercepts; parallel lines; perpendicular lines; where two lines meet; straight line models     |
+| C2        | 19    | equation of a circle; completing the square for a circle; angle in a semicircle; perpendicular from the centre to a chord; tangent to a circle; where a line meets a circle |
+| C3        | 17    | parametric to Cartesian; eliminating a trigonometric parameter; the part of a curve that is traced; points on a parametric curve; Cartesian to parametric                   |
+| C4        | 9     | position at a time; times from the model; path of the model                                                                                                                 |
+
+- **Answers.** All 67 items pass the maths engine. 55 are worked out by the engine from how the
+  question gives the line, circle or curve: `line` (22), `circle` (10),
+  `circle_tangent` (3), `intersection` (6) and `cartesian`
+  (14). The other 12 substitute into, or solve, an equation the question states in
+  full (points on a parametric curve, Cartesian to parametric, position at a time, times from
+  the model).
+- **Part of a curve.** Six `cartesian` items trace only part of their curve (x = t², y = t⁴ is
+  y = x² for x ≥ 0 only; a path for 0 ≤ t ≤ 6). Each states the part to the engine (`x_range`),
+  which checks it is exactly what the parametric equations reach; the prompt asks for the valid
+  values of x and the explanation gives them. The typed answer is the equation alone.
+- **Not written, because the engine cannot decide them** (it reports so): a Cartesian equation
+  for half a circle (a restricted angle) and for a circle traced twice (cos 2t, sin 2t).
+- **Citations.** One DfE citation per item, `supports: ["question"]`. The circle property items
+  quote the property itself from C2 ("the angle in a semicircle is a right angle", "the
+  perpendicular from the centre to a chord bisects the chord", "the radius of a circle at a given
+  point on its circumference is perpendicular to the tangent to the circle at that point"), and
+  the model items quote "Be able to use straight line models in a variety of contexts".
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 28 items. 19 have a
+  maths engine proof for every fact: parallel lines have equal gradients; perpendicular gradients
+  multiply to -1; the midpoint formula; cos² t + sin² t = 1; cos 2t = 2cos² t - 1. 9 rest on the
+  meaning of (x - a)² + (y - b)² = r² (centre (a, b), radius r), which the DfE names as a form but
+  does not state, and which has no engine proof: it waits for the fact-check stage.
+- **Marking note.** These worked items stay draft, like the calculus ones: an equation "in any
+  form" can only be marked through the engine's own method (2x - y + 1 = 0 is right for
+  y = 2x + 1 but is not an equal expression).
+
+### Checks run (2026-12-01)
+
+| Step                 | Result                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 67 pass, all exact                                                                                                                                                    |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 55 pass, 12 fail (4 model slips, 8 format mismatches; none is an error in the item)                                                      |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 41 pass, 16 fail (15 "unsupported claim" only; 1 reviewer arithmetic slip); 10 items edited after their review have no review record yet |
+| 4b Fact check        | **Not run** (capped): 28 items list `facts`, 19 with an engine proof for every fact                                                                                   |
+| 5 Maths engine       | 67 of 67 pass; 55 worked out by the engine from the question                                                                                                          |
+| 6 Schema and links   | Pass                                                                                                                                                                  |
+
+- **Blind answer failures** (not re-run to get a pass; the engine's own working agrees with every
+  item):
+  - Model gave a wrong answer: C2 0111, 0112 (perpendicular bisector with the wrong constant),
+    C2 0116 (tangent gradient -1/3 for -2/3), C4 0106 (times 1 and 2.2 for 6/5 and 2: at t = 1
+    the height 16t - 5t² is 11, not 12).
+  - Format only: C1 0113 and C3 0107 (LaTeX); C3 0108 to 0111 and C4 0107, 0108 (the right
+    equation followed by the valid values of x, which the prompt asks for in the working).
+- **Adversarial review failures.** 15 are "unsupported claim" (method steps such as
+  y - y1 = m(x - x1), or that a given point lies on a given circle). C1 0112 is filed as a
+  factual error, but the reviewer's own substitution is wrong: 2y = 6x + 1 does follow from
+  6x - 2y + 1 = 0. Not re-run until the reviewer change (S5) lands.
+- **Changed after the first run (10 items), review not run again yet.** The first review found
+  real improvements, made in place: C1 0119 now gives its unit as pounds per mile (blind answer
+  re-run for the new wording: pass); C4 0103's hint no longer calls an angle a time; C3 0108 to
+  0111 have hints that mention only what the item uses; C2 0108, 0109, 0111 and 0112 list the
+  midpoint formula as a fact with an engine proof. Their earlier review records no longer
+  describe them and were removed; they will be reviewed with the 16 failures once the reviewer
+  change lands.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation

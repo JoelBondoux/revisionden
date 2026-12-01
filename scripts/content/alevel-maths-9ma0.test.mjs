@@ -216,3 +216,35 @@ test('modulus items give the engine the equation as the question writes it', () 
   assert.equal(modulus.length, 3);
   for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
 });
+
+test('coordinate geometry (C1 to C4) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 4; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-c${n}`) >= 9, `C${n} has too few items`);
+  }
+});
+
+test('every coordinate geometry answer is worked out by the engine from the question', () => {
+  // These substitute into, or solve, an equation that the question itself states in full.
+  const fromTheQuestion =
+    /-lp-(points-on-a-parametric-curve|cartesian-to-parametric|position-at-a-time|times-from-the-model)$/;
+  const methods = new Set(['line', 'circle', 'circle_tangent', 'intersection', 'cartesian']);
+  const checked = items.filter(
+    (d) =>
+      /^alevel-maths-c\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+});
+
+test('a Cartesian item for part of a curve says which part in its question and explanation', () => {
+  const partial = items.filter((d) => d.verify?.x_range || d.verify?.y_range);
+  assert.ok(partial.length >= 3, `only ${partial.length} items`);
+  for (const d of partial) {
+    assert.match(d.prompt, /values of [xy]/, d.id);
+    assert.match(d.explanation, /[≤≥]/, d.id);
+  }
+});

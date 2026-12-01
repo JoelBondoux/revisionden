@@ -1,0 +1,1601 @@
+[
+  {
+    "id": "alevel-maths-c1-0101",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
+    "expected_seconds": 80,
+    "prompt": "A straight line has gradient 3 and passes through the point (2, 5). Find the equation of the line in the form y = mx + c.",
+    "answer": { "expression": "y = 3x - 1" },
+    "verify": { "method": "line", "through": ["2", "5"], "gradient": "3", "layout": "explicit" },
+    "marks": 2,
+    "hint": "Use y - y1 = m(x - x1), putting in the point for (x1, y1) and the gradient for m. Then rearrange into the form the question asks for.",
+    "explanation": "Using y - y1 = m(x - x1): y - 5 = 3(x - 2). Expanding, y - 5 = 3x - 6, so y = 3x - 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:51Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:24Z",
+          "notes": "model answered \"y = 3x - 1\"; expected \"y = 3x - 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:27Z",
+          "notes": "unsupported_claim (explanation): The explanation introduces the point-slope form 'y - y1 = m(x - x1)' as a factual method claim, but the only quoted source given is 'Understand and use the equation of a straight line', which does not explicitly support this specific formula. Any factual claim in the explanation needs backing from a quoted source.; unsupported_claim (hint): The hint tells students to use 'y - y1 = m(x - x1)'. Under the stated checking rules, this is a new factual claim/method not explicitly supported by the quoted source provided, so it is unsupported by the official source list."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0102",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
+    "expected_seconds": 80,
+    "prompt": "A straight line has gradient -2 and passes through the point (-1, 4). Find the equation of the line in the form y = mx + c.",
+    "answer": { "expression": "y = -2x + 2" },
+    "verify": { "method": "line", "through": ["-1", "4"], "gradient": "-2", "layout": "explicit" },
+    "marks": 2,
+    "hint": "Use y - y1 = m(x - x1), putting in the point for (x1, y1) and the gradient for m. Then rearrange into the form the question asks for.",
+    "explanation": "Using y - y1 = m(x - x1): y - 4 = -2(x + 1). Expanding, y - 4 = -2x - 2, so y = -2x + 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:53Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:29Z",
+          "notes": "model answered \"y = -2x + 2\"; expected \"y = -2x + 2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:31Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0103",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
+    "expected_seconds": 110,
+    "prompt": "A straight line has gradient 1/2 and passes through the point (4, -3). Find the equation of the line in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": { "expression": "x - 2y - 10 = 0" },
+    "verify": { "method": "line", "through": ["4", "-3"], "gradient": "1/2", "layout": "integer" },
+    "marks": 3,
+    "hint": "Use y - y1 = m(x - x1) with the point and the gradient. Multiply through to clear the fraction, then collect every term on one side.",
+    "explanation": "Using y - y1 = m(x - x1): y + 3 = (1/2)(x - 4). Multiplying by 2, 2y + 6 = x - 4. Taking everything to one side gives x - 2y - 10 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:54Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:33Z",
+          "notes": "model answered \"x - 2y - 10 = 0\"; expected \"x - 2y - 10 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:34Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0104",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-line-through-two-points",
+    "expected_seconds": 100,
+    "prompt": "Find the equation of the straight line through the points (1, 2) and (3, 8). Give your answer in the form y = mx + c.",
+    "answer": { "expression": "y = 3x - 1" },
+    "verify": {
+      "method": "line",
+      "through": ["1", "2"],
+      "second_point": ["3", "8"],
+      "layout": "explicit"
+    },
+    "marks": 3,
+    "hint": "Find the gradient first: the change in y divided by the change in x. Then use y - y1 = m(x - x1) with either point.",
+    "explanation": "The gradient is (8 - 2)/(3 - 1) = 6/2 = 3. Using the point (1, 2): y - 2 = 3(x - 1), so y = 3x - 1. Check with (3, 8): 3 × 3 - 1 = 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:55Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:37Z",
+          "notes": "model answered \"y = 3x - 1\"; expected \"y = 3x - 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:41Z",
+          "notes": "outside_specification (question): The question asks students to find the equation of a straight line through two points. The only cited source says students should 'Understand and use the equation of a straight line', which does not explicitly support deriving an equation from two given points.; unsupported_claim (explanation): The explanation gives specific mathematical claims and method steps, including calculating the gradient as (8 - 2)/(3 - 1) = 3 and using the point-form equation y - 2 = 3(x - 1). No quoted source is provided that supports these specific claims or this method; the only source cited is the broad statement 'Understand and use the equation of a straight line'.; unsupported_claim (hint): The hint introduces specific factual/method claims: that the gradient is 'the change in y divided by the change in x' and that one can use y - y1 = m(x - x1) with either point. These are new factual claims not backed by the quoted source provided."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0105",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-line-through-two-points",
+    "expected_seconds": 100,
+    "prompt": "Find the equation of the straight line through the points (-2, 5) and (4, -1). Give your answer in the form y = mx + c.",
+    "answer": { "expression": "y = -x + 3" },
+    "verify": {
+      "method": "line",
+      "through": ["-2", "5"],
+      "second_point": ["4", "-1"],
+      "layout": "explicit"
+    },
+    "marks": 3,
+    "hint": "Find the gradient first: the change in y divided by the change in x. Then use y - y1 = m(x - x1) with either point.",
+    "explanation": "The gradient is (-1 - 5)/(4 - (-2)) = -6/6 = -1. Using the point (-2, 5): y - 5 = -(x + 2), so y = -x + 3. Check with (4, -1): -4 + 3 = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:57Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:43Z",
+          "notes": "model answered \"y = -x + 3\"; expected \"y = -x + 3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:45Z",
+          "notes": "unsupported_claim (explanation): The explanation makes specific mathematical claims and calculations (for example the gradient calculation and rearrangement to y = -x + 3), but the only quoted source is a high-level specification statement ('Understand and use the equation of a straight line'). No quoted source is provided to support these factual claims, and the instructions require any factual claim in the explanation to have a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0106",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-line-through-two-points",
+    "expected_seconds": 130,
+    "prompt": "Find the equation of the straight line through the points (2, 1) and (6, 4). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": { "expression": "3x - 4y - 2 = 0" },
+    "verify": {
+      "method": "line",
+      "through": ["2", "1"],
+      "second_point": ["6", "4"],
+      "layout": "integer"
+    },
+    "marks": 3,
+    "hint": "Find the gradient from the change in y over the change in x, then use y - y1 = m(x - x1). Multiply through to clear the fraction before collecting the terms on one side.",
+    "explanation": "The gradient is (4 - 1)/(6 - 2) = 3/4. Using the point (2, 1): y - 1 = (3/4)(x - 2). Multiplying by 4, 4y - 4 = 3x - 6. Taking everything to one side gives 3x - 4y - 2 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:58Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:47Z",
+          "notes": "model answered \"3x - 4y - 2 = 0\"; expected \"3x - 4y - 2 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:48Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0107",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
+    "expected_seconds": 70,
+    "prompt": "Find the gradient of the straight line 3x + 4y = 12. Give your answer as a fraction.",
+    "answer": { "value": "-3/4", "form": "fraction" },
+    "verify": { "method": "line", "equation": "3x + 4y = 12", "find": "gradient" },
+    "marks": 1,
+    "hint": "Rearrange the equation to make y the subject. In y = mx + c the gradient is m and the line crosses the y-axis at c.",
+    "explanation": "Rearranging, 4y = -3x + 12, so y = -(3/4)x + 3. The gradient is the number multiplying x, which is -3/4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:56:59Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:51Z",
+          "notes": "model answered \"-3/4\"; expected \"-3/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:52Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0108",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
+    "expected_seconds": 70,
+    "prompt": "The straight line 2x - 5y + 20 = 0 crosses the y-axis at the point (0, c). Find the value of c.",
+    "answer": { "value": "4" },
+    "verify": { "method": "line", "equation": "2x - 5y + 20 = 0", "find": "y_intercept" },
+    "marks": 1,
+    "hint": "A line crosses the y-axis where x = 0. Put x = 0 into the equation and solve for y.",
+    "explanation": "On the y-axis x = 0, so -5y + 20 = 0. This gives 5y = 20, so y = 4. So c = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:01Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:54Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:55Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0109",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
+    "expected_seconds": 70,
+    "prompt": "The straight line 5x + 2y - 30 = 0 crosses the x-axis at the point (a, 0). Find the value of a.",
+    "answer": { "value": "6" },
+    "verify": { "method": "line", "equation": "5x + 2y - 30 = 0", "find": "x_intercept" },
+    "marks": 1,
+    "hint": "A line crosses the x-axis where y = 0. Put y = 0 into the equation and solve for x.",
+    "explanation": "On the x-axis y = 0, so 5x - 30 = 0. This gives 5x = 30, so x = 6. So a = 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:02Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:57Z",
+          "notes": "model answered \"6\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:58:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0110",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-parallel-lines",
+    "expected_seconds": 90,
+    "prompt": "Find the equation of the straight line that is parallel to y = 4x + 3 and passes through the point (1, -2). Give your answer in the form y = mx + c.",
+    "answer": { "expression": "y = 4x - 6" },
+    "verify": {
+      "method": "line",
+      "through": ["1", "-2"],
+      "parallel_to": "y = 4x + 3",
+      "layout": "explicit"
+    },
+    "marks": 2,
+    "hint": "Parallel lines have the same gradient. Find the gradient of the given line, then use y - y1 = m(x - x1) with the new point.",
+    "explanation": "The line y = 4x + 3 has gradient 4, so the parallel line also has gradient 4. Using the point (1, -2): y + 2 = 4(x - 1), so y = 4x - 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines are parallel exactly when they have the same gradient.",
+        "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:03Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:00Z",
+          "notes": "model answered \"y = 4x - 6\"; expected \"y = 4x - 6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:03Z",
+          "notes": "unsupported_claim (hint): The hint tells students to use the point-slope form y - y1 = m(x - x1). The only cited source supports gradient conditions for parallel lines; it does not support this specific equation form, and it is not a declared standard fact.; unsupported_claim (explanation): The step 'Using the point (1, -2): y + 2 = 4(x - 1)' relies on the point-slope form of a straight line, which is not supported by the quoted source and is not a declared standard fact.; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0111",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-parallel-lines",
+    "expected_seconds": 120,
+    "prompt": "Find the equation of the straight line that is parallel to 2x + 3y = 5 and passes through the point (3, 1). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": { "expression": "2x + 3y - 9 = 0" },
+    "verify": {
+      "method": "line",
+      "through": ["3", "1"],
+      "parallel_to": "2x + 3y = 5",
+      "layout": "integer"
+    },
+    "marks": 3,
+    "hint": "A line parallel to 2x + 3y = 5 has the same gradient, so it can be written as 2x + 3y = k. Put in the point to find k.",
+    "explanation": "A parallel line has the same gradient, so its equation is 2x + 3y = k for some number k. At (3, 1): 2 × 3 + 3 × 1 = 9, so k = 9. The line is 2x + 3y - 9 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines are parallel exactly when they have the same gradient.",
+        "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:04Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:05Z",
+          "notes": "model answered \"2x + 3y - 9 = 0\"; expected \"2x + 3y - 9 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:06Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0112",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-parallel-lines",
+    "expected_seconds": 60,
+    "prompt": "A straight line is parallel to the line 6x - 2y + 1 = 0. Find the gradient of this line.",
+    "answer": { "value": "3" },
+    "verify": {
+      "method": "line",
+      "through": ["0", "0"],
+      "parallel_to": "6x - 2y + 1 = 0",
+      "find": "gradient"
+    },
+    "marks": 1,
+    "hint": "Parallel lines have the same gradient. Rearrange the given equation to make y the subject and read off the number multiplying x.",
+    "explanation": "Rearranging 6x - 2y + 1 = 0 gives 2y = 6x + 1, so y = 3x + 1/2. Its gradient is 3. A parallel line has the same gradient, 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines are parallel exactly when they have the same gradient.",
+        "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:06Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:09Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:12Z",
+          "notes": "factual_error (explanation): The rearrangement is incorrect. From 6x - 2y + 1 = 0, moving terms gives 2y = 6x + 1, so dividing by 2 gives y = 3x + 1/2 only if the previous step were correct; but substituting y = 3x + 1/2 into the original equation gives 6x - 2(3x + 1/2) + 1 = 0, which is false. The correct rearrangement is -2y = -6x - 1, hence y = 3x + 1/2 after dividing by -2, so the intermediate step shown has the wrong signs.; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0113",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
+    "expected_seconds": 110,
+    "prompt": "Find the equation of the straight line that is perpendicular to y = 2x - 7 and passes through the point (2, 5). Give your answer in the form y = mx + c.",
+    "answer": { "expression": "y = -x/2 + 6" },
+    "verify": {
+      "method": "line",
+      "through": ["2", "5"],
+      "perpendicular_to": "y = 2x - 7",
+      "layout": "explicit"
+    },
+    "marks": 3,
+    "hint": "For perpendicular lines the gradients multiply to give -1. Find the gradient of the given line, turn it upside down and change its sign, then use the point.",
+    "explanation": "The line y = 2x - 7 has gradient 2, so the perpendicular line has gradient -1/2 (because 2 × -1/2 = -1). Using the point (2, 5): y - 5 = -(1/2)(x - 2), so y = -x/2 + 6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:07Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:14Z",
+          "notes": "model answered \"y = -\\tfrac{1}{2}x + 6\"; expected \"y = -x/2 + 6\"; maths engine: not the same expression"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:15Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0114",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
+    "expected_seconds": 140,
+    "prompt": "Find the equation of the straight line that is perpendicular to 3x - 4y = 8 and passes through the point (-3, 1). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
+    "answer": { "expression": "4x + 3y + 9 = 0" },
+    "verify": {
+      "method": "line",
+      "through": ["-3", "1"],
+      "perpendicular_to": "3x - 4y = 8",
+      "layout": "integer"
+    },
+    "marks": 4,
+    "hint": "For perpendicular lines the gradients multiply to give -1. Find the gradient of the given line, turn it upside down and change its sign, then use the point.",
+    "explanation": "Rearranging 3x - 4y = 8 gives y = (3/4)x - 2, so its gradient is 3/4. The perpendicular gradient is -4/3. Using the point (-3, 1): y - 1 = -(4/3)(x + 3). Multiplying by 3, 3y - 3 = -4x - 12, so 4x + 3y + 9 = 0.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:08Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:18Z",
+          "notes": "model answered \"4x + 3y + 9 = 0\"; expected \"4x + 3y + 9 = 0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:19Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0115",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
+    "expected_seconds": 60,
+    "prompt": "A straight line is perpendicular to the line y = 5x + 1. Find the gradient of this line. Give your answer as a fraction.",
+    "answer": { "value": "-1/5", "form": "fraction" },
+    "verify": {
+      "method": "line",
+      "through": ["0", "0"],
+      "perpendicular_to": "y = 5x + 1",
+      "find": "gradient"
+    },
+    "marks": 1,
+    "hint": "For perpendicular lines the gradients multiply to give -1. Turn the gradient of the given line upside down and change its sign.",
+    "explanation": "The line y = 5x + 1 has gradient 5. A perpendicular line has gradient -1/5, because 5 × (-1/5) = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
+        "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:10Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:21Z",
+          "notes": "model answered \"-1/5\"; expected \"-1/5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:21Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0116",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
+    "expected_seconds": 90,
+    "prompt": "The lines y = 2x + 1 and y = 7 - x meet at a point. Find the x-coordinate of this point.",
+    "answer": { "solutions": ["2"] },
+    "verify": { "method": "intersection", "equations": ["y = 2x + 1", "y = 7 - x"], "find": "x" },
+    "marks": 2,
+    "hint": "At the point where the lines meet, both equations are true together. Solve them as simultaneous equations.",
+    "explanation": "Where the lines meet the two expressions for y are equal: 2x + 1 = 7 - x. So 3x = 6 and x = 2. (Then y = 5 on both lines.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:11Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:23Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:24Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0117",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
+    "expected_seconds": 120,
+    "prompt": "The lines 3x + 2y = 12 and x - y = -1 meet at a point. Find the y-coordinate of this point.",
+    "answer": { "solutions": ["3"] },
+    "verify": {
+      "method": "intersection",
+      "equations": ["3x + 2y = 12", "x - y = -1"],
+      "find": "y"
+    },
+    "marks": 3,
+    "hint": "At the point where the lines meet, both equations are true together. Solve them as simultaneous equations.",
+    "explanation": "From x - y = -1, x = y - 1. Substituting into 3x + 2y = 12: 3(y - 1) + 2y = 12, so 5y = 15 and y = 3. (Then x = 2.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:12Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:26Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:28Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0118",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
+    "expected_seconds": 100,
+    "prompt": "The lines y = 3x - 5 and 2x + y = 10 meet at a point. Find the x-coordinate of this point.",
+    "answer": { "solutions": ["3"] },
+    "verify": { "method": "intersection", "equations": ["y = 3x - 5", "2x + y = 10"], "find": "x" },
+    "marks": 2,
+    "hint": "At the point where the lines meet, both equations are true together. Solve them as simultaneous equations.",
+    "explanation": "Substituting y = 3x - 5 into 2x + y = 10: 2x + 3x - 5 = 10, so 5x = 15 and x = 3. (Then y = 4.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Understand and use the equation of a straight line",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method intersection); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:13Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:29Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:30Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0119",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-c1-lp-straight-line-models",
+    "expected_seconds": 90,
+    "prompt": "The fare, y pounds, for a taxi journey of x miles is modelled by a straight line. A 2 mile journey costs £7 and a 6 mile journey costs £15. Find the cost of each extra mile in this model, in pounds per mile.",
+    "answer": { "value": "2", "unit": "pounds per mile" },
+    "verify": {
+      "method": "line",
+      "through": ["2", "7"],
+      "second_point": ["6", "15"],
+      "find": "gradient"
+    },
+    "marks": 2,
+    "hint": "A straight line model has the form y = mx + c. The gradient m is the change in y for each extra unit of x, and c is the value of y when x is 0.",
+    "explanation": "The cost of each extra mile is the gradient of the line. The fare rises by 15 - 7 = 8 pounds over 6 - 2 = 4 miles, so the gradient is 8/4 = 2. Each extra mile costs £2, so the rate is 2 pounds per mile.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Be able to use straight line models in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:15Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:11:18Z",
+          "notes": "model answered \"£2 per mile\"; expected \"2\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0120",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-straight-line-models",
+    "expected_seconds": 110,
+    "prompt": "The bill, y pounds, for a plumber who works for x hours is modelled by a straight line. A 2 hour job costs £95 and a 5 hour job costs £185. Find the fixed charge, in pounds, that the model gives for a job of 0 hours.",
+    "answer": { "value": "35", "unit": "pounds" },
+    "verify": {
+      "method": "line",
+      "through": ["2", "95"],
+      "second_point": ["5", "185"],
+      "find": "y_intercept"
+    },
+    "marks": 3,
+    "hint": "A straight line model has the form y = mx + c. The gradient m is the change in y for each extra unit of x, and c is the value of y when x is 0.",
+    "explanation": "The gradient is (185 - 95)/(5 - 2) = 90/3 = 30, so each hour costs £30. A 2 hour job costs £95, so the fixed charge is 95 - 2 × 30 = 35. The fixed charge is £35.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Be able to use straight line models in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:16Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:37Z",
+          "notes": "model answered \"£35\"; expected \"35\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:38Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0121",
+    "topic": "alevel-maths-c1",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-straight-line-models",
+    "expected_seconds": 120,
+    "prompt": "The depth of water in a tank, y cm, after x minutes is modelled by a straight line. The depth is 80 cm at the start (x = 0) and 50 cm after 10 minutes. Find the equation of the model in the form y = mx + c.",
+    "answer": { "expression": "y = -3x + 80" },
+    "verify": {
+      "method": "line",
+      "through": ["0", "80"],
+      "second_point": ["10", "50"],
+      "layout": "explicit"
+    },
+    "marks": 3,
+    "hint": "A straight line model has the form y = mx + c. The gradient m is the change in y for each extra unit of x, and c is the value of y when x is 0.",
+    "explanation": "The gradient is (50 - 80)/(10 - 0) = -30/10 = -3: the depth falls by 3 cm each minute. The depth at x = 0 is 80, so c = 80. The model is y = -3x + 80.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Be able to use straight line models in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:17Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:40Z",
+          "notes": "model answered \"y = -3x + 80\"; expected \"y = -3x + 80\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:41Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-c1-0122",
+    "topic": "alevel-maths-c1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-c1-lp-straight-line-models",
+    "expected_seconds": 120,
+    "prompt": "The depth of water in a tank, y cm, after x minutes is modelled by a straight line. The depth is 60 cm at the start (x = 0) and 40 cm after 8 minutes. Find the time, in minutes, at which the model says the tank is empty.",
+    "answer": { "value": "24", "unit": "minutes" },
+    "verify": {
+      "method": "line",
+      "through": ["0", "60"],
+      "second_point": ["8", "40"],
+      "find": "x_intercept"
+    },
+    "marks": 3,
+    "hint": "Find the equation of the line first. The tank is empty when the depth y is 0, so put y = 0 and solve for x.",
+    "explanation": "The gradient is (40 - 60)/(8 - 0) = -20/8 = -2.5, so the model is y = 60 - 2.5x. The tank is empty when y = 0: 2.5x = 60, so x = 24. The model says the tank is empty after 24 minutes.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference C1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+        "quote": "Be able to use straight line models in a variety of contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference C1); no Pearson document was read. Answer worked out by the maths engine from how the question gives the line, circle or curve (verify.method line); this session supplied no equation for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:57:18Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:44Z",
+          "notes": "model answered \"24 minutes\"; expected \"24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:59:45Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  }
+]
