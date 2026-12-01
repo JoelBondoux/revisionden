@@ -294,7 +294,11 @@ export function backing(item, problem) {
 
 /** Runs the adversarial review for one item: { id, result, problems, check }. */
 export async function runAdversarialReview(item, provider, { now = () => new Date() } = {}) {
-  const { output, modelVersion } = await provider.complete({
+  const {
+    output,
+    modelVersion,
+    responseId = null,
+  } = await provider.complete({
     ...reviewPrompt(item),
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
@@ -339,6 +343,7 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     id: item.id,
     result,
     problems,
+    responseId,
     check: {
       name: 'adversarial-review',
       result,
@@ -351,6 +356,41 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
         ...relied(item, reliedOn),
         ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
       ].join('; '),
+    },
+  };
+}
+
+/**
+ * The review as the pipeline records it (lead ruling 2026-12-01, variance study): two separate
+ * runs, which pass only if both pass. If they disagree the review fails as "reviewer unstable —
+ * individual review". Both runs' notes are kept, each with the provider's response id, so a
+ * later reader can see they were separate draws. One run alone is never a review pass.
+ */
+export async function runReviewTwice(item, provider, { now = () => new Date() } = {}) {
+  const runs = [];
+  for (let i = 0; i < 2; i += 1) runs.push(await runAdversarialReview(item, provider, { now }));
+  const passed = runs.filter((r) => r.result === 'pass').length;
+  const result = passed === runs.length ? 'pass' : 'fail';
+  const head =
+    passed === runs.length
+      ? `${passed} of ${runs.length} runs passed.`
+      : passed === 0
+        ? `${runs.length} of ${runs.length} runs failed.`
+        : `reviewer unstable — individual review: ${passed} of ${runs.length} runs passed.`;
+  const each = runs.map(
+    (r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.check.notes}`,
+  );
+  const versions = [...new Set(runs.map((r) => r.check.tool_version))];
+  return {
+    id: item.id,
+    result,
+    problems: runs.flatMap((r) => r.problems),
+    runs,
+    check: {
+      ...runs[runs.length - 1].check,
+      result,
+      tool_version: versions.join(' / '),
+      notes: [head, ...each].join(' | '),
     },
   };
 }

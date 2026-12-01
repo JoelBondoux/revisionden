@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   reviewPrompt,
   runAdversarialReview,
+  runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
 } from './adversarial-review.mjs';
@@ -628,4 +629,79 @@ test('the reviewer sees a program shown in code, with its language (S5 strand 4)
   const { prompt } = reviewPrompt(withCode);
   assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
   assert.match(prompt, /"code_language": "pseudocode"/);
+});
+
+// Lead ruling 2026-12-01 (variance study: the same code flipped 10 of 40 verdicts between two
+// runs): a review passes only if two separate runs both pass; if they disagree it fails as
+// "reviewer unstable — individual review", and both runs' notes and response ids are kept.
+const draws = (...outputs) => ({
+  provider: 'openai',
+  model: 'openai-fixture-model',
+  calls: 0,
+  async complete() {
+    const output = outputs[this.calls];
+    this.calls += 1;
+    return { output, modelVersion: 'openai-fixture-model-001', responseId: `resp-${this.calls}` };
+  },
+});
+const clean = { problems: [], confidence: 'high' };
+const flagged = { problems: [claim('nothing', 0)], confidence: 'high' };
+
+test('the review runs twice, as two separate calls, and passes only when both runs pass', async () => {
+  const provider = draws(clean, clean);
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.equal(provider.calls, 2);
+  assert.equal(r.result, 'pass');
+  assert.equal(r.check.result, 'pass');
+  assert.equal(r.check.name, 'adversarial-review');
+  assert.match(r.check.notes, /^2 of 2 runs passed\./);
+  assert.match(r.check.notes, /run 1 \(resp-1\): no problems found/);
+  assert.match(r.check.notes, /run 2 \(resp-2\): no problems found/);
+});
+
+test('two failing runs fail, keeping both runs notes', async () => {
+  const r = await runReviewTwice(item, draws(flagged, flagged), { now: AT });
+  assert.equal(r.check.result, 'fail');
+  assert.match(r.check.notes, /^2 of 2 runs failed\./);
+  assert.match(
+    r.check.notes,
+    /run 1 \(resp-1\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+  assert.match(
+    r.check.notes,
+    /run 2 \(resp-2\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+});
+
+test('runs that disagree fail as reviewer unstable, whichever run passed', async () => {
+  for (const [first, second] of [
+    [clean, flagged],
+    [flagged, clean],
+  ]) {
+    const r = await runReviewTwice(item, draws(first, second), { now: AT });
+    assert.equal(r.result, 'fail');
+    assert.equal(r.check.result, 'fail');
+    assert.match(r.check.notes, /^reviewer unstable — individual review: 1 of 2 runs passed\./);
+    assert.match(r.check.notes, /run 1 \(resp-1\): /);
+    assert.match(r.check.notes, /run 2 \(resp-2\): /);
+    assert.match(r.check.notes, /unsupported_claim \(explanation\): Fixture claim\./);
+    assert.match(r.check.notes, /no problems found/);
+  }
+});
+
+test('a run without a response id is still told apart by its number', async () => {
+  const provider = {
+    provider: 'openai',
+    model: 'm',
+    async complete() {
+      return { output: clean, modelVersion: 'm-1' };
+    },
+  };
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.match(r.check.notes, /run 1 \(no response id\): .*run 2 \(no response id\): /);
+});
+
+test('one run reports its response id', async () => {
+  const r = await runAdversarialReview(item, draws(clean), { now: AT });
+  assert.equal(r.responseId, 'resp-1');
 });
