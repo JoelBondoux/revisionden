@@ -394,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:28Z",
+          "notes": "model answered \"5, 14, 21, 36, 62, 64, 99\"; expected \"5, 14, 21, 36, 62, 64, 99\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:31Z",
+          "notes": "unsupported_claim (question): The question relies on specific knowledge of binary search trees and in-order traversal, but the cited OCR source provides no supporting quote ('no quote yet'). The DfE quote 'following and writing algorithms' is too general to support these specific computer science facts.; unsupported_claim (explanation): The explanation states 'The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.' These are factual claims about binary search tree insertion and traversal, but the cited sources do not support them because the OCR source has no quote and the DfE quote is only a general statement about algorithms."
         }
       ]
     }
@@ -461,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:34Z",
+          "notes": "model answered \"72, 58, 11, 47, 59, 62, 95\"; expected \"72, 58, 11, 47, 59, 62, 95\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:37Z",
+          "notes": "unsupported_claim (question): The item relies on specific binary search tree insertion rules and pre-order traversal definitions ('smaller values going to the left and larger values to the right' and 'A pre-order traversal visits a node, then its left subtree, then its right subtree'), but the quoted official sources do not provide these definitions. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not support these factual claims.; unsupported_claim (explanation): The explanation states 'The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.' These claims depend on binary search tree insertion and pre-order traversal rules that are not supported by the quoted sources."
         }
       ]
     }
@@ -528,6 +560,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:39Z",
+          "notes": "model answered \"10, 12, 44, 49, 66, 89, 90\"; expected \"10, 12, 44, 49, 66, 89, 90\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:43Z",
+          "notes": "unsupported_claim (question): The item relies on knowledge of binary search trees, insertion rules ('smaller values going to the left and larger values to the right'), and in-order traversal, but the quoted OCR source provides no actual supporting quotation ('(no quote yet)'). The only other quoted source is the very general statement 'following and writing algorithms', which does not specifically support binary search trees or tree traversals.; unsupported_claim (explanation): The explanation states 'The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.' These are factual claims about binary search tree construction and traversal, but no quoted official source specifically supports this content because the OCR source has no quotation and the DfE quote is only the general phrase 'following and writing algorithms'."
         }
       ]
     }
