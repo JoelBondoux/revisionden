@@ -260,8 +260,10 @@ class BinarySearchTree:
         return path
 
 
-def _adjacency(edges: dict, directed: bool) -> dict:
-    graph = {}
+def _adjacency(edges: dict, directed: bool, *nodes) -> dict:
+    """Neighbours and weights. ``nodes`` (the start, and A*'s goal) are included even with no
+    edges, so a start with no edges gives "nothing reachable" rather than an error."""
+    graph = {node: {} for node in nodes}
     for (a, b), weight in edges.items():
         if weight < 0:
             raise ValueError("edge weights cannot be negative")
@@ -289,7 +291,7 @@ class ShortestPaths:
 
 def dijkstra(edges: dict, start, directed: bool = False) -> ShortestPaths:
     """``edges`` maps (from, to) to a weight. ``order`` is the order nodes are visited."""
-    graph = _adjacency(edges, directed)
+    graph = _adjacency(edges, directed, start)
     distances = {node: None for node in sorted(graph)}
     previous = {node: None for node in graph}
     distances[start] = 0
@@ -322,7 +324,7 @@ def a_star(edges: dict, start, goal, heuristic: dict, directed: bool = False) ->
     exam questions. Otherwise a closed node could later get a cheaper route and the answer would
     contradict itself, so any other heuristic is refused (Codex review on #431).
     """
-    graph = _adjacency(edges, directed)
+    graph = _adjacency(edges, directed, start, goal)
     if heuristic[goal] != 0:
         raise ValueError(f"the goal {goal} must have heuristic 0")
     for u, neighbours in graph.items():
