@@ -123,7 +123,11 @@ test('the schema refuses any other domain', () => {
 });
 
 test('the schema refuses a complex form on an item that has not opted in', () => {
-  const { domain: _domain, ...withoutDomain } = expression.verify;
+  const withoutDomain = {
+    method: 'expression',
+    expression: '(3 + 4i)/(1 - 2i)',
+    form: 'cartesian',
+  };
   assert.notDeepEqual(errorsFor({ ...expression, verify: withoutDomain }), []);
 });
 
