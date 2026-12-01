@@ -157,3 +157,9 @@ test('function and partial fraction items are worked out by the engine from the 
   assert.equal(b10.length, 9);
   for (const d of b10) assert.equal(methodOf(d), 'partial_fractions', d.id);
 });
+
+test('modulus items give the engine the equation as the question writes it', () => {
+  const modulus = items.filter((d) => d.learning_point.endsWith('-lp-modulus-equations'));
+  assert.equal(modulus.length, 3);
+  for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
+});

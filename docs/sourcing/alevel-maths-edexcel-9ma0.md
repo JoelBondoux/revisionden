@@ -176,9 +176,11 @@ has a hint and an explanation.
   - The 27 items given a closer quote were reviewed again after the change, since the citation
     the reviewer sees had changed.
   - All 21 rewritten B8 and B10 items pass the review.
-- **Engine limits still met:** no modulus signs yet (the three modulus items check the squared
-  equation, which has the same solutions; they move to the modulus support in S7's engine PR when
-  it lands), and products of two letters ("xh") are not read.
+- **Modulus.** The three modulus items first checked the squared equation, because the engine
+  could not read modulus signs. They now give the engine the equation as the question writes it
+  (`|2x - 1| = 5`), using the modulus support added to the engine by workstream S7. The questions
+  and answers did not change, so their blind answer and review records stand.
+- **Engine limit still met:** products of two letters ("xh") are not read.
 
 ## Still open
 

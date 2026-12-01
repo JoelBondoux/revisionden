@@ -825,7 +825,7 @@
     },
     "verify": {
       "method": "solve",
-      "equation": "(2x - 1)^2 = 5^2"
+      "equation": "|2x - 1| = 5"
     },
     "marks": 2,
     "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
@@ -856,7 +856,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine does not read modulus signs, so verify.equation is the same equation with both sides squared, which has the same solutions because both sides are non-negative. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "blind-answer",
@@ -895,8 +895,8 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:34:00Z"
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
         }
       ]
     }
@@ -914,7 +914,7 @@
     },
     "verify": {
       "method": "solve",
-      "equation": "(x + 4)^2 = 7^2"
+      "equation": "|x + 4| = 7"
     },
     "marks": 2,
     "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
@@ -945,7 +945,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine does not read modulus signs, so verify.equation is the same equation with both sides squared, which has the same solutions because both sides are non-negative. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "blind-answer",
@@ -984,8 +984,8 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:34:00Z"
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
         }
       ]
     }
@@ -1003,7 +1003,7 @@
     },
     "verify": {
       "method": "solve",
-      "equation": "(3x - 2)^2 = 10^2"
+      "equation": "|3x - 2| = 10"
     },
     "marks": 2,
     "hint": "The modulus is the size of a number, ignoring its sign. So the expression inside could equal the number on the right, or its negative.",
@@ -1034,7 +1034,7 @@
           "tool_version": "S6 writer 2026-12-01",
           "result": "pass",
           "at": "2026-12-01T04:30:00Z",
-          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine does not read modulus signs, so verify.equation is the same equation with both sides squared, which has the same solutions because both sides are non-negative. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B7); no Pearson document was read. Solutions backed by the maths engine. The engine solves the modulus equation as the question writes it, over the real numbers. Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
         },
         {
           "name": "blind-answer",
@@ -1073,8 +1073,8 @@
           "result": "pass",
           "tool": "revisionden-maths-engine",
           "tool_version": "sympy 1.13.3",
-          "notes": "pnpm content:validate: answer checked",
-          "at": "2026-12-01T03:34:00Z"
+          "notes": "pnpm content:validate: answer checked (modulus equation solved by the engine)",
+          "at": "2026-12-01T05:59:33Z"
         }
       ]
     }
