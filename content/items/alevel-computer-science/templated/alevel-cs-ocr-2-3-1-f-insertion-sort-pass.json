@@ -71,6 +71,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:20Z",
+          "notes": "model answered \"11, 12, 26, 37, 48, 20\"; expected \"11, 12, 26, 37, 48, 20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:24Z",
+          "notes": "factual_error (explanation): The pass-by-pass working is wrong at pass 3. Starting from 11, 12, 26, 48, 37, 20, pass 3 inserts 48 among the previous items, so the list stays 11, 12, 26, 48, 37, 20 only because 48 is already in the correct place. But with the stated convention in the question, pass 3 should be inserting the fourth item (48), and pass 4 then inserts the fifth item (37). The explanation's pass labels are therefore inconsistent with the stated method and should make clear that pass 3 processes 48 and leaves the list unchanged; as written, it risks implying no insertion happened.; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.); confidence medium"
         }
       ]
     }
@@ -147,6 +163,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:26Z",
+          "notes": "model answered \"4, 21, 40, 45, 11, 8\"; expected \"4, 21, 40, 45, 11, 8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:27Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }
@@ -223,6 +255,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:29Z",
+          "notes": "model answered \"40, 48, 52, 58, 29, 54\"; expected \"40, 48, 52, 58, 29, 54\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:30Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }
@@ -299,6 +347,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:32Z",
+          "notes": "model answered \"16, 20, 22, 33, 29, 36\"; expected \"16, 20, 22, 33, 29, 36\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:33Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }
@@ -375,6 +439,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:36Z",
+          "notes": "model answered \"28, 30, 53, 5, 47, 50\"; expected \"28, 30, 53, 5, 47, 50\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:37Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }
@@ -451,6 +531,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:40Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:39Z",
+          "notes": "model answered \"5, 9, 29, 50, 7, 41\"; expected \"5, 9, 29, 50, 7, 41\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:40Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }
@@ -527,6 +623,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:43:40Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:42Z",
+          "notes": "model answered \"15, 23, 42, 47, 51, 24\"; expected \"15, 23, 42, 47, 51, 24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:51:43Z",
+          "notes": "no problems found; relied on declared fact 1 (An insertion sort takes each item in turn, from the second onwards, and inserts it into its place among the items before it, which are already in order.)"
         }
       ]
     }

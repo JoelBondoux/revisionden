@@ -102,8 +102,18 @@ committed (public repository); the quote checker caches it outside the repo.
     that 9 is right; a brute force over every path confirms 9.
   - From the model check: a pass-count answer now also accepts "4 passes".
   - Matching the OCR citation to the tree's own location citation changed every item, so these
-    results were reset. The review is re-run once the reviewer understands location-only
-    citations; the 1 of 63 above is not counted as a pass.
+    results were reset; the 1 of 63 above is not counted as a pass.
+- Model checks re-run on every item, 2026-12-01, with the location-aware reviewer (#507; OpenAI
+  `gpt-5.4-2026-03-05`): blind answer 49 of 63, adversarial review 56 of 63. Every failure was
+  checked by code; none found a wrong item.
+  - The 14 blind failures (5 circular queues, 3 binary searches, 3 pass counts, 1 bubble sort
+    pass, 2 shortest distances) are the model's own tracing errors: separate implementations
+    give every stored answer. They go to individual review.
+  - Review: 4 "factual errors" are false (circular queue 06 ends at front 1, rear 0; insertion
+    sort 01's passes are right; shortest distance 01 and 05 are the unique shortest paths, by a
+    brute force over every path). 2 flag the named shortest path (06, 07) as unchecked: true, and
+    unique, but the engine checks the length only. 1 (quick sort 01) flags the partition rule,
+    which the question itself states.
 - Unsupported by any quoted source (listed in `facts`): how each algorithm and data structure
   works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
   binary search trees and their traversals).
