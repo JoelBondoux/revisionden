@@ -55,11 +55,15 @@ test('switching subject from Home carries over to Learn and is remembered', asyn
   expect(asked).toContain('biology');
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Learn' }).click();
-  await expect(switcher(page)).toHaveText(/^Biology ▾/);
-  await expect(page.locator('.map-play')).toContainText('Biology');
+  // UX-2: on the map the subject chip is the map's own, with the level.
+  await expect(
+    page.getByRole('button', { name: 'Biology · Higher, change subject' }),
+  ).toBeVisible();
 
   await page.reload();
-  await expect(switcher(page)).toHaveText(/^Biology ▾/);
+  await expect(page.getByRole('button', { name: 'Biology · Higher, change subject' })).toHaveText(
+    /^Biology · Higher ▾/,
+  );
 });
 
 test('the switcher is on Cards too, and its last line opens the subject picker', async ({
@@ -104,7 +108,11 @@ test('the subject picker lists recent subjects first, then ones to start, then f
     route.fulfill({ json: { ...topicMap, subjectId: 'maths', subject: 'Maths', subjects: many } }),
   );
   await page.goto('/map');
-  await page.locator('.map-play').click();
+  await page.getByRole('button', { name: /, change subject$/ }).click();
+  await page
+    .getByRole('dialog', { name: 'Your subjects' })
+    .getByRole('button', { name: 'Add or change subjects' })
+    .click();
   const picker = page.getByRole('region', { name: 'Pick a subject' });
   await expect(picker.locator('.map-subjects-grid').first().getByRole('button')).toHaveText([
     /^Maths/,
@@ -144,7 +152,10 @@ test.describe('at 320px with text at 200%', () => {
       );
       await page.goto(path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-      const button = page.getByRole('button', { name: /^Computer Science ?, change subject$/ });
+      const button = page.getByRole('button', {
+        // On /map the chip also shows the level (UX-2): "Computer Science · Higher".
+        name: /^Computer Science( · \w+)? ?, change subject$/,
+      });
       await expect(button).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await expect
