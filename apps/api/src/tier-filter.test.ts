@@ -222,6 +222,21 @@ describe('no path serves a Higher-only item to a Foundation or Not sure pupil (F
           path,
         ).toBe(true);
       }
+      // A Higher-only card the pupil already held (from before a tier change) is hidden, not deleted.
+      const [held] = await t.db
+        .insert(flashcards)
+        .values({
+          studentId,
+          itemId: idOf.get('tier-topic-higher-1')!,
+          topicId: 'tier-topic-higher',
+          origin: 'wrong_answer',
+          dueAt: new Date(t.clock.now().getTime() - 86_400_000),
+        })
+        .returning({ id: flashcards.id });
+      const cardsNow = JSON.stringify(await json('/v1/student/flashcards', headers));
+      expect(cardsNow).not.toContain(held!.id);
+      const kept = await t.db.select().from(flashcards).where(eq(flashcards.id, held!.id));
+      expect(kept).toHaveLength(1);
       // Cards: the new pupil's deck gets the card for both tiers, never the Higher-only one.
       const cards = await t.db
         .select({ itemId: flashcards.itemId })

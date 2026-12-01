@@ -25,15 +25,19 @@ export const toCard = (row: CardRow): Card => ({
 });
 
 export function flashcardStore(db: Database, servable: SQL) {
-  /** The student's cards whose content may be served (own cards have no item). */
+  /**
+   * The student's cards whose content may be served (own cards have no item). Cards from items
+   * the pupil's tier excludes are hidden, not deleted (F30), so they come back if the tier changes.
+   */
   async function loadCards(studentId: string, where?: SQL): Promise<Loaded[]> {
+    const pickable = await pickableFor(db, studentId, servable);
     return db
       .select({ card: flashcards, item: items, topic: topics })
       .from(flashcards)
       .innerJoin(topics, eq(topics.id, flashcards.topicId))
       .leftJoin(items, eq(items.id, flashcards.itemId))
       .where(
-        and(eq(flashcards.studentId, studentId), or(isNull(flashcards.itemId), servable), where),
+        and(eq(flashcards.studentId, studentId), or(isNull(flashcards.itemId), pickable), where),
       )
       .orderBy(asc(flashcards.dueAt), asc(flashcards.createdAt));
   }
