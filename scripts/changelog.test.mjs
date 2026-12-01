@@ -178,6 +178,18 @@ test('only an added fragment counts: editing or deleting another change\u2019s f
   );
 });
 
+test('a merge-train pull request (head branch train/...) passes: its PRs were checked one by one', () => {
+  const code = modified('apps/web/src/App.tsx', 'CHANGELOG.md');
+  assert.equal(needsFragment(code, [], { head: 'train/0715' }).ok, true);
+  assert.match(needsFragment(code, [], { head: 'train/0715' }).reason, /merge train/);
+  assert.equal(needsFragment(code, [], { head: 'feature/train-times' }).ok, false);
+});
+
+test('a pull request that only deletes a fragment fails', () => {
+  const result = needsFragment([{ status: 'D', path: 'changes/unreleased/F20-thing.md' }], []);
+  assert.equal(result.ok, false);
+});
+
 test('git diff --name-status output is read into a status and the new path', () => {
   assert.deepEqual(
     parseNameStatus(
@@ -226,6 +238,9 @@ test('pull requests into dev run the fragment check, again when labels change', 
   // Labels go through an environment variable, never pasted into the shell line.
   assert.match(wf, /LABELS: \$\{\{ toJson\(github\.event\.pull_request\.labels\.\*\.name\) \}\}/);
   assert.match(wf, /--labels "\$LABELS"/);
+  // The head branch also goes through the environment, so merge trains (train/...) pass.
+  assert.match(wf, /HEAD_REF: \$\{\{ github\.head_ref \}\}/);
+  assert.match(wf, /--head "\$HEAD_REF"/);
 });
 
 test('the release on main folds the fragments in before it dates the Unreleased section', () => {

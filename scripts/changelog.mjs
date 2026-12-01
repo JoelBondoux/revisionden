@@ -6,7 +6,7 @@
 // unreleased lines). `check-pr` fails a pull request that adds no fragment.
 //
 //   node scripts/changelog.mjs assemble [--keep] [--check]
-//   node scripts/changelog.mjs check-pr --base <ref> [--labels '<json array>']
+//   node scripts/changelog.mjs check-pr --base <ref> [--labels '<json array>'] [--head <branch>]
 import { readFileSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -113,7 +113,9 @@ export function parseNameStatus(text) {
  * fragment, and why not if not. Only an added (or renamed-in) fragment counts: editing or deleting
  * another change's fragment does not.
  */
-export function needsFragment(changes, labels) {
+export function needsFragment(changes, labels, { head = '' } = {}) {
+  // A merge-train PR bundles PRs that were each checked already, with their fragments.
+  if (head.startsWith('train/')) return { ok: true, reason: 'a merge train' };
   if (labels.includes(NO_CHANGELOG_LABEL)) {
     return { ok: true, reason: `labelled ${NO_CHANGELOG_LABEL}` };
   }
@@ -161,11 +163,12 @@ function main(argv) {
   if (command === 'check-pr') {
     const base = value('--base') ?? 'origin/dev';
     const labels = JSON.parse(value('--labels') ?? '[]');
+    const head = value('--head') ?? '';
     const changed = parseNameStatus(
       execFileSync('git', ['diff', '--name-status', '-M', `${base}...HEAD`], { encoding: 'utf8' }),
     );
     readFragments(root); // every fragment must parse
-    const result = needsFragment(changed, labels);
+    const result = needsFragment(changed, labels, { head });
     if (!result.ok) {
       console.error(`::error::Changelog: ${result.reason}`);
       return 1;
@@ -179,7 +182,7 @@ function main(argv) {
     return 0;
   }
   console.error(
-    'usage: changelog.mjs assemble [--keep] [--check] | check-pr --base <ref> [--labels <json>]',
+    'usage: changelog.mjs assemble [--keep] [--check] | check-pr --base <ref> [--labels <json>] [--head <branch>]',
   );
   return 2;
 }
