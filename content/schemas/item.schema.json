@@ -207,7 +207,9 @@
                   "complex_expression",
                   "complex_solve",
                   "matrix_value",
-                  "matrix_choice"
+                  "matrix_choice",
+                  "series_value",
+                  "series_expression"
                 ]
               }
             }
@@ -644,7 +646,14 @@
                   "$ref": "#/$defs/maths"
                 },
                 "form": {
-                  "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
+                  "enum": [
+                    "factorised",
+                    "expanded",
+                    "cartesian",
+                    "modulus_argument",
+                    "exponential",
+                    "partial_fractions"
+                  ]
                 },
                 "domain": {
                   "$ref": "#/$defs/verify_domain"
@@ -694,6 +703,23 @@
                     "properties": {
                       "form": {
                         "enum": ["factorised", "expanded"]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "series"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "enum": ["factorised", "expanded", "partial_fractions"]
                       }
                     }
                   }
@@ -850,8 +876,8 @@
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
     },
     "verify_domain": {
-      "enum": ["complex", "matrix"],
-      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form."
+      "enum": ["complex", "matrix", "series"],
+      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. series: the maths engine reads sum(term, index, from, to), maclaurin(f, x, n), coefficient(p, x, k) and factorial(n) in verify.expression; the answer is written in ordinary notation, and verify.form may be factorised (fully), expanded or partial_fractions."
     }
   }
 }

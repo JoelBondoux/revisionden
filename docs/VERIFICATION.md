@@ -101,6 +101,10 @@ check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1
 "answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
 match), but a fact is one statement, so prove it with `matrix_value`.
 
+**Series fact proofs (S7).** A fact's `engine` can also be `series_value` or `series_expression`:
+`{"kind": "series_expression", "expression": "sum(r^2, r, 1, n)", "answer": "n(n + 1)(2n + 1)/6"}`
+proves the formula for the sum of squares.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -436,6 +440,15 @@ with `verify.domain: "matrix"`. The engine check is `matrix_value`: `verify.expr
 written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
 the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
 line. No `form`.
+
+**Sums of series and Maclaurin series (step 5, S7).** A numeric item or a worked-maths item with
+`method: expression` opts in with `verify.domain: "series"`. `verify.expression` may then use
+`sum(term, index, from, to)`, `maclaurin(f, x, n)`, `coefficient(p, x, k)` and `factorial(n)`. The
+engine checks are `series_value` (a number, with the usual rounding) and `series_expression` (the
+answer equals the expression whatever the letters stand for, and is in `verify.form` when given:
+`factorised`, which here means fully factorised, `expanded` or `partial_fractions`). The answer is
+read by the ordinary parser, so it cannot repeat the sum it was asked for. `steps` are checked
+line by line. A sum the engine cannot add up fails the check.
 
 **Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
 multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds

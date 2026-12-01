@@ -257,6 +257,13 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
         from app.matrices import check_matrix_working
 
         return WorkingResult(*check_matrix_working(lines, expected))
+    if (expected or {}).get("domain") == "series":
+        # Opt-in (S7): sum(term, index, from, to), maclaurin(f, x, n) and factorial(n).
+        from app.series import check_series_working
+
+        return WorkingResult(*check_series_working(lines, expected))
+    if (expected or {}).get("form") == "partial_fractions":
+        raise ValueError("the partial_fractions form needs domain: series")
     if (expected or {}).get("form") in ("cartesian", "modulus_argument", "exponential"):
         raise ValueError("a complex form needs domain: complex")
     if not lines:

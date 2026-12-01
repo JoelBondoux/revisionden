@@ -126,6 +126,13 @@ Matrices (A-Level Further Maths): add `verify.domain: "matrix"` and write matric
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Sums of series and Maclaurin series (A-Level Further Maths): add `verify.domain: "series"` and
+write the question's sum or series in `verify.expression`: `sum(r^2, r, 1, 20)`,
+`sum(r(r + 1), r, 1, n)`, `maclaurin(exp(2x), x, 3)`, `coefficient(maclaurin(ln(1 + x), x, 5), x, 5)`.
+A number is a `numeric` item; a formula in n or a series is `worked_maths` with the answer in
+ordinary notation. Ask for a form with `verify.form`: `factorised` (fully), `expanded`, or
+`partial_fractions`.
+
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
 `verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a

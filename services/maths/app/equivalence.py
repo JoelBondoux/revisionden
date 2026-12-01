@@ -87,12 +87,12 @@ def _names() -> dict:
     return names
 
 
-def _check_text(text: str, words=FUNCTIONS) -> None:
+def _check_text(text: str, words=FUNCTIONS, characters: str = "") -> None:
     if not text.strip():
         raise ValueError("Expression is empty")
     if len(text) > MAX_LENGTH:
         raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
-    if not ALLOWED.match(text):
+    if not ALLOWED.match("".join(c for c in text if c not in characters)):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
@@ -149,7 +149,7 @@ def _check_powers(expr: Expr) -> None:
 
 def parse(
     text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
-    names: dict | None = None,
+    names: dict | None = None, characters: str = "",
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
 
@@ -164,11 +164,13 @@ def parse(
 
     ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
     ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
+    ``characters`` allows a mode a few extra characters (series mode: the comma between the
+    arguments of ``sum(term, index, from, to)``).
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
     text = normalise(text)
-    _check_text(text, {**FUNCTIONS, **(names or {})})
+    _check_text(text, {**FUNCTIONS, **(names or {})}, characters)
     text = _bars(text)
     names = {**_names(), **(functions or {}), **(names or {})}
     try:

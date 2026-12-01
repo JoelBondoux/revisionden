@@ -28,13 +28,15 @@ class ExpectedAnswer(BaseModel):
     expression: str | None = None
     form: (
         Literal["factorised", "expanded", "fraction", "simplest_fraction", "improper_fraction",
-                "standard_form", "index_form", "cartesian", "modulus_argument", "exponential"]
+                "standard_form", "index_form", "cartesian", "modulus_argument", "exponential",
+                "partial_fractions"]
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
     # Opt in (S7). complex: i is the imaginary unit and the three complex forms apply.
     # matrix: square brackets are matrices written by rows; the answer is an expression.
-    domain: Literal["complex", "matrix"] | None = None
+    # series: sum(...), maclaurin(...) and factorial(...) are read; the answer is an expression.
+    domain: Literal["complex", "matrix", "series"] | None = None
 
     @model_validator(mode="after")
     def exactly_one_kind(self):
@@ -47,6 +49,11 @@ class ExpectedAnswer(BaseModel):
             raise ValueError("A complex form needs domain: complex")
         if self.domain == "matrix" and (self.form is not None or self.expression is None):
             raise ValueError("A matrix answer is an expression, with no form")
+        series_form = self.form in ("factorised", "expanded", "partial_fractions")
+        if self.domain == "series" and (self.expression is None or (self.form is not None and not series_form)):
+            raise ValueError("A series answer is an expression; its form is factorised, expanded or partial_fractions")
+        if self.domain != "series" and self.form == "partial_fractions":
+            raise ValueError("The partial_fractions form needs domain: series")
         return self
 
 

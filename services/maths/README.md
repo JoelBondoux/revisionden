@@ -157,6 +157,32 @@ and an option the engine cannot decide fails.
 A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
 fraction that is not 0), never to prove them equal.
 
+## Sums of series and Maclaurin series (opt-in)
+
+`app/series.py`. An item opts in with `verify.domain: "series"`; the check kinds are
+`series_value` (numeric items) and `series_expression` (worked maths with `method: "expression"`).
+Series mode has no reader or equality rule of its own: it is the ordinary reader with three names
+added, and values are compared by the one exact rule.
+
+- `sum(term, index, from, to)`: the index is a single letter; each limit is a whole number or an
+  expression in one other letter (`n`, `2n`, `n + 1`). Between two numbers, at most 1,000 terms.
+- `maclaurin(f, x, n)`: the series up to and including x^n (n from 0 to 12), worked out from the
+  definition (the coefficient of x^k is the k-th derivative at 0 over k!), so a function with no
+  Maclaurin series (`ln(x)`, `1/x`, `sqrt(x)`, `abs(x)`) is refused. `coefficient(p, x, k)` picks
+  out one coefficient.
+- `factorial(n)`, n from 0 to 170.
+- `verify.expression` is read in series mode. **The answer is read by the ordinary parser**, so it
+  can never just repeat the sum or series it was asked for.
+- Forms (`verify.form`): `factorised` means fully factorised here (a product whose brackets cannot
+  be factorised further and have no common number factor left in them, so `n(n + 1)(2n + 4)/6`
+  is refused), `expanded`, and `partial_fractions` (a sum of terms, each a polynomial or a
+  fraction over a power of one bracket that cannot be factorised, with a numerator of lower
+  degree; a number in front of a bracketed sum is allowed, as in `(1/2)(1/(2r - 1) - 1/(2r + 1))`).
+- A sum the engine cannot add up is never equal to anything: the check fails.
+- Lines of working (`check_working`, `POST /check-working` with `domain: "series"`): each line has
+  the same value as the one before and may still contain a sum; the final line is an answer only
+  when it has no sum or series left in it. `final_answer_form_ok` is reported as in complex mode.
+
 ## Content checks
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.

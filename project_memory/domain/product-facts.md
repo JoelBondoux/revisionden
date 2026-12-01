@@ -552,6 +552,14 @@ Tags: #product #rules #limits #defaults
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Sums of series and Maclaurin series (S7, 2026-12-01): opt-in per item with
+  `verify.domain: "series"`. `verify.expression` may use `sum(term, index, from, to)` (at most
+  1,000 terms between two numbers), `maclaurin(f, x, n)` (n up to 12, worked out from derivatives
+  at 0; functions with no Maclaurin series such as ln x and |x| are refused),
+  `coefficient(p, x, k)` and `factorial(n)`. The answer is read by the ordinary parser, so it
+  cannot repeat the sum. Forms: `factorised` (fully, in this mode), `expanded`,
+  `partial_fractions`. Lines of working go through `/check-working` with `domain: "series"`.
+  `services/maths/README.md`.
 - Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
   item counts as engine-checked only when the engine derives its answer. It carries claims for
   each option (`verify.domain: "matrix"`, `verify.options`); the `matrix_choice` check passes only
