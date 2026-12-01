@@ -126,6 +126,13 @@ Matrices (A-Level Further Maths): add `verify.domain: "matrix"` and write matric
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
 
+Roots of polynomials (A-Level Further Maths): add `verify.domain: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
 `verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a

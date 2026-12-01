@@ -160,6 +160,33 @@ and an option the engine cannot decide fails.
 A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
 fraction that is not 0), never to prove them equal.
 
+## Roots of polynomial equations (opt-in)
+
+`app/polynomial_roots.py`. An item opts in with `verify.domain: "roots"`; the check kinds are
+`roots_value` (numeric items) and `roots_expression` (worked maths with `method: "expression"`).
+Roots mode is the ordinary reader with a few names added, and values are compared by the one exact
+rule. **The engine never solves the equation**: it uses the relations between the roots and the
+coefficients, which is what the topic is.
+
+- `roots(p, x, expression)`: the value of `expression` for the roots of the quadratic, cubic or
+  quartic `p` in `x` (which may be written as an equation). The roots are named `alpha`, `beta`,
+  `gamma`, `delta`, as many as the degree. The expression must be a function of the whole set of
+  roots: one that changes when the roots are renamed (`alpha - beta`) is refused, as is one that
+  leaves a root's name out of a symmetric pattern. Other letters in the coefficients stay letters,
+  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`.
+- `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
+  `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
+  for `m` (not 0) and `c`.
+- `verify.expression` is read in roots mode. **The answer is read by the ordinary parser**, so it
+  cannot repeat what it was asked for.
+- The question decides what kind of answer is right. `verify.expression` written as an expression
+  asks for the same expression. Written as an equation (`transformed(...) = 0`) it asks for an
+  equation: that one multiplied through by any number other than 0 and arranged in any way. An
+  expression is never right for an equation, or the other way round, and `0 = 0` is never right.
+- Lines of working (`check_working`, `POST /check-working` with `domain: "roots"`): an expression
+  follows from an expression with the same value, an equation from the same equation multiplied
+  through; an expression never follows from an equation. No `form`, no `solutions`.
+
 ## Content checks
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.

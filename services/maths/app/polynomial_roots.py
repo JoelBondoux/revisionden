@@ -24,10 +24,12 @@ Check kinds:
 
 - ``roots_value``: the answer is the number the expression works out to; rounding and tolerance
   as for the ordinary ``value`` kind.
-- ``roots_expression``: an answer without an = sign is the same expression, whatever its letters
-  stand for. An answer with an = sign is an equation: it is right when it is the expected
-  polynomial set equal to zero, multiplied through by any number other than 0 and arranged in any
-  way (``2w^3 + 40w = 8w^2 + 112`` for ``w^3 - 4w^2 + 20w - 56 = 0``).
+- ``roots_expression``: the question decides what kind of answer is right. When ``expression``
+  is an expression, the answer must be the same expression, whatever its letters stand for. When
+  ``expression`` is written as an equation (``transformed(...) = 0``), the answer must be an
+  equation too: that one multiplied through by any number other than 0 and arranged in any way
+  (``2w^3 + 40w = 8w^2 + 112`` for ``w^3 - 4w^2 + 20w - 56 = 0``). An expression is never right
+  for an equation, or the other way round.
 """
 
 from typing import Callable
@@ -115,12 +117,6 @@ def _read(text: str) -> Expr:
     return result
 
 
-def _side(text: str) -> Expr:
-    """One side of an = sign, or a whole expression: a polynomial may be written as an equation
-    inside roots(...) and transformed(...), so = signs inside brackets belong to them."""
-    return _read(text)
-
-
 def _equation_inside(text: str) -> str:
     """Rewrite ``p = q`` inside the first argument of roots(...) or transformed(...) as ``p - (q)``."""
     out, depth, start = "", 0, None
@@ -171,9 +167,23 @@ def _same_equation(difference: Expr, expected: Expr) -> bool:
     return not ratio.free_symbols and not is_zero(ratio) and is_zero(difference - ratio * expected)
 
 
+def _top_level_sides(text: str) -> list[str]:
+    """Split on = signs that are not inside brackets (a polynomial may be written as an equation
+    inside roots(...) and transformed(...))."""
+    sides, depth, current = [], 0, ""
+    for character in text:
+        depth += {"(": 1, ")": -1}.get(character, 0)
+        if character == "=" and depth == 0:
+            sides.append(current)
+            current = ""
+        else:
+            current += character
+    return [*sides, current]
+
+
 def _written(text: str, read: Callable[[str], Expr]) -> tuple[str, Expr]:
-    """A line or an answer: ("expression", value) or ("equation", left - right)."""
-    sides = text.split("=")
+    """A line, an answer or an expected answer: ("expression", value) or ("equation", left - right)."""
+    sides = _top_level_sides(text)
     if len(sides) == 1:
         return "expression", read(text)
     if len(sides) != 2 or not sides[0].strip() or not sides[1].strip():
@@ -186,9 +196,19 @@ def _answer(text: str) -> tuple[str, Expr]:
     return _written(text, lambda side: parse(side, exact=True))
 
 
-def _matches(answer: tuple[str, Expr], expected: Expr) -> bool:
-    kind, value = answer
-    return _same_equation(value, expected) if kind == "equation" else is_zero(value - expected)
+def _expected(text: str) -> tuple[str, Expr]:
+    """What the item asks for, read in roots mode. Written with ``= 0`` it asks for an equation."""
+    return _written(text, parse_roots)
+
+
+def _matches(answer: tuple[str, Expr], expected: tuple[str, Expr]) -> bool:
+    """The question decides whether the answer is an equation. An expression must be the same
+    expression. An equation must be the expected one multiplied through by a number that is not 0."""
+    if answer[0] != expected[0]:
+        return False
+    if expected[0] == "equation":
+        return _same_equation(answer[1], expected[1])
+    return is_zero(answer[1] - expected[1])
 
 
 def _value(check: dict) -> str | None:
@@ -209,7 +229,7 @@ def _value(check: dict) -> str | None:
 
 
 def _expression(check: dict) -> str | None:
-    if _matches(_answer(check["answer"]), parse_roots(check["expression"])):
+    if _matches(_answer(check["answer"]), _expected(check["expression"])):
         return None
     return f"{check['answer']} is not {check['expression']}"
 
@@ -221,7 +241,7 @@ def check_roots_working(lines: list[str], expected: dict) -> tuple[int | None, b
     same value; an equation follows from an equation that is the same one multiplied through by a
     number other than 0; an expression never follows from an equation, or the other way round.
     The final line is right when it matches ``expected["expression"]`` as a ``roots_expression``
-    answer does, and it is read by the ordinary parser.
+    answer does (an equation when that is written with ``= 0``), and it is read by the ordinary parser.
     """
     if not lines:
         raise ValueError("Give at least one line of working")
@@ -245,7 +265,7 @@ def check_roots_working(lines: list[str], expected: dict) -> tuple[int | None, b
         final = _answer(lines[-1])
     except ValueError:
         return first_wrong, False, None  # the last line still has roots(...) or transformed(...) in it
-    return first_wrong, _matches(final, parse_roots(expected["expression"])), None
+    return first_wrong, _matches(final, _expected(expected["expression"])), None
 
 
 KINDS: dict[str, Callable[[dict], str | None]] = {"roots_value": _value, "roots_expression": _expression}

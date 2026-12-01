@@ -552,6 +552,14 @@ Tags: #product #rules #limits #defaults
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Roots of polynomial equations (S7, 2026-12-01): opt-in per item with `verify.domain: "roots"`.
+  `roots(p, x, expression)` gives a symmetric expression in the roots (alpha, beta, gamma, delta)
+  of a quadratic, cubic or quartic from its coefficients, never by solving; an expression that
+  changes when the roots are renamed is refused. `transformed(p, x, m x + c, w)` gives the
+  polynomial whose roots are a linear change of the roots. When the item asks for an equation
+  (`transformed(...) = 0`) the answer is accepted as any non-zero multiple, arranged any way; an
+  expression is never accepted for an equation or the other way round. Lines of working go through
+  `/check-working` with `domain: "roots"`. `services/maths/README.md`.
 - Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
   item counts as engine-checked only when the engine derives its answer. It carries claims for
   each option (`verify.domain: "matrix"`, `verify.options`); the `matrix_choice` check passes only

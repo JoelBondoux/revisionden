@@ -210,24 +210,40 @@ def test_roots_value_checks_a_number_with_the_usual_rounding():
 
 def test_roots_expression_checks_an_expression_exactly_and_an_equation_up_to_a_multiple():
     new = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"
+    # Asked for as an expression: the same expression, nothing else.
     assert run("roots_expression", expression=new, answer="w^3 - 4w^2 + 20w - 56")["ok"]
-    assert not run("roots_expression", expression=new, answer="2w^3 - 8w^2 + 40w - 112")["ok"]   # not the same expression
-    # As an equation, any non-zero multiple is the same equation, however it is arranged.
-    for equation in ["w^3 - 4w^2 + 20w - 56 = 0", "2w^3 - 8w^2 + 40w - 112 = 0", "w^3 + 20w = 4w^2 + 56",
-                     "0 = 56 - 20w + 4w^2 - w^3", "(w^3 - 4w^2 + 20w - 56)/8 = 0"]:
-        assert run("roots_expression", expression=new, answer=equation)["ok"], equation
-    for equation in ["w^3 - 4w^2 + 20w + 56 = 0", "0 = 0", "w^3 - 4w^2 + 20w - 56 = w", "w = 2",
-                     "(w^3 - 4w^2 + 20w - 56)(w - 1) = 0", "w^3 - 4w^2 + 20w - 56 = 0 = 0"]:
-        assert not run("roots_expression", expression=new, answer=equation)["ok"], equation
+    assert not run("roots_expression", expression=new, answer="2w^3 - 8w^2 + 40w - 112")["ok"]
+    # Asked for as an equation (the item writes "= 0"): any non-zero multiple, however arranged.
+    equation = f"{new} = 0"
+    for answer in ["w^3 - 4w^2 + 20w - 56 = 0", "2w^3 - 8w^2 + 40w - 112 = 0", "w^3 + 20w = 4w^2 + 56",
+                   "0 = 56 - 20w + 4w^2 - w^3", "(w^3 - 4w^2 + 20w - 56)/8 = 0"]:
+        assert run("roots_expression", expression=equation, answer=answer)["ok"], answer
+    for answer in ["w^3 - 4w^2 + 20w + 56 = 0", "0 = 0", "w^3 - 4w^2 + 20w - 56 = w", "w = 2",
+                   "(w^3 - 4w^2 + 20w - 56)(w - 1) = 0", "w^3 - 4w^2 + 20w - 56 = 0 = 0"]:
+        assert not run("roots_expression", expression=equation, answer=answer)["ok"], answer
     lettered = "roots(x^2 + p x + q, x, alpha^2 + beta^2)"
     assert run("roots_expression", expression=lettered, answer="p^2 - 2q")["ok"]
     assert not run("roots_expression", expression=lettered, answer="p^2 - q")["ok"]
 
 
+def test_the_question_decides_whether_the_answer_is_an_equation_not_the_person_answering():
+    new = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"
+    lettered = "roots(x^2 + p x + q, x, alpha^2 + beta^2)"
+    # An expression is asked for: writing "= 0" after it claims something else, so it is wrong.
+    assert not run("roots_expression", expression=lettered, answer="p^2 - 2q = 0")["ok"]
+    assert not run("roots_expression", expression=new, answer="w^3 - 4w^2 + 20w - 56 = 0")["ok"]
+    # An equation is asked for: the polynomial on its own is not an equation.
+    assert not run("roots_expression", expression=f"{new} = 0", answer="w^3 - 4w^2 + 20w - 56")["ok"]
+    # The item may write the polynomial as an equation inside the brackets as well.
+    inside = "transformed(x^3 - 2x^2 + 5x - 7 = 0, x, 2x, w) = 0"
+    assert run("roots_expression", expression=inside, answer="w^3 - 4w^2 + 20w - 56 = 0")["ok"]
+    assert roots_equal("roots(x^3 + 5x = 2x^2 + 7, x, alpha + beta + gamma)", "2")
+
+
 def test_an_answer_may_not_just_repeat_what_it_was_asked_for():
     new = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"
     assert not run("roots_expression", expression=new, answer=new)["ok"]
-    assert not run("roots_expression", expression=new, answer=f"{new} = 0")["ok"]
+    assert not run("roots_expression", expression=f"{new} = 0", answer=f"{new} = 0")["ok"]
     value = f"roots({CUBIC}, x, alpha beta gamma)"
     assert not run("roots_value", expression=value, answer=value)["ok"]
     assert not run("roots_value", expression=value, answer="alpha beta gamma")["ok"]
@@ -247,15 +263,17 @@ def test_working_towards_a_value():
 
 
 def test_working_towards_a_new_equation():
-    new = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"
+    new = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"
     result = working(["(w/2)^3 - 2(w/2)^2 + 5(w/2) - 7 = 0", "w^3/8 - w^2/2 + 5w/2 - 7 = 0", "w^3 - 4w^2 + 20w - 56 = 0"],
                      expression=new)
     assert result.first_wrong_line is None and result.final_answer_correct
     slip = working(["w^3/8 - w^2/2 + 5w/2 - 7 = 0", "w^3 - 4w^2 + 20w - 7 = 0"], expression=new)
     assert slip.first_wrong_line == 1 and not slip.final_answer_correct
-    assert not working(["w^3 - 4w^2 + 20w - 56"], expression=f"{new} + 1").final_answer_correct
-    assert working(["w^3 - 4w^2 + 20w - 56"], expression=new).final_answer_correct
+    assert not working(["w^3 - 4w^2 + 20w - 56"], expression=new).final_answer_correct       # not an equation
     assert not working(["0 = 0"], expression=new).final_answer_correct
+    as_expression = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"
+    assert working(["w^3 - 4w^2 + 20w - 56"], expression=as_expression).final_answer_correct
+    assert not working(["w^3 - 4w^2 + 20w - 56 = 0"], expression=as_expression).final_answer_correct
     assert working(["x = 1", "x = 1"]).final_answer_correct is None
 
 
@@ -282,7 +300,7 @@ def test_the_api_takes_roots_working():
     client = TestClient(app)
     reply = client.post("/check-working", json={
         "lines": ["w^3/8 - w^2/2 + 5w/2 - 7 = 0", "w^3 - 4w^2 + 20w - 56 = 0"],
-        "expected": {"domain": "roots", "expression": "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w)"}})
+        "expected": {"domain": "roots", "expression": "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"}})
     assert reply.status_code == 200
     assert reply.json()["first_wrong_line"] is None and reply.json()["final_answer_correct"] is True
     for expected in [{"domain": "roots", "expression": "w", "form": "factorised"}, {"domain": "roots", "solutions": ["1"]}]:

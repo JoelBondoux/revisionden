@@ -207,7 +207,9 @@
                   "complex_expression",
                   "complex_solve",
                   "matrix_value",
-                  "matrix_choice"
+                  "matrix_choice",
+                  "roots_value",
+                  "roots_expression"
                 ]
               }
             }
@@ -697,6 +699,21 @@
                       }
                     }
                   }
+                },
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "roots"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
                 }
               ]
             }
@@ -850,8 +867,8 @@
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
     },
     "verify_domain": {
-      "enum": ["complex", "matrix"],
-      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form."
+      "enum": ["complex", "matrix", "roots"],
+      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. roots: the maths engine reads roots(p, x, expression), the value of a symmetric expression in the roots alpha, beta, gamma, delta of a polynomial worked out from its coefficients, and transformed(p, x, m x + c, w), the polynomial whose roots are m r + c; the answer is written in ordinary notation, with no form; write verify.expression as transformed(...) = 0 to ask for an equation."
     }
   }
 }
