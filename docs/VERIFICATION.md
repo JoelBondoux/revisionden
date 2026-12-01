@@ -91,6 +91,11 @@ only proves the check given, so reviewers check that it captures the fact.
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
 
+**Complex-number fact proofs (S7).** A fact's `engine` can also be `complex_value`,
+`complex_expression` or `complex_solve` (fields as for the item checks of the same names, under
+"Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
+`{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
