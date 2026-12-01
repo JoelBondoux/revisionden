@@ -1,4 +1,5 @@
 // Builders for test content: citations and verification records.
+import { TWO_RUN_PASS } from '../verify/record.mjs';
 
 export function citation(overrides = {}) {
   return {
@@ -47,7 +48,11 @@ export function verified({ maths = false, version = 1, release = 'human-approval
       check('grounded-writing', 'writer-model'),
       check('quote-check', 'revisionden-quote-check'),
       check('blind-answer', 'second-provider-model'),
-      check('adversarial-review', 'review-model'),
+      // A two-run review pass (docs/VERIFICATION.md); a single-run pass cannot be verified.
+      {
+        ...check('adversarial-review', 'review-model'),
+        notes: `${TWO_RUN_PASS} | run 1 (r1): no problems found | run 2 (r2): no problems found`,
+      },
       ...(maths ? [check('maths-engine', 'revisionden-maths')] : []),
       check('schema', 'revisionden-content-validate'),
       check(release, 'subject-specialist'),

@@ -239,13 +239,13 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                      |
-| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256 |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review (providers: `anthropic`, `openai`, `gemini`); costs money     |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)   |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)              |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                         |
+| Command                                                | Step | What it does                                                                                                                                               |
+| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
 
 `--write` only changes draft content: verified versions are immutable.
 
@@ -329,6 +329,27 @@ facts or definitions on the item. Computation is still checked for correctness, 
 record or the reviewer's literal factual_error check. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
+calls and passes only if both runs pass. If they disagree, the check fails with the notes
+"reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
+both runs' notes, each with the provider's own response id ("run 1 (chatcmpl-…): …"), so a later
+reader can see they were separate draws. A two-run pass is the only review whose notes start with
+the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS` in `scripts/verify/record.mjs`), and code
+reads it with `isTwoRunReviewPass(check)`, never by parsing the rest of the notes. The content
+validator uses it: a verified item needs a two-run review pass. No call pins its sampling
+(temperature or seed).
+`--single-run` runs the review once for cheap exploration: that run is printed and never recorded,
+so it can never mark an item as passed review. The reason is a variance study on a fixed sample of
+40 of S4's 172 GCSE items (seed 532; gpt-5.4, review only, 2026-12-01): the same code run twice
+flipped 10 of 40 verdicts (25%; 7 pass to fail, 3 fail to pass). Every flip came from
+`unsupported_claim`: the code's decision was consistent, but the model listed different borderline
+claims each time (a factorisation stated in an explanation, a restated definition); `wrong_answer`
+was stable. Pinning temperature 0 and a seed made the runs agree (1 flip in 40) but only froze one
+draw: 6 items passed both pinned runs and failed an unpinned one. Two unpinned runs that must both
+pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" recorded from a
+single run before this rule stays valid on a draft, but the item is checked again under the two-run
+rule before anyone marks it verified.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
