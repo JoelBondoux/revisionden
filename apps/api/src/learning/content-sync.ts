@@ -4,7 +4,7 @@
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
 import { sql } from 'drizzle-orm';
-import { ItemTypeSchema } from '@revisionden/core';
+import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
 import { items, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
 
@@ -13,6 +13,10 @@ export interface ContentTopic {
   title: string;
   spec_ref?: string[];
   children?: ContentTopic[];
+  /** S4: the whole topic is assessed only at Higher tier. */
+  higher_only?: boolean;
+  /** S4: finer skills; a point with tier "higher" is Higher tier only. */
+  learning_points?: { id: string; tier?: string }[];
   [key: string]: unknown;
 }
 
@@ -37,6 +41,8 @@ export interface ContentItem {
   learning_point?: string;
   /** Optional expected answer time in seconds (F5); without it a rough time per type is used. */
   expected_seconds?: number;
+  /** S4: narrows the item to Higher tier ("higher" is the only value). */
+  tier?: string;
   prompt?: string;
   options?: string[];
   front?: string;
@@ -144,6 +150,33 @@ function flattenTopics(tree: ContentTopicTree) {
   return rows;
 }
 
+/**
+ * Tier marks from the topic trees (F30): which topics are Higher-only (a topic under a
+ * Higher-only topic is too) and each learning point's tier.
+ */
+export function tierMarks(trees: readonly ContentTopicTree[]) {
+  const higherTopics = new Set<string>();
+  const pointTiers = new Map<string, string>();
+  const walk = (nodes: ContentTopic[], parentHigher: boolean) => {
+    for (const node of nodes) {
+      const higher = parentHigher || node.higher_only === true;
+      if (higher) higherTopics.add(node.id);
+      for (const point of node.learning_points ?? [])
+        if (point.tier) pointTiers.set(point.id, point.tier);
+      walk(node.children ?? [], higher);
+    }
+  };
+  for (const tree of trees) walk(tree.topics, false);
+  return {
+    higherOnly: (item: ContentItem) =>
+      itemIsHigherOnly({
+        itemTier: item.tier,
+        learningPointTier: item.learning_point ? pointTiers.get(item.learning_point) : undefined,
+        topicHigherOnly: higherTopics.has(item.topic),
+      }),
+  };
+}
+
 const excluded = (column: string) => sql.raw(`excluded.${column}`);
 
 /** A mark scheme from content/mark-schemes/ (points or levels). */
@@ -175,6 +208,7 @@ export async function syncContent(
 ): Promise<{ topics: number; items: number }> {
   const schemes = new Map((content.markSchemes ?? []).map((m) => [m.id, m]));
   const topicRows = content.topicTrees.flatMap(flattenTopics);
+  const tiers = tierMarks(content.topicTrees);
   // Parents come before children in the flattened list, so foreign keys hold row by row.
   for (const row of topicRows) {
     await db
@@ -209,6 +243,7 @@ export async function syncContent(
     learningPoint: item.learning_point ?? null,
     expectedSeconds: item.expected_seconds ?? null,
     reviewSnapshot: reviewSnapshot(item, schemes),
+    higherOnly: tiers.higherOnly(item),
   }));
   if (itemRows.length > 0) {
     await db
@@ -230,6 +265,7 @@ export async function syncContent(
           learningPoint: excluded('learning_point'),
           expectedSeconds: excluded('expected_seconds'),
           reviewSnapshot: excluded('review_snapshot'),
+          higherOnly: excluded('higher_only'),
         },
       });
   }
