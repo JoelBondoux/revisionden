@@ -586,6 +586,12 @@ Tags: #product #rules #limits #defaults
   simplest form is asked for; ordinary form is wrong when standard form is asked for).
 - Lines of working are read exactly: decimals become fractions (`1.6` is 16/10), so steps with
   decimals are compared without floating-point rounding (T1, 2026-11-26).
+  Since S7, 2026-12-01 this holds on every engine path (content checks of equivalence, solutions,
+  identities and formulas too): `parse` in `services/maths/app/equivalence.py` is the one way in
+  and always reads a decimal as its exact fraction, so `0.1 + 0.2` equals `0.3` and no comparison
+  is made in floating point. Before that, those content checks read decimals as floating point
+  and could refuse a correct decimal key; live marking was not affected (it already read
+  exactly). Rounding is unchanged: the exact value, half up.
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
   blind check. A number answer whose question names a letter that is not the answer may instead
@@ -633,6 +639,11 @@ Tags: #product #rules #limits #defaults
   Items whose hint or explanation states a rule the specification does not (two's complement
   place values, normalisation, shift and mask rules) list `facts` and need individual human
   approval (decision 0009); 70 of the 119.
+- A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
+  tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
+  procedure it depends on; list answers are written with commas. Citations: OCR by location only,
+  plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
+  2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -1086,6 +1097,9 @@ Tags: #product #rules #limits #defaults
 - Settled in J17x part 3 (W21b CI contrast list): every typing box without its own class (text, number, date, time and
   the other text-like types, untyped inputs, textareas) has a 2px `--color-control-edge` border (`design/base.css`,
   zero specificity). Starlight's dark secondary text is #e4e0ff.
+- Settled in J17x part 4 (W21b painted list): the map's unit arrows are drawn chevron icons; a `.btn` never
+  shrinks below its words or grows past its row (`flex-shrink: 0`, `max-width: 100%`), and the parent friends
+  rows wrap, so a squeezed "Remove" no longer spills onto the red Block button.
 - Settled in J17y (student report "touch areas don't match the buttons", Galaxy Fold 7 open, 750×832): a pressed
   button only sinks, at most 3px (`translateY`, or `translate` up to 3px each way for hard-shadow looks), with
   no squash or shrink (`apps/web/src/design/press.test.ts`). The report was filed at 05:01 on 26 Nov, 23
