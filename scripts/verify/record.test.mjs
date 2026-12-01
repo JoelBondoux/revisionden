@@ -124,3 +124,10 @@ test('combineRuns passes only when every run passes, and keeps each run with its
   assert.equal(split.result, 'fail');
   assert.match(split.notes, /^model unstable — not verified: 1 of 2 runs passed\. \| run 1/);
 });
+
+test('combineRuns refuses fewer than two runs, so one run is never a pass', async () => {
+  const { combineRuns } = await import('./record.mjs');
+  const one = { passed: true, notes: 'ok', responseId: 'r1', version: 'v1' };
+  assert.throws(() => combineRuns([], { unstable: 'x' }), /at least two runs/);
+  assert.throws(() => combineRuns([one], { unstable: 'x' }), /at least two runs/);
+});

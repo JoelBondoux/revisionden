@@ -98,6 +98,7 @@ export const TWO_RUN_PASS = '2 of 2 runs passed.';
  */
 export function combineRuns(runs, { unstable }) {
   const n = runs.length;
+  if (n < 2) throw new Error(`a model check needs at least two runs, got ${n}`);
   const passed = runs.filter((r) => r.passed).length;
   const head =
     passed === n
