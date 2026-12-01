@@ -51,7 +51,7 @@ from sympy import (
     together,
 )
 from sympy.polys.polyerrors import PolynomialError
-from app.equivalence import clearly_different, is_zero, parse, restricted_parts
+from app.equivalence import MAX_LENGTH, clearly_different, is_zero, parse, restricted_parts
 from app.notation import normalise
 
 FORMS = ("cartesian", "modulus_argument", "exponential")
@@ -335,6 +335,10 @@ def _read_line(text: str) -> tuple[str, Expr | None, list[tuple[Expr, Expr]], li
     """A line of working: an expression, or equations joined by ``or`` or commas. Returns the text,
     the expression (or None), the equations, and the text of each equation's two sides."""
     text = normalise(text)
+    # The whole line obeys the limit every expression obeys, before it is split into alternatives:
+    # the work a line can ask for is bounded by its length.
+    if len(text) > MAX_LENGTH:
+        raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
     if "=" not in text:
         return text, parse_complex(text), [], []
     equations, sides_text = [], []
@@ -371,17 +375,21 @@ def _final(line, expected: dict) -> tuple[bool, bool | None]:
     if "solutions" in expected:
         if not equations:
             return False, None
-        values, written = [], []
+        values, written, letters = [], [], set()
         for index, (lhs, rhs) in enumerate(equations):
             # Each equation must state a value: <letter> = <number>, either way round.
             if isinstance(lhs, Symbol) and not rhs.free_symbols:
                 values.append(rhs)
                 written.append(sides_text[2 * index + 1])
+                letters.add(lhs)
             elif isinstance(rhs, Symbol) and not lhs.free_symbols:
                 values.append(lhs)
                 written.append(sides_text[2 * index])
+                letters.add(rhs)
             else:
                 return False, None
+        if len(letters) != 1:
+            return False, None  # the roots of one unknown, not a different letter for each
         wanted = [parse_complex(s) for s in expected["solutions"]]
         repeated = any(is_zero(x - y) for i, x in enumerate(values) for y in values[:i])
         if repeated or len(values) != len(wanted) or not _same_set(values, wanted):

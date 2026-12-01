@@ -3,6 +3,7 @@
 An expected answer opts in with ``domain: "complex"``. Without it, working is checked exactly as
 before and ``i`` is an ordinary letter.
 """
+import pytest
 from fastapi.testclient import TestClient
 
 from app.content_check import run_check
@@ -168,3 +169,65 @@ def test_the_api_refuses_a_complex_form_without_the_opt_in_and_any_other_domain(
     assert client.post("/check-working", json=bad_form).status_code == 422
     bad_domain = {"lines": ["1"], "expected": {"expression": "1", "domain": "matrix"}}
     assert client.post("/check-working", json=bad_domain).status_code == 422
+
+
+# ---- assumptions about the input, each pinned (lead, 2026-12-01: the assumptions table) ----------
+
+def test_a_root_set_names_one_unknown_not_a_different_letter_for_each_root():
+    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    assert check_working(["z = 1 or z = 2"], wanted).final_answer_correct is True
+    assert check_working(["w = 2 or w = 1"], wanted).final_answer_correct is True
+    for line in ["z = 1 or w = 2", "z = 1, 2 = w", "a = 1 or b = 2"]:
+        assert check_working([line], wanted).final_answer_correct is False, line
+
+
+@pytest.mark.parametrize("count", [17, 40, 400])
+def test_a_line_is_held_to_the_same_length_limit_as_any_expression_before_it_is_split(count):
+    """A line of many short alternatives is refused by its length, quickly: no work is done on it."""
+    import time
+
+    line = " or ".join(f"z^{50 - k % 9} = {k + 2}" for k in range(count))
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="longer than 200 characters"):
+        check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]})
+    with pytest.raises(ValueError, match="longer than 200 characters"):
+        check_working([", ".join(f"z = {k}" for k in range(3 * count))], {"domain": "complex", "solutions": ["1"]})
+    assert time.monotonic() - started < 1
+
+
+def test_the_longest_line_allowed_is_still_checked_in_reasonable_time():
+    import time
+
+    line = " or ".join(f"z^{50 - k} = {k + 2}" for k in range(16))
+    assert len(line) <= 200
+    started = time.monotonic()
+    assert check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]}).first_wrong_line == 1
+    assert time.monotonic() - started < 10
+
+
+@pytest.mark.parametrize("line,wanted", [
+    ("z = 1/0", {"solutions": ["1"]}), ("z = 1/0", {"solutions": ["1/0"]}), ("1/0", {"expression": "1/0"}),
+    ("0/0", {"expression": "0/0"}), ("z = 0/0", {"solutions": ["0/0"]}),
+])
+def test_a_value_that_is_not_a_number_is_never_a_right_answer_even_against_itself(line, wanted):
+    assert check_working([line], {"domain": "complex", **wanted}).final_answer_correct is False
+
+
+@pytest.mark.parametrize("line", ["z = z", "1 = 1", "z + w = 3", "e^(i pi) = -1", "z - z = 0"])
+def test_an_equation_line_without_exactly_one_unknown_never_follows_or_leads_anywhere(line):
+    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    assert check_working([line, "z = 1 or z = 2"], wanted).first_wrong_line == 1
+    assert check_working(["z^2 - 3z + 2 = 0", line, "z = 1 or z = 2"], wanted).first_wrong_line == 1
+
+
+@pytest.mark.parametrize("line", ["z = 1 or ", "z = 1, z = 2,", "z = 1 and z = 2", "z = 1; z = 2", "z = 1 = 1",
+                                  "z = 1 or 2"])
+def test_a_line_that_is_not_equations_joined_by_or_or_commas_is_an_error(line):
+    with pytest.raises(ValueError):
+        check_working([line], {"domain": "complex", "solutions": ["1", "2"]})
+
+
+def test_a_root_set_must_state_values_and_state_each_once():
+    wanted = {"domain": "complex", "solutions": ["1", "2"]}
+    for line in ["z - 1 = 0 or z = 2", "z = 1 or z = 1 or z = 2", "z = 1", "z = 1 or z = 2 or z = 3", "z = w or z = 2"]:
+        assert check_working([line], wanted).final_answer_correct is False, line
