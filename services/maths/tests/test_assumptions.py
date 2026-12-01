@@ -197,3 +197,25 @@ def test_a_live_check_tries_another_way_of_writing_the_answer_and_a_near_miss():
     # An answer held to a form is checked against the near miss only.
     assert run_check({"id": "a", "kind": "working", "live": {}, "lines": ["(x + 1)(x + 2)"],
                       "expected": {"expression": "(x + 1)(x + 2)", "form": "factorised"}})["ok"]
+
+
+# --- a restricted part that becomes a constant is still checked (eighth round) -----------------
+
+def test_a_composite_that_is_defined_nowhere_is_an_error_not_a_pass():
+    # f(g(x)) = sqrt(-1)^2: reads as -1, but sqrt(-1) is not real, so fg has no values at all.
+    nowhere = {"functions": {"f": "sqrt(x)^2", "g": "-1"}, "composite": "fg"}
+    assert "not defined in the real numbers" in error("compose", **nowhere, answer="-1")
+    assert "could not check" in error("compose", **nowhere, at="2", answer="-1")
+    assert ok("compose", functions={"f": "sqrt(x)^2", "g": "4"}, composite="fg", answer="4")
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("derivative", {"function": "x + sqrt(-1)^2", "answer": "1"}),
+    ("derivative", {"function": "x^2", "answer": "2x + ln(-1) - ln(-1)"}),
+    ("integral", {"function": "2x", "answer": "x^2 + sqrt(-4)^2 + c"}),
+    ("inverse", {"function": "x^3", "answer": "x^(1/3) + sqrt(-1)^2 + 1"}),
+    ("tangent", {"function": "x^2", "at": "1", "answer": "2x - 2 - sqrt(-1)^2"}),
+    ("parametric_derivative", {"x": "2t", "y": "t^2", "answer": "t + 1 + sqrt(-1)^2"}),
+])
+def test_a_constant_part_that_is_not_real_is_never_dropped(kind, check):
+    assert "not defined in the real numbers" in error(kind, **check)

@@ -23,7 +23,7 @@ from sympy import (
 from sympy.calculus.util import function_range
 
 from app.calculus import (
-    answer_of, breaks_in, differentiate, inside, piece_domain, read, restricted_parts, roots_in,
+    answer_of, breaks_in, differentiate, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
     same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
 
@@ -78,10 +78,9 @@ def _composite_domain(check: dict, x: Symbol, within):
     domain, inner = within, x
     for name in reversed(check["composite"]):
         text = check["functions"][name]
-        for piece in restricted_parts(read(text, evaluate=False)):
-            piece = piece.subs(x, inner)
-            if x in piece.free_symbols:
-                domain = domain & piece_domain(piece, x, within)
+        # A part that becomes a constant when the inner function is put in is still checked.
+        parts = [piece.subs(x, inner) for piece in restricted_parts(read(text, evaluate=False))]
+        domain = domain & parts_domain(parts, x, within, f"{name} of {inner}")
         inner = read(text).subs(x, inner)
     return domain
 
@@ -255,7 +254,9 @@ def inverse(check: dict) -> str | None:
         # already puts g(b) where f is defined. Otherwise g's values must lie on the branch.
         lands = defined if defined is not True or branch == whole else function_range(
             back, x, image).is_subset(branch.closure)
-    except (NotImplementedError, ValueError, TypeError):
+    except (NotImplementedError, ValueError, TypeError) as err:
+        if "not defined in the real numbers" in str(err):
+            raise
         lands = None
     if lands is False:
         return f"{check['answer']} is the wrong branch: its values are not all on the branch"
@@ -266,14 +267,13 @@ def inverse(check: dict) -> str | None:
 
 def _real_domain(text: str, x: Symbol, within):
     """Where an answer is real, reading an odd root as the real root (defined for every real)."""
-    domain = within
+    parts = []
     for piece in restricted_parts(read(text, evaluate=False)):
-        if x not in piece.free_symbols:
-            continue
-        if piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1:
+        odd_root = piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1
+        if odd_root and x in piece.free_symbols:
             piece = piece.base if piece.exp > 0 else 1 / piece.base
-        domain = domain & piece_domain(piece, x, within)
-    return domain
+        parts.append(piece)
+    return parts_domain(parts, x, within, text)
 
 
 KINDS = {"compose": compose, "inverse": inverse}

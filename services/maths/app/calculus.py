@@ -106,6 +106,23 @@ def piece_domain(piece: Expr, x: Symbol, within=S.Reals):
     return continuous_domain(piece, x, within)
 
 
+def parts_domain(parts, x: Symbol, within, what: str):
+    """Where every restricted part is defined: the one place parts are turned into a domain.
+
+    A part with x in it limits x. A part WITHOUT x is never dropped: it is a constant, and it
+    must be a real, finite one (sqrt(-1) is not), whether it was written that way or became a
+    constant when something was substituted. A constant made of other letters (c) is left as it
+    is.
+    """
+    domain = within
+    for piece in parts:
+        if x in piece.free_symbols:
+            domain = domain & piece_domain(piece, x, within)
+        elif piece.has(zoo, nan, oo, -oo) or piece.is_real is False:
+            raise ValueError(f"{what} is not defined in the real numbers")
+    return domain
+
+
 def written_domain(text: str, x: Symbol, within=S.Reals):
     """The real values of x (inside ``within``) where the expression AS WRITTEN is defined.
 
@@ -113,23 +130,12 @@ def written_domain(text: str, x: Symbol, within=S.Reals):
     differentiating ln(x) gives 1/x, which is defined at -1; the written function is defined at
     neither. So the domain is taken from the unevaluated expression (``restricted_parts``).
     """
-    domain = within
-    for piece in restricted_parts(read(text, evaluate=False)):
-        if x not in piece.free_symbols:
-            if piece.has(zoo, nan, oo, -oo) or piece.is_real is False:
-                raise ValueError(f"{text} is not defined in the real numbers")
-            continue
-        domain = domain & piece_domain(piece, x, within)
-    return domain
+    return parts_domain(restricted_parts(read(text, evaluate=False)), x, within, text)
 
 
 def expr_domain(expr: Expr, x: Symbol, within=S.Reals):
     """Where a worked-out expression (the engine's own result) is defined."""
-    domain = within
-    for piece in restricted_parts(expr):
-        if x in piece.free_symbols:
-            domain = domain & piece_domain(piece, x, within)
-    return domain
+    return parts_domain(restricted_parts(expr), x, within, str(expr))
 
 
 def inside(part, whole) -> bool | None:
@@ -403,7 +409,9 @@ def _covers(check: dict, typed: str, function: Expr, answer: Expr, x: Symbol) ->
     try:
         return defined_wherever(typed, x, lambda window: written_domain(
             check["function"], x, stated & window), (function, answer))
-    except ValueError:
+    except ValueError as err:
+        if "not defined in the real numbers" in str(err):
+            raise
         return False
 
 

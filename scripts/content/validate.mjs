@@ -621,6 +621,8 @@ export function liveAnswerChecks(items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
     if (answer.expression === undefined || answer.expression.includes('=')) continue;
+    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
+    if (verify.domain === 'complex') continue;
     const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
     const expected = { expression: answer.expression };
     if (form) expected.form = form;

@@ -187,7 +187,10 @@ Two rules hold for every one of these methods:
   wherever the right answer is, for every method that compares an expression (`derivative`,
   `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
   `partial_fractions`): 2x^2/x is not 2x, and x/sqrt(x) is not the inverse of x^2 on x >= 0. One
-  rule (`calculus.defined_wherever`). Not covered: `implicit_derivative` as an expression, which
+  rule (`calculus.defined_wherever`). A restricted part is never dropped because it has no x
+  in it: a part that is, or becomes, a constant must be a real, finite one, so a composite such
+  as f(g(x)) with f = sqrt(x)^2 and g = -1 is an error, not -1 (`calculus.parts_domain`, the
+  one place parts become a domain). Not covered: `implicit_derivative` as an expression, which
   has two letters; it is compared on the curve by algebra only (recorded limit).
   Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
   as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
