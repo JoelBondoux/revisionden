@@ -145,6 +145,40 @@ describe('effect style provider', () => {
     await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
   });
 
+  // Codex on #563: a check queued while one was in flight must not run on Get help (quiet), but
+  // is kept for the next screen that allows it.
+  it('holds a queued check while quiet (Get help), and runs it once it is not', async () => {
+    let finishFirst: (styles: readonly string[]) => void = () => undefined;
+    const load = vi
+      .fn<() => Promise<readonly string[]>>()
+      .mockReturnValueOnce(new Promise((resolve) => (finishFirst = resolve)))
+      .mockResolvedValue(['pop-burst']);
+    function Refresh() {
+      const { refresh } = useEffectStyle();
+      return (
+        <button type="button" onClick={refresh}>
+          Check again
+        </button>
+      );
+    }
+    const view = (quiet: boolean) => (
+      <StudentProvider storage={childOnDevice}>
+        <EffectStyleProvider loadUnlocked={load} quiet={quiet}>
+          <Probe />
+          <Refresh />
+        </EffectStyleProvider>
+      </StudentProvider>
+    );
+    const { rerender } = render(view(false));
+    expect(load).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole('button', { name: 'Check again' }));
+    rerender(view(true));
+    await act(async () => finishFirst([]));
+    expect(load).toHaveBeenCalledTimes(1);
+    rerender(view(false));
+    await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  });
+
   it('tries again on the next screen after a failed load (for example before unlocking)', async () => {
     localStorage.setItem(EFFECT_STYLE_KEY, 'pop-burst');
     const load = vi
