@@ -133,5 +133,5 @@ def test_a_domain_point_on_a_branch_that_never_reaches_the_value_is_an_error():
     from app.functions import inverse
 
     # x^4 - 2x^2 equals 3 only at x = ±√3, but 1/2 lies on the branch between 0 and 1.
-    with pytest.raises(ValueError, match="does not pick out one value"):
+    with pytest.raises(ValueError, match="not a value of the function"):
         inverse({"function": "x^4 - 2x^2", "at": "3", "domain_point": "1/2", "answer": "sqrt(3)"})
