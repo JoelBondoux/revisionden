@@ -1,0 +1,534 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-01",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 5\ncount = 0\nwhile x < 157\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["5"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 5, 10, 20, 40, 80, 160, so the loop runs 5 times and the program prints 5.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-02",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 4\ncount = 0\nwhile x < 30\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 4, 8, 16, 32, so the loop runs 3 times and the program prints 3.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-03",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 4\ncount = 0\nwhile x < 61\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 4, 8, 16, 32, 64, so the loop runs 4 times and the program prints 4.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-04",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 6\ncount = 0\nwhile x < 46\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 6, 12, 24, 48, so the loop runs 3 times and the program prints 3.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-05",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 5\ncount = 0\nwhile x < 79\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 5, 10, 20, 40, 80, so the loop runs 4 times and the program prints 4.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-06",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 3\ncount = 0\nwhile x < 23\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 3, 6, 12, 24, so the loop runs 3 times and the program prints 3.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:38Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-2-1-a-t-while-loop-count-07",
+    "topic": "alevel-cs-ocr-2-2-1-a",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-2-1-a-lp-while-loop-count",
+    "expected_seconds": 120,
+    "prompt": "What does this program print?\n\nx = 7\ncount = 0\nwhile x < 111\n    x = x * 2\n    count = count + 1\nendwhile\nprint(count)",
+    "answer": { "accepted": ["4"] },
+    "marks": 1,
+    "hint": "Check the condition before every pass, and stop as soon as it is false.",
+    "explanation": "x takes the values 7, 14, 28, 56, 112, so the loop runs 4 times and the program prints 4.",
+    "facts": [
+      {
+        "statement": "A while loop checks its condition before each pass and stops as soon as the condition is false.",
+        "ask": "When does a while loop check its condition, and when does it stop?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.2.1(a)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.2.1(a) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+        "quote": "fundamentals of programming",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-while-loop-count", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-2-1-a-while-loop-count v1",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-while-loop-count (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:33:57Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that count, and x takes the values the explanation lists."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:34:38Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  }
+]

@@ -46,6 +46,11 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = LEAVES[template.topic]["citations"]
+    if template.topic == "alevel-cs-ocr-1-2-4-c":
+        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+        [ocr] = template.citations
+        assert ocr["source_type"] == "location" and "quote" not in ocr
+        return
     ocr, dfe = template.citations
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same
@@ -55,6 +60,8 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
     assert dfe["quote"] and dfe["retrieved_at"] and dfe["supports"] == ["question"]
     if template.topic.startswith("alevel-cs-ocr-1-4-1-"):
         assert dfe["quote"] == "Number representations and bases"
+    if template.topic.startswith("alevel-cs-ocr-2-2-1-"):
+        assert dfe["quote"] == "fundamentals of programming"
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -154,6 +161,11 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "shifts", "masks",
+    # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
+    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
+    "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
+    "local-and-global", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "lmc-countdown", "lmc-bigger",
 }
 
 

@@ -1,0 +1,3 @@
+### Added
+
+- S5: A-Level Computer Science strand 4, program tracing (OCR H446 2.2.1 (a) to (d) and 1.2.4 (c), draft): 105 template items from `services/maths/app/templates/alevel_cs_programs.py` (for, while and do ... until loops, if ... elseif, MOD and DIV, arrays, recursion, a parameter that hides a global, byRef and byVal, functions, and Little Man Computer arithmetic, loops and branches). The CS engine's pseudocode interpreter and Little Man Computer give each answer; each template's recheck reads the program back and works it out with its own Python, checks every value its explanation states, and records exactly what it established. Little Man Computer items cite by location only. Tests: `services/maths/tests/test_templates_cs_programs.py`.

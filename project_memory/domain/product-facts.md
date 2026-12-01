@@ -493,6 +493,13 @@ Tags: #product #rules #limits #defaults
   by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
+  OCR reference pseudocode (2.2.1 (a) to (d)) and Little Man Computer (1.2.4 (c)) programs, from
+  `app/templates/alevel_cs_programs.py`. The program follows the question after a blank line;
+  every question states what it depends on (BRP branches when the accumulator is zero or more, a
+  parameter is local, arrays start at 0). Little Man Computer items cite by location only (no DfE
+  line covers it). All 105 list `facts` and need individual human approval; the strand stays draft
+  until the web app shows line breaks in a question.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
   (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
   `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the

@@ -16,6 +16,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 from app.cs import bases, floating
+from app.templates import alevel_cs_programs
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -660,3 +661,6 @@ TEMPLATES = [
            != bases.to_binary(p["n"], 8))],
        difficulty=2, seconds=90, facts=(MASK_RULES,)),
 ]
+
+# Strand 4: program tracing (2.2.1 (a) to (d), 1.2.4 (c)), in alevel_cs_programs.
+TEMPLATES += alevel_cs_programs.TEMPLATES

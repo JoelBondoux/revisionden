@@ -1,0 +1,208 @@
+"""A-Level Computer Science templates (OCR H446), strand 4: program tracing, 2.2.1 (a) to (d)
+and 1.2.4 (c).
+
+Answers come from the CS engine (app/cs/pseudocode, app/cs/lmc). Each recheck reads the program
+back from the question and works it out with its own Python; these tests break items the way each
+engine-record statement rules out and expect the recheck to catch it (lead ruling, 2026-12-01).
+"""
+import re
+
+import pytest
+
+from app.templates import build
+from app.templates.alevel_cs import TEMPLATES
+from app.templates.core import cross_check, draw_params, generate, make_item
+
+NOW = "2026-12-01T00:00:00Z"
+PROGRAMS = [t for t in TEMPLATES
+            if t.topic.startswith(("alevel-cs-ocr-2-2-1-", "alevel-cs-ocr-1-2-4-c"))]
+DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/"
+           "A_level_computer_science_subject_content.pdf")
+POINTS = {"alevel-cs-ocr-2-2-1-a", "alevel-cs-ocr-2-2-1-b", "alevel-cs-ocr-2-2-1-c",
+          "alevel-cs-ocr-2-2-1-d", "alevel-cs-ocr-1-2-4-c"}
+RECORDS = {
+    "for-loop-total": "the program prints that number, and total takes the values the "
+                      "explanation lists.",
+    "while-loop-count": "the program prints that count, and x takes the values the explanation "
+                        "lists.",
+    "if-elseif-branch": "the program prints that word, as the explanation says.",
+    "nested-loop-count": "the program prints that count, and the inner loop runs the numbers of "
+                         "times the explanation lists.",
+    "do-until-loop": "the program prints that number, and n takes the values the explanation "
+                     "lists.",
+    "digit-sum": "the program prints that number, and total takes the values the explanation "
+                 "lists.",
+    "array-maximum": "the program prints that number, and biggest takes the values the "
+                     "explanation lists.",
+    "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
+                          "explanation lists.",
+    "recursive-countdown": "the program prints those numbers in that order, and the call that "
+                           "stops has the n the explanation states.",
+    "local-and-global": "the program prints those two numbers, and the parameter's and the "
+                        "global's values the explanation states are right.",
+    "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
+                         "states for x and y are right.",
+    "function-calls": "the program prints that number, and the two return values the "
+                      "explanation states are right.",
+    "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
+                      "explanation states are right.",
+    "lmc-countdown": "the program outputs those numbers in that order, and the next value the "
+                     "explanation states is right.",
+    "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
+                  "explanation states are right.",
+}
+
+
+def _slug(template):
+    return template.id[len(template.topic) + 1:]
+
+
+def test_every_tracing_point_has_its_templates_and_about_a_hundred_items():
+    assert {t.topic for t in PROGRAMS} == POINTS
+    assert {_slug(t) for t in PROGRAMS} == set(RECORDS)
+    assert len(PROGRAMS) * build.COURSES["alevel-cs"].count >= 100
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_the_program_follows_the_question_after_a_blank_line(template):
+    for item in generate(template, 7, NOW):
+        question, program = item["prompt"].split("\n\n", 1)
+        assert question.endswith("?") or question.endswith(".")
+        assert "\n" not in question
+        assert program == program.rstrip() and not program.startswith("\n")
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_citations_follow_the_ocr_ruling(template):
+    for item in generate(template, 2, NOW):
+        ocr = [c for c in item["citations"] if "ocr.org.uk" in c["url"]]
+        assert len(ocr) == 1 and ocr[0]["source_type"] == "location" and "quote" not in ocr[0]
+        dfe = [c for c in item["citations"] if c["url"] == DFE_URL]
+        if template.topic.startswith("alevel-cs-ocr-2-2-1-"):
+            assert [c["quote"] for c in dfe] == ["fundamentals of programming"]
+        else:  # no DfE line covers LMC (#499): location only, approved individually
+            assert dfe == [] and item["needs_human_approval"] is True
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_every_item_declares_how_the_language_behaves_and_waits_for_approval(template):
+    for item in generate(template, 2, NOW):
+        assert item["facts"] and item["needs_human_approval"] is True
+        for fact in item["facts"]:
+            assert fact["statement"] not in item["hint"]
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_every_question_states_the_conventions_it_depends_on(template):
+    for item in generate(template, 7, NOW):
+        prompt = item["prompt"]
+        if "BRP" in prompt:
+            assert "BRP branches when the accumulator is zero or more" in prompt
+        if "global count" in prompt:
+            assert "the parameter count is local to bump" in prompt
+        if "array " in prompt:
+            assert "positions are numbered from 0" in prompt
+        if "commas" in item["explanation"] or ", " in item["answer"]["accepted"][0]:
+            assert "separated by commas" in prompt
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_each_engine_record_says_exactly_what_its_recheck_established(template):
+    for item in generate(template, 3, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["tool"] == "revisionden-cs-engine"
+        assert "CS engine" in engine["notes"] and "second method" in engine["notes"]
+        assert engine["notes"].endswith("The recheck established that " + RECORDS[_slug(template)])
+
+
+def _recheck(template, seed, change):
+    return cross_check(template, draw_params(template, seed), change(make_item(template, seed, NOW)))
+
+
+def _wrong_answer(item):
+    item = dict(item)
+    first = item["answer"]["accepted"][0]
+    numbers = re.findall(r"-?\d+", first)
+    wrong = (first[: first.rfind(numbers[-1])] + str(int(numbers[-1]) + 1) if numbers
+             else {"high": "middle", "middle": "low", "low": "high"}[first])
+    item["answer"] = {"accepted": [wrong]}
+    return item
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_the_printed_output_is_backed_by_the_recheck(template):
+    for seed in range(1, 8):
+        assert _recheck(template, seed, _wrong_answer), seed
+
+
+def _wrong_explanation(item):
+    """Change the last number the explanation states before its final clause."""
+    item = dict(item)
+    text = item["explanation"]
+    numbers = list(re.finditer(r"-?\d+", text))
+    target = numbers[-2] if len(numbers) > 1 else numbers[-1]
+    item["explanation"] = text[:target.start()] + str(int(target.group()) + 1) + text[target.end():]
+    return item
+
+
+@pytest.mark.parametrize("template", [t for t in PROGRAMS if _slug(t) != "if-elseif-branch"],
+                         ids=lambda t: t.id)
+def test_the_values_the_explanation_states_are_backed_by_the_recheck(template):
+    for seed in range(1, 8):
+        assert _recheck(template, seed, _wrong_explanation), seed
+
+
+def test_the_branch_word_in_the_explanation_is_backed_by_the_recheck():
+    template = next(t for t in PROGRAMS if _slug(t) == "if-elseif-branch")
+
+    def other_word(item):
+        item = dict(item)
+        word = item["answer"]["accepted"][0]
+        other = {"high": "middle", "middle": "low", "low": "high"}[word]
+        item["explanation"] = re.sub(rf"prints {word}\.$", f"prints {other}.", item["explanation"])
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, other_word), seed
+
+
+def _bump_program_number(item):
+    """Change the first number in the program that the output depends on."""
+    item = dict(item)
+    question, program = item["prompt"].split("\n\n", 1)
+    m = re.search(r"(?<![\[\w])(\d+)(?![\]\w])", program)
+    if m:
+        program = program[:m.start()] + str(int(m.group()) + 1) + program[m.end():]
+    else:  # the numbers are the inputs in the question (LMC)
+        question = re.sub(r"\d+", lambda n: str(int(n.group()) + 1), question, count=1)
+    item["prompt"] = question + "\n\n" + program
+    return item
+
+
+@pytest.mark.parametrize("template", PROGRAMS, ids=lambda t: t.id)
+def test_a_program_that_disagrees_with_its_answer_is_caught(template):
+    for seed in range(1, 8):
+        assert _recheck(template, seed, _bump_program_number), seed
+
+
+def test_an_array_that_does_not_match_its_declared_size_is_caught():
+    template = next(t for t in PROGRAMS if _slug(t) == "array-maximum")
+
+    def bigger_size(item):
+        item = dict(item)
+        item["prompt"] = re.sub(r"array nums\[(\d+)\]",
+                                lambda m: f"array nums[{int(m.group(1)) + 1}]", item["prompt"])
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, bigger_size), seed
+
+
+def test_an_lmc_question_without_the_brp_rule_is_caught():
+    for slug in ("lmc-countdown", "lmc-bigger"):
+        template = next(t for t in PROGRAMS if _slug(t) == slug)
+
+        def no_rule(item):
+            item = dict(item)
+            item["prompt"] = item["prompt"].replace(
+                "In this program BRP branches when the accumulator is zero or more. ", "")
+            return item
+        assert _recheck(template, 1, no_rule)

@@ -166,6 +166,32 @@ OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
 | `alevel-cs-ocr-1-4-1-i-masks`                       | 1-4-1-i | 7     | yes          |
 | `alevel-cs-ocr-1-4-1-i-shifts`                      | 1-4-1-i | 7     | yes          |
 
+## A-Level Computer Science, strand 4: program tracing (S5, 2026-12-01)
+
+`app/templates/alevel_cs_programs.py`, joined to `alevel_cs.TEMPLATES`. 15 templates, 7 items
+each, for 2.2.1 (a) to (d) (OCR reference pseudocode: loops, selection, MOD and DIV, arrays,
+recursion, a parameter that hides a global, byRef and byVal, functions) and 1.2.4 (c) (Little Man
+Computer).
+
+- The program follows the question after a blank line, one statement per line (blocks indented
+  by four spaces). The CS engine runs it (`app/cs/pseudocode.py`, `app/cs/lmc.py`) for the answer.
+- Each `recheck` first checks the question is exactly the one its parameters draw, then reads the
+  program back from the question and works it out with its own few lines of Python (closed forms,
+  ranges, digit lists; never the interpreter), and checks every value the explanation states and
+  its final "prints …" clause.
+- Engine record (lead ruling 2026-12-01): each template's `maths-engine` notes end "The recheck
+  established that …" with exactly what it proves (`ESTABLISHED`); tests break items the way each
+  statement rules out (a wrong output, a wrong stated value, a changed program number, an array
+  that does not match its declared size, an LMC question without its BRP rule) and expect the
+  recheck to fail.
+- Every question states what it depends on: how BRP branches (zero or more), that a parameter is
+  local, that array positions start at 0, that a list answer is separated by commas.
+- Every item declares how the language behaves in `facts` (decision 0009) and needs individual
+  approval. 2.2.1 items quote the DfE line "fundamentals of programming"; no DfE line covers
+  Little Man Computer, so 1.2.4 (c) items cite by location only.
+- Display: a program needs its line breaks shown; until the web app renders newlines in a
+  question (asked of the lead, 2026-12-01), this strand stays draft.
+
 ## Later
 
 - Fresh numbers per student at run time (the engine serves a new seed per attempt, marked against

@@ -76,6 +76,21 @@ committed (public repository); the quote checker caches it outside the repo.
   template's independent recheck agreed; every floating point item is also hand-checkable in
   `docs/TEMPLATE_PREVIEW_CS.md`.
 
+## Items, strand 4 (program tracing)
+
+- 105 template items (15 templates) for 2.2.1 (a) to (d) and 1.2.4 (c). Answers come from the
+  CS engine's pseudocode interpreter and Little Man Computer, each rechecked by the template's own
+  Python (see `docs/TEMPLATES.md`).
+- Citations: 2.2.1 items cite their leaf by location and quote the DfE subject content line
+  "fundamentals of programming" (paragraph 4, PDF page 1). No DfE line covers Little Man Computer
+  (#499 left 1.2.4 (c) location only), so its 21 items cite by location only and wait for
+  individual approval (decision 0013). Quote check, 2026-12-01: 105 of 105 pass.
+- Unsupported by any quoted source (listed in `facts`): how OCR's for, while, do ... until and
+  if ... elseif behave, MOD and DIV, array numbering, recursion, parameter scope, byRef and byVal,
+  what a function returns, and what each Little Man Computer instruction does (BRP: zero or more,
+  stated in every question that uses it). All 105 need individual approval.
+- Model checks: not run yet (the strand waits for the web app to show a question's line breaks).
+
 ## Still open
 
 - Owner to confirm the board.
