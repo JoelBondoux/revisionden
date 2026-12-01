@@ -20,6 +20,11 @@ first line that does not follow from the line before (`null` when every step is 
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
 
+`expected` can also say how the item reads what is typed, both false by default: `euler: true`
+(the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
+are content-checked with both, so live marking must send both for them
+(`docs/VERIFICATION.md`, "Live marking reads the item the way content checking did").
+
 - `form` can also be an answer form (`app/forms.py`): `fraction`, `simplest_fraction`,
   `improper_fraction` (lowest terms, never a mixed number), `standard_form` (1 ≤ A < 10) or `index_form` (different primes with powers). The answer must
   then have the right value and be written that way: `360` is not index form.
@@ -124,6 +129,13 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
 `pnpm content:validate` uses it to verify every maths answer in `content/`.
+
+A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
+`integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`compose`, `inverse` and `partial_fractions`. The engine works the
+answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
+`real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
+rules: `docs/VERIFICATION.md`, "A-Level verify methods".
 
 ## Question templates
 

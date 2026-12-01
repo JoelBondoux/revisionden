@@ -32,6 +32,9 @@ class ExpectedAnswer(BaseModel):
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
+    # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
+    euler: bool = False
+    real: bool = False
 
     @model_validator(mode="after")
     def exactly_one_kind(self):

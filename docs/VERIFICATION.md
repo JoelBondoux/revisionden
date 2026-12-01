@@ -133,6 +133,122 @@ the third provider's blind statement, as above; a proof alone never passes a fac
 | `cs_signed`            | `representation` (`twos_complement`, `sign_magnitude`), then `bits` and `value`, or `width` (2 to 16) | With bits: their value. With a width: the rule for every pattern of it (two's complement: the leftmost bit is worth -2^(n-1), and inverting then adding 1 negates every pattern except the most negative, which maps to itself; sign and magnitude: sign bit, then size) |
 | `cs_logic_equivalence` | `left`, `right`, optional `equivalent` (default true)                                                 | Equivalent (or not) by truth table over all their letters, in OCR's notation                                                                                                                                                                                             |
 
+**A-Level verify methods (maths engine, workstream S6).** An item's `verify` block can name a
+method the engine works out **from the function in the question**, so the writer never supplies
+the derivative, integral, composite or inverse that the answer is checked against
+(`services/maths/app/calculus.py`, `functions.py`, `partial_fractions.py`; none uses AI). In these
+methods the letter e is Euler's number.
+
+| Method                  | Item type and fields                                                                                                                       | The engine checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `derivative`            | worked: `function`, optional `variable`, `order` (1 to 10). numeric: also `at`                                                             | It differentiates the function; `answer.expression` must equal the result, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `integral`              | worked: `function`, optional `variable`, `constant`, `domain` (`[lower, upper]`, null for no bound). numeric: `function`, `lower`, `upper` | Indefinite: the derivative of `answer.expression` is the function (any antiderivative passes) and it adds a constant of integration unless `constant` is false. Definite: the value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `compose`               | worked: `functions` (name to rule), `composite` (`"fg"` is f(g(x))), optional `variable`. numeric: also `at`                               | It builds the composite, right-hand function first; `answer.expression` must equal it, or `answer.value` its value at `at`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `inverse`               | worked: `function`, optional `variable`, `domain_point`, `domain` (`[lower, upper]`). numeric: also `at`                                   | The inverse is taken on one branch: the stretch of the function's domain around `domain_point` on which it is one to one. A branch ends at turning points (which belong to it) and at breaks in the function such as x = 0 in 1/x^2 (which do not). With no domain point the function must be one to one on its whole domain, or on the declared `domain`; otherwise the check is an error. Numeric: `answer.value` is the one value on the branch that the function sends to `at`; a value the branch never reaches is an error. A branch ends only where the function changes direction: a stationary point of inflection (x = 0 for x^3) does not end one. Worked: `answer.expression` g passes when f(g(b)) = b for b in the branch's image (so x^2 is the inverse of sqrt(x)) and g(f(a)) = a for values a across the branch; an odd root in g is the real root |
+| `partial_fractions`     | worked: `expression`, optional `variable`                                                                                                  | `answer.expression` equals the expression **and** is a sum of polynomial terms and constants over powers of one linear factor, no denominator used twice                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `derivative_roots`      | worked: `function`, optional `variable`, `order`, `interval` (`[lower, upper]`); `answer.solutions`                                        | The solutions are exactly the real values, or the values in the interval, where that derivative is zero (stationary points for order 1). A derivative that is zero endlessly often (sin x) is an error unless an interval is given: a partial set never passes. `steps` are checked as solving steps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+
+A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
+`form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
+`derivative_roots`. With every other method the lines of working are not equal to one another, so
+the line-by-line check does not apply, and an unchecked model solution is not allowed;
+the working goes in the explanation. An integral the engine cannot do is an error, never a pass. The same holds for an implicit
+answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
+other checks in the run.
+
+Two rules hold for every one of these methods:
+
+- **Exact decimals.** Every method reads its expressions through one reader
+  (`services/maths/app/calculus.py`, `read`), which takes a decimal as the exact fraction it writes
+  (2.675 is 2675/1000, never a binary float). So a value ending in 5 rounds half up, as the
+  rounding rule above requires. A test fails if any A-Level module calls the parser another way.
+- **Only where the function is defined.** A method solves and evaluates on the real domain of the
+  function **as the item writes it** (`written_domain`, the one domain routine): x^3/x is not
+  defined at 0 although it reads as x^2, and (x^2 - 1)/(x - 1) is not defined at 1. Every
+  denominator, root and logarithm in the written expression counts, whether or not it cancels. Differentiating can lose that: ln x is only defined for x > 0, though its derivative 1/x
+  has a value at -1. So stationary points outside the domain are not solutions; a value, gradient
+  or tangent asked for at a point where the function (or its derivative) is not defined is an
+  error; a definite integral across a point where the function is not defined (1/x from -1 to 1)
+  is an error, as is one that starts at such a point; and a composite is worked out one function
+  at a time, so a value an inner function cannot take is never passed on.
+  A point or value is accepted only when **every part** of the expression, as the item writes it,
+  is real and finite there (`real_here`): ln(-1) = ln(-1) does not put (-1, -1) on the curve
+  ln x = ln y, because the two sides agree only through values that are not real. Each side of an
+  equation is checked on its own.
+- **Letters are real numbers.** The reader says so once (`calculus.read`, `calculus.letter`), so the
+  derivative of ln|x| is 1/x and ln|x| + c is accepted as an integral of 1/x, as are
+  ln|2x + 1|/2 and -ln|cos x| for their functions. An indefinite integral must be defined
+  wherever the function is: ln x + c is an integral of 1/x only for x > 0, so it is accepted only
+  when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
+- **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
+  input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
+  domain or interval. Infinity and nan cannot be typed at all.
+- **What bounds the work.** Oversized input is refused from what is written, before anything is
+  expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
+  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  and its powers multiplied together stay within 50 and its size within 200 operations; a
+  definite integral of anything but a polynomial is refused above the 12th power (it would be
+  integrated by parts once per power); a numeric scan is always 3600 steps.
+- **Proved, not sampled.** A finite set of test values can show an answer is wrong; it never
+  shows one is right. So: every root set is proved complete (algebra for polynomials, factor by
+  factor; anything with sin, ln or e^x needs a bounded interval, and a numeric scan can only
+  refuse) or the check is an error; a branch for an inverse ends wherever the gradient is zero
+  **or not defined** and changes sign (the corner of |x - 1| at 1, a cusp), decided exactly; an
+  inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
+  curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
+  be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
+  expanded), every method holds the model answer to it, by the same rule live marking uses; a
+  form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
+  worked item's model answer through the live-marking check as one typed line, so an answer
+  cannot be verified here and then marked wrong for the learner who types it.
+  The model answer compared with itself would always pass, so the same check is also run on the
+  answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
+  unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
+  answer held to a form is checked against the near miss only.
+- **Live marking reads the item the way content checking did.** `/check-working` takes two
+  options in `expected`, both false by default: `euler` (the letter e is Euler's number) and
+  `real` (every letter is a real number, so sqrt(x^2) is |x|). They select the same reader
+  content checking uses (`app.equivalence.reader`). Request contract for the app (F27 part two):
+  for a `worked_maths` item whose `verify.method` is one of the A-Level methods in this
+  section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
+  other item send what is sent today. **Until F27 part two lands the app does not send these
+  options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
+  wrong. They stay drafts until then.
+- **An answer with a point removed is not the answer.** The answer as written must be defined
+  wherever the right answer is, for every method that compares an expression (`derivative`,
+  `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
+  `partial_fractions`): 2x^2/x is not 2x, and x/sqrt(x) is not the inverse of x^2 on x >= 0. One
+  rule (`calculus.defined_wherever`). A restricted part is never dropped because it has no x
+  in it: a part that is, or becomes, a constant must be a real, finite one, so a composite such
+  as f(g(x)) with f = sqrt(x)^2 and g = -1 is an error, not -1 (`calculus.parts_domain`, the
+  one place parts become a domain). Not covered: `implicit_derivative` as an expression, which
+  has two letters; it is compared on the curve by algebra only (recorded limit).
+  Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
+  as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
+  so counts as expanded. Content validation matches live marking on this rather than being
+  stricter than what the learner is held to.
+
+A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
+`{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
+differentiates to k e^(kx).
+
+Known limit (lead ruling, 2026-12-01; a follow-up will fix it): the answers of `derivative_roots`
+and of `solve` with `real: true` are checked over the real numbers, but an item's `steps` are still
+compared line by line over the complex numbers. Valid real working with a line such as
+`x^3 + 1 = 0` followed by `x = -1` is therefore refused. It is a false rejection, never a false
+pass; until the follow-up lands, leave such steps out and put the working in the explanation.
+
+Two options on existing methods, both off by default so nothing else changes: `real: true` on
+`solve` counts only real roots (x^3 + 2 = 10 has the one solution 2; by default complex roots
+count), and `euler: true` on `solve` or on a numeric `verify.expression` reads the letter e as
+Euler's number (ln(e^3) is 3; by default e is an unknown). Not built: products of two letters
+written together ("xh"). They would also have to be accepted by the step checker that marks
+students' working, which is a wider change; write `x*h`, or use multiple choice.
+
 **Template items** (workstream T1, `docs/TEMPLATES.md`). Maths items generated by the maths
 engine from a template record `template: {id, version, seed}`. Before one is written, the content
 checks (step 5) and an independent recheck of the question text must agree with the template's
