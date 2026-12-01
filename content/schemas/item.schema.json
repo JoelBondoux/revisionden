@@ -202,7 +202,16 @@
                   "cs_arithmetic",
                   "cs_base",
                   "cs_signed",
-                  "cs_logic_equivalence"
+                  "cs_logic_equivalence",
+                  "derivative",
+                  "integral",
+                  "derivative_roots",
+                  "compose",
+                  "inverse",
+                  "partial_fractions",
+                  "tangent",
+                  "implicit_derivative",
+                  "parametric_derivative"
                 ]
               }
             }
@@ -503,15 +512,196 @@
           "additionalProperties": false
         },
         "verify": {
-          "type": "object",
-          "required": ["expression"],
-          "properties": {
-            "expression": {
-              "$ref": "#/$defs/maths"
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["expression"],
+              "properties": {
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "euler": {
+                  "type": "boolean",
+                  "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Calculation the maths engine evaluates and compares with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "derivative"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the function and compares its value at the point with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "lower", "upper"],
+              "properties": {
+                "method": {
+                  "const": "integral"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "lower": {
+                  "$ref": "#/$defs/maths"
+                },
+                "upper": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine works out the definite integral and compares it with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "functions", "composite", "at"],
+              "properties": {
+                "method": {
+                  "const": "compose"
+                },
+                "functions": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 6,
+                  "propertyNames": {
+                    "pattern": "^[a-zA-Z]$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Each function's rule by name, for example {\"f\": \"2x + 3\", \"g\": \"x^2\"}."
+                },
+                "composite": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]{1,6}$",
+                  "description": "The functions in order: fg means f(g(x)), so the right-hand one is applied first."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine builds the composite function and compares its value at the point with answer.value."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "inverse"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain_point": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.value is the inverse function's value at the point, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation", "point"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "point": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "The point's two coordinates, variable first: [\"3\", \"4\"]. It must lie on the curve."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the equation implicitly; answer.value is dy/dx at the point."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y", "at"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "x and y are given in a parameter (default t); answer.value is dy/dx at that parameter value."
             }
-          },
-          "additionalProperties": false,
-          "description": "Calculation the maths engine evaluates and compares with answer.value."
+          ]
         },
         "marks": {
           "$ref": "#/$defs/marks"
@@ -576,6 +766,14 @@
                 "variable": {
                   "type": "string",
                   "pattern": "^[a-zA-Z]$"
+                },
+                "real": {
+                  "type": "boolean",
+                  "description": "True: only real roots count (x^3 = 8 has the one solution 2). By default complex roots count too."
+                },
+                "euler": {
+                  "type": "boolean",
+                  "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
                 }
               },
               "additionalProperties": false
@@ -595,6 +793,231 @@
                 }
               },
               "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "derivative"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine differentiates the function and compares the result with answer.expression."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "integral"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "constant": {
+                  "type": "boolean",
+                  "description": "False: the answer need not end in a constant of integration. Default true."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Indefinite integral: answer.expression is right when its derivative is the function, and it must add a constant of integration."
+            },
+            {
+              "type": "object",
+              "required": ["method", "functions", "composite"],
+              "properties": {
+                "method": {
+                  "const": "compose"
+                },
+                "functions": {
+                  "type": "object",
+                  "minProperties": 1,
+                  "maxProperties": 6,
+                  "propertyNames": {
+                    "pattern": "^[a-zA-Z]$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "Each function's rule by name, for example {\"f\": \"2x + 3\", \"g\": \"x^2\"}."
+                },
+                "composite": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]{1,6}$",
+                  "description": "The functions in order: fg means f(g(x)), so the right-hand one is applied first."
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "The engine builds the composite function and compares it with answer.expression."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "inverse"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "domain_point": {
+                  "$ref": "#/$defs/maths"
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: the function is taken on this closed interval only, for example [\"-pi/2\", \"pi/2\"] for sin x."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression g is the inverse: f(g(x)) = x and g(f(a)) = a across the branch, on the branch of the function that holds domain_point (any value inside its stated domain). A branch ends at turning points and at breaks in the function. With no domain_point the function must be one to one on its whole domain, or on the declared domain."
+            },
+            {
+              "type": "object",
+              "required": ["method", "expression"],
+              "properties": {
+                "method": {
+                  "const": "partial_fractions"
+                },
+                "expression": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression must equal the expression and be written as partial fractions."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function"],
+              "properties": {
+                "method": {
+                  "const": "derivative_roots"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "order": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: only roots in this closed interval count. Needed when the derivative is zero endlessly often (sin x)."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.solutions must be exactly the real values, or the values in interval, where the derivative (of that order) is zero: stationary points for order 1."
+            },
+            {
+              "type": "object",
+              "required": ["method", "function", "at"],
+              "properties": {
+                "method": {
+                  "const": "tangent"
+                },
+                "function": {
+                  "$ref": "#/$defs/maths"
+                },
+                "at": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "normal": {
+                  "type": "boolean",
+                  "description": "True: the normal at the point instead of the tangent."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is the tangent (or normal) to y = function at the point, written as the right-hand side of y = ..."
+            },
+            {
+              "type": "object",
+              "required": ["method", "equation"],
+              "properties": {
+                "method": {
+                  "const": "implicit_derivative"
+                },
+                "equation": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in both letters, compared on the curve."
+            },
+            {
+              "type": "object",
+              "required": ["method", "x", "y"],
+              "properties": {
+                "method": {
+                  "const": "parametric_derivative"
+                },
+                "x": {
+                  "$ref": "#/$defs/maths"
+                },
+                "y": {
+                  "$ref": "#/$defs/maths"
+                },
+                "parameter": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression is dy/dx in the parameter."
             }
           ]
         },
@@ -605,12 +1028,43 @@
           "items": {
             "$ref": "#/$defs/maths"
           },
-          "description": "Model solution as lines of working; each line is checked by the engine."
+          "description": "Model solution as lines of working; each line is checked by the engine. Only allowed with the solve, expression and derivative_roots methods: the lines of other working are not equal to one another."
         },
         "marks": {
           "$ref": "#/$defs/marks"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["verify"],
+            "properties": {
+              "verify": {
+                "required": ["method"],
+                "properties": {
+                  "method": {
+                    "enum": [
+                      "derivative",
+                      "integral",
+                      "compose",
+                      "inverse",
+                      "partial_fractions",
+                      "tangent",
+                      "implicit_derivative",
+                      "parametric_derivative"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": ["steps"]
+            }
+          }
+        }
+      ]
     },
     "flashcard": {
       "required": ["front", "back"],
