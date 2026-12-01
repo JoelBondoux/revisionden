@@ -14,7 +14,7 @@ Bad input raises ``ValueError``. No AI involved.
 In these checks the letter e is Euler's number.
 """
 
-from sympy import E, Expr, Integral, Symbol, diff, integrate, simplify
+from sympy import Expr, Integral, Symbol, diff, integrate, simplify
 
 from app.equivalence import parse
 
@@ -43,7 +43,7 @@ def answer_of(check: dict) -> Expr:
 
 def read(text: str) -> Expr:
     """Parse an expression for calculus: the letter e is Euler's number, as A-Level writes it."""
-    return parse(text).subs(Symbol("e"), E)
+    return parse(text, euler=True)
 
 
 def same(a: Expr, b: Expr) -> bool:
@@ -57,6 +57,25 @@ def _order(check: dict) -> int:
     return order
 
 
+def derivative_value(check: dict) -> Expr:
+    """The derivative's value at ``at``, for answers compared as rounded numbers."""
+    x = variable_of(check)
+    if "at" not in check:
+        raise ValueError("a derivative compared as a number needs at")
+    return diff(read(check["function"]), x, _order(check)).subs(x, read(check["at"]))
+
+
+def integral_value(check: dict) -> Expr:
+    """The value of the definite integral from ``lower`` to ``upper``."""
+    x = variable_of(check)
+    if "lower" not in check or "upper" not in check:
+        raise ValueError("a definite integral needs both lower and upper")
+    value = integrate(read(check["function"]), (x, read(check["lower"]), read(check["upper"])))
+    if value.has(Integral):
+        raise ValueError(f"could not integrate {check['function']}")
+    return value
+
+
 def derivative(check: dict) -> str | None:
     x = variable_of(check)
     order = _order(check)
@@ -64,7 +83,7 @@ def derivative(check: dict) -> str | None:
     answer = answer_of(check)
     name = "derivative" if order == 1 else f"derivative of order {order}"
     if "at" in check:
-        if same(derived.subs(x, read(check["at"])), answer):
+        if same(derivative_value(check), answer):
             return None
         return (f"{check['answer']} is not the {name} of {check['function']} "
                 f"at {x} = {check['at']}")
@@ -83,14 +102,8 @@ def integral(check: dict) -> str | None:
     x = variable_of(check)
     function = read(check["function"])
     answer = answer_of(check)
-    limits = [k for k in ("lower", "upper") if k in check]
-    if len(limits) == 1:
-        raise ValueError("a definite integral needs both lower and upper")
-    if limits:
-        value = integrate(function, (x, read(check["lower"]), read(check["upper"])))
-        if value.has(Integral):
-            raise ValueError(f"could not integrate {check['function']}")
-        if same(value, answer):
+    if "lower" in check or "upper" in check:
+        if same(integral_value(check), answer):
             return None
         return (f"{check['answer']} is not the integral of {check['function']} "
                 f"from {check['lower']} to {check['upper']}")

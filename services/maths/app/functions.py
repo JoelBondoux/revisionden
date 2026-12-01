@@ -32,13 +32,21 @@ def _composite(check: dict, x: Symbol) -> Expr:
     return result
 
 
+def compose_value(check: dict) -> Expr:
+    """The composite's value at ``at``, for answers compared as rounded numbers."""
+    x = variable_of(check)
+    if "at" not in check:
+        raise ValueError("a composite compared as a number needs at")
+    return _composite(check, x).subs(x, read(check["at"]))
+
+
 def compose(check: dict) -> str | None:
     x = variable_of(check)
     composite = _composite(check, x)
     answer = answer_of(check)
     name = check["composite"]
     if "at" in check:
-        if same(composite.subs(x, read(check["at"])), answer):
+        if same(compose_value(check), answer):
             return None
         return f"{check['answer']} is not {name}({check['at']})"
     if same(composite, answer):
