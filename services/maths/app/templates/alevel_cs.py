@@ -19,6 +19,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from app.cs import bases, floating
+from app.templates import alevel_cs_tracing
 from app.templates.core import IntParam, Rule, Template
 
 _TREE = Path(__file__).resolve().parents[4] / "content/topic-trees/alevel-computer-science-ocr-h446.json"
@@ -672,3 +673,6 @@ TEMPLATES = [
            != bases.to_binary(p["n"], 8))],
        difficulty=2, seconds=90, facts=(MASK_RULES,)),
 ]
+
+# Strand 3: algorithm tracing (2.3.1 (e) and (f)), in its own module.
+TEMPLATES += alevel_cs_tracing.TEMPLATES

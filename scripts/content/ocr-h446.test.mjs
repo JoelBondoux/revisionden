@@ -10,6 +10,8 @@ const content = await loadContent(CONTENT);
 const tree = content.topicTrees.find((t) => t.data.id === 'alevel-computer-science-ocr-h446');
 const subject = content.subjects.find((s) => s.data.id === 'alevel-computer-science');
 
+const DFE_URL =
+  'https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf';
 const SPEC_URL =
   'https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf';
 
@@ -104,8 +106,26 @@ test('every A-Level Computer Science item links to an H446 leaf and stays draft'
     assert.equal(data.verification.status, 'draft', data.id);
     assert.ok(data.hint && data.explanation, `${data.id} needs a hint and an explanation`);
     assert.ok(
-      data.citations.every((c) => c.quote && c.url === SPEC_URL),
+      data.citations.every((c) => c.url === SPEC_URL || c.url === DFE_URL),
       data.id,
     );
+    // Lead ruling 2026-12-01: an OCR citation without a quote is backed by a quoted DfE citation.
+    if (data.citations.some((c) => c.url === SPEC_URL && !c.quote)) {
+      assert.ok(
+        data.citations.some((c) => c.url === DFE_URL && c.quote),
+        data.id,
+      );
+    }
+  }
+});
+
+test('algorithm tracing items cite OCR by location only (no quoted OCR text)', () => {
+  const items = content.items.filter(({ data }) => data.topic.startsWith('alevel-cs-ocr-2-3-1-'));
+  assert.ok(items.length >= 56, `only ${items.length} items`);
+  for (const { data } of items) {
+    for (const c of data.citations.filter((c) => c.url === SPEC_URL)) {
+      assert.equal(c.quote, undefined, data.id);
+      assert.match(c.location, /2\.3\.1/, data.id);
+    }
   }
 });

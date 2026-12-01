@@ -72,6 +72,22 @@ committed (public repository); the quote checker caches it outside the repo.
   template's independent recheck agreed; every floating point item is also hand-checkable in
   `docs/TEMPLATE_PREVIEW_CS.md`.
 
+## Items, strand 3 (algorithm tracing)
+
+- 63 template items (9 templates) for 2.3.1 (e) and (f).
+- Citations (lead ruling 2026-12-01, `docs/research/ocr-terms-2026-11.md`): each item cites its
+  OCR leaf by location only (code, heading path and page; no quoted text) and quotes the DfE
+  _GCE AS and A level subject content for computer science_ (DFE-00359-2014, April 2014, Open
+  Government Licence v3.0), paragraph 4: "following and writing algorithms" (page 2). Source:
+  https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf,
+  SHA-256 `c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9` (fetched
+  2026-12-01).
+- Quote check, 2026-12-01: the DfE quote is found exactly on page 2; the OCR location citation is
+  reported as "no quote yet", as expected until the location-citation type lands.
+- Unsupported by any quoted source (listed in `facts`): how each algorithm and data structure
+  works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
+  binary search trees and their traversals).
+
 ## Still open
 
 - Owner to confirm the board.

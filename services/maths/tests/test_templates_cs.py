@@ -36,7 +36,11 @@ def test_there_are_enough_templates_for_about_120_items():
     assert len({t.id for t in TEMPLATES}) == len(TEMPLATES)
 
 
-@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+# Strand 3 onwards cites OCR by location only (lead ruling 2026-12-01): see its own test file.
+QUOTED = [t for t in TEMPLATES if not t.topic.startswith("alevel-cs-ocr-2-3-1-")]
+
+
+@pytest.mark.parametrize("template", QUOTED, ids=lambda t: t.id)
 def test_each_template_cites_its_topic_leaf_word_for_word(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = LEAVES[template.topic]["citations"]
@@ -143,6 +147,9 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "shifts", "masks",
+    "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
+    "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
+    "tree-traversal",
 }
 
 

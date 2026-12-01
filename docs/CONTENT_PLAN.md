@@ -197,6 +197,10 @@ Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in
 exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
 human approval (decision 0009).
 
+Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
+draft. They cite OCR by location only and quote the DfE subject content for computer science
+(lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
+
 ## Citation conventions (settled while sourcing the pilot)
 
 - **`url`** points at the document itself (the PDF), not the qualification page, so the
