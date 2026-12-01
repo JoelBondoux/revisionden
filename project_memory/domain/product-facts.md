@@ -546,7 +546,7 @@ Tags: #product #rules #limits #defaults
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
   measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
-  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  formula, arc length and sector area, sine and cosine rules, ½ab sin C); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
 - What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
   lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
