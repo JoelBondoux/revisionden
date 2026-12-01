@@ -505,7 +505,7 @@ Tags: #product #rules #limits #defaults
   attaining students will be assessed on the content identified by bold type". The validator
   checks every item's learning point is declared on its topic. How a pupil picks a tier in the app
   is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
-  items, #(this PR)).
+  items, #539).
 - Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
   quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
