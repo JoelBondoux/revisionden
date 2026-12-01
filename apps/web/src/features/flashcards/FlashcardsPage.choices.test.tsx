@@ -28,9 +28,30 @@ describe('multiple choice flashcards (F20)', () => {
     expect(
       within(choices)
         .getAllByRole('button')
-        .map((b) => b.textContent),
+        .map((b) => b.textContent)
+        .sort(),
     ).toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
     expect(screen.queryByRole('button', { name: 'Show answer' })).not.toBeInTheDocument();
+  });
+
+  it('shuffles the choices, as multiple choice questions are (F22b)', async () => {
+    // Pinned randomness that moves every choice from where it was stored (Codex on #500: the
+    // shuffle's randomness is injected, so a Math.random spy would not reach it).
+    mockChoiceCard();
+    const ratings = watchRatings();
+    renderRoute('/cards', { rng: () => 0 });
+    await screen.findByText('Demo choice question');
+    const shown = within(screen.getByRole('group', { name: 'Choose an answer' }))
+      .getAllByRole('button')
+      .map((b) => b.textContent);
+    expect(shown).not.toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
+    expect([...shown].sort()).toEqual(['Demo option A', 'Demo option B', 'Demo option C']);
+    // Marked by the option, not the place it is shown in.
+    await click('Demo option B');
+    expect(screen.getByText('Right!')).toBeInTheDocument();
+    await click('Next card');
+    await screen.findByText('Demo front 1');
+    expect(ratings).toEqual(['good']);
   });
 
   it('turns over on a right choice, says so, and rates it Good', async () => {

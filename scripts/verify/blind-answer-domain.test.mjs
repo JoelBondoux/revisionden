@@ -121,3 +121,35 @@ test('an item that has not opted in is compared exactly as before, without the e
   assert.deepEqual(asked, []);
   assert.doesNotMatch(blindAnswerPrompt(plain).prompt, /imaginary unit/);
 });
+
+// With S4's LaTeX reading (#510): the engine reads the converted answer, an answer that cannot be
+// read is a mismatch before the engine is asked, and opt-in items never take another path.
+test('an opt-in answer written in LaTeX is converted and then sent to the engine, once', async () => {
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(cartesian, says('\\(-1 + 2i\\)'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].kind, 'working');
+  assert.deepEqual(asked[0].lines, ['-1 + 2i']);
+});
+
+test('an opt-in answer in LaTeX the check cannot read is a mismatch, and the engine is not asked', async () => {
+  const { asked, maths } = engine(true);
+  const r = await runBlindAnswer(roots, says('-2 \\pm 3i'), { now: AT, maths });
+  assert.equal(r.result, 'fail');
+  assert.deepEqual(asked, []);
+  assert.match(r.check.notes, /LaTeX the check cannot read/);
+});
+
+test('when the engine says no to an opt-in answer, no other comparison is tried', async () => {
+  for (const answer of ['-1 + 2i', '\\(-1 + 2i\\)', '(-5 + 10i)/5']) {
+    const { asked, maths } = engine(false);
+    const r = await runBlindAnswer(cartesian, says(answer), { now: AT, maths });
+    assert.equal(r.result, 'fail', answer);
+    assert.deepEqual(
+      asked.map((check) => check.kind),
+      ['working'],
+      answer,
+    );
+  }
+});
