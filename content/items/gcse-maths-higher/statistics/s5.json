@@ -1321,7 +1321,8 @@
         "location": "Subject content, Statistics, statement 5 (page 12)",
         "quote": "apply statistics to describe a population",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1335,6 +1336,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S5, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:33Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:23Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:25Z",
+          "notes": "unsupported_claim (hint): The hint states 'A random sample gives an estimate, not an exact value.' The quoted sources only say students should 'apply statistics to describe a population' and do not support this specific claim about random samples giving estimates rather than exact values.; unsupported_claim (explanation): The explanation states 'A random sample gives an estimate for the whole population, so the mean mass of all the apples is probably close to 140 g'. The quoted sources do not support these specific statistical claims about random samples and estimating a population mean."
         }
       ]
     }
@@ -1384,7 +1417,8 @@
         "location": "Subject content, Statistics, statement 5 (page 12)",
         "quote": "apply statistics to describe a population",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1398,6 +1432,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S5, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:27Z",
+          "notes": "model answered \"24\"; expected \"24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:28Z",
+          "notes": "no problems found; relied on declared fact 1 (The mean of a set of values is their total divided by how many values there are.)"
         }
       ]
     }
@@ -1447,7 +1513,8 @@
         "location": "Subject content, Statistics, statement 5 (page 12)",
         "quote": "apply statistics to describe a population",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1461,6 +1528,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S5, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 2 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:30Z",
+          "notes": "model answered \"12\"; expected \"12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:31Z",
+          "notes": "no problems found; relied on declared fact 1 (The mean of a set of values is their total divided by how many values there are.)"
         }
       ]
     }

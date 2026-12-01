@@ -1010,7 +1010,8 @@
         "location": "Subject content, Algebra, statement 21 (page 7)",
         "quote": "derive an equation (or two simultaneous equations)",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1024,6 +1025,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:04Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:11Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1064,7 +1097,8 @@
         "location": "Subject content, Algebra, statement 21 (page 7)",
         "quote": "translate simple situations or procedures into algebraic expressions or formulae",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1078,6 +1112,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:05Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:13Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:14Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1117,7 +1183,8 @@
         "location": "Subject content, Algebra, statement 21 (page 7)",
         "quote": "translate simple situations or procedures into algebraic expressions or formulae",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -1131,6 +1198,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:05Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:16Z",
+          "notes": "model answered \"4x\"; expected \"4x | 4 x | 4 × x | 4*x | x + x + x + x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:19Z",
+          "notes": "unsupported_claim (explanation): The explanation states the factual claim 'A square has 4 equal sides'. The cited quoted source only supports translating simple situations into algebraic expressions and does not support this geometric property; source 1 is location-only and cannot support factual claims.; unsupported_claim (hint): The hint states 'all four sides', which makes the factual claim that the square has four sides. No quoted source provided supports this claim; source 1 is location-only and source 2 is about translating situations into algebraic expressions, not properties of squares."
         }
       ]
     }

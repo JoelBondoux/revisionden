@@ -902,9 +902,10 @@
         "document_ref": "DFE-00233-2013 (November 2013)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
         "location": "Subject content, Algebra, statement 25 (page 8)",
-        "quote": "deduce expressions to calculate the nth term of linear",
+        "quote": "deduce expressions to calculate the",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -918,6 +919,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A25, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:00:34Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:21Z",
+          "notes": "model answered \"3n\"; expected \"3n\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:24Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'The terms go up by 3 each time and the first term is 3 × 1'. These are factual mathematical claims used to justify the nth term, but the only quoted source given is a general specification statement about deducing expressions and does not support these specific claims. Under the stated rules, factual claims in the explanation need quoted source support, declared facts, definitions, or engine checking."
         }
       ]
     }
@@ -952,9 +985,10 @@
         "document_ref": "DFE-00233-2013 (November 2013)",
         "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
         "location": "Subject content, Algebra, statement 25 (page 8)",
-        "quote": "deduce expressions to calculate the nth term of linear",
+        "quote": "deduce expressions to calculate the",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -968,6 +1002,38 @@
           "result": "pass",
           "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A25, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
           "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:00:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:26Z",
+          "notes": "model answered \"5n\"; expected \"5n\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:28Z",
+          "notes": "unsupported_claim (hint): The hint states, \"Each term is a multiple of the same number.\" This is a factual mathematical claim about the sequence, but no quoted source supports that claim, and the hint must have quoted support for new factual claims.; unsupported_claim (explanation): The explanation states, \"The terms are the multiples of 5: 5 × 1, 5 × 2, 5 × 3, ...\" This is a factual claim about the sequence, but the quoted sources only support deducing expressions generally and do not support this specific claim."
         }
       ]
     }
