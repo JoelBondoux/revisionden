@@ -376,7 +376,7 @@
     "id": "gcse-maths-h-a20-0105",
     "topic": "gcse-maths-h-a20",
     "type": "multiple_choice",
-    "difficulty": 1,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a20-lp-sign-change",
     "expected_seconds": 25,
     "prompt": "f(x) = x^3 - 4x - 1. f(2) = -1 and f(3) = 14. What does this show?",

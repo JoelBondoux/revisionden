@@ -560,7 +560,7 @@
     "id": "gcse-maths-h-a11-0107",
     "topic": "gcse-maths-h-a11",
     "type": "multiple_choice",
-    "difficulty": 1,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a11-lp-turning-points",
     "expected_seconds": 25,
     "prompt": "Is the turning point of y = 5 - (x - 2)^2 a maximum or a minimum, and where is it?",

@@ -722,7 +722,7 @@ first reading of the rule; the table above shows the change from the original ta
 
 ## Algebra (A1 to A25), 2026-12-01
 
-Pitched against the guide. 135 of 280 items changed (117 down, 18 up).
+Pitched against the guide. 131 of 280 items changed (113 down, 18 up).
 Pitched under the guide as closed by the lead after the Number pass (rule (a), reading 2: an operation on the problem always counts, even with times-table arithmetic). Most of the drop is recall and one-operation questions (notation, graph shapes, transformations of graphs, reading a turning point), which are 1s. The main remaining difference is the model counting a whole linear equation, expansion or substitution written on one line as one step ("solve 3(2x − 1) = 21" as a 1), where the guide counts each operation; per the lead, differences with the model are now recorded, not ruled on. Two items are two steps apart: A7-0104 ("f(x) = 4x + 9; find a with f(a) = 1", ours 3, model 1: form the equation, subtract, divide) and A22-0108 ("solve (x − 1)(x − 5) < 0", ours 2, model 4: read the roots, then take the region between them, the taught routine).
 
 | Item     | Old | New |
@@ -780,7 +780,6 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A11-0104 | 3   | 2   |
 | A11-0105 | 2   | 1   |
 | A11-0106 | 4   | 3   |
-| A11-0107 | 3   | 1   |
 | A11-0110 | 2   | 1   |
 | A12-0104 | 2   | 1   |
 | A12-0105 | 2   | 1   |
@@ -833,7 +832,6 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A20-0101 | 2   | 1   |
 | A20-0102 | 3   | 2   |
 | A20-0104 | 4   | 2   |
-| A20-0105 | 3   | 1   |
 | A20-0106 | 3   | 2   |
 | A20-0108 | 2   | 1   |
 | A21-0101 | 2   | 3   |
@@ -843,9 +841,7 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A21-0107 | 4   | 3   |
 | A22-0102 | 3   | 2   |
 | A22-0105 | 3   | 2   |
-| A22-0106 | 3   | 2   |
 | A22-0107 | 4   | 3   |
-| A22-0108 | 3   | 2   |
 | A22-0111 | 2   | 1   |
 | A22-0112 | 2   | 1   |
 | A23-0101 | 2   | 3   |
@@ -864,5 +860,17 @@ Pitched under the guide as closed by the lead after the Number pass (rule (a), r
 | A25-0110 | 2   | 1   |
 
 **Independent check.** Two samples (offset 1 and offset 2), rated blind by
-`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 34 of 50 and 34 of 50, within one
-step 50 of 50 and 48 of 50.
+`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 34 of 50 and 37 of 50, within one
+step 49 of 50 and 49 of 50 (after the region rule below).
+
+### Region, interval or case (lead ruling 2026-12-01)
+
+Deciding a region, interval or case by reasoning (the sign of a quadratic, which root is valid,
+which case applies) is a step and puts the item at 3 or above. Applied across every strand: it
+moves A22-0106 and A22-0108 (quadratic inequalities, 2 → 3), A20-0105 (a change of sign shows an
+interval holds a root, 1 → 3) and A11-0107 (maximum or minimum from the sign of the squared term,
+1 → 3). A21-0106 and A21-0107 (reject the root that does not fit the context) were already 3.
+Items that say which root to give, error intervals and bounds (a fixed rule, not a case split), and
+statistical judgements ("is the dice fair?", "which average is best?") are unchanged. With this,
+nothing in Algebra is two steps from the model but A7-0104 and A17-0102 (ours 3, model 1: the
+counting difference, recorded).
