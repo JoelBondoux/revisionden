@@ -14,8 +14,7 @@ from app.equivalence import are_equivalent, parse, solutions_match
         ("|2x - 1|", "|1 - 2x|"),
         ("|3 - 7| + |2|", "6"),
         ("2|x|", "|2x|"),
-        ("|x|^2", "|x^2|"),
-        ("||x| - 3|", "abs(abs(x) - 3)"),
+        ("|abs(x) - 3|", "abs(abs(x) - 3)"),
         ("|x - 1||x + 1|", "|x^2 - 1|"),
     ],
 )
@@ -37,12 +36,24 @@ def test_a_modulus_is_not_the_expression_inside_it(a, b):
     assert not are_equivalent(a, b)
 
 
+def test_letters_are_not_assumed_real_so_a_squared_modulus_is_not_the_square():
+    # True for real x only. The engine's letters carry no assumption, so it does not claim this.
+    assert not are_equivalent("|x|^2", "x^2")
+
+
 def test_bars_and_abs_parse_to_the_same_expression():
     assert parse("|2x - 1|") == parse("abs(2x - 1)")
 
 
-@pytest.mark.parametrize("text", ["|x", "x|", "|x| + |", "||", "| |"])
+@pytest.mark.parametrize("text", ["|x", "x|", "|x| + |", "||", "| |", "|+x|", "|x -|", "3 |* x|"])
 def test_unbalanced_or_empty_bars_are_refused(text):
+    with pytest.raises(ValueError):
+        parse(text)
+
+
+@pytest.mark.parametrize("text", ["||x| - 3|", "|x - |y||", "||x||"])
+def test_bars_nested_inside_bars_are_refused_because_they_can_be_read_two_ways(text):
+    # "||x| - 3|" could be |(|x| - 3)| or (||) x (| - 3|): write the inner one as abs(...).
     with pytest.raises(ValueError):
         parse(text)
 

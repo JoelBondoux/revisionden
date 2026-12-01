@@ -478,6 +478,10 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
+  real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
+  inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
+  so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
