@@ -450,28 +450,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:16Z",
-          "notes": "model answered \"25 pets\"; expected \"25\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:18Z",
-          "notes": "unsupported_claim (explanation): The explanation states specific intermediate values and total ('0 + 8 + 8 + 9 = 25 pets'). These are new factual claims not backed by the quoted source; the only cited source supports interpreting frequency tables, not these computed values."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:15Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:31Z",
+          "notes": "model answered \"25 pets\"; expected \"25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:32Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -649,28 +649,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:09Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:10Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'Temperature over time is time series data'. While the source supports 'tables and line graphs for time series data and know their appropriate use', it does not explicitly state that hourly temperature data is time series data. This factual classification is not directly backed by the quoted sources.; confidence medium"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:15Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:34Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:35Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -844,11 +844,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:28Z",
+          "at": "2026-12-01T07:45:36Z",
           "notes": "model answered \"360°\"; expected \"360°\""
         },
         {
@@ -856,16 +864,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:32:30Z",
-          "notes": "unsupported_claim (hint): The hint 'A full turn.' adds a factual claim about the angle in a full turn/circle, but the only quoted source says students should interpret and construct pie charts; it does not support this angle fact.; unsupported_claim (explanation): The explanation 'A pie chart is a full circle: 360°.' makes the factual claim that a full circle is 360°, but the quoted source does not state this."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:16Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:39Z",
+          "notes": "unsupported_claim (hint): The hint 'A full turn.' makes a new factual claim equating the pie chart total angle with a full turn. That claim is not supported by the quoted source text, and only declared fact 1 covers the total being 360°, not the 'full turn' formulation.; unsupported_claim (explanation): The explanation states 'A pie chart is a full circle', which is a new factual claim not supported by the quoted sources or the declared fact. The declared fact supports that the angles add up to 360°, but not this intermediate claim.; relied on declared fact 1 (The angles of a pie chart add up to 360°, and each sector’s angle is proportional to its frequency.)"
         }
       ]
     }
@@ -1587,11 +1587,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:26Z",
+          "at": "2026-12-01T07:45:40Z",
           "notes": "model answered \"2.5 symbols\"; expected \"2.5\""
         },
         {
@@ -1599,16 +1607,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:28Z",
-          "notes": "unsupported_claim (explanation): The explanation adds the claim 'so two whole symbols and half a symbol.' The cited source only supports interpreting and constructing pictograms; it does not state that a pictogram may be shown using half-symbols, so this additional factual claim is not backed by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:16Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:42Z",
+          "notes": "unsupported_claim (explanation): The explanation adds the claim 'so two whole symbols and half a symbol.' The quoted sources support interpreting and constructing pictograms, but they do not state that partial symbols may be used in a pictogram, and this claim is not established by the engine-checked answer alone."
         }
       ]
     }

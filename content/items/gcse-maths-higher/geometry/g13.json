@@ -145,11 +145,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:13:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:37Z",
+          "at": "2026-12-01T07:44:27Z",
           "notes": "model answered \"2\"; expected \"2\""
         },
         {
@@ -157,16 +165,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:40Z",
-          "notes": "unsupported_claim (question): The item requires the specific factual claim that the front elevation of a cone standing on its circular base is a triangle, but the only quoted source says students should 'construct and interpret plans and elevations of 3D shapes'. It does not explicitly support this particular cone-elevation fact, and no additional quoted source is provided.; unsupported_claim (answer): The marked answer 'Triangle' depends on the unsupported factual claim that the front elevation of a cone on its base is triangular. The quoted source does not explicitly back this specific statement.; unsupported_claim (explanation): The explanation states 'From the front, a standing cone looks like a triangle: wide at the base and coming to a point.' This is a factual claim about the elevation of a cone, but no quoted source explicitly supports it.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:13:53Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:29Z",
+          "notes": "unsupported_claim (explanation): The explanation states that a standing cone 'looks like a triangle: wide at the base and coming to a point.' The sources support interpreting elevations, and the declared definition covers what an elevation is, but no quoted source or declared fact supports this specific factual claim about the elevation of a cone.; unsupported_claim (hint): The hint adds the factual claim that the relevant view is 'from the side, at eye level.' While the declared definition supports 'front or side' for an elevation, no quoted source or declared fact supports the added description 'at eye level'.; confidence medium"
         }
       ]
     }
@@ -178,7 +178,7 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 30,
-    "prompt": "What does the plan view of a square-based pyramid look like?",
+    "prompt": "A square-based pyramid stands on its base. Its plan view shows every edge you can see from directly above. What does the plan view look like?",
     "options": [
       "A circle",
       "A triangle",
@@ -236,28 +236,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:42Z",
-          "notes": "model answered \"2\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:47Z",
-          "notes": "second_correct_option (option 2): For a square-based pyramid viewed from directly above, the plan can reasonably be shown as just the outline of the square base, with hidden edges omitted. So 'A rectangle with no lines inside' is not uniquely wrong if the intended square is treated as a special rectangle and if internal hidden lines are not drawn in a plan view.; ambiguity (question): The prompt does not specify whether hidden/internal edges should be shown in the plan. In school plans/elevations, conventions vary: some drawings show only visible outlines, while others include internal edges. This makes the intended answer not uniquely determined from the wording alone.; unsupported_claim (explanation): The explanation states that the four sloping edges 'appear as the diagonals of the square'. The source only supports constructing and interpreting plans and elevations of 3D shapes; it does not explicitly back this specific claim or drawing convention. Under the stated rules, this factual claim needs quoted source support.; unsupported_claim (hint): The hint says the 'top point' appears from above and the sloping edges 'go' somewhere in the plan. This introduces specific factual claims about how the apex and edges are represented in plan view, but no quoted source supports these claims.; confidence medium"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:13:54Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:51:02Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:51:05Z",
+          "notes": "unsupported_claim (explanation): The explanation claims that in the plan view, 'the four sloping edges meeting at the top in the middle ... appear as the diagonals of the square.' The cited sources support interpreting plans of 3D shapes and the declared definition of plan view, but they do not quote or declare this specific geometric fact about a square-based pyramid's visible edges in plan. This factual claim therefore lacks quoted source support.; confidence medium"
         }
       ]
     }
@@ -413,11 +413,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:13:56Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:51Z",
+          "at": "2026-12-01T07:44:38Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -425,16 +433,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:52Z",
-          "notes": "unsupported_claim (explanation): The explanation says, \"A sphere looks like a circle from every direction, including from above.\" The cited source only states that students should \"construct and interpret plans and elevations of 3D shapes\" and does not explicitly support the broader claim \"from every direction\"."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:13:56Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:40Z",
+          "notes": "unsupported_claim (explanation): The explanation says, \"A sphere looks like a circle from every direction, including from above.\" The quoted sources support interpreting plans/elevations and the declared definition of plan as view from above, but they do not provide or quote the claim that a sphere appears as a circle from every direction.; unsupported_claim (hint): The hint, \"What does a ball look like from above?\", introduces the factual claim that a ball viewed from above is relevantly the same as the plan of a sphere. That supporting claim is not present in the quoted sources or declared definitions."
         }
       ]
     }
@@ -761,11 +761,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:13:59Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:17Z",
+          "at": "2026-12-01T07:44:41Z",
           "notes": "model answered \"A square\"; expected \"a square\""
         },
         {
@@ -773,16 +781,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:05:19Z",
-          "notes": "unsupported_claim (hint): The hint states \"All faces of a cube are the same shape.\" This is a new factual claim about cubes, but the only quoted source given supports interpreting plans and elevations of 3D shapes and does not support this specific property.; unsupported_claim (explanation): The explanation states \"From above, a cube shows one square face.\" This is a factual claim not backed by the quoted source, which only supports interpreting plans and elevations of 3D shapes, not this specific statement about cubes."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:13:59Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:44Z",
+          "notes": "unsupported_claim (hint): The hint states 'All faces of a cube are the same shape.' This is a new factual claim about cubes. It is not supported by the quoted sources, and it is not covered by the declared standard definition, which only defines plan/elevation.; unsupported_claim (explanation): The explanation says 'From above, a cube shows one square face.' The 'from above' part matches the declared definition of a plan, but the claim that the visible face is square is a new factual claim about cubes and is not supported by the quoted sources or declared facts."
         }
       ]
     }

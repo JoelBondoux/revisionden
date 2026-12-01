@@ -62,7 +62,7 @@ NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=dummy VERIFY_GEMINI_MODEL=gemini-2.5-pro \
 ## Step 2: scaling plan (not started; the lead starts it after the owner approves step 1)
 
 **Similar-question retries (owner request, F is building them):** every learning point needs at
-least 3 interchangeable items. Items carry the optional `learning_point` (an id such as
+least 3 interchangeable items. Every item carries `learning_point` (required since 2026-12-01; guarded by `scripts/content/learning-points.test.mjs`) (an id such as
 `gcse-maths-h-n7-lp-fractional-indices`) and `expected_seconds` (5 to 900, the time a confident
 student takes) in `content/schemas/item.schema.json`; F5 (#110) syncs and uses them.
 
