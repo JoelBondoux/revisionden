@@ -209,11 +209,12 @@ Tags: #product #rules #limits #defaults
   two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
 - 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
 - Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
-  development (never staging or production), marked by one slim line at the very bottom of
+  development or staging (never production; staging since the owner's decision of 2026-12-01 that
+  the family tests there), marked by one slim line at the very bottom of
   lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
   `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
-  CONTENT" banner at the top); the dev Worker has it on
-  so the family can try the pilot on dev.revisionden.com; quarantined and
+  CONTENT" banner at the top); the dev and staging Workers have it on
+  so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
   Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
@@ -1082,7 +1083,7 @@ Tags: #product #rules #limits #defaults
 - Interactive lesson pilot (owner, 2026-11-26; built W8): area model for factorising x² + bx + c
   (A4), b and c positive only; shown first in the A4 lesson when A4 mastery is below 60 (not at
   60, not with no history, not in unit or subject lessons); explore, 2 guided, 1 typed, then the
-  normal A4 questions; item type `area_model`; draft until verified, so dev only for now. The
+  normal A4 questions; item type `area_model`; draft until verified, so dev and staging only for now. The
   picture always keeps b strips and c unit squares (a wrong pair shows gaps or spares), and pilot
   steps are never warm-ups or retries (W8b).
 - Feedback kinds: bug, idea, something confusing, other (plus lesson_helped / lesson_not_helped,

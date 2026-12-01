@@ -44,11 +44,10 @@ describe('wrangler config', () => {
     },
   );
 
-  it('serves draft content in dev only, so the family can try the pilot', () => {
+  it('serves draft content in dev and staging only, never production (owner, 2026-12-01)', () => {
     expect(config.env.dev!.vars.SERVE_DRAFT_CONTENT).toBe('true');
-    for (const name of ['staging', 'production']) {
-      expect(config.env[name]!.vars.SERVE_DRAFT_CONTENT, name).toBeUndefined();
-    }
+    expect(config.env.staging!.vars.SERVE_DRAFT_CONTENT).toBe('true');
+    expect(config.env.production!.vars.SERVE_DRAFT_CONTENT).toBeUndefined();
     // Local development keeps the default (off) unless .dev.vars turns it on.
     expect(config.vars.SERVE_DRAFT_CONTENT).toBeUndefined();
   });
