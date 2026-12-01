@@ -141,3 +141,68 @@ def test_a_tower_of_names_that_would_write_out_too_long_is_refused_quickly():
         parse(tower)
     assert time.time() - started < 2
 
+
+
+# ---- formulas, the forms people type, and what an error says (Codex and lead on #554) --------------
+
+def test_a_formula_keeps_the_names_whole_like_every_other_function_name():
+    from app.formula import formulas_match
+
+    for name, reciprocal in PAIRS:
+        assert formulas_match(f"y = {name}", f"y = {reciprocal}"), name
+        assert formulas_match(f"y = {reciprocal}", f"y = {name}"), name
+        letters = "*".join(name[:name.index("(")]) + "*x"            # s*e*c*x: a product of letters
+        assert not formulas_match(f"y = {name}", f"y = {letters}"), name
+        assert not formulas_match(f"y = {letters}", f"y = {name}"), name
+    assert formulas_match("A = (1/2) a b cosec(C)", "A = a b/(2 sin(C))")
+    assert run_check({"id": "f", "kind": "formula", "expected": "y = cot(x)", "given": "y = cos(x)/sin(x)"})["ok"]
+    assert not run_check({"id": "f", "kind": "formula", "expected": "y = cot(x)", "given": "y = c*o*t*x"})["ok"]
+
+
+def test_one_rule_says_which_runs_of_letters_are_names():
+    """formula.py asks equivalence what a name is; it has no list of its own to fall behind."""
+    import pathlib
+    import re
+
+    from app.equivalence import FUNCTIONS, RECIPROCALS, is_name
+
+    assert all(is_name(word) for word in [*FUNCTIONS, *RECIPROCALS])
+    assert not any(is_name(word) for word in ["x", "ab", "second", "cotx", "secx", "csc", "sech", "or"])
+    app = pathlib.Path(__file__).resolve().parent.parent / "app"
+    importers = [path.name for path in sorted(app.rglob("*.py")) if path.name != "equivalence.py"
+                 and re.search(r"from app\.equivalence import[^)]*?\bFUNCTIONS\b", path.read_text(), re.S)]
+    assert importers == []
+
+
+@pytest.mark.parametrize("a,b", [
+    ("1/sec(x)", "cos(x)"), ("1/cosec(x)", "sin(x)"), ("1/cot(x)", "tan(x)"), ("cot(2x + 1)", "cos(2x + 1)/sin(2x + 1)"),
+    ("sec(x)^2 - tan(x)^2", "1"), ("sec(x)^(1/2)", "(1/cos(x))^(1/2)"), ("x sec(x)", "x/cos(x)"),
+    ("sec(-x)", "sec(x)"), ("cosec(-x)", "-cosec(x)"),
+])
+def test_the_forms_people_type(a, b):
+    assert are_equivalent(a, b)
+
+
+def test_a_power_before_the_bracket_is_treated_as_it_is_for_sin():
+    """sin^2(x) is not read by this engine, so sec^2(x) is not either: write sec(x)^2."""
+    for text in ("sin^2(x)", "sec^2(x)", "cosec^2(x)", "cot^2(x)"):
+        with pytest.raises(ValueError):
+            parse(text)
+
+
+@pytest.mark.parametrize("text", ["second", "cotx", "secx", "cosecx", "xsec(x)", "sector", "cotangent(x)", "secs(x)"])
+def test_a_word_that_only_contains_the_letters_is_refused_not_rewritten(text):
+    with pytest.raises(ValueError) as error:
+        parse(text)
+    assert text.split("(")[0] in str(error.value)                  # it names the word that was typed
+    assert "1/cos" not in str(error.value) and "1/sin" not in str(error.value)
+
+
+@pytest.mark.parametrize("text", ["sec(x) +", "cosec(x))", "2 cot(x) *", "sec(x)^^2", "cot(x) + 9^9^9", "sec(x)^99"])
+def test_an_error_names_what_was_typed_not_the_reciprocal_it_was_rewritten_to(text):
+    with pytest.raises(ValueError) as error:
+        parse(text)
+    message = str(error.value)
+    assert "1/cos" not in message and "1/sin" not in message and "cos(x)/sin" not in message
+    if "Could not read" in message:
+        assert text.strip() in message                              # quoted as typed

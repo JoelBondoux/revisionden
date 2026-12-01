@@ -70,7 +70,10 @@ is read the text is rewritten to the reciprocal, `(1/cos(x))`, `(1/sin(x))` and
 `(cos(x)/sin(x))`. So no check can treat `sec(x)` and `1/cos(x)` differently, evaluated or as
 written; where the reciprocal is not defined (`sec(pi/2)`) the name is not a number either; and a
 routine that looks at what was written sees the division by `cos(x)`. Names may sit inside names
-(`sec(cot(x))`); a tower that would write out to more than 2,000 characters is refused.
+(`sec(cot(x))`); a tower that would write out to more than 2,000 characters is refused. Write a
+power after the bracket, `sec(x)^2` (as for `sin(x)^2`). A formula check keeps the names whole
+too: `is_name` in `app/equivalence.py` is the one rule for which runs of letters are names. An
+error message quotes what was typed, never the rewritten text.
 
 ## Hyperbolic and inverse functions
 

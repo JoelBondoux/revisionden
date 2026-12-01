@@ -82,6 +82,12 @@ RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})
 MAX_REWRITTEN = 2000
 
 
+def is_name(word: str) -> bool:
+    """True when a run of letters is a name the reader knows (a function, pi, or sec, cosec, cot).
+    The one rule for this: anything that splits or checks runs of letters asks here."""
+    return word in FUNCTIONS or word in RECIPROCALS
+
+
 def _names() -> dict:
     names: dict = {letter: Symbol(letter) for letter in string.ascii_letters}
     names.update(FUNCTIONS)
@@ -98,7 +104,7 @@ def _check_text(text: str) -> None:
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
     for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in FUNCTIONS and word not in RECIPROCALS:
+        if len(word) > 1 and not is_name(word):
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
 
 
@@ -199,9 +205,10 @@ def parse(
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
-    text = normalise(text)
-    _check_text(text)
-    text = _reciprocals(_bars(text))
+    typed = normalise(text)
+    _check_text(typed)
+    # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
+    text = _reciprocals(_bars(typed))
     names = {**_names(), **(functions or {})}
     try:
         unevaluated = parse_expr(
@@ -212,7 +219,7 @@ def parse(
             evaluate=False,
         )
         if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
-            raise ValueError(f"Could not read expression: {text!r}")
+            raise ValueError(f"Could not read expression: {typed!r}")
         _check_powers(unevaluated)
         if not evaluate:
             return unevaluated
@@ -226,7 +233,7 @@ def parse(
     except ValueError:
         raise
     except Exception as err:  # SymPy raises many error types for malformed input
-        raise ValueError(f"Could not read expression: {text!r}") from err
+        raise ValueError(f"Could not read expression: {typed!r}") from err
 
 
 def _sympy_core() -> dict:
