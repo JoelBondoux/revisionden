@@ -141,6 +141,15 @@ committed (public repository); the quote checker caches it outside the repo.
     "column of binary addition") and full adder 09 ("0 inputs are 1" is true): no change needed.
   - De Morgan 02: a fair wording point; the explanation always says "two NOTs cancel" even when no
     double negation appears. Suggested template wording fix, for individual review.
+- Follow-up (lead, 2026-12-01): the Karnaugh recheck now proves "no sum of products with fewer
+  letters" by an exhaustive search over every set of prime implicants (its own code, not the CS
+  engine), and the record says so; De Morgan explanations say "two NOTs cancel" only when a part
+  was negated. Karnaugh and De Morgan templates at version 3 (21 items); quote check 21 of 21.
+  One re-run on those 21: blind answer 18 of 21 (the same 3 Karnaugh model errors), review 16 of
+  21 (14 of these 21 failed before). The 4 remaining Karnaugh findings flag "no sum of products
+  with fewer letters" while quoting the record that establishes it; four-letters 06's "second
+  correct option" says itself that the option does not match the map (a brute force shows only
+  the marked option does). Individual review.
 
 ## Still open
 
