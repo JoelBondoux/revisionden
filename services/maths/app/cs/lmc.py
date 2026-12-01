@@ -103,6 +103,8 @@ def run(source: str, inputs: list[int], max_steps: int = MAX_STEPS) -> LMCRun:
     memory, waiting = assemble(source), list(inputs)
     acc, pc, output, trace = 0, 0, [], []
     for _ in range(max_steps):
+        if not 0 <= pc < len(memory):  # a run that never halts can fall off the end
+            raise LMCError(f"the program ran past mailbox {len(memory) - 1} without halting")
         word = memory[pc]
         address, here = word % 100, pc
         pc += 1

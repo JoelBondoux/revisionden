@@ -108,3 +108,11 @@ def test_more_assembly_and_running_errors():
         assemble("LDA 100")
     with pytest.raises(LMCError, match="not an instruction"):
         run("BRA 2\nHLT\nDAT 400", [])
+
+
+# Codex review on #431: running past mailbox 99 without halting raised a raw IndexError instead of
+# an LMCError (BRA 99 jumps to a final OUT, and nothing stops it after that).
+def test_running_past_the_last_mailbox_is_an_lmc_error():
+    source = "\n".join(["BRA 99"] + ["HLT"] * 98 + ["OUT"])
+    with pytest.raises(LMCError, match="past mailbox 99"):
+        run(source, [])
