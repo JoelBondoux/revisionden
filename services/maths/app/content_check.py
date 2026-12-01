@@ -15,6 +15,7 @@ Each check has an ``id`` and a ``kind``:
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
   ``complex_solve``. Only these read ``i`` as the imaginary unit.
+- Matrices (``app/matrices.py``, opt-in): ``matrix_value``. Only this reads square brackets.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -30,7 +31,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import complex_numbers, facts
+from app import complex_numbers, facts, matrices
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -119,6 +120,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **facts.KINDS,
     **cs_facts.KINDS,
     **complex_numbers.KINDS,
+    **matrices.KINDS,
 }
 
 

@@ -599,17 +599,27 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Matrices (S7, 2026-12-01): opt-in per item with `verify.domain: "matrix"`. Matrices are written
+  by rows (`[[1, 2], [3, 4]]`); the engine checks sums, scalar multiples, products, whole-number
+  powers, inverses, transposes, determinants and single entries, and refuses sizes that do not
+  fit or a singular inverse. Lines of working and a typed matrix answer are checked through
+  `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
+  box yet, so matrix items stay draft.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close. A root set is checked
-  without a solver: the equation must be a polynomial in the unknown, the number of roots is
-  counted from that polynomial, each answer is proved to be a root and the answers are proved
-  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `domain: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+  Complex mode uses the engine's one reader and one exact equality rule: no value is equal
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the

@@ -598,12 +598,13 @@ function engineValue(answer) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
-    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.domain === 'complex';
+    const matrix = item.verify?.domain === 'matrix';
     if (item.type === 'numeric') {
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : 'value',
+        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : 'value',
         expression: item.verify.expression,
         answer: engineValue(item.answer),
       };
@@ -623,8 +624,24 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (matrix) {
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { domain: 'matrix', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -642,6 +659,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { domain: 'complex', solutions: answer.solutions }
+              : { domain: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {
