@@ -44,11 +44,10 @@ describe('wrangler config', () => {
     },
   );
 
-  it('serves draft content in dev only, so the family can try the pilot', () => {
+  it('serves draft content in dev and staging only, never production (owner, 2026-12-01)', () => {
     expect(config.env.dev!.vars.SERVE_DRAFT_CONTENT).toBe('true');
-    for (const name of ['staging', 'production']) {
-      expect(config.env[name]!.vars.SERVE_DRAFT_CONTENT, name).toBeUndefined();
-    }
+    expect(config.env.staging!.vars.SERVE_DRAFT_CONTENT).toBe('true');
+    expect(config.env.production!.vars.SERVE_DRAFT_CONTENT).toBeUndefined();
     // Local development keeps the default (off) unless .dev.vars turns it on.
     expect(config.vars.SERVE_DRAFT_CONTENT).toBeUndefined();
   });
@@ -61,9 +60,10 @@ describe('wrangler config', () => {
     expect(config.vars.FRIENDS_ENABLED).toBeUndefined();
   });
 
-  it('offers the style tester in dev only (J12c)', () => {
-    expect(config.env.dev!.vars.STYLE_TESTER).toBe('true');
-    for (const name of ['staging', 'production']) {
+  // J20 (owner, 2026-12-01): the family now tests on dev, so the style tester (J12c) is off
+  // everywhere it is deployed. It stays available for a local run through apps/api/.dev.vars.
+  it('never offers the style tester on a deployed environment, dev included (J20)', () => {
+    for (const name of ['dev', 'staging', 'production']) {
       expect(config.env[name]!.vars.STYLE_TESTER, name).toBeUndefined();
     }
     expect(config.vars.STYLE_TESTER).toBeUndefined();

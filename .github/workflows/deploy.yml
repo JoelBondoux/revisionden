@@ -64,7 +64,7 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: pnpm --filter @revisionden/db db:migrate:deploy
 
-      # Loads content/ (drafts keep their status; only dev serves them). Not on production:
+      # Loads content/ (drafts keep their status; only dev and staging serve them). Not on production:
       # publishing content to the live app stays a deliberate step.
       - name: Load content into the database
         if: inputs.environment != 'production'

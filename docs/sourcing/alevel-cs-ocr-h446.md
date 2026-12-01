@@ -4,9 +4,9 @@
 
 ## Board
 
-OCR H446 is **provisional**: it is the most-used A-Level Computer Science board in England and no
-OCR AI clause has been found (`docs/research/board-shares-2026-11.md`,
-`docs/research/question-generation-2026-11.md`). The owner has not confirmed it yet.
+OCR H446 is **confirmed**: the owner chose it on 2026-11-27. It is the most-used A-Level Computer
+Science board in England and no OCR AI clause has been found (`docs/research/board-shares-2026-11.md`,
+`docs/research/question-generation-2026-11.md`).
 
 ## Source read
 
@@ -75,15 +75,122 @@ committed (public repository); the quote checker caches it outside the repo.
   location only).
 - Unsupported by any cited source (listed in `facts`, decision 0009): two's complement place
   values and negation, sign and magnitude, the meaning of the mantissa bits, the normalisation
-  rule, shift fill rules, and AND/OR/XOR. These 70 items need individual human approval.
+  rule, shift fill rules, AND/OR/XOR, and hexadecimal digit values (the 28 hexadecimal items,
+  2026-12-01). These 98 items need individual human approval.
 - Model checks on a sample of 17 (one per template; OpenAI `gpt-5.4-2026-03-05` for blind answer
   and adversarial review, while Gemini is capped): see the PR for results.
+- Model checks re-run on a sample of 17 (the first item of each template), 2026-12-01, with the
+  location-aware reviewer (#507; OpenAI `gpt-5.4-2026-03-05`): blind answer 14 of 17,
+  adversarial review 10 of 17. Every failure was checked by code; none found a wrong answer.
+  The 3 blind failures are floating point items where the model's arithmetic was wrong. Review:
+  2 "factual errors" are false (binary addition 01's carries are 01111000; subtraction 01's
+  negation 00110110 is right); 4 floating point explanations state true intermediate values the
+  engine does not check (individual review). 1 real gap: hexadecimal to binary stated "each
+  hexadecimal digit is exactly 4 bits" and the digit values, which no quote backs and no fact
+  declared (decision 0009).
+- Hexadecimal facts (lead ruling 2026-12-01): the 4 hexadecimal templates (28 items) now declare
+  the digit facts they rely on, each with a `cs_base` engine proof that the engine passes: "each
+  hexadecimal digit stands for exactly 4 bits" (F is 1111), each digit's 4-bit pattern (hexadecimal
+  to binary), the letter values A to F (all six where the hint names them), and the place values
+  1, 16 and 256 (hexadecimal to denary). All 28 need individual approval. Quote check 28 of 28.
+  The 4 hexadecimal sample items were checked again: blind answer 4 of 4, review 3 of 4 (denary to
+  hexadecimal 01 is flagged for the hint's division method, which the recheck itself uses;
+  individual review). The first run of hexadecimal to denary 01 found the hint's "A to F are 10
+  to 15" undeclared, which led to declaring all six; it found digits 0 to 9 undeclared too, which
+  is left to individual review.
+- Floating point intermediates (lead, 2026-12-01): each floating point recheck now reads back the
+  values its explanation states (the exponent and mantissa values, the power of 2 and product,
+  the shifted mantissa and exponent arithmetic, the two values and their sum) and checks them with
+  its own place-value decoder; the record says so. Version 2 (28 items); quote check 28 of 28.
+  The 4 floating point sample items checked again: review 3 of 4 (all 4 failed before; addition
+  01 still treats the engine record as no support for its values, which the record covers);
+  blind answer 1 of 4 (the same model arithmetic errors).
 - Floating point blind-answer failures (lead ruling 2026-11-27): the four sampled floating point
   items failed blind answer because the model's own arithmetic was wrong (it gave 9, then 4.5,
   for an item whose answer is 1.125). They go to individual review and are not re-run to get a
   pass. Each item's `maths-engine` check records that the CS engine wrote the answer and the
   template's independent recheck agreed; every floating point item is also hand-checkable in
   `docs/TEMPLATE_PREVIEW_CS.md`.
+
+## Items, strand 2 (Boolean algebra)
+
+- 63 template items (9 templates) for 1.4.3 (a) to (e). Each cites its leaf by location and
+  quotes the DfE subject content line "Boolean algebra" (Annex, Topics, page 3).
+- Quote check, 2026-12-01: all 63 items pass (the DfE quote is exact; the OCR citation is
+  location only).
+- Unsupported by any cited source (listed in `facts`, decision 0009): what OCR's symbols mean,
+  how Karnaugh map groups are formed, what De Morgan's laws, commutation, association,
+  distribution and double negation say (the specification names them in 1.4.3 (c) but does not
+  state them), how a full adder's outputs follow from its inputs, and how a D type flip-flop
+  responds to the clock. All 63 items need individual human approval.
+- Model checks on every item, 2026-11-27, before the re-citation (OpenAI `gpt-5.4-2026-03-05`, blind answer and
+  adversarial review, while Gemini is capped). Blind answer passed 53 of 63 and adversarial review
+  31 of 63. Every failure was checked by hand or by code, and none found a wrong item:
+  - Blind answer failed on 5 truth tables, 3 flip-flop change counts and 2 Karnaugh maps
+    because the model's own working was wrong: it gave 00110000 for (A ⊕ B) ∧ C, whose column is 00010100. These go to individual review and are not re-run to get a pass (lead ruling
+    2026-11-27). The CS engine wrote each answer; the template's recheck (its own `ast`
+    evaluator) and the tests' separate evaluator agree.
+  - On 13 of the 14 Karnaugh map items the review claimed a simpler or different answer. An
+    exhaustive search over every set of implicants confirms each marked answer is a minimal sum of
+    products (fewest terms, then fewest letters), and the tests prove it is the only option that
+    matches the map. The review's alternatives covered cells that hold 0 (for example
+    ¬B ∧ ¬D, which needs the 0s at AB = 10, CD = 00 and 10).
+  - On a truth table (row 101) and a simplify item, the review contradicted its own working.
+  - The rest flag claims that no quote supports (OCR's notation, the adder and flip-flop
+    behaviour, truth-table results). Those rules are listed in `facts` for the fact-check stage;
+    computed results are backed by the CS engine, not by a citation.
+  - Review fixes made from these results: Karnaugh questions now ask for the simplest sum of
+    products (a factored form can have fewer letters), and every item that uses OCR's symbols
+    lists their meaning as a fact.
+  - The re-citation (2026-12-01) changed every item, so these results were reset.
+- Model checks re-run on every item, 2026-12-01, with the location-aware reviewer (#507; OpenAI
+  `gpt-5.4-2026-03-05`): blind answer 54 of 63, adversarial review 29 of 63. Every failure was
+  checked by code; none found a wrong item.
+  - The 9 blind failures (5 truth tables, 2 flip-flop counts, 2 Karnaugh maps) are the model's
+    own errors: a separate evaluator gives every stored answer. They go to individual review.
+  - Karnaugh maps and simplifying (20 failures): the 5 "wrong answer" and 3 "second correct
+    option" claims are false; a brute force over every row shows exactly one option matches each
+    map or expression, the marked one. Most other findings flag the explanation's "each other
+    option is 1 for a different set of inputs" or "the same truth table on all 8 rows": true, and
+    the template's recheck proves them (`_only_right_option`), but the reviewer is only told the
+    engine checked the answer. "No sum of products with fewer letters" is true (exhaustive search)
+    but the recheck tests only that no single letter can be dropped, so it rests on individual
+    review.
+  - Defining a problem, De Morgan and naming the rule (12): the same "other options" claim, and
+    explanation steps about the named rules that go beyond the declared facts; all true.
+  - Flip-flop 01 and full adder 09: the "factual errors" are false (2 changes; sum 0). The
+    wording could be clearer ("0 inputs are 1"; listing Q's start value with its values after each
+    edge): suggestions for individual review.
+- Exact engine records (lead ruling 2026-12-01): each template's engine check now says exactly
+  what its recheck established (for a choice question, that the marked option and no other
+  matches), the reviewer sees it word for word, and tests tie each statement to its check. The
+  template version went to 2, so records reset; quote check 63 of 63. Model checks run once more
+  on every item (accuracy fix, not a re-roll): blind answer 54 of 63 (the same 9 items, all
+  confirmed by code), adversarial review 40 of 63 (up from 29). No "wrong answer" or "second
+  correct option" claims remain. Checked, none is a wrong item:
+  - Karnaugh maps (14): "no sum of products with fewer letters" is true (exhaustive search) but
+    the recheck only tests single-letter drops, so its record does not claim it: individual
+    review. Follow-up: an exhaustive minimality check in the recheck would let the record say it.
+  - Defining a problem and simplifying (5): flag "each other option differs", which the record
+    states (some findings contradict themselves).
+  - Truth table 04 (row values equal to the checked answer bits), full adder 04 (the hint's
+    "column of binary addition") and full adder 09 ("0 inputs are 1" is true): no change needed.
+  - De Morgan 02: a fair wording point; the explanation always says "two NOTs cancel" even when no
+    double negation appears. Suggested template wording fix, for individual review.
+- Follow-up (lead, 2026-12-01): the Karnaugh recheck now proves "no sum of products with fewer
+  letters" by an exhaustive search over every set of prime implicants (its own code, not the CS
+  engine), and the record says so; De Morgan explanations say "two NOTs cancel" only when a part
+  was negated. Karnaugh and De Morgan templates at version 3 (21 items); quote check 21 of 21.
+  One re-run on those 21: blind answer 18 of 21 (the same 3 Karnaugh model errors), review 16 of
+  21 (14 of these 21 failed before). The 4 remaining Karnaugh findings flag "no sum of products
+  with fewer letters" while quoting the record that establishes it; four-letters 06's "second
+  correct option" says itself that the option does not match the map (a brute force shows only
+  the marked option does). Individual review.
+- Fact fix (Codex on #470, 2026-12-01): the Karnaugh group fact said groups hold 1, 2, 4 or 8
+  cells; a four-letter map can also hold a group of 16, so it now says any power of two (1, 2, 4
+  or 8, or 16 on a four-letter map). Karnaugh templates at version 4 (14 items); quote check 14 of 14. One run on those 14: blind answer 11 of 14 (the same 3 model errors), review 11 of 14. The 3
+  review findings call "each other option gives a different map" or the explanation's
+  expressions unsupported, which the engine record establishes. Individual review.
 
 ## Items, strand 3 (algorithm tracing)
 
@@ -132,6 +239,29 @@ committed (public repository); the quote checker caches it outside the repo.
   works (bubble, insertion and quick sort, binary search, Dijkstra, stacks, circular queues,
   binary search trees and their traversals).
 
+## Items, strand 4 (program tracing)
+
+- 105 template items (15 templates) for 2.2.1 (a) to (d) and 1.2.4 (c). Answers come from the
+  CS engine's pseudocode interpreter and Little Man Computer, each rechecked by the template's own
+  Python (see `docs/TEMPLATES.md`).
+- Citations: 2.2.1 items cite their leaf by location and quote the DfE subject content line
+  "fundamentals of programming" (paragraph 4, PDF page 1). No DfE line covers Little Man Computer
+  (#499 left 1.2.4 (c) location only), so its 21 items cite by location only and wait for
+  individual approval (decision 0013). Quote check, 2026-12-01: 105 of 105 pass.
+- Unsupported by any quoted source (listed in `facts`): how OCR's for, while, do ... until and
+  if ... elseif behave, MOD and DIV, array numbering, recursion, parameter scope, byRef and byVal,
+  what a function returns, and what each Little Man Computer instruction does (BRP: zero or more,
+  stated in every question that uses it). All 105 need individual approval.
+- The program is in each item's `code` field (lead ruling, 2026-12-01). Model checks, 2026-12-01,
+  with the structured reviewer (#532): 98 of 105 pass both. Blind answer 101 of 105: the 4 misses
+  (one do ... until boundary, three recursion base cases) were traced again by hand and the engine's
+  answer stands. Review 102 of 105: 3 wording points on the explanation (two while loop counts,
+  one array maximum); the answers are not disputed. Second run, same day (lead ruling): the while
+  loop and array maximum explanations were reworded (version 2: the starting value is kept apart
+  from the values after each pass, and the recheck checks every number they state), and their 14
+  items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
+  blind misses stay recorded for individual review with the hand trace above.
+
 ## Still open
 
-- Owner to confirm the board.
+- Nothing open for the topic tree.

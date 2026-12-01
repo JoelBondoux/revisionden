@@ -1,6 +1,8 @@
 // Model providers for the verification pipeline (blind answer, adversarial review, marking).
 // Each provider has the same shape:
-//   { provider, model, complete({ system, prompt, schema, schemaName }) => { output, modelVersion } }
+//   { provider, model, complete({ system, prompt, schema, schemaName }) => { output, modelVersion, responseId } }
+// responseId is the provider's own id for the response (null if it gives none). No call pins its
+// sampling (temperature or seed): repeated runs must be separate draws (lead ruling 2026-12-01).
 // Output is always structured JSON, validated against the schema before it is used.
 // Tests use recorded fixtures (fixtures/providers/); real models are never called in tests or CI.
 import Ajv from 'ajv';
@@ -89,6 +91,7 @@ export function createAnthropicProvider({
       return {
         output: checked('anthropic', schemaName, schema, call.input),
         modelVersion: body.model ?? model,
+        responseId: body.id ?? null,
       };
     },
   };
@@ -126,6 +129,7 @@ export function createOpenAIProvider({
       return {
         output: checked('openai', schemaName, schema, output),
         modelVersion: body.model ?? model,
+        responseId: body.id ?? null,
       };
     },
   };
@@ -158,6 +162,7 @@ export function createGeminiProvider({
       return {
         output: checked('gemini', schemaName, schema, output),
         modelVersion: body.modelVersion ?? model,
+        responseId: body.responseId ?? null,
       };
     },
   };

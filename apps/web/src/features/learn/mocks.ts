@@ -93,6 +93,10 @@ interface State {
   ownCount: number;
   /** F20: a card made from a multiple choice question comes first in the deck. */
   choiceCard: boolean;
+  /** W29: a card made from a program-tracing question comes first in the deck (a choice card if so). */
+  programCard: false | 'plain' | 'choice';
+  /** W29: the lesson starts with a program-tracing question. */
+  programQuestion: boolean;
 }
 
 const fresh = (): State => ({
@@ -106,6 +110,8 @@ const fresh = (): State => ({
   help: {},
   shaky: false,
   choiceCard: false,
+  programCard: false,
+  programQuestion: false,
 });
 let state = fresh();
 
@@ -141,6 +147,22 @@ export function mockSimilar(itemId: string, similar: LearnItem) {
 /** F20: the deck starts with a card made from a multiple choice question (made-up options). */
 export function mockChoiceCard() {
   state.choiceCard = true;
+}
+
+/** W29: the deck starts with a card made from a program-tracing question (made-up program). */
+export function mockProgramCard(kind: 'plain' | 'choice' = 'plain') {
+  state.programCard = kind;
+}
+
+/** W29: the lesson starts with a program-tracing question (made-up program). */
+export function mockProgramQuestion() {
+  state.programQuestion = true;
+}
+
+/** W29: back to no program questions or cards (the contrast sweep turns them on for one screen). */
+export function clearProgramMocks() {
+  state.programCard = false;
+  state.programQuestion = false;
 }
 
 /** The next right answer is marked shaky (too slow). */
@@ -210,7 +232,28 @@ const choiceCard = (): Flashcard => ({
   explain: ['Demo choice step', 'Answer: Demo option B'],
 });
 
+/** A made-up demo program (not educational content), indented, for program cards (W29). */
+export const DEMO_PROGRAM = 'demo = 1\nwhile demo < 4\n    demo = demo * 2\nprint(demo)';
+
+const programCard = (): Flashcard => ({
+  ...card(4, 'Demo: what does this print?', 'Demo 8', 'wrong_answer'),
+  code: DEMO_PROGRAM,
+  codeLanguage: 'pseudocode',
+  ...(state.programCard === 'choice' ? { options: ['Demo 4', 'Demo 8'], answerOption: 1 } : {}),
+});
+
+const programQuestion = (): LearnItem =>
+  ({
+    ...demoItems[0]!,
+    id: id(90),
+    type: 'short_answer',
+    prompt: 'Demo: what does this program print?',
+    code: DEMO_PROGRAM,
+    codeLanguage: 'pseudocode',
+  }) as LearnItem;
+
 const deckCards = () => [
+  ...(state.programCard ? [programCard()] : []),
   ...(state.choiceCard ? [choiceCard()] : []),
   {
     ...card(1, 'Demo front 1', 'Demo back 1', 'deck'),
@@ -222,7 +265,10 @@ const deckCards = () => [
 
 export const learnHandlers: RequestHandler[] = [
   http.get('*/v1/student/learn/lesson', () =>
-    HttpResponse.json({ items: demoItems, draftContent: true }),
+    HttpResponse.json({
+      items: state.programQuestion ? [programQuestion(), ...demoItems] : demoItems,
+      draftContent: true,
+    }),
   ),
 
   http.get('*/v1/student/learn/command-words', () =>

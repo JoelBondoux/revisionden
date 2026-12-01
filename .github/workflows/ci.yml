@@ -23,6 +23,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      # One row per workstream id in docs/WORKSTREAMS.md (G14); formatting is format:check above.
+      - run: pnpm workstreams:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test:scripts
