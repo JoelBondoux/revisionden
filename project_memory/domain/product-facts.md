@@ -197,7 +197,10 @@ Tags: #product #rules #limits #defaults
   two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
 - 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
 - Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
-  development (never staging or production), with a "DRAFT CONTENT" banner; the dev Worker has it on
+  development (never staging or production), marked by one slim line at the very bottom of
+  lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
+  `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
+  CONTENT" banner at the top); the dev Worker has it on
   so the family can try the pilot on dev.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
@@ -212,6 +215,10 @@ Tags: #product #rules #limits #defaults
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
   change, and the lesson says it was skipped.
+- A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
+  the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
+  helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
+  as a square root and one `±` in an equation as two solutions.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -242,7 +249,8 @@ Tags: #product #rules #limits #defaults
   with a "Throw away your changes?" check; the nav avatar updates at once; the API only checks
   items are unlocked, no parent approval or rate limit), then Get help, My progress, My rewards,
   as button tiles with 2–3 word labels (J15a), and two sub-pages: Look and sound (`/settings/look-and-sound`: reading comfort, appearance,
-  effect style, read aloud, sound) and More (`/settings/more`: subjects, reminders, device,
+  effect style, read aloud, sound) and **Subjects, family and feedback** (renamed from "More" in
+  UX-1, 2026-11-27; `/settings/more`: subjects, reminders, device,
   parents, feedback, policies, about, what your parent can see). A parent on `/settings` gets a
   Parent home tile instead of the avatar header. Items share the bar and
   labels wrap, so they fit 320px with text at 200%. Welcome and lessons hide the nav to keep focus. Only a linked student
@@ -263,8 +271,13 @@ Tags: #product #rules #limits #defaults
 - Home and Pip (J15b, owner direction 2026-11-26): `/home` is the student's first screen after
   signing in or unlocking (`/learn` and `DEFAULT_STUDENT_PAGE` go there). One screen: level ring,
   streak, goal rings (daily XP, 5-a-day, cards due), one big next-mission button (else "Pick a
-  topic"), weak spots, a friends-league chip marked Soon, and this week's days studied with the
-  reward gift. Pip is a round "Home" button at the top left of every student screen and lesson; in
+  topic"), weak spots, the friends-league rank chip where friends are on, and this week's days
+  studied with the reward gift. UX-1 (owner-approved UX report and lead's ruling, 2026-11-27):
+  each goal says in words what it counts ("Daily goal: 30 of 50 XP" or "Daily goal smashed!",
+  "0 of 2 questions today", "3 cards to review"); "Fix these" shows the two weakest topics as
+  wrapping chips clamped to two lines (full name as their name and title), then "See all N" to the
+  map, because three did not keep Home on one 390 × 844 screen with long real topic names; the
+  "Friends league · Soon" pill is gone. Pip is a round "Home" button at the top left of every student screen and lesson; in
   a lesson or test he asks "Leave this lesson?" first. He acts about every 8 s, naps 21:00 to 07:00,
   stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). He wears one item for the current subject
   and holds its prop in front of his ring (Pip v3, J15b-2: bigger head leaning out of the ring,
@@ -311,8 +324,12 @@ Tags: #product #rules #limits #defaults
   device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
   map; a subject the student no longer takes falls back to the API default. Cards' deck is not
   split by subject, so switching there changes only what Home and Learn show. Picker and sheet
-  order: the current subject, then the others with questions (in the order the family added them),
-  then the coming-soon ones folded into one "N more subjects coming soon" line.
+  order (lead's ruling): subjects the student has practised, most recent first (`/map` sends
+  `lastPractisedAt` per subject, the time of the last answer, or null), then the others with
+  questions in the order the family added them, then the coming-soon ones folded into one "N more
+  subjects coming soon" line (a current coming-soon subject stays at the top). Pupils cannot add
+  subjects (a parent's choice, `/parent/subjects/:studentId`), so the picker ends "Want a different
+  subject? Ask a parent", linking to `/ask-a-parent`.
 - Daily flashcard limit (F11, owner 2026-11-26): 20 review cards a day (`DAILY_CARD_LIMIT`),
   "10 more" on request (`EXTRA_CARDS`). Badge and "Due today" show today's remaining (0–20).
   Order: relearning, most overdue for its interval, then weak spots, then recent wrong answers.
@@ -463,7 +480,7 @@ Tags: #product #rules #limits #defaults
 - Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
   (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
   quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
-  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. The About
+  the 1MA1 numbering; every entry passes the quote check against the DfE PDF (1,027 on dev before Geometry, plus 289 Geometry entries in #426). The About
   page's "Content credits" card (L17) shows the OGL v3.0 default attribution word for word ("Contains
   public sector information licensed under the Open Government Licence v3.0.", licence linked) and
   says exam board specifications are referred to by section number only and not copied. All pilot content is
@@ -477,7 +494,8 @@ Tags: #product #rules #limits #defaults
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
   leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
-  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location only (code and page, no quoted text; lead ruling 2026-12-01); 79 leaves also quote
+  the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
 - A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
@@ -520,6 +538,10 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
+  real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
+  inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
+  so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -1062,7 +1084,8 @@ Tags: #product #rules #limits #defaults
   `max-width: 100%`) and wraps its text anywhere (`overflow-wrap: anywhere`), so tile lists fit a
   320px screen with text at 200%. The e2e test "the policies list fits a 320px screen with text at
   200%" (`e2e/tests/pages.spec.ts`, /legal) checks there is no sideways scroll and no tile wider than
-  320px. The version footer's reflow is G's (#224).
+  320px. The version footer is gone (UX-1, 2026-11-27): no page shows a version line any more;
+  About's "This version" card has the version, environment, build date and commit.
 - Button tiles and page transitions (J15a, owner request 2026-11-26): parent home and Policies
   show their links as `ButtonTile`s in a grid (two to a row on phones): a big icon and a 2–3 word
   label, no helper sentence (Policies add who each is for as a badge). Parent home labels: Stats
