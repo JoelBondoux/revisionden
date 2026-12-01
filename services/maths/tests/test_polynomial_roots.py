@@ -305,3 +305,88 @@ def test_the_api_takes_roots_working():
     assert reply.json()["first_wrong_line"] is None and reply.json()["final_answer_correct"] is True
     for expected in [{"domain": "roots", "expression": "w", "form": "factorised"}, {"domain": "roots", "solutions": ["1"]}]:
         assert client.post("/check-working", json={"lines": ["w"], "expected": expected}).status_code == 422
+
+
+# ---- assumptions about the input, each pinned (assumptions table, lead 2026-12-01) ----------------
+
+QUARTIC = "x^4 - 2x^3 - x^2 + 3x + 5"
+CUBIC = "x^3 - 2x^2 + 5x - 7"
+
+
+@pytest.mark.parametrize("expression", [
+    "alpha^50 + beta^50 + gamma^50 + delta^50", "alpha^30 + beta^30 + gamma^30 + delta^30",
+    "(alpha + beta + gamma + delta)^50", "(alpha beta gamma delta)^20", "alpha^17 + beta^17 + gamma^17 + delta^17",
+    "(alpha + 1)^9 (beta + 1)^9 (gamma + 1)^9 (delta + 1)^9", "((alpha + beta + gamma + delta)^5)^4",
+    "1/(alpha^40 + beta^40 + gamma^40 + delta^40)", "(alpha^9 + beta^9 + gamma^9 + delta^9)^2",
+])
+def test_an_expression_of_too_high_a_degree_in_the_roots_is_refused_before_any_work(expression):
+    import time
+
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="degree"):
+        parse_roots(f"roots({QUARTIC}, x, {expression})")
+    assert time.monotonic() - started < 1, expression
+
+
+@pytest.mark.parametrize("expression", [
+    "alpha^16 + beta^16 + gamma^16 + delta^16", "(alpha + beta + gamma + delta)^16", "(alpha beta gamma delta)^4",
+    "(alpha + 1)^4 (beta + 1)^4 (gamma + 1)^4 (delta + 1)^4", "(alpha^2 + beta^2 + gamma^2 + delta^2)^8",
+    "1/alpha^16 + 1/beta^16 + 1/gamma^16 + 1/delta^16",
+])
+def test_the_highest_degree_allowed_is_worked_out_in_reasonable_time_and_is_right(expression):
+    """The value from the coefficients equals the value from the actual roots, to 30 digits."""
+    import time
+
+    from sympy import Poly, Symbol, sympify
+
+    started = time.monotonic()
+    value = parse_roots(f"roots({QUARTIC}, x, {expression})")
+    assert time.monotonic() - started < 10, expression
+    names = [Symbol(n) for n in ("alpha", "beta", "gamma", "delta")]
+    numbers = Poly(sympify(QUARTIC.replace("^", "**").replace("2x", "2*x").replace("3x", "3*x")), Symbol("x")).nroots(n=40)
+    text = expression.replace("^", "**").replace(") (", ")*(").replace("4 (", "4*(").replace("alpha beta gamma delta", "alpha*beta*gamma*delta")
+    direct = sympify(text, locals={str(n): n for n in names}).subs(dict(zip(names, numbers))).evalf(40)
+    assert abs(direct - value) < 10 ** -20 * max(1, abs(value)), (expression, value, direct)
+
+
+@pytest.mark.parametrize("text", [
+    "roots(x^2 + 3x + 1/0, x, alpha + beta)", "roots(x^2 + (0/0)x + 1, x, alpha beta)",
+    "roots(x^2/0 + 3x + 1, x, alpha + beta)", "roots(x^2 + 3x + 1, x, alpha + beta + 1/0)",
+    "transformed(x^3 + 1, x, x/0, w)", "transformed(x^3 + 1, x, 2x + 1/0, w)", "transformed(x^3 + 1/0, x, 2x, w)",
+    "1/0", "roots(x^2 + 3x + 1, x, alpha + beta)/0",
+])
+def test_a_value_or_a_coefficient_that_is_not_a_number_is_refused_everywhere(text):
+    with pytest.raises(ValueError):
+        parse_roots(text)
+    assert run_check({"id": "v", "kind": "roots_value", "expression": text, "answer": "-3"})["ok"] is False
+    assert run_check({"id": "e", "kind": "roots_expression", "expression": text, "answer": "-3"})["ok"] is False
+
+
+def test_letters_in_the_coefficients_stand_for_values_where_the_equation_keeps_its_degree_and_the_answer_exists():
+    """Known limit, stated: the engine answers for the general case; the question must say a is not 0,
+    or q is not 0. What is 0 for every value is always refused."""
+    assert roots_equal("roots(k x^2 + x + 1, x, alpha + beta)", "-1/k")
+    assert roots_equal("roots(x^2 + p x + q, x, 1/alpha + 1/beta)", "-p/q")
+    for text in ["roots(x^2 + 3x, x, 1/alpha + 1/beta)", "roots(x^2 + 3x + 1, x, (alpha + beta)/(alpha beta - 1))",
+                 "roots(x^2 + p x + q - q, x, 1/alpha + 1/beta)"]:
+        with pytest.raises(ValueError, match="not defined"):
+            parse_roots(text)
+    # A leading coefficient that is 0 for every value leaves a polynomial of lower degree.
+    assert roots_equal("roots((k - k) x^3 + x^2 + x + 1, x, alpha + beta)", "-1")
+    with pytest.raises(ValueError, match="quadratic, cubic or quartic"):
+        parse_roots("roots((k - k) x^2 + x + 1, x, alpha)")
+
+
+@pytest.mark.parametrize("answer", [
+    "x^3 - 4x^2 + 20x - 56 = 0",                       # the right equation in the wrong letter
+    "(w^3 - 4w^2 + 20w - 56)/w = 0",                   # multiplied through by something that is not a number
+    "(w^3 - 4w^2 + 20w - 56)^2 = 0", "w(w^3 - 4w^2 + 20w - 56) = 0", "k(w^3 - 4w^2 + 20w - 56) = 0",
+    "(w^3 - 4w^2 + 20w - 56)/0 = 0", "0(w^3 - 4w^2 + 20w - 56) = 0",
+])
+def test_an_equation_is_right_only_as_a_number_times_the_expected_one(answer):
+    equation = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"
+    assert not run("roots_expression", expression=equation, answer=answer)["ok"], answer
+    try:
+        assert check_working([answer], {"domain": "roots", "expression": equation}).final_answer_correct is False
+    except ValueError:
+        assert "/0" in answer      # a line that is not a number is an error, never a pass

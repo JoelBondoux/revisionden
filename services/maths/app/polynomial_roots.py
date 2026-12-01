@@ -34,7 +34,7 @@ Check kinds:
 
 from typing import Callable
 
-from sympy import Expr, N, Poly, Symbol, cancel, expand, fraction, together
+from sympy import Add, Expr, Mul, N, Poly, Pow, Symbol, cancel, expand, fraction, nan, oo, together, zoo
 from sympy.core.function import AppliedUndef
 from sympy.polys.polyerrors import PolynomialError
 from sympy.polys.polyfuncs import symmetrize
@@ -43,6 +43,31 @@ from app.equivalence import is_zero, parse
 
 ROOT_SYMBOLS = [Symbol(name) for name in ("alpha", "beta", "gamma", "delta")]
 MAX_LINES = 50
+# The work is bounded before it is done: the degree of an expression in the roots, read off the
+# expression as it stands (a power sum of degree 30 in four roots takes seconds to work out).
+MAX_ROOT_DEGREE = 16
+
+
+def _finite(value: Expr, what: str) -> Expr:
+    """A value, a coefficient or a change of roots must be a number or an expression: never 1/0."""
+    if value.has(nan, oo, zoo):
+        raise ValueError(f"{what} is not a number")
+    return value
+
+
+def _degree_bound(expression: Expr, names: list[Symbol]) -> int:
+    """An upper bound for the degree of the expression in the roots, found without multiplying
+    anything out. A quotient counts the degrees of its top and bottom together."""
+    if expression in names:
+        return 1
+    if isinstance(expression, Add):
+        return max(_degree_bound(term, names) for term in expression.args)
+    if isinstance(expression, Mul):
+        return sum(_degree_bound(factor, names) for factor in expression.args)
+    if isinstance(expression, Pow) and expression.exp.is_Integer:
+        return abs(int(expression.exp)) * _degree_bound(expression.base, names)
+    return MAX_ROOT_DEGREE + 1 if expression.free_symbols & set(names) else 0
+
 
 
 def _polynomial(polynomial: Expr, variable, name: str) -> Poly:
@@ -50,6 +75,7 @@ def _polynomial(polynomial: Expr, variable, name: str) -> Poly:
         raise ValueError(f"{name} needs a single letter for the unknown")
     if polynomial.free_symbols & set(ROOT_SYMBOLS):
         raise ValueError("alpha, beta, gamma and delta name the roots; they cannot be coefficients")
+    _finite(polynomial, "A coefficient of the polynomial")
     try:
         result = Poly(expand(polynomial), variable)
     except PolynomialError as err:
@@ -70,6 +96,9 @@ def _roots(*arguments) -> Expr:
     names, unused = ROOT_SYMBOLS[:degree], set(ROOT_SYMBOLS[degree:])
     if expression.free_symbols & (unused | {variable}):
         raise ValueError(f"A polynomial of degree {degree} has {degree} roots: use {', '.join(map(str, names))} only")
+    _finite(expression, "The expression")
+    if _degree_bound(expression, names) > MAX_ROOT_DEGREE:
+        raise ValueError(f"An expression of degree more than {MAX_ROOT_DEGREE} in the roots is not supported")
     coefficients = poly.all_coeffs()
     # The relations: the sum of the products of the roots taken k at a time is (-1)^k a_(n-k)/a_n.
     elementary = [(-1) ** k * coefficients[k] / coefficients[0] for k in range(1, degree + 1)]
@@ -94,6 +123,7 @@ def _transformed(*arguments) -> Expr:
     poly = _polynomial(polynomial, variable, "transformed(p, x, m x + c, w)")
     if not isinstance(new, Symbol) or new == variable or new in ROOT_SYMBOLS or new in poly.free_symbols:
         raise ValueError("transformed(p, x, m x + c, w) needs a new single letter for w")
+    _finite(change, "The change of roots")
     try:
         line = Poly(change, variable)
     except PolynomialError as err:
@@ -151,7 +181,7 @@ def parse_roots(text: str) -> Expr:
     result = _read(_equation_inside(text))
     if result.free_symbols & set(ROOT_SYMBOLS):
         raise ValueError("alpha, beta, gamma and delta only have a meaning inside roots(p, x, expression)")
-    return result
+    return _finite(result, "The value")
 
 
 def roots_equal(expression: str, answer: str) -> bool:
