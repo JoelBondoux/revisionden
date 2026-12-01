@@ -1,0 +1,714 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-01",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 0; A = 1: 0 1 1 0. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 0 },
+    "options": ["(A ∧ C) ∨ (¬B ∧ C)", "A ∨ (¬B ∧ C)", "(A ∧ C) ∨ C", "(A ∧ C) ∨ ¬B"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "(A ∧ C) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:52Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:09Z",
+          "notes": "model answered \"2\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:11Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-02",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 0 1 0 0; A = 1: 0 1 1 1. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 0 },
+    "options": ["(A ∧ B) ∨ (¬B ∧ C)", "(A ∨ B) ∧ (¬B ∨ C)", "B ∨ (¬B ∧ C)", "A ∨ (¬B ∧ C)"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "(A ∧ B) ∨ (¬B ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:14Z",
+          "notes": "model answered \"3\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:15Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-04",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 0 0; A = 1: 0 1 1 0. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 2 },
+    "options": ["(A ∧ C) ∨ ¬B", "(A ∧ C) ∨ ¬A", "(A ∧ C) ∨ (¬A ∧ ¬B)", "(¬A ∧ C) ∨ (¬A ∧ ¬B)"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "(A ∧ C) ∨ (¬A ∧ ¬B) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:17Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:18Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-05",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 1; A = 1: 1 0 0 0. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 2 },
+    "options": ["¬A ∨ ¬B", "A ∨ (¬B ∧ ¬C)", "¬A ∨ (¬B ∧ ¬C)", "¬A ∨ (B ∧ ¬C)"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "¬A ∨ (¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:54Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:20Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:21Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-06",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 1 1; A = 1: 0 0 1 1. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 3 },
+    "options": ["B ∧ (¬A ∨ ¬C)", "B ∨ ¬C", "B ∨ ¬A", "B ∨ (¬A ∧ ¬C)"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "B ∨ (¬A ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 6
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:54Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:24Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:25Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-07",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 0 0 0; A = 1: 0 0 0 1. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 3 },
+    "options": [
+      "(A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ C)",
+      "¬A ∧ ¬B ∧ ¬C",
+      "A ∧ B ∧ ¬C",
+      "(A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C)"
+    ],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "(A ∧ B ∧ ¬C) ∨ (¬A ∧ ¬B ∧ ¬C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 7
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:55Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:27Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:28Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-b-t-karnaugh-map-three-letters-08",
+    "topic": "alevel-cs-ocr-1-4-3-b",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-4-3-b-lp-karnaugh-map-three-letters",
+    "expected_seconds": 150,
+    "prompt": "This Karnaugh map shows the output Q for inputs A, B and C. The rows are A; the columns are BC in the order 00, 01, 11, 10. A = 0: 1 1 1 0; A = 1: 1 1 0 0. Which expression gives Q as its simplest sum of products?",
+    "answer": { "option": 3 },
+    "options": ["¬A ∧ C", "¬B", "¬B ∧ (¬A ∨ C)", "¬B ∨ (¬A ∧ C)"],
+    "marks": 1,
+    "hint": "Find the largest blocks of neighbouring 1s, then write one term for each block using only the letters that stay the same across it.",
+    "explanation": "¬B ∨ (¬A ∧ C) is 1 in exactly the cells that hold 1, and no sum of products with fewer letters is; each other option gives a different map.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      },
+      {
+        "statement": "In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.",
+        "ask": "What shapes and sizes can the groups of 1s in a Karnaugh map be, can they wrap around the edges, and what does each group give?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(b)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": {
+      "id": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters",
+      "version": 4,
+      "seed": 8
+    },
+    "verification": {
+      "status": "draft",
+      "version": 6,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters v4",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (version 4, seed 8) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T07:40:08Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that the marked option, and no other option, is 1 in exactly the cells of the map that hold 1, and no sum of products for the map has fewer letters."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T07:41:55Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:31Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:42:32Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); relied on declared fact 2 (In a Karnaugh map, each group of 1s must be a rectangle whose number of cells is a power of two (1, 2, 4 or 8 cells, or 16 on a four-letter map), groups may wrap around the edges of the map, and each group gives one term of the simplified expression.)"
+        }
+      ]
+    }
+  }
+]
