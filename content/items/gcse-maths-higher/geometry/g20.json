@@ -346,6 +346,7 @@
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-g20-lp-pythagoras",
     "expected_seconds": 60,
     "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Work out the length of the diagonal from one corner to the opposite corner.",
