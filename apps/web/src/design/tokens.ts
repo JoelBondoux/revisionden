@@ -38,6 +38,7 @@ export const tokens = {
   '--color-pip-ears': '#3A2622',
   '--color-pip-muzzle': '#F7F3EE',
   '--font-family': "'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  '--font-mono': "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
   '--font-weight-bold': '700',
   '--font-weight-extrabold': '800',
   '--font-weight-black': '900',
