@@ -94,23 +94,23 @@ quotes were then shortened as listed above.)
 
 ## Items, Pure: algebra and functions (B1 to B11)
 
-117 draft items in `content/items/alevel-maths/pure/algebra-functions/` (`b1.json` to `b11.json`):
-45 numeric, 39 worked maths and 33 multiple choice. 39 learning points, 3 items each. Every item
+120 draft items in `content/items/alevel-maths/pure/algebra-functions/` (`b1.json` to `b11.json`):
+39 numeric, 48 worked maths and 33 multiple choice. 40 learning points, 3 items each. Every item
 has a hint and an explanation.
 
-| Reference | Items | Learning points                                                                                                    |
-| --------- | ----- | ------------------------------------------------------------------------------------------------------------------ |
-| B1        | 9     | fractional indices; negative fractional indices; combining indices                                                 |
-| B2        | 9     | simplifying surds; rationalising denominators; expanding surd brackets                                             |
-| B3        | 15    | discriminant; equal roots; completing the square; turning point; hidden quadratics                                 |
-| B4        | 6     | two linear equations; one linear and one quadratic                                                                 |
-| B5        | 12    | linear inequalities; quadratic inequalities; set notation; regions                                                 |
-| B6        | 15    | expanding three brackets; factor theorem; factorising cubics; algebraic division; simplifying rational expressions |
-| B7        | 15    | y-intercept of a factorised curve; asymptotes of reciprocal graphs; intersections; modulus equations; proportion   |
-| B8        | 12    | composite function values; composite function expressions; inverse function values; range of a function            |
-| B9        | 9     | translations; stretches; combined transformations                                                                  |
-| B10       | 9     | two linear factors; three linear factors; repeated linear factor                                                   |
-| B11       | 6     | using a quadratic model; limitations of a model                                                                    |
+| Reference | Items | Learning points                                                                                                                       |
+| --------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| B1        | 9     | fractional indices; negative fractional indices; combining indices                                                                    |
+| B2        | 9     | simplifying surds; rationalising denominators; expanding surd brackets                                                                |
+| B3        | 15    | discriminant; equal roots; completing the square; turning point; hidden quadratics                                                    |
+| B4        | 6     | two linear equations; one linear and one quadratic                                                                                    |
+| B5        | 12    | linear inequalities; quadratic inequalities; set notation; regions                                                                    |
+| B6        | 15    | expanding three brackets; factor theorem; factorising cubics; algebraic division; simplifying rational expressions                    |
+| B7        | 15    | y-intercept of a factorised curve; asymptotes of reciprocal graphs; intersections; modulus equations; proportion                      |
+| B8        | 15    | composite function values; composite function expressions; inverse function values; inverse function expressions; range of a function |
+| B9        | 9     | translations; stretches; combined transformations                                                                                     |
+| B10       | 9     | two linear factors; three linear factors; repeated linear factor                                                                      |
+| B11       | 6     | using a quadratic model; limitations of a model                                                                                       |
 
 - **Citations.** One DfE citation per item, `supports: ["question"]`: it shows the question is
   required content, never that an answer is right. Most items reuse their leaf's quote. Nine
@@ -118,12 +118,19 @@ has a hint and an explanation.
   B6 rational expressions, B7 asymptotes, intersections, modulus and proportion, B9 combinations).
   The three range items quote overarching theme OT1.4 on page 4 ("domain and range of
   functions"), because B8 itself does not name range.
-- **Answers.** All 84 numeric and worked items are checked by the maths engine from the numbers in
-  the question. The 33 multiple choice items have no engine check; S6 checked the right option and
-  every wrong option with SymPy. S6 also checked every item's answer a second way with SymPy (for
-  example each partial fraction against the full decomposition).
+- **Answers.** All 87 numeric and worked items are checked by the maths engine. 66 are checked
+  from the numbers or the equation in the question (`verify.expression`, `solve`). 21 use the
+  A-Level methods, where the engine works the answer out from the functions in the question:
+  `compose` (6, B8), `inverse` (6, B8) and `partial_fractions` (9, B10, which also checks the
+  answer is written as partial fractions). The 33 multiple choice items have no engine check; S6
+  checked the right option and every wrong option with SymPy. S6 also checked every item's answer
+  a second way with SymPy.
+- **Rewritten on 2026-12-01 for the A-Level engine methods (lead ruling):** B8 0101 to 0109 and
+  all of B10. The B10 items used to ask for one constant and now ask for the whole decomposition.
+  The inverse value items became numeric. Three inverse expression items were added (B8 0113 to
+  0115). These 21 items had all their checks run fresh.
 - **Conventions stated in the question**, so no item rests on an unstated one: "fg(x) means
-  f(g(x))", "f^-1 is the inverse function of f", and each partial fractions form is written out.
+  f(g(x))" and "f^-1 is the inverse function of f".
 - **Unsupported by any cited source** (listed in `facts`, decision 0009), 24 items: the
   discriminant and the equal-roots condition (6), set notation (3), the factor theorem (3), the
   asymptotes of y = a/x (3) and the graph transformation rules (9, plus 2 of the asymptote items).
@@ -133,41 +140,45 @@ has a hint and an explanation.
   laws, "multiply by the conjugate", "the squared bracket is never negative"), following the pilot's
   practice for items whose answer the engine checks. The adversarial review flags many of these;
   see below.
+- **Marking note.** The app checks each line of typed working against the line before. For the
+  compose, inverse and partial fractions items, honest working lines are not equal to one another,
+  so these items stay draft until the app marks the final line only (routed by the lead).
 
 ### Checks run (2026-12-01)
 
-| Step                 | Result                                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 2 Quote check        | 117 pass, all exact                                                                                                      |
-| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 96 pass, 21 fail (19 model slips, 2 format mismatches; none is an error in the item)        |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 86 pass, 31 fail (29 "unsupported claim" only; 2 where the reviewer's own algebra is wrong) |
-| 4b Fact check        | **Not run** (capped): 24 items list `facts`                                                                              |
-| 5 Maths engine       | 84 of 84 numeric and worked items pass                                                                                   |
-| 6 Schema and links   | Pass                                                                                                                     |
+| Step                 | Result                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 120 pass, all exact                                                                                                        |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 95 pass, 25 fail (18 model slips, 7 format mismatches; none is an error in the item)          |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 91 pass, 29 fail (27 "unsupported claim" only; 2 where the reviewer's own reasoning is wrong) |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`                                                                                |
+| 5 Maths engine       | 87 of 87 numeric and worked items pass                                                                                     |
+| 6 Schema and links   | Pass                                                                                                                       |
 
 - **Blind answer failures.** Not re-run to get a pass (lead ruling for S5, 2026-11-27); they go to
   individual review. In each case the engine and S6's SymPy check agree with the item:
   - Model gave a wrong value: B2 0102, 0103, 0106; B3 0114; B4 0105; B5 0102; B6 0104, 0105, 0106;
-    B7 0108; B8 0103, 0108; B9 0109; B10 0103, 0104, 0105, 0106, 0107, 0109. Examples: for
+    B7 0108; B8 0103; B9 0109; B10 0102, 0104, 0105, 0106, 0107, 0108. Examples: for
     √98 + √50 - √8 = k√2 it answered 12 (7 + 5 - 2 = 10); for fg(-3) with f(x) = 12/x and
-    g(x) = x + 7 it answered -3 (12/4 = 3); in B10 0103 it gave the other constant.
-  - Format only: B6 0109 (the same three factors in another order) and B6 0114 (the same fraction
-    written in LaTeX).
+    g(x) = x + 7 it answered -3 (12/4 = 3); for (7x - 1)/((x + 1)(x - 3)) it gave constants 5/2
+    and 9/2 (they are 2 and 5).
+  - Format only, the same answer written another way: B6 0109 (factors in another order), B6 0114,
+    B8 0108 and B10 0101, 0103, 0109 (LaTeX), and B8 0115 (a √ sign). The blind comparison does
+    not read these forms (reported to the lead for S4).
 - **Adversarial review failures.**
-  - 29 are "unsupported claim": the reviewer wants a quoted source for a standard rule in a hint
+  - 27 are "unsupported claim": the reviewer wants a quoted source for a standard rule in a hint
     or explanation, or says the DfE line is too general for the exact question (B9, B5 and B7
-    mostly). The DfE quote can only show scope, so these cannot pass by quoting more.
+    mostly). The DfE quote can only show scope, so these cannot pass by quoting more. Not re-run
+    until the reviewer change (S5) lands.
   - B6 0101: the reviewer says (x + 2)(x - 3)(x + 1) is x^3 - 5x - 6. It is x^3 - 7x - 6 (engine,
     SymPy, and its own first expansion).
   - B5 0111: filed as "wrong answer", but its text ends "option 3 is correct; no issue here".
-  - One genuine improvement was made and re-reviewed: B8 0108's explanation now shows the
-    rearranging step (16 = 3x); it passes.
   - The 27 items given a closer quote were reviewed again after the change, since the citation
-    the reviewer sees had changed (14 passed, 13 failed: 12 "unsupported claim" and B5 0111).
-- **Engine limits met** (reported to the lead; nothing changed in `services/maths`): no modulus
-  signs (the three modulus items check the squared equation, which has the same solutions); no
-  check that a typed inverse or composite is right from the definition of f (items ask for values
-  or expanded forms instead); "solve" counts complex roots; no partial fractions form check.
+    the reviewer sees had changed.
+  - All 21 rewritten B8 and B10 items pass the review.
+- **Engine limits still met:** no modulus signs yet (the three modulus items check the squared
+  equation, which has the same solutions; they move to the modulus support in S7's engine PR when
+  it lands), and products of two letters ("xh") are not read.
 
 ## Still open
 

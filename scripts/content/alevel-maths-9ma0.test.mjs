@@ -146,3 +146,14 @@ test('algebra and functions (B1 to B11) has items for every content reference', 
     assert.ok(perTopic.get(`alevel-maths-b${n}`) >= 6, `B${n} has too few items`);
   }
 });
+
+test('function and partial fraction items are worked out by the engine from the question', () => {
+  const methodOf = (d) => d.verify?.method;
+  for (const d of items.filter((i) => /-b8-lp-(composite|inverse)/.test(i.learning_point))) {
+    const want = d.learning_point.includes('composite') ? 'compose' : 'inverse';
+    assert.equal(methodOf(d), want, d.id);
+  }
+  const b10 = items.filter((i) => i.topic === 'alevel-maths-b10');
+  assert.equal(b10.length, 9);
+  for (const d of b10) assert.equal(methodOf(d), 'partial_fractions', d.id);
+});

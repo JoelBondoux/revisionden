@@ -466,7 +466,7 @@ Tags: #product #rules #limits #defaults
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
   DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
-  (B1 to B11), 117 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 39 learning
+  (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
   points with 3 items each, every item with a hint and an explanation; 24 list `facts` and the
   fact-check stage has not been run. Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
