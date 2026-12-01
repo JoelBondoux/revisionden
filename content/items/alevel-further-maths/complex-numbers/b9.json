@@ -90,6 +90,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:42Z",
           "notes": "model answered \"sqrt(2)e^(i pi/4)\"; expected \"sqrt(2)e^(i pi/4)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:05Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -185,6 +193,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:46Z",
           "notes": "model answered \"4e^(i pi)\"; expected \"4e^(i pi)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:09Z",
+          "notes": "unsupported_claim (hint): The hint makes factual claims about the modulus being a positive distance and about locating -4 on an Argand diagram and identifying its angle, but the only quoted sources are the definition/use of exponential form and the formulae list. No quoted source is provided to support these geometric claims.; unsupported_claim (explanation): The explanation states that -4 is on the negative real axis, 4 from the origin, so r = 4 and θ = π. These are factual mathematical claims, but the quoted sources given only mention the definition and exponential form; they do not provide support for the Argand-diagram interpretation or the specific argument choice.; confidence medium"
         }
       ]
     }
@@ -280,6 +296,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:48Z",
           "notes": "model answered \"2i\"; expected \"2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:13Z",
+          "notes": "unsupported_claim (hint): The hint uses the identity e^(iθ) = cos θ + i sin θ. This is a factual mathematical claim, but the cited sources as quoted only say \"Know and use the definition\" and \"Exponential Form:\"; they do not quote the identity itself, so this claim is not backed up by the provided source text.; unsupported_claim (explanation): The explanation states e^(iπ/2) = cos(π/2) + i sin(π/2). This relies on Euler's formula, but the quoted official sources provided here do not include that formula explicitly, so this factual claim is unsupported by the quoted sources.; unsupported_claim (explanation): The explanation states cos(π/2) = 0 and sin(π/2) = 1 (via \"0 + i\"). These factual values are not supported by the quoted official sources supplied for this item."
         }
       ]
     }
@@ -576,6 +600,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:50Z",
           "notes": "model answered \"3*sqrt(3) - 3i\"; expected \"3sqrt(3) - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:17Z",
+          "notes": "unsupported_claim (hint): The hint states Euler's formula e^(iθ) = cos θ + i sin θ and the identities cos(-θ) = cos θ and sin(-θ) = -sin θ. The cited sources only mention complex numbers exponential form/definition in general and do not explicitly quote these identities, so these are unsupported factual claims under the stated review rules.; unsupported_claim (explanation): The explanation uses Euler's formula to rewrite 6e^(-iπ/6) as 6(cos(-π/6) + i sin(-π/6)). This factual step is not explicitly backed by the quoted source text provided here, so it is unsupported under the stated rules.; unsupported_claim (explanation): The explanation uses the exact trigonometric values cos(-π/6)=√3/2 and sin(-π/6)=-1/2. These factual claims are not supported by the quoted official sources supplied.; confidence medium"
         }
       ]
     }
@@ -671,6 +703,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:53Z",
           "notes": "model answered \"6e^(i 3pi/4)\"; expected \"6e^(3i pi/4)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:18Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -766,6 +806,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:55Z",
           "notes": "model answered \"2e^(i pi/2)\"; expected \"2e^(i pi/2)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:19Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -861,6 +909,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:57Z",
           "notes": "model answered \"8e^(i pi/2)\"; expected \"8e^(i pi/2)\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:20Z",
+          "notes": "no problems found; confidence medium"
         }
       ]
     }

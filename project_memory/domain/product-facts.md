@@ -522,8 +522,10 @@ Tags: #product #rules #limits #defaults
   check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
   individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
   exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
-  was recomputed. Adversarial review is on record for 64 items (45 pass) and is to be run again
-  on the 68 that changed. Fact check not run.
+  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and

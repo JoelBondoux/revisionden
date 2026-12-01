@@ -184,12 +184,28 @@ of 215 citations exact, 0 near matches.
   keyed answer was recomputed independently, and the eight that are numeric or worked maths are
   engine-checked; the model was wrong, or in one case (B10-0004) typed `2e^(i -pi/2)`, which
   reads as i minus π/2. None was re-run to get a pass.
-- Adversarial review: on record for 64 items (45 pass, 19 fail); **not on record for 68**. The 65
-  converted items and three items whose hints were reworded (B2-0013, B2-0015, B11-0009) changed
-  after their review, so those records were removed rather than left standing on old text. The
-  review is to be run again on all 68 once the reviewer change (a missing quote alone no longer
-  fails an item) is on `dev`. The 19 failures on record all ask for a quoted source for a standard
-  method fact or for a fuller DfE quote, or are an unsure reviewer; none reports a wrong answer.
+- Adversarial review: on record for all 132 items: 81 pass, 51 fail. The first run covered 64
+  items (45 pass, 19 fail). The 65 converted items and three items whose hints were reworded
+  (B2-0013, B2-0015, B11-0009) changed after that run, so their records were removed rather than
+  left standing on old text; those 68 were reviewed once more, on 2026-12-01, with the reviewer as
+  it is on `dev` after #507: 36 pass, 32 fail. None was run again after that.
+  - The 32: B1-0003, B1-0005, B1-0007, B2-0004, B2-0007, B3-0001, B4-0003, B4-0008, B4-0010,
+    B5-0005, B5-0006, B5-0007, B5-0008, B5-0013, B6-0003, B8-0004, B9-0002, B9-0003, B9-0006,
+    B9-0009, B10-0001, B10-0002, B10-0003, B10-0004, B11-0004, B11-0005, B11-0006, B11-0007,
+    B11-0008, B11-0009, B11-0010, B11-0011.
+  - 31 of them are `unsupported_claim`: the hint or explanation uses a standard fact (how to
+    multiply in the form a + bi, moduli multiply and arguments add, roots are spaced 2π/n apart)
+    that the short DfE quote names but does not state. One (B9-0009) found no problem but with
+    medium confidence, which counts as a fail. None reports a wrong answer, a second right
+    answer or a factual error, and every one of the 32 has an engine-checked answer or is in the
+    list of 32 multiple-choice items above.
+  - The 19 failures from the first run are the same kind (a quoted source wanted for a standard
+    method fact, or a fuller DfE quote, or an unsure reviewer).
+  - What would clear them: the reviewer accepts a claim that matches a fact the item declares in
+    `facts`. The complex kinds can now prove such facts (`complex_expression` for i² = -1 and
+    for a product of moduli), so declaring engine-proved facts on these items is the follow-up,
+    by the lead's rule that facts are listed only where the engine can prove them. Items with
+    `facts` need individual approval.
 - Earlier fixes from the first review pass stand: the "write in modulus-argument form" and
   exponential-form items state the range -π < θ ≤ π.
 - Five hints (B2-0004, B2-0006, B2-0013, B2-0015, B11-0009) were reworded so that no power appears
@@ -218,4 +234,5 @@ five geometric items (learning point `geometric-problems`); the ruling asks for 
 - Optional papers: waiting for the owner's topic numbers and approved titles, paper by paper.
 - Live marking of complex and matrix answers in the app (marking lane); matrices items wait on it.
 - Complex numbers: 12 blind-answer disagreements and 32 items the engine cannot check, for
-  individual review; adversarial review to run again on 68 changed items; fact check not run.
+  individual review; 51 adversarial-review failures (a quoted source wanted for standard
+  facts, none a wrong answer), to be cleared by declaring engine-proved facts; fact check not run.

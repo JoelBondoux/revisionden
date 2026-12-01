@@ -264,6 +264,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:36Z",
           "notes": "model answered \"1/2 + (sqrt(3)/2)i\"; expected \"1/2 + (sqrt(3)/2)i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:00Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -352,6 +360,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:48:40Z",
           "notes": "model answered \"-8i\"; expected \"8i\"; maths engine (complex): not the same answer, or not in the asked form"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:04Z",
+          "notes": "unsupported_claim (mark_scheme): The mark scheme specifies the modulus as √2 and the argument as -π/4, but the only quoted source supports use of de Moivre’s theorem in general and does not explicitly support these specific factual claims for 1 - i without further source evidence.; unsupported_claim (hint): The hint states that the argument of 1 - i is negative. This is a factual claim about this specific complex number, but the quoted source only supports de Moivre’s theorem generally and does not back this specific claim.; unsupported_claim (explanation): The explanation states 1 - i = √2(cos(-π/4) + i sin(-π/4)). This specific modulus-argument form is mathematically correct, but it is a factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states that multiplying the argument gives -3π/2 and evaluates cos(-3π/2)=0 and sin(-3π/2)=1, leading to 8i. These are specific factual claims not supported by the quoted source, which only generally names de Moivre’s theorem."
         }
       ]
     }
