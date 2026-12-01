@@ -84,3 +84,44 @@ def test_a_numeric_item_can_use_a_modulus_in_its_check():
 def test_expressions_without_a_modulus_are_read_as_before():
     assert are_equivalent("2*(x + 3)", "2x + 6")
     assert parse("2x") == parse("2*x")
+
+
+# ---- model-solution working with a modulus (Codex review on #490) -----------------------------
+
+from app.working import check_working  # noqa: E402
+
+
+def test_working_that_solves_a_modulus_equation_is_followed_line_by_line():
+    result = check_working(["|2x - 1| = 5", "2x - 1 = 5 or 2x - 1 = -5", "x = 3 or x = -2"],
+                           {"solutions": ["3", "-2"]})
+    assert result.first_wrong_line is None
+    assert result.final_answer_correct
+
+
+def test_working_that_loses_a_modulus_solution_is_caught_at_that_line():
+    result = check_working(["|2x - 1| = 5", "2x - 1 = 5", "x = 3"], {"solutions": ["3", "-2"]})
+    assert result.first_wrong_line == 1
+    assert not result.final_answer_correct
+
+
+def test_a_step_with_a_modulus_on_either_side_is_compared_over_the_real_numbers():
+    assert check_working(["|x| = 2", "x^2 = 4", "x = 2 or x = -2"], {"solutions": ["2", "-2"]}).first_wrong_line is None
+    # |x| = 2 to x^4 = 16 follows over the reals. The next step has no modulus, so it is compared
+    # over the complex numbers as before, where x^4 = 16 has 2i and -2i as well.
+    assert check_working(["|x| = 2", "x^4 = 16", "x = 2 or x = -2"], {"solutions": ["2", "-2"]}).first_wrong_line == 2
+    assert check_working(["|x| = 2", "x = 2"], {"solutions": ["2", "-2"]}).first_wrong_line == 1
+
+
+def test_a_modulus_equation_with_no_real_solution_does_not_follow_to_a_value():
+    assert check_working(["|x| = -3", "x = 3"], {"solutions": ["3"]}).first_wrong_line == 1
+
+
+def test_working_without_a_modulus_is_still_compared_over_the_complex_numbers():
+    assert check_working(["x^4 = 16", "x^2 = 4", "x = 2 or x = -2"], {"solutions": ["2", "-2"]}).first_wrong_line == 1
+
+
+def test_the_content_checker_validates_a_modulus_model_solution():
+    result = run_check({"id": "w1", "kind": "working", "lines": ["|x + 3| = 7", "x + 3 = 7 or x + 3 = -7",
+                                                                 "x = 4 or x = -10"],
+                        "expected": {"solutions": ["4", "-10"]}})
+    assert result == {"id": "w1", "ok": True}
