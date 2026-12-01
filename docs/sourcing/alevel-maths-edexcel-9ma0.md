@@ -146,14 +146,14 @@ has a hint and an explanation.
 
 ### Checks run (2026-12-01)
 
-| Step                 | Result                                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| 2 Quote check        | 120 pass, all exact                                                                                                        |
-| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 95 pass, 25 fail (18 model slips, 7 format mismatches; none is an error in the item)          |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 91 pass, 29 fail (27 "unsupported claim" only; 2 where the reviewer's own reasoning is wrong) |
-| 4b Fact check        | **Not run** (capped): 24 items list `facts`                                                                                |
-| 5 Maths engine       | 87 of 87 numeric and worked items pass                                                                                     |
-| 6 Schema and links   | Pass                                                                                                                       |
+| Step                 | Result                                                                                                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 120 pass, all exact                                                                                                                                                     |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 95 pass, 25 fail at first (18 model slips, 7 format mismatches; none is an error in the item); after the re-run 101 pass, 19 fail          |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 91 pass, 29 fail at first (27 "unsupported claim" only; 2 where the reviewer's own reasoning is wrong); after the re-run 110 pass, 10 fail |
+| 4b Fact check        | **Not run** (capped): 24 items list `facts`                                                                                                                             |
+| 5 Maths engine       | 87 of 87 numeric and worked items pass                                                                                                                                  |
+| 6 Schema and links   | Pass                                                                                                                                                                    |
 
 - **Blind answer failures.** Not re-run to get a pass (lead ruling for S5, 2026-11-27); they go to
   individual review. In each case the engine and S6's SymPy check agree with the item:
@@ -181,6 +181,15 @@ has a hint and an explanation.
   (`|2x - 1| = 5`), using the modulus support added to the engine by workstream S7. The questions
   and answers did not change, so their blind answer and review records stand.
 - **Engine limit still met:** products of two letters ("xh") are not read.
+- **Re-run on 2026-12-01** (once, after the reviewer change #507 and the blind LaTeX fix #510
+  reached dev).
+  - Adversarial review, the 29 failures run again: 19 now pass, 10 still fail. Now 110 pass, 10
+    fail. Still failing: B1 0101; B5 0112; B6 0101, 0114; B7 0102, 0103; B8 0111; B11 0102, 0103, 0104. Nine are "unsupported claim" (a method step, or the DfE line being too general for the
+    exact question). B11 0102 is a fair wording point (P is in thousands of pounds, so "18" could
+    be read as £18 or £18 000): to be reworded.
+  - Blind answer, the 7 format-only failures run again as an accuracy fix: 6 now pass. Now 101
+    pass, 19 fail: the 18 model slips (not re-run) and B10 0109, where the model wrote the whole
+    identity "fraction = partial fractions" rather than the partial fractions alone.
 
 ## Items, Pure: differentiation (G1 to G6)
 
