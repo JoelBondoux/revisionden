@@ -122,7 +122,11 @@ test('the review schema makes every problem say what backs the claim, or that no
 test('the reviewer is told an unsupported claim is one that nothing in the item backs', () => {
   const { system } = reviewPrompt(item);
   assert.match(system, /backed_by/);
-  assert.match(system, /unsupported_claim only when backed_by is "nothing"/);
+  // The reviewer lists every claim no quoted text states, with its backing, and the code decides:
+  // a reviewer that silently drops a claim it thinks is backed bypasses the pointer check (#532).
+  assert.match(system, /Report every claim that no quoted source states as unsupported_claim/);
+  assert.match(system, /the pipeline checks the backing/);
+  assert.doesNotMatch(system, /only when backed_by is "nothing"/);
 });
 
 test('the reviewer is told when order does not matter, and what that covers', () => {
@@ -282,7 +286,10 @@ test('the reviewer sees declared facts and is told they are checked at step 4b (
   assert.match(prompt, /Declared standard facts/);
   assert.match(prompt, /1\. Angles on a straight line add up to 180°\./);
   assert.match(prompt, /2\. Vertically opposite angles are equal\./);
-  assert.match(prompt, /not unsupported_claim/);
+  assert.match(
+    prompt,
+    /is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item/,
+  );
   assert.match(prompt, /false or misapplied/);
   assert.match(prompt, /neither cited nor declared/);
   assert.match(prompt, /facts_relied_on/);
@@ -449,7 +456,7 @@ test('a claim the engine checked is not unsupported, alongside declared facts', 
   const { prompt } = reviewPrompt(withBoth);
   assert.match(
     prompt,
-    /matches a declared fact or definition, or is what the engine established, is not unsupported_claim/,
+    /matches a declared fact or definition, or is what the engine established, is backed: if you list it, give that backing in backed_by and backed_ref/,
   );
   assert.match(prompt, /neither cited nor declared/);
   assert.match(prompt, /A citation by location only does not count as citing a claim\./);
@@ -532,4 +539,13 @@ test('any other problem fails even when it points at a real backing', async () =
   // A declared fact that is false or misapplied is a factual_error, not a reason to pass.
   const r = await verdict(withFacts, claim('declared_fact', 1, 'factual_error'));
   assert.equal(r.result, 'fail');
+});
+
+test('a claimed backing that does not resolve is recorded with the failing claim, for audit', async () => {
+  const r = await verdict(withFacts, claim('declared_fact', 3));
+  assert.equal(r.result, 'fail');
+  assert.match(
+    r.check.notes,
+    /^unsupported_claim \(explanation\): Fixture claim\. \(claimed backing declared_fact 3 does not resolve\)/,
+  );
 });

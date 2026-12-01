@@ -14,7 +14,7 @@ export const PROBLEM_KINDS = [
 ];
 
 // Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from these structured fields, not
-// the reviewer's free text. A claim the reviewer itself says is backed is not unsupported.
+// the reviewer's free text. A claim is backed only if its pointer resolves on the item.
 export const BACKING = ['nothing', 'declared_fact', 'definition', 'engine_record', 'quoted_source'];
 
 export const REVIEW_SCHEMA = {
@@ -70,7 +70,7 @@ const SYSTEM = [
   '- unsupported_claim: a claim that the quoted sources do not back up;',
   '- wording: unclear, misleading or unsuitable wording for the age group.',
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report unsupported_claim only when backed_by is "nothing". A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
 
@@ -203,7 +203,7 @@ export function reviewPrompt(item) {
                 `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
               ]
             : []),
-          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is not unsupported_claim. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
         ]
       : [];
   // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
@@ -303,8 +303,12 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.
   const result = problems.length === 0 ? 'pass' : 'fail';
+  const claimed = (p) =>
+    p.kind === 'unsupported_claim' && p.backed_by && p.backed_by !== 'nothing'
+      ? ` (claimed backing ${p.backed_by}${p.backed_ref ? ` ${p.backed_ref}` : ''} does not resolve)`
+      : '';
   const found = problems.length
-    ? problems.map((p) => `${p.kind} (${p.part}): ${p.description}`).join('; ')
+    ? problems.map((p) => `${p.kind} (${p.part}): ${p.description}${claimed(p)}`).join('; ')
     : 'no problems found';
   return {
     id: item.id,
