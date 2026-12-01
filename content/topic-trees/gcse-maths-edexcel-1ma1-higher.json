@@ -1259,8 +1259,7 @@
               "spec_ref": ["A14"],
               "learning_points": [
                 {
-                  "id": "gcse-maths-h-a14-lp-models",
-                  "tier": "higher"
+                  "id": "gcse-maths-h-a14-lp-models"
                 },
                 {
                   "id": "gcse-maths-h-a14-lp-kinematics"
@@ -2218,11 +2217,17 @@
               "title": "Comparing lengths, areas and volumes with ratio",
               "spec_ref": ["R12"],
               "learning_points": [
-                { "id": "gcse-maths-h-r12-lp-area-volume-sf", "tier": "higher" },
+                {
+                  "id": "gcse-maths-h-r12-lp-area-volume-sf",
+                  "tier": "higher"
+                },
                 {
                   "id": "gcse-maths-h-r12-lp-length-ratio"
                 },
-                { "id": "gcse-maths-h-r12-lp-sf-recall", "tier": "higher" }
+                {
+                  "id": "gcse-maths-h-r12-lp-sf-recall",
+                  "tier": "higher"
+                }
               ],
               "citations": [
                 {
@@ -2254,8 +2259,7 @@
               "spec_ref": ["R13"],
               "learning_points": [
                 {
-                  "id": "gcse-maths-h-r13-lp-direct-equation",
-                  "tier": "higher"
+                  "id": "gcse-maths-h-r13-lp-direct-equation"
                 },
                 {
                   "id": "gcse-maths-h-r13-lp-inverse-equation",
@@ -3427,8 +3431,7 @@
                   "id": "gcse-maths-h-g25-lp-arithmetic"
                 },
                 {
-                  "id": "gcse-maths-h-g25-lp-geometry",
-                  "tier": "higher"
+                  "id": "gcse-maths-h-g25-lp-geometry"
                 },
                 {
                   "id": "gcse-maths-h-g25-lp-vector-recall"
@@ -3999,7 +4002,10 @@
             {
               "id": "gcse-maths-h-s4-lp-grouped"
             },
-            { "id": "gcse-maths-h-s4-lp-spread", "tier": "higher" },
+            {
+              "id": "gcse-maths-h-s4-lp-spread",
+              "tier": "higher"
+            },
             {
               "id": "gcse-maths-h-s4-lp-choose"
             },
