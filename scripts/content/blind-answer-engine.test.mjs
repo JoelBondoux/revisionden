@@ -78,6 +78,14 @@ test('a complex answer written another way passes, and a different number fails'
   assert.equal((await run(cartesian, '3')).result, 'fail'); // never a partial number match
 });
 
+test('a complex answer written in LaTeX is read and compared by the real engine', async () => {
+  assert.equal((await run(cartesian, '\\(-1 + 2i\\)')).result, 'pass');
+  assert.equal((await run(cartesian, '$2i - 1$')).result, 'pass');
+  assert.equal((await run(cartesian, '\\(-1 - 2i\\)')).result, 'fail');
+  assert.equal((await run(exponential, '\\sqrt{2}e^{i\\pi/4}')).result, 'pass');
+  assert.equal((await run(roots, '-2 \\pm 3i')).result, 'fail'); // not readable: never a guess
+});
+
 test('a right value in the wrong form fails, as live marking would mark it', async () => {
   const r = await run(cartesian, '(-5 + 10i)/5');
   assert.equal(r.result, 'fail');
