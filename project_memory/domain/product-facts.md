@@ -238,6 +238,12 @@ Tags: #product #rules #limits #defaults
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
   as a square root and one `±` in an equation as two solutions.
+- Answer forms in typed working (F33, lead 2026-12-01), judged on the final line as written, the
+  same for live marking and content checks (`services/maths/app/working.py`): "factorised" means
+  factorised fully over the integers (a number times factors, each with no common factor and not
+  splitting further), so `3x(2x - 5)` is right and `x(6x - 15)` or `1*(6x^2 - 15x)` are not;
+  "expanded" means no bracketed sum is left multiplied, raised to a power or divided, so
+  `2(x - 1) + 1`, `-(x + 1) + 3` and `(x + 1)/2` are not expanded.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -859,9 +865,12 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
-- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
-  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
-  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
+- Workstreams page (G14, G14b): each workstream's row lives in `docs/workstreams/<ID>.md`
+  (`section:`, `order:`, the row); `docs/WORKSTREAMS.md` is generated from those files and
+  `docs/workstreams/_page.md` by `pnpm workstreams:build`, which the merge train runs. PRs edit only
+  their row file; the **Workstreams page** check fails a PR into `dev` that edits the generated page,
+  and fails a `train/...` PR whose page differs from the build. `pnpm workstreams:check` (CI) fails
+  on a duplicate id. The page is not union-merged.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
@@ -935,13 +944,12 @@ Tags: #product #rules #limits #defaults
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
   `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
-  Items name results in `relies_on`. A result counts as verified only with a passing check for its
-  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  Items name results in `relies_on`. A result counts as verified only with every check its route needs plus the owner's one-batch sign-off (`human-approval`) of the list in `docs/STANDARD_RESULTS_SIGNOFF.md`; a quote also needs a two-run `quote-states-result` pass (`pnpm content:results`), an engine proof replaces that; a verified item may only rely on verified results and stores each statement's SHA-256 in
   `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
   verified relied-on result after the item's own declared facts ("N. <statement> (standard result
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
-  two-run review pass (S5). No results file exists yet; they are added by strand.
+  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be

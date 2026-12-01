@@ -13,6 +13,11 @@ export async function replaceInFile(root, file, data) {
     const at = current.findIndex((e) => e.id === data.id);
     if (at < 0) throw new Error(`${data.id} is not in ${file}`);
     next = current.with(at, data);
+  } else if (Array.isArray(current.results)) {
+    // A standard results file (S4): replace the one result with this id.
+    const at = current.results.findIndex((e) => e.id === data.id);
+    if (at < 0) throw new Error(`${data.id} is not in ${file}`);
+    next = { ...current, results: current.results.with(at, data) };
   } else if (current.id === data.id) {
     next = data;
   } else {

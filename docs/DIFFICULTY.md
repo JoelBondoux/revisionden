@@ -47,6 +47,14 @@ would use.
 - Not a step on its own: adding the parts of a ratio, a one-digit total such as 7 + 2, copying a
   number from the question, squaring a one-digit number, or the square root of a square number
   below 100.
+- Times-table facts and recognised powers (lead ruling 2026-12-01): a times-table fact up to
+  10 × 10 or its division (4 × 5, 36 ÷ 9), or a power the DfE content expects pupils to recognise
+  ("recognise powers of 2, 3, 4, 5", N6) with a result up to 1000 (2⁵, 3⁴, 4³, 5³), adds no step
+  by itself when it is plain arithmetic. An operation on the problem (cancelling, doing the same
+  to both sides, finding one part, scaling a ratio, substituting) always counts as a step, even
+  when its arithmetic is a times-table fact: "solve 2x + 5 = 17" is two steps. Evaluating two or
+  more separate powers or table facts and then combining them counts as two steps
+  ("2⁵ + 3⁴" is a 2).
 - One step: finding a fraction of an amount ("2/5 of 600"), or converting one unit (cm to km).
 - Recalling a formula is not a step. Rearranging one makes the item a 3. "Rearranged" means using
   a formula with a different subject from the way it is stated: time or distance from
@@ -58,12 +66,31 @@ would use.
   sin θ = opposite ÷ hypotenuse), an angle with the cosine rule, anything with the sine rule, or
   the angle or radius of a sector or circle from its arc length or area, is a rearrangement.
 - Converting two units in one item (metres and seconds) makes it a 3.
+- Applying an index law is a step even when the arithmetic is a one-digit fact: multiplying or
+  dividing powers, a power of a power, a negative index (the reciprocal) or a fractional index (the
+  root, then the power). Rounding a number to an accuracy is a step (added by the Number re-pitch).
 - One step on its own is a 1; one step that needs a recalled formula (pressure = force ÷ area) or
   one unit conversion is a 2. Pure recall with no working is a 1.
 - Applying the same multiplier n times counts as at least two steps: forming the power, then
   multiplying ("2000 × 0.9 every year for 3 years" is 0.9³, then × 2000). A power on its own, with
   nothing to multiply ("(5/8)²"), is one step.
 - Where an item's tag follows this rule, it keeps it, even when another rater disagrees.
+
+### Named procedures: a closed list
+
+A named multi-stage procedure counts as two steps for each number it is applied to, so one
+application on its own is a 2; combining the results adds one step only when it is more than
+reading off (lead ruling 2026-12-01). Only these count:
+
+- prime factorisation (by repeated division or a factor tree);
+- the highest common factor or lowest common multiple, by listing or by factor trees;
+- long multiplication and long division (on an item that says "without a calculator" or that
+  must be worked by hand);
+- ordering numbers after converting them to one form (one application per list).
+
+"Prime factorise 360" is a 2; "the LCM of 18 and 30" by factor trees is two applications plus a
+combination, so a 3. Taking the higher or lower powers from factorisations already given is one
+step, not a named procedure.
 
 ### Recalled formulas: a closed list
 
