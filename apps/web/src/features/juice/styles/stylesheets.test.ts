@@ -207,10 +207,13 @@ describe('the focused answer', () => {
     );
   });
 
-  it.each(EFFECT_STYLE_IDS)('is never given an !important shadow by %s, except a marked answer', (id) => {
-    for (const [, selector, body] of read(`${id}.css`).matchAll(/([^{}]*)\{([^}]*)\}/g)) {
-      if (!selector!.includes('.answer-option') || selector!.includes('--right')) continue;
-      expect(body, selector!.trim()).not.toMatch(/box-shadow:[^;]*!important/);
-    }
-  });
+  it.each(EFFECT_STYLE_IDS)(
+    'is never given an !important shadow by %s, except a marked answer',
+    (id) => {
+      for (const [, selector, body] of read(`${id}.css`).matchAll(/([^{}]*)\{([^}]*)\}/g)) {
+        if (!selector!.includes('.answer-option') || selector!.includes('--right')) continue;
+        expect(body, selector!.trim()).not.toMatch(/box-shadow:[^;]*!important/);
+      }
+    },
+  );
 });
