@@ -154,13 +154,21 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "shifts", "masks",
+    # Lead ruling 2026-12-01: hexadecimal digit facts (the model check found them undeclared).
+    "denary-to-hexadecimal", "hexadecimal-to-binary", "binary-to-hexadecimal",
+    "hexadecimal-to-denary",
 }
+SOMETIMES = set()
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 def test_items_that_state_a_rule_list_it_as_a_fact_and_need_human_approval(template):
     item = make_item(template, 1, NOW)
     slug = template.id[len(template.topic) + 1:]
+    if slug in SOMETIMES:
+        if "facts" in item:
+            assert item["needs_human_approval"] is True
+        return
     if slug in RULE_TEMPLATES:
         assert item["facts"] and all(f["statement"] and f["ask"] for f in item["facts"])
         assert item["needs_human_approval"] is True
@@ -217,3 +225,54 @@ def test_denary_answers_are_marked_by_value_and_hex_in_its_usual_forms(template)
             assert {f"0x{hexa}", f"0{hexa}"} <= set(item["answer"]["accepted"]), item["id"]
         else:
             assert item["type"] == "short_answer", item["id"]
+
+
+# Lead ruling 2026-12-01: each hexadecimal digit fact an item relies on is declared, with a
+# cs_base engine proof that the engine itself passes.
+HEX_TEMPLATES = [t for t in TEMPLATES if "hexadecimal" in t.id]
+
+
+@pytest.mark.parametrize("template", HEX_TEMPLATES, ids=lambda t: t.id)
+def test_hexadecimal_facts_are_declared_with_an_engine_proof_that_passes(template):
+    from app import content_check
+    for item in generate(template, 7, NOW):
+        for fact in item["facts"]:
+            assert fact["engine"]["kind"] == "cs_base", fact
+            result = content_check.run_check(dict(fact["engine"], id="f"))
+            assert result["ok"], (item["id"], fact, result)
+
+
+def _hex_text(item):
+    return re.search(r"hexadecimal number ([0-9A-F]+)|binary number ([01]{8}) in hex|"
+                     r"denary number (\d+) in hex", item["prompt"])
+
+
+def test_hexadecimal_to_binary_declares_four_bits_and_every_digit_value():
+    template = next(t for t in HEX_TEMPLATES if t.id.endswith("hexadecimal-to-binary"))
+    for item in generate(template, 7, NOW):
+        statements = [f["statement"] for f in item["facts"]]
+        assert any("exactly 4 bits" in s for s in statements), item["id"]
+        text = re.search(r"hexadecimal number ([0-9A-F]{2})", item["prompt"]).group(1)
+        for digit in set(text):
+            assert any(s.startswith(f"The hexadecimal digit {digit} is ")
+                       and format(int(digit, 16), "04b") in s for s in statements), (item["id"], digit)
+
+
+@pytest.mark.parametrize("template", HEX_TEMPLATES, ids=lambda t: t.id)
+def test_every_letter_digit_used_is_declared(template):
+    for item in generate(template, 7, NOW):
+        statements = " ".join(f["statement"] for f in item["facts"])
+        answer = item["answer"].get("accepted", [None])[0] or ""
+        shown = re.findall(r"[0-9A-F]{2,3}\b", item["prompt"]) + [answer]
+        for digit in set("".join(shown)) & set("ABCDEF"):
+            assert f"hexadecimal digit {digit}" in statements, (item["id"], digit)
+
+
+@pytest.mark.parametrize("slug", ["denary-to-hexadecimal", "hexadecimal-to-denary"])
+def test_a_hint_that_names_a_to_f_declares_all_six_letter_values(slug):
+    template = next(t for t in HEX_TEMPLATES if t.id.endswith(slug))
+    for item in generate(template, 7, NOW):
+        assert "A to F" in item["hint"]
+        statements = " ".join(f["statement"] for f in item["facts"])
+        for digit, value in zip("ABCDEF", range(10, 16)):
+            assert f"hexadecimal digit {digit} stands for {value} in denary" in statements

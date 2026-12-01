@@ -35,6 +35,10 @@ def _short(prompt: str, accepted: list[str], hint: str, explanation: str) -> dic
             "explanation": explanation}
 
 
+def _facts(facts: list[dict]) -> dict:
+    return {"facts": [dict(f) for f in facts]} if facts else {}
+
+
 def _numeric(prompt: str, value: str, expression: str, hint: str, explanation: str) -> dict:
     """A denary answer, marked by value (1.1250 is 1.125). The maths engine re-evaluates
     ``expression`` (a place-value sum) and compares it with the answer: a third check."""
@@ -261,6 +265,48 @@ def _check_sub(p, item):
 
 # ---- 1.4.1 (e) and (f) hexadecimal ----
 
+# Decision 0009 and the lead's ruling (2026-12-01): the digit facts a hexadecimal item relies on
+# are declared, each with a cs_base engine proof (app/cs/facts.py), and wait for individual review.
+HEX_FOUR_BITS = {
+    "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+    "ask": "How many bits does one hexadecimal digit stand for?",
+    "engine": {"kind": "cs_base", "value": "F", "from_base": 16, "to_base": 2, "result": "1111"},
+}
+HEX_PLACES = {
+    "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal "
+                 "100 is 256 in denary.",
+    "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+    "engine": {"kind": "cs_base", "value": "100", "from_base": 16, "to_base": 10, "result": "256"},
+}
+
+
+def _digit_bits(digit: str) -> dict:
+    bits = format(int(digit, 16), "04b")
+    return {
+        "statement": f"The hexadecimal digit {digit} is {bits} in 4-bit binary.",
+        "ask": f"What is the hexadecimal digit {digit} in 4-bit binary?",
+        "engine": {"kind": "cs_base", "value": digit, "from_base": 16, "to_base": 2,
+                   "result": bits},
+    }
+
+
+def _letter_value(digit: str) -> dict:
+    value = str(int(digit, 16))
+    return {
+        "statement": f"The hexadecimal digit {digit} stands for {value} in denary.",
+        "ask": f"What does the hexadecimal digit {digit} stand for in denary?",
+        "engine": {"kind": "cs_base", "value": digit, "from_base": 16, "to_base": 10,
+                   "result": value},
+    }
+
+
+def _letters(text: str) -> list[dict]:
+    return [_letter_value(d) for d in sorted(set(text) & set("ABCDEF"))]
+
+
+# A hint that says "A to F are 10 to 15" relies on all six (model check, 2026-12-01).
+ALL_LETTERS = [_letter_value(d) for d in "ABCDEF"]
+
 def _write_den_hex(p):
     n = p["n"]
     text = bases.to_hex(n)
@@ -272,7 +318,7 @@ def _write_den_hex(p):
         f"Write the denary number {n} in hexadecimal.",
         _hex_forms(text),
         "Divide by 16 and keep the remainders; 10 to 15 are written A to F.",
-        f"{steps}. Reading the digits from the last division: {text}.")
+        f"{steps}. Reading the digits from the last division: {text}.") | _facts(ALL_LETTERS)
 
 
 def _check_den_hex(p, item):
@@ -289,7 +335,8 @@ def _write_hex_bin(p):
         f"Write the hexadecimal number {text} as an 8-bit binary number.",
         [bits, _nibbles(bits)],
         "Each hexadecimal digit is exactly 4 bits.",
-        f"{parts}. Together: {bits}.")
+        f"{parts}. Together: {bits}.") | _facts(
+            [HEX_FOUR_BITS] + [_digit_bits(d) for d in sorted(set(text))])
 
 
 _NIBBLE = {d: format(i, "04b") for i, d in enumerate(_HEX)}
@@ -313,7 +360,8 @@ def _write_bin_hex(p):
         f"Write the 8-bit binary number {bits} in hexadecimal.",
         _hex_forms(text),
         "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
-        f"{digit(bits[:4])} and {digit(bits[4:])}, so the answer is {text}.")
+        f"{digit(bits[:4])} and {digit(bits[4:])}, so the answer is {text}.") | _facts(
+            [HEX_FOUR_BITS] + _letters(text))
 
 
 def _check_bin_hex(p, item):
@@ -332,7 +380,8 @@ def _write_hex_den(p):
         str(n), " + ".join(terms).replace("×", "*").replace("A", "10").replace("B", "11")
         .replace("C", "12").replace("D", "13").replace("E", "14").replace("F", "15"),
         "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
-        f"{' + '.join(terms)} = {' + '.join(values)} = {n}.")
+        f"{' + '.join(terms)} = {' + '.join(values)} = {n}.") | _facts(
+            [HEX_PLACES] + ALL_LETTERS)  # the hint states the place values and A to F
 
 
 def _check_hex_den(p, item):

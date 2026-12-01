@@ -75,9 +75,19 @@ committed (public repository); the quote checker caches it outside the repo.
   The 3 blind failures are floating point items where the model's arithmetic was wrong. Review:
   2 "factual errors" are false (binary addition 01's carries are 01111000; subtraction 01's
   negation 00110110 is right); 4 floating point explanations state true intermediate values the
-  engine does not check (individual review). 1 real gap: hexadecimal to binary states "each
+  engine does not check (individual review). 1 real gap: hexadecimal to binary stated "each
   hexadecimal digit is exactly 4 bits" and the digit values, which no quote backs and no fact
-  declares (decision 0009); the hexadecimal templates should list them as facts (follow-up).
+  declared (decision 0009).
+- Hexadecimal facts (lead ruling 2026-12-01): the 4 hexadecimal templates (28 items) now declare
+  the digit facts they rely on, each with a `cs_base` engine proof that the engine passes: "each
+  hexadecimal digit stands for exactly 4 bits" (F is 1111), each digit's 4-bit pattern (hexadecimal
+  to binary), the letter values A to F (all six where the hint names them), and the place values
+  1, 16 and 256 (hexadecimal to denary). All 28 need individual approval. Quote check 28 of 28.
+  The 4 hexadecimal sample items were checked again: blind answer 4 of 4, review 3 of 4 (denary to
+  hexadecimal 01 is flagged for the hint's division method, which the recheck itself uses;
+  individual review). The first run of hexadecimal to denary 01 found the hint's "A to F are 10
+  to 15" undeclared, which led to declaring all six; it found digits 0 to 9 undeclared too, which
+  is left to individual review.
 - Floating point blind-answer failures (lead ruling 2026-11-27): the four sampled floating point
   items failed blind answer because the model's own arithmetic was wrong (it gave 9, then 4.5,
   for an item whose answer is 1.125). They go to individual review and are not re-run to get a

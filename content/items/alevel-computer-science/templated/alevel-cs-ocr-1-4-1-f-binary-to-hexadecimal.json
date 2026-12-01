@@ -11,6 +11,31 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "1101 = 13 = D and 0100 = 4, so the answer is D4.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -39,14 +64,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -54,23 +79,15 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:13Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:13Z",
+          "at": "2026-12-01T06:10:35Z",
           "notes": "model answered \"D4\"; expected \"D4 | 0D4 | 0xD4\""
         },
         {
@@ -78,8 +95,16 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:49:14Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T06:10:36Z",
+          "notes": "no problems found; relied on declared fact 1 (Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.); relied on declared fact 2 (The hexadecimal digit D stands for 13 in denary.)"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:11:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -96,6 +121,31 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "0100 = 4 and 1110 = 14 = E, so the answer is 4E.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -124,14 +174,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -139,7 +189,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -147,7 +197,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:13Z",
+          "at": "2026-12-01T06:11:37Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -165,6 +215,20 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "0010 = 2 and 0010 = 2, so the answer is 22.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -193,14 +257,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -208,7 +272,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -216,7 +280,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:13Z",
+          "at": "2026-12-01T06:11:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -234,6 +298,20 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "0111 = 7 and 0011 = 3, so the answer is 73.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -262,14 +340,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -277,7 +355,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -285,7 +363,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:14Z",
+          "at": "2026-12-01T06:11:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -303,6 +381,31 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "1100 = 12 = C and 0010 = 2, so the answer is C2.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -331,14 +434,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -346,7 +449,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -354,7 +457,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:14Z",
+          "at": "2026-12-01T06:11:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -372,6 +475,20 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "0011 = 3 and 0000 = 0, so the answer is 30.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -400,14 +517,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -415,7 +532,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -423,7 +540,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:15Z",
+          "at": "2026-12-01T06:11:39Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -441,6 +558,20 @@
     "marks": 1,
     "hint": "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
     "explanation": "1000 = 8 and 0011 = 3, so the answer is 83.",
+    "facts": [
+      {
+        "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+        "ask": "How many bits does one hexadecimal digit stand for?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 2,
+          "result": "1111"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -469,14 +600,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-binary-to-hexadecimal (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -484,7 +615,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:09:39Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -492,7 +623,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:15Z",
+          "at": "2026-12-01T06:11:40Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
