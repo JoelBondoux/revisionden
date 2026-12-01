@@ -1,0 +1,758 @@
+[
+  {
+    "id": "alevel-maths-b10-0101",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 150,
+    "prompt": "Express (5x + 1)/((x - 1)(x + 2)) in partial fractions.",
+    "answer": { "expression": "2/(x - 1) + 3/(x + 2)" },
+    "verify": { "method": "partial_fractions", "expression": "(5x + 1)/((x - 1)(x + 2))" },
+    "marks": 3,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/(x - 1) + B/(x + 2). Multiplying through gives 5x + 1 = A(x + 2) + B(x - 1). Putting x = 1 gives 6 = 3A, so A = 2. Putting x = -2 gives -9 = -3B, so B = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:31Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:26Z",
+          "notes": "model answered \"2/(x-1)+3/(x+2)\"; expected \"2/(x - 1) + 3/(x + 2)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0102",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 150,
+    "prompt": "Express (7x - 1)/((x + 1)(x - 3)) in partial fractions.",
+    "answer": { "expression": "2/(x + 1) + 5/(x - 3)" },
+    "verify": { "method": "partial_fractions", "expression": "(7x - 1)/((x + 1)(x - 3))" },
+    "marks": 3,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/(x + 1) + B/(x - 3). Multiplying through gives 7x - 1 = A(x - 3) + B(x + 1). Putting x = -1 gives -8 = -4A, so A = 2. Putting x = 3 gives 20 = 4B, so B = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:32Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:45Z",
+          "notes": "model answered \"\\frac{5}{2(x+1)}+\\frac{9}{2(x-3)}\"; expected \"2/(x + 1) + 5/(x - 3)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:46Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0103",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 150,
+    "prompt": "Express (x + 7)/((x - 2)(x + 1)) in partial fractions.",
+    "answer": { "expression": "3/(x - 2) - 2/(x + 1)" },
+    "verify": { "method": "partial_fractions", "expression": "(x + 7)/((x - 2)(x + 1))" },
+    "marks": 3,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/(x - 2) + B/(x + 1). Multiplying through gives x + 7 = A(x + 1) + B(x - 2). Putting x = 2 gives 9 = 3A, so A = 3. Putting x = -1 gives 6 = -3B, so B = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:33Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:29Z",
+          "notes": "model answered \"3/(x-2) - 2/(x+1)\"; expected \"3/(x - 2) - 2/(x + 1)\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0104",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 200,
+    "prompt": "Express (6x + 4)/(x(x + 1)(x + 2)) in partial fractions.",
+    "answer": { "expression": "2/x + 2/(x + 1) - 4/(x + 2)" },
+    "verify": { "method": "partial_fractions", "expression": "(6x + 4)/(x(x + 1)(x + 2))" },
+    "marks": 4,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/x + B/(x + 1) + C/(x + 2). Multiplying through gives 6x + 4 = A(x + 1)(x + 2) + Bx(x + 2) + Cx(x + 1). Putting x = 0 gives 4 = 2A, so A = 2. Putting x = -1 gives -2 = -B, so B = 2. Putting x = -2 gives -8 = 2C, so C = -4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:34Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:52Z",
+          "notes": "model answered \"\\frac{2}{x}-\\frac{1}{x+1}-\\frac{1}{x+2}\"; expected \"2/x + 2/(x + 1) - 4/(x + 2)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0105",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 200,
+    "prompt": "Express (x + 5)/((x - 1)(x + 1)(x + 2)) in partial fractions.",
+    "answer": { "expression": "1/(x - 1) - 2/(x + 1) + 1/(x + 2)" },
+    "verify": { "method": "partial_fractions", "expression": "(x + 5)/((x - 1)(x + 1)(x + 2))" },
+    "marks": 4,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/(x - 1) + B/(x + 1) + C/(x + 2). Multiplying through gives x + 5 = A(x + 1)(x + 2) + B(x - 1)(x + 2) + C(x - 1)(x + 1). Putting x = 1 gives 6 = 6A, so A = 1. Putting x = -1 gives 4 = -2B, so B = -2. Putting x = -2 gives 3 = 3C, so C = 1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:35Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:55Z",
+          "notes": "model answered \"\\frac{1}{2(x-1)}+\\frac{2}{3(x+1)}-\\frac{7}{6(x+2)}\"; expected \"1/(x - 1) - 2/(x + 1) + 1/(x + 2)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:44:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0106",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 200,
+    "prompt": "Express 12/((x - 1)(x + 1)(x - 2)) in partial fractions.",
+    "answer": { "expression": "-6/(x - 1) + 2/(x + 1) + 4/(x - 2)" },
+    "verify": { "method": "partial_fractions", "expression": "12/((x - 1)(x + 1)(x - 2))" },
+    "marks": 4,
+    "hint": "Write the fraction as a sum with one unknown constant over each factor. Multiply through by the whole denominator, then choose values of x that make all but one bracket zero.",
+    "explanation": "Let the fraction be A/(x - 1) + B/(x + 1) + C/(x - 2). Multiplying through gives 12 = A(x + 1)(x - 2) + B(x - 1)(x - 2) + C(x - 1)(x + 1). Putting x = 1 gives 12 = -2A, so A = -6. Putting x = -1 gives 12 = 6B, so B = 2. Putting x = 2 gives 12 = 3C, so C = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:35Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:01Z",
+          "notes": "model answered \"\\frac{2}{x-2}-\\frac{3}{x-1}+\\frac{1}{x+1}\"; expected \"-6/(x - 1) + 2/(x + 1) + 4/(x - 2)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0107",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 220,
+    "prompt": "Express (3x + 5)/((x - 1)(x + 1)^2) in partial fractions.",
+    "answer": { "expression": "2/(x - 1) - 2/(x + 1) - 1/(x + 1)^2" },
+    "verify": { "method": "partial_fractions", "expression": "(3x + 5)/((x - 1)(x + 1)^2)" },
+    "marks": 4,
+    "hint": "A squared factor needs two terms: one over the factor and one over its square. Multiply through by the whole denominator, choose values of x that make brackets zero, then compare the x^2 terms for the last constant.",
+    "explanation": "Let the fraction be A/(x - 1) + B/(x + 1) + C/(x + 1)^2. Multiplying through gives 3x + 5 = A(x + 1)^2 + B(x - 1)(x + 1) + C(x - 1). Putting x = 1 gives 8 = 4A, so A = 2. Putting x = -1 gives 2 = -2C, so C = -1. There is no x^2 term on the left, so A + B = 0 and B = -2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:36Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:04Z",
+          "notes": "model answered \"\\frac{1}{x-1}-\\frac{1}{x+1}-\\frac{1}{(x+1)^2}\"; expected \"2/(x - 1) - 2/(x + 1) - 1/(x + 1)^2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:05Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0108",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 220,
+    "prompt": "Express (2x + 13)/((x + 2)(x - 1)^2) in partial fractions.",
+    "answer": { "expression": "1/(x + 2) - 1/(x - 1) + 5/(x - 1)^2" },
+    "verify": { "method": "partial_fractions", "expression": "(2x + 13)/((x + 2)(x - 1)^2)" },
+    "marks": 4,
+    "hint": "A squared factor needs two terms: one over the factor and one over its square. Multiply through by the whole denominator, choose values of x that make brackets zero, then compare the x^2 terms for the last constant.",
+    "explanation": "Let the fraction be A/(x + 2) + B/(x - 1) + C/(x - 1)^2. Multiplying through gives 2x + 13 = A(x - 1)^2 + B(x + 2)(x - 1) + C(x + 2). Putting x = -2 gives 9 = 9A, so A = 1. Putting x = 1 gives 15 = 3C, so C = 5. There is no x^2 term on the left, so A + B = 0 and B = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:37Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:08Z",
+          "notes": "model answered \"\\frac{4}{9(x+2)}-\\frac{4}{9(x-1)}+\\frac{5}{3(x-1)^2}\"; expected \"1/(x + 2) - 1/(x - 1) + 5/(x - 1)^2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:09Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0109",
+    "topic": "alevel-maths-b10",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 220,
+    "prompt": "Express 9/((x - 2)(x + 1)^2) in partial fractions.",
+    "answer": { "expression": "1/(x - 2) - 1/(x + 1) - 3/(x + 1)^2" },
+    "verify": { "method": "partial_fractions", "expression": "9/((x - 2)(x + 1)^2)" },
+    "marks": 4,
+    "hint": "A squared factor needs two terms: one over the factor and one over its square. Multiply through by the whole denominator, choose values of x that make brackets zero, then compare the x^2 terms for the last constant.",
+    "explanation": "Let the fraction be A/(x - 2) + B/(x + 1) + C/(x + 1)^2. Multiplying through gives 9 = A(x + 1)^2 + B(x - 2)(x + 1) + C(x - 2). Putting x = 2 gives 9 = 9A, so A = 1. Putting x = -1 gives 9 = -3C, so C = -3. There is no x^2 term on the left, so A + B = 0 and B = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method partial_fractions); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:44:38Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T04:45:13Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method partial_fractions)",
+          "at": "2026-12-01T04:45:41Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:32Z",
+          "notes": "model answered \"9/((x - 2)(x + 1)^2) = 1/(x - 2) - 1/(x + 1) - 3/(x + 1)^2\"; expected \"1/(x - 2) - 1/(x + 1) - 3/(x + 1)^2\"; maths engine: not the same expression"
+        }
+      ]
+    }
+  }
+]
