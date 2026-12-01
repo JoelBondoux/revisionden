@@ -876,49 +876,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** C ∧ (A ∨ B) | C ∨ B | **(B ∧ A) ∨ C** | C ∨ A
 - **Explanation:** (B ∧ A) ∨ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 2. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C and B are both 1. Which expression defines Q?
 
 - **Answer:** ¬B ∧ C | B ∧ ¬C | **C ∧ B** | B ∨ C
 - **Explanation:** C ∧ B is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 3. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 when exactly one of B and A is 1. Which expression defines Q?
 
 - **Answer:** (A ∧ ¬B) ∨ (A ∧ B) | **B ⊕ A** | (A ∧ ¬B) ∨ (¬A ∧ ¬B) | ¬A ∧ B
 - **Explanation:** B ⊕ A is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 4. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C is 0 and exactly one of B and A is 1. Which expression defines Q?
 
 - **Answer:** (¬B ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) | (A ∧ ¬C) ∨ (¬A ∧ B ∧ ¬C) | (A ∧ ¬B) ∨ (¬A ∧ B ∧ ¬C) | **(B ⊕ A) ∧ ¬C**
 - **Explanation:** (B ⊕ A) ∧ ¬C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 5. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when A and C are both 1. Which expression defines Q?
 
 - **Answer:** **A ∧ C** | ¬A ∧ C | A ∧ ¬C | A ∨ C
 - **Explanation:** A ∧ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 6. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when B is 0 and C is 1. Which expression defines Q?
 
 - **Answer:** C | **¬B ∧ C** | ¬B | ¬(B ∨ C)
 - **Explanation:** ¬B ∧ C is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. The inputs A, B and C are each 1 (true) or 0 (false). Q is 1 only when C and A are both 0. Which expression defines Q?
 
 - **Answer:** ¬A | (C ∧ A) ∨ B | **¬(C ∨ A)** | (C ∨ A) ∧ B
 - **Explanation:** ¬(C ∨ A) is 1 for exactly the inputs the sentence describes; each other option is 1 for a different set of inputs.
 - **Hint:** Turn each part of the sentence into symbols: which letters must be 1, which must be 0, and are the parts joined by AND or by OR?
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-a-t-define-a-problem-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-1-4-3-b-simplify-expression (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -927,49 +927,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** **¬B ∨ (¬A ∧ ¬C)** | ¬B ∨ (A ∧ ¬C) | ¬B ∨ (¬A ∧ C) | ¬A ∧ ¬C
 - **Explanation:** ¬B ∨ (¬A ∧ ¬C) has the same truth table as (A ∧ ¬B) ∨ (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Which of these is equivalent to (¬A ∧ C) ∨ (¬A ∧ ¬C) ∨ (¬B ∧ C)?
 
 - **Answer:** ¬A ∨ C | ¬A ∨ ¬B | ¬A ∧ C | **¬A ∨ (¬B ∧ C)**
 - **Explanation:** ¬A ∨ (¬B ∧ C) has the same truth table as (¬A ∧ C) ∨ (¬A ∧ ¬C) ∨ (¬B ∧ C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 3. Which of these is equivalent to (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) ∨ (B ∧ C)?
 
 - **Answer:** B ∧ C | **¬A ∨ (B ∧ C)** | ¬A | ¬A ∧ (B ∨ C)
 - **Explanation:** ¬A ∨ (B ∧ C) has the same truth table as (¬A ∧ ¬B) ∨ (¬A ∧ ¬C) ∨ (B ∧ C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 4. Which of these is equivalent to (¬A ∧ B) ∨ (¬A ∧ ¬B) ∨ (B ∧ C)?
 
 - **Answer:** ¬A ∨ (B ∧ ¬C) | B ∧ C | **¬A ∨ (B ∧ C)** | ¬A
 - **Explanation:** ¬A ∨ (B ∧ C) has the same truth table as (¬A ∧ B) ∨ (¬A ∧ ¬B) ∨ (B ∧ C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 5. Which of these is equivalent to (A ∧ B) ∨ (¬A ∧ B) ∨ (A ∧ ¬C)?
 
 - **Answer:** **B ∨ (A ∧ ¬C)** | ¬B ∨ (A ∧ ¬C) | B ∨ (¬A ∧ ¬C) | B ∨ (A ∧ C)
 - **Explanation:** B ∨ (A ∧ ¬C) has the same truth table as (A ∧ B) ∨ (¬A ∧ B) ∨ (A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 6. Which of these is equivalent to (A ∧ B) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C)?
 
 - **Answer:** ¬B ∨ (¬A ∧ ¬C) | B ∨ (A ∧ ¬C) | B ∨ (¬A ∧ C) | **B ∨ (¬A ∧ ¬C)**
 - **Explanation:** B ∨ (¬A ∧ ¬C) has the same truth table as (A ∧ B) ∨ (¬A ∧ B) ∨ (¬A ∧ ¬C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. Which of these is equivalent to (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬B ∧ ¬C)?
 
 - **Answer:** ¬A ∨ (¬B ∧ ¬C) | A ∨ (B ∧ ¬C) | A ∨ (¬B ∧ C) | **A ∨ (¬B ∧ ¬C)**
 - **Explanation:** A ∨ (¬B ∧ ¬C) has the same truth table as (A ∧ B) ∨ (A ∧ ¬B) ∨ (¬B ∧ ¬C) on all 8 rows; each other option differs on at least one row.
 - **Hint:** Compare truth tables, or look for terms that share letters and simplify them together.
-- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-4-3-b-t-simplify-expression-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ## alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters (alevel-cs-ocr-1-4-3-b, 7 questions)
 
@@ -1085,7 +1085,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 ### 2. Using De Morgan's laws, which of these is equivalent to ¬(B ∨ C)?
 
 - **Answer:** B ∨ C | ¬B ∧ C | **¬B ∧ ¬C** | B ∧ ¬C
-- **Explanation:** ¬(B ∨ C) becomes ¬B ∧ ¬C: each part inside the bracket is negated (two NOTs cancel) and the operation between them changes.
+- **Explanation:** ¬(B ∨ C) becomes ¬B ∧ ¬C: each part inside the bracket is negated and the operation between them changes.
 - **Hint:** Move the NOT inside the bracket: what happens to each letter, and to the operation between them?
 - Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-de-morgan-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
@@ -1131,49 +1131,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** Commutation | Double negation | **Association** | Distribution
 - **Explanation:** (C ∨ A) ∨ B and C ∨ (A ∨ B) have the same truth table, and the step from one to the other is association.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Which rule of Boolean algebra turns ¬(A ∧ B) into ¬A ∨ ¬B?
 
 - **Answer:** Distribution | Association | Commutation | **De Morgan's laws**
 - **Explanation:** ¬(A ∧ B) and ¬A ∨ ¬B have the same truth table, and the step from one to the other is one of De Morgan's laws.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 3. Which rule of Boolean algebra turns (A ∧ B) ∧ C into A ∧ (B ∧ C)?
 
 - **Answer:** Commutation | Double negation | **Association** | Distribution
 - **Explanation:** (A ∧ B) ∧ C and A ∧ (B ∧ C) have the same truth table, and the step from one to the other is association.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 4. Which rule of Boolean algebra turns (B ∨ C) ∨ A into B ∨ (C ∨ A)?
 
 - **Answer:** Distribution | Commutation | Double negation | **Association**
 - **Explanation:** (B ∨ C) ∨ A and B ∨ (C ∨ A) have the same truth table, and the step from one to the other is association.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 5. Which rule of Boolean algebra turns ¬¬C ∨ A into C ∨ A?
 
 - **Answer:** De Morgan's laws | Distribution | Association | **Double negation**
 - **Explanation:** ¬¬C ∨ A and C ∨ A have the same truth table, and the step from one to the other is double negation.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 6. Which rule of Boolean algebra turns (B ∧ C) ∧ A into B ∧ (C ∧ A)?
 
 - **Answer:** Double negation | **Association** | Distribution | Commutation
 - **Explanation:** (B ∧ C) ∧ A and B ∧ (C ∧ A) have the same truth table, and the step from one to the other is association.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. Which rule of Boolean algebra turns ¬¬C ∧ B into C ∧ B?
 
 - **Answer:** **Double negation** | De Morgan's laws | Association | Commutation
 - **Explanation:** ¬¬C ∧ B and C ∧ B have the same truth table, and the step from one to the other is double negation.
 - **Hint:** Look at what changes: the order, the brackets, the NOTs, or the operations.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-c-t-name-the-rule-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ## alevel-cs-ocr-1-4-3-d-truth-table (alevel-cs-ocr-1-4-3-d, 7 questions)
 
@@ -1182,49 +1182,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00010100
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 00010100.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 2. Complete the truth table for Q = (A ∨ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 00010101
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 1. So the Q column is 00010101.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 3. Complete the truth table for Q = ¬A ∨ ¬B. Work row by row with AB = 00, 01, 10, 11 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 1110
 - **Explanation:** Row by row (AB): 00 gives 1; 01 gives 1; 10 gives 1; 11 gives 0. So the Q column is 1110.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 4. Complete the truth table for Q = (A ∧ ¬B) ∨ (¬B ∧ ¬C). Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 10001100
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 0; 010 gives 0; 011 gives 0; 100 gives 1; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 10001100.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
 
 ### 5. Complete the truth table for Q = (¬A ⊕ B) ∨ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 11010111
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 1; 111 gives 1. So the Q column is 11010111.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 6. Complete the truth table for Q = (¬A ⊕ B) ∨ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 11101011
 - **Explanation:** Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 1; 111 gives 1. So the Q column is 11101011.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 7. Complete the truth table for Q = (A ⊕ B) ∧ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.
 
 - **Answer:** 00101000
 - **Explanation:** Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.
 - **Hint:** Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-d-t-truth-table-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ## alevel-cs-ocr-1-4-3-e-full-adder (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -1233,49 +1233,49 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 0
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. A full adder has inputs A = 0, B = 1 and carry in 1. What is the value of the sum?
 
 - **Answer:** 0
 - **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 3. A full adder has inputs A = 1, B = 1 and carry in 0. What is the value of the sum?
 
 - **Answer:** 0
 - **Explanation:** 2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 4. A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the sum?
 
 - **Answer:** 1
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 5. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the sum?
 
 - **Answer:** 1
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 6. A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the carry out?
 
 - **Answer:** 0
 - **Explanation:** 1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. A full adder has inputs A = 0, B = 0 and carry in 0. What is the value of the sum?
 
 - **Answer:** 0
 - **Explanation:** 0 inputs are 1, so the three bits add up to 0, which is 00 in binary: carry out 0, sum 0. The sum is 0.
 - **Hint:** A full adder adds the three input bits together, as in a column of binary addition.
-- Seed 9, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-09`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 9, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-full-adder-09`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ## alevel-cs-ocr-1-4-3-e-d-type-flip-flop (alevel-cs-ocr-1-4-3-e, 7 questions)
 
@@ -1284,46 +1284,46 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 2
 - **Explanation:** Q goes 0, 1, 1, 1, 0: it changes 2 times.
 - **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 0, 1 and 0. How many times does Q change value over the four rising edges?
 
 - **Answer:** 3
 - **Explanation:** Q goes 1, 0, 0, 1, 0: it changes 3 times.
 - **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
-- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-02`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 3. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 0. How many times does Q change value over the four rising edges?
 
 - **Answer:** 3
 - **Explanation:** Q goes 1, 0, 1, 1, 0: it changes 3 times.
 - **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
-- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-03`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 4. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 0 and 0. What is Q just after the 4th rising edge?
 
 - **Answer:** 0
 - **Explanation:** At the 4th rising edge D is 0, so Q becomes 0 and holds it until the next rising edge.
 - **Hint:** At a rising edge, look only at D at that moment.
-- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-04`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 5. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 0, 0 and 1. How many times does Q change value over the four rising edges?
 
 - **Answer:** 2
 - **Explanation:** Q goes 1, 1, 0, 0, 1: it changes 2 times.
 - **Hint:** Write down Q after each rising edge, starting from its first value, and count the changes.
-- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-05`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 6. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 1 and 0. What is Q just after the 1st rising edge?
 
 - **Answer:** 1
 - **Explanation:** At the 1st rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.
 - **Hint:** At a rising edge, look only at D at that moment.
-- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-06`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 7. A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 1. What is Q just after the 2nd rising edge?
 
 - **Answer:** 1
 - **Explanation:** At the 2nd rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.
 - **Hint:** At a rising edge, look only at D at that moment.
-- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.

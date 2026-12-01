@@ -194,9 +194,11 @@ ESTABLISHED = {
     "simplify-expression": "the marked option, and no other option, has the same truth table as "
                            "the given expression.",
     "karnaugh-map-three-letters": "the marked option, and no other option, is 1 in exactly the "
-                                  "cells of the map that hold 1.",
+                                  "cells of the map that hold 1, and no sum of products for the "
+                                  "map has fewer letters.",
     "karnaugh-map-four-letters": "the marked option, and no other option, is 1 in exactly the "
-                                 "cells of the map that hold 1.",
+                                 "cells of the map that hold 1, and no sum of products for the "
+                                 "map has fewer letters.",
     "de-morgan": "the marked option, and no other option, has the same truth table as the given "
                  "expression.",
     "name-the-rule": "the two expressions have the same truth table, and the step from one to the "
@@ -276,3 +278,37 @@ def test_a_short_answer_is_backed_by_the_recheck(template):
         return item
     for seed in range(1, 8):
         assert _recheck(template, seed, wrong), seed
+
+
+# Lead, 2026-12-01: "simplest sum of products" is proved by an exhaustive search in the recheck.
+def test_the_fewest_letters_search_finds_the_known_minimum():
+    from app.templates.alevel_cs_boolean import _fewest_letters
+    # A ∨ (B ∧ C) over ABC: 3 letters; XOR needs 4; all-ones is 0.
+    assert _fewest_letters(_table("A ∨ (B ∧ C)", "ABC"), "ABC") == 3
+    assert _fewest_letters(_table("A ⊕ B", "AB"), "AB") == 4
+    assert _fewest_letters([1, 1, 1, 1], "AB") == 0
+    # The classic consensus case: (A ∧ B) ∨ (¬A ∧ C) needs 4 letters, not 6.
+    assert _fewest_letters(_table("(A ∧ B) ∨ (¬A ∧ C) ∨ (B ∧ C)", "ABC"), "ABC") == 4
+
+
+@pytest.mark.parametrize("template", [t for t in BOOLEAN if "karnaugh" in t.id],
+                         ids=lambda t: t.id)
+def test_a_longer_but_equivalent_marked_option_is_caught(template):
+    def longer(item):
+        item = dict(item)
+        right = item["options"][item["answer"]["option"]]
+        first = right.split(" ∨ ")[0].strip("()")
+        letter = "A" if "A" not in first else ("B" if "B" not in first else "C")
+        # absorption: right ∨ (first ∧ letter) is the same function with more letters
+        item["options"] = list(item["options"])
+        item["options"][item["answer"]["option"]] = f"{right} ∨ ({first} ∧ {letter})"
+        return item
+    for seed in range(1, 8):
+        assert _recheck(template, seed, longer), seed
+
+
+def test_a_de_morgan_explanation_mentions_cancelling_nots_only_when_there_are_some():
+    template = next(t for t in BOOLEAN if _slug(t) == "de-morgan")
+    for item in generate(template, 7, NOW):
+        inner = re.search(r"equivalent to ¬\((.+)\)\?", item["prompt"]).group(1)
+        assert ("two NOTs cancel" in item["explanation"]) == ("¬" in inner), item["id"]

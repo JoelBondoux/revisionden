@@ -64,6 +64,31 @@ def _match(pattern: str, prompt: str):
     return m
 
 
+def _fewest_letters(column: list[int], letters: str) -> int:
+    """The fewest letters any sum of products for ``column`` can have, by exhaustive search (not
+    app.cs.logic). A cheapest sum of products can always be built from prime implicants, so it
+    tries every set of primes that covers the 1s and keeps the smallest letter count."""
+    rows = list(product((0, 1), repeat=len(letters)))
+    ones = {i for i, v in enumerate(column) if v}
+    if len(ones) == len(rows):
+        return 0
+    # a product term: each letter is 1, 0 or absent (None)
+    terms = []
+    for spec in product((1, 0, None), repeat=len(letters)):
+        cells = {i for i, r in enumerate(rows) if all(s is None or r[k] == s
+                                                     for k, s in enumerate(spec))}
+        if cells <= ones and cells:
+            terms.append((frozenset(cells), sum(s is not None for s in spec)))
+    primes = [(c, n) for c, n in terms if not any(c < d for d, _ in terms)]
+    best = None
+    for size in range(1, len(primes) + 1):
+        for chosen in combinations(primes, size):
+            if set().union(*(c for c, _ in chosen)) == ones:
+                cost = sum(n for _, n in chosen)
+                best = cost if best is None else min(best, cost)
+    return best
+
+
 def _only_right_option(item: dict, wanted: list[int], letters: str) -> list[str]:
     same = [i for i, o in enumerate(item["options"]) if _column(o, letters) == wanted]
     if same != [item["answer"]["option"]]:
@@ -347,6 +372,9 @@ def _check_kmap(letters):
         if errors:  # the shortest-form check below only applies to the right option
             return errors
         right = item["options"][item["answer"]["option"]]
+        least = _fewest_letters(target, letters)
+        if sum(c.isalpha() for c in right) != least:
+            errors.append(f"{right} is not a simplest sum of products ({least} letters)")
         # simplest: no single literal can be dropped and still match the map
         for shorter in _mutations(right):
             if (sum(c.isalpha() for c in shorter) < sum(c.isalpha() for c in right)
@@ -388,7 +416,8 @@ def _write_de_morgan(p):
         "hint": "Move the NOT inside the bracket: what happens to each letter, and to the "
                 "operation between them?",
         "explanation": f"{original} becomes {right}: each part inside the bracket is negated "
-                       "(two NOTs cancel) and the operation between them changes.",
+                       + ("(two NOTs cancel) " if p["nots"] else "")
+                       + "and the operation between them changes.",
     }
 
 
@@ -705,9 +734,11 @@ ESTABLISHED = {
     "simplify-expression": "the marked option, and no other option, has the same truth table as "
                            "the given expression.",
     "karnaugh-map-three-letters": "the marked option, and no other option, is 1 in exactly the "
-                                  "cells of the map that hold 1.",
+                                  "cells of the map that hold 1, and no sum of products for the "
+                                  "map has fewer letters.",
     "karnaugh-map-four-letters": "the marked option, and no other option, is 1 in exactly the "
-                                 "cells of the map that hold 1.",
+                                 "cells of the map that hold 1, and no sum of products for the "
+                                 "map has fewer letters.",
     "de-morgan": "the marked option, and no other option, has the same truth table as the given "
                  "expression.",
     "name-the-rule": "the two expressions have the same truth table, and the step from one to the "
@@ -718,6 +749,8 @@ ESTABLISHED = {
     "d-type-flip-flop": "the answer follows from simulating Q at each rising edge.",
 }
 METHOD = {slug: _AST for slug in ESTABLISHED}
+# 3: exhaustive fewest-letters check (Karnaugh) and the De Morgan wording (lead, 2026-12-01)
+VERSION = {"karnaugh-map-three-letters": 3, "karnaugh-map-four-letters": 3, "de-morgan": 3}
 METHOD["name-the-rule"] = f"{_AST}, and the shapes of the two expressions"
 METHOD["full-adder"] = "binary arithmetic"
 METHOD["d-type-flip-flop"] = "simulating the flip-flop edge by edge"
@@ -736,7 +769,7 @@ def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=90,
        facts=(), kind="multiple_choice"):
     topic = f"alevel-cs-ocr-1-4-3-{letter}"
     return Template(
-        id=f"{topic}-{slug}", version=2, topic=topic, learning_point=f"{topic}-lp-{slug}",
+        id=f"{topic}-{slug}", version=VERSION.get(slug, 2), topic=topic, learning_point=f"{topic}-lp-{slug}",
         type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
         source_ref=f"OCR H446 specification 1.4.3({letter})", citations=(sources.ocr_location(topic), dict(sources.BOOLEAN_ALGEBRA)),
         params=tuple(params), rules=tuple(rules), write=_with_facts(write, facts),
