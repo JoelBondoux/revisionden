@@ -733,6 +733,14 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
+  source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
+  by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
+  and it never supports a factual claim: only quoted sources, declared facts and definitions, and
+  what the engine established do. For a CS template item whose `revisionden-cs-engine` check
+  passed, the reviewer sees that check's own record of what the recheck established, word for word,
+  and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
+  engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
