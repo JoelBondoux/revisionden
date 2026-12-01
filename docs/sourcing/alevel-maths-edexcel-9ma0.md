@@ -186,7 +186,9 @@ has a hint and an explanation.
   - Adversarial review, the 29 failures run again: 19 now pass, 10 still fail. Now 110 pass, 10
     fail. Still failing: B1 0101; B5 0112; B6 0101, 0114; B7 0102, 0103; B8 0111; B11 0102, 0103, 0104. Nine are "unsupported claim" (a method step, or the DfE line being too general for the
     exact question). B11 0102 is a fair wording point (P is in thousands of pounds, so "18" could
-    be read as £18 or £18 000): to be reworded.
+    be read as £18 or £18 000). It has been reworded (the prompt now asks for the value of P itself,
+    in thousands of pounds) and its blind answer run again; its review waits for the next
+    reviewer change, so the count is 110 pass, 9 fail, 1 not yet reviewed.
   - Blind answer, the 7 format-only failures run again as an accuracy fix: 6 now pass. Now 101
     pass, 19 fail: the 18 model slips (not re-run) and B10 0109, where the model wrote the whole
     identity "fraction = partial fractions" rather than the partial fractions alone.

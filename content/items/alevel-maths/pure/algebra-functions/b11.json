@@ -90,12 +90,12 @@
     "difficulty": 3,
     "learning_point": "alevel-maths-b11-lp-using-a-quadratic-model",
     "expected_seconds": 120,
-    "prompt": "A shop models its weekly profit, P thousand pounds, by P = -2x^2 + 16x - 14, where x pounds is the price of one item. Find the greatest value of P that the model gives.",
-    "answer": { "value": "18" },
+    "prompt": "A shop models its weekly profit, P thousand pounds, by P = -2x^2 + 16x - 14, where x pounds is the price of one item. Find the greatest value of P that the model gives. Give the value of P itself, which is in thousands of pounds.",
+    "answer": { "value": "18", "unit": "thousand pounds" },
     "verify": { "expression": "-2*(16/(2*2))^2 + 16*(16/(2*2)) - 14" },
     "marks": 3,
     "hint": "Complete the square, taking out the number in front of x^2 first. P is greatest when the squared bracket is zero.",
-    "explanation": "-2x^2 + 16x - 14 = -2(x^2 - 8x) - 14 = -2[(x - 4)^2 - 16] - 14 = 18 - 2(x - 4)^2. This is greatest when x = 4, and then P = 18.",
+    "explanation": "-2x^2 + 16x - 14 = -2(x^2 - 8x) - 14 = -2[(x - 4)^2 - 16] - 14 = 18 - 2(x - 4)^2. This is greatest when x = 4, and then P = 18, a profit of £18 000.",
     "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B11",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -133,14 +133,6 @@
           "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:30:40Z",
-          "notes": "model answered \"18 thousand pounds\"; expected \"18\""
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -157,12 +149,12 @@
           "at": "2026-12-01T03:34:00Z"
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
+          "name": "blind-answer",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:18:27Z",
-          "notes": "wording (prompt): The phrase \"Find the greatest value of P\" asks for the maximum profit value, but the prompt also states \"P thousand pounds\" while \"x pounds is the price\". Students may reasonably be unsure whether to answer 18 or £18,000. The expected answer gives just \"18\", so the required units are not made fully clear.; confidence medium"
+          "at": "2026-12-01T08:28:59Z",
+          "notes": "model answered \"18 thousand pounds\"; expected \"18\""
         }
       ]
     }
