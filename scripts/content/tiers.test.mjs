@@ -127,6 +127,11 @@ export const SPLIT = {
     higher: ['r16-0113'],
     both: ['r16-0111', 'r16-0112'],
   },
+  's5-lp-describe': {
+    criterion: 'the interquartile range (S4 bold: ", quartiles and inter-quartile range")',
+    higher: ['s5-0107'],
+    both: ['s5-0106', 's5-0111'],
+  },
   's4-lp-compare': {
     criterion:
       'quartiles or the interquartile range (S4 bold: ", quartiles and inter-quartile range")',
@@ -179,4 +184,8 @@ test('a learning point whose every item meets a Higher criterion is Higher as a 
   for (const { data } of topicTrees) walk(data);
   // s4-lp-spread: every item is quartiles or the interquartile range (S4 bold).
   assert.equal(points.get('s4-lp-spread'), 'higher');
+  // r12-lp-area-volume-sf and r12-lp-sf-recall: area and volume scale factors of similar shapes
+  // (G19 bold: "areas and volumes"), the same skill as the Higher g19-lp-area-volume (Codex on #539).
+  assert.equal(points.get('r12-lp-area-volume-sf'), 'higher');
+  assert.equal(points.get('r12-lp-sf-recall'), 'higher');
 });

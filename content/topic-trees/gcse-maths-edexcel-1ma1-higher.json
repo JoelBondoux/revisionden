@@ -2218,15 +2218,11 @@
               "title": "Comparing lengths, areas and volumes with ratio",
               "spec_ref": ["R12"],
               "learning_points": [
-                {
-                  "id": "gcse-maths-h-r12-lp-area-volume-sf"
-                },
+                { "id": "gcse-maths-h-r12-lp-area-volume-sf", "tier": "higher" },
                 {
                   "id": "gcse-maths-h-r12-lp-length-ratio"
                 },
-                {
-                  "id": "gcse-maths-h-r12-lp-sf-recall"
-                }
+                { "id": "gcse-maths-h-r12-lp-sf-recall", "tier": "higher" }
               ],
               "citations": [
                 {

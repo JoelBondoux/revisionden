@@ -497,10 +497,10 @@ Tags: #product #rules #limits #defaults
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
 - GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
   Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
-  with `tier: "higher"` on the 70 that are Higher only and `higher_only: true` on the 11 wholly
+  with `tier: "higher"` on the 72 that are Higher only and `higher_only: true` on the 11 wholly
   Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
   Higher because their only plain-type words are formula symbols). An item may narrow itself with
-  its own `tier: "higher"` (29 items on 20 split learning points, each with a written Higher criterion
+  its own `tier: "higher"` (30 items on 21 split learning points, each with a written Higher criterion
   quoted from the DfE bold text and every item listed in `scripts/content/tiers.test.mjs`, so a new
   item on a split point fails until it is classified);
   it can never widen its learning point. Everything else is for both tiers. Source of the split:
