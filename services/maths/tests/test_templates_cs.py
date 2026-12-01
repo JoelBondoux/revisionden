@@ -47,6 +47,11 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
     [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
+    if template.topic == "alevel-cs-ocr-1-2-4-c":
+        # No DfE line covers Little Man Computer (#499): location only, approved individually.
+        [ocr] = template.citations
+        assert ocr["source_type"] == "location" and "quote" not in ocr
+        return
     ocr, dfe = template.citations
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same
@@ -60,6 +65,8 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
         assert dfe["quote"] == "Boolean algebra"
     if template.topic.startswith("alevel-cs-ocr-2-3-1-"):
         assert dfe["quote"] == "following and writing algorithms"
+    if template.topic.startswith("alevel-cs-ocr-2-2-1-"):
+        assert dfe["quote"] == "fundamentals of programming"
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -136,7 +143,11 @@ def test_a_wrong_answer_is_caught(template):
         make_item(_broken(template, _wrong_answer), 1, NOW)
 
 
-@pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+# Program items keep their numbers in code; test_templates_cs_programs.py changes those.
+WITHOUT_CODE = [t for t in TEMPLATES if "code" not in make_item(t, 1, NOW)]
+
+
+@pytest.mark.parametrize("template", WITHOUT_CODE, ids=lambda t: t.id)
 def test_question_text_that_disagrees_with_its_numbers_is_caught(template):
     def change(q):
         q = dict(q)
@@ -188,6 +199,11 @@ RULE_TEMPLATES = {
     "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
     "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
     "tree-traversal",
+    # Strand 4 (program tracing): each item declares how OCR's pseudocode or LMC behaves.
+    "for-loop-total", "while-loop-count", "if-elseif-branch", "nested-loop-count",
+    "do-until-loop", "digit-sum", "array-maximum", "recursive-function", "recursive-countdown",
+    "local-and-global", "by-ref-and-by-val", "function-calls", "lmc-arithmetic",
+    "lmc-countdown", "lmc-bigger",
 }
 SOMETIMES = set()
 
