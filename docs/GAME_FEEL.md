@@ -304,12 +304,13 @@ tab say so to screen readers.
 
 ## Dev style tester (J12c, owner request 2026-11-26)
 
-On the dev environment only, Settings → Effect style has a dashed "Tester: try any style" box
+When the API allows it (a local run only since J20), Settings → Effect style has a dashed "Tester: try any style" box
 ("Dev only: doesn't unlock anything for real."): any style (all ten), Light or Dark, and
 Standard or Colour-blind colours, applied at once. The API decides: `GET
 /v1/student/rewards/effect-styles` adds `testerStyles` only when `ENVIRONMENT=development` and
-`STYLE_TESTER=true` (set for `env.dev` in `apps/api/wrangler.toml`; a config test checks staging
-and production never set it, and local MSW mocks send it). The web shows the box only when that
+`STYLE_TESTER=true` (set in `apps/api/.dev.vars` for a local run; J20 took it off `env.dev`, and
+a config test checks dev, staging and production never set it in `apps/api/wrangler.toml`; local
+MSW mocks still send it). The web shows the box only when that
 list arrives, so a stray build cannot show it. The style being tried is saved on the device
 (`revisionden.effectStyleTester`), apart from the real choice, and only counts while the server
 still sends the list; "Reset to my unlocked style" clears it. Trying a style grants no reward,
