@@ -567,6 +567,22 @@ test('a percentage answer means its value divided by 100 on a card with no unit 
   assert.equal(await run('35%', '35'), 'pass');
 });
 
+test('a worked number answer given as a percentage is divided by 100 (Codex on #433)', async () => {
+  const run = async (answer) =>
+    (await runBlindAnswer(workedNumber, said(answer), { now: AT })).result;
+  assert.equal(await run('75%'), 'fail');
+  assert.equal(await run('75 percent'), 'fail');
+  assert.equal(await run('7500%'), 'pass');
+  assert.equal(await run('75'), 'pass');
+});
+
+test('a tiny percentage never reads as a different number (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  assert.equal(await run('1', '0.00001%'), 'fail');
+  assert.equal(await run('0.0000001', '0.00001%'), 'pass');
+});
+
 test('radians are not degrees (Copilot on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;

@@ -108,13 +108,36 @@ const withoutUnitTail = (text) => WITH_UNIT.exec(text)?.[1] ?? text;
  * "3/30 = 0.1" give a number but "75*2", "75^2", "75 or 76" and "2n" do not.
  */
 function plainValue(text) {
-  const v = withoutUnitTail(
-    finalValue(text)
-      .replace(/,(?=\d{3})/g, '')
-      .replace(/^[£$]\s*/, '')
-      .trim(),
-  ).trim();
-  return isPlainNumber(v) ? v : null;
+  const t = finalValue(text)
+    .replace(/,(?=\d{3})/g, '')
+    .replace(/^[£$]\s*/, '')
+    .trim();
+  // A percentage is its value divided by 100 ("18%" is 0.18, never 18; Codex on #433).
+  const percent = PERCENT_TAIL.exec(t);
+  const v = (percent ? t.slice(0, percent.index) : withoutUnitTail(t)).trim();
+  if (!isPlainNumber(v)) return null;
+  return percent ? percentOf(v) : v;
+}
+
+const PERCENT_TAIL = /\s*(?:%|per\s?cent)\s*$/i;
+
+/**
+ * A plain number divided by 100, as exact text with no exponent ("0.00001" gives "0.0000001",
+ * never "1e-7", which the number reader would take as 1; Codex on #433).
+ */
+function percentOf(v) {
+  const t = String(v).replace(/\s+/g, '');
+  if (t.includes('/')) {
+    const [a, b] = t.split('/');
+    return `${a}/${Number(b) * 100}`;
+  }
+  const sign = t.startsWith('-') ? '-' : '';
+  const [int, frac = ''] = t.replace(/^-/, '').split('.');
+  const digits = int.padStart(3, '0') + frac;
+  const point = digits.length - frac.length - 2;
+  const whole = digits.slice(0, point).replace(/^0+(?=\d)/, '');
+  const rest = digits.slice(point).replace(/0+$/, '');
+  return sign + (rest ? `${whole}.${rest}` : whole);
 }
 
 /**
@@ -311,10 +334,7 @@ function expectation(item) {
           if (number === null || value === null) return false;
           // A percentage on a card with no unit is a fraction of 100: "10%" is 0.1, so "0.1%"
           // is not 0.1 (Codex on #433).
-          if (got.unit === '%' && !back.unit) {
-            const n = toNumber(value);
-            return n !== null && closeEnough(String(n / 100), number);
-          }
+          if (got.unit === '%' && !back.unit) return closeEnough(percentOf(value), number);
           return closeEnough(value, number);
         },
       };
