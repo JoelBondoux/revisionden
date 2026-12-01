@@ -1085,5 +1085,185 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-a15-0201",
+    "topic": "gcse-maths-h-a15",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a15-lp-areas",
+    "expected_seconds": 180,
+    "prompt": "A car starts from rest. Its speed increases steadily to 20 m/s in 8 seconds. It then travels at 20 m/s for 12 seconds, then slows steadily to rest in 5 seconds. Work out the total distance travelled.",
+    "answer": { "value": "370", "unit": "m" },
+    "verify": { "expression": "8*20/2 + 12*20 + 5*20/2" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for using the area under a velocity-time graph",
+      "M1 for 80 + 240 + 50",
+      "A1 for 370 m"
+    ],
+    "explanation": "Distance is the area under the velocity-time graph. The graph is a trapezium made of a triangle (½ × 8 × 20 = 80), a rectangle (12 × 20 = 240) and a triangle (½ × 5 × 20 = 50). Total 370 m.",
+    "hint": "Sketch the velocity-time graph. What does the area under it represent?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A15",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 15 (page 7)",
+        "quote": "results in cases such as distance-time graphs, velocity-time graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects a description to a velocity-time graph and interprets the area as distance. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:56Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:30Z",
+          "notes": "model answered \"320 m\"; expected \"370\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 8*20/2 + 12*20 + 5*20/2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a15-0202",
+    "topic": "gcse-maths-h-a15",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a15-lp-gradients",
+    "expected_seconds": 180,
+    "prompt": "A cyclist's velocity increases steadily from 4 m/s to 24 m/s in 10 seconds. Work out the distance travelled in the first 5 seconds.",
+    "answer": { "value": "45", "unit": "m" },
+    "verify": { "expression": "(4 + (4 + 2*5))/2*5" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for acceleration (24 - 4)/10 = 2",
+      "M1 for velocity 14 m/s at 5 s",
+      "A1 for 45 m"
+    ],
+    "explanation": "The acceleration is the gradient: (24 - 4) ÷ 10 = 2 m/s². After 5 s the velocity is 4 + 2 × 5 = 14 m/s. The distance is the area of the trapezium from 0 to 5 s: (4 + 14)/2 × 5 = 45 m.",
+    "hint": "Find the velocity at 5 seconds first, using the gradient.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A15",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A15",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 15 (page 7)",
+        "quote": "calculate or estimate gradients of graphs and areas under graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the gradient (acceleration) with the area (distance) of a velocity-time graph. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:33Z",
+          "notes": "model answered \"45 m\"; expected \"45\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:34Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (4 + (4 + 2*5))/2*5"
+        }
+      ]
+    }
   }
 ]

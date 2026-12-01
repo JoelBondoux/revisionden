@@ -875,5 +875,254 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-n6-0201",
+    "topic": "gcse-maths-h-n6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-n6-lp-estimate-roots",
+    "expected_seconds": 240,
+    "prompt": "A square field has an area of 0.9 hectares (1 hectare = 10 000 m²). Without a calculator, estimate the perimeter of the field. Give your answer correct to 2 significant figures.",
+    "answer": { "value": "380", "significant_figures": 2, "unit": "m" },
+    "verify": { "expression": "4*sqrt(9000)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 9000 m²",
+      "M1 for √9000 is just under 95 (95^2 = 9025)",
+      "A1 for 380 m"
+    ],
+    "explanation": "0.9 hectares = 9000 m². The side is √9000. 95^2 = 9025, so the side is just under 95 m (about 94.9 m). The perimeter is about 4 × 94.9 = 379.6 m, which is 380 m to 2 significant figures.",
+    "hint": "Convert to square metres first, then find a square number close to the area.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N6",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 6 (page 5)",
+        "quote": "estimate powers and roots of any given positive number",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N6; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects a unit conversion with estimating a square root, then uses it for the perimeter; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:26Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:47Z",
+          "notes": "model answered \"380 m\"; expected \"380\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 4*sqrt(9000)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n6-0202",
+    "topic": "gcse-maths-h-n6",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n6-lp-estimate-roots",
+    "expected_seconds": 180,
+    "prompt": "Without a calculator, decide which is larger: ∛30 or the fourth root of 80.",
+    "options": [
+      "∛30",
+      "The fourth root of 80",
+      "They are equal",
+      "It cannot be decided without a calculator"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "explanation": "Compare both with 3. 3^3 = 27, and 30 > 27, so ∛30 is more than 3. 3^4 = 81, and 80 < 81, so the fourth root of 80 is less than 3. So ∛30 is larger.",
+    "hint": "Is there one whole number you can compare both roots with?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N6",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 6 (page 5)",
+        "quote": "estimate powers and roots of any given positive number",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N6; the question is original. Pitched with docs/DIFFICULTY.md at level 4: the student must choose a common benchmark to compare two roots instead of estimating each. Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:50Z",
+          "notes": "model answered \"1\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:53Z",
+          "notes": "unsupported_claim (explanation): The explanation makes specific factual claims and calculations ('Compare both with 3', '3^3 = 27', '30 > 27', '∛30 is more than 3', '3^4 = 81', '80 < 81', 'the fourth root of 80 is less than 3', and 'So ∛30 is larger'), but no quoted source supports these claims. Location-only source 1 cannot support factual claims, and source 2 only states the general skill 'estimate powers and roots of any given positive number'."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-n6-0203",
+    "topic": "gcse-maths-h-n6",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-n6-lp-estimate-roots",
+    "expected_seconds": 240,
+    "prompt": "Without a calculator, decide which of these is the smallest: √5, ∛10 or the fourth root of 20.",
+    "options": ["√5", "∛10", "The fourth root of 20", "They are all equal"],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "explanation": "Raise each one to the power 12, which keeps their order: (√5)^12 = 5^6 = 15 625, (∛10)^12 = 10^4 = 10 000 and (fourth root of 20)^12 = 20^3 = 8000. The smallest is the fourth root of 20.",
+    "hint": "Raise all three to the same power so that the roots disappear. Which power works for square, cube and fourth roots?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference N6",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 N6",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Number, statement 6 (page 5)",
+        "quote": "estimate powers and roots of any given positive number",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement N6; the question is original. Pitched with docs/DIFFICULTY.md at level 4: the student must choose a method (a common power) to compare roots that are too close to estimate. Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 5 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:56Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:58Z",
+          "notes": "unsupported_claim (explanation): The explanation states that raising each expression to the power 12 'keeps their order'. This is a mathematical claim, but no quoted source is provided to support it, and the maths engine has not checked the explanation.; confidence medium"
+        }
+      ]
+    }
   }
 ]

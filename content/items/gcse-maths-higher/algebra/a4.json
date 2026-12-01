@@ -1252,5 +1252,196 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-a4-0201",
+    "topic": "gcse-maths-h-a4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
+    "expected_seconds": 240,
+    "tier": "higher",
+    "prompt": "Solve 3/(x + 2) + 1/(x - 1) = 1. Give your answers in the form (a ± √b)/2.",
+    "answer": { "solutions": ["(3 + sqrt(13))/2", "(3 - sqrt(13))/2"] },
+    "verify": { "method": "solve", "equation": "3/(x + 2) + 1/(x - 1) = 1", "variable": "x" },
+    "marks": 4,
+    "steps": [
+      "3(x - 1) + (x + 2) = (x + 2)(x - 1)",
+      "x^2 - 3x - 1 = 0",
+      "x = (3 + sqrt(13))/2 or x = (3 - sqrt(13))/2"
+    ],
+    "mark_scheme": [
+      "M1 for multiplying through by (x + 2)(x - 1): 3(x - 1) + (x + 2) = (x + 2)(x - 1)",
+      "M1 for x^2 - 3x - 1 = 0",
+      "M1 for substituting into the quadratic formula",
+      "A1 for x = (3 ± √13)/2"
+    ],
+    "explanation": "Multiply every term by (x + 2)(x - 1): 3(x - 1) + (x + 2) = (x + 2)(x - 1), so 4x - 1 = x^2 + x - 2, which gives x^2 - 3x - 1 = 0. This does not factorise, so use the formula: x = (3 ± √(9 + 4))/2 = (3 ± √13)/2.",
+    "hint": "Clear the fractions first by multiplying every term by both denominators.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
+        "quote": "simplify and manipulate algebraic expressions (including those involving surds and algebraic fractions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A4; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects algebraic fractions with solving a quadratic; the student chooses to clear the fractions and then to use the formula. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:52Z",
+          "notes": "model answered \"(-2 - sqrt(13))/2, (-2 + sqrt(13))/2\"; expected \"(3 + sqrt(13))/2, (3 - sqrt(13))/2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve 3/(x + 2) + 1/(x - 1) = 1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a4-0202",
+    "topic": "gcse-maths-h-a4",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a4-lp-factorise",
+    "expected_seconds": 240,
+    "tier": "higher",
+    "prompt": "Simplify fully (2x^2 - 7x - 15)/(x^2 - 25) ÷ (2x + 3)/(x + 5)",
+    "answer": { "expression": "1" },
+    "verify": {
+      "method": "expression",
+      "expression": "(2x^2 - 7x - 15)/(x^2 - 25) / ((2x + 3)/(x + 5))"
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for (2x + 3)(x - 5)",
+      "M1 for (x - 5)(x + 5) and turning the division into multiplication",
+      "A1 for 1"
+    ],
+    "explanation": "Factorise: 2x^2 - 7x - 15 = (2x + 3)(x - 5) and x^2 - 25 = (x - 5)(x + 5). Dividing by a fraction means multiplying by its reciprocal: (2x + 3)(x - 5)/((x - 5)(x + 5)) × (x + 5)/(2x + 3). Every factor cancels, so the answer is 1.",
+    "hint": "Factorise every expression you can first. How do you divide by a fraction?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 4 (page 6)",
+        "quote": "simplify and manipulate algebraic expressions (including those involving surds and algebraic fractions)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A4; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects factorising a non-monic quadratic and a difference of two squares with dividing algebraic fractions. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:56Z",
+          "notes": "model answered \"(x-3)/(x-5)\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (2x^2 - 7x - 15)/(x^2 - 25) / ((2x + 3)/(x + 5))"
+        }
+      ]
+    }
   }
 ]

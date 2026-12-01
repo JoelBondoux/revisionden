@@ -948,5 +948,169 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-g8-0201",
+    "topic": "gcse-maths-h-g8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g8-lp-combine",
+    "expected_seconds": 120,
+    "prompt": "A shape is reflected in the line x = 1 and then the image is reflected in the line x = 4. Which single transformation has the same effect?",
+    "options": [
+      "Reflection in the line x = 5",
+      "Translation 6 units to the right",
+      "Translation 3 units to the right",
+      "Rotation 180° about (2.5, 0)"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "explanation": "Reflecting in x = 1 sends x to 2 - x. Reflecting in x = 4 sends that to 8 - (2 - x) = x + 6. So every point moves 6 units to the right: a translation by 6 units right, twice the distance between the lines.",
+    "hint": "Follow one point, such as (0, 0), through both reflections.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G8",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 8 (page 10)",
+        "quote": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G8; the question is original. Pitched with docs/DIFFICULTY.md at level 4: combines two reflections and identifies the single equivalent transformation. Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:22Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:28Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:30Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific coordinate rules for reflections, 'Reflecting in x = 1 sends x to 2 - x' and 'Reflecting in x = 4 sends that to 8 - (2 - x) = x + 6', and concludes 'twice the distance between the lines.' These are mathematical claims not backed by any quoted source. Source 2 supports the topic of combinations of transformations, but does not quote these formulas or the 'twice the distance' result."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g8-0202",
+    "topic": "gcse-maths-h-g8",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g8-lp-invariance",
+    "expected_seconds": 180,
+    "prompt": "A shape is reflected in the line y = x and then rotated 180° about the origin. Which points are invariant (stay in the same place) under the combined transformation?",
+    "options": [
+      "Only the origin",
+      "Every point on the line y = x",
+      "Every point on the line y = -x",
+      "No points"
+    ],
+    "answer": { "option": 2 },
+    "marks": 1,
+    "explanation": "Reflecting in y = x sends (x, y) to (y, x). Rotating 180° about the origin sends that to (-y, -x). So the combined transformation is a reflection in y = -x, and the invariant points are the points on y = -x (for example (2, -2) goes to (2, -2)).",
+    "hint": "Follow a general point (x, y) through both transformations. Which single transformation is it?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G8",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 8 (page 10)",
+        "quote": "describe the changes and invariance achieved by combinations of rotations, reflections and translations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G8; the question is original. Pitched with docs/DIFFICULTY.md at level 4: combines two transformations and connects the result with invariant points. Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:23Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:33Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:53:37Z",
+          "notes": "unsupported_claim (explanation): The explanation makes specific factual claims about coordinate mappings — that reflection in y = x sends (x, y) to (y, x), that a 180° rotation about the origin sends that to (-y, -x), and that this combined transformation is a reflection in y = -x. The quoted sources only support the topic area of invariance under combined transformations; they do not provide these coordinate rules, so these claims are not backed by the quoted sources.; unsupported_claim (explanation): The worked example claim that (2, -2) goes to (2, -2) is mathematically correct, but it is a new factual claim not supported by the quoted sources."
+        }
+      ]
+    }
   }
 ]

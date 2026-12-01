@@ -8,9 +8,7 @@
     "expected_seconds": 25,
     "prompt": "Which equation has a reciprocal graph?",
     "options": ["y = x^2", "y = 1/x", "y = 2^x", "y = x^3"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "y = 1/x is the reciprocal function. The others are quadratic, exponential and cubic.",
     "hint": "A reciprocal function has x on the bottom of a fraction.",
@@ -95,9 +93,7 @@
     "expected_seconds": 25,
     "prompt": "Which equation has a cubic graph?",
     "options": ["y = 3x + 1", "y = x^2 - 4", "y = x^3 - 2x", "y = 4/x"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "The highest power of x in y = x^3 - 2x is 3, so it is a cubic.",
     "hint": "Look for the equation whose highest power of x is 3.",
@@ -182,9 +178,7 @@
     "expected_seconds": 25,
     "prompt": "Which equation has a straight-line graph?",
     "options": ["y = x^2", "y = 5 - 2x", "y = 1/x", "y = 2^x"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "y = 5 - 2x has the form y = mx + c, so its graph is a straight line.",
     "hint": "A straight line has x only to the power 1, as in y = mx + c.",
@@ -270,9 +264,7 @@
     "expected_seconds": 25,
     "prompt": "Which of these graphs passes through the point (0, 1)?",
     "options": ["y = 2^x", "y = x^2 - 1", "y = x^3", "y = 1/x"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "At x = 0: 2^0 = 1, 0^2 - 1 = -1 and 0^3 = 0, and 1/x has no value at x = 0.",
     "hint": "Put x = 0 into each equation and see which one gives y = 1.",
@@ -398,12 +390,8 @@
     "learning_point": "gcse-maths-h-a12-lp-trig-graphs",
     "expected_seconds": 30,
     "prompt": "The graph of y = cos x is drawn for 0° ≤ x ≤ 360°. What is the value of y when x = 180°?",
-    "answer": {
-      "value": "-1"
-    },
-    "verify": {
-      "expression": "cos(pi)"
-    },
+    "answer": { "value": "-1" },
+    "verify": { "expression": "cos(pi)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
     "hint": "Picture the cos graph from 0° to 360°: where is it halfway along, at 180°?",
@@ -495,12 +483,8 @@
     "learning_point": "gcse-maths-h-a12-lp-trig-graphs",
     "expected_seconds": 30,
     "prompt": "The graph of y = sin x is drawn for 0° ≤ x ≤ 360°. What is the value of y when x = 270°?",
-    "answer": {
-      "value": "-1"
-    },
-    "verify": {
-      "expression": "sin(3pi/2)"
-    },
+    "answer": { "value": "-1" },
+    "verify": { "expression": "sin(3pi/2)" },
     "marks": 1,
     "mark_scheme": ["B1 for -1"],
     "hint": "Picture the sin graph from 0° to 360°: where is it three quarters of the way along, at 270°?",
@@ -592,12 +576,8 @@
     "learning_point": "gcse-maths-h-a12-lp-trig-graphs",
     "expected_seconds": 30,
     "prompt": "For y = tan x, what is the value of y when x = 45°?",
-    "answer": {
-      "value": "1"
-    },
-    "verify": {
-      "expression": "tan(pi/4)"
-    },
+    "answer": { "value": "1" },
+    "verify": { "expression": "tan(pi/4)" },
     "marks": 1,
     "mark_scheme": ["B1 for 1"],
     "hint": "Think about a right-angled triangle whose two shorter sides are equal.",
@@ -690,9 +670,7 @@
     "expected_seconds": 25,
     "prompt": "For which of these angles does y = tan x have no value?",
     "options": ["0°", "45°", "90°", "180°"],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "explanation": "tan x = sin x / cos x and cos 90° = 0, so tan 90° is undefined (the graph has an asymptote there).",
     "hint": "tan x = sin x / cos x, so look for the angle where you would be dividing by zero.",
@@ -725,12 +703,7 @@
       {
         "statement": "tan x = sin x / cos x, and cos 90° = 0, so tan 90° is undefined.",
         "ask": "For which angle between 0° and 180° is tan x undefined, and why?",
-        "engine": {
-          "kind": "trig_value",
-          "function": "tan",
-          "degrees": 90,
-          "value": "undefined"
-        }
+        "engine": { "kind": "trig_value", "function": "tan", "degrees": 90, "value": "undefined" }
       }
     ],
     "verification": {
@@ -1117,6 +1090,182 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:00:55Z",
           "notes": "unsupported_claim (hint): The hint states 'a negative times a negative is positive.' This is a factual mathematical claim, but no quoted source supports this claim, and location-only sources cannot support factual claims.; unsupported_claim (explanation): The explanation states 'A negative number squared is positive.' This is a factual mathematical claim, but no quoted source supports this claim, and location-only sources cannot support factual claims."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a12-0201",
+    "topic": "gcse-maths-h-a12",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a12-lp-trig-graphs",
+    "expected_seconds": 240,
+    "prompt": "The height h metres of a seat on a big wheel is h = 10 + 8 sin t°, where t is the angle the wheel has turned through. sin 30° = 0.5. For how many degrees of turn, between t = 0 and t = 360, is the seat higher than 14 metres?",
+    "answer": { "value": "120", "unit": "°" },
+    "verify": { "expression": "150 - 30" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for 8 sin t > 4 or sin t > 0.5",
+      "M1 for t = 30 and t = 150 from the symmetry of the sine graph",
+      "A1 for 120°"
+    ],
+    "explanation": "h > 14 means 8 sin t > 4, so sin t > 0.5. On the sine graph from 0° to 360°, sin t = 0.5 at t = 30° and, by symmetry about 90°, at t = 180° - 30° = 150°. The graph is above 0.5 between these, so the seat is higher than 14 m for 150 - 30 = 120 degrees of turn.",
+    "hint": "Turn the height condition into an inequality for sin t, then use a sketch of the sine graph.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A12",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 12 (page 7)",
+        "quote": "the trigonometric functions (with arguments in degrees)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A12; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects a context, an inequality and the symmetry of the sine graph. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:50Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:01Z",
+          "notes": "model answered \"120°\"; expected \"120\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:03Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 150 - 30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a12-0202",
+    "topic": "gcse-maths-h-a12",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a12-lp-trig-graphs",
+    "expected_seconds": 240,
+    "prompt": "The graph of y = a cos x + b, where a > 0, has a maximum value of 7 and a minimum value of -1. Work out the value of y when x = 120°.",
+    "answer": { "value": "1" },
+    "verify": { "expression": "4*cos(120*pi/180) + 3" },
+    "marks": 3,
+    "mark_scheme": ["M1 for a + b = 7 and b - a = -1", "M1 for a = 4 and b = 3", "A1 for 1"],
+    "explanation": "cos x goes from -1 to 1, so the maximum is a + b = 7 and the minimum is -a + b = -1. Adding: 2b = 6, b = 3, and a = 4. cos 120° = -0.5, so y = 4 × -0.5 + 3 = 1.",
+    "hint": "What are the largest and smallest values of cos x? Use them to write two equations.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A12",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A12",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 12 (page 7)",
+        "quote": "the trigonometric functions (with arguments in degrees)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A12; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the range of the cosine graph with simultaneous equations, then evaluates. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:51Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:06Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:07Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 4*cos(120*pi/180) + 3"
         }
       ]
     }
