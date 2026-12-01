@@ -105,11 +105,14 @@ Tags: #product #rules #limits #defaults
   text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
-- OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
-  and data mining on OCR's copyright policy, website terms, H446 specification or robots.txt; but
-  no permission to republish specification text outside OCR centres ("All rights reserved";
-  centres' internal use only; publishers must ask). Until the owner decides, no new OCR quotes
-  beyond those in review. `docs/research/ocr-terms-2026-11.md`.
+- OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
+  OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
+  republish specification text outside OCR centres ("All rights reserved"; centres' internal use
+  only; publishers must ask). Lead ruling 2026-12-01: OCR documents are cited by location only
+  (code and page, no quoted text), as Pearson documents are (decision 0013); quoted support comes
+  from the DfE subject content (Open Government Licence) where it covers the point. The content
+  validator rejects a quoted OCR citation and the quote checker never fetches from
+  `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -457,8 +460,9 @@ Tags: #product #rules #limits #defaults
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
-  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf has a
-  verbatim quote; all 111 pass the quote check exactly. Draft. Sourcing record:
+  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
+  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
@@ -675,8 +679,8 @@ Tags: #product #rules #limits #defaults
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (AQA, OCR, Eduqas, WJEC, gov.uk, and
-  www.legislation.gov.uk for unit definitions only; never Pearson, and `location` citations are
+- Quote check: sources are fetched only from official hosts (AQA, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson or OCR, and `location` citations are
   skipped, decision 0013) and cached outside git with their
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
