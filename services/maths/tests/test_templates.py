@@ -483,3 +483,23 @@ def test_a_template_that_writes_code_puts_it_on_the_item_after_the_prompt():
     assert keys.index("code_language") == keys.index("code") + 1
     plain = make_item(_template("double-brackets"), 1, NOW)
     assert "code" not in plain and "code_language" not in plain
+
+
+def test_items_with_the_same_question_but_different_programs_are_different():
+    from app.templates.core import Template
+
+    template = Template(
+        id="fixture-leaf-program", version=1, topic="fixture-leaf",
+        learning_point="fixture-leaf-lp-program", type="short_answer", difficulty=1,
+        expected_seconds=30, marks=1, source_ref="Fixture specification point",
+        citations=({"source_type": "location", "publisher": "Fixture board",
+                    "title": "Fixture specification", "document_ref": "FIXTURE-1",
+                    "url": "https://example.org/fixture.pdf", "location": "FIXTURE 1.1",
+                    "supports": ["question"]},),
+        params=(IntParam("n", 1, 9),), rules=(),
+        write=lambda p: {"prompt": "What does this program print?",
+                         "code": f"print({p['n']})", "code_language": "pseudocode",
+                         "answer": {"accepted": [str(p["n"])]}},
+        recheck=lambda p, item: [])
+    items = generate(template, 3, NOW)
+    assert len({i["code"] for i in items}) == 3
