@@ -138,6 +138,8 @@ OCR H446 (board confirmed by the owner). `app/templates/alevel_cs.py`, built wit
   the tree word for word.
 - Every question states the conventions it depends on (8 bits, two's complement, the floating
   point format), and a guard test fails if one does not.
+- Hexadecimal items declare the digit facts they rely on (4 bits per digit, each digit's pattern,
+  A to F, place values), each with a `cs_base` engine proof (lead ruling 2026-12-01).
 - Hints and explanations that state a rule the specification does not state (two's complement
   place values, normalisation, shift and mask rules) list it in `facts` with a neutral `ask`, and
   the item sets `needs_human_approval: true` (decision 0009), until the fact-check stage can run.

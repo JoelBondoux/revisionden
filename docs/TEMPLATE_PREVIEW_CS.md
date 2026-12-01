@@ -9,7 +9,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 01000010
 - **Explanation:** 66 = 64 + 2. Put a 1 under each of those place values and a 0 under the others: 01000010. Keep the leading zeros so there are 8 bits.
 - **Hint:** Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.
-- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-denary-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Write the denary number 235 as an 8-bit unsigned binary number.
 
@@ -60,7 +60,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 34
 - **Explanation:** The 1s are under 32 and 2. 32 + 2 = 34.
 - **Hint:** Write 128, 64, 32, 16, 8, 4, 2, 1 above the bits and add the place values that have a 1.
-- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-b-t-binary-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. What is the 8-bit unsigned binary number 11010001 in denary?
 
@@ -111,7 +111,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 11110110
 - **Explanation:** 10 in 8 bits is 00001010. Flip every bit: 11110101. Add 1: 11110110. Check: the first bit is worth -128, and -128 + 118 = -10.
 - **Hint:** Write the positive number in 8 bits, flip every bit, then add 1.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-twos-complement-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Write the denary number -110 as an 8-bit two's complement binary number.
 
@@ -162,7 +162,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** -116
 - **Explanation:** The first bit is 1, worth -128. The other bits 0001100 are worth 12. -128 + 12 = -116.
 - **Hint:** In 8-bit two's complement the first bit is worth -128; the others keep their usual place values.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-twos-complement-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. The 8-bit two's complement binary number 11101010 represents which denary number?
 
@@ -213,7 +213,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10101000
 - **Explanation:** The number is negative, so the sign bit is 1. 40 in 7 bits is 0101000. Together: 10101000.
 - **Hint:** The first bit is the sign (1 for negative); the other 7 bits are the size of the number.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-c-t-denary-to-sign-magnitude-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Write the denary number -67 in 8-bit sign and magnitude binary.
 
@@ -264,7 +264,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 11110010
 - **Explanation:** Working from the right, the carries go into the columns marked 1 in 01111000. The sum is 11110010. Check in denary: 52 + 190 = 242.
 - **Hint:** Add column by column from the right: 1 + 1 = 0 carry 1, and 1 + 1 + 1 = 1 carry 1.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-d-t-binary-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 2. Add the 8-bit unsigned binary numbers 00010011 and 10001111. Give the answer as 8 bits.
 
@@ -315,7 +315,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 01010011
 - **Explanation:** Negate 11001010: 00110110. Add 00011101 + 00110110 = 01010011, ignoring any carry out of the 8th bit. Check in denary: 29 - (-54) = 83.
 - **Hint:** To subtract, make the second number negative (flip the bits and add 1), then add. Ignore any carry out of the 8th bit.
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-d-t-twos-complement-subtraction-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 2. Using 8-bit two's complement, subtract 00110111 from 11010111. Give the answer as 8 bits.
 
@@ -366,7 +366,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** B0
 - **Explanation:** 176 ÷ 16 = 11 remainder 0. Reading the digits from the last division: B0.
 - **Hint:** Divide by 16 and keep the remainders; 10 to 15 are written A to F.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-e-t-denary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
 
 ### 2. Write the denary number 977 in hexadecimal.
 
@@ -417,7 +417,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10111010
 - **Explanation:** B = 1011, A = 1010. Together: 10111010.
 - **Hint:** Each hexadecimal digit is exactly 4 bits.
-- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-binary-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
 
 ### 2. Write the hexadecimal number 6D as an 8-bit binary number.
 
@@ -468,7 +468,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** D4
 - **Explanation:** 1101 = 13 = D and 0100 = 4, so the answer is D4.
 - **Hint:** Split the bits into two groups of 4 and write each group as one hexadecimal digit.
-- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 1, `alevel-cs-ocr-1-4-1-f-t-binary-to-hexadecimal-01`. Checks: grounded-writing pass, maths-engine pass, blind-answer pass, adversarial-review pass, quote-check pass.
 
 ### 2. Write the 8-bit binary number 01001110 in hexadecimal.
 
@@ -519,7 +519,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 3188
 - **Explanation:** C × 256 + 7 × 16 + 4 × 1 = 3072 + 112 + 4 = 3188.
 - **Hint:** The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-f-t-hexadecimal-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. What is the hexadecimal number F74 in denary?
 
@@ -570,7 +570,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 1.125
 - **Explanation:** The exponent 0001 is 1. The mantissa 01001000 is 0.5625 (its first bit is 0, so it is positive). 0.5625 × 2^1 = 1.125.
 - **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01011000 with exponent 0100 represent?
 
@@ -621,7 +621,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10110001 0110
 - **Explanation:** A normalised mantissa starts 01 or 10. -39.5 = -0.6171875 × 2^6, so the mantissa is 10110001 and the exponent is 6, which is 0110 in 4-bit two's complement.
 - **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
-- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 15.75 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
 
@@ -672,7 +672,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10100000 1110
 - **Explanation:** Shift 11010000 left 1 place to get 10100000, which starts 10. The exponent goes down by 1: -1 - 1 = -2, which is 1110. The value is unchanged: -0.1875.
 - **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
-- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11110011 with exponent 0101 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
 
@@ -723,7 +723,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 01011110 0011
 - **Explanation:** The first number is 11 and the second is -5.125. Their sum is 5.875. Normalised, that is mantissa 01011110 and exponent 0011.
 - **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
-- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 10011110, exponent 0100 and mantissa 01011000, exponent 0001. Give the normalised answer: the mantissa, then a space, then the exponent.
 
@@ -774,7 +774,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 00101110
 - **Explanation:** Moving 01011100 right by 1 place loses 1 bit off the right and fills the gap with 0s: 00101110.
 - **Hint:** Move every bit along; bits that fall off the end are lost. A logical shift fills the gap with 0s; an arithmetic shift right fills it with copies of the sign bit.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-shifts-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. Apply a arithmetic shift right by 1 place to the 8-bit binary number 01100010.
 
@@ -825,7 +825,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 11101111
 - **Explanation:** Bit by bit, XOR gives 1 where the bits are different: 10110000 XOR 01011111 = 11101111.
 - **Hint:** Line the two numbers up and combine each pair of bits: XOR gives 1 where the bits are different.
-- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-4-1-i-t-masks-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
 
 ### 2. The 8-bit binary number 01100100 is combined with the mask 00000010 using AND. What is the result?
 
