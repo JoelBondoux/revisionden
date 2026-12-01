@@ -1,0 +1,542 @@
+[
+  {
+    "id": "alevel-maths-h6-0101",
+    "topic": "alevel-maths-h6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h6-lp-integrating-partial-fractions",
+    "expected_seconds": 130,
+    "prompt": "(5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2). Use this to find ∫ (5x + 1)/((x - 1)(x + 2)) dx, where x > 1. Use c for the constant of integration.",
+    "answer": { "expression": "2ln(x - 1) + 3ln(x + 2) + c" },
+    "verify": { "method": "integral", "function": "(5x + 1)/((x - 1)(x + 2))" },
+    "marks": 3,
+    "hint": "Integrate each partial fraction separately. A constant over a linear bracket integrates to that constant times the natural logarithm of the bracket.",
+    "explanation": "2/(x - 1) integrates to 2 ln(x - 1) and 3/(x + 2) integrates to 3 ln(x + 2). Both brackets are positive when x > 1, so the integral is 2 ln(x - 1) + 3 ln(x + 2) + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:20Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:27Z",
+          "notes": "unsupported_claim (explanation): The statement 'Both brackets are positive when x > 1' is a new factual claim not covered by the declared standard facts or the quoted source. It may be true, but it needs support under the stated checking rules.; relied on declared fact 1 (1/x integrates to ln x + c, for x > 0.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:32Z",
+          "notes": "model answered \"2*ln(x-1) + 3*ln(x+2) + c\"; expected \"2ln(x - 1) + 3ln(x + 2) + c\""
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h6-0102",
+    "topic": "alevel-maths-h6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h6-lp-integrating-partial-fractions",
+    "expected_seconds": 130,
+    "prompt": "(x + 7)/((x - 2)(x + 1)) = 3/(x - 2) - 2/(x + 1). Use this to find ∫ (x + 7)/((x - 2)(x + 1)) dx, where x > 2. Use c for the constant of integration.",
+    "answer": { "expression": "3ln(x - 2) - 2ln(x + 1) + c" },
+    "verify": { "method": "integral", "function": "(x + 7)/((x - 2)(x + 1))" },
+    "marks": 3,
+    "hint": "Integrate each partial fraction separately. A constant over a linear bracket integrates to that constant times the natural logarithm of the bracket.",
+    "explanation": "3/(x - 2) integrates to 3 ln(x - 2) and -2/(x + 1) integrates to -2 ln(x + 1). Both brackets are positive when x > 2, so the integral is 3 ln(x - 2) - 2 ln(x + 1) + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:21Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:25Z",
+          "notes": "model answered \"3ln(x - 2) - 2ln(x + 1) + c\"; expected \"3ln(x - 2) - 2ln(x + 1) + c\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h6-0103",
+    "topic": "alevel-maths-h6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-h6-lp-integrating-partial-fractions",
+    "expected_seconds": 130,
+    "prompt": "4/((x - 1)(x + 3)) = 1/(x - 1) - 1/(x + 3). Use this to find ∫ 4/((x - 1)(x + 3)) dx, where x > 1. Use c for the constant of integration.",
+    "answer": { "expression": "ln(x - 1) - ln(x + 3) + c" },
+    "verify": { "method": "integral", "function": "4/((x - 1)(x + 3))" },
+    "marks": 3,
+    "hint": "Integrate each partial fraction separately. A constant over a linear bracket integrates to that constant times the natural logarithm of the bracket.",
+    "explanation": "1/(x - 1) integrates to ln(x - 1) and -1/(x + 3) integrates to -ln(x + 3). Both brackets are positive when x > 1, so the integral is ln(x - 1) - ln(x + 3) + c.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "1/x integrates to ln x + c, for x > 0.",
+        "ask": "What is the integral of 1/x with respect to x, for positive x?",
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:22Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:37:28Z",
+          "notes": "model answered \"ln(x - 1) - ln(x + 3) + c\"; expected \"ln(x - 1) - ln(x + 3) + c\""
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:29Z",
+          "notes": "unsupported_claim (explanation): The statement \"Both brackets are positive when x > 1\" is a new factual claim used to justify dropping modulus signs, but it is not covered by the declared fact and is not supported by the quoted source.; relied on declared fact 1 (1/x integrates to ln x + c, for x > 0.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h6-0104",
+    "topic": "alevel-maths-h6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h6-lp-definite-integrals-with-partial-fractions",
+    "expected_seconds": 180,
+    "prompt": "(5x + 1)/((x - 1)(x + 2)) = 2/(x - 1) + 3/(x + 2). Find the value of the integral of (5x + 1)/((x - 1)(x + 2)) with respect to x from x = 2 to x = 3. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "2.06", "significant_figures": 3 },
+    "verify": {
+      "method": "integral",
+      "function": "(5x + 1)/((x - 1)(x + 2))",
+      "lower": "2",
+      "upper": "3"
+    },
+    "marks": 4,
+    "hint": "Integrate each partial fraction to a natural logarithm, put in the two limits and subtract. Round only at the end.",
+    "explanation": "The integral is [2 ln(x - 1) + 3 ln(x + 2)] from 2 to 3. At x = 3 this is 2 ln 2 + 3 ln 5. At x = 2 it is 2 ln 1 + 3 ln 4 = 3 ln 4. So the value is 2 ln 2 + 3 ln 5 - 3 ln 4 = 2.0557..., which is 2.06 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:23Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:51Z",
+          "notes": "model answered \"4.21\"; expected \"2.06\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h6-0105",
+    "topic": "alevel-maths-h6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h6-lp-definite-integrals-with-partial-fractions",
+    "expected_seconds": 180,
+    "prompt": "(x + 7)/((x - 2)(x + 1)) = 3/(x - 2) - 2/(x + 1). Find the value of the integral of (x + 7)/((x - 2)(x + 1)) with respect to x from x = 3 to x = 4. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "1.63", "significant_figures": 3 },
+    "verify": {
+      "method": "integral",
+      "function": "(x + 7)/((x - 2)(x + 1))",
+      "lower": "3",
+      "upper": "4"
+    },
+    "marks": 4,
+    "hint": "Integrate each partial fraction to a natural logarithm, put in the two limits and subtract. Round only at the end.",
+    "explanation": "The integral is [3 ln(x - 2) - 2 ln(x + 1)] from 3 to 4. At x = 4 this is 3 ln 2 - 2 ln 5. At x = 3 it is 3 ln 1 - 2 ln 4 = -2 ln 4. So the value is 3 ln 2 - 2 ln 5 + 2 ln 4 = 1.6331..., which is 1.63 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:24Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:55Z",
+          "notes": "model answered \"2.28\"; expected \"1.63\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:29:56Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-h6-0106",
+    "topic": "alevel-maths-h6",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-h6-lp-definite-integrals-with-partial-fractions",
+    "expected_seconds": 180,
+    "prompt": "4/((x - 1)(x + 3)) = 1/(x - 1) - 1/(x + 3). Find the value of the integral of 4/((x - 1)(x + 3)) with respect to x from x = 2 to x = 5. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "0.916", "significant_figures": 3 },
+    "verify": {
+      "method": "integral",
+      "function": "4/((x - 1)(x + 3))",
+      "lower": "2",
+      "upper": "5"
+    },
+    "marks": 4,
+    "hint": "Integrate each partial fraction to a natural logarithm, put in the two limits and subtract. Round only at the end.",
+    "explanation": "The integral is [ln(x - 1) - ln(x + 3)] from 2 to 5. At x = 5 this is ln 4 - ln 8. At x = 2 it is ln 1 - ln 5 = -ln 5. So the value is ln 4 - ln 8 + ln 5 = ln(5/2) = 0.9162..., which is 0.916 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference H6",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+        "quote": "Integrate using partial fractions that are linear in the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference H6); no Pearson document was read. Answer worked out by the maths engine from the function in the question (verify.method integral); this session supplied no working for the engine to trust. The explanation was checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T05:29:25Z",
+          "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:01Z",
+          "notes": "model answered \"1.25\"; expected \"0.916\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:30:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
+          "at": "2026-12-01T05:36:22Z"
+        }
+      ]
+    }
+  }
+]
