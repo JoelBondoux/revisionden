@@ -1,3 +1,364 @@
+# Difficulty re-pitch log
+
+Changes to item `difficulty` made by applying [our pitch guide](DIFFICULTY.md), strand by strand
+(S4, lead ruling 2026-12-01). Only the `difficulty` tag changes; wording never changes in these
+PRs. Each strand is then checked independently: a fresh deterministic sample of 50 items is rated
+against the guide by a second model (`openai:gpt-5.4-2026-03-05`) that never sees our tag.
+
+## Ratio (R1 to R16), 2026-12-01
+
+61 of 186 items changed (all pitched one or two steps lower; the earlier 50-item spot check found
+the same one-way drift).
+
+| Item     | Old | New |
+| -------- | --- | --- |
+| R1-0103  | 3   | 2   |
+| R1-0104  | 4   | 3   |
+| R1-0107  | 3   | 2   |
+| R10-0106 | 4   | 3   |
+| R11-0104 | 3   | 2   |
+| R11-0105 | 3   | 2   |
+| R11-0106 | 4   | 2   |
+| R11-0107 | 4   | 2   |
+| R11-0110 | 3   | 2   |
+| R12-0101 | 3   | 2   |
+| R12-0104 | 3   | 2   |
+| R12-0107 | 3   | 2   |
+| R12-0108 | 3   | 2   |
+| R13-0101 | 3   | 2   |
+| R13-0102 | 4   | 3   |
+| R13-0103 | 4   | 3   |
+| R13-0105 | 4   | 3   |
+| R13-0106 | 4   | 3   |
+| R13-0107 | 3   | 2   |
+| R13-0108 | 3   | 2   |
+| R13-0112 | 3   | 2   |
+| R14-0107 | 3   | 2   |
+| R15-0101 | 3   | 2   |
+| R15-0104 | 4   | 3   |
+| R15-0105 | 4   | 2   |
+| R15-0106 | 4   | 2   |
+| R15-0107 | 3   | 2   |
+| R15-0108 | 3   | 2   |
+| R16-0104 | 4   | 3   |
+| R16-0107 | 4   | 3   |
+| R16-0109 | 3   | 2   |
+| R16-0110 | 4   | 3   |
+| R2-0104  | 3   | 2   |
+| R3-0103  | 3   | 2   |
+| R3-0105  | 3   | 2   |
+| R3-0107  | 3   | 2   |
+| R3-0108  | 4   | 3   |
+| R4-0103  | 3   | 2   |
+| R4-0105  | 3   | 2   |
+| R4-0108  | 3   | 2   |
+| R4-0109  | 3   | 2   |
+| R5-0103  | 3   | 2   |
+| R5-0104  | 3   | 2   |
+| R5-0106  | 3   | 2   |
+| R5-0108  | 4   | 3   |
+| R5-0109  | 4   | 3   |
+| R5-0110  | 4   | 3   |
+| R6-0102  | 3   | 2   |
+| R6-0103  | 3   | 2   |
+| R6-0105  | 3   | 2   |
+| R6-0106  | 3   | 2   |
+| R7-0102  | 3   | 2   |
+| R7-0103  | 3   | 2   |
+| R7-0106  | 3   | 2   |
+| R7-0107  | 3   | 2   |
+| R8-0106  | 3   | 2   |
+| R8-0107  | 3   | 2   |
+| R9-0103  | 3   | 2   |
+| R9-0108  | 4   | 3   |
+| R9-0109  | 4   | 3   |
+| R9-0110  | 3   | 2   |
+
+**Independent check** (sample: Ratio items sorted by id, every 3rd from offset 1, first 50):
+exact agreement 25 of 50, within one step 48 of 50. Where we differ, our tag is higher in 21 and
+lower in 4. Two or more steps apart: R1-0108 (ours 4, model 2) and R6-0108 (ours 4, model 2),
+listed for the lead. The model rates most routine two-step questions 2 where we kept 3; the guide's
+2/3 line ("one or two steps" against "single- or multi-step ... applies or interprets a formula")
+needs a clearer rule before the other strands are re-pitched.
+
+| Item     | Ours | Model | Model's reason                                                                                                           |
+| -------- | ---- | ----- | ------------------------------------------------------------------------------------------------------------------------ |
+| R1-0102  | 3    | 2     | A routine unit conversion using one known fact twice for squared units (m to cm, then square the scale factor).          |
+| R1-0105  | 3    | 2     | A routine unit conversion in one or two steps: convert km to m and hours to seconds.                                     |
+| R1-0108  | 4    | 2     | One routine conversion from m/s to km/h, using recall of 1 m/s = 3.6 km/h.                                               |
+| R10-0103 | 3    | 2     | It’s a routine proportion calculation in one or two steps using a constant rate.                                         |
+| R10-0106 | 3    | 2     | One routine proportional step using identical rates: more pipes means less time.                                         |
+| R10-0109 | 3    | 2     | It asks for a routine check of proportionality from a small table by spotting the constant ratio y/x = 2.5.              |
+| R10-0112 | 1    | 2     | Routine two-step calculation: find the cost of 1 apple, then scale up to 6.                                              |
+| R11-0103 | 3    | 2     | A routine two-step calculation: use time = distance ÷ speed, then convert hours to minutes.                              |
+| R11-0109 | 3    | 2     | It needs a routine comparison of unit prices in one or two steps.                                                        |
+| R12-0102 | 4    | 3     | Uses a standard similarity/volume scale-factor procedure: find the linear scale factor then cube it and apply it to the  |
+| R12-0105 | 4    | 3     | Uses a standard similarity fact: convert volume ratio to linear scale factor by cube root, then apply it to the height.  |
+| R12-0108 | 2    | 1     | This is simple recall of a basic fact about similar right-angled triangles and trig ratios, with no calculation needed.  |
+| R12-0111 | 2    | 1     | Simple recall of the square-root relationship between area and length scale factors in one routine step.                 |
+| R13-0106 | 3    | 2     | Use the inverse proportion form y = k/x, then substitute one pair of values to find k and write the formula.             |
+| R14-0103 | 3    | 2     | It’s a routine two-step slope calculation from two points on a straight-line graph: find the change in volume and divide |
+| R14-0106 | 2    | 1     | Simple recall of the defining graph for direct proportion: a straight line through the origin.                           |
+| R15-0107 | 2    | 1     | Recall of a single fact: the gradient of a tangent on a distance-time graph gives instantaneous speed.                   |
+| R16-0105 | 4    | 3     | It needs a routine multi-step percentage increase, applying repeated multipliers over two years.                         |
+| R16-0108 | 3    | 2     | Three routine repeated multiplications by 0.9; a straightforward procedure with no method choice or interpretation.      |
+| R16-0111 | 1    | 2     | A routine two-step percentage increase: apply 10% growth twice to £100.                                                  |
+| R2-0110  | 1    | 2     | One routine scale-calculation step: multiply 3 cm by 50 to get the real height.                                          |
+| R3-0102  | 3    | 2     | A routine two-step conversion and simplification: convert 2 hours to 120 minutes, then write 35/120 and simplify.        |
+| R5-0109  | 3    | 2     | Routine ratio problem: use 1:4, so 30 kg is 4 parts, find 1 part then total 5 parts.                                     |
+| R5-0112  | 1    | 2     | Routine two-step ratio question: find total parts, then the larger share.                                                |
+| R6-0108  | 4    | 2     | It’s a routine one- or two-step algebra setup and solve: use r = 3/4b and r + b = 35 to find b.                          |
+
+### Second pass under the step-count rule, 2026-12-01
+
+The lead adopted a countable 2 / 3 line (see "Counting steps" in [the guide](DIFFICULTY.md)) and
+the Ratio strand was pitched again against it. 55 items changed from the first pass
+(R12-0105 by two steps: the volume ratio is given, so it is a cube root and one multiplication;
+R11-0105 and R11-0107 up one, because they use density with a different subject).
+
+| Item     | Before | Step rule |
+| -------- | ------ | --------- |
+| R1-0102  | 3      | 2         |
+| R1-0104  | 3      | 2         |
+| R1-0106  | 4      | 3         |
+| R1-0108  | 4      | 3         |
+| R2-0102  | 3      | 2         |
+| R2-0108  | 3      | 2         |
+| R3-0102  | 3      | 2         |
+| R3-0104  | 3      | 2         |
+| R3-0108  | 3      | 2         |
+| R4-0104  | 3      | 2         |
+| R5-0105  | 3      | 2         |
+| R5-0107  | 3      | 2         |
+| R5-0108  | 3      | 2         |
+| R5-0109  | 3      | 2         |
+| R6-0104  | 3      | 2         |
+| R6-0107  | 4      | 3         |
+| R6-0108  | 4      | 3         |
+| R7-0104  | 3      | 2         |
+| R7-0108  | 3      | 2         |
+| R8-0102  | 3      | 2         |
+| R8-0104  | 3      | 2         |
+| R8-0105  | 3      | 2         |
+| R9-0106  | 3      | 2         |
+| R9-0107  | 3      | 2         |
+| R10-0102 | 3      | 2         |
+| R10-0103 | 3      | 2         |
+| R10-0104 | 3      | 2         |
+| R10-0105 | 3      | 2         |
+| R10-0106 | 3      | 2         |
+| R10-0108 | 3      | 2         |
+| R10-0109 | 3      | 2         |
+| R11-0105 | 2      | 3         |
+| R11-0107 | 2      | 3         |
+| R12-0102 | 4      | 3         |
+| R12-0103 | 4      | 3         |
+| R12-0105 | 4      | 2         |
+| R13-0102 | 3      | 2         |
+| R13-0103 | 3      | 2         |
+| R13-0104 | 3      | 2         |
+| R13-0105 | 3      | 2         |
+| R13-0106 | 3      | 2         |
+| R14-0102 | 3      | 2         |
+| R14-0103 | 3      | 2         |
+| R14-0104 | 3      | 2         |
+| R14-0105 | 3      | 2         |
+| R14-0108 | 3      | 2         |
+| R15-0103 | 3      | 2         |
+| R16-0101 | 3      | 2         |
+| R16-0102 | 3      | 2         |
+| R16-0103 | 3      | 2         |
+| R16-0104 | 3      | 2         |
+| R16-0105 | 4      | 3         |
+| R16-0106 | 3      | 2         |
+| R16-0108 | 3      | 2         |
+| R16-0110 | 3      | 2         |
+
+**Independent check, second pass.** The same 50-item sample (offset 1) and a fresh 50 (offset 2),
+rated blind by `openai:gpt-5.4-2026-03-05` against the updated guide: exact agreement 29 of 50
+and 30 of 50, within one step 50 of 50 in both, nothing two steps apart. Of the 41
+disagreements, 32 are on the 1 / 2 line and 9 on the 2 / 3 line. The 1 / 2 line is not yet a
+step count ("one routine step with simple numbers" against "at most two steps"): the model rates
+single-step and recall items 1 where we tag 2, and some two-step flashcards 2 where we tag 1. Taken
+to the lead before the other strands are re-pitched.
+
+### Third pass: the 1 / 2 line counted too, 2026-12-01
+
+The lead made the 1 / 2 line a step count as well (1 = recall or exactly one step; 2 = two steps, or
+one step needing a recalled formula or one unit conversion) and ruled that this is the last tuning
+round: where the written rule and another rater disagree, the item keeps its rule-based tag.
+61 items changed.
+
+| Item     | Before | 1 / 2 rule |
+| -------- | ------ | ---------- |
+| R1-0110  | 2      | 1          |
+| R2-0103  | 2      | 1          |
+| R2-0106  | 2      | 1          |
+| R2-0107  | 2      | 1          |
+| R3-0101  | 2      | 1          |
+| R3-0105  | 2      | 1          |
+| R3-0106  | 2      | 1          |
+| R3-0107  | 2      | 1          |
+| R4-0102  | 2      | 1          |
+| R4-0103  | 2      | 1          |
+| R4-0104  | 2      | 1          |
+| R4-0106  | 2      | 1          |
+| R4-0107  | 2      | 1          |
+| R4-0108  | 2      | 1          |
+| R4-0109  | 2      | 1          |
+| R5-0105  | 2      | 1          |
+| R5-0107  | 2      | 1          |
+| R5-0112  | 1      | 2          |
+| R5-0113  | 2      | 1          |
+| R6-0101  | 2      | 1          |
+| R6-0102  | 2      | 1          |
+| R6-0103  | 2      | 1          |
+| R6-0104  | 2      | 1          |
+| R6-0106  | 2      | 1          |
+| R6-0111  | 2      | 1          |
+| R8-0101  | 2      | 1          |
+| R8-0102  | 2      | 1          |
+| R8-0103  | 2      | 1          |
+| R8-0104  | 2      | 1          |
+| R8-0105  | 2      | 1          |
+| R8-0106  | 2      | 1          |
+| R8-0107  | 2      | 1          |
+| R9-0101  | 2      | 1          |
+| R10-0107 | 2      | 1          |
+| R10-0111 | 2      | 1          |
+| R10-0112 | 1      | 2          |
+| R11-0108 | 2      | 1          |
+| R11-0110 | 2      | 1          |
+| R12-0101 | 2      | 1          |
+| R12-0104 | 2      | 1          |
+| R12-0106 | 2      | 1          |
+| R12-0107 | 2      | 1          |
+| R12-0108 | 2      | 1          |
+| R12-0111 | 2      | 1          |
+| R13-0101 | 2      | 1          |
+| R13-0107 | 2      | 1          |
+| R13-0108 | 2      | 1          |
+| R13-0112 | 2      | 1          |
+| R14-0106 | 2      | 1          |
+| R14-0107 | 2      | 1          |
+| R14-0108 | 2      | 1          |
+| R14-0110 | 2      | 1          |
+| R14-0111 | 1      | 2          |
+| R15-0107 | 2      | 1          |
+| R15-0108 | 2      | 1          |
+| R15-0109 | 1      | 2          |
+| R15-0111 | 1      | 2          |
+| R16-0108 | 2      | 1          |
+| R16-0109 | 2      | 1          |
+| R16-0111 | 1      | 2          |
+| R16-0112 | 1      | 2          |
+
+**Independent check, third pass.** Same two samples, same model, updated guide: exact agreement
+40 of 50 (offset 1) and 42 of 50 (offset 2), within one step 49 of 50 and 50 of 50.
+
+Note on the one item two steps apart: R16-0108 ("a value of 2000 is multiplied by 0.9 every year;
+the value after 3 years") is ours 1, model 3. The model counts three multiplications; the rule
+takes the shortest routine method, one line (2000 × 0.9³, with the multiplier given), so it is a 1
+and keeps that tag.
+
+### Correction: repeated multipliers, 2026-12-01
+
+The lead ruled that applying the same multiplier n times is at least two steps (forming the power,
+then multiplying), and that a "recalled formula" is only one on the guide's closed list. Under that
+line R16-0108 moves 1 → 2, and the compound-change items that also have to find the multiplier
+from a percentage move 2 → 3: R16-0101, R16-0102, R16-0103, R16-0104, R16-0106 and R16-0110. No
+other Ratio item used a formula outside the list.
+
+## Probability (P1 to P9), 2026-12-01
+
+Pitched against the guide as it stands after the Ratio rounds (counted 1 / 2 / 3 lines, the closed
+list of recalled formulas, repeated multipliers). 67 of 113 items changed: 66 down, one up
+(P6-0101, a three-step Venn count). Most of the drop is one-step questions on basic facts
+(P(not A), expected frequency, relative frequency, counting outcomes), which are 1s under the
+closed list. The four 4s (P8-0104, P8-0107, P9-0107, P9-0115) are taught tree or complement
+routines, not a choice of method, so they are 3s.
+
+| Item    | Old | New |
+| ------- | --- | --- |
+| P1-0101 | 2   | 1   |
+| P1-0102 | 2   | 1   |
+| P1-0103 | 3   | 1   |
+| P1-0105 | 2   | 1   |
+| P1-0106 | 3   | 2   |
+| P1-0107 | 3   | 2   |
+| P2-0102 | 2   | 1   |
+| P2-0105 | 3   | 1   |
+| P2-0106 | 3   | 1   |
+| P2-0107 | 2   | 1   |
+| P2-0111 | 3   | 1   |
+| P3-0103 | 2   | 1   |
+| P3-0106 | 2   | 1   |
+| P3-0107 | 3   | 1   |
+| P3-0108 | 2   | 1   |
+| P3-0112 | 3   | 2   |
+| P4-0106 | 2   | 1   |
+| P4-0112 | 2   | 1   |
+| P5-0101 | 2   | 1   |
+| P5-0102 | 2   | 1   |
+| P5-0103 | 3   | 1   |
+| P5-0105 | 2   | 1   |
+| P5-0106 | 2   | 1   |
+| P6-0101 | 2   | 3   |
+| P6-0102 | 2   | 1   |
+| P6-0103 | 2   | 1   |
+| P6-0104 | 3   | 1   |
+| P6-0106 | 2   | 1   |
+| P6-0107 | 2   | 1   |
+| P6-0108 | 2   | 1   |
+| P6-0109 | 2   | 1   |
+| P6-0112 | 2   | 1   |
+| P6-0113 | 2   | 1   |
+| P6-0114 | 3   | 1   |
+| P7-0103 | 3   | 2   |
+| P7-0104 | 3   | 2   |
+| P7-0105 | 2   | 1   |
+| P7-0106 | 3   | 2   |
+| P7-0108 | 3   | 2   |
+| P8-0101 | 2   | 1   |
+| P8-0102 | 2   | 1   |
+| P8-0103 | 3   | 2   |
+| P8-0104 | 4   | 3   |
+| P8-0106 | 3   | 1   |
+| P8-0107 | 4   | 3   |
+| P8-0108 | 3   | 1   |
+| P8-0111 | 2   | 1   |
+| P8-0112 | 3   | 1   |
+| P8-0113 | 2   | 1   |
+| P9-0101 | 3   | 2   |
+| P9-0102 | 3   | 1   |
+| P9-0103 | 3   | 1   |
+| P9-0104 | 3   | 1   |
+| P9-0105 | 3   | 1   |
+| P9-0106 | 4   | 3   |
+| P9-0107 | 4   | 3   |
+| P9-0108 | 2   | 1   |
+| P9-0109 | 2   | 1   |
+| P9-0110 | 2   | 1   |
+| P9-0111 | 2   | 1   |
+| P9-0112 | 3   | 2   |
+| P9-0113 | 2   | 1   |
+| P9-0114 | 2   | 1   |
+| P9-0115 | 4   | 3   |
+| P9-0116 | 3   | 1   |
+| P9-0117 | 3   | 1   |
+| P9-0118 | 3   | 2   |
+
+**Independent check.** Two samples (offset 1 and offset 2), rated blind by
+`openai:gpt-5.4-2026-03-05` against the guide: exact agreement 36 of 50 and 37 of 50, within one
+step 49 of 50 and 48 of 50, before the four 4s were moved to 3. With those moved, P8-0104 is
+within one step and P8-0107 agrees.
+
+Nearly all the remaining disagreements are the model counting a line with two operations as one
+step ("1 − 0.3 − 0.25", "add the frequencies and subtract from 200"); the guide counts each
+operation, so those items keep 2. One item stays two steps apart: P4-0104 (probabilities 0.1, 0.3,
+x and x; find x) is ours 3, model 1. Forming 0.4 + 2x = 1, subtracting and dividing is three steps
+under the rule, so it keeps 3 (lead ruling: the written rule wins).
+
 ## Statistics (S1 to S6), 2026-12-01
 
 Pitched against the guide. 51 of 89 items changed (47 down, 4 up).
