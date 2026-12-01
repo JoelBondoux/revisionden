@@ -986,7 +986,10 @@ Tags: #product #rules #limits #defaults
   but hides the item only for that family (`hides_globally` false, so it never keeps the item
   hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
   later, so a newer item version lifts it). A report of a content id not in the database is
-  refused (404). The
+  refused (404). When two of a family's reports of the same item race, every hide for everyone
+  stays backed by an open, counted report: a family-only winner takes over the loser's hide
+  (slot kept), otherwise the loser's slot is refunded, and a loser whose hide landed after the
+  winner was decided "no error" releases the item again (F35). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan
