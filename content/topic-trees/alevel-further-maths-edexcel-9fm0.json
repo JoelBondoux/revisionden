@@ -1,0 +1,1140 @@
+{
+  "id": "alevel-further-maths-edexcel-9fm0",
+  "subject": "alevel-further-maths",
+  "board": "edexcel",
+  "specification": {
+    "code": "9FM0",
+    "title": "A Level Further Mathematics (9FM0) specification",
+    "url": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/a-level-l3-further-mathematics-specification.pdf",
+    "version": "Issue 4"
+  },
+  "notes": "Board: A-Level target boards (owner, 2026-11-27). Compulsory core only: sections A to I of the prescribed core in the DfE subject content (DFE-00707-2014), which every A-Level Further Maths specification must include. One leaf per DfE content statement (A1 to I9); spec_ref is the DfE statement code, not a Pearson section number. Every quote comes from the DfE document (Open Government Licence v3.0). No Pearson document was opened, quoted or processed (docs/research/pearson-terms-2026-11.md); the specification block is a link only, and its title and issue are as named in that research note. Optional papers (further pure, further statistics, further mechanics, decision) are board-defined and awaiting owner: they are not in this tree. Topic titles are short summaries written for RevisionDen, not source text.",
+  "topics": [
+    {
+      "id": "alevel-fm-core-proof",
+      "title": "Proof",
+      "children": [
+        {
+          "id": "alevel-fm-core-a1",
+          "title": "Proof by induction",
+          "spec_ref": ["A1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section A (Proof), content statement A1 (page 7)",
+              "quote": "Construct proofs using mathematical induction; contexts include sums of series, divisibility, and powers of matrices",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-complex-numbers",
+      "title": "Complex numbers",
+      "children": [
+        {
+          "id": "alevel-fm-core-b1",
+          "title": "Solving quadratic, cubic and quartic equations",
+          "spec_ref": ["B1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B1 (page 7)",
+              "quote": "Solve any quadratic equation with real coefficients; solve cubic or quartic equations with real coefficients (given sufficient information to deduce at least one root for cubics or at least one complex root or quadratic factor for quartics)",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b2",
+          "title": "Arithmetic with complex numbers; real and imaginary parts",
+          "spec_ref": ["B2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B2 (page 7)",
+              "quote": "understand and use the terms ‘real part’ and ‘imaginary part’",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b3",
+          "title": "Complex conjugates and conjugate pairs of roots",
+          "spec_ref": ["B3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B3 (page 7)",
+              "quote": "Understand and use the complex conjugate; know that non-real roots of polynomial equations with real coefficients occur in conjugate pairs",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b4",
+          "title": "Argand diagrams",
+          "spec_ref": ["B4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B4 (page 7)",
+              "quote": "Use and interpret Argand diagrams",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b5",
+          "title": "Cartesian and modulus-argument forms",
+          "spec_ref": ["B5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B5 (page 7)",
+              "quote": "Convert between the Cartesian form and the modulus-argument form of a complex number (knowledge of radians is assumed)",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b6",
+          "title": "Multiplying and dividing in modulus-argument form",
+          "spec_ref": ["B6"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B6 (page 7)",
+              "quote": "Multiply and divide complex numbers in modulus-argument form (knowledge of radians and compound angle formulae is assumed)",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b7",
+          "title": "Loci in the Argand diagram",
+          "spec_ref": ["B7"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B7 (page 7)",
+              "quote": "Construct and interpret simple loci in the Argand diagram such as",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b8",
+          "title": "De Moivre's theorem",
+          "spec_ref": ["B8"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B8 (page 7)",
+              "quote": "Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b9",
+          "title": "Exponential form of a complex number",
+          "spec_ref": ["B9"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B9 (page 7)",
+              "quote": "Know and use the definition",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b10",
+          "title": "nth roots of a complex number",
+          "spec_ref": ["B10"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B10 (page 7)",
+              "quote": "and know that they form the vertices of a regular",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-b11",
+          "title": "Roots of unity in geometric problems",
+          "spec_ref": ["B11"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section B (Complex numbers), content statement B11 (page 7)",
+              "quote": "Use complex roots of unity to solve geometric problems",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-matrices",
+      "title": "Matrices",
+      "children": [
+        {
+          "id": "alevel-fm-core-c1",
+          "title": "Adding, subtracting and multiplying matrices",
+          "spec_ref": ["C1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C1 (page 7)",
+              "quote": "Add, subtract and multiply conformable matrices; multiply a matrix by a scalar",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c2",
+          "title": "Zero and identity matrices",
+          "spec_ref": ["C2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C2 (page 7)",
+              "quote": "Understand and use zero and identity matrices",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c3",
+          "title": "Matrices as linear transformations",
+          "spec_ref": ["C3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C3 (page 8)",
+              "quote": "Use matrices to represent linear transformations in 2-D; successive transformations; single transformations in 3-D",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c4",
+          "title": "Invariant points and lines",
+          "spec_ref": ["C4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+              "quote": "Find invariant points and lines for a linear transformation",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c5",
+          "title": "Determinants as scale factors",
+          "spec_ref": ["C5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C5 (page 8)",
+              "quote": "and 3 x 3 matrices and interpret as scale factors, including the effect on orientation",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c6",
+          "title": "Singular matrices and inverse matrices",
+          "spec_ref": ["C6"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+              "quote": "Understand and use singular and non-singular matrices; properties of inverse matrices",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C6 (page 8)",
+              "quote": "Calculate and use the inverse of non-singular 2 x 2 matrices",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c7",
+          "title": "Solving three simultaneous equations with the inverse matrix",
+          "spec_ref": ["C7"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+              "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-c8",
+          "title": "Geometric meaning of three simultaneous equations",
+          "spec_ref": ["C8"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section C (Matrices), content statement C8 (page 8)",
+              "quote": "Interpret geometrically the solution and failure of solution of three simultaneous linear equations",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-further-algebra",
+      "title": "Further algebra and functions",
+      "children": [
+        {
+          "id": "alevel-fm-core-d1",
+          "title": "Roots and coefficients of polynomial equations",
+          "spec_ref": ["D1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D1 (page 8)",
+              "quote": "Understand and use the relationship between roots and coefficients of polynomial equations up to quartic equations",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-d2",
+          "title": "Equations with linearly transformed roots",
+          "spec_ref": ["D2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D2 (page 8)",
+              "quote": "Form a polynomial equation whose roots are a linear transformation of the roots of a given polynomial equation (of at least cubic degree)",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-d3",
+          "title": "Sums of integers, squares and cubes",
+          "spec_ref": ["D3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D3 (page 8)",
+              "quote": "Understand and use formulae for the sums of integers, squares and cubes and use these to sum other series",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-d4",
+          "title": "Method of differences",
+          "spec_ref": ["D4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D4 (page 8)",
+              "quote": "Understand and use the method of differences for summation of series including use of partial fractions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-d5",
+          "title": "Finding a Maclaurin series",
+          "spec_ref": ["D5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D5 (page 8)",
+              "quote": "Find the Maclaurin series of a function including the general term",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-d6",
+          "title": "Standard Maclaurin series and where they are valid",
+          "spec_ref": ["D6"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section D (Further algebra and functions), content statement D6 (page 8)",
+              "quote": "Recognise and use the Maclaurin series for",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-further-calculus",
+      "title": "Further calculus",
+      "children": [
+        {
+          "id": "alevel-fm-core-e1",
+          "title": "Improper integrals",
+          "spec_ref": ["E1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E1 (page 8)",
+              "quote": "Evaluate improper integrals where either the integrand is undefined at a value in the range of integration or the range of integration extends to infinity",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-e2",
+          "title": "Volumes of revolution",
+          "spec_ref": ["E2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E2 (page 8)",
+              "quote": "Derive formulae for and calculate volumes of revolution",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-e3",
+          "title": "Mean value of a function",
+          "spec_ref": ["E3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E3 (page 8)",
+              "quote": "Understand and evaluate the mean value of a function",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-e4",
+          "title": "Integration using partial fractions with quadratic factors",
+          "spec_ref": ["E4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E4 (page 8)",
+              "quote": "Integrate using partial fractions (extend to quadratic factors",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-e5",
+          "title": "Differentiating inverse trigonometric functions",
+          "spec_ref": ["E5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E5 (page 9)",
+              "quote": "Differentiate inverse trigonometric functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-e6",
+          "title": "Integration by trigonometric substitution",
+          "spec_ref": ["E6"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section E (Further calculus), content statement E6 (page 9)",
+              "quote": "choose trigonometric substitutions to integrate associated functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-further-vectors",
+      "title": "Further vectors",
+      "children": [
+        {
+          "id": "alevel-fm-core-f1",
+          "title": "Equations of a straight line in 3D",
+          "spec_ref": ["F1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F1 (page 9)",
+              "quote": "Understand and use the vector and Cartesian forms of an equation of a straight line in 3D",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-f2",
+          "title": "Equations of a plane",
+          "spec_ref": ["F2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F2 (page 9)",
+              "quote": "Understand and use the vector and Cartesian forms of the equation of a plane",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-f3",
+          "title": "Scalar product, planes and angles",
+          "spec_ref": ["F3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F3 (page 9)",
+              "quote": "Calculate the scalar product and use it to express the equation of a plane, and to calculate the angle between two lines, the angle between two planes and the angle between a line and a plane",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-f4",
+          "title": "Perpendicular vectors",
+          "spec_ref": ["F4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F4 (page 9)",
+              "quote": "Check whether vectors are perpendicular by using the scalar product",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-f5",
+          "title": "Intersections and perpendicular distances",
+          "spec_ref": ["F5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F5 (page 9)",
+              "quote": "Find the intersection of a line and a plane",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section F (Further vectors), content statement F5 (page 9)",
+              "quote": "Calculate the perpendicular distance between two lines, from a point to a line and from a point to a plane",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-polar-coordinates",
+      "title": "Polar coordinates",
+      "children": [
+        {
+          "id": "alevel-fm-core-g1",
+          "title": "Polar coordinates and converting to and from Cartesian",
+          "spec_ref": ["G1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section G (Polar coordinates), content statement G1 (page 9)",
+              "quote": "Understand and use polar coordinates and be able to convert between polar and cartesian coordinates",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-g2",
+          "title": "Sketching polar curves",
+          "spec_ref": ["G2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section G (Polar coordinates), content statement G2 (page 9)",
+              "quote": "including use of trigonometric functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-g3",
+          "title": "Area enclosed by a polar curve",
+          "spec_ref": ["G3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section G (Polar coordinates), content statement G3 (page 9)",
+              "quote": "Find the area enclosed by a polar curve",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-hyperbolic-functions",
+      "title": "Hyperbolic functions",
+      "children": [
+        {
+          "id": "alevel-fm-core-h1",
+          "title": "Definitions and graphs of sinh, cosh and tanh",
+          "spec_ref": ["H1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section H (Hyperbolic functions), content statement H1 (page 9)",
+              "quote": "including their domains and ranges, and be able to sketch their graphs",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-h2",
+          "title": "Differentiating and integrating hyperbolic functions",
+          "spec_ref": ["H2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section H (Hyperbolic functions), content statement H2 (page 9)",
+              "quote": "Differentiate and integrate hyperbolic functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-h3",
+          "title": "Inverse hyperbolic functions",
+          "spec_ref": ["H3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section H (Hyperbolic functions), content statement H3 (page 9)",
+              "quote": "Understand and be able to use the definitions of the inverse hyperbolic functions and their domains and ranges",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-h4",
+          "title": "Logarithmic forms of inverse hyperbolic functions",
+          "spec_ref": ["H4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section H (Hyperbolic functions), content statement H4 (page 9)",
+              "quote": "Derive and use the logarithmic forms of the inverse hyperbolic functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-h5",
+          "title": "Integration by hyperbolic substitution",
+          "spec_ref": ["H5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section H (Hyperbolic functions), content statement H5 (page 10)",
+              "quote": "choose substitutions to integrate associated functions",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-fm-core-differential-equations",
+      "title": "Differential equations",
+      "children": [
+        {
+          "id": "alevel-fm-core-i1",
+          "title": "Integrating factors",
+          "spec_ref": ["I1"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I1 (page 10)",
+              "quote": "Find and use an integrating factor to solve differential equations of form",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i2",
+          "title": "General and particular solutions",
+          "spec_ref": ["I2"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I2 (page 10)",
+              "quote": "Find both general and particular solutions to differential equations",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i3",
+          "title": "Modelling with differential equations",
+          "spec_ref": ["I3"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I3 (page 10)",
+              "quote": "Use differential equations in modelling in kinematics and in other contexts",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i4",
+          "title": "Second order homogeneous equations",
+          "spec_ref": ["I4"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I4 (page 10)",
+              "quote": "constants by using the auxiliary equation",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i5",
+          "title": "Second order non-homogeneous equations",
+          "spec_ref": ["I5"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I5 (page 10)",
+              "quote": "constants by solving the homogeneous case and adding a particular integral to the complementary function (in cases where f(x) is a polynomial, exponential or trigonometric function)",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i6",
+          "title": "The discriminant and the form of the solution",
+          "spec_ref": ["I6"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I6 (page 10)",
+              "quote": "Understand and use the relationship between the cases when the discriminant of the auxiliary equation is positive, zero and negative and the form of solution of the differential equation",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i7",
+          "title": "Simple harmonic motion",
+          "spec_ref": ["I7"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I7 (page 10)",
+              "quote": "Solve the equation for simple harmonic motion",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i8",
+          "title": "Damped oscillations",
+          "spec_ref": ["I8"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I8 (page 10)",
+              "quote": "Model damped oscillations using",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        },
+        {
+          "id": "alevel-fm-core-i9",
+          "title": "Coupled first order equations",
+          "spec_ref": ["I9"],
+          "citations": [
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "DfE",
+              "title": "Further mathematics AS and A level content",
+              "document_ref": "DFE-00707-2014 (April 2016)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+              "location": "Detailed content statements, section I (Differential equations), content statement I9 (page 10)",
+              "quote": "Analyse and interpret models of situations with one independent variable and two dependent variables as a pair of coupled",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-01T03:03:41Z",
+        "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 3: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 4: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 5: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 6: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 7: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 8: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 9: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 10: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 11: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 12: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 13: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 14: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 15: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 16: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 17: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 18: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 19: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 20: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 21: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 22: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 23: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 24: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 25: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 26: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 27: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 28: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 29: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 30: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 31: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 32: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 33: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 34: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 35: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 36: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 37: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 38: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 39: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 40: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 41: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 42: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 43: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 44: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 45: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 46: found on page 9 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 47: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 48: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 49: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 50: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 51: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 52: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 53: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 54: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 55: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 56: found on page 10 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
+      },
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "notes": "pnpm content:validate: schema, ids and links valid",
+        "at": "2026-12-01T03:04:10Z"
+      }
+    ]
+  }
+}
