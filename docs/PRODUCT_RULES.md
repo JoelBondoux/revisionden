@@ -890,7 +890,9 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   tags their reports "Tester".
 
 - Kinds: **bug**, **idea**, **something confusing**, **other**. (Mistakes in a question keep
-  using "Report a problem" on the item, which quarantines it.) Also, from the interactive lesson
+  using "Report a problem" on the item, which quarantines it: one report per family per item
+  version, and at most 20 a day per family hide an item for everyone; past that a report is kept
+  for triage and hides the item for that family only (F34).) Also, from the interactive lesson
   pilot only, the one-tap **lesson_helped** / **lesson_not_helped** ("Did this help?"), which
   carry the item and no text and do not count towards the 5 a day (W8).
 - Optional text up to 500 characters. Before saving, the same checks as the AI privacy filter
