@@ -16,12 +16,6 @@ import string
 
 from sympy import (
     Abs,
-    Expr,
-    I,
-    N,
-    Pow,
-    Rational,
-    Symbol,
     acos,
     acosh,
     asin,
@@ -32,13 +26,21 @@ from sympy import (
     cosh,
     exp,
     expand,
+    Expr,
+    Function,
+    I,
     log,
+    N,
     pi,
+    Pow,
+    preorder_traversal,
+    Rational,
     simplify,
     sin,
     sinh,
     solve,
     sqrt,
+    Symbol,
     tan,
     tanh,
 )
@@ -223,6 +225,27 @@ def parse_equation(text: str) -> Expr:
     if len(parts) != 2:
         raise ValueError(f"Use exactly one = sign: {text!r}")
     return parse(parts[0]) - parse(parts[1])
+
+
+def _evaluated(tree: Expr) -> Expr:
+    """An unevaluated tree, evaluated in the ordinary way."""
+    return tree.func(*[_evaluated(argument) for argument in tree.args]) if tree.args else tree
+
+
+def restricted_parts(tree: Expr):
+    """The parts of an unevaluated expression that limit where it is defined, each evaluated.
+
+    The one list of what "restricted as written" means, for every mode: every power with a
+    negative or fractional (or non-numeric) exponent, so every denominator and root, and every
+    function applied to something (ln, tan, arg, a modulus). Whether a part would cancel when the
+    whole expression is read makes no difference: ``x^3/x`` reads as ``x^2``, but as written it
+    is not defined at 0. Shared with the A-Level Maths checks (``app/calculus.py``).
+    """
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part.func(*[_evaluated(argument) for argument in part.args])
 
 
 def is_zero(difference: Expr) -> bool:
