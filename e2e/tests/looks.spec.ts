@@ -157,15 +157,24 @@ test('code stays monospace with the dyslexia-friendly font on', async ({ page })
     const root = document.documentElement;
     root.dataset.readingFont = 'dyslexic';
     const pre = document.createElement('pre');
-    pre.innerHTML = '<code>total = <span>0</span></code>';
+    pre.innerHTML = '<code>total = <span>0</span></code><code class="probe">iWm.0_ |lMx</code>';
     const p = document.createElement('p');
     p.textContent = 'Plain words';
     document.querySelector('main')!.append(pre, p);
     const font = (el: Element) => getComputedStyle(el).fontFamily;
-    return { code: font(pre.querySelector('span')!), words: font(p) };
+    // Every character takes the same width, so indentation and columns line up (lead on #524).
+    const probe = pre.querySelector('.probe')!.firstChild!;
+    const widths = Array.from({ length: probe.textContent!.length }, (_, i) => {
+      const range = document.createRange();
+      range.setStart(probe, i);
+      range.setEnd(probe, i + 1);
+      return Math.round(range.getBoundingClientRect().width * 100) / 100;
+    });
+    return { code: font(pre.querySelector('span')!), words: font(p), widths };
   });
   expect(fonts.code).toMatch(/^ui-monospace/);
   expect(fonts.words).toMatch(/^"?OpenDyslexic/);
+  expect(new Set(fonts.widths).size, `character widths ${fonts.widths.join(', ')}`).toBe(1);
 });
 
 test('high contrast drops the page art in every look', async ({ page }) => {

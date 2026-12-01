@@ -1289,7 +1289,11 @@ Tags: #product #rules #limits #defaults
   attributes on `<html>` (`apps/web/src/features/reading/`).
   Code (`pre`, `code`, `kbd`, `samp`) is set in `--font-mono` (a system monospace stack) and keeps it
   under the dyslexia-friendly font, because its indentation and columns carry meaning for program
-  tracing (J18, W29).
+  tracing (J18, W29). Every character in a code block has the same width (e2e `looks.spec.ts`).
+  Not yet OpenDyslexicMono: the bundled `@fontsource/opendyslexic` 5.3.0 has no Mono variant, and its
+  licence and files could not be checked at the official source from the build environment, so
+  code stays in the system monospace until someone verifies the Mono variant's OFL licence there
+  and bundles it with its licence file (lead, #524).
 - Appearance (J8, built): Settings → Appearance, per device in `localStorage` key
   `revisionden.appearance` (`{theme, palette, pattern}`). Theme `system` (default) / `light` /
   `dark`; palette `standard` (default) / `colourblind`; pattern `on` (default) / `off`. Applied as
