@@ -101,6 +101,10 @@ rule or area formula; the ambiguous case must say which triangle), `sector` (arc
 perimeter, segment) and `trig_graph` (period, amplitude, greatest and least value of one wave).
 Angles carry their unit, degrees or radians.
 
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the

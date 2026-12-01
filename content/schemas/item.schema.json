@@ -226,7 +226,8 @@
                   "geometric",
                   "triangle",
                   "sector",
-                  "trig_graph"
+                  "trig_graph",
+                  "equation"
                 ]
               }
             }

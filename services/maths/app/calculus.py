@@ -77,21 +77,30 @@ def _evaluated(tree: Expr) -> Expr:
     return tree.func(*[_evaluated(arg) for arg in tree.args]) if tree.args else tree
 
 
+def restricted_parts(tree: Expr):
+    """The parts of an unevaluated expression that limit where it is defined, each evaluated.
+
+    The one list of what "restricted as written" means: every power with a negative or
+    fractional (or non-numeric) exponent, so every denominator and root, and every function
+    applied to something (ln, tan, an inverse trig function). Whether a part would cancel when
+    the whole expression is read makes no difference.
+    """
+    for part in preorder_traversal(tree):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if part.is_Pow or isinstance(part, Function):
+            yield part.func(*[_evaluated(arg) for arg in part.args])
+
+
 def written_domain(text: str, x: Symbol, within=S.Reals):
     """The real values of x (inside ``within``) where the expression AS WRITTEN is defined.
 
     The one domain decision for every rule. Reading x^3/x gives x^2, which is defined at 0, and
     differentiating ln(x) gives 1/x, which is defined at -1; the written function is defined at
-    neither. So the domain is taken from the unevaluated expression: every denominator, root,
-    logarithm and other restricted part counts, whether or not it would cancel.
+    neither. So the domain is taken from the unevaluated expression (``restricted_parts``).
     """
     domain = within
-    for part in preorder_traversal(read(text, evaluate=False)):
-        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
-            continue
-        if not (part.is_Pow or isinstance(part, Function)):
-            continue
-        piece = part.func(*[_evaluated(arg) for arg in part.args])
+    for piece in restricted_parts(read(text, evaluate=False)):
         if x not in piece.free_symbols:
             if piece.has(zoo, nan, oo, -oo) or piece.is_real is False:
                 raise ValueError(f"{text} is not defined in the real numbers")

@@ -25,6 +25,8 @@ Each check has an ``id`` and a ``kind``:
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
 - A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector`` and ``trig_graph``.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
@@ -43,8 +45,8 @@ from typing import Callable, TextIO
 from sympy import N, Rational
 
 from app import (
-    calculus, coordinate, facts, functions, partial_fractions, sequences,
-    trigonometry,
+    calculus, coordinate, equation, facts, functions, partial_fractions,
+    sequences, trigonometry,
 )
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
@@ -175,6 +177,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **calculus.KINDS,
     **functions.KINDS,
     **partial_fractions.KINDS,
+    **equation.KINDS,
     **coordinate.KINDS,
     **sequences.KINDS,
     **trigonometry.KINDS,
