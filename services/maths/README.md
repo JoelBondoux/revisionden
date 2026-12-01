@@ -39,11 +39,51 @@ Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi`, `+ - * / ^ ( )`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
 multiplication (`3x`, `(x+1)(x+2)`) and `^` for powers are understood.
+
+## Modulus
+
+`abs(2x - 1)` and `|2x - 1|` are the same modulus. Bars pair up from left to right, so
+`|x - 1||x + 1|` is a product of two moduli; bars inside bars are refused because `||x| - 3|` can
+be read two ways (write the inner one as `abs(...)`). An equation with a modulus is solved over
+the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a step with a
+modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
+treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
+`packages/core` does not rewrite them.
+
+## Complex mode (opt-in)
+
+`app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
+change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
+the imaginary unit and `e` as Euler's number, and an item asks for them with
+`verify.domain: "complex"`:
+
+| Kind                 | Item                                 | Passes when                                                                                         |
+| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `complex_value`      | numeric                              | the answer is the value of the expression (rounded as usual if asked; a rounded value must be real) |
+| `complex_expression` | worked maths, `method: "expression"` | the answer is the same complex number, written in `verify.form` if one is set                       |
+| `complex_solve`      | worked maths, `method: "solve"`      | the solutions are exactly the distinct complex roots, in any order (each in `verify.form` if set)   |
+
+In complex mode an expression may use `abs(z)` or `|z|`, `arg(z)` (principal value,
+-π < arg z ≤ π), `re(z)`, `im(z)` and `conj(z)`. Forms: `cartesian` (a + bi: a real part and a real
+multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i sin t)`) and
+`exponential` (`r e^(i t)`), the last two with r > 0 and -π < t ≤ π, so
+`3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
+with a space or `*` between letters (`i y`, `i pi/2`). Values are compared exactly where SymPy can,
+otherwise to 40 decimal places. The same input limits apply, and powers are checked before
+anything is worked out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+number, equation lines in one unknown when they have the same complex roots. A final root set is
+written `z = ... or z = ...`. When a `form` is asked, the reply also carries
+`final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
+marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
+means both are right. The field is left out when no complex form was asked, so replies for real
+working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+separate piece of work.
 
 ## Content checks
 

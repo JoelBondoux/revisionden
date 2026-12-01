@@ -113,6 +113,14 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `expanded`) compared with `answer.expression`. Optional `steps` (a model solution) are checked
   line by line.
 
+Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
+allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
+complex mode too. An answer that is a real number stays `numeric`; an answer that is a complex
+number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
+student answers. Details: `services/maths/README.md`.
+
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
 answer is compared by the maths engine instead of word for word.

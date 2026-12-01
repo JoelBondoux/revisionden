@@ -381,6 +381,25 @@ any that reach content by hand, naming the field (for example
 `control character U+0000 in verification.checks[5].notes`). Postgres cannot store `\u0000` in
 jsonb, so one such character fails the whole content sync (22P05).
 
+**Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
+may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
+nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
+**Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
+`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+stays an ordinary letter). Methods:
+
+| Item                               | Engine check         | Confirms                                                                                      |
+| ---------------------------------- | -------------------- | --------------------------------------------------------------------------------------------- |
+| numeric                            | `complex_value`      | `answer.value` is the value of `verify.expression` (`abs`, `arg`, `re`, `im`, `conj` allowed) |
+| worked maths, `method: expression` | `complex_expression` | `answer.expression` is the same complex number, in `verify.form` if set                       |
+| worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order                          |
+
+`verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional
