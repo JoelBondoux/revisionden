@@ -209,7 +209,11 @@
                   "cs_logic_equivalence",
                   "complex_value",
                   "complex_expression",
-                  "complex_solve"
+                  "complex_solve",
+                  "matrix_value",
+                  "matrix_choice",
+                  "roots_value",
+                  "roots_expression"
                 ]
               }
             }
@@ -414,6 +418,42 @@
         },
         "marks": {
           "$ref": "#/$defs/marks"
+        },
+        "verify": {
+          "type": "object",
+          "required": ["domain", "options"],
+          "properties": {
+            "domain": {
+              "const": "matrix"
+            },
+            "where": {
+              "type": "object",
+              "maxProperties": 10,
+              "propertyNames": {
+                "pattern": "^[A-Za-z]$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/maths"
+              },
+              "description": "Matrices the question names, each with a single letter, written by rows; a later one may use the earlier ones."
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": {
+                  "$ref": "#/$defs/maths"
+                }
+              },
+              "description": "For each option, in order, the claims it makes in matrix mode: X = Y, X != Y, defined(X), parallel(u, v), consistent(M, b), with 'not' in front of the last three for the opposite."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Multiple choice worked out by the maths engine (S7): the engine must prove every claim of the keyed option and prove at least one claim of every other option false (services/maths/app/matrix_choice.py). Without it a multiple-choice item is not engine-checked."
         }
       }
     },
@@ -526,7 +566,7 @@
               "$ref": "#/$defs/maths"
             },
             "domain": {
-              "$ref": "#/$defs/complex_domain"
+              "$ref": "#/$defs/verify_domain"
             }
           },
           "additionalProperties": false,
@@ -622,27 +662,73 @@
                   "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
                 },
                 "domain": {
-                  "$ref": "#/$defs/complex_domain"
+                  "$ref": "#/$defs/verify_domain"
                 }
               },
               "additionalProperties": false,
-              "if": {
-                "required": ["domain"]
-              },
-              "then": {
-                "properties": {
-                  "form": {
-                    "$ref": "#/$defs/complex_form"
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "complex"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "$ref": "#/$defs/complex_form"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "matrix"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "not": {
+                      "required": ["domain"]
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "enum": ["factorised", "expanded"]
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "roots"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
                   }
                 }
-              },
-              "else": {
-                "properties": {
-                  "form": {
-                    "enum": ["factorised", "expanded"]
-                  }
-                }
-              }
+              ]
             }
           ]
         },
@@ -657,19 +743,6 @@
         },
         "marks": {
           "$ref": "#/$defs/marks"
-        }
-      },
-      "if": {
-        "required": ["verify"],
-        "properties": {
-          "verify": {
-            "required": ["domain"]
-          }
-        }
-      },
-      "then": {
-        "not": {
-          "required": ["steps"]
         }
       }
     },
@@ -805,6 +878,10 @@
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
+    },
+    "verify_domain": {
+      "enum": ["complex", "matrix", "roots"],
+      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. roots: the maths engine reads roots(p, x, expression), the value of a symmetric expression in the roots alpha, beta, gamma, delta of a polynomial worked out from its coefficients, and transformed(p, x, m x + c, w), the polynomial whose roots are m r + c; the answer is written in ordinary notation, with no form; write verify.expression as transformed(...) = 0 to ask for an equation."
     }
   }
 }

@@ -86,6 +86,9 @@ def _parse_lines(lines: list[str], subject: str | None) -> list["Line"]:
 class WorkingResult:
     first_wrong_line: int | None
     final_answer_correct: bool | None
+    # Complex mode only: False for a right value in the wrong form, True when value and form are
+    # both right, None when no form was asked (or outside complex mode).
+    final_answer_form_ok: bool | None = None
 
 
 LETTER = re.compile(r"[A-Za-z]")
@@ -240,8 +243,27 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     ``expected`` is optional: ``{"solutions": [...]}`` for equations, or
     ``{"expression": "...", "form": ...}`` for expressions (``factorised``, ``expanded`` or an
     answer form from ``app/forms.py``), either with an
-    optional ``subject`` that the final line may state (``t = ...``).
+    optional ``subject`` that the final line may state (``t = ...``). With ``domain: "complex"``
+    the lines are read in complex mode (``app/complex_numbers.py``) and ``form`` may be
+    ``cartesian``, ``modulus_argument`` or ``exponential``.
     """
+    if (expected or {}).get("domain") == "complex":
+        # Opt-in (S7): i is the imaginary unit. Everything below is untouched without the opt-in.
+        from app.complex_numbers import check_complex_working
+
+        return WorkingResult(*check_complex_working(lines, expected))
+    if (expected or {}).get("domain") == "matrix":
+        # Opt-in (S7): square brackets are matrices, written by rows.
+        from app.matrices import check_matrix_working
+
+        return WorkingResult(*check_matrix_working(lines, expected))
+    if (expected or {}).get("domain") == "roots":
+        # Opt-in (S7): roots(p, x, expression) and transformed(p, x, m x + c, w).
+        from app.polynomial_roots import check_roots_working
+
+        return WorkingResult(*check_roots_working(lines, expected))
+    if (expected or {}).get("form") in ("cartesian", "modulus_argument", "exponential"):
+        raise ValueError("a complex form needs domain: complex")
     if not lines:
         raise ValueError("Give at least one line of working")
     if len(lines) > MAX_LINES:

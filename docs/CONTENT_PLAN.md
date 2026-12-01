@@ -116,8 +116,30 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
-`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
-mode yet. Details: `services/maths/README.md`.
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
+complex mode too. An answer that is a real number stays `numeric`; an answer that is a complex
+number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
+student answers. Details: `services/maths/README.md`.
+
+Matrices (A-Level Further Maths): add `verify.domain: "matrix"` and write matrices by rows,
+`[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
+and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
+`worked_maths` with `answer.expression` a matrix.
+
+Roots of polynomials (A-Level Further Maths): add `verify.domain: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
+Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
+multiple choice): give every option its claims in `verify.options`, with
+`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
+on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
+options should be mistakes a student could really make (the other axis, the opposite turn, the
+product the other way round). See `docs/VERIFICATION.md` and `services/maths/README.md`.
 
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
@@ -231,9 +253,28 @@ Computer items cite by location only. All 105 list `facts` and need individual h
 the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
 with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
 quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
-only. The optional papers are awaiting the owner and are not in the tree. Record:
+only. The optional papers are in scope after Core Pure (owner, 2026-12-01) and are not in the tree yet. Record:
 [`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
-Still `draft`; no items yet.
+Still `draft`.
+
+Items, strand B (complex numbers, B1 to B11): 132 draft items in
+`content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
+exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
+(`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
+
+Items, strand C (matrices, C1 to C8): 85 draft items in
+`content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
+79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
+items, and 41 multiple-choice items whose options carry engine claims
+(`verify.domain: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+sourcing record for individual review.
+
+Items, strand D (roots of polynomials, D1 and D2): 28 draft items in
+`content/items/alevel-further-maths/roots-of-polynomials/`, at least 3 per learning point, all
+quotes exact. All 28 are worked out by the maths engine from the coefficients
+(`verify.domain: "roots"`): 15 numeric and 13 worked maths. No multiple choice. D3 to D6 (series)
+are not written yet.
 
 ## Citation conventions (settled while sourcing the pilot)
 
