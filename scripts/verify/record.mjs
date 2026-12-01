@@ -90,15 +90,18 @@ const cleanCheck = (check) =>
  */
 export const TWO_RUN_PASS = '2 of 2 runs passed.';
 
-/** True only for an adversarial-review check that passed under the two-run rule. */
-export function isTwoRunReviewPass(check) {
+/** True only for a check of this name that passed under the two-run rule. */
+export function isTwoRunPass(check, name) {
   return (
-    check?.name === 'adversarial-review' &&
+    check?.name === name &&
     check.result === 'pass' &&
     typeof check.notes === 'string' &&
     check.notes.startsWith(TWO_RUN_PASS)
   );
 }
+
+/** True only for an adversarial-review check that passed under the two-run rule. */
+export const isTwoRunReviewPass = (check) => isTwoRunPass(check, 'adversarial-review');
 
 export function withCheck(data, check) {
   assertWritable(data);

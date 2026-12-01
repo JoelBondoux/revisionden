@@ -88,3 +88,12 @@ test('entriesOf lists each standard result with its own citations (S4)', () => {
     ['gcse-maths-result-b'],
   );
 });
+
+test('isTwoRunPass reads only the check name, a pass and the fixed two-run prefix', async () => {
+  const { isTwoRunPass } = await import('./record.mjs');
+  const c = { name: 'quote-states-result', result: 'pass', notes: '2 of 2 runs passed. | run 1' };
+  assert.equal(isTwoRunPass(c, 'quote-states-result'), true);
+  assert.equal(isTwoRunPass(c, 'adversarial-review'), false);
+  assert.equal(isTwoRunPass({ ...c, notes: 'one run' }, 'quote-states-result'), false);
+  assert.equal(isTwoRunPass({ ...c, result: 'fail' }, 'quote-states-result'), false);
+});

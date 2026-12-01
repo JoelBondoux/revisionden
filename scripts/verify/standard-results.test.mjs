@@ -3,7 +3,7 @@
 // owner's one-batch sign-off of a generated one-page list.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runQuoteStatesResult, signOffList } from './standard-results.mjs';
+import { runEngineProof, runQuoteStatesResult, signOffList } from './standard-results.mjs';
 
 const AT = () => new Date('2026-12-01T13:00:00Z');
 const pass = (name, extra = {}) => ({
@@ -161,4 +161,57 @@ test('the sign-off list says when a needed check ran and failed', () => {
   const failed = { ...pass('quote-states-result'), result: 'fail' };
   const md = signOffList(content(result([pass('quote-check'), failed])));
   assert.match(md, /Ready for sign-off: no \(quote-states-result failed\)/);
+});
+
+const engineResult = (
+  engine = { kind: 'identity', equation: '(a - 0)**2 + (0 - b)**2 = a**2 + b**2' },
+) => ({
+  ...result([]),
+  route: 'engine',
+  engine,
+});
+
+test('an engine result is proved by the maths engine and recorded as a maths-engine check', async () => {
+  const seen = [];
+  const maths = async (checks) => {
+    seen.push(...checks);
+    return checks.map((c) => ({ id: c.id, ok: true }));
+  };
+  const r = await runEngineProof(engineResult(), maths, { now: AT });
+  assert.equal(seen[0].id, 'gcse-maths-result-circle-area');
+  assert.equal(seen[0].kind, 'identity');
+  assert.equal(r.result, 'pass');
+  assert.equal(r.check.name, 'maths-engine');
+  assert.equal(r.check.tool, 'revisionden-maths-engine');
+  assert.equal(r.check.at, '2026-12-01T13:00:00Z');
+  assert.match(
+    r.check.notes,
+    /identity proved: \(a - 0\)\*\*2 \+ \(0 - b\)\*\*2 = a\*\*2 \+ b\*\*2/,
+  );
+});
+
+test('a failed engine proof is recorded as a fail with the engine error', async () => {
+  const maths = async (checks) => checks.map((c) => ({ id: c.id, ok: false, error: 'not true' }));
+  const r = await runEngineProof(engineResult(), maths, { now: AT });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /identity not proved: not true/);
+});
+
+test('only engine-route results with an engine proof are proved this way', async () => {
+  const maths = async () => [];
+  await assert.rejects(runEngineProof(result(), maths, { now: AT }), /only engine-route results/);
+  await assert.rejects(
+    runEngineProof({ ...engineResult(), engine: undefined }, maths, { now: AT }),
+    /has no engine proof/,
+  );
+});
+
+test('the sign-off list marks a definition for individual approval, not the batch', () => {
+  const def = {
+    ...result([]),
+    route: 'definition',
+    needs_human_approval: true,
+    citations: [],
+  };
+  assert.match(signOffList(content(def)), /Ready for sign-off: yes, individually \(a definition\)/);
 });

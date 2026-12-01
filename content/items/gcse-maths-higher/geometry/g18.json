@@ -121,7 +121,10 @@
   },
   {
     "id": "gcse-maths-h-g18-0102",
-    "relies_on": ["gcse-maths-result-circle-circumference"],
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g18",
     "type": "numeric",
     "difficulty": 3,
@@ -605,7 +608,10 @@
   },
   {
     "id": "gcse-maths-h-g18-0106",
-    "relies_on": ["gcse-maths-result-circle-circumference"],
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g18",
     "type": "numeric",
     "difficulty": 4,
@@ -1060,7 +1066,10 @@
   },
   {
     "id": "gcse-maths-h-g18-0111",
-    "relies_on": ["gcse-maths-result-circle-circumference"],
+    "relies_on": [
+      "gcse-maths-result-circle-circumference",
+      "gcse-maths-result-circle-radius-diameter"
+    ],
     "topic": "gcse-maths-h-g18",
     "type": "numeric",
     "difficulty": 4,

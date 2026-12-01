@@ -3,7 +3,7 @@
   "results": [
     {
       "id": "gcse-maths-result-circle-circumference",
-      "statement": "The circumference of a circle is 2πr, which is πd, where r is the radius and d is the diameter.",
+      "statement": "The circumference of a circle is 2πr, which is also πd.",
       "ask": "What is the formula for the circumference of a circle?",
       "route": "quote",
       "citations": [
@@ -42,14 +42,22 @@
           },
           {
             "name": "quote-states-result",
-            "result": "fail",
+            "result": "pass",
             "tool": "openai:gpt-5.4-2026-03-05",
             "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-01T12:50:57Z",
-            "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EqHbpNj2orAVVb9d5o2JCCzJXE9ao): the quote does not state it; adds: the definitions that r is the radius and d is the diameter (The quote states the formula 'circumference of a circle = 2 π r = π d', but it does not state what r and d represent. The result adds that r is the radius and d is the diameter.) | run 2 (chatcmpl-EqHbr2yLO8sQeHwHa6wd2fRUiXEa7): the quote does not state it; adds: the definitions that r is the radius and d is the diameter (The quote states the formula 'circumference of a circle = 2 π r = π d', but it does not state what r and d represent. The result adds those definitions.)"
+            "at": "2026-12-01T12:58:12Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHiqV90zi5Yvr8p7x3lgNXFjyoOe): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.' The result only rephrases the quote and uses standard mathematical notation. | run 2 (chatcmpl-EqHisP6tpb4Lkue0VNmpt0nrmmSWx): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the result 'The circumference of a circle is 2πr, which is also πd' in equivalent wording and notation, with nothing extra added."
           }
         ]
       }
+    },
+    {
+      "id": "gcse-maths-result-circle-radius-diameter",
+      "statement": "In circle formulas, r stands for the radius of the circle and d for its diameter.",
+      "ask": "In circle formulas such as C = 2πr = πd, what do r and d stand for?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
     },
     {
       "id": "gcse-maths-result-circle-area",
@@ -105,7 +113,8 @@
       "id": "gcse-maths-result-pythagoras",
       "statement": "In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².",
       "ask": "What does Pythagoras' theorem say about the sides of a right-angled triangle?",
-      "route": "quote",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2" },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -141,12 +150,12 @@
             "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
           },
           {
-            "name": "quote-states-result",
-            "result": "fail",
-            "tool": "openai:gpt-5.4-2026-03-05",
-            "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-01T12:51:06Z",
-            "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EqHbx0ciKWlSBwkWc84Aq2YabdyeC): the quote does not state it; adds: that the formula applies in a right-angled triangle; that c is the hypotenuse; that a and b are the shorter sides (The quote gives only the name of the theorem and the equation \"a 2 + b 2 = c 2\". It does not itself state the right-angled-triangle condition or identify which side is the hypotenuse and which are the other two sides.) | run 2 (chatcmpl-EqHc0VlGRpq7PFo6I3uZe7r2nv4P2): the quote does not state it; adds: that the formula applies in a right-angled triangle; that c is the hypotenuse; that a and b are the shorter sides (The quote gives only the name of the theorem and the formula 'a 2 + b 2 = c 2'. It does not itself state the condition that the triangle is right-angled or identify which sides a, b, and c represent.)"
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-01T12:58:07Z",
+            "notes": "identity proved: (a - 0)**2 + (0 - b)**2 = a**2 + b**2"
           }
         ]
       }

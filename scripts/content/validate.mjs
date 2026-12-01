@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters, isTwoRunReviewPass, TWO_RUN_PASS } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -143,6 +143,8 @@ function standardResultErrors(content) {
       if (r.route === 'definition' && r.needs_human_approval !== true) {
         fail('a definition needs needs_human_approval: true (individual approval)');
       }
+      if (r.route === 'engine' && !r.engine)
+        fail('an engine result needs an engine proof (engine)');
       if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
         fail('the quote route needs a quoted DfE or gov.uk citation');
       }
@@ -154,11 +156,10 @@ function standardResultErrors(content) {
       }
       if (r.verification.status === 'verified') {
         for (const check of ROUTE_CHECKS[r.route] ?? []) {
-          const ok = r.verification.checks.some(
-            (c) =>
-              c.name === check &&
-              c.result === 'pass' &&
-              (check !== 'quote-states-result' || String(c.notes ?? '').startsWith(TWO_RUN_PASS)),
+          const ok = r.verification.checks.some((c) =>
+            check === 'quote-states-result'
+              ? isTwoRunPass(c, check)
+              : c.name === check && c.result === 'pass',
           );
           if (!ok) fail(`a verified ${r.route} result needs a passing ${check} check`);
         }

@@ -81,8 +81,33 @@ test('--list prints the sign-off list', async () => {
   assert.match(lines.join('\n'), /^# Standard results for sign-off/);
 });
 
+test('--engine proves draft engine results and --write records the maths-engine check', async () => {
+  const root = fixture();
+  const file = join(root, 'standard-results', 'gcse-maths.json');
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  data.results[0] = {
+    ...data.results[0],
+    route: 'engine',
+    engine: { kind: 'identity', equation: 'a + b = b + a' },
+  };
+  writeFileSync(file, JSON.stringify(data, null, 2));
+  const lines = [];
+  const code = await run(['--content', root, '--engine', '--write'], {
+    out: (l) => lines.push(l),
+    err: (l) => lines.push(l),
+    maths: async (checks) => checks.map((c) => ({ id: c.id, ok: true })),
+    engineVersion: 'sympy test',
+    now: () => new Date('2026-12-01T13:00:00Z'),
+  });
+  assert.equal(code, 0, lines.join('\n'));
+  const saved = JSON.parse(readFileSync(file, 'utf8'));
+  const check = saved.results[0].verification.checks.find((c) => c.name === 'maths-engine');
+  assert.equal(check.result, 'pass');
+  assert.equal(check.tool_version, 'sympy test');
+});
+
 test('it needs --check or --list', async () => {
   const lines = [];
   assert.equal(await run([], { err: (l) => lines.push(l) }), 2);
-  assert.match(lines.join('\n'), /--check <provider> or --list/);
+  assert.match(lines.join('\n'), /--check <provider>, --engine or --list/);
 });

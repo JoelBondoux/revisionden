@@ -105,6 +105,42 @@ export async function runQuoteStatesResult(result, provider, { now = () => new D
   };
 }
 
+const ENGINE_TOOL = 'revisionden-maths-engine';
+
+const describe = (engine) =>
+  Object.entries(engine)
+    .filter(([k]) => k !== 'kind')
+    .map(([, v]) => v)
+    .join('; ');
+
+/** Proves one engine-route result with the maths engine: { id, result, check }. */
+export async function runEngineProof(
+  result,
+  maths,
+  { now = () => new Date(), version = 'unknown' } = {},
+) {
+  if (result.route !== 'engine') throw new Error('only engine-route results are proved this way');
+  if (!result.engine) throw new Error(`${result.id} has no engine proof`);
+  const [r] = await maths([{ id: result.id, ...result.engine }]);
+  const ok = Boolean(r?.ok);
+  const { kind } = result.engine;
+  const verdict = ok ? 'pass' : 'fail';
+  return {
+    id: result.id,
+    result: verdict,
+    check: {
+      name: 'maths-engine',
+      result: verdict,
+      tool: ENGINE_TOOL,
+      tool_version: version,
+      at: stamp(now()),
+      notes: ok
+        ? `${kind} proved: ${describe(result.engine)}`
+        : `${kind} not proved: ${r?.error ?? 'no result from the maths engine'}`,
+    },
+  };
+}
+
 // The model checks each route needs before the owner's sign-off (validate.mjs adds human-approval).
 const BEFORE_SIGN_OFF = {
   quote: ['quote-check', 'quote-states-result'],
@@ -148,7 +184,7 @@ export function signOffList(content) {
       lines.push(
         `- Status: ${r.verification?.status}`,
         `- Checks passed: ${checks.filter((n) => n !== 'grounded-writing').join(', ') || 'none'}`,
-        `- Ready for sign-off: ${missing.length ? `no (${missing.map(why).join(', ')})` : 'yes'}`,
+        `- Ready for sign-off: ${missing.length ? `no (${missing.map(why).join(', ')})` : r.route === 'definition' ? 'yes, individually (a definition)' : 'yes'}`,
         `- Items relying on it (${items.length}): ${items.join(', ') || 'none'}`,
         '',
       );

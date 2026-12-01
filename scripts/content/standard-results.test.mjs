@@ -52,6 +52,7 @@ const result = (overrides = {}) => ({
   statement: GRADIENT,
   ask: 'How do you work out the gradient of the line through two points?',
   route: 'engine',
+  engine: { kind: 'identity', equation: 'a + b = b + a' },
   verification: draft(),
   ...overrides,
 });
@@ -399,4 +400,14 @@ test('an edit to a verified standard result needs a higher version', () => {
     verification: { ...edited.verification, status: 'draft', version: 2 },
   };
   assert.deepEqual(immutabilityErrors(before, withResult(bumped, [])), []);
+});
+
+test('an engine result needs an engine proof to run', async () => {
+  const none = withResult(result({ route: 'engine', engine: undefined }), []);
+  assert.ok((await messages(none)).some((m) => /an engine result needs an engine proof/.test(m)));
+  const ok = withResult(
+    result({ route: 'engine', engine: { kind: 'identity', equation: 'a + b = b + a' } }),
+    [],
+  );
+  assert.deepEqual(await messages(ok), []);
 });

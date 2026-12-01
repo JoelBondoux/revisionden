@@ -5,13 +5,22 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-maths-result-circle-circumference
 
-- Statement: The circumference of a circle is 2πr, which is πd, where r is the radius and d is the diameter.
+- Statement: The circumference of a circle is 2πr, which is also πd.
 - Route: quote
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 17 (page 10)
 - Quote: "circumference of a circle = 2 π r = π d"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (quote-states-result failed)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
+- Items relying on it (9): gcse-maths-h-g17-0101, gcse-maths-h-g17-0102, gcse-maths-h-g17-0104, gcse-maths-h-g17-0111, gcse-maths-h-g17-0112, gcse-maths-h-g18-0102, gcse-maths-h-g18-0106, gcse-maths-h-g18-0111, gcse-maths-h-n8-0009
+
+## gcse-maths-result-circle-radius-diameter
+
+- Statement: In circle formulas, r stands for the radius of the circle and d for its diameter.
+- Route: definition
+- Status: draft
+- Checks passed: none
+- Ready for sign-off: yes, individually (a definition)
 - Items relying on it (9): gcse-maths-h-g17-0101, gcse-maths-h-g17-0102, gcse-maths-h-g17-0104, gcse-maths-h-g17-0111, gcse-maths-h-g17-0112, gcse-maths-h-g18-0102, gcse-maths-h-g18-0106, gcse-maths-h-g18-0111, gcse-maths-h-n8-0009
 
 ## gcse-maths-result-circle-area
@@ -28,12 +37,13 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 ## gcse-maths-result-pythagoras
 
 - Statement: In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².
-- Route: quote
+- Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 20 (page 10)
 - Quote: "Pythagoras’ theorem, a 2 + b 2 = c 2"
+- Proof: maths engine, identity proved: (a - 0)**2 + (0 - b)**2 = a**2 + b**2
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (quote-states-result failed)
+- Checks passed: quote-check, maths-engine
+- Ready for sign-off: yes
 - Items relying on it (7): gcse-maths-h-g10-0108, gcse-maths-h-g11-0104, gcse-maths-h-g11-0109, gcse-maths-h-g11-0112, gcse-maths-h-g20-0101, gcse-maths-h-g20-0104, gcse-maths-h-g20-0110
 
 ## gcse-maths-result-isosceles-base-angles
