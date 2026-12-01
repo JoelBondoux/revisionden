@@ -534,7 +534,9 @@ Tags: #product #rules #limits #defaults
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode.
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close, and a root set is right
+  only when each answer is proved to satisfy the equation and the answers are proved distinct.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.

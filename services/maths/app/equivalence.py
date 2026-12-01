@@ -17,7 +17,10 @@ import string
 from sympy import (
     Abs,
     Expr,
+    I,
+    N,
     Pow,
+    Rational,
     Symbol,
     acos,
     acosh,
@@ -28,6 +31,7 @@ from sympy import (
     cos,
     cosh,
     exp,
+    expand,
     log,
     pi,
     simplify,
@@ -83,7 +87,7 @@ def _names() -> dict:
     return names
 
 
-def _check_text(text: str) -> None:
+def _check_text(text: str, words=FUNCTIONS) -> None:
     if not text.strip():
         raise ValueError("Expression is empty")
     if len(text) > MAX_LENGTH:
@@ -93,7 +97,7 @@ def _check_text(text: str) -> None:
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
     for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in FUNCTIONS:
+        if len(word) > 1 and word not in words:
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
 
 
@@ -144,7 +148,8 @@ def _check_powers(expr: Expr) -> None:
 
 
 def parse(
-    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False
+    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
+    names: dict | None = None,
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
 
@@ -156,13 +161,16 @@ def parse(
     fraction it writes (0.1 is 1/10, 2.675 is 2675/1000): nothing it returns holds a
     floating-point number, so no comparison or rounding is ever made in floating point.
     ``exact`` is kept so existing callers still work; it no longer changes anything.
+
+    ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
+    ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
     """
     del exact
     transformations = TRANSFORMATIONS + (rationalize,)
     text = normalise(text)
-    _check_text(text)
+    _check_text(text, {**FUNCTIONS, **(names or {})})
     text = _bars(text)
-    names = {**_names(), **(functions or {})}
+    names = {**_names(), **(functions or {}), **(names or {})}
     try:
         unevaluated = parse_expr(
             text,
@@ -216,16 +224,31 @@ def parse_equation(text: str) -> Expr:
 
 
 def is_zero(difference: Expr) -> bool:
-    """True when an expression is zero. The engine's one rule for "the same value": every path
-    that compares two values (equivalence, working lines, final answers, content checks,
-    solution sets, formulas) asks this, so they cannot disagree."""
-    if simplify(difference) == 0:
-        return True
-    # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
-    # (ln(3)/2): SymPy shows these are equal only once both are written as logarithms.
+    """True when an expression is proved to be zero. The engine's one rule for "the same value":
+    every path that compares two values (equivalence, working lines, final answers, content
+    checks, solution sets, formulas, complex mode, matrices) asks this, so they cannot disagree.
+
+    Every step is exact. Nothing is ever zero because it is small: a value that cannot be proved
+    to be zero is not zero."""
+    forms = [difference]
+    if difference.has(I):
+        # Complex numbers (complex mode only: ordinary input has no imaginary unit). Written out
+        # in real and imaginary parts, or with every sine and cosine as an exponential.
+        forms += [expand(difference, complex=True), difference.rewrite(exp)]
     if not difference.free_symbols and difference.has(asinh, acosh, atanh):
-        return simplify(difference.rewrite(log)) == 0
-    return False
+        # A number written with an inverse hyperbolic function (artanh(1/2)) against its
+        # logarithm (ln(3)/2): SymPy shows these are equal only once both are logarithms.
+        forms.append(difference.rewrite(log))
+    return any(simplify(form) == 0 for form in forms)
+
+
+def clearly_different(a: Expr, b: Expr) -> bool:
+    """True when two numbers are proved to be different: worked out to 60 digits, they are more
+    than 10^-40 apart. This can prove a difference, never an equality (that is ``is_zero``)."""
+    difference = a - b
+    if difference.free_symbols:
+        return False
+    return bool(abs(N(difference, 60)) > Rational(1, 10**40))
 
 
 def same_value(a: Expr, b: Expr) -> bool:

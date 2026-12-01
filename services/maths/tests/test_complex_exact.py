@@ -1,0 +1,82 @@
+"""Complex mode shares the engine's one reader and one equality rule (workstream S7).
+
+No value is ever "equal" because it is close: a long decimal is not pi, and two roots are a set
+only when each is proved to satisfy the equation and they are proved distinct.
+"""
+import pytest
+from sympy import Float
+
+from app.complex_numbers import complex_equal, parse_complex, roots_match
+
+THIRD = "0." + "3" * 45
+ROOT_TWO = "1.41421356237309504880168872420969807856967187537694"
+PI = "3.14159265358979323846264338327950288419716939937510"
+
+
+@pytest.mark.parametrize("a,b", [
+    ("1/3", THIRD),
+    ("sqrt(2)", ROOT_TWO),
+    ("pi", PI),
+    ("arg(-1)", PI),
+    (f"{THIRD}i", "i/3"),
+    (f"1 + {ROOT_TWO}i", "1 + sqrt(2)i"),
+    ("e^(i pi/4)", f"({ROOT_TWO}/2)(1 + i)"),
+])
+def test_a_long_decimal_never_equals_an_exact_value(a, b):
+    assert not complex_equal(a, b)
+    assert not complex_equal(b, a)
+
+
+@pytest.mark.parametrize("a,b", [
+    ("0.1 + 0.2i", "(1 + 2i)/10"),
+    ("(0.5 + 0.5i)^2", "0.5i"),
+    ("sqrt(2)e^(i pi/4)", "1 + i"),
+    ("2(cos(pi/3) + i sin(pi/3))", "1 + sqrt(3)i"),
+    ("(1 + i)^8", "16"),
+    ("(x + i y)(x - i y)", "x^2 + y^2"),
+    ("|3 + 4i|", "5"),
+    ("arg(1 + i)", "pi/4"),
+    ("conj(2 - 3i)", "2 + 3i"),
+])
+def test_equal_complex_values_are_proved_equal_exactly(a, b):
+    assert complex_equal(a, b)
+    assert complex_equal(b, a)
+
+
+def test_roots_are_exact_a_close_decimal_is_not_a_root():
+    assert roots_match("z^2 = 2", ["sqrt(2)", "-sqrt(2)"])
+    assert not roots_match("z^2 = 2", [ROOT_TWO, "-" + ROOT_TWO])
+    assert not roots_match("z^2 + 1 = 0", ["i", "-" + "0." + "9" * 45 + "i"])
+
+
+def test_the_same_root_written_twice_is_one_root_not_two():
+    assert roots_match("z^2 + 4z + 13 = 0", ["-2 + 3i", "-2 - 3i"])
+    assert not roots_match("z^2 + 4z + 13 = 0", ["-2 + 3i", "(-4 + 6i)/2"])
+    assert not roots_match("z^2 + 4z + 13 = 0", ["-2 + 3i", "-2 + 3i"])
+    assert not roots_match("z^3 = 1", ["1", "e^(2 pi i/3)", "cos(2pi/3) + i sin(2pi/3)"])
+
+
+@pytest.mark.parametrize("equation,roots", [
+    ("z^3 = 1", ["1", "-1/2 + sqrt(3)i/2", "-1/2 - sqrt(3)i/2"]),
+    ("z^3 = 1", ["1", "e^(2 pi i/3)", "e^(-2 pi i/3)"]),
+    ("z^4 = -16", ["sqrt(2) + sqrt(2)i", "-sqrt(2) + sqrt(2)i", "-sqrt(2) - sqrt(2)i", "sqrt(2) - sqrt(2)i"]),
+    ("z^3 = 8i", ["sqrt(3) + i", "-sqrt(3) + i", "-2i"]),
+    ("z^3 = 8i", ["2(cos(pi/6) + i sin(pi/6))", "2(cos(5pi/6) + i sin(5pi/6))", "2(cos(-pi/2) + i sin(-pi/2))"]),
+    ("z^2 = -5 + 12i", ["2 + 3i", "-2 - 3i"]),
+    ("z^5 = 32", ["2", "2e^(2 pi i/5)", "2e^(4 pi i/5)", "2e^(-2 pi i/5)", "2e^(-4 pi i/5)"]),
+    ("z^6 = 1", ["1", "-1", "e^(i pi/3)", "e^(-i pi/3)", "e^(2 i pi/3)", "e^(-2 i pi/3)"]),
+    ("(z^3 - 4z^2 + 9z - 10)/(z - 2) = 0", ["1 + 2i", "1 - 2i"]),
+    ("z^2 - 2z + 1 = 0", ["1"]),
+])
+def test_root_sets_in_any_exact_form_match(equation, roots):
+    assert roots_match(equation, roots)
+    assert roots_match(equation, roots[::-1])
+    assert not roots_match(equation, roots[:-1])
+    assert not roots_match(equation, [*roots, "7"])
+    assert not roots_match(equation, [*roots[:-1], f"({roots[-1]}) + 1"])
+
+
+@pytest.mark.parametrize("text", ["0.5 + 0.25i", "1.5e^(0.5i)", "arg(0.5 + 0.5i)", "|0.3 + 0.4i|", "0.1z + 0.2"])
+def test_complex_mode_reads_decimals_exactly_too(text):
+    for evaluate in (True, False):
+        assert not parse_complex(text, evaluate=evaluate).atoms(Float)

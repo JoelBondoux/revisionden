@@ -80,9 +80,13 @@ In complex mode an expression may use `abs(z)` or `|z|`, `arg(z)` (principal val
 multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i sin t)`) and
 `exponential` (`r e^(i t)`), the last two with r > 0 and -π < t ≤ π, so
 `3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
-with a space or `*` between letters (`i y`, `i pi/2`). Values are compared exactly where SymPy can,
-otherwise to 40 decimal places. The same input limits apply, and powers are checked before
-anything is worked out. Model-solution `steps` are not checked in complex mode yet, so the schema
+with a space or `*` between letters (`i y`, `i pi/2`). Complex mode has no reader or
+equality rule of its own: it is the ordinary reader (`parse`) with these names added, and values
+are compared by the one exact rule (`is_zero`), so nothing is equal because it is close (a long
+decimal is never `pi` or `sqrt(2)`). A root set is right when each answer is proved to satisfy the
+equation, the answers are proved different from one another, and there are as many as the equation
+has distinct roots. The same input limits apply, and powers are checked before anything is worked
+out. Model-solution `steps` are not checked in complex mode yet, so the schema
 refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
 used by content validation only.
 
