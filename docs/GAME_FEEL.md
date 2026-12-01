@@ -414,6 +414,11 @@ in view without scrolling. At 320 px or 200% text the page may scroll up and dow
   - **typing boxes (J17x part 3, W21b):** a text, number, date, time or other typing box with no
     class of its own gets a 2px `--color-control-edge` border from `design/base.css`, inside
     `:where()` so any page rule for its own boxes wins.
+  - **map arrows and crowded buttons (J17x part 4, W21b):** the map's unit arrows are drawn
+    chevron icons (`BackIcon`, `ForwardIcon`, 26px, 3px stroke), not "‹" / "›" letters, which had
+    too little ink to see. A button never shrinks narrower than its words and never grows wider
+    than its row (`.btn`: `flex-shrink: 0`, `max-width: 100%`), so a crowded row wraps; the parent
+    friends list's rows wrap too.
     `e2e/tests/lesson.spec.ts` holds each of these still and measures it on what is painted behind
     it (`paintedTextFailures`), in every look, light and dark.
 - **Answer field reflow:** the typed-answer field fills its row and can shrink, so at 320 px with

@@ -6,6 +6,10 @@
   gap: var(--space-2);
   min-height: 52px;
   min-width: var(--tap-target);
+  /* J17x part 4: never squeezed narrower than its words in a crowded row (their letters spilled
+     onto the next button), and never wider than the row: a row of buttons wraps instead. */
+  flex-shrink: 0;
+  max-width: 100%;
   padding: var(--space-3) var(--space-6);
   border: 2px solid transparent;
   border-radius: var(--radius-pill);
