@@ -461,7 +461,8 @@ Tags: #product #rules #limits #defaults
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
   leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
-  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location only (code and page, no quoted text; lead ruling 2026-12-01); 79 leaves also quote
+  the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
