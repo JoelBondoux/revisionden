@@ -202,7 +202,12 @@
                   "cs_arithmetic",
                   "cs_base",
                   "cs_signed",
-                  "cs_logic_equivalence"
+                  "cs_logic_equivalence",
+                  "complex_value",
+                  "complex_expression",
+                  "complex_solve",
+                  "matrix_value",
+                  "matrix_choice"
                 ]
               }
             }

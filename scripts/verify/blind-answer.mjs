@@ -1,5 +1,6 @@
 // Pipeline step 3 (docs/VERIFICATION.md): a model from a DIFFERENT provider answers the item
 // without seeing the answer. The step passes only if its answer matches, with high confidence.
+import { plainNotation } from './plain-notation.mjs';
 import { createPythonChecker } from '../content/maths-engine.mjs';
 import { stamp } from './record.mjs';
 import { sameAnswer } from '../../packages/core/src/answer-normalise.ts';
@@ -31,14 +32,20 @@ const SYSTEM =
   'independently. Give only the final answer in "answer". Say "low" confidence if the question ' +
   'is ambiguous, has more than one correct answer, or you are not sure.';
 
+// Plain notation is easier to compare than LaTeX (S4); plainNotation() still reads simple LaTeX.
+const PLAIN =
+  ' Write maths in plain calculator notation (sqrt() for roots, ^ for powers, * and /), never LaTeX.';
+
 const HOW = {
   multiple_choice: 'Reply with the number of the correct option only (for example "2").',
   numeric:
-    'Reply with the number (and unit if needed), written to the accuracy the question asks for.',
+    'Reply with the number (and unit if needed), written to the accuracy the question asks for.' +
+    PLAIN,
   short_answer: 'Reply with a short answer: a word, phrase or value.',
   flashcard: 'Reply with what belongs on the back of this flashcard, as briefly as possible.',
   worked_maths:
-    'Reply with the final answer only: all solutions separated by commas, or the expression.',
+    'Reply with the final answer only: all solutions separated by commas, or the expression.' +
+    PLAIN,
 };
 
 const HOW_FORMULA =
@@ -517,6 +524,68 @@ async function domainVerdict(item, answer, maths) {
   };
 }
 
+/** Whether the maths engine's expression check finds the same value; an engine error is a no. */
+async function engineAgrees(item, expected, given, maths) {
+  try {
+    const [result] = await maths([
+      { id: item.id, kind: 'expression', expression: String(expected), answer: given },
+    ]);
+    return result?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+const VIA_ENGINE = 'answer was written in LaTeX, so only the maths engine compares it';
+
+/**
+ * An answer read from LaTeX is compared only by the maths engine, never as text, so a conversion
+ * can never make a textual match (lead ruling on #510). Items the engine cannot compare (words,
+ * units, rounding or an asked form on a number) go to a person. { ok, notes }.
+ */
+async function latexVerdict(item, answer, maths) {
+  if (item.type === 'worked_maths' && typeof item.answer?.expression === 'string') {
+    const verdict = await expressionVerdict(item, answer, maths);
+    return { ok: verdict.ok, notes: [VIA_ENGINE, ...verdict.notes] };
+  }
+  if (item.type === 'worked_maths' && Array.isArray(item.answer?.solutions)) {
+    const want = item.answer.solutions;
+    const got = solutionsOf(answer);
+    // Each expected solution needs its own given solution, so a repeat never stands in for a
+    // missing one (Codex on #510).
+    const unused = [...got];
+    let ok = got.length === want.length;
+    for (const w of want) {
+      if (!ok) break;
+      let found = -1;
+      for (let k = 0; k < unused.length && found < 0; k++) {
+        if (await engineAgrees(item, w, unused[k], maths)) found = k;
+      }
+      if (found < 0) ok = false;
+      else unused.splice(found, 1);
+    }
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} solutions`] };
+  }
+  const value = item.answer?.value;
+  if (
+    item.type === 'numeric' &&
+    isPlainNumber(value) &&
+    !item.answer.form &&
+    !item.answer.unit &&
+    !roundingOf(item.answer)
+  ) {
+    const given = withoutSubject(answer, item.answer.subject).trim();
+    const ok = await engineAgrees(item, value, given, maths);
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} value`] };
+  }
+  return {
+    ok: false,
+    notes: [
+      'answer was written in LaTeX and this item can only be compared as written, so a person must check',
+    ],
+  };
+}
+
 const record = (provider, modelVersion, result, notes, now) => ({
   name: 'blind-answer',
   result,
@@ -555,26 +624,40 @@ export async function runBlindAnswer(
     schema: ANSWER_SCHEMA,
     schemaName: 'blind_answer',
   });
-  const formula = item.back_formula ? await formulaVerdict(item, output.answer, maths) : null;
+  // LaTeX read as plain notation (S4); LaTeX it cannot read is a mismatch, never a guess.
+  const answer = plainNotation(output.answer);
+  const unread = answer === null;
+  const converted = !unread && answer !== String(output.answer);
   // Opt-in items (S7) are decided by the engine alone, before any text or number compare, so
-  // "3 + 4i" can never partly match "3". Every other item goes on exactly as before.
-  const domain = optedIn(item) ? await domainVerdict(item, output.answer, maths) : null;
-  let matches = domain ? domain.ok : formula ? formula.ok : want.matches(output.answer);
+  // "3 + 4i" can never partly match "3". The engine reads the converted answer; an answer that
+  // could not be read is a mismatch before the engine is asked. Every other item goes on exactly
+  // as before.
+  const optIn = Boolean(optedIn(item));
+  const domain = optIn && !unread ? await domainVerdict(item, answer, maths) : null;
+  const formula =
+    !optIn && item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
+  const latex = !optIn && converted && !formula ? await latexVerdict(item, answer, maths) : null;
+  let matches =
+    !unread && (optIn ? domain.ok : formula ? formula.ok : latex ? latex.ok : want.matches(answer));
   // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
   const engine =
     !matches &&
-    !domain &&
+    !unread &&
+    !converted &&
+    !optIn &&
     item.type === 'worked_maths' &&
     typeof item.answer?.expression === 'string' &&
     !isPlainNumber(item.answer.expression)
-      ? await expressionVerdict(item, output.answer, maths)
+      ? await expressionVerdict(item, answer, maths)
       : null;
   if (engine) matches = engine.ok;
   const sure = output.confidence === 'high';
   const notes = [
-    `model answered "${output.answer}"; expected "${formula ? item.back_formula.formula : want.expected}"`,
+    `model answered "${output.answer}"${converted ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
+    ...(unread ? ['answer has LaTeX the check cannot read, so it is not accepted'] : []),
     ...(formula ? formula.notes : []),
     ...(domain ? domain.notes : []),
+    ...(latex ? latex.notes : []),
     ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
   ].join('; ');
