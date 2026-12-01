@@ -166,10 +166,11 @@ const tailText = (t) => String(t).trim().toLowerCase().replace(/\s+/g, ' ').repl
 const singular = (w) => w.replace(/(?:es|s)$/, '');
 
 /**
- * The final value of an answer as { value, tail, unit }, or null when it is not a number followed
- * by words (Codex on #433). "£121" is 121 in pounds; "3.6 km/h" is 3.6 with unit km/h; "20 heads"
- * is 20 with the word "heads" and no unit; "18%" is 18 with unit %. The whole number, decimals and
- * fractions included, comes first; "75*2", "75 or 76" and "x = 3, 4" are not numbers.
+ * The final value of an answer as { value, sign, tail }, or null when it is not one number with
+ * at most a currency sign before it and words after it (Codex on #433). "£121" is 121 with sign £;
+ * "3.6 km/h" is 3.6 with tail "km/h"; "20 heads" is 20 with tail "heads". The whole number,
+ * decimals and fractions included, comes first; "75*2", "75 or 76" and "x = 3, 4" are not numbers.
+ * Whether the sign and tail are allowed is decided only by leftover().
  */
 function readNumber(text) {
   let t = finalValue(text).replace(/,(?=\d{3})/g, '');
@@ -179,15 +180,26 @@ function readNumber(text) {
   if (!m) return null;
   const tail = tailText(m[2]);
   if (/^\^|[*+()<>]|\b(?:or|and)\b/.test(tail)) return null;
-  // The currency sign is kept, so "$121" is never "£121" (Codex on #433).
-  const sign = money ? money[0].trim() : null;
-  const unit = PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? sign);
-  if (sign && unit !== sign) return null;
-  return { value: m[1].replace(/\s+/g, ''), tail, unit };
+  return { value: m[1].replace(/\s+/g, ''), sign: money ? money[0].trim() : null, tail };
+}
+
+/**
+ * The single rule for the text around a number (lead ruling on #433): { unit, word } for what it
+ * says, or null when it is not allowed. A currency sign stands alone or with its own unit's name
+ * after it ("£121", "£121 pounds"); anything else after a sign ("£121 thousand", "£121 cm",
+ * "£121p") is not allowed. Without a sign, the whole tail is either nothing, exactly one known unit
+ * spelling ("cm", "centimetres", "%"), or a word kept for comparison with the key's own word.
+ */
+function leftover(r) {
+  const tail = r.tail;
+  const unit = tail === '' ? null : PERCENT_TAIL.test(tail) ? '%' : (MEASURE.get(tail) ?? null);
+  if (r.sign) return tail === '' || unit === r.sign ? { unit: r.sign, word: null } : null;
+  if (tail === '') return { unit: null, word: null };
+  return unit ? { unit, word: null } : { unit: null, word: tail };
 }
 
 /** One to three letters that are not a unit ("2n", "120p") may be algebra, so never a number. */
-const algebraTail = (r) => Boolean(r.tail) && !r.unit && /^[a-z]{1,3}$/.test(r.tail);
+const algebraTail = (r) => !r.sign && /^[a-z]{1,3}$/.test(r.tail) && !MEASURE.has(r.tail);
 
 /** The unit a question asks for ("How many cm² are there in 3 m²?" asks for cm²), or null. */
 function askedUnit(prompt) {
@@ -223,12 +235,15 @@ function sameNumber(a, key, prompt) {
   if (!got || algebraTail(got)) return false;
   const fraction = (v) => v.includes('/');
   if (fraction(key.value) ? got.value !== key.value : fraction(got.value)) return false;
-  if (got.unit || got.tail) {
-    if (key.unit) {
-      if (got.unit !== key.unit) return false;
-    } else if (key.tail) {
-      if (got.unit || singular(got.tail) !== singular(key.tail)) return false;
-    } else if (!got.unit || got.unit !== askedUnit(prompt)) return false;
+  const g = leftover(got);
+  const k = leftover(key);
+  if (!g || !k) return false;
+  if (g.unit || g.word) {
+    if (k.unit) {
+      if (g.unit !== k.unit) return false;
+    } else if (k.word) {
+      if (!g.word || singular(g.word) !== singular(k.word)) return false;
+    } else if (!g.unit || g.unit !== askedUnit(prompt)) return false;
   }
   return closeEnough(got.value, key.value);
 }
@@ -322,7 +337,7 @@ function expectation(item) {
       // "3/30 = 0.1" matches 0.1 and "20" matches "20 heads". Words stay word for word. Units
       // and words after the number follow sameNumber (Codex on #433).
       const key = readNumber(item.back);
-      const numeric = key !== null && !algebraTail(key);
+      const numeric = key !== null && !algebraTail(key) && leftover(key) !== null;
       return {
         expected: item.back,
         matches: (a) =>
@@ -358,7 +373,7 @@ function expectation(item) {
           if (tight(given) === tight(item.answer.expression)) return true;
           // A number answer (S4): compare the final value as a number ("£75", "150/2 = 75"); a
           // unit must be the one the question asks for (Codex on #433).
-          const key = { value: item.answer.expression, tail: '', unit: null };
+          const key = { value: item.answer.expression, sign: null, tail: '' };
           return isPlainNumber(item.answer.expression) && sameNumber(given, key, item.prompt);
         },
       };

@@ -632,6 +632,26 @@ test('a number flashcard answer must be in the same form as the card (Codex on #
   assert.equal(await run('20', '40/2 = 20'), 'pass');
 });
 
+test('a currency answer passes only when nothing but its own unit follows (Codex on #433)', async () => {
+  const run = async (back, answer) =>
+    (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
+  for (const bad of [
+    '£121 thousand',
+    '£121 recurring',
+    '£121 apples',
+    '£121%',
+    '£121 cm',
+    '£121p',
+    '$121',
+  ]) {
+    assert.equal(await run('£121', bad), 'fail', bad);
+  }
+  assert.equal(await run('£121', '£121'), 'pass');
+  assert.equal(await run('£121', '£121 pounds'), 'pass');
+  assert.equal(await run('£121', '121 pounds'), 'pass');
+  assert.equal(await run('£121', '121'), 'pass');
+});
+
 test('radians are not degrees (Copilot on #433)', async () => {
   const run = async (back, answer) =>
     (await runBlindAnswer(card(back), said(answer), { now: AT })).result;
@@ -790,7 +810,7 @@ const asDecimal = (fraction) => {
  * closed): another unit, "thousand", "recurring", a percentage, money, another form, an extra
  * word. Each one must be a mismatch for every number key in the bank.
  */
-function mutations(number, tail) {
+function mutations(number, tail, sign = '') {
   const out = [
     `${number} thousand`,
     `${number} recurring`,
@@ -802,7 +822,15 @@ function mutations(number, tail) {
   out.push(`$${number}`);
   const decimal = asDecimal(number);
   out.push(decimal ?? `${Number(number) * 2}/2`);
-  return out;
+  if (!sign) return out;
+  // A currency key: every mutation again with the sign in front, plus a unit or letter after it.
+  return [
+    ...out,
+    ...out.filter((m) => !/^[£$]/.test(m)).map((m) => `${sign}${m}`),
+    `${sign}${number} cm`,
+    `${sign}${number}p`,
+    `${sign === '£' ? '$' : '£'}${number}`,
+  ];
 }
 
 test('every number key in the bank refuses answers that are not provably it (lead ruling, #433)', async () => {
@@ -811,9 +839,10 @@ test('every number key in the bank refuses answers that are not provably it (lea
   for (const item of bankItems) {
     let number = null;
     let tail = '';
+    let sign = '';
     if (item.type === 'flashcard' && !item.back_formula) {
       const m = /^\s*(£?)\s*(-?\d+(?:\.\d+)?(?:\/\d+)?)\s*(.*?)\s*$/.exec(String(item.back));
-      if (m && !lettersDropped(item.back)) [number, tail] = [m[2], m[1] || m[3]];
+      if (m && !lettersDropped(item.back)) [number, tail, sign] = [m[2], m[1] || m[3], m[1]];
     } else if (
       item.type === 'worked_maths' &&
       /^-?\d+(?:\.\d+)?(?:\/\d+)?$/.test(String(item.answer?.expression ?? ''))
@@ -822,7 +851,7 @@ test('every number key in the bank refuses answers that are not provably it (lea
     }
     if (!number) continue;
     keys += 1;
-    for (const answer of mutations(number, tail)) {
+    for (const answer of mutations(number, tail, sign)) {
       if ((await blind(item, answer)).result === 'pass') wrong.push(`${item.id} "${answer}"`);
     }
   }
