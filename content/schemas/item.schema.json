@@ -218,7 +218,8 @@
                   "parametric_derivative",
                   "complex_value",
                   "complex_expression",
-                  "complex_solve"
+                  "complex_solve",
+                  "equation"
                 ]
               }
             }
