@@ -123,6 +123,7 @@ COMPUTED_VALUES = {
     "derivative": calculus.derivative_value,
     "integral": calculus.integral_value,
     "compose": functions.compose_value,
+    "inverse": functions.inverse_value,
     "implicit_derivative": calculus.implicit_value,
     "parametric_derivative": calculus.parametric_value,
 }
@@ -173,7 +174,7 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
-    except (ValueError, KeyError, TypeError, ArithmeticError) as err:
+    except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
         "id": check.get("id"), "ok": False, "error": error}
