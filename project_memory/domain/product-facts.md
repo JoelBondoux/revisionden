@@ -101,8 +101,8 @@ Tags: #product #rules #limits #defaults
   certificates): AQA for GCSE English Language, English Literature, Biology, Chemistry, Physics,
   Combined Science, Drama, French and A-Level Physics; Pearson Edexcel for GCSE Maths, History and
   A-Level Maths, Further Maths; OCR for A-Level Computer Science; WJEC Eduqas only for GCSE Film
-  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson reportedly reserves AI
-  training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
+  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson's website terms reserve
+  text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
 - OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
@@ -444,9 +444,10 @@ Tags: #product #rules #limits #defaults
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
   `docs/CONTENT_RUN_1MA1.md`; validation does not enforce it yet.
-- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Every pilot
-  citation has a verbatim quote from the 1MA1 specification Issue 2 (or, for the quadratic
-  formula, the DfE subject content DFE-00233-2013), with page and SHA-256. All pilot content is
+- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
+  (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
+  quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
+  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. All pilot content is
   still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
   recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
@@ -561,6 +562,10 @@ Tags: #product #rules #limits #defaults
   Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
   down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
   depend on these. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
 
 ## Reminders
 
@@ -682,8 +687,9 @@ Tags: #product #rules #limits #defaults
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk, and www.legislation.gov.uk for unit definitions only) and cached outside git with their
+- Quote check: sources are fetched only from official hosts (AQA, OCR, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson, and `location` citations are
+  skipped, decision 0013) and cached outside git with their
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
   which must be the nearest Part heading (a heading element on the page, not a "See Part III"
