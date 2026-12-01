@@ -592,6 +592,9 @@ export const items = pgTable(
     // Workstream S2. The full content item (citations, checks, exemplars, linked mark scheme as
     // mark_scheme_detail) as synced, used only to build human review batches. Never served.
     reviewSnapshot: jsonb('review_snapshot').$type<Record<string, unknown>>(),
+    // Added by workstream F30: true when the item, its learning point or its topic is for the
+    // Higher tier only (content `tier` / `higher_only`). Foundation pupils are never served one.
+    higherOnly: boolean('higher_only').notNull().default(false),
   },
   (t) => [
     index('items_topic_id_idx').on(t.topicId),
