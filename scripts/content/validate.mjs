@@ -43,6 +43,9 @@ const COMPUTED_METHODS = new Set([
   'inverse',
   'partial_fractions',
   'derivative_roots',
+  'tangent',
+  'implicit_derivative',
+  'parametric_derivative',
 ]);
 
 async function filesUnder(dir) {

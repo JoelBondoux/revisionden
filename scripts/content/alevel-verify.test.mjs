@@ -260,3 +260,73 @@ test('a fact can be proved by an A-Level engine check', () => {
   madeUp.facts[0].engine.kind = 'made_up';
   assert.equal(schemaOk(madeUp), false);
 });
+
+test('tangent, implicit and parametric items send the curve as the question gives it', () => {
+  const line = worked(
+    { method: 'tangent', function: 'x^2 + 3x', at: '1' },
+    { expression: '5x - 1', subject: 'y' },
+  );
+  assert.ok(schemaOk(line), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(line), [
+    { id: 'w-1', kind: 'tangent', function: 'x^2 + 3x', at: '1', answer: '5x - 1', subject: 'y' },
+  ]);
+  const normal = worked(
+    { method: 'tangent', function: 'x^2', at: '2', normal: true },
+    { expression: '-x/4 + 9/2', subject: 'y' },
+  );
+  assert.ok(schemaOk(normal));
+  assert.equal(check(normal)[0].normal, true);
+
+  const implicit = numeric(
+    { method: 'implicit_derivative', equation: 'x^2 + y^2 = 25', point: ['3', '4'] },
+    { value: '-3/4', form: 'fraction' },
+  );
+  assert.ok(schemaOk(implicit), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(implicit), [
+    {
+      id: 'n-1',
+      kind: 'implicit_derivative',
+      equation: 'x^2 + y^2 = 25',
+      point: ['3', '4'],
+      answer: '-3/4',
+      form: 'fraction',
+    },
+  ]);
+  const implicitExpression = worked(
+    { method: 'implicit_derivative', equation: 'x^2 + y^2 = 25' },
+    { expression: '-x/y', subject: 'dy/dx' },
+  );
+  assert.ok(schemaOk(implicitExpression), JSON.stringify(validators.item.errors));
+
+  const parametric = numeric(
+    { method: 'parametric_derivative', x: 't^2', y: '2t', at: '4' },
+    { value: '1/4', form: 'fraction' },
+  );
+  assert.ok(schemaOk(parametric), JSON.stringify(validators.item.errors));
+  assert.equal(check(parametric)[0].kind, 'parametric_derivative');
+  const parametricExpression = worked(
+    { method: 'parametric_derivative', x: 't^2', y: '2t' },
+    { expression: '1/t', subject: 'dy/dx' },
+  );
+  assert.ok(schemaOk(parametricExpression));
+
+  // Wrong shapes are refused.
+  assert.equal(
+    schemaOk(
+      numeric(
+        { method: 'implicit_derivative', equation: 'x^2 + y^2 = 25', point: ['3'] },
+        { value: '1' },
+      ),
+    ),
+    false,
+  );
+  assert.equal(
+    schemaOk(worked({ method: 'tangent', function: 'x^2' }, { expression: 'x' })),
+    false,
+  );
+  assert.equal(
+    schemaOk(numeric({ method: 'parametric_derivative', x: 't', y: 't' }, { value: '1' })),
+    false,
+  );
+  assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
+});
