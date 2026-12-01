@@ -184,12 +184,28 @@ of 215 citations exact, 0 near matches.
   keyed answer was recomputed independently, and the eight that are numeric or worked maths are
   engine-checked; the model was wrong, or in one case (B10-0004) typed `2e^(i -pi/2)`, which
   reads as i minus π/2. None was re-run to get a pass.
-- Adversarial review: on record for 64 items (45 pass, 19 fail); **not on record for 68**. The 65
-  converted items and three items whose hints were reworded (B2-0013, B2-0015, B11-0009) changed
-  after their review, so those records were removed rather than left standing on old text. The
-  review is to be run again on all 68 once the reviewer change (a missing quote alone no longer
-  fails an item) is on `dev`. The 19 failures on record all ask for a quoted source for a standard
-  method fact or for a fuller DfE quote, or are an unsure reviewer; none reports a wrong answer.
+- Adversarial review: on record for all 132 items: 81 pass, 51 fail. The first run covered 64
+  items (45 pass, 19 fail). The 65 converted items and three items whose hints were reworded
+  (B2-0013, B2-0015, B11-0009) changed after that run, so their records were removed rather than
+  left standing on old text; those 68 were reviewed once more, on 2026-12-01, with the reviewer as
+  it is on `dev` after #507: 36 pass, 32 fail. None was run again after that.
+  - The 32: B1-0003, B1-0005, B1-0007, B2-0004, B2-0007, B3-0001, B4-0003, B4-0008, B4-0010,
+    B5-0005, B5-0006, B5-0007, B5-0008, B5-0013, B6-0003, B8-0004, B9-0002, B9-0003, B9-0006,
+    B9-0009, B10-0001, B10-0002, B10-0003, B10-0004, B11-0004, B11-0005, B11-0006, B11-0007,
+    B11-0008, B11-0009, B11-0010, B11-0011.
+  - 31 of them are `unsupported_claim`: the hint or explanation uses a standard fact (how to
+    multiply in the form a + bi, moduli multiply and arguments add, roots are spaced 2π/n apart)
+    that the short DfE quote names but does not state. One (B9-0009) found no problem but with
+    medium confidence, which counts as a fail. None reports a wrong answer, a second right
+    answer or a factual error, and every one of the 32 has an engine-checked answer or is in the
+    list of 32 multiple-choice items above.
+  - The 19 failures from the first run are the same kind (a quoted source wanted for a standard
+    method fact, or a fuller DfE quote, or an unsure reviewer).
+  - What would clear them: the reviewer accepts a claim that matches a fact the item declares in
+    `facts`. The complex kinds can now prove such facts (`complex_expression` for i² = -1 and
+    for a product of moduli), so declaring engine-proved facts on these items is the follow-up,
+    by the lead's rule that facts are listed only where the engine can prove them. Items with
+    `facts` need individual approval.
 - Earlier fixes from the first review pass stand: the "write in modulus-argument form" and
   exponential-form items state the range -π < θ ≤ π.
 - Five hints (B2-0004, B2-0006, B2-0013, B2-0015, B11-0009) were reworded so that no power appears
@@ -302,8 +318,32 @@ exact, 0 near matches.
   copy to a branch without matrix mode while the run was in progress, so the engine could not read
   matrices and failed closed, as designed. Those five were run once more with the engine in place
   and all agree. Lesson recorded: never switch branches while a model check is running.
-- Adversarial review: **not run** yet; it waits for the reviewer change to reach `dev`, then runs
-  once on all 85.
+- Adversarial review: run once on all 85, on 2026-12-01, with the reviewer as it is on `dev`
+  after #507: 52 pass, 33 fail. None was run again.
+  - The 33: C1-0012, C2-0001, C2-0007, C3-0001, C3-0002, C3-0003, C3-0004, C3-0005, C3-0006, C3-0015,
+    C3-0016, C3-0017, C3-0018, C4-0003, C4-0005, C4-0006, C4-0007, C4-0008, C5-0001, C5-0008,
+    C5-0009, C5-0010, C5-0011, C5-0012, C6-0012, C6-0015, C7-0001, C7-0002, C7-0003, C8-0002,
+    C8-0004, C8-0005, C8-0006.
+  - 27 are `unsupported_claim` only: a hint or explanation uses a standard fact (the
+    matrix of a named rotation or reflection, what the sign of a determinant means, how the rank
+    decides the way planes meet) that the short DfE quote names but does not state.
+  - Three add `outside_specification` (C1-0012, C3-0015, C3-0018). C1-0012 asks which products
+    exist from the sizes alone, which the reviewer does not find in "multiply conformable
+    matrices"; that is for the individual reviewer to judge. For the two 3D items this is a
+    real gap in the citation, not in the item: the quote stops at "single transformations in 3-D",
+    and the same DfE statement goes on to confine them to "reflection in one of x = 0, y = 0,
+    z = 0 or rotation about one of the coordinate axes". Quoting that bracket is the fix, and it
+    applies to all four 3D items; it has not been made yet, because changing a citation means
+    the item must be reviewed again.
+  - Three question a keyed answer, and in each the engine has proved the key and disproved the
+    other options: C4-0005 (the reviewer suggests "every line through the origin" could also be
+    right, while agreeing only the two axes are invariant), C4-0008 (asks for the wording "which
+    statement correctly describes the x-axis"), and C8-0005 (agrees there is no common point and
+    the three lines of intersection are parallel, but objects to calling that a triangular
+    prism, which is the usual name at this level). These three go to individual review with the
+    reviewer's notes on record; the wording points are cheap to take if the reviewer agrees.
+  - As for strand B, declaring engine-proved facts (`matrix_value`) on the items is the way to
+    clear the `unsupported_claim` findings.
 - Fact check (step 4b): **not run** (capped). One item lists `facts` and has
   `needs_human_approval`: C6-0004, the meaning of "singular".
 
@@ -320,6 +360,7 @@ fail to meet at one point.
 - Live marking of complex and matrix answers in the app (marking lane); the app also has no
   matrix display or entry box yet. Complex and matrix items stay draft until then.
 - Complex numbers: 12 blind-answer disagreements and 32 items the engine cannot check, for
-  individual review; adversarial review to run again on 68 changed items; fact check not run.
-- Matrices: 7 blind-answer disagreements and 6 conceptual items the engine cannot work out, for
-  individual review; adversarial review and fact check not run.
+  individual review; 51 adversarial-review failures (a quoted source wanted for standard
+  facts, none a wrong answer), to be cleared by declaring engine-proved facts; fact check not run.
+- Matrices: 7 blind-answer disagreements, 6 conceptual items the engine cannot work out and 33
+  adversarial-review failures, for individual review; fact check not run.

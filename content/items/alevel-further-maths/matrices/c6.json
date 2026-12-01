@@ -87,6 +87,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:18Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:34Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -169,6 +177,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:20Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:35Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -251,6 +267,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:22Z",
           "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:36Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -333,6 +357,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:23Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:37Z",
+          "notes": "no problems found; relied on declared fact 1 (A square matrix is singular when its determinant is 0; a singular matrix has no inverse.)"
         }
       ]
     }
@@ -431,6 +463,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:41:28Z",
           "notes": "model answered \"[[3, -1], [-5, 2]]\"; expected \"[[3, -1], [-5, 2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:38Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -529,6 +569,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:41:31Z",
           "notes": "model answered \"[[1/2, -1], [-1/2, 2]]\"; expected \"[[1/2, -1], [-1/2, 2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:39Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -623,6 +671,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:29Z",
           "notes": "model answered \"0.5\"; expected \"0.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:40Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -721,6 +777,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:41:33Z",
           "notes": "model answered \"[[-2, 1], [3/2, -1/2]]\"; expected \"[[-2, 1], [3/2, -1/2]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:41Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -823,6 +887,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:33Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:43Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -922,6 +994,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:34Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:44Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1024,6 +1104,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:35Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:45Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1116,6 +1204,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:36Z",
           "notes": "model answered \"0.25\"; expected \"0.25\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:47Z",
+          "notes": "unsupported_claim (hint): The hint states that \"A followed by its inverse does nothing, so the two area scale factors must multiply to give 1.\" The quoted sources support properties of inverse matrices and inverse notation, but they do not explicitly support the determinant-as-area-scale-factor interpretation or the claim that these scale factors multiply to 1.; unsupported_claim (explanation): The explanation states \"I has determinant 1\" and \"Scale factors multiply\". These are mathematical claims needed for the reasoning, but the quoted sources only mention properties of inverse matrices and inverse notation; they do not explicitly provide determinant properties or the determinant-as-scale-factor interpretation."
         }
       ]
     }
@@ -1210,6 +1306,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:41:35Z",
           "notes": "model answered \"[[1, 0, 0], [0, 1/2, 0], [0, 0, 1/4]]\"; expected \"[[1, 0, 0], [0, 1/2, 0], [0, 0, 1/4]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:48Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1303,6 +1407,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:40Z",
           "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:49Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1390,6 +1502,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:41Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:53Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'A matrix with determinant 0 is singular.' The provided sources mention using inverses of non-singular matrices and the notation for inverse, but they do not state or define that determinant 0 means singular.; unsupported_claim (explanation): The explanation states that finding the inverse would mean dividing by the determinant, and since it is 0 the inverse does not exist. The provided sources do not give this rule or formula, so this factual claim is not backed by the quoted sources.; unsupported_claim (hint): The hint says 'Finding an inverse involves dividing by the determinant.' This is a factual mathematical claim, but the quoted sources do not support it."
         }
       ]
     }

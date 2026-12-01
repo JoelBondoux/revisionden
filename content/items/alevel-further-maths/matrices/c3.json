@@ -90,6 +90,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:16Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:51Z",
+          "notes": "unsupported_claim (question): The item asks students to identify the specific transformation represented by a 2×2 matrix, but the only quoted source merely says 'Use matrices to represent linear transformations in 2-D'. It does not explicitly support classifying a given matrix as a rotation or reflection.; unsupported_claim (answer): The marked answer states that the matrix represents 'Rotation of 90° anticlockwise about the origin', but this specific identification is not backed by the quoted source.; unsupported_claim (explanation): The explanation claims that the columns are the images of (1, 0) and (0, 1), and from this concludes a quarter-turn anticlockwise rotation about the origin. These mathematical claims are not supported by the quoted source provided."
         }
       ]
     }
@@ -185,6 +193,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:17Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:55Z",
+          "notes": "unsupported_claim (question): The item asks which matrix represents a reflection in the x-axis, but the only cited source says students should 'use matrices to represent linear transformations in 2-D'. It does not specifically support knowledge of the standard matrix for reflection in the x-axis, so this exact claim is not backed by the quoted source.; unsupported_claim (answer): The marked answer identifies a specific matrix for reflection in the x-axis, but the quoted source does not explicitly provide or support this specific fact.; unsupported_claim (explanation): The explanation states that reflecting in the x-axis keeps (1, 0) fixed and sends (0, 1) to (0, -1), and that these images form the columns of the matrix. These are mathematical claims not explicitly supported by the quoted source.; confidence medium"
         }
       ]
     }
@@ -280,6 +296,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:19Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:57Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the transformation is 'a reflection in the line y = x'. Source 1 supports using matrices to represent linear transformations in 2-D, but it does not specifically state or justify the geometric identification of this particular matrix as a reflection in the line y = x. Under the requirement that factual claims in the explanation need quoted source support, this claim is unsupported by the provided source.; confidence medium"
         }
       ]
     }
@@ -375,6 +399,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:20Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:01Z",
+          "notes": "unsupported_claim (question): The item asks which matrix represents an enlargement with scale factor 3 about the origin, but the only cited source is a broad specification statement about using matrices to represent linear transformations in 2-D. It does not explicitly support the specific claim that an enlargement of scale factor 3 is represented by the 2×2 matrix [[3,0],[0,3]].; unsupported_claim (answer): Marking option 1 as correct relies on the unstated mathematical fact that an enlargement by scale factor 3 about the origin is represented by the matrix with rows (3, 0) and (0, 3), which is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that the enlargement sends (1, 0) to (3, 0) and (0, 1) to (0, 3), and that these images are the columns of the matrix. These are mathematical claims not supported by the quoted source.; unsupported_claim (hint): The hint says the images of (1, 0) and (0, 1) are the columns of the matrix. This is a mathematical claim about how transformation matrices are formed, but the quoted source does not support it."
         }
       ]
     }
@@ -470,6 +502,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:22Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:07Z",
+          "notes": "unsupported_claim (question): The item asks students to describe the transformation represented by a given 2×2 matrix, but the only cited source says students should 'use matrices to represent linear transformations in 2-D'. It does not specifically support identifying or naming particular 2-D transformations from a matrix, nor the terminology used in the options.; unsupported_claim (answer): The marked answer names the transformation as 'A stretch parallel to the x-axis, scale factor 2', but the quoted source does not explicitly support this classification or terminology.; unsupported_claim (option 0): The option uses the classification 'A stretch parallel to the y-axis, scale factor 2', which is not backed by the quoted source.; unsupported_claim (option 1): The option uses the classification 'A stretch parallel to the x-axis, scale factor 2', which is not backed by the quoted source.; unsupported_claim (option 2): The option uses the classification 'An enlargement with scale factor 2, centre the origin', which is not backed by the quoted source.; unsupported_claim (option 3): The option uses the classification 'A reflection in the y-axis', which is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that (1, 0) goes to (2, 0), (0, 1) stays at (0, 1), and in general (x, y) goes to (2x, y). These are mathematical claims about how the matrix acts, but no quoted source is provided to support them.; unsupported_claim (explanation): The explanation concludes 'That is a stretch parallel to the x-axis with scale factor 2.' This naming/interpretation is not backed by the quoted source."
         }
       ]
     }
@@ -565,6 +605,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:23Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:11Z",
+          "notes": "unsupported_claim (question): The question asks which matrix represents a rotation of 180° about the origin, but the only cited source says learners should 'use matrices to represent linear transformations in 2-D' and does not specifically support the factual claim that this particular matrix is the representation of a 180° rotation.; unsupported_claim (answer): The marked answer identifies rows (-1, 0) and (0, -1) as the matrix for a 180° rotation about the origin, but no quoted source states this fact.; unsupported_claim (explanation): The explanation claims that a half turn sends (1, 0) to (-1, 0) and (0, 1) to (0, -1), and that these images are the columns of the matrix. These are mathematical claims not backed by the quoted source.; unsupported_claim (hint): The hint says the images of (1, 0) and (0, 1) after a half turn are the columns of the matrix. This introduces mathematical claims not supported by the quoted source."
         }
       ]
     }
@@ -659,6 +707,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:25Z",
           "notes": "model answered \"13\"; expected \"13\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:12Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -752,6 +808,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:26Z",
           "notes": "model answered \"-7\"; expected \"-7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:13Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -868,6 +932,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:28Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:14Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -961,6 +1033,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:30Z",
           "notes": "model answered \"-7\"; expected \"-7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:15Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1066,6 +1146,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:31Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:16Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1161,6 +1249,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:41:25Z",
           "notes": "model answered \"[[0, 1], [1, 0]]\"; expected \"[[0, 1], [1, 0]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:17Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1268,6 +1364,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:35Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:18Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1362,6 +1466,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:37Z",
           "notes": "model answered \"1\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:19Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1457,6 +1569,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:38Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:24Z",
+          "notes": "outside_specification (question): The item asks for a 3×3 matrix for a reflection in the plane x = 0, i.e. a specific 3-D transformation. The quoted specification only supports 'single transformations in 3-D' and does not explicitly include reflections in planes in 3-D, so this exact content is not clearly backed by the source provided.; unsupported_claim (hint): The hint states that 'A reflection in the plane x = 0 changes the sign of one coordinate and leaves the other two alone.' This is a factual mathematical claim about 3-D reflections, but no quoted source supports this claim.; unsupported_claim (explanation): The explanation states that reflecting in the plane x = 0 sends (x, y, z) to (-x, y, z). This factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that '(1, 0, 0) goes to (-1, 0, 0) and the other two columns stay the same', relying on the standard basis/column interpretation for transformation matrices. That claim is not supported by the quoted source.; confidence medium"
         }
       ]
     }
@@ -1552,6 +1672,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:39Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:28Z",
+          "notes": "unsupported_claim (question): The item asks for a matrix representing a reflection in the plane z = 0, but the only quoted source says students should 'use matrices to represent ... single transformations in 3-D'. It does not specifically support knowledge of the matrix for reflection in the plane z = 0, nor reflections in 3-D explicitly.; unsupported_claim (answer): The marked answer identifies the matrix diag(1,1,-1) as the reflection in the plane z = 0, but this specific mathematical claim is not supported by the quoted source.; unsupported_claim (hint): The hint states that a reflection in the plane z = 0 changes the sign of one coordinate and leaves the other two unchanged. This is a new factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states that reflecting in the plane z = 0 sends (x, y, z) to (x, y, -z), so the matrix has rows (1, 0, 0), (0, 1, 0) and (0, 0, -1). These specific factual claims are not supported by the quoted source."
         }
       ]
     }
@@ -1642,6 +1770,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:41Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:32Z",
+          "notes": "unsupported_claim (question): The item asks students to identify a specific 3D transformation represented by a 3×3 matrix, but the only cited source says students should 'Use matrices to represent linear transformations in 2-D; successive transformations; single transformations in 3-D'. This does not explicitly support classifying 3D matrices as named transformations such as reflections in coordinate planes or rotations about axes.; unsupported_claim (option 0): The named transformation 'Reflection in the plane x = 0' is not specifically supported by the quoted source.; unsupported_claim (option 1): The named transformation 'Reflection in the plane z = 0' is not specifically supported by the quoted source.; unsupported_claim (option 2): The named transformation 'Reflection in the plane y = 0' is not specifically supported by the quoted source.; unsupported_claim (option 3): The named transformation 'Rotation of 180° about the y-axis' is not specifically supported by the quoted source.; unsupported_claim (explanation): The explanation claims that mapping (x, y, z) to (x, -y, z) 'is a reflection in the plane y = 0' and compares it with a 180° rotation about the y-axis. These named geometric interpretations are not backed by the quoted source.; confidence medium"
         }
       ]
     }
@@ -1741,6 +1877,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:42Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:36Z",
+          "notes": "outside_specification (question): The item asks for a 3×3 matrix for a rotation about the z-axis and discusses images of basis vectors in 3-D. The cited source only supports 'single transformations in 3-D' at a broad level, but does not specifically support 3-D rotation matrices or choosing the correct 3×3 matrix for a named axis rotation. With only the quoted source, this is beyond what is explicitly backed.; unsupported_claim (hint): The hint states 'the three images are the columns of the matrix'. This is a factual mathematical claim about how a transformation matrix is constructed, but no quoted source supports this claim.; unsupported_claim (explanation): The explanation states that (1, 0, 0) goes to (0, 1, 0), (0, 1, 0) goes to (-1, 0, 0), and (0, 0, 1) stays fixed under the stated rotation. These are factual mathematical claims, but no quoted source supports them.; unsupported_claim (explanation): The explanation states 'Those images are the columns' of the matrix. This is a factual mathematical claim about matrix representation of transformations, but no quoted source supports it.; confidence medium"
         }
       ]
     }

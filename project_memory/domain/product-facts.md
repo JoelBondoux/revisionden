@@ -522,8 +522,10 @@ Tags: #product #rules #limits #defaults
   check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
   individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
   exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
-  was recomputed. Adversarial review is on record for 64 items (45 pass) and is to be run again
-  on the 68 that changed. Fact check not run.
+  was recomputed. Adversarial review is on record for all 132: 81 pass, 51 fail (the 68 items
+  that changed were reviewed once more on 2026-12-01: 36 pass, 32 fail). The failures ask for a
+  quoted source for a standard fact in a hint or explanation; none reports a wrong answer. Fact
+  check not run.
 - A-Level Further Maths items, matrices (S7, 2026-12-01): 85 draft items for C1 to C8 in
   `content/items/alevel-further-maths/matrices/`, 21 learning points, at least 3 items each, all
   with a hint and an explanation. 79 are worked out by the maths engine: 11 worked maths whose
@@ -533,8 +535,8 @@ Tags: #product #rules #limits #defaults
   ask what a fact means (what a negative determinant tells you, what "singular" means, det M and
   how planes meet); the engine cannot derive those, and they are listed in the sourcing record
   for individual review. All 111 quotes exact. Blind answer (OpenAI only): 78 agree, 7 do not and
-  each keyed answer is engine-worked and was recomputed. Adversarial review and fact check not
-  run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
+  each keyed answer is engine-worked and was recomputed. Adversarial review (run once, 2026-12-01):
+  52 pass, 33 fail, mostly a quoted source wanted for a standard fact; fact check not run. The blind-answer step compares a matrix answer with the maths engine and fails closed if
   it cannot be read.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree

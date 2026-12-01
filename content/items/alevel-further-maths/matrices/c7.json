@@ -91,6 +91,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:43Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:56Z",
+          "notes": "unsupported_claim (question): The item asks students to write a system as Mv = b and identify the coefficient matrix M, but the only cited source supports solving three simultaneous equations using the inverse matrix. The source quoted does not explicitly support forming a matrix equation or identifying the coefficient matrix from a system.; unsupported_claim (hint): The hint states that each row of M holds the coefficients of x, y and z from one equation, with a missing variable having coefficient 0. This is mathematically valid, but this specific claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that each equation gives one row of coefficients of x, y, z and lists the rows. These claims are not explicitly supported by the quoted source provided."
         }
       ]
     }
@@ -182,6 +190,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:45Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:59Z",
+          "notes": "unsupported_claim (hint): The hint states that matrix multiplication depends on order and instructs students to multiply on the same side. This is a factual/method claim not supported by the quoted source, which only specifies solving three simultaneous equations using the inverse matrix.; unsupported_claim (explanation): The explanation uses and asserts properties of matrices and the identity matrix (left-multiplying by M^-1, M^-1M = I, and Iv = v). These claims are not backed by the quoted source provided, which only states that students should solve three simultaneous equations in three variables by use of the inverse matrix."
         }
       ]
     }
@@ -278,6 +294,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:46Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:02Z",
+          "notes": "unsupported_claim (question): The item asks students to write a system as Mv = b and identify the coefficient matrix M. The only cited source supports solving three linear simultaneous equations in three variables by use of the inverse matrix; it does not explicitly support forming a matrix equation or identifying the coefficient matrix from equations.; unsupported_claim (hint): The hint states that each row of M holds the coefficients of x, y and z, in that order, from one equation, with missing variables having coefficient 0. This mathematical guidance is not backed by the cited source.; unsupported_claim (explanation): The explanation states that each equation gives one row of coefficients of x, y, z and lists the rows (2, 0, -1), (1, 1, 1), and (0, 4, 1). These claims are mathematically correct, but they are not supported by the quoted source provided."
         }
       ]
     }
@@ -361,6 +385,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:48Z",
           "notes": "model answered \"9\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:03Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -444,6 +476,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:51Z",
           "notes": "model answered \"2\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:05Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -527,6 +567,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:52Z",
           "notes": "model answered \"2\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:06Z",
+          "notes": "no problems found"
         }
       ]
     }

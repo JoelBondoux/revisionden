@@ -70,6 +70,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:54Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:07Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -145,6 +153,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:55Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:11Z",
+          "notes": "unsupported_claim (hint): The hint introduces specific geometric claims not supported by the quoted source, namely that det M = 0 implies 'there is no inverse' and therefore 'the planes cannot meet at a single point'. The only cited source supports geometric interpretation of solutions/failure of solution, but does not state determinant/inverse criteria.; unsupported_claim (explanation): The explanation relies on the unsupported algebraic claim 'When det M = 0 the planes do not meet at a single point'. The cited source does not provide the determinant criterion linking singular M to the geometry of the three planes.; unsupported_claim (explanation): The explanation adds unsupported geometric detail that in the infinite-solution case the three equations 'share a whole line or plane of points'. While mathematically plausible, this specific classification is not backed by the quoted source."
         }
       ]
     }
@@ -242,6 +258,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:57Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:12Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -339,6 +363,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:19:58Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:14Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the third plane is x = y and that it cuts the coincident plane in a line, giving infinitely many solutions. Source 1 supports interpreting geometrically the solution or failure of solution of three simultaneous linear equations, but it does not explicitly back these specific mathematical claims. Under the requirement that any factual claim in the explanation needs a quoted source, these claims are unsupported by the provided source.; confidence medium"
         }
       ]
     }
@@ -441,6 +473,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:20:01Z",
           "notes": "model answered \"2\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:21Z",
+          "notes": "wrong_answer (answer): Option 1 is not correct. Solving the system: from (x+y=1)−(y+z=1) we get x−z=0, but the third equation requires x−z=1, so there is no common point to all three planes. Pairwise intersections are lines, but they are parallel, which is the standard 'triangular prism' configuration represented by option 1 only if one interprets it loosely. However the statement 'each pair meets in a line, but no point lies on all three' also describes three planes whose pairwise intersection lines are concurrent in different ways unless the parallel-line condition is included. The option's label 'triangular prism' is therefore not a precise geometric description of these specific planes.; factual_error (explanation): The explanation concludes 'the three lines are parallel: a triangular prism.' The first clause is true here, but the final label is inaccurate: the three planes themselves do not 'form a triangular prism'; rather, they are three side faces of a triangular prism arrangement. As written, the explanation overstates the geometry and does not match a precise standard description.; wording (option 1): \"They form a triangular prism\" is imprecise/misleading wording for the age group. Three planes do not by themselves form a prism as a solid; at most they can be arranged like three side faces of a triangular prism. This may confuse students even if the intended configuration is the one with parallel intersection lines.; confidence medium"
         }
       ]
     }
@@ -545,6 +585,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:20:03Z",
           "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:10:24Z",
+          "notes": "unsupported_claim (question): The stem states 'No two of these planes are parallel.' Although true for these equations, this extra claim is not backed by the quoted source. The only cited source supports interpreting geometric solutions of three simultaneous linear equations, not asserting this specific geometric property.; unsupported_claim (explanation): The explanation uses the term '(a sheaf)' and claims the third plane contains the line where the first two meet and that all three pass through one line. These are mathematically correct here, but they are factual claims not backed by the quoted source provided. The source only supports interpreting geometrically the solution/failure of solution of three simultaneous linear equations, not this specific terminology or intermediate geometric claim.; confidence medium"
         }
       ]
     }

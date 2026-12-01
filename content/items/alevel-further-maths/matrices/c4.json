@@ -90,6 +90,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:43Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:37Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -190,6 +198,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:46Z",
           "notes": "model answered \"0\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:38Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -285,6 +301,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:47Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:42Z",
+          "notes": "unsupported_claim (question): The question states that a reflection in the line y = x is represented by the 2 × 2 matrix with rows (0, 1) and (1, 0), but the cited source only supports finding invariant points and lines for a linear transformation; it does not state or support this specific matrix representation.; unsupported_claim (explanation): The claim 'The image of (x, y) is (y, x)' is not backed up by the quoted source. The source does not give the action of the matrix or this specific transformation rule.; unsupported_claim (explanation): The claim 'every point on the mirror line y = x is invariant, as expected for a reflection' is not supported by the quoted source, which does not state this general property of reflections or identify y = x as the mirror line for this matrix."
         }
       ]
     }
@@ -367,6 +391,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:49Z",
           "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:43Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -466,6 +498,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:52Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:50Z",
+          "notes": "second_correct_option (option 1): 'Every line through the origin' is also correct if 'invariant lines' is interpreted in the standard A-level sense of lines mapped to themselves as sets, not pointwise. For the transformation (x,y) -> (2x,3y), a line y = mx maps to y = (3m/2)x, so the line is invariant exactly when m = 0, m undefined (the y-axis), or m maps to itself. The explanation assumes only setwise invariance and correctly finds x-axis and y-axis. However, the wording 'Which lines through the origin are invariant lines' can also be read as asking for all invariant lines among the family through the origin, making the marked option correct. The issue is that option 1 may tempt students if they think any line through the origin stays through the origin under a linear transformation. This makes the item potentially ambiguous rather than cleanly discriminating.; ambiguity (question): The phrase 'Which lines through the origin are invariant lines of this transformation?' is not fully precise about whether a line must map to itself as a set or whether merely mapping to another line through the origin counts. Since all lines through the origin are sent to lines through the origin by this linear transformation, some students may reasonably misread the intended meaning. The prompt should specify 'mapped onto themselves'.; confidence medium"
         }
       ]
     }
@@ -567,6 +607,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:54Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:54Z",
+          "notes": "unsupported_claim (question): The item requires identifying invariant lines for a specific 2×2 matrix, but the only quoted source is the broad specification statement 'Find invariant points and lines for a linear transformation'. No quoted source is provided for the specific matrix facts needed to justify which lines are invariant.; unsupported_claim (mark_scheme): The scheme states 'A1 for 2m^2 = 2' and 'A1 for y = x and y = -x', but no quoted mathematical source is provided to support these specific claims; the only source is a broad specification statement.; unsupported_claim (explanation): The explanation claims the image of (x, mx) is (x + 2mx, 2x + mx) and derives 2 + m = m(1 + 2m), hence m = ±1. These are specific mathematical claims not backed by any quoted source, as required by the review instructions."
         }
       ]
     }
@@ -666,6 +714,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:56Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:08:57Z",
+          "notes": "unsupported_claim (question): The question states that an enlargement with scale factor 2 and centre the origin is represented by the matrix [[2,0],[0,2]]. The cited source only says students should 'Find invariant points and lines for a linear transformation' and does not support this specific claim about enlargements and matrix representation.; unsupported_claim (explanation): The explanation states 'The image of (x, y) is (2x, 2y)'. This is mathematically correct from the given matrix, but the quoted source does not explicitly support this factual claim; every factual claim in the explanation needs backing from the cited source.; unsupported_claim (explanation): The explanation states that a point (x, mx) on the line y = mx goes to (2x, 2mx), which is still on y = mx, and that points on the y-axis stay on the y-axis. These are mathematically correct, but the quoted source does not explicitly support these factual claims.; confidence medium"
         }
       ]
     }
@@ -765,6 +821,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:58Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:09:03Z",
+          "notes": "ambiguity (question): The phrase 'about the x-axis' is broad enough that more than one listed property could be interpreted as a true statement. For this transformation, the x-axis is indeed an invariant line, and the stronger statement 'It is an invariant line, but its points (apart from the origin) are not invariant points' is true; however 'Only the point (1, 0) on it is invariant' is false while 'It is a line of invariant points' is false. The wording would be clearer as 'Which statement correctly describes the x-axis under this transformation?'.; unsupported_claim (hint): The hint introduces definitions: 'An invariant line is mapped to itself as a whole; its points may still move along it. A line of invariant points has every point fixed.' These are factual mathematical claims, but the only quoted source is the specification statement 'Find invariant points and lines for a linear transformation', which does not supply these definitions.; unsupported_claim (explanation): The explanation relies on the criterion that if points of the form (x,0) map to points still on the x-axis then the x-axis is an invariant line, and on the distinction between invariant lines and invariant points. Those mathematical claims are not backed by the quoted source, which only states that students should 'Find invariant points and lines for a linear transformation'.; confidence medium"
         }
       ]
     }

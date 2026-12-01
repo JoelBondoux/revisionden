@@ -78,6 +78,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:17Z",
           "notes": "model answered \"5 - 3i\"; expected \"5 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:00Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -161,6 +169,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:19Z",
           "notes": "model answered \"6 - 8i\"; expected \"6 - 8i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:01Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -244,6 +260,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:21Z",
           "notes": "model answered \"-5 - 3i\"; expected \"-5 - 3i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:02Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -327,6 +351,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:24Z",
           "notes": "model answered \"14 - 5i\"; expected \"14 - 5i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:06Z",
+          "notes": "unsupported_claim (hint): The hint states 'Wherever you get i × i, replace it with -1.' This uses the fact i^2 = -1, but the only quoted source given merely supports multiplying complex numbers and does not explicitly quote the defining property of i. Under the instruction that any new factual claim in the hint needs a quoted source, this claim is unsupported by the provided source.; unsupported_claim (explanation): The explanation states 'Since i^2 = -1, -12i^2 = 12.' The fact i^2 = -1 is a factual claim needed for the working, but it is not explicitly supported by the only quoted source provided."
         }
       ]
     }
@@ -410,6 +442,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:26Z",
           "notes": "model answered \"8 - 6i\"; expected \"8 - 6i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:07Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -493,6 +533,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:28Z",
           "notes": "model answered \"1 + 7i\"; expected \"1 + 7i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:08Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -576,6 +624,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:30Z",
           "notes": "model answered \"-i\"; expected \"-i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:12Z",
+          "notes": "unsupported_claim (hint): The hint states the factual claim \"Use i^2 = -1\" and relies on powers such as i^4, but the only quoted source given is a broad specification point about adding, subtracting, multiplying and dividing complex numbers in the form a + bi. That source does not explicitly support the claim i^2 = -1 or powers of i.; unsupported_claim (explanation): The explanation states factual claims about powers of i: \"i^2 = -1\", \"i^4 = (-1)^2 = 1\", and the decomposition of i^7 using powers. The quoted source only mentions adding, subtracting, multiplying and dividing complex numbers in the form a + bi, so these claims are not backed by the provided official source."
         }
       ]
     }
@@ -664,6 +720,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:32Z",
           "notes": "model answered \"-1 + 2i\"; expected \"-1 + 2i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:13Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -752,6 +816,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:35Z",
           "notes": "model answered \"3 + i\"; expected \"3 + i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:14Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -835,6 +907,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:37Z",
           "notes": "model answered \"3 - i\"; expected \"3 - i\"; maths engine (complex): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:15Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1022,6 +1102,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T05:47:39Z",
           "notes": "model answered \"-2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:16Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1104,6 +1192,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:17Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1276,6 +1372,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:53:51Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:06:18Z",
+          "notes": "no problems found"
         }
       ]
     }

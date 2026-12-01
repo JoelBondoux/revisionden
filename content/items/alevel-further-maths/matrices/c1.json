@@ -76,6 +76,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:43Z",
           "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:21Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -158,6 +166,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:45Z",
           "notes": "model answered \"[[-3, -1], [6, -3]]\"; expected \"[[-3, -1], [6, -3]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:22Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -240,6 +256,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:47Z",
           "notes": "model answered \"[[9, -2], [6, 12]]\"; expected \"[[9, -2], [6, 12]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:23Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -332,6 +356,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:48Z",
           "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:24Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -414,6 +446,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:50Z",
           "notes": "model answered \"[[3, -6], [0, 12]]\"; expected \"[[3, -6], [0, 12]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:25Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -495,6 +535,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:51Z",
           "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:26Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -577,6 +625,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:53Z",
           "notes": "model answered \"[[-8, 0], [2, -6]]\"; expected \"[[-8, 0], [2, -6]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:27Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -660,6 +716,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:55Z",
           "notes": "model answered \"[[10, -1], [20, -1]]\"; expected \"[[10, -1], [20, -1]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:29Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -741,6 +805,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:57Z",
           "notes": "model answered \"-3\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:30Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -823,6 +895,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:17:59Z",
           "notes": "model answered \"[[17], [39]]\"; expected \"[[17], [39]]\"; maths engine (matrix): same answer"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:32Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -914,6 +994,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:00Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:33Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1005,6 +1093,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:02Z",
           "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:36Z",
+          "notes": "outside_specification (question): The item asks students to determine whether matrix products are defined from the dimensions of two matrices. The only cited source says students should 'Add, subtract and multiply conformable matrices' but does not explicitly support assessing the conformability condition itself from given dimensions without carrying out a multiplication.; unsupported_claim (hint): The hint states the rule 'A product XY works only when the number of columns of X equals the number of rows of Y.' This mathematical claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation relies on the conformability rule for matrix multiplication ('A has 3 columns but B has 2 rows, so AB cannot be worked out' and 'B has 2 columns and A has 2 rows, so BA works'). That rule is not supported by the quoted source.; confidence medium"
         }
       ]
     }
@@ -1105,6 +1201,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:18:04Z",
           "notes": "model answered \"3\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:07:37Z",
+          "notes": "no problems found"
         }
       ]
     }
