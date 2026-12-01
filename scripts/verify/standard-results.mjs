@@ -5,7 +5,7 @@
 // engine proof replaces (2); definitions keep individual approval.
 import { isOfficialQuote } from '../content/validate.mjs';
 import { writerProviderOf } from './blind-answer.mjs';
-import { combineRuns, stamp } from './record.mjs';
+import { combineRuns, isTwoRunPass, stamp } from './record.mjs';
 
 export const QUOTE_STATES_SCHEMA = {
   type: 'object',
@@ -162,8 +162,11 @@ export function signOffList(content) {
   ];
   for (const { data: file } of content.standardResults ?? []) {
     for (const r of file.results ?? []) {
+      // The validator's rule: a quote-states-result pass counts only as a two-run pass.
       const checks = (r.verification?.checks ?? [])
-        .filter((c) => c.result === 'pass')
+        .filter((c) =>
+          c.name === 'quote-states-result' ? isTwoRunPass(c, c.name) : c.result === 'pass',
+        )
         .map((c) => c.name);
       const missing = (BEFORE_SIGN_OFF[r.route] ?? []).filter((n) => !checks.includes(n));
       const items = relying.get(r.id) ?? [];

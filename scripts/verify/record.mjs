@@ -30,6 +30,8 @@ export function* entriesOf(content, { only } = {}) {
   for (const { file, data } of content.standardResults ?? []) {
     for (const result of data.results ?? []) {
       if (only && result.id !== only) continue;
+      // A result on another route with no citations has nothing to quote-check (a definition).
+      if (result.route !== 'quote' && !result.citations?.length) continue;
       yield { kind: 'standardResults', file, data: result, citations: result.citations ?? [] };
     }
   }

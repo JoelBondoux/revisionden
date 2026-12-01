@@ -60,7 +60,7 @@ test('a single-run pass, a failed or unstable review, or another check is not a 
   assert.equal(isTwoRunReviewPass(undefined), false);
 });
 
-test('entriesOf lists each standard result with its own citations (S4)', () => {
+test('entriesOf lists each standard result with its own citations, skipping citation-free results that need no quote (S4)', () => {
   const cite = { source_type: 'dfe_subject_content', quote: 'q' };
   const content = {
     items: [{ file: 'items/a.json', data: { id: 'i1', citations: [] } }],
@@ -70,8 +70,10 @@ test('entriesOf lists each standard result with its own citations (S4)', () => {
         data: {
           subject: 'gcse-maths',
           results: [
-            { id: 'gcse-maths-result-a', citations: [cite] },
-            { id: 'gcse-maths-result-b' },
+            { id: 'gcse-maths-result-a', route: 'quote', citations: [cite] },
+            { id: 'gcse-maths-result-b', route: 'quote' },
+            { id: 'gcse-maths-result-c', route: 'definition' },
+            { id: 'gcse-maths-result-d', route: 'engine', citations: [cite] },
           ],
         },
       },
@@ -82,6 +84,7 @@ test('entriesOf lists each standard result with its own citations (S4)', () => {
     ['items', 'items/a.json', 'i1', 0],
     ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-a', 1],
     ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-b', 0],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-d', 1],
   ]);
   assert.deepEqual(
     [...entriesOf(content, { only: 'gcse-maths-result-b' })].map((e) => e.data.id),

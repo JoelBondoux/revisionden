@@ -126,7 +126,8 @@ const content = (r) => ({
 });
 
 test('the sign-off list shows each result with its statement, source, quote and the items relying on it', () => {
-  const md = signOffList(content(result([pass('quote-check'), pass('quote-states-result')])));
+  const twoRun = pass('quote-states-result', { notes: '2 of 2 runs passed. | run 1 | run 2' });
+  const md = signOffList(content(result([pass('quote-check'), twoRun])));
   assert.match(md, /^# Standard results for sign-off/);
   assert.match(md, /gcse-maths-result-circle-area/);
   assert.match(md, /The area of a circle of radius r is π r²\./);
@@ -246,4 +247,9 @@ test('a result with only a look-alike gov.uk url has no official quote to check'
     runQuoteStatesResult(r, draws(yes, yes), { now: AT }),
     /no quoted DfE or gov\.uk citation/,
   );
+});
+
+test('the sign-off list does not call a result ready on a pass that is not a two-run pass', () => {
+  const md = signOffList(content(result([pass('quote-check'), pass('quote-states-result')])));
+  assert.match(md, /Ready for sign-off: no \(needs quote-states-result\)/);
 });
