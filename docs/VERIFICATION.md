@@ -376,6 +376,10 @@ ones:
   `answer.value` is not itself written to that accuracy. Accuracy words about the working or a given
   measurement ("by rounding each number to 1 significant figure, estimate…", "a mass is 4.6 kg,
   correct to 1 decimal place") do not ask for a rounded answer.
+- _Decimals._ The engine reads every decimal as the exact fraction it writes, on every path
+  (`parse` in `services/maths/app/equivalence.py` is its one way in), so `0.1 + 0.2` is `0.3` and
+  `1/3` is never `0.3333333333`. No comparison or rounding is made in floating point; only a
+  declared `tolerance` allows a near value.
 - _Answer form._ A numeric question that asks for its answer in a form ("give / write / express
   your answer … as a fraction", "… in its simplest form" or "lowest terms", "… in standard form",
   "write 360 in index form") must set `answer.form` to `fraction`, `simplest_fraction`,
