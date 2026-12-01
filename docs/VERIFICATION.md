@@ -95,7 +95,7 @@ item's review passes, the tool stores the SHA-256 of each relied-on statement in
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
 
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:

@@ -646,6 +646,10 @@ function versioned(content) {
   for (const kind of Object.keys(KIND_LABEL)) {
     for (const { file, data } of content[kind] ?? []) byId.set(data.id, { file, data });
   }
+  // Each shared standard result is versioned on its own, by its result id.
+  for (const { file, data } of content.standardResults ?? []) {
+    for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
