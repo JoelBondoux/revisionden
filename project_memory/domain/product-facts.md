@@ -523,7 +523,19 @@ Tags: #product #rules #limits #defaults
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
-  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
+  (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
+  points with 3 items each; and differentiation (G1 to G6), 69 draft items in
+  `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each; and
+  integration (H1 to H8), 54 draft items in `content/items/alevel-maths/pure/integration/`, 18
+  learning points with 3 items each. Coordinate geometry (C1 to C4): 67 draft items in
+  `content/items/alevel-maths/pure/coordinate-geometry/`, 21 learning points with 3 or 4 items
+  each. Sequences and series (D1 to D6): 61 draft items in
+  `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with 3 or 4 items each. Every item has a hint and an explanation, and every numeric
+  or worked answer is worked out or checked by the maths engine from the question itself (none is
+  author-checked). 142 items list `facts` (114 with an engine proof) and the fact-check stage has
+  not been run. Worked items that use the A-Level engine methods stay draft until the app marks
+  them through the engine (final line only; indefinite integrals by the `integral` method). Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
@@ -531,6 +543,37 @@ Tags: #product #rules #limits #defaults
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
+- A-Level verify methods (S6, 2026-12-01): the maths engine works these out from the function in
+  the question, so a writer never supplies the derivative or integral an answer is checked
+  against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
+  a constant, with a constant of integration required; definite as a value), `compose`,
+  `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
+  `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
+  point or with one arbitrary constant). The letter e is Euler's number in them. Model solution
+  `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
+  `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
+  two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
+  check an answer, the engine is extended first. Details: `docs/VERIFICATION.md`.
+- A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
+  a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
+  `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
+  square on), `circle_tangent`, `intersection` (where two curves meet) and `cartesian` (the
+  engine eliminates the parameter). An answer is an equation in any form and passes only when it
+  is the same line or curve; a zero multiple or an extra factor fails. A parametrisation that
+  traces only part of its curve (x = t², y = t⁴ is y = x² for x ≥ 0 only) must state the part,
+  and the engine checks it; where it cannot decide (half a circle, a circle traced twice) the
+  check is an error, never a pass. In `services/maths/app/coordinate.py`.
+- A-Level sequences and series methods (S6, 2026-12-01): `binomial` (the engine expands
+  (a + bx)^n: the full expansion, the first terms, one coefficient, the range of validity |x| < k
+  for a power that is not a positive whole number, or an approximation, which is refused outside
+  that range), `choose` (nCr and n!), `sequence` (a term or the period of a formula or a
+  recurrence, in exact fractions; increasing, decreasing, periodic or neither as a fact proof),
+  `series_sum` (sigma notation added term by term; to infinity only for a geometric term with
+  ratio between -1 and 1), `arithmetic` and `geometric` (from first term and difference or
+  ratio, or from two terms; term, sum, number of terms, the first term to pass a value, and sum
+  to infinity only when the ratio is between -1 and 1). Limits: 20 terms of an expansion, 1,000
+  steps of a recurrence, 10,000 terms of a sum. In `services/maths/app/sequences.py`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus

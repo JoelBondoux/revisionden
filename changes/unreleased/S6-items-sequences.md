@@ -1,0 +1,3 @@
+### Added
+
+- S6: A-Level Maths sequences and series items (draft): 61 for Pure, sequences and series (DfE content references D1 to D6) in `content/items/alevel-maths/pure/sequences-series/`, 20 learning points with 3 or 4 items each, every item with a hint, an explanation and a DfE citation. Quote check 61 of 61 exact. The maths engine works out all 58 numeric and worked answers from the question (binomial, choose, sequence, series_sum, arithmetic, geometric), and the three multiple choice items carry an engine proof. Blind answer and adversarial review failures are listed in `docs/sourcing/alevel-maths-edexcel-9ma0.md`; the fact-check stage was not run (capped). No Pearson document was read or quoted.

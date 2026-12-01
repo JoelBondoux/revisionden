@@ -1,0 +1,513 @@
+"""Sequences and series checks for content: the engine works the answer out itself.
+
+Each check takes a dict and returns ``None`` when the answer is right, or the reason it is not.
+Bad input, and anything the engine cannot decide, raises ``ValueError``: it never passes. No AI
+involved. Everything is read by ``calculus.read`` (decimals are exact fractions).
+
+- ``binomial``: ``expression`` of the form (a + bx)^n. For a positive whole n the ``answer`` is the
+  full expansion, or with ``terms`` the first terms in ascending powers of x; it must be exactly
+  that (an extra or missing term fails). For any other rational n only the first ``terms`` can be
+  asked for. ``find``: ``coefficient`` (of x to the ``power``); ``valid_below`` (the k in
+  |x| < k, for a power that is not a positive whole number); ``approximation`` (the first
+  ``terms`` at x = ``at``, an error when the expansion is not valid there).
+- ``choose``: ``n`` and ``r`` (whole, 0 <= r <= n): nCr. Without ``r``: n!.
+- ``sequence``: ``nth_term`` (a formula in n), or ``first`` and ``next`` (x_(n+1) in terms of x).
+  ``find``: ``term`` (the ``n``-th) or ``period`` (the least number of terms after which it
+  repeats; a sequence that never repeats, or is constant, is an error). Or ``behaviour``
+  (``increasing``, ``decreasing``, ``periodic``, ``neither``) with no answer. Increasing and
+  decreasing are proved for every term from ``from_term`` (default 1), for an nth-term formula.
+  ``neither`` passes only when the engine finds a pair of terms that does not rise and a pair
+  that does not fall; it never passes for want of a proof.
+- ``series_sum``: ``term`` in an ``index`` letter (default r), ``lower`` and ``upper`` (whole
+  numbers): added up term by term. ``upper`` may be ``"infinity"`` only for a geometric term whose
+  ratio is between -1 and 1.
+- ``arithmetic``: ``first`` and ``difference``, or ``terms`` (two of them, by position:
+  ``{"3": "11", "7": "27"}``). ``find``: ``term`` or ``sum`` (with ``n``), ``first``,
+  ``difference``, ``nth_term`` or ``sum_formula`` (an expression in n), ``number_of_terms`` (with
+  ``last`` or ``total``; it must come to a positive whole number) or ``least_n`` (with exactly one
+  of ``term_above``, ``term_below``, ``sum_above``, ``sum_below``: found by stepping through).
+- ``geometric``: ``first`` and ``ratio``, or ``terms`` (two, with ``ratio_sign`` ``positive`` or
+  ``negative`` when both are possible). ``find``: ``term``, ``sum``, ``first``, ``ratio``,
+  ``nth_term``, ``least_n`` as above, and ``sum_to_infinity``, which is an error unless the ratio
+  is between -1 and 1.
+"""
+
+from sympy import (
+    Abs, Expr, Integer, Interval, Poly, Pow, S, Symbol, binomial as choose_number, expand,
+    factorial, oo, real_root, sign, simplify, solve, solveset,
+)
+from sympy.polys.polyerrors import BasePolynomialError
+
+from app.calculus import letter, read, real_here, same, value_at, written_domain, written_here
+from app.equivalence import is_zero
+
+X, N = letter("x"), letter("n")      # the reader's own real variables
+MAX_TERMS = 20          # of an expansion
+MAX_STEPS = 1000        # of a recurrence
+MAX_SUM = 10_000        # terms added, or stepped through for least_n
+MAX_PERIOD = 60
+
+
+def _whole(value, name: str, low: int, high: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
+        raise ValueError(f"{name} must be a whole number from {low} to {high}")
+    return value
+
+
+def _real(text, name: str) -> Expr:
+    if isinstance(text, bool) or not isinstance(text, (int, float, str)):
+        raise ValueError(f"{name} must be a number")
+    number = read(str(text))
+    if number.free_symbols:
+        raise ValueError(f"{name} must be a real number")
+    # Real in every part, as written: sqrt(-4)*sqrt(-4) is not accepted as -4.
+    try:
+        written_here(str(text), {}, name)
+        return real_here(number, what=name)
+    except ValueError as err:
+        raise ValueError(f"{name} must be a real number") from err
+
+
+def _at_whole(expr: Expr, letter: Symbol, k: int, what: str, written: str | None = None) -> Expr:
+    """The expression at a whole-number position: it only has to be defined there, not between.
+
+    Every part must be real there, in the expression as the item writes it.
+    """
+    at = {letter: Integer(k)}
+    if written is not None:
+        written_here(written, at, what)
+    return real_here(expr, at, what)
+
+
+def _find(check: dict, allowed: tuple[str, ...]) -> str:
+    find = check.get("find")
+    if find not in allowed:
+        raise ValueError(f"find must be one of {', '.join(allowed)}")
+    return find
+
+
+def _compare(check: dict, value: Expr, what: str) -> str | None:
+    if same(value, read(check["answer"])):
+        return None
+    return f"{check['answer']} is not {what}"
+
+
+# --- binomial expansion -----------------------------------------------------------------------
+
+def _binomial_parts(check: dict) -> tuple[Expr, Expr, Expr, bool]:
+    """(a, b, n, whole) for (a + bx)^n; whole means n is a positive whole number."""
+    expression = read(check["expression"])
+    if not isinstance(expression, Pow) or not expression.free_symbols <= {X}:
+        raise ValueError("expression must have the form (a + bx)^n, in x only")
+    base, n = expression.args
+    if n.is_rational is not True or n == 0:
+        raise ValueError("the power must be a rational number that is not zero")
+    try:
+        poly = Poly(base, X)
+    except BasePolynomialError as err:
+        raise ValueError("expression must have the form (a + bx)^n") from err
+    if poly.degree() != 1:
+        raise ValueError("expression must have the form (a + bx)^n")
+    a, b = poly.coeff_monomial(1), poly.coeff_monomial(X)
+    if a == 0 or a.is_real is not True or b.is_real is not True:
+        raise ValueError("expression must have the form (a + bx)^n with a not zero")
+    whole = bool(n.is_integer and n > 0)
+    if whole and n > 100:
+        raise ValueError("the power must be 100 or less")
+    if not n.is_integer and not a > 0:
+        raise ValueError("a must be more than zero for a power that is not a whole number")
+    return a, b, n, whole
+
+
+def _coefficient(a: Expr, b: Expr, n: Expr, k: int) -> Expr:
+    return choose_number(n, k) * a ** (n - k) * b**k
+
+
+def _first_terms(check: dict, a: Expr, b: Expr, n: Expr) -> Expr:
+    terms = _whole(check.get("terms"), "terms", 1, MAX_TERMS)
+    return sum((_coefficient(a, b, n, k) * X**k for k in range(terms)), S.Zero)
+
+
+def binomial_value(check: dict) -> Expr:
+    a, b, n, whole = _binomial_parts(check)
+    find = _find(check, ("coefficient", "valid_below", "approximation"))
+    if find == "coefficient":
+        return _coefficient(a, b, n, _whole(check.get("power"), "power", 0, 60))
+    if find == "valid_below":
+        if whole:
+            raise ValueError("a positive whole power gives an expansion valid for every x")
+        return Abs(a / b)
+    at = _real(check.get("at"), "at")
+    if not whole and (Abs(b * at / a) < 1) != True:  # noqa: E712
+        raise ValueError(f"the expansion is not valid at x = {check['at']}: it needs "
+                         f"|x| < {Abs(a / b)}")
+    return _first_terms(check, a, b, n).subs(X, at)
+
+
+def binomial(check: dict) -> str | None:
+    if "find" in check:
+        return _compare(check, binomial_value(check), f"the {check['find'].replace('_', ' ')}")
+    a, b, n, whole = _binomial_parts(check)
+    if "terms" in check:
+        wanted = _first_terms(check, a, b, n)
+    elif whole:
+        wanted = expand((a + b * X) ** n)
+    else:
+        raise ValueError("this expansion never ends: say how many terms are wanted")
+    answer = read(check["answer"])
+    if answer.free_symbols <= {X} and expand(answer - wanted) == 0:
+        return None
+    return f"{check['answer']} is not the expansion of {check['expression']}"
+
+
+# --- nCr and n! -------------------------------------------------------------------------------
+
+def choose_value(check: dict) -> Expr:
+    n = _whole(check.get("n"), "n", 0, 1000)
+    if "r" not in check:
+        return factorial(n)
+    return choose_number(n, _whole(check["r"], "r", 0, n))
+
+
+def choose(check: dict) -> str | None:
+    return _compare(check, choose_value(check), "the number of ways" if "r" in check
+                    else "the factorial")
+
+
+# --- sequences --------------------------------------------------------------------------------
+
+def _rule(check: dict):
+    """The sequence as a function from a position to its term."""
+    by_formula = "nth_term" in check
+    if by_formula == ("first" in check or "next" in check):
+        raise ValueError("a sequence needs nth_term, or first and next, not both")
+    if by_formula:
+        formula = read(check["nth_term"])
+        if not formula.free_symbols <= {N}:
+            raise ValueError("nth_term must be a formula in n only")
+        return formula, lambda n: _at_whole(formula, N, n, "the nth term", check["nth_term"])
+    if "first" not in check or "next" not in check:
+        raise ValueError("a recurrence needs both first and next")
+    first, step = _real(check["first"], "first"), read(check["next"])
+    if not step.free_symbols <= {X}:
+        raise ValueError("next must be written in x only, for the term before")
+
+    def term(n: int) -> Expr:
+        if n > MAX_STEPS:
+            raise ValueError(f"a recurrence is followed for at most {MAX_STEPS} terms")
+        value = first
+        for _ in range(n - 1):
+            value = value_at(step, X, value, "the next term", written=check["next"])
+            if value.is_real is not True:
+                raise ValueError("the next term is not defined as a real number")
+        return value
+    return None, term
+
+
+def _period(check: dict) -> int:
+    formula, term = _rule(check)
+    values = [term(k) for k in range(1, MAX_PERIOD + 2)] if formula is None else [
+        term(k) for k in range(1, 2 * MAX_PERIOD + 1)]
+    for p in range(1, MAX_PERIOD + 1):
+        if formula is None:
+            repeats = same(values[p], values[0])        # x_(p+1) = x_1, then the rule repeats
+        else:
+            repeats = all(same(values[k + p], values[k]) for k in range(len(values) - p))
+        if not repeats:
+            continue
+        if p == 1:
+            raise ValueError("the sequence is constant, not periodic")
+        if formula is not None:
+            position = Symbol("n", integer=True, positive=True)
+            shifted = formula.subs(N, position + p) - formula.subs(N, position)
+            if not is_zero(shifted):
+                raise ValueError("could not prove that the sequence repeats for every n")
+        return p
+    raise ValueError(f"the sequence is not periodic within {MAX_PERIOD} terms")
+
+
+def _neither(term) -> str | None:
+    """Neither increasing nor decreasing, shown by two pairs of terms the engine finds itself.
+
+    One pair that does not rise rules out increasing; one that does not fall rules out
+    decreasing. It is never passed for want of a proof: no such pairs is an error or a fail.
+    """
+    no_rise = no_fall = None
+    before = term(1)
+    for k in range(1, 201):
+        after = term(k + 1)
+        step = after - before
+        if no_rise is None and (step <= 0) == True:  # noqa: E712
+            no_rise = k
+        if no_fall is None and (step >= 0) == True:  # noqa: E712
+            no_fall = k
+        if no_rise and no_fall:
+            return None
+        before = after
+    if no_rise is None and no_fall is None:
+        raise ValueError("could not compare the terms of the sequence")
+    seen = "rise" if no_rise is None else "fall"
+    raise ValueError(f"could not find a pair of terms that does not {seen} in the first 200: "
+                     "the sequence is not shown to be neither")
+
+
+def _behaves(check: dict) -> str | None:
+    behaviour = check["behaviour"]
+    if behaviour == "periodic":
+        try:
+            _period(check)
+        except ValueError as err:
+            return str(err)
+        return None
+    if behaviour not in ("increasing", "decreasing", "neither"):
+        raise ValueError("behaviour must be increasing, decreasing, periodic or neither")
+    formula, term = _rule(check)
+    if behaviour == "neither":
+        return _neither(term)
+    if formula is None:
+        raise ValueError("increasing and decreasing are only proved for an nth-term formula")
+    start = _whole(check.get("from_term", 1), "from_term", 1, MAX_STEPS)
+    onwards = Interval(start, oo)
+    if not onwards.is_subset(written_domain(check["nth_term"], N, onwards)):
+        raise ValueError("the nth term is not defined for every n")
+    change = formula.subs(N, N + 1) - formula
+    against = solveset(change <= 0 if behaviour == "increasing" else change >= 0, N, onwards)
+    if against is S.EmptySet:
+        return None
+    for k in range(start, start + 200):
+        step = term(k + 1) - term(k)
+        if (step <= 0) == True if behaviour == "increasing" else (step >= 0) == True:  # noqa: E712
+            return f"the sequence is not {behaviour}: look at terms {k} and {k + 1}"
+    raise ValueError(f"could not prove that the sequence is {behaviour} for every n")
+
+
+def sequence_value(check: dict) -> Expr:
+    find = _find(check, ("term", "period"))
+    if find == "period":
+        return Integer(_period(check))
+    _, term = _rule(check)
+    return term(_whole(check.get("n"), "n", 1, 10**6))
+
+
+def sequence(check: dict) -> str | None:
+    if "behaviour" in check:
+        return _behaves(check)
+    return _compare(check, sequence_value(check), f"the {check['find']} of the sequence")
+
+
+# --- sigma notation ---------------------------------------------------------------------------
+
+def series_sum_value(check: dict) -> Expr:
+    name = check.get("index", "r")
+    if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name == "e":
+        raise ValueError("index must be one letter, not e")
+    index = letter(name)
+    term = read(check["term"])
+    if not term.free_symbols <= {index}:
+        raise ValueError(f"term must be written in {name} only")
+    lower = _whole(check.get("lower"), "lower", -MAX_SUM, MAX_SUM)
+    if check.get("upper") == "infinity":
+        position = Symbol(name, integer=True)
+        ratio = simplify((term.subs(index, index + 1) / term).subs(index, position))
+        if ratio.free_symbols or ratio.is_real is not True:
+            raise ValueError("a sum to infinity is only worked out for a geometric term")
+        if (Abs(ratio) < 1) != True:  # noqa: E712
+            raise ValueError(f"the sum does not converge: its ratio {ratio} is not between -1 and 1")
+        return _at_whole(term, index, lower, "the first term", check["term"]) / (1 - ratio)
+    upper = _whole(check.get("upper"), "upper", lower, lower + MAX_SUM - 1)
+    return sum((_at_whole(term, index, k, "a term", check["term"])
+                for k in range(lower, upper + 1)),
+               S.Zero)
+
+
+def series_sum(check: dict) -> str | None:
+    return _compare(check, series_sum_value(check), "the sum")
+
+
+# --- arithmetic and geometric -----------------------------------------------------------------
+
+def _two_terms(check: dict) -> tuple[int, Expr, int, Expr]:
+    terms = check["terms"]
+    if not isinstance(terms, dict) or len(terms) != 2:
+        raise ValueError("terms must be two terms by position, for example {\"3\": \"11\", \"7\": \"27\"}")
+    places = []
+    for place, value in terms.items():
+        if not place.isdigit() or int(place) < 1:
+            raise ValueError("each position in terms must be a whole number from 1")
+        places.append((int(place), _real(value, "a term")))
+    (i, vi), (j, vj) = sorted(places)
+    if i == j:
+        raise ValueError("terms must be at two different positions")
+    return i, vi, j, vj
+
+
+def _given(check: dict, second: str) -> bool:
+    """True when given by first and ``second``; False when by two terms; else an error."""
+    direct = "first" in check or second in check
+    if direct == ("terms" in check):
+        raise ValueError(f"give first and {second}, or terms, not both")
+    if direct and not ("first" in check and second in check):
+        raise ValueError(f"give both first and {second}")
+    return direct
+
+
+def _least_n(check: dict, term, total_of) -> Expr:
+    tests = [name for name in ("term_above", "term_below", "sum_above", "sum_below")
+             if name in check]
+    if len(tests) != 1:
+        raise ValueError("least_n needs exactly one of term_above, term_below, sum_above, "
+                         "sum_below")
+    bound = _real(check[tests[0]], tests[0])
+    running = S.Zero
+    for n in range(1, MAX_SUM + 1):
+        value = term(n)
+        running += value
+        measured = value if tests[0].startswith("term") else running
+        if (measured > bound if tests[0].endswith("above") else measured < bound) == True:  # noqa: E712
+            return Integer(n)
+    raise ValueError(f"that never happens within {MAX_SUM} terms")
+
+
+def _position(check: dict) -> int:
+    return _whole(check.get("n"), "n", 1, 10**6)
+
+
+ARITHMETIC = ("term", "sum", "first", "difference", "number_of_terms", "least_n")
+
+
+def _arithmetic(check: dict) -> tuple[Expr, Expr]:
+    if _given(check, "difference"):
+        return _real(check["first"], "first"), _real(check["difference"], "difference")
+    i, vi, j, vj = _two_terms(check)
+    difference = (vj - vi) / (j - i)
+    return vi - (i - 1) * difference, difference
+
+
+def arithmetic_value(check: dict) -> Expr:
+    a, d = _arithmetic(check)
+    find = _find(check, ARITHMETIC)
+    if find == "first":
+        return a
+    if find == "difference":
+        return d
+    if find == "term":
+        return a + (_position(check) - 1) * d
+    if find == "sum":
+        n = _position(check)
+        return n * (2 * a + (n - 1) * d) / 2
+    if find == "least_n":
+        return _least_n(check, lambda n: a + (n - 1) * d, None)
+    if ("last" in check) == ("total" in check):
+        raise ValueError("number_of_terms needs last or total, not both")
+    if "last" in check:
+        if d == 0:
+            raise ValueError("every term is the same, so the number of terms cannot be found")
+        counts = [(_real(check["last"], "last") - a) / d + 1]
+    else:
+        counts = solve(N * (2 * a + (N - 1) * d) / 2 - _real(check["total"], "total"), N)
+    whole = [n for n in counts if n.is_integer and n > 0]
+    if len(whole) != 1:
+        raise ValueError("the number of terms does not come to one positive whole number")
+    return whole[0]
+
+
+def arithmetic(check: dict) -> str | None:
+    if check.get("find") in ("nth_term", "sum_formula"):
+        a, d = _arithmetic(check)
+        formula = a + (N - 1) * d if check["find"] == "nth_term" else N * (2 * a + (N - 1) * d) / 2
+        answer = read(check["answer"])
+        if answer.free_symbols <= {N} and same(formula, answer):
+            return None
+        return f"{check['answer']} is not the {check['find'].replace('_', ' ')}"
+    return _compare(check, arithmetic_value(check), f"the {check['find'].replace('_', ' ')}")
+
+
+GEOMETRIC = ("term", "sum", "sum_to_infinity", "first", "ratio", "least_n")
+
+
+def _geometric(check: dict) -> tuple[Expr, Expr]:
+    wanted_sign = check.get("ratio_sign")
+    if wanted_sign not in (None, "positive", "negative"):
+        raise ValueError("ratio_sign must be positive or negative")
+    if _given(check, "ratio"):
+        if wanted_sign:
+            raise ValueError("ratio_sign is only for a sequence given by two terms")
+        a, r = _real(check["first"], "first"), _real(check["ratio"], "ratio")
+    else:
+        i, vi, j, vj = _two_terms(check)
+        if vi == 0:
+            raise ValueError("a term of a geometric sequence cannot be zero")
+        quotient, gap = vj / vi, j - i
+        if gap % 2:
+            r = sign(quotient) * real_root(Abs(quotient), gap)
+            if wanted_sign and (r > 0) != (wanted_sign == "positive"):
+                raise ValueError("ratio_sign does not match the only possible ratio")
+        else:
+            if quotient < 0:
+                raise ValueError("no real ratio gives these two terms")
+            if not wanted_sign:
+                raise ValueError("two possible ratios, one positive and one negative: "
+                                 "say which with ratio_sign")
+            r = real_root(quotient, gap) * (1 if wanted_sign == "positive" else -1)
+        a = vi / r ** (i - 1)
+    if a == 0 or r == 0:
+        raise ValueError("the first term and the ratio of a geometric sequence cannot be zero")
+    return simplify(a), simplify(r)
+
+
+def geometric_value(check: dict) -> Expr:
+    a, r = _geometric(check)
+    find = _find(check, GEOMETRIC)
+    if find == "first":
+        return a
+    if find == "ratio":
+        return r
+    if find == "term":
+        return a * r ** (_position(check) - 1)
+    if find == "sum":
+        n = _position(check)
+        return n * a if r == 1 else a * (1 - r**n) / (1 - r)
+    if find == "least_n":
+        return _least_n(check, lambda n: a * r ** (n - 1), None)
+    if (Abs(r) < 1) != True:  # noqa: E712
+        raise ValueError(f"the series does not converge: its ratio {r} is not between -1 and 1")
+    return a / (1 - r)
+
+
+def geometric(check: dict) -> str | None:
+    if check.get("find") == "nth_term":
+        a, r = _geometric(check)
+        position = Symbol("n", integer=True, positive=True)
+        answer = read(check["answer"])
+        if answer.free_symbols <= {N} and is_zero((a * r ** (N - 1) - answer).subs(N, position)):
+            return None
+        return f"{check['answer']} is not the nth term"
+    return _compare(check, geometric_value(check), f"the {check['find'].replace('_', ' ')}")
+
+
+def _clean_errors(work):
+    """SymPy's own polynomial errors become ValueError, so one odd check never stops a run."""
+    def run(check: dict):
+        try:
+            return work(check)
+        except BasePolynomialError as err:
+            raise ValueError(f"the engine could not work this out: {err}") from err
+    return run
+
+
+KINDS = {
+    "binomial": _clean_errors(binomial),
+    "choose": _clean_errors(choose),
+    "sequence": _clean_errors(sequence),
+    "series_sum": _clean_errors(series_sum),
+    "arithmetic": _clean_errors(arithmetic),
+    "geometric": _clean_errors(geometric),
+}
+VALUES = {
+    "binomial": _clean_errors(binomial_value),
+    "choose": _clean_errors(choose_value),
+    "sequence": _clean_errors(sequence_value),
+    "series_sum": _clean_errors(series_sum_value),
+    "arithmetic": _clean_errors(arithmetic_value),
+    "geometric": _clean_errors(geometric_value),
+}
