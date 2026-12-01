@@ -433,3 +433,17 @@ test('a claim the engine checked is not unsupported, alongside declared facts', 
   const factsOnly = reviewPrompt(withFacts).prompt;
   assert.doesNotMatch(factsOnly, /or is what the engine established/);
 });
+
+test('the reviewer sees a program shown in code, with its language (S5 strand 4)', () => {
+  const withCode = {
+    ...item,
+    type: 'short_answer',
+    options: undefined,
+    answer: { accepted: ['6'] },
+    code: 'total = 0\nfor i = 1 to 3\n    total = total + i\nnext i\nprint(total)',
+    code_language: 'pseudocode',
+  };
+  const { prompt } = reviewPrompt(withCode);
+  assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
+  assert.match(prompt, /"code_language": "pseudocode"/);
+});
