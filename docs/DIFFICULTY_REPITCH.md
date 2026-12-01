@@ -601,3 +601,10 @@ Most of the drop is recall (names, symmetry, congruence conditions, circle and a
 **Independent check.** Two samples (offset 1 and offset 2), rated blind by
 `openai:gpt-5.4-2026-03-05` against the guide: exact agreement 37 of 50 and 41 of 50, within one
 step 49 of 50 and 49 of 50.
+
+### Times-table facts (rule (a), reading 2), 2026-12-01
+
+The lead's ruling on the Number pass (times-table facts and recognised powers add no step as
+plain arithmetic, but an operation on the problem always counts, and evaluating two or more
+separate facts then combining them is two steps) moves one Geometry item: G21-0109
+("4 sin 90° − 2 cos 0°") 1 → 2.
