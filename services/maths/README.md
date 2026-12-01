@@ -99,8 +99,10 @@ used by content validation only.
 
 ## sec, cosec and cot
 
-`sec(x)`, `cosec(x)` and `cot(x)` are read under those names only (`csc`, `sech`, `arcsec` and so
-on are refused), and always with brackets. They are not functions of their own: before anything
+`sec(x)`, `cosec(x)` and `cot(x)`, and the hyperbolic `sech(x)`, `cosech(x)` and `coth(x)`, are
+read under those names only (`csc`, `csch`, `arcsec`, `arsech` and so on are refused), and always
+with brackets. The hyperbolic three are rewritten in the same way, to `(1/cosh(x))`, `(1/sinh(x))`
+and `(cosh(x)/sinh(x))`; one table holds all six. They are not functions of their own: before anything
 is read the text is rewritten to the reciprocal, `(1/cos(x))`, `(1/sin(x))` and
 `(cos(x)/sin(x))`. So no check can treat `sec(x)` and `1/cos(x)` differently, evaluated or as
 written; where the reciprocal is not defined (`sec(pi/2)`) the name is not a number either; and a
@@ -113,7 +115,8 @@ error message quotes what was typed, never the rewritten text.
 ## Hyperbolic and inverse functions
 
 `sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
-only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
+only (`asinh`, `atan`, `csch` and so on are refused; `sech`, `cosech` and `coth` are read as
+reciprocals, see above). Exact values (`arcsin(1/2)` is `pi/6`) and
 the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
 recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on every path: one
 function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,

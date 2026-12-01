@@ -217,5 +217,6 @@ def test_complex_mode_reads_sec_cosec_and_cot_through_the_same_reader():
     assert is_name("arg", {"arg": None}) and not is_name("arg")
     with pytest.raises(ValueError, match="Unknown name 'arg'"):
         parse("arg(x)")
-    with pytest.raises(ValueError, match="Unknown name 'sech'"):
-        parse_complex("sech(z)")
+    with pytest.raises(ValueError, match="Unknown name 'csch'"):
+        parse_complex("csch(z)")
+    assert is_zero(parse_complex("sech(i pi/3)") - parse_complex("2"))
