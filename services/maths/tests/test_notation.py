@@ -72,3 +72,41 @@ def test_equivalence_and_content_checks_read_everyday_notation():
 def test_a_comma_that_is_not_a_thousands_separator_is_still_refused():
     with pytest.raises(ValueError):
         parse("30,00")
+
+
+# F27: a root or a plus-or-minus typed on a phone keyboard is read, never refused.
+@pytest.mark.parametrize("written, read", [
+    ("√8", "sqrt(8)"),
+    ("2√2", "2sqrt(2)"),
+    ("√x", "sqrt(x)"),
+    ("√(x + 1)", "sqrt(x + 1)"),
+    ("√2.25", "sqrt(2.25)"),
+    ("3√5/2", "3sqrt(5)/2"),
+])
+def test_a_root_sign_is_a_square_root(written, read):
+    assert normalise(written) == read
+
+
+def test_a_typed_root_is_the_same_value_as_sqrt():
+    assert are_equivalent("2√2", "sqrt(8)")
+    assert check_working(["√8", "2√2"], {"expression": "2*sqrt(2)"}).final_answer_correct
+
+
+@pytest.mark.parametrize("written, read", [
+    ("x = ±√5", "x = sqrt(5) or x = -sqrt(5)"),
+    ("x = 3 ± 2", "x = 3 + 2 or x = 3 - 2"),
+    ("x = (-1 ± √5)/2", "x = (-1 + sqrt(5))/2 or x = (-1 - sqrt(5))/2"),
+])
+def test_plus_or_minus_in_an_equation_is_two_solutions(written, read):
+    assert normalise(written) == read
+
+
+def test_plus_or_minus_answers_as_both_solutions():
+    result = check_working(["x^2 = 5", "x = ±√5"], {"solutions": ["sqrt(5)", "-sqrt(5)"]})
+    assert result.first_wrong_line is None
+    assert result.final_answer_correct
+
+
+@pytest.mark.parametrize("left_alone", ["x = 1 ± 2 ± 3", "3 ± 2"])
+def test_plus_or_minus_is_split_only_in_one_equation(left_alone):
+    assert normalise(left_alone) == left_alone
