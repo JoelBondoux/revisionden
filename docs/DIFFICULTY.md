@@ -45,10 +45,16 @@ one recalled fact and gives a new value or expression. Take the shortest routine
 would use.
 
 - Not a step on its own: adding the parts of a ratio, a one-digit total such as 7 + 2, copying a
-  number from the question, squaring a one-digit number, the square root of a square number
-  below 100, a times-table fact up to 10 × 10 or its division (4 × 5, 36 ÷ 9), or a power the DfE
-  content expects pupils to recognise ("recognise powers of 2, 3, 4, 5", N6) with a result up to
-  1000 (2⁵, 3⁴, 4³, 5³). Everything else counts (lead ruling 2026-12-01).
+  number from the question, squaring a one-digit number, or the square root of a square number
+  below 100.
+- Times-table facts and recognised powers (lead ruling 2026-12-01): a times-table fact up to
+  10 × 10 or its division (4 × 5, 36 ÷ 9), or a power the DfE content expects pupils to recognise
+  ("recognise powers of 2, 3, 4, 5", N6) with a result up to 1000 (2⁵, 3⁴, 4³, 5³), adds no step
+  by itself when it is plain arithmetic. An operation on the problem (cancelling, doing the same
+  to both sides, finding one part, scaling a ratio, substituting) always counts as a step, even
+  when its arithmetic is a times-table fact: "solve 2x + 5 = 17" is two steps. Evaluating two or
+  more separate powers or table facts and then combining them counts as two steps
+  ("2⁵ + 3⁴" is a 2).
 - One step: finding a fraction of an amount ("2/5 of 600"), or converting one unit (cm to km).
 - Recalling a formula is not a step. Rearranging one makes the item a 3. "Rearranged" means using
   a formula with a different subject from the way it is stated: time or distance from

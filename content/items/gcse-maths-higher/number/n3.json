@@ -96,7 +96,7 @@
     "id": "gcse-maths-h-n3-0002",
     "topic": "gcse-maths-h-n3",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-n3-lp-order-of-operations",
     "expected_seconds": 50,
     "prompt": "Work out (12 - 4 × 2)^3 - 6 ÷ 3",
