@@ -105,11 +105,14 @@ Tags: #product #rules #limits #defaults
   text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
-- OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
-  and data mining on OCR's copyright policy, website terms, H446 specification or robots.txt; but
-  no permission to republish specification text outside OCR centres ("All rights reserved";
-  centres' internal use only; publishers must ask). Until the owner decides, no new OCR quotes
-  beyond those in review. `docs/research/ocr-terms-2026-11.md`.
+- OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
+  OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
+  republish specification text outside OCR centres ("All rights reserved"; centres' internal use
+  only; publishers must ask). Lead ruling 2026-12-01: OCR documents are cited by location only
+  (code and page, no quoted text), as Pearson documents are (decision 0013); quoted support comes
+  from the DfE subject content (Open Government Licence) where it covers the point. The content
+  validator rejects a quoted OCR citation and the quote checker never fetches from
+  `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -227,8 +230,11 @@ Tags: #product #rules #limits #defaults
   2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
   1 numeric (`gcse-maths-h-n7-0001`).
 - Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
-- Installable PWA. Main nav: five items, Map, Cards, Plan, Papers, then **Me** last (bottom bar
-  on phones, side rail from 768px wide). Me shows the student's own avatar (a neutral person icon
+- Installable PWA. Main nav (UX-1, owner-approved UX report, 2026-11-27): **Home · Learn · Cards
+  · Me** (Learn opens the map, `/map`), bottom bar on phones, side rail from 768px wide. Plan and
+  Papers are out of the nav while they are coming soon (they return with the build flag
+  `VITE_COMING_SOON_TABS=1`; `/plan` and `/papers` still open by address). Before UX-1 it was Map,
+  Cards, Plan, Papers, Me, with Home only reachable by tapping Pip. Me shows the student's own avatar (a neutral person icon
   until it loads) and opens `/settings`, "settings and personalisation"; Get help and My progress
   (`/progress`) live there, and Me is marked current on `/settings` and `/progress` (and anything
   under them). Progress is no longer a nav tab (owner, 2026-11-26, W7). The Me page (W9) fits one
@@ -299,6 +305,14 @@ Tags: #product #rules #limits #defaults
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
   or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+- Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
+  ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
+  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
+  map; a subject the student no longer takes falls back to the API default. Cards' deck is not
+  split by subject, so switching there changes only what Home and Learn show. Picker and sheet
+  order: the current subject, then the others with questions (in the order the family added them),
+  then the coming-soon ones folded into one "N more subjects coming soon" line.
 - Daily flashcard limit (F11, owner 2026-11-26): 20 review cards a day (`DAILY_CARD_LIMIT`),
   "10 more" on request (`EXTRA_CARDS`). Badge and "Due today" show today's remaining (0–20).
   Order: relearning, most overdue for its interval, then weak spots, then recent wrong answers.
@@ -462,9 +476,32 @@ Tags: #product #rules #limits #defaults
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
-  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf has a
-  verbatim quote; all 111 pass the quote check exactly. Draft. Sourcing record:
+  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
+  by location only (code and page, no quoted text; lead ruling 2026-12-01). Items cite their leaf
+  by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
+  `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
+  half the DfE prescribes, examined as Core Pure): 9 strands, 54 leaves, one per DfE content
+  statement A1 to I9 (proof, complex numbers, matrices, further algebra and functions, further
+  calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
+  Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
+  pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
+  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
+  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  hyperbolic functions. Draft. Sourcing record:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-maths`; topic tree
+  `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
+  Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
+  level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
+  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
+  mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
+  document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
+  follow-up. Sourcing record: `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
@@ -686,8 +723,8 @@ Tags: #product #rules #limits #defaults
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (AQA, OCR, Eduqas, WJEC, gov.uk, and
-  www.legislation.gov.uk for unit definitions only; never Pearson, and `location` citations are
+- Quote check: sources are fetched only from official hosts (AQA, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson or OCR, and `location` citations are
   skipped, decision 0013) and cached outside git with their
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
@@ -1082,6 +1119,9 @@ Tags: #product #rules #limits #defaults
   1.5× slow and 0.5× rushed with marks lost. Board-style papers from our own verified items first;
   official past papers only as links to the board's site (never copied). Detail:
   `docs/EXAM_PRACTICE.md`. Workstream X (queued).
+- Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
+  a link to another website, such as an exam board's, that website's own cookies and privacy rules
+  apply. Not a material change: no new data, purpose or processor, so no re-prompt.
 
 ## Bug Hunter and secret achievements (planned)
 

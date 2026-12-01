@@ -3,8 +3,15 @@
 > Research document (S5, read 2026-12-01). Question from the lead: may RevisionDen quote the OCR
 > H446 specification in its topic tree and items, and do OCR's terms say anything about AI,
 > AI training or text and data mining? Pearson Edexcel's terms forbid reuse and reserve text and
-> data mining and AI training, so Pearson subjects moved to location-only citations. This page
-> records what OCR publishes, word for word, so the owner can decide. It is not legal advice.
+> data mining and AI training; decision 0013 moved Pearson subjects to location-only citations
+> (carried out by S4 in #475). This page records what OCR publishes, word for word, so a decision
+> could be made. It is not legal advice.
+>
+> **Ruling (lead, 2026-12-01):** OCR documents are cited by location only, with no quoted text.
+> The reason is OCR's lack of any permission to republish, not an AI or text and data mining
+> clause (OCR has none). Quoted support comes from the DfE subject content for computer science
+> (Open Government Licence) where it covers the point; otherwise the facts go through engine
+> proofs and individual review. Carried out in `feature/S5-ocr-location-cites`.
 
 ## Summary
 
@@ -121,11 +128,12 @@ disallowed.
   part.
 - No statement that short quotations are allowed.
 
-## How we use OCR text today
+## How we used OCR text before the ruling
 
-- The H446 topic tree (merged, #419) has 111 leaves, each with a verbatim quote of at most 50
+- The H446 topic tree (merged, #419) had 111 leaves, each with a verbatim quote of at most 50
   words from the specification. Strand 1 items (merged, #437) and the strand 2 items in review
-  repeat their leaf's quote as their citation.
+  repeated their leaf's quote as their citation. After the ruling, every leaf and item cites by
+  location only.
 - The specification PDF itself is never committed; the quote checker caches it outside the
   repository.
 - The question pipeline sends a quote and the question to the model checks (OpenAI), as for every
@@ -133,7 +141,8 @@ disallowed.
 
 ## Options for the owner
 
-1. **Location-only citations, as for Pearson.** Keep the citation's URL, document reference,
+1. **Location-only citations** (the same citation form decision 0013 uses for Pearson, though
+   for a different reason: OCR has no AI clause, only no permission to republish). Keep the citation's URL, document reference,
    location and SHA-256, and drop the `quote` from public content. The quote check would then
    need its quotes from somewhere else, or would check locations only.
 2. **Ask OCR.** Email the Publisher Relationship Manager (the copyright policy's route for
@@ -141,4 +150,4 @@ disallowed.
 3. **Rely on a copyright exception.** The owner, ideally with legal advice, decides whether short
    attributed quotes are allowed under UK law. This page does not answer that.
 
-Until the owner decides, the lead's hold stands: no new OCR quotes beyond those already in review.
+Option 1 was chosen (ruling above). Options 2 and 3 remain open if short quotes are wanted later.
