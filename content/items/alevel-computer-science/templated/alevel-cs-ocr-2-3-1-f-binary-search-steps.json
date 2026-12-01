@@ -477,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:20Z",
+          "notes": "model answered \"50, 66, 76, 83\"; expected \"50, 66, 76, 83\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:26Z",
+          "notes": "wrong_answer (answer): Using the stated algorithm with low = 0, high = 8 and mid = (low + high) DIV 2, the items examined are 50, then 66, then 76, then 83. However, because this is a short-answer item asking for comma-separated items, the single accepted answer is too restrictive: normalisation for word answers does not guarantee acceptance of reasonable punctuation variants such as '50,66,76,83'. The marked answer set may therefore reject correct responses.; wording (question): The instruction 'Give them separated by commas' is stricter than needed for a 1-mark algorithm-tracing question and may cause avoidable marking issues unless multiple punctuation variants are accepted explicitly.; unsupported_claim (question): The question relies on a specific binary search procedure using positions numbered from 0 and updating low/high via mid = (low + high) DIV 2. Source 1 has no quoted text ('no quote yet'), and source 2 only supports 'following and writing algorithms'. The detailed procedure used in the stem is therefore not backed by the quoted official sources provided.; unsupported_claim (explanation): The explanation gives a specific worked trace of the binary search algorithm. Since source 1 has no quoted supporting text and source 2 only gives the broad statement 'following and writing algorithms', these detailed claims are not supported by the quoted sources supplied.; confidence medium"
         }
       ]
     }
@@ -544,6 +560,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:30Z",
+          "notes": "model answered \"66, 89, 88\"; expected \"66, 91, 88\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:34Z",
+          "notes": "unsupported_claim (question): The detailed procedure for binary search in the prompt (positions numbered from 0; start with low = 0 and high = last position; use mid = (low + high) DIV 2; then move low to mid + 1 or high to mid - 1 until found or low > high) is not supported by the quoted official sources. The OCR source has no quote provided, and the DfE quote only says 'following and writing algorithms', which does not back up these specific binary-search rules.; unsupported_claim (explanation): The explanation gives specific binary-search steps and values ('low 0, high 9, mid 4, item 66; low 5, high 9, mid 7, item 91; low 5, high 6, mid 5, item 88'), but these procedural claims are not supported by the quoted official sources. The only quoted source text provided is 'following and writing algorithms', which is too general to support these specific claims."
         }
       ]
     }

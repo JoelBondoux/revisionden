@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 57, 51, 4, 46, 42, 49. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 51, 4, 46, 42, 49, 57; after pass 2, 4, 46, 42, 49, 51, 57; after pass 3, 4, 42, 46, 49, 51, 57; after pass 4, 4, 42, 46, 49, 51, 57. Pass 4 makes no swaps, so there are 4 passes.",
@@ -44,11 +42,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -68,6 +62,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:36Z",
+          "notes": "model answered \"5\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:40Z",
+          "notes": "unsupported_claim (question): The question relies on specific factual behaviour of bubble sort ('goes from left to right... swapping... stops after the first pass that makes no swaps'), but source 1 provides no quoted text at all ('no quote yet'), and source 2 only says 'following and writing algorithms'. The detailed bubble sort procedure is therefore not backed up by the quoted official sources.; unsupported_claim (explanation): The explanation gives specific pass-by-pass claims about how bubble sort transforms the list, but the detailed bubble sort algorithm is not supported by the quoted official sources because source 1 has no quote and source 2 is only the general statement 'following and writing algorithms'."
         }
       ]
     }
@@ -80,9 +90,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 57, 26, 10, 28, 25, 32. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 26, 10, 28, 25, 32, 57; after pass 2, 10, 26, 25, 28, 32, 57; after pass 3, 10, 25, 26, 28, 32, 57; after pass 4, 10, 25, 26, 28, 32, 57. Pass 4 makes no swaps, so there are 4 passes.",
@@ -117,11 +125,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -141,6 +145,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:42Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:45Z",
+          "notes": "unsupported_claim (question): The question relies on a specific bubble sort variant: left-to-right adjacent comparisons, swapping if the left item is larger, and stopping after the first pass with no swaps. The provided official sources do not quote any specification text about bubble sort itself; source 1 has '(no quote yet)' and source 2 only says 'following and writing algorithms'. That does not support the detailed algorithmic claims used in the question.; unsupported_claim (hint): The hint says to 'Write the list down after each pass and stop at the first pass with no swaps.' This repeats the specific stopping rule for bubble sort, but the quoted sources do not support that detailed claim.; unsupported_claim (explanation): The explanation gives pass-by-pass behaviour for bubble sort, including that pass 4 makes no swaps and that the algorithm stops then. These are factual claims about a specific algorithm variant, but the quoted sources do not support them because source 1 provides no quoted text and source 2 is too general."
         }
       ]
     }
@@ -153,9 +173,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 42, 49, 20, 45, 17, 46. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["5"]
-    },
+    "answer": { "accepted": ["5"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 42, 20, 45, 17, 46, 49; after pass 2, 20, 42, 17, 45, 46, 49; after pass 3, 20, 17, 42, 45, 46, 49; after pass 4, 17, 20, 42, 45, 46, 49; after pass 5, 17, 20, 42, 45, 46, 49. Pass 5 makes no swaps, so there are 5 passes.",
@@ -190,11 +208,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -214,6 +228,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:48Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:51Z",
+          "notes": "unsupported_claim (question): The question depends on specific operational details of bubble sort: that it compares neighbouring items left to right, swaps when the left item is larger, and stops after the first pass with no swaps. The quoted sources provided do not include any actual specification text for bubble sort from source 1 ('no quote yet'), and source 2 only generally supports 'following and writing algorithms'. So the detailed bubble-sort behaviour used by the question is not backed by the quoted official sources.; unsupported_claim (explanation): The explanation's pass-by-pass account relies on the specific bubble sort procedure and stopping rule, but the quoted sources do not provide those details. Since source 1 has no quote and source 2 is only a general statement about algorithms, these factual claims are not supported by the quoted sources."
         }
       ]
     }
@@ -226,9 +256,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 52, 22, 30, 3, 12, 58. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 22, 30, 3, 12, 52, 58; after pass 2, 22, 3, 12, 30, 52, 58; after pass 3, 3, 12, 22, 30, 52, 58; after pass 4, 3, 12, 22, 30, 52, 58. Pass 4 makes no swaps, so there are 4 passes.",
@@ -263,11 +291,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -287,6 +311,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:53Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:56Z",
+          "notes": "unsupported_claim (question): The item relies on specific behaviour of bubble sort ('ascending order', compare neighbouring items left to right, swap if the left is larger, and stop after the first pass with no swaps), but the only quoted source support is '(no quote yet)' plus the very general statement 'following and writing algorithms'. Those quoted sources do not explicitly back this bubble sort definition.; unsupported_claim (explanation): The explanation states detailed pass-by-pass behaviour of bubble sort, but the quoted sources provided do not include an explicit bubble sort description to support these factual claims."
         }
       ]
     }
@@ -299,9 +339,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 35, 50, 18, 15, 27, 56. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 35, 18, 15, 27, 50, 56; after pass 2, 18, 15, 27, 35, 50, 56; after pass 3, 15, 18, 27, 35, 50, 56; after pass 4, 15, 18, 27, 35, 50, 56. Pass 4 makes no swaps, so there are 4 passes.",
@@ -336,11 +374,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -360,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:59Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:01Z",
+          "notes": "unsupported_claim (question): The prompt relies on specific bubble sort behaviour ('comparing each pair of neighbouring items and swapping them if the left one is larger' and 'It stops after the first pass that makes no swaps'), but source 1 provides no quote at all and source 2 only says 'following and writing algorithms'. The quoted official sources therefore do not explicitly support these factual claims about bubble sort.; unsupported_claim (explanation): The explanation gives pass-by-pass bubble sort states and claims pass 4 makes no swaps. These are factual claims about the algorithm's operation, but the quoted sources do not provide any quoted support for bubble sort or its stopping condition."
         }
       ]
     }
@@ -372,9 +422,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 7, 47, 5, 12, 53, 46. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["3"]
-    },
+    "answer": { "accepted": ["3"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 7, 5, 12, 47, 46, 53; after pass 2, 5, 7, 12, 46, 47, 53; after pass 3, 5, 7, 12, 46, 47, 53. Pass 3 makes no swaps, so there are 3 passes.",
@@ -409,11 +457,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -433,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:05Z",
+          "notes": "model answered \"5\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:10Z",
+          "notes": "unsupported_claim (question): The item relies on specific operational details of bubble sort: scanning left to right, swapping neighbouring items when the left is larger, and stopping after the first pass with no swaps. The only quoted source support is 'following and writing algorithms', and OCR source 1 provides no quote at all ('no quote yet'). These exact bubble-sort rules are therefore not backed by the quoted official sources.; unsupported_claim (hint): The hint says to 'Write the list down after each pass and stop at the first pass with no swaps.' The 'stop at the first pass with no swaps' rule is a factual claim about the algorithm, but the quoted sources do not support that specific bubble-sort behaviour.; unsupported_claim (explanation): The explanation states pass-by-pass bubble sort results and that 'Pass 3 makes no swaps'. These are claims about the specific bubble-sort procedure, but the quoted official sources do not provide support for this algorithm definition because source 1 has no usable quote and source 2 is only the general phrase 'following and writing algorithms'."
         }
       ]
     }
@@ -445,9 +505,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-bubble-sort-pass-count",
     "expected_seconds": 120,
     "prompt": "A bubble sort puts this list into ascending order. In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger. It stops after the first pass that makes no swaps. List: 43, 49, 11, 24, 58, 25. How many passes does it make, counting that last pass?",
-    "answer": {
-      "accepted": ["4"]
-    },
+    "answer": { "accepted": ["4"] },
     "marks": 1,
     "hint": "Write the list down after each pass and stop at the first pass with no swaps.",
     "explanation": "Pass by pass: after pass 1, 43, 11, 24, 49, 25, 58; after pass 2, 11, 24, 43, 25, 49, 58; after pass 3, 11, 24, 25, 43, 49, 58; after pass 4, 11, 24, 25, 43, 49, 58. Pass 4 makes no swaps, so there are 4 passes.",
@@ -482,11 +540,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass-count", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -506,6 +560,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:12Z",
+          "notes": "model answered \"4 passes\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:15Z",
+          "notes": "unsupported_claim (question): The question relies on a specific definition of bubble sort, including that it compares neighbouring items left-to-right and stops after the first pass with no swaps, but the quoted OCR source contains no quote and the DfE quote only says \"following and writing algorithms\". The provided sources therefore do not support these factual claims about bubble sort.; unsupported_claim (explanation): The explanation states a pass-by-pass execution of bubble sort and that pass 4 makes no swaps. These claims depend on the bubble sort procedure, but the quoted sources do not provide the needed algorithm definition or behaviour."
         }
       ]
     }

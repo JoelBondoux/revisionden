@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 11, 26, 12, 48, 37, 20. What is the list after pass 4? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["11, 12, 26, 37, 48, 20"]
-    },
+    "answer": { "accepted": ["11, 12, 26, 37, 48, 20"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 11, 26, 12, 48, 37, 20; after pass 2, 11, 12, 26, 48, 37, 20; after pass 3, 11, 12, 26, 48, 37, 20; after pass 4, 11, 12, 26, 37, 48, 20.",
@@ -44,11 +42,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -68,6 +62,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:56Z",
+          "notes": "model answered \"11, 12, 26, 37, 48, 20\"; expected \"11, 12, 26, 37, 48, 20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:10:59Z",
+          "notes": "unsupported_claim (question): The item tests knowledge of insertion sort ('Pass 1 inserts the second item into its place...') but the only quoted official source text is 'following and writing algorithms'. No quoted source is provided that specifically supports insertion sort or this pass-by-pass convention.; unsupported_claim (hint): The hint states a specific property of insertion sort ('After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.'). That is a factual claim about the algorithm, but no quoted source is provided to support it.; unsupported_claim (explanation): The explanation gives specific pass-by-pass results for insertion sort. These are factual claims about the algorithm, but no quoted source is provided that supports insertion sort or these stated intermediate states."
         }
       ]
     }
@@ -80,9 +90,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 45, 40, 21, 4, 11, 8. What is the list after pass 3? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["4, 21, 40, 45, 11, 8"]
-    },
+    "answer": { "accepted": ["4, 21, 40, 45, 11, 8"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 40, 45, 21, 4, 11, 8; after pass 2, 21, 40, 45, 4, 11, 8; after pass 3, 4, 21, 40, 45, 11, 8.",
@@ -117,11 +125,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -141,6 +145,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:02Z",
+          "notes": "model answered \"4, 21, 40, 45, 11, 8\"; expected \"4, 21, 40, 45, 11, 8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:06Z",
+          "notes": "unsupported_claim (question): The question depends on a specific procedural description of insertion sort ('Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on'), but the provided OCR source contains no quote, and the DfE quote only says 'following and writing algorithms'. There is no quoted source here supporting this specific algorithm definition.; unsupported_claim (hint): The hint states a factual property of insertion sort: 'After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.' The provided quoted sources do not support this claim.; unsupported_claim (explanation): The explanation gives factual claims about the intermediate states of insertion sort on this list, but the provided quoted sources do not support the algorithm steps because the OCR source has no quote and the DfE quote is too general."
         }
       ]
     }
@@ -153,9 +173,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 58, 40, 48, 52, 29, 54. What is the list after pass 3? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["40, 48, 52, 58, 29, 54"]
-    },
+    "answer": { "accepted": ["40, 48, 52, 58, 29, 54"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 40, 58, 48, 52, 29, 54; after pass 2, 40, 48, 58, 52, 29, 54; after pass 3, 40, 48, 52, 58, 29, 54.",
@@ -190,11 +208,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -214,6 +228,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:09Z",
+          "notes": "model answered \"40, 48, 52, 58, 29, 54\"; expected \"40, 48, 52, 58, 29, 54\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:13Z",
+          "notes": "unsupported_claim (question): The item tests knowledge of how insertion sort proceeds ('Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on' and asking for the list after pass 3), but source 1 provides no quoted wording at all ('no quote yet'). The only quoted support is the very broad DfE phrase 'following and writing algorithms', which does not specifically evidence insertion sort or this pass-by-pass convention.; unsupported_claim (hint): The hint states a specific property of insertion sort: 'After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.' This is a factual claim about the algorithm, but no quoted official source supplied here supports that claim.; unsupported_claim (explanation): The explanation gives specific factual claims about the intermediate states of insertion sort after each pass. These claims are not backed by any quoted official source in the material provided; source 1 has no quote, and source 2 is too general to support these algorithm-specific statements."
         }
       ]
     }
@@ -226,9 +256,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 20, 22, 16, 33, 29, 36. What is the list after pass 2? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["16, 20, 22, 33, 29, 36"]
-    },
+    "answer": { "accepted": ["16, 20, 22, 33, 29, 36"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 20, 22, 16, 33, 29, 36; after pass 2, 16, 20, 22, 33, 29, 36.",
@@ -263,11 +291,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -287,6 +311,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:16Z",
+          "notes": "model answered \"16, 20, 22, 33, 29, 36\"; expected \"16, 20, 22, 33, 29, 36\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:20Z",
+          "notes": "unsupported_claim (question): The question relies on specific procedural details of insertion sort (that pass 1 inserts the second item, pass 2 the third item, and asks for the list after pass 2), but source 1 provides no quoted text at all and source 2 only says \"following and writing algorithms\". The quoted official sources therefore do not explicitly support this claim or the required knowledge of insertion sort.; unsupported_claim (hint): The hint states a factual property of insertion sort: \"After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.\" The quoted sources do not support this specific claim.; unsupported_claim (explanation): The explanation gives pass-by-pass factual claims about insertion sort states after pass 1 and pass 2, but the quoted sources do not support these specific claims because no insertion-sort content is actually quoted."
         }
       ]
     }
@@ -299,9 +339,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 53, 28, 30, 5, 47, 50. What is the list after pass 2? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["28, 30, 53, 5, 47, 50"]
-    },
+    "answer": { "accepted": ["28, 30, 53, 5, 47, 50"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 28, 53, 30, 5, 47, 50; after pass 2, 28, 30, 53, 5, 47, 50.",
@@ -336,11 +374,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -360,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:22Z",
+          "notes": "model answered \"28, 30, 53, 5, 47, 50\"; expected \"28, 30, 53, 5, 47, 50\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:26Z",
+          "notes": "unsupported_claim (question): The item relies on a specific definition of insertion sort passes ('Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on'), but the only quoted official source says only 'following and writing algorithms'. No quoted source is provided that supports this detailed algorithm description.; unsupported_claim (hint): The hint states a factual property of insertion sort: 'After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.' This algorithm-specific claim is not backed by the quoted sources.; unsupported_claim (explanation): The explanation gives algorithm-specific intermediate states for insertion sort passes. These factual claims are not supported by the quoted official sources provided."
         }
       ]
     }
@@ -372,9 +422,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 9, 5, 50, 29, 7, 41. What is the list after pass 3? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["5, 9, 29, 50, 7, 41"]
-    },
+    "answer": { "accepted": ["5, 9, 29, 50, 7, 41"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 5, 9, 50, 29, 7, 41; after pass 2, 5, 9, 50, 29, 7, 41; after pass 3, 5, 9, 29, 50, 7, 41.",
@@ -409,11 +457,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -433,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:28Z",
+          "notes": "model answered \"5, 9, 29, 50, 7, 41\"; expected \"5, 9, 29, 50, 7, 41\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:32Z",
+          "notes": "unsupported_claim (question): The item tests specific knowledge of insertion sort passes, but the quoted OCR source provides no actual quoted text ('no quote yet'). Without a supporting quote, the claim that this content is in specification is not backed by the provided sources.; unsupported_claim (explanation): The explanation states specific intermediate results for passes 1, 2 and 3 of insertion sort. These are factual claims about the algorithm, but the provided OCR source contains no quoted text to support them, so they are unsupported by the cited official sources."
         }
       ]
     }
@@ -445,9 +505,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-insertion-sort-pass",
     "expected_seconds": 120,
     "prompt": "An insertion sort puts this list into ascending order. Pass 1 inserts the second item into its place among the items before it, pass 2 the third item, and so on. List: 15, 47, 51, 23, 42, 24. What is the list after pass 4? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["15, 23, 42, 47, 51, 24"]
-    },
+    "answer": { "accepted": ["15, 23, 42, 47, 51, 24"] },
     "marks": 1,
     "hint": "After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.",
     "explanation": "Pass by pass: after pass 1, 15, 47, 51, 23, 42, 24; after pass 2, 15, 47, 51, 23, 42, 24; after pass 3, 15, 23, 47, 51, 42, 24; after pass 4, 15, 23, 42, 47, 51, 24.",
@@ -482,11 +540,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-insertion-sort-pass", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -506,6 +560,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:35Z",
+          "notes": "model answered \"15, 23, 42, 47, 51, 24\"; expected \"15, 23, 42, 47, 51, 24\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:39Z",
+          "notes": "unsupported_claim (question): The item relies on the specific convention that in insertion sort 'pass 1' inserts the second item, 'pass 2' the third item, etc., but source 1 provides no quote and source 2 only generally supports 'following and writing algorithms'. The quoted sources do not back up this detailed claim about insertion sort passes.; unsupported_claim (hint): The hint states a specific property of insertion sort: 'After each pass, the items from the start up to the one just inserted are in order; the rest have not moved yet.' This is a factual claim about the algorithm, but the quoted sources do not provide support for it.; unsupported_claim (explanation): The explanation gives specific intermediate states for insertion sort after each pass. These are factual claims about how the algorithm proceeds, but the quoted sources do not support them because source 1 has no quoted content and source 2 is only a broad statement about algorithms."
         }
       ]
     }

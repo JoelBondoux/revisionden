@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 33, 60, 41, 24, 56, 29. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["24, 29, 33, 60, 41, 56"]
-    },
+    "answer": { "accepted": ["24, 29, 33, 60, 41, 56"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 33. Smaller: 24, 29. The others: 60, 41, 56. So the list is 24, 29, 33, 60, 41, 56.",
@@ -44,11 +42,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -68,6 +62,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:42Z",
+          "notes": "model answered \"24, 29, 33, 60, 41, 56\"; expected \"24, 29, 33, 60, 41, 56\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:46Z",
+          "notes": "unsupported_claim (question): The question relies on specific factual claims about a quick sort partition step: that it uses the first item as the pivot, that items smaller than the pivot go before it and all others after it, and that each group keeps its original order. The only quoted source support is \"following and writing algorithms\", and the OCR source has no quote provided. These detailed claims about quick sort are not backed by the quoted official sources.; unsupported_claim (explanation): The explanation states algorithm-specific facts about the pivot and partitioning in quick sort. Since the quoted sources do not provide any quoted support for these quick sort rules, these factual claims are unsupported by the provided sources."
         }
       ]
     }
@@ -80,9 +90,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 30, 50, 48, 6, 53, 46. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["6, 30, 50, 48, 53, 46"]
-    },
+    "answer": { "accepted": ["6, 30, 50, 48, 53, 46"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 30. Smaller: 6. The others: 50, 48, 53, 46. So the list is 6, 30, 50, 48, 53, 46.",
@@ -117,11 +125,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -141,6 +145,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:51Z",
+          "notes": "model answered \"6, 30, 50, 48, 53, 46\"; expected \"6, 30, 50, 48, 53, 46\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:57Z",
+          "notes": "unsupported_claim (question): The item relies on specific algorithmic behaviour for the first partition of quick sort: using the first item as pivot, placing smaller items before it, all others after it, and preserving the relative order within each group. The quoted sources provided do not include any actual specification text about quick sort or partitioning; source 1 explicitly says '(no quote yet)' and source 2 only says 'following and writing algorithms'. These sources do not back up the specific claims used in the question.; unsupported_claim (hint): The hint states a specific partitioning method: 'Pick out the items smaller than the first item, keeping their order, then the rest.' The quoted sources do not support this specific claim about quick sort behaviour, since no relevant quote is provided beyond general algorithm work.; unsupported_claim (explanation): The explanation states specific facts about the quick sort partition: 'The pivot is 30. Smaller: 6. The others: 50, 48, 53, 46.' Although these are consistent with the item and lead to the marked answer, the quoted sources do not support these quick sort-specific claims because no relevant specification text is provided."
         }
       ]
     }
@@ -153,9 +173,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 53, 48, 55, 5, 19, 38. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["48, 5, 19, 38, 53, 55"]
-    },
+    "answer": { "accepted": ["48, 5, 19, 38, 53, 55"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 53. Smaller: 48, 5, 19, 38. The others: 55. So the list is 48, 5, 19, 38, 53, 55.",
@@ -190,11 +208,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -214,6 +228,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:11:59Z",
+          "notes": "model answered \"48, 5, 19, 38, 53, 55\"; expected \"48, 5, 19, 38, 53, 55\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:05Z",
+          "notes": "unsupported_claim (question): The question relies on specific algorithmic details for quick sort: using the first item as the pivot, placing smaller items before it, all other items after it, and preserving the order within each group. The quoted sources do not provide these details. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not support this specific description.; unsupported_claim (hint): The hint states a specific method for the partition step ('Pick out the items smaller than the first item, keeping their order, then the rest.'). The quoted sources do not support this specific claim about quick sort behaviour.; unsupported_claim (explanation): The explanation states specific quick sort claims ('The pivot is 53. Smaller: 48, 5, 19, 38. The others: 55. So the list is 48, 5, 19, 38, 53, 55.'). These claims are not backed by the quoted sources, which do not include the quick sort partition rule or pivot choice."
         }
       ]
     }
@@ -226,9 +256,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 35, 23, 55, 42, 58, 13. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["23, 13, 35, 55, 42, 58"]
-    },
+    "answer": { "accepted": ["23, 13, 35, 55, 42, 58"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 35. Smaller: 23, 13. The others: 55, 42, 58. So the list is 23, 13, 35, 55, 42, 58.",
@@ -263,11 +291,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -287,6 +311,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:07Z",
+          "notes": "model answered \"23, 13, 35, 55, 42, 58\"; expected \"23, 13, 35, 55, 42, 58\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:12Z",
+          "notes": "unsupported_claim (question): The question relies on specific algorithm behaviour for quick sort: using the first item as the pivot, placing smaller items before it and all others after it, while preserving the order within each group after the first partition. The quoted sources only support 'following and writing algorithms' and do not provide any quoted specification content about quick sort or this partition method, so these factual claims are not backed by the provided official sources.; unsupported_claim (answer): The marked answer depends on the unsupported claim about how the first partition of this version of quick sort is carried out. Since the provided sources do not quote any quick sort content, the correctness basis is not supported by the official sources supplied.; unsupported_claim (explanation): The explanation states specific quick sort facts ('The pivot is 35. Smaller: 23, 13. The others: 55, 42, 58.') that are not backed by the quoted official sources provided."
         }
       ]
     }
@@ -299,9 +339,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 26, 20, 36, 33, 49, 22. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["20, 22, 26, 36, 33, 49"]
-    },
+    "answer": { "accepted": ["20, 22, 26, 36, 33, 49"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 26. Smaller: 20, 22. The others: 36, 33, 49. So the list is 20, 22, 26, 36, 33, 49.",
@@ -336,11 +374,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -360,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:15Z",
+          "notes": "model answered \"20, 22, 26, 36, 33, 49\"; expected \"20, 22, 26, 36, 33, 49\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:19Z",
+          "notes": "unsupported_claim (question): The item relies on specific operational details of quick sort/partitioning (first item as pivot, smaller items before it, all others after it, and each group keeping its order), but the provided official sources do not quote any support for these details. Source 1 has '(no quote yet)' and source 2 only says 'following and writing algorithms', which does not back up this particular quick sort rule set.; unsupported_claim (hint): The hint states a specific method for the partition: 'Pick out the items smaller than the first item, keeping their order, then the rest.' The provided sources do not support these quick sort partition details.; unsupported_claim (explanation): The explanation states algorithm-specific facts: 'The pivot is 26. Smaller: 20, 22. The others: 36, 33, 49.' These claims depend on the quick sort partition rules given in the question, but the provided official sources do not back up those rules."
         }
       ]
     }
@@ -372,9 +422,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 27, 51, 6, 31, 42, 29. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["6, 27, 51, 31, 42, 29"]
-    },
+    "answer": { "accepted": ["6, 27, 51, 31, 42, 29"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 27. Smaller: 6. The others: 51, 31, 42, 29. So the list is 6, 27, 51, 31, 42, 29.",
@@ -409,11 +457,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
       "version": 1,
@@ -433,6 +477,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:21Z",
+          "notes": "model answered \"6, 27, 51, 31, 42, 29\"; expected \"6, 27, 51, 31, 42, 29\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:12:26Z",
+          "notes": "unsupported_claim (question): The question relies on specific algorithm behaviour for quick sort ('uses the first item as the pivot', 'items smaller than the pivot go before it and all the others go after it, each group keeping the order it had', and 'after the first partition'), but the only quoted source text is '(no quote yet)' plus the very general 'following and writing algorithms'. These quoted sources do not support those specific factual claims about quick sort.; unsupported_claim (hint): The hint states a specific method for the partition ('Pick out the items smaller than the first item, keeping their order, then the rest'), but the quoted sources do not provide support for this specific quick sort rule or the stability claim about keeping order.; unsupported_claim (explanation): The explanation states specific facts about the algorithm ('The pivot is 27. Smaller: 6. The others: 51, 31, 42, 29.'), but the quoted sources supplied do not support these factual claims about how quick sort partition is defined here."
         }
       ]
     }
@@ -445,9 +505,7 @@
     "learning_point": "alevel-cs-ocr-2-3-1-f-lp-quick-sort-partition",
     "expected_seconds": 120,
     "prompt": "A quick sort uses the first item as the pivot. Items smaller than the pivot go before it and all the others go after it, each group keeping the order it had. List: 23, 53, 52, 3, 16, 33. What is the list after the first partition? Give the items separated by commas.",
-    "answer": {
-      "accepted": ["3, 16, 23, 53, 52, 33"]
-    },
+    "answer": { "accepted": ["3, 16, 23, 53, 52, 33"] },
     "marks": 1,
     "hint": "Pick out the items smaller than the first item, keeping their order, then the rest.",
     "explanation": "The pivot is 23. Smaller: 3, 16. The others: 53, 52, 33. So the list is 3, 16, 23, 53, 52, 33.",
@@ -482,11 +540,7 @@
         "supports": ["question"]
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
       "version": 1,
