@@ -375,9 +375,16 @@ test('a single run records no hashes', async () => {
   assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
 });
 
-test('an unverified standard result is not shown to the reviewer', async () => {
+// S4, 2026-12-01: a hash pins only a result the reviewer saw (verified at review time); once the
+// result is verified the item needs a fresh two-run review, which then writes the hash.
+test('an unverified standard result is not shown to the reviewer and gets no hash', async () => {
   const root = await contentWithResults([relyingItem], 'draft');
   const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
-  await run(['--content', root, '--review', 'gemini'], { ...io(), providerFor: () => reviewer });
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
   assert.doesNotMatch(reviewer.prompts[0], /fixture-result-a/);
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal(saved.verification.relies_on_hashes, undefined);
 });

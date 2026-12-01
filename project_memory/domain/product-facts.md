@@ -878,7 +878,7 @@ Tags: #product #rules #limits #defaults
   `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
   verified relied-on result after the item's own declared facts ("N. <statement> (standard result
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
-  unverified or missing results are not shown, and the model-check CLI writes the hashes only on a
+  unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
   two-run review pass (S5). No results file exists yet; they are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.

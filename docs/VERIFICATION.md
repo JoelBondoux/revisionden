@@ -101,8 +101,8 @@ shows the reviewer each result in the item's `relies_on` that exists and is veri
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
 A `declared_fact` pointer at that number resolves (noted as "backed by declared_fact N (standard
 result <id>)"); an unverified, missing or unlisted result is not shown, so a claim leaning on it
-stays unbacked. The hashes are written only on a two-run review pass, never on a fail or a
-`--single-run`. The prompt also says that substituting the item's own numbers into its own
+stays unbacked. The hashes are written only on a two-run review pass, and only for the results the reviewer saw
+(verified at review time), never on a fail or a `--single-run`. The prompt also says that substituting the item's own numbers into its own
 expression is computation with an empty rule, not a rule.
 
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's

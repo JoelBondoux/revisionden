@@ -25,13 +25,16 @@ import { providerFromEnv } from './providers.mjs';
 import { withCheck } from './record.mjs';
 import { REPO_ROOT } from './sources.mjs';
 
-/** The item with verification.relies_on_hashes set for every relied-on result that exists. */
+/**
+ * The item with verification.relies_on_hashes set for every relied-on result the reviewer saw:
+ * one that exists and is verified (agreed with S4). Hashing an unseen result would pin a review
+ * that never judged it.
+ */
 function withReliesOnHashes(item, standardResults) {
   const ids = Array.isArray(item.relies_on) ? item.relies_on : [];
+  const seen = (id) => standardResults.get(id)?.verification?.status === 'verified';
   const hashes = Object.fromEntries(
-    ids
-      .filter((id) => standardResults.has(id))
-      .map((id) => [id, statementHash(standardResults.get(id))]),
+    ids.filter(seen).map((id) => [id, statementHash(standardResults.get(id))]),
   );
   if (Object.keys(hashes).length === 0) return item;
   return { ...item, verification: { ...item.verification, relies_on_hashes: hashes } };
