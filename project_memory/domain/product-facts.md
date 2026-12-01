@@ -875,8 +875,11 @@ Tags: #product #rules #limits #defaults
   `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
   Items name results in `relies_on`. A result counts as verified only with a passing check for its
   route; a verified item may only rely on verified results and stores each statement's SHA-256 in
-  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer change that
-  shows results as declared facts is S5's. No results file exists yet; they are added by strand.
+  `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
+  verified relied-on result after the item's own declared facts ("N. <statement> (standard result
+  <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
+  unverified or missing results are not shown, and the model-check CLI writes the hashes only on a
+  two-run review pass (S5). No results file exists yet; they are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
