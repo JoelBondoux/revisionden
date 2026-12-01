@@ -1,0 +1,420 @@
+[
+  {
+    "id": "alevel-fm-c4-0001",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-points",
+    "expected_seconds": 30,
+    "prompt": "Which point is an invariant point of every linear transformation represented by a 2 × 2 matrix?",
+    "options": [
+      "The point (1, 1)",
+      "The point (1, 0)",
+      "There is no such point",
+      "The origin (0, 0)"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "An invariant point is mapped to itself. Any 2 × 2 matrix times the column vector (0, 0) gives (0, 0), because every term is something times 0. So the origin is always invariant.",
+    "hint": "An invariant point is a point that the transformation maps to itself. Try multiplying any matrix by the column vector with both entries 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy on five sample matrices: M(0, 0) = (0, 0). Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0002",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-points",
+    "expected_seconds": 120,
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 1) and (0, 1). Which points are invariant points of this transformation?",
+    "options": [
+      "Only the origin",
+      "Every point on the line y = -x",
+      "Every point on the line y = x",
+      "Every point on the x-axis"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for setting the image of (x, y) equal to (x, y)",
+      "A1 for 2x + y = x",
+      "A1 for the line y = -x"
+    ],
+    "explanation": "The image of (x, y) is (2x + y, y). For an invariant point, 2x + y = x and y = y. The first equation gives y = -x and the second is always true. So every point on the line y = -x is invariant.",
+    "hint": "An invariant point (x, y) is mapped to itself. Multiply the matrix by (x, y), set the result equal to (x, y) and solve the equations.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, -x) = (x, -x) for every x; (1, 1) and (1, 0) are not invariant. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0003",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-points",
+    "expected_seconds": 75,
+    "prompt": "A reflection in the line y = x is represented by the 2 × 2 matrix with rows (0, 1) and (1, 0). Which points are invariant points of this transformation?",
+    "options": [
+      "Only the origin",
+      "Every point on the line y = -x",
+      "Every point on the line y = x",
+      "Every point in the plane"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "explanation": "The image of (x, y) is (y, x). For an invariant point, y = x. So every point on the mirror line y = x is invariant, as expected for a reflection.",
+    "hint": "An invariant point is mapped to itself. Which points does a reflection leave where they are?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(x, x) = (x, x) for every x; (1, -1) is not invariant. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0004",
+    "topic": "alevel-fm-core-c4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-points",
+    "expected_seconds": 100,
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (3, -2) and (1, 0). The point (k, 4) is an invariant point. Find the value of k.",
+    "answer": {
+      "value": "4",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "(3*4 - 2*4)/1"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for the image (3k - 8, k) set equal to (k, 4)", "A1 for k = 4"],
+    "explanation": "The image of (k, 4) is (3k - 8, k). For an invariant point this equals (k, 4). The bottom entries give k = 4, and the top entries agree: 3 × 4 - 8 = 4.",
+    "hint": "An invariant point is mapped to itself. Multiply the matrix by the column vector (k, 4) and set the result equal to (k, 4).",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(k, 4) = (k, 4) has the single solution k = 4. The engine expression checks the top entry at k = 4. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0005",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
+    "expected_seconds": 100,
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 3). Which lines through the origin are invariant lines of this transformation?",
+    "options": [
+      "The line y = x only",
+      "Every line through the origin",
+      "There are none",
+      "The x-axis and the y-axis only"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The image of (x, y) is (2x, 3y). A point (x, 0) on the x-axis goes to (2x, 0), still on the x-axis, and (0, y) goes to (0, 3y), still on the y-axis. But a point on y = mx (m not 0) goes to (2x, 3mx), which is on y = (3m/2)x, a different line.",
+    "hint": "A line is invariant if every point on it is mapped to a point on the same line. Test a point on each candidate line.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: the only eigenvector directions are (1, 0) and (0, 1), so the only invariant lines through the origin are the two axes. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0006",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
+    "expected_seconds": 150,
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (1, 2) and (2, 1). Which lines through the origin are invariant lines of this transformation?",
+    "options": [
+      "y = x only",
+      "The x-axis and the y-axis",
+      "y = x and y = -x",
+      "y = 2x and y = -2x"
+    ],
+    "answer": {
+      "option": 2
+    },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for the image of (x, mx)",
+      "M1 for requiring the image to lie on y = mx",
+      "A1 for 2m^2 = 2",
+      "A1 for y = x and y = -x"
+    ],
+    "explanation": "The image of (x, mx) is (x + 2mx, 2x + mx). For it to lie on y = mx: 2 + m = m(1 + 2m), so 2m^2 = 2 and m = 1 or m = -1. The invariant lines through the origin are y = x and y = -x.",
+    "hint": "Take a point (x, mx) on the line y = mx. Find its image and make the image lie on y = mx too. Solve for m.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: M(1, 1) = 3(1, 1) and M(1, -1) = -(1, -1), and these are the only two eigenvector directions; (1, 0) and (1, 2) are not mapped onto their own lines. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0007",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
+    "expected_seconds": 90,
+    "prompt": "An enlargement with scale factor 2, centre the origin, is represented by the 2 × 2 matrix with rows (2, 0) and (0, 2). Which lines through the origin are invariant lines of this transformation?",
+    "options": [
+      "The x-axis and the y-axis only",
+      "The line y = x only",
+      "There are none",
+      "Every line through the origin"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The image of (x, y) is (2x, 2y). A point (x, mx) on the line y = mx goes to (2x, 2mx), which is still on y = mx, and points on the y-axis stay on the y-axis. So every line through the origin is invariant.",
+    "hint": "A line is invariant if every point on it is mapped to a point on the same line. Where does a point (x, mx) go?",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: every vector is mapped to twice itself, so every line through the origin is mapped to itself. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c4-0008",
+    "topic": "alevel-fm-core-c4",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
+    "expected_seconds": 100,
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 1). Which statement about the x-axis is true?",
+    "options": [
+      "It is a line of invariant points",
+      "It is not an invariant line",
+      "Only the point (1, 0) on it is invariant",
+      "It is an invariant line, but its points (apart from the origin) are not invariant points"
+    ],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "The image of (x, 0) is (2x, 0). That is still on the x-axis, so the x-axis is an invariant line. But (x, 0) has moved to (2x, 0) unless x = 0, so the points themselves are not invariant.",
+    "hint": "An invariant line is mapped to itself as a whole; its points may still move along it. A line of invariant points has every point fixed.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C4 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C4 (page 8)",
+        "quote": "Find invariant points and lines for a linear transformation",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C4). Checked with SymPy: (x, 0) maps to (2x, 0): on the x-axis but moved. (By contrast (0, y) maps to itself.) Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  }
+]

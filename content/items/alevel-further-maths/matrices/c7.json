@@ -1,0 +1,300 @@
+[
+  {
+    "id": "alevel-fm-c7-0001",
+    "topic": "alevel-fm-core-c7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c7-lp-writing-equations-in-matrix-form",
+    "expected_seconds": 75,
+    "prompt": "The equations x + 2y = 5, 3x - y + z = 2 and y + 4z = 1 are written as Mv = b, where v is the column vector with entries x, y, z. Which matrix is M?",
+    "options": [
+      "Rows (1, 2, 0), (3, -1, 1) and (0, 1, 4)",
+      "Rows (1, 3, 0), (2, -1, 1) and (0, 1, 4)",
+      "Rows (1, 2, 5), (3, -1, 2) and (0, 1, 1)",
+      "Rows (1, 2, 0), (3, 1, 1) and (0, 1, 4)"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "Each equation gives one row of coefficients of x, y, z. x + 2y = 5 gives (1, 2, 0); 3x - y + z = 2 gives (3, -1, 1); y + 4z = 1 gives (0, 1, 4).",
+    "hint": "Each row of M holds the coefficients of x, y and z from one equation. A missing letter has coefficient 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy: M times (x, y, z) gives the three left-hand sides. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c7-0002",
+    "topic": "alevel-fm-core-c7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c7-lp-writing-equations-in-matrix-form",
+    "expected_seconds": 45,
+    "prompt": "Three simultaneous equations are written as Mv = b, where M is a non-singular 3 × 3 matrix and v is the column vector of unknowns. Which expression gives v?",
+    "options": ["b M^-1", "Mb", "M^-1 + b", "M^-1 b"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "Multiply both sides on the left by M^-1: M^-1 M v = M^-1 b. Since M^-1 M = I and Iv = v, this gives v = M^-1 b.",
+    "hint": "Multiply both sides of Mv = b by the inverse of M. Matrix multiplication depends on order, so put it on the same side of both.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy on a sample system: M^-1 (Mv) = v. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c7-0003",
+    "topic": "alevel-fm-core-c7",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-fm-core-c7-lp-writing-equations-in-matrix-form",
+    "expected_seconds": 75,
+    "prompt": "The equations 2x - z = 3, x + y + z = 6 and 4y + z = 0 are written as Mv = b, where v is the column vector with entries x, y, z. Which matrix is M?",
+    "options": [
+      "Rows (2, -1, 0), (1, 1, 1) and (4, 1, 0)",
+      "Rows (2, 0, -1), (1, 1, 1) and (0, 4, 1)",
+      "Rows (2, 1, 0), (0, 1, 4) and (-1, 1, 1)",
+      "Rows (2, 0, 1), (1, 1, 1) and (0, 4, 1)"
+    ],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "explanation": "Each equation gives one row of coefficients of x, y, z. 2x - z = 3 gives (2, 0, -1); x + y + z = 6 gives (1, 1, 1); 4y + z = 0 gives (0, 4, 1).",
+    "hint": "Each row of M holds the coefficients of x, y and z, in that order, from one equation. A missing letter has coefficient 0.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy: M times (x, y, z) gives the three left-hand sides. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c7-0004",
+    "topic": "alevel-fm-core-c7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c7-lp-solving-with-the-inverse-matrix",
+    "expected_seconds": 90,
+    "prompt": "Three simultaneous equations in x, y and z are written as Mv = b. M^-1 is the 3 × 3 matrix with rows (1, 0, -1), (2, 1, 0) and (0, -1, 3), and b is the column vector with entries 4, 1, 2. Find the value of y.",
+    "answer": {
+      "value": "9",
+      "subject": "y"
+    },
+    "verify": {
+      "expression": "2*4 + 1*1 + 0*2"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for v = M^-1 b", "A1 for y = 9"],
+    "explanation": "v = M^-1 b. The middle entry is row 2 of M^-1 times b: 2 × 4 + 1 × 1 + 0 × 2 = 9. So y = 9.",
+    "hint": "The solution is v = M^-1 b. The value of y is the middle entry, so use row 2 of M^-1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy: M^-1 b = (2, 9, 5), and the given inverse is non-singular. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c7-0005",
+    "topic": "alevel-fm-core-c7",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-fm-core-c7-lp-solving-with-the-inverse-matrix",
+    "expected_seconds": 90,
+    "prompt": "Three simultaneous equations in x, y and z are written as Mv = b. M^-1 is the 3 × 3 matrix with rows (2, -1, 0), (0, 1, 1) and (1, 0, -2), and b is the column vector with entries 3, 5, 1. Find the value of y.",
+    "answer": {
+      "value": "6",
+      "subject": "y"
+    },
+    "verify": {
+      "expression": "0*3 + 1*5 + 1*1"
+    },
+    "marks": 2,
+    "mark_scheme": ["M1 for v = M^-1 b", "A1 for y = 6"],
+    "explanation": "v = M^-1 b. The middle entry is row 2 of M^-1 times b: 0 × 3 + 1 × 5 + 1 × 1 = 6. So y = 6.",
+    "hint": "The solution is v = M^-1 b. The value of y is the middle entry, so use row 2 of M^-1.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy: M^-1 b = (1, 6, 1), and the given inverse is non-singular. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-fm-c7-0006",
+    "topic": "alevel-fm-core-c7",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-fm-core-c7-lp-solving-with-the-inverse-matrix",
+    "expected_seconds": 240,
+    "prompt": "Use an inverse matrix to solve the equations x + y + z = 6, y + 2z = 8 and x + z = 4. Find the value of x.",
+    "answer": {
+      "value": "1",
+      "subject": "x"
+    },
+    "verify": {
+      "expression": "(6*(1*1 - 2*0) - 1*(8*1 - 2*4) + 1*(8*0 - 1*4))/(1*(1*1 - 2*0) - 1*(0*1 - 2*1) + 1*(0*0 - 1*1))"
+    },
+    "marks": 4,
+    "mark_scheme": ["B1 for M and b", "M1 for finding M^-1", "M1 for M^-1 b", "A1 for x = 1"],
+    "explanation": "M has rows (1, 1, 1), (0, 1, 2) and (1, 0, 1), and b has entries 6, 8, 4. M^-1 b gives x = 1, y = 2, z = 3. Check: 1 + 2 + 3 = 6, 2 + 2 × 3 = 8 and 1 + 3 = 4.",
+    "hint": "Write the equations as Mv = b, find M^-1 (your calculator's matrix mode can do this) and work out M^-1 b. Check your answer in all three equations.",
+    "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C7 (Matrices); prescribed core of A-Level Further Maths",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C7 (page 8)",
+        "quote": "Solve three linear simultaneous equations in three variables by use of the inverse matrix",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S7 writer 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C7). Checked with SymPy: M^-1 b = (1, 2, 3) and det M = 2. The engine expression is Cramer's rule for x, an independent method. The answer is also checked by the maths engine in real arithmetic (verify.expression). Numbers in the hint and explanation were checked by hand against the same working.",
+          "at": "2026-12-01T04:30:00Z"
+        }
+      ]
+    }
+  }
+]
