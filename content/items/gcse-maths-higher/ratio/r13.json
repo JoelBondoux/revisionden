@@ -982,11 +982,19 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:02Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:30:24Z",
+          "at": "2026-12-01T07:45:28Z",
           "notes": "model answered \"y = k/x where x != 0\"; expected \"y = k/x\"; maths engine: same formula"
         },
         {
@@ -994,16 +1002,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:30:26Z",
-          "notes": "unsupported_claim (hint): The hint says 'What happens to y when x doubles?' This introduces the factual claim that changing x by a factor affects y in a corresponding inverse way, but the quoted sources only support constructing/interpreting inverse proportion equations and the equivalence statement about inverse proportion. They do not explicitly support this doubling relationship, so the hint makes a new unsupported factual claim.; unsupported_claim (explanation): The explanation states 'For inverse proportion, x × y stays the same.' The quoted sources given do not explicitly support this product-constant property, so this is a factual claim not backed by the provided sources."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:02Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:30Z",
+          "notes": "unsupported_claim (hint): The hint states a new factual property of inverse proportion: when x doubles, y changes correspondingly (implying it halves). That property is mathematically true, but it is not supported by the quoted sources, and the instructions say new factual claims in the hint need quoted support or a declared fact/definition.; unsupported_claim (explanation): The explanation claims 'For inverse proportion, x × y stays the same.' This is mathematically equivalent to y = k/x, but that equivalence is not supported by the quoted sources; it relies on algebra from the declared definition rather than a quoted source or declared fact stating this form."
         }
       ]
     }

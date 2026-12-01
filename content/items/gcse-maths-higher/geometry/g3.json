@@ -468,11 +468,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:29Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:44:00Z",
+          "at": "2026-12-01T07:44:54Z",
           "notes": "model answered \"65°\"; expected \"65\""
         },
         {
@@ -480,16 +488,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:44:02Z",
-          "notes": "unsupported_claim (question): The question and explanation rely on the fact that co-interior angles on parallel lines sum to 180°, but the only cited source supports 'alternate and corresponding angles on parallel lines' and does not quote co-interior/supplementary angle facts.; unsupported_claim (hint): The hint introduces the claim that co-interior angles 'make a C shape between the parallel lines'. This is a factual teaching claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states 'Co-interior angles on parallel lines add up to 180°', but that fact is not supported by the quoted official source provided."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:29Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:57Z",
+          "notes": "unsupported_claim (hint): The hint states that co-interior angles make a C shape between the parallel lines. This is a new factual claim not covered by the declared fact or by any quoted source provided.; unsupported_claim (explanation): The explanation states that co-interior angles on parallel lines add up to 180°. This matches a declared fact, but the explanation also applies that specifically to this diagram situation without any quoted source describing co-interior angles; only alternate and corresponding angles are quoted in the sources. Since declared fact 1 covers the sum property, this is acceptable for the sum statement itself, but no additional issue arises.; relied on declared fact 1 (Co-interior angles on parallel lines add up to 180°.); confidence medium"
         }
       ]
     }
@@ -1054,11 +1054,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:49Z",
+          "at": "2026-12-01T07:44:58Z",
           "notes": "model answered \"180°\"; expected \"180°\""
         },
         {
@@ -1066,16 +1074,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:52Z",
-          "notes": "unsupported_claim (hint): The hint states 'A straight line is half a full turn.' The only quoted source supports applying the property of angles on a straight line, but it does not state or support this 'half a full turn' claim. Under the instructions, this new factual claim needs its own quoted source.; unsupported_claim (explanation): The explanation states 'Angles on a straight line make a half turn: 180°.' The quoted source supports the property of angles on a straight line, but it does not explicitly support the 'half turn' formulation or the value 180° as stated here. Under the instructions, each factual claim in the explanation needs quoted source support."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:35Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:00Z",
+          "notes": "unsupported_claim (hint): The hint states \"A straight line is half a full turn.\" This is a new factual claim not covered by the declared fact or the quoted source. The quoted source supports applying properties of angles on a straight line, but does not quote or support the half-turn formulation, and no separate quoted source is given for it.; unsupported_claim (explanation): The explanation says \"Angles on a straight line make a half turn: 180°.\" The claim that they \"make a half turn\" is not supported by the quoted sources or declared facts. Only the 180° result is covered by the declared fact.; relied on declared fact 1 (Angles on a straight line add up to 180°.)"
         }
       ]
     }
@@ -1143,11 +1143,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:54Z",
+          "at": "2026-12-01T07:45:02Z",
           "notes": "model answered \"360°\"; expected \"360°\""
         },
         {
@@ -1155,16 +1163,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:57Z",
-          "notes": "unsupported_claim (hint): The hint says 'Think about walking all the way round the shape.' This introduces a factual/method claim about interpreting exterior angles as a full turn when traversing the polygon, but the only quoted source supports deriving and using angle sums in polygons; it does not mention the walking-round/full-turn method.; unsupported_claim (explanation): The explanation says 'Walking round a polygon you make one full turn, so the exterior angles add up to 360°.' The quoted source supports deriving and using polygon angle sums, but it does not support this specific full-turn walking-round justification. This factual claim therefore lacks support from the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:36Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:06Z",
+          "notes": "factual_error (question): The question says 'any polygon', but the declared fact only supports 360° for any convex polygon. For non-convex polygons, taking one exterior angle at each vertex in the usual school sense does not always sum to 360°, so 'any polygon' overstates the supported fact.; unsupported_claim (hint): The hint says 'Think about walking all the way round the shape.' This introduces the factual claim that walking round the polygon corresponds to the exterior-angle result, but no quoted source supports this method claim, and it is not covered by the declared fact.; unsupported_claim (explanation): The explanation claims 'Walking round a polygon you make one full turn'. That is a factual claim about the turning-angle interpretation, but no quoted source supports it, and it is not the same as the declared fact.; factual_error (explanation): The explanation applies the 'one full turn' argument to 'a polygon' in general, but the declared fact only establishes 360° for convex polygons. So as written it overgeneralises beyond what is supported here.; relied on declared fact 1 (The exterior angles of any convex polygon add up to 360°.)"
         }
       ]
     }
