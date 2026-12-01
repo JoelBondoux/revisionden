@@ -489,3 +489,78 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(failures).toEqual([]);
   });
 }
+
+// J22 (new-pupil walk-through, lead): a done topic shows a mark (a tick, star or flower) instead
+// of its %, so done and not done never rest on colour alone. The mark must stand out 3:1 from the
+// node it sits on (WCAG 1.4.11), in every style, light and dark, standard and colour-blind colours.
+// In Rainbow Parade dark the tick was drawn in the node's own colour, so it vanished.
+for (const scheme of ['light', 'dark'] as const) {
+  test(`in ${scheme} mode the mark on a done topic stands out 3:1, in every style`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openMap(page);
+    const failures: string[] = [];
+    for (const style of STYLES) {
+      await chooseStyle(page, style);
+      for (const palette of ['standard', 'colourblind']) {
+        await page.evaluate((p) => {
+          if (p === 'colourblind') document.documentElement.dataset.palette = p;
+          else delete document.documentElement.dataset.palette;
+        }, palette);
+        const found = await page.evaluate(() => {
+          const ctx = document.createElement('canvas').getContext('2d')!;
+          const parse = (c: string): number[] | null => {
+            if (!c || c === 'none' || c === 'transparent') return null;
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = '#000';
+            ctx.fillStyle = c;
+            ctx.fillRect(0, 0, 1, 1);
+            const d = ctx.getImageData(0, 0, 1, 1).data;
+            return d[3] ? [d[0]!, d[1]!, d[2]!, d[3]! / 255] : null;
+          };
+          const lum = ([r, g, b]: number[]) => {
+            const f = (c: number) =>
+              (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
+          };
+          const over = (c: number[], bg: number[]) =>
+            c.slice(0, 3).map((v, i) => v * (c[3] ?? 1) + bg[i]! * (1 - (c[3] ?? 1)));
+          const ratio = (a: number[], b: number[]) => {
+            const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m) as [number, number];
+            return (x + 0.05) / (y + 0.05);
+          };
+          const pageBg = parse(getComputedStyle(document.body).backgroundColor) ?? [
+            255, 255, 255, 1,
+          ];
+          const out: string[] = [];
+          const nodes = Array.from(document.querySelectorAll<HTMLElement>('.path-node--done'));
+          if (!nodes.length) return ['no done topic on the map'];
+          for (const node of nodes.slice(0, 2)) {
+            const cs = getComputedStyle(node);
+            const solid = parse(cs.backgroundColor);
+            const fill = solid && solid[3]! > 0.2 ? over(solid, pageBg) : pageBg;
+            const marks = Array.from(
+              node.querySelectorAll('svg path, svg polygon, svg circle, svg rect'),
+            )
+              .map((p) => {
+                const s = getComputedStyle(p);
+                return parse(s.stroke !== 'none' ? s.stroke : s.fill);
+              })
+              .filter((c): c is number[] => Boolean(c));
+            if (!marks.length) {
+              out.push('no mark drawn');
+              continue;
+            }
+            const best = Math.max(...marks.map((m) => ratio(over(m, fill), fill)));
+            if (best < 3) out.push(`mark ${best.toFixed(2)}:1 on its node`);
+          }
+          return out;
+        });
+        for (const f of found) failures.push(`${style} ${scheme} ${palette}: ${f}`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+}

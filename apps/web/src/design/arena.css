@@ -62,6 +62,15 @@
   transform: translateY(3px);
 }
 
+/* J22: a disabled button (Check before an answer is picked) keeps a readable label. The shared
+   disabled fill is the page's line colour, which matched its own text in some looks. Here it is
+   the raised card with secondary text (a 4.5:1 pair in every look) and a dashed edge. */
+.arena .btn:disabled {
+  background: var(--arena-raised);
+  color: var(--arena-text-secondary);
+  border: 2px dashed var(--arena-text-secondary);
+}
+
 .arena .btn--secondary {
   background: var(--arena-raised);
   color: var(--arena-text);
