@@ -33,9 +33,10 @@ const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
 // Verify methods whose answer is a list of solutions, not one expression.
-const SOLUTION_METHODS = new Set(['solve', 'derivative_roots']);
+const SOLUTION_METHODS = new Set(['solve', 'derivative_roots', 'intersection']);
 // A-Level methods the engine works out from the function itself (services/maths: calculus.py,
-// functions.py, partial_fractions.py). The verify block is sent as it is, under kind = method.
+// functions.py, partial_fractions.py, coordinate.py). The verify block is sent as it is, under
+// kind = method.
 const COMPUTED_METHODS = new Set([
   'derivative',
   'integral',
@@ -47,6 +48,11 @@ const COMPUTED_METHODS = new Set([
   'implicit_derivative',
   'parametric_derivative',
   'differential_equation',
+  'line',
+  'circle',
+  'circle_tangent',
+  'intersection',
+  'cartesian',
 ]);
 
 async function filesUnder(dir) {

@@ -19,6 +19,9 @@ Each check has an ``id`` and a ``kind``:
   ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- A-Level coordinate geometry (``app/coordinate.py``): ``line``, ``circle``, ``circle_tangent``,
+  ``intersection`` and ``cartesian``. The engine builds the line, circle or curve from the
+  question; a number asked of one (``find``) takes rounding as ``value`` does.
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
@@ -36,7 +39,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational, simplify
 
-from app import calculus, facts, functions, partial_fractions
+from app import calculus, coordinate, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -126,6 +129,7 @@ COMPUTED_VALUES = {
     "inverse": functions.inverse_value,
     "implicit_derivative": calculus.implicit_value,
     "parametric_derivative": calculus.parametric_value,
+    **coordinate.VALUES,
 }
 
 
@@ -163,7 +167,8 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **calculus.KINDS,
     **functions.KINDS,
     **partial_fractions.KINDS,
-    **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS}[kind])
+    **coordinate.KINDS,
+    **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS, **coordinate.KINDS}[kind])
        for kind in COMPUTED_VALUES},
 }
 
