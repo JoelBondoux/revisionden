@@ -12,7 +12,7 @@
     "answer": { "accepted": ["30"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 30, 30, 30, 30, so the program prints 30.",
+    "explanation": "biggest starts as nums[0] = 3. After the pass for each i from 1 to 4, biggest is 30, 30, 30, 30, so the program prints 30.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -53,33 +53,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:31Z",
+          "at": "2026-12-01T10:39:24Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -87,7 +87,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:33Z",
+          "at": "2026-12-01T10:39:38Z",
           "notes": "model answered \"30\"; expected \"30\""
         },
         {
@@ -95,7 +95,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:34Z",
+          "at": "2026-12-01T10:39:39Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -114,7 +114,7 @@
     "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 31, 38, 38, 38, so the program prints 38.",
+    "explanation": "biggest starts as nums[0] = 31. After the pass for each i from 1 to 4, biggest is 31, 38, 38, 38, so the program prints 38.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -155,33 +155,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:31Z",
+          "at": "2026-12-01T10:39:25Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -189,7 +189,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:36Z",
+          "at": "2026-12-01T10:39:41Z",
           "notes": "model answered \"38\"; expected \"38\""
         },
         {
@@ -197,7 +197,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:37Z",
+          "at": "2026-12-01T10:39:42Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -216,7 +216,7 @@
     "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 38, 38, 38, 38, so the program prints 38.",
+    "explanation": "biggest starts as nums[0] = 16. After the pass for each i from 1 to 4, biggest is 38, 38, 38, 38, so the program prints 38.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -257,33 +257,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:32Z",
+          "at": "2026-12-01T10:39:26Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -291,7 +291,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:40Z",
+          "at": "2026-12-01T10:39:44Z",
           "notes": "model answered \"38\"; expected \"38\""
         },
         {
@@ -299,7 +299,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:41Z",
+          "at": "2026-12-01T10:39:46Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -318,7 +318,7 @@
     "answer": { "accepted": ["32"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 25, 32, 32, so the program prints 32.",
+    "explanation": "biggest starts as nums[0] = 25. After the pass for each i from 1 to 3, biggest is 25, 32, 32, so the program prints 32.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -359,33 +359,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:32Z",
+          "at": "2026-12-01T10:39:26Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -393,7 +393,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:43Z",
+          "at": "2026-12-01T10:39:48Z",
           "notes": "model answered \"32\"; expected \"32\""
         },
         {
@@ -401,7 +401,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:44Z",
+          "at": "2026-12-01T10:39:49Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -420,7 +420,7 @@
     "answer": { "accepted": ["36"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 21, 36, 36, 36, so the program prints 36.",
+    "explanation": "biggest starts as nums[0] = 21. After the pass for each i from 1 to 4, biggest is 21, 36, 36, 36, so the program prints 36.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -461,33 +461,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:32Z",
+          "at": "2026-12-01T10:39:27Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -495,7 +495,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:46Z",
+          "at": "2026-12-01T10:39:51Z",
           "notes": "model answered \"36\"; expected \"36\""
         },
         {
@@ -503,7 +503,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:47Z",
+          "at": "2026-12-01T10:39:52Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -522,7 +522,7 @@
     "answer": { "accepted": ["33"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 31, 31, 33, 33, so the program prints 33.",
+    "explanation": "biggest starts as nums[0] = 10. After the pass for each i from 1 to 4, biggest is 31, 31, 33, 33, so the program prints 33.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -563,33 +563,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:33Z",
+          "at": "2026-12-01T10:39:28Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -597,7 +597,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:49Z",
+          "at": "2026-12-01T10:39:54Z",
           "notes": "model answered \"33\"; expected \"33\""
         },
         {
@@ -605,7 +605,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:50Z",
+          "at": "2026-12-01T10:39:55Z",
           "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
@@ -624,7 +624,7 @@
     "answer": { "accepted": ["38"] },
     "marks": 1,
     "hint": "Keep track of biggest as i goes through the positions after the first.",
-    "explanation": "After each pass, biggest is 27, 38, 38, so the program prints 38.",
+    "explanation": "biggest starts as nums[0] = 27. After the pass for each i from 1 to 3, biggest is 27, 38, 38, so the program prints 38.",
     "facts": [
       {
         "statement": "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
@@ -665,33 +665,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-2-2-1-a-array-maximum", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 2,
+      "version": 3,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v1",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-2-2-1-a-array-maximum v2",
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Generated from template alevel-cs-ocr-2-2-1-a-array-maximum (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T06:44:22Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and biggest takes the values the explanation lists."
+          "at": "2026-12-01T10:37:42Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/pseudocode) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program prints that number, and the explanation's starting value of biggest, its range of i and the values biggest takes are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T06:44:33Z",
+          "at": "2026-12-01T10:39:28Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         },
         {
@@ -699,16 +699,16 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:52Z",
+          "at": "2026-12-01T10:39:57Z",
           "notes": "model answered \"38\"; expected \"38\""
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T10:28:56Z",
-          "notes": "factual_error (explanation): The explanation says, \"After each pass, biggest is 27, 38, 38\". With the loop `for i = 1 to 3`, there are three passes corresponding to `i = 1, 2, 3`. Starting from `biggest = 27`, after pass 1 (`i = 1`) biggest is 27, after pass 2 (`i = 2`) biggest is 38, and after pass 3 (`i = 3`) biggest remains 38. So these are the values after passes 1 to 3, but the wording \"After each pass\" can be read as including all passes from the start of the algorithm; more precisely, the explanation omits the initial value before any pass. As written, it is inaccurate about the sequence of states across the whole program trace.; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.); confidence medium"
+          "at": "2026-12-01T10:39:58Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.); relied on declared fact 2 (In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number from a up to b, including both.)"
         }
       ]
     }

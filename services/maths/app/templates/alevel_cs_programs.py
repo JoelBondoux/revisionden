@@ -52,6 +52,10 @@ def _commas(values) -> str:
     return ", ".join(str(v) for v in values)
 
 
+def _times(n: int) -> str:
+    return f"{n} time" if n == 1 else f"{n} times"
+
+
 def _same(item: dict, expected: str) -> list[str]:
     given = item["answer"]["accepted"][0]
     return [] if given == expected else [f"answer {given!r}, recomputed {expected!r}"]
@@ -179,7 +183,8 @@ def _write_while_double(p):
         f"What does this program print?\n\n{program}",
         _run(program)[-1],
         "Check the condition before every pass, and stop as soon as it is false.",
-        f"x takes the values {_commas(xs)}, so the loop runs {len(xs) - 1} times and the program "
+        f"x starts at {x}. The loop body runs {_times(len(xs) - 1)}, and x becomes "
+        f"{_commas(xs[1:])}. Then {xs[-1]} < {limit} is false, so the loop stops and the program "
         f"prints {len(xs) - 1}.")
 
 
@@ -191,10 +196,20 @@ def _check_while_double(p, item):
     while xs[-1] < limit:
         xs.append(xs[-1] * 2)
     errors = _same(item, str(len(xs) - 1))
-    said = re.search(r"the loop runs (\d+) times", item.get("explanation", ""))
+    text = item.get("explanation", "")
+    said = re.search(r"The loop body runs (\d+) times?", text)
     if not said or int(said.group(1)) != len(xs) - 1:
         errors.append("the explanation's number of passes is wrong")
-    return errors + _check_listed(item, "x takes the values", xs, "the values of x")
+    start = re.search(r"x starts at (-?\d+)\.", text)
+    if not start or int(start.group(1)) != x:
+        errors.append("the explanation's starting value of x is wrong")
+    stop = re.search(r"Then (-?\d+) < (-?\d+) is false", text)
+    if not stop or (int(stop.group(1)), int(stop.group(2))) != (xs[-1], limit):
+        errors.append("the explanation's stopping test is wrong")
+    printed = re.search(r"the program prints (-?\d+)\.$", text)
+    if not printed or int(printed.group(1)) != len(xs) - 1:
+        errors.append("the explanation's printed count is wrong")
+    return errors + _check_listed(item, "x becomes", xs[1:], "the values of x after each pass")
 
 
 _BANDS = ("high", "middle", "low")
@@ -323,7 +338,8 @@ def _write_array_max(p):
         "Array positions are numbered from 0. What does this program print?\n\n" + program,
         _run(program)[-1],
         "Keep track of biggest as i goes through the positions after the first.",
-        f"After each pass, biggest is {_commas(seen)}, so the program prints {best}.")
+        f"biggest starts as nums[0] = {values[0]}. After the pass for each i from 1 to {n - 1}, "
+        f"biggest is {_commas(seen)}, so the program prints {best}.")
 
 
 def _check_array_max(p, item):
@@ -336,8 +352,18 @@ def _check_array_max(p, item):
         return ["the loop does not visit every position after the first"]
     values = [stored[i] for i in range(size)]
     seen = [max(values[:k + 1]) for k in range(1, size)]
-    return (_same(item, str(max(values)))
-            + _check_listed(item, "After each pass, biggest is", seen, "the values of biggest"))
+    text = item.get("explanation", "")
+    errors = _same(item, str(max(values)))
+    start = re.search(r"biggest starts as nums\[0\] = (-?\d+)\.", text)
+    if not start or int(start.group(1)) != values[0]:
+        errors.append("the explanation's starting value of biggest is wrong")
+    passes = re.search(r"for each i from 1 to (\d+),", text)
+    if not passes or int(passes.group(1)) != size - 1:
+        errors.append("the explanation's range of i is wrong")
+    printed = re.search(r"the program prints (-?\d+)\.$", text)
+    if not printed or int(printed.group(1)) != max(values):
+        errors.append("the explanation's printed number is wrong")
+    return errors + _check_listed(item, "biggest is", seen, "the values of biggest")
 
 
 # ---- 2.2.1 (b) recursion ----
@@ -575,8 +601,8 @@ def _check_lmc_bigger(p, item):
 ESTABLISHED = {
     "for-loop-total": "the program prints that number, and total takes the values the "
                       "explanation lists.",
-    "while-loop-count": "the program prints that count, and x takes the values the explanation "
-                        "lists.",
+    "while-loop-count": "the program prints that count, and the explanation's starting x, the "
+                        "values x takes after each pass and its stopping test are right.",
     "if-elseif-branch": "the program prints that word, as the explanation says.",
     "nested-loop-count": "the program prints that count, and the inner loop runs the numbers of "
                          "times the explanation lists.",
@@ -584,8 +610,8 @@ ESTABLISHED = {
                      "lists.",
     "digit-sum": "the program prints that number, and total takes the values the explanation "
                  "lists.",
-    "array-maximum": "the program prints that number, and biggest takes the values the "
-                     "explanation lists.",
+    "array-maximum": "the program prints that number, and the explanation's starting value "
+                     "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
@@ -625,6 +651,10 @@ def _checked(write, recheck):
     return check
 
 
+# A template's version goes up whenever its items' wording changes (their checks start again).
+VERSION = {"while-loop-count": 2, "array-maximum": 2}
+
+
 def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine="pseudocode",
        difficulty=2, seconds=120):
     topic = f"alevel-cs-ocr-{section}-{letter}"
@@ -634,7 +664,7 @@ def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine
     citations = ((sources.ocr_location(topic), dict(sources.FUNDAMENTALS_OF_PROGRAMMING))
                  if section == "2-2-1" else (sources.ocr_location(topic),))
     return Template(
-        id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
+        id=f"{topic}-{slug}", version=VERSION.get(slug, 1), topic=topic, learning_point=f"{topic}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref=f"OCR H446 specification {section.replace('-', '.')}({letter})",
         citations=citations, params=tuple(params), rules=tuple(rules), write=written,

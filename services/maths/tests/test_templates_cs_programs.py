@@ -23,8 +23,8 @@ POINTS = {"alevel-cs-ocr-2-2-1-a", "alevel-cs-ocr-2-2-1-b", "alevel-cs-ocr-2-2-1
 RECORDS = {
     "for-loop-total": "the program prints that number, and total takes the values the "
                       "explanation lists.",
-    "while-loop-count": "the program prints that count, and x takes the values the explanation "
-                        "lists.",
+    "while-loop-count": "the program prints that count, and the explanation's starting x, the "
+                        "values x takes after each pass and its stopping test are right.",
     "if-elseif-branch": "the program prints that word, as the explanation says.",
     "nested-loop-count": "the program prints that count, and the inner loop runs the numbers of "
                          "times the explanation lists.",
@@ -32,8 +32,8 @@ RECORDS = {
                      "lists.",
     "digit-sum": "the program prints that number, and total takes the values the explanation "
                  "lists.",
-    "array-maximum": "the program prints that number, and biggest takes the values the "
-                     "explanation lists.",
+    "array-maximum": "the program prints that number, and the explanation's starting value "
+                     "of biggest, its range of i and the values biggest takes are right.",
     "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
                           "explanation lists.",
     "recursive-countdown": "the program prints those numbers in that order, and the call that "
@@ -220,3 +220,58 @@ def test_a_hint_never_contains_the_answer():
         for item in generate(template, 7, NOW):
             answer = item["answer"]["accepted"][0]
             assert not re.search(rf"(?<![\d.]){re.escape(answer)}(?![\d.])", item["hint"]), item["id"]
+
+
+def _template(slug):
+    return next(t for t in PROGRAMS if _slug(t) == slug)
+
+
+WHILE_EXPLANATION = re.compile(
+    r"^x starts at (\d+)\. The loop body runs (\d+) times?, and x becomes ([\d, ]+)\. "
+    r"Then (\d+) < (\d+) is false, so the loop stops and the program prints (\d+)\.$")
+ARRAY_EXPLANATION = re.compile(
+    r"^biggest starts as nums\[0\] = (-?\d+)\. After the pass for each i from 1 to (\d+), "
+    r"biggest is ([-\d, ]+), so the program prints (-?\d+)\.$")
+
+
+def test_the_while_loop_explanation_keeps_the_start_apart_from_the_passes():
+    for seed in range(1, 8):
+        item = make_item(_template("while-loop-count"), seed, NOW)
+        m = WHILE_EXPLANATION.match(item["explanation"])
+        assert m, item["explanation"]
+        start, runs, after, last, limit, printed = m.groups()
+        assert f"x = {start}\n" in item["code"] and f"while x < {limit}" in item["code"]
+        values = [int(v) for v in after.split(", ")]
+        assert len(values) == int(runs) == int(printed) and values[-1] == int(last)
+
+
+def test_the_array_maximum_explanation_names_the_start_and_each_pass():
+    for seed in range(1, 8):
+        item = make_item(_template("array-maximum"), seed, NOW)
+        m = ARRAY_EXPLANATION.match(item["explanation"])
+        assert m, item["explanation"]
+        start, top, seen, printed = m.groups()
+        assert f"nums[0] = {start}\n" in item["code"] and f"for i = 1 to {top}" in item["code"]
+        assert len(seen.split(", ")) == int(top) and seen.split(", ")[-1] == printed
+
+
+@pytest.mark.parametrize("slug", ["while-loop-count", "array-maximum"])
+def test_every_number_in_the_reworded_explanations_is_checked(slug):
+    template = _template(slug)
+    for seed in range(1, 8):
+        item = make_item(template, seed, NOW)
+        for k, number in enumerate(re.finditer(r"-?\d+", item["explanation"])):
+            text = item["explanation"]
+
+            def change(it, n=number, t=text):
+                it = dict(it)
+                it["explanation"] = t[:n.start()] + str(int(n.group()) + 1) + t[n.end():]
+                return it
+            if slug == "array-maximum" and text[number.start() - 5:number.start()] == "nums[":
+                continue  # the 0 in nums[0] is the position's name, not a value
+            assert _recheck(template, seed, change), (seed, k)
+
+
+def test_the_reworded_templates_are_at_version_two():
+    assert _template("while-loop-count").version == 2
+    assert _template("array-maximum").version == 2

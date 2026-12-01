@@ -256,8 +256,11 @@ committed (public repository); the quote checker caches it outside the repo.
   with the structured reviewer (#532): 98 of 105 pass both. Blind answer 101 of 105: the 4 misses
   (one do ... until boundary, three recursion base cases) were traced again by hand and the engine's
   answer stands. Review 102 of 105: 3 wording points on the explanation (two while loop counts,
-  one array maximum); the answers are not disputed. All 7 stay draft and are listed for individual
-  review.
+  one array maximum); the answers are not disputed. Second run, same day (lead ruling): the while
+  loop and array maximum explanations were reworded (version 2: the starting value is kept apart
+  from the values after each pass, and the recheck checks every number they state), and their 14
+  items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
+  blind misses stay recorded for individual review with the hand trace above.
 
 ## Still open
 
