@@ -192,19 +192,24 @@ GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel
 and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
 All pilot content is still `draft` until it passes the rest of the pipeline.
 
-## A-Level Computer Science (OCR H446, board provisional)
+## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
 Components 01 and 02 in specification version 3.0 (April 2026), 111 leaves, each cited by
 location only (code and page, no quoted text; lead ruling 2026-12-01). 79 leaves also quote the
-DfE subject content line that covers their topic; 32 stay location only. The board stays provisional until the owner confirms
-it. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). Still `draft`.
+DfE subject content line that covers their topic; 32 stay location only. The owner confirmed the
+board on 2026-11-27. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). Still `draft`.
 
 Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in
 `content/items/alevel-computer-science/templated/` (`docs/TEMPLATES.md`), all draft. Each cites
 its leaf by location and quotes the DfE subject content for computer science (Open Government
-Licence); every DfE quote is exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
+Licence); every DfE quote is exact. 98 of them state a rule no cited source states, so they list `facts` and need individual
 human approval (decision 0009).
+
+Items, strand 2 (Boolean algebra, 1.4.3 (a) to (e)): 63 template items (9 templates), all draft.
+Each cites its leaf by location and quotes the DfE line "Boolean algebra"; every DfE quote is exact. All 63 list `facts` (OCR's notation, Karnaugh map grouping, De Morgan's laws
+and the other named rules, the full adder, the D type flip-flop) and need individual human
+approval.
 
 Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
 draft. They cite OCR by location only and quote the DfE subject content for computer science
