@@ -567,6 +567,26 @@ function engineValue(answer) {
   return standard.plain;
 }
 
+/**
+ * Content checking and live marking must agree: each worked item's model answer, typed as one
+ * line, has to pass the same check a learner's answer gets (form and subject included). An
+ * answer that is itself an equation is marked another way and is not checked here.
+ */
+export function liveAnswerChecks(items) {
+  const checks = [];
+  for (const item of items) {
+    if (item.type !== 'worked_maths') continue;
+    const { verify, answer } = item;
+    if (answer.expression === undefined || answer.expression.includes('=')) continue;
+    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+    const expected = { expression: answer.expression };
+    if (form) expected.form = form;
+    if (answer.subject) expected.subject = answer.subject;
+    checks.push({ id: `${item.id}#live`, kind: 'working', lines: [answer.expression], expected });
+  }
+  return checks;
+}
+
 /** The checks to send to the maths engine (services/maths, app.content_check). */
 export function mathsChecks(items) {
   const checks = [];
@@ -618,6 +638,12 @@ export function mathsChecks(items) {
           check.answer = answer.expression;
           if (answer.subject) check.subject = answer.subject;
         }
+        // The form the question asks for is enforced by the engine for every method, so a model
+        // answer in the wrong form cannot be verified.
+        if (answer.form) {
+          check.form = answer.form;
+          if (expected) expected.form = answer.form;
+        }
         checks.push(check);
       } else {
         const check = {
@@ -645,12 +671,18 @@ export function mathsChecks(items) {
 
 async function mathsErrors(content, checkMaths) {
   const fileOf = new Map(content.items.map(({ file, data }) => [data.id, file]));
-  const results = await checkMaths(mathsChecks(content.items.map((i) => i.data)));
+  const data = content.items.map((i) => i.data);
+  const results = await checkMaths([...mathsChecks(data), ...liveAnswerChecks(data)]);
   return results
     .filter((r) => !r.ok)
     .map((r) => {
       const [id, part] = r.id.split('#');
-      const label = part === 'steps' ? 'model solution' : 'answer';
+      const label =
+        part === 'steps'
+          ? 'model solution'
+          : part === 'live'
+            ? 'model answer, as live marking would mark it'
+            : 'answer';
       return { file: fileOf.get(id), id, message: `maths engine: ${r.error} (${label})` };
     });
 }
