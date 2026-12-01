@@ -51,6 +51,34 @@ test.describe('focus rings on a hidden radio', { tag: '@contrast' }, () => {
   });
 });
 
+/** A multiple choice question: hidden radios in a fieldset, options in the given order. */
+async function question(page: Page, options: string[]) {
+  await page.setContent(`
+    <style>
+      body { margin: 0; padding: 40px; background: #fff; font: 16px sans-serif; }
+      .answer { display: block; position: relative; margin: 24px 0; padding: 16px; background: #f1f1f4; }
+      .answer input { position: absolute; opacity: 0; pointer-events: none; }
+      input:focus { outline: none; }
+    </style>
+    <fieldset><legend>Which is a prime number?</legend>
+      ${options.map((o) => `<label class="answer"><input type="radio" name="q"> ${o}</label>`).join('')}
+    </fieldset>
+  `);
+}
+
+// Lead (train #468): options are shuffled on every serve (#448), so a radio's row is named after
+// its question, not after whichever option happens to come first, or the known list churns.
+test.describe('focus rows for shuffled options', { tag: '@contrast' }, () => {
+  test('name the question, whatever order the options are in', async ({ page }) => {
+    await question(page, ['Option A', 'Option B', 'Option C']);
+    const first = await focusRingFailures(page, 1);
+    await question(page, ['Option C', 'Option A', 'Option B']);
+    const shuffled = await focusRingFailures(page, 1);
+    expect(first).toEqual(['focus|radio: Which is a prime number?|no visible focus ring']);
+    expect(shuffled).toEqual(first);
+  });
+});
+
 /** An icon-only button on a white page: a dark fill, with the icon in `icon`. */
 async function iconButton(page: Page, icon: string) {
   await page.setContent(`
