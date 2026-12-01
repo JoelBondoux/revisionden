@@ -231,3 +231,16 @@ def test_a_root_set_must_state_values_and_state_each_once():
     wanted = {"domain": "complex", "solutions": ["1", "2"]}
     for line in ["z - 1 = 0 or z = 2", "z = 1 or z = 1 or z = 2", "z = 1", "z = 1 or z = 2 or z = 3", "z = w or z = 2"]:
         assert check_working([line], wanted).final_answer_correct is False, line
+
+
+def test_too_many_lines_or_too_large_a_power_is_refused_before_any_work_is_done():
+    import time
+
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="at most 50 lines"):
+        check_working(["z = 1"] * 51, {"domain": "complex", "solutions": ["1"]})
+    for line in ["z^51 = 1", "z^999 = 1", "(1 + i)^(10^6)", "z^(2^9) = 1"]:
+        with pytest.raises(ValueError, match="[Ee]xponents"):
+            check_working([line, "z = 1"], {"domain": "complex", "solutions": ["1"]})
+    assert check_working(["z = 1"] * 50, {"domain": "complex", "solutions": ["1"]}).final_answer_correct is True
+    assert time.monotonic() - started < 5
