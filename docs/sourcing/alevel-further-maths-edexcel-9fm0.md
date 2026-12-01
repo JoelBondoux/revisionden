@@ -389,7 +389,8 @@ engine.
   equation ending in = 0" for every roots item, so it wrapped a correct expression in an equation
   (for example "alpha^2 + beta^2 - p^2 + 2q = 0" for p^2 - 2q). The instruction was corrected to
   ask for an equation only when the question does, and those three were run once more: all three
-  agree. No other item was run twice.
+  agree. Both runs are in each of the three items' blind-answer record. No other item was run
+  twice.
 - Adversarial review and fact check: not run. The review waits, with strands B and C, for the
   shared standard results (so it is run once).
 - **Standard facts the cited DfE quotes name but do not state**: the relations themselves (sum of

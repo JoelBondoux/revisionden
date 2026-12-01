@@ -7,8 +7,13 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 45,
     "prompt": "The roots of the equation x² − 7x + 3 = 0 are α and β. Find the value of α + β.",
-    "answer": { "value": "7" },
-    "verify": { "expression": "roots(x^2 - 7x + 3, x, alpha + beta)", "domain": "roots" },
+    "answer": {
+      "value": "7"
+    },
+    "verify": {
+      "expression": "roots(x^2 - 7x + 3, x, alpha + beta)",
+      "domain": "roots"
+    },
     "marks": 1,
     "explanation": "Here a = 1 and b = -7, so α + β = -b/a = 7.",
     "hint": "For ax² + bx + c = 0, the sum of the roots is -b/a.",
@@ -83,8 +88,13 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 45,
     "prompt": "The roots of the equation 2x² + 5x − 6 = 0 are α and β. Find the value of αβ.",
-    "answer": { "value": "-3" },
-    "verify": { "expression": "roots(2x^2 + 5x - 6, x, alpha beta)", "domain": "roots" },
+    "answer": {
+      "value": "-3"
+    },
+    "verify": {
+      "expression": "roots(2x^2 + 5x - 6, x, alpha beta)",
+      "domain": "roots"
+    },
     "marks": 1,
     "explanation": "Here a = 2 and c = -6, so αβ = c/a = -6/2 = -3.",
     "hint": "For ax² + bx + c = 0, the product of the roots is c/a. Remember to divide by a.",
@@ -159,7 +169,9 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 45,
     "prompt": "The roots of the equation x³ − 4x² + 6x − 9 = 0 are α, β and γ. Find the value of α + β + γ.",
-    "answer": { "value": "4" },
+    "answer": {
+      "value": "4"
+    },
     "verify": {
       "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha + beta + gamma)",
       "domain": "roots"
@@ -238,7 +250,9 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 60,
     "prompt": "The roots of the equation x³ − 4x² + 6x − 9 = 0 are α, β and γ. Find the value of αβ + βγ + γα.",
-    "answer": { "value": "6" },
+    "answer": {
+      "value": "6"
+    },
     "verify": {
       "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha beta + beta gamma + gamma alpha)",
       "domain": "roots"
@@ -317,7 +331,9 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 60,
     "prompt": "The roots of the equation 2x³ + 3x² − x + 10 = 0 are α, β and γ. Find the value of αβγ.",
-    "answer": { "value": "-5" },
+    "answer": {
+      "value": "-5"
+    },
     "verify": {
       "expression": "roots(2x^3 + 3x^2 - x + 10, x, alpha beta gamma)",
       "domain": "roots"
@@ -396,7 +412,9 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 60,
     "prompt": "The roots of the equation x⁴ − 3x³ + 2x² + 5x − 8 = 0 are α, β, γ and δ. Find the value of α + β + γ + δ.",
-    "answer": { "value": "3" },
+    "answer": {
+      "value": "3"
+    },
     "verify": {
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha + beta + gamma + delta)",
       "domain": "roots"
@@ -475,7 +493,9 @@
     "learning_point": "alevel-fm-core-d1-lp-sum-and-product-of-the-roots",
     "expected_seconds": 60,
     "prompt": "The roots of the equation x⁴ − 3x³ + 2x² + 5x − 8 = 0 are α, β, γ and δ. Find the value of αβγδ.",
-    "answer": { "value": "-8" },
+    "answer": {
+      "value": "-8"
+    },
     "verify": {
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha beta gamma delta)",
       "domain": "roots"
@@ -554,8 +574,13 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x² − 5x + 3 = 0 are α and β. Find the value of α² + β².",
-    "answer": { "value": "19" },
-    "verify": { "expression": "roots(x^2 - 5x + 3, x, alpha^2 + beta^2)", "domain": "roots" },
+    "answer": {
+      "value": "19"
+    },
+    "verify": {
+      "expression": "roots(x^2 - 5x + 3, x, alpha^2 + beta^2)",
+      "domain": "roots"
+    },
     "marks": 2,
     "explanation": "α + β = 5 and αβ = 3. So α² + β² = (α + β)² - 2αβ = 25 - 6 = 19.",
     "hint": "Write α² + β² using α + β and αβ: it is (α + β)² - 2αβ.",
@@ -630,7 +655,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x³ − 2x² + 5x − 7 = 0 are α, β and γ. Find the value of α² + β² + γ².",
-    "answer": { "value": "-6" },
+    "answer": {
+      "value": "-6"
+    },
     "verify": {
       "expression": "roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)",
       "domain": "roots"
@@ -709,7 +736,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x³ − 2x² + 5x − 7 = 0 are α, β and γ. Find the value of 1/α + 1/β + 1/γ. Give an exact answer.",
-    "answer": { "value": "5/7" },
+    "answer": {
+      "value": "5/7"
+    },
     "verify": {
       "expression": "roots(x^3 - 2x^2 + 5x - 7, x, 1/alpha + 1/beta + 1/gamma)",
       "domain": "roots"
@@ -788,7 +817,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 120,
     "prompt": "The roots of the equation x³ + 3x² − 4x + 2 = 0 are α, β and γ. Find the value of (α + 1)(β + 1)(γ + 1).",
-    "answer": { "value": "-8" },
+    "answer": {
+      "value": "-8"
+    },
     "verify": {
       "expression": "roots(x^3 + 3x^2 - 4x + 2, x, (alpha + 1)(beta + 1)(gamma + 1))",
       "domain": "roots"
@@ -867,7 +898,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x³ + 3x² − 4x + 2 = 0 are α, β and γ. Find the value of α² + β² + γ².",
-    "answer": { "value": "17" },
+    "answer": {
+      "value": "17"
+    },
     "verify": {
       "expression": "roots(x^3 + 3x^2 - 4x + 2, x, alpha^2 + beta^2 + gamma^2)",
       "domain": "roots"
@@ -946,7 +979,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 150,
     "prompt": "The roots of the equation x³ − 3x² + x + 4 = 0 are α, β and γ. Find the value of α³ + β³ + γ³.",
-    "answer": { "value": "6" },
+    "answer": {
+      "value": "6"
+    },
     "verify": {
       "expression": "roots(x^3 - 3x^2 + x + 4, x, alpha^3 + beta^3 + gamma^3)",
       "domain": "roots"
@@ -1025,7 +1060,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 120,
     "prompt": "The roots of the equation x⁴ − 2x³ − x² + 3x + 5 = 0 are α, β, γ and δ. Find the value of α² + β² + γ² + δ².",
-    "answer": { "value": "6" },
+    "answer": {
+      "value": "6"
+    },
     "verify": {
       "expression": "roots(x^4 - 2x^3 - x^2 + 3x + 5, x, alpha^2 + beta^2 + gamma^2 + delta^2)",
       "domain": "roots"
@@ -1104,7 +1141,9 @@
     "learning_point": "alevel-fm-core-d1-lp-symmetric-functions-of-the-roots",
     "expected_seconds": 120,
     "prompt": "The roots of the equation 2x³ − 6x² + 3x − 8 = 0 are α, β and γ. Find the value of 1/(αβ) + 1/(βγ) + 1/(γα). Give an exact answer.",
-    "answer": { "value": "3/4" },
+    "answer": {
+      "value": "3/4"
+    },
     "verify": {
       "expression": "roots(2x^3 - 6x^2 + 3x - 8, x, 1/(alpha beta) + 1/(beta gamma) + 1/(gamma alpha))",
       "domain": "roots"
@@ -1183,7 +1222,9 @@
     "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x² + px + q = 0 are α and β. Find α² + β² in terms of p and q.",
-    "answer": { "expression": "p^2 - 2q" },
+    "answer": {
+      "expression": "p^2 - 2q"
+    },
     "verify": {
       "method": "expression",
       "expression": "roots(x^2 + p x + q, x, alpha^2 + beta^2)",
@@ -1250,7 +1291,7 @@
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:23:23Z",
-          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer"
+          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer. Second run. First run (2026-12-01): fail, model answered \"alpha^2 + beta^2 - p^2 + 2q = 0\": the instruction given to the model asked for an equation ending in = 0 on every roots item, so it wrapped the right expression in an equation. The instruction was corrected (an equation only when the question asks for one) and the item was run once more"
         }
       ]
     }
@@ -1263,7 +1304,9 @@
     "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
     "expected_seconds": 90,
     "prompt": "The roots of the equation x² + px + q = 0 are α and β, and q is not 0. Find 1/α + 1/β in terms of p and q.",
-    "answer": { "expression": "-p/q" },
+    "answer": {
+      "expression": "-p/q"
+    },
     "verify": {
       "method": "expression",
       "expression": "roots(x^2 + p x + q, x, 1/alpha + 1/beta)",
@@ -1330,7 +1373,7 @@
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:23:26Z",
-          "notes": "model answered \"-p/q\"; expected \"-p/q\"; maths engine (roots): same answer"
+          "notes": "model answered \"-p/q\"; expected \"-p/q\"; maths engine (roots): same answer. Second run. First run (2026-12-01): fail, model answered \"1/alpha + 1/beta = -p/q\": the instruction given to the model asked for an equation ending in = 0 on every roots item, so it wrapped the right expression in an equation. The instruction was corrected (an equation only when the question asks for one) and the item was run once more"
         }
       ]
     }
@@ -1343,7 +1386,9 @@
     "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
     "expected_seconds": 120,
     "prompt": "The roots of the equation x³ + px² + qx + r = 0 are α, β and γ. Find α² + β² + γ² in terms of p, q and r.",
-    "answer": { "expression": "p^2 - 2q" },
+    "answer": {
+      "expression": "p^2 - 2q"
+    },
     "verify": {
       "method": "expression",
       "expression": "roots(x^3 + p x^2 + q x + r, x, alpha^2 + beta^2 + gamma^2)",
@@ -1410,7 +1455,7 @@
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T10:23:28Z",
-          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer"
+          "notes": "model answered \"p^2 - 2q\"; expected \"p^2 - 2q\"; maths engine (roots): same answer. Second run. First run (2026-12-01): fail, model answered \"alpha^2 + beta^2 + gamma^2 - (p^2 - 2q) = 0\": the instruction given to the model asked for an equation ending in = 0 on every roots item, so it wrapped the right expression in an equation. The instruction was corrected (an equation only when the question asks for one) and the item was run once more"
         }
       ]
     }
@@ -1423,7 +1468,9 @@
     "learning_point": "alevel-fm-core-d1-lp-relations-in-terms-of-the-coefficients",
     "expected_seconds": 120,
     "prompt": "The roots of the equation x³ + px² + qx + r = 0 are α, β and γ, and r is not 0. Find 1/α + 1/β + 1/γ in terms of p, q and r.",
-    "answer": { "expression": "-q/r" },
+    "answer": {
+      "expression": "-q/r"
+    },
     "verify": {
       "method": "expression",
       "expression": "roots(x^3 + p x^2 + q x + r, x, 1/alpha + 1/beta + 1/gamma)",
