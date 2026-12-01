@@ -41,6 +41,20 @@ different places. Stored with the content (`content/`), never shown to students.
 
 Commercial revision sites, forums and AI output are never sources.
 
+**Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
+and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
+by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
+and no `quote`, `retrieved_at` or `sha256`. Our tools never fetch, store or machine-process
+Pearson documents, and the quote checker skips location citations. The quoted official source is
+the DfE subject content (GCSE: DFE-00233-2013; A-Level: the DfE AS and A level mathematics and
+further mathematics subject content), published under the Open Government Licence v3.0, whose
+statements share the board's numbering. Its attribution, used on the About page, is the OGL
+default: "Contains public sector information licensed under the Open Government Licence v3.0."
+An item with no DfE match keeps the location only and is reviewed individually
+(`needs_human_approval: true`); its quote check then passes with the note "location only:
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
+quote from a Pearson source.
+
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
 board's set-text list for scope, and commentary about the text needs its own citations. Each text
@@ -259,7 +273,7 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (Pearson, AQA, OCR, Eduqas, WJEC, gov.uk) over https, and cached
+`scripts/verify/sources.mjs` (AQA, OCR, Eduqas, WJEC, gov.uk; never Pearson, decision 0013) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
