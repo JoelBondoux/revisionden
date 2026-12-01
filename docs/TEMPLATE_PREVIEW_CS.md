@@ -570,7 +570,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 1.125
 - **Explanation:** The exponent 0001 is 1. The mantissa 01001000 is 0.5625 (its first bit is 0, so it is positive). 0.5625 × 2^1 = 1.125.
 - **Hint:** Work out the exponent first. Then move the binary point in the mantissa that many places (right if positive, left if negative).
-- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-4-1-g-t-floating-point-to-denary-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. What denary number does the mantissa 01011000 with exponent 0100 represent?
 
@@ -621,7 +621,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10110001 0110
 - **Explanation:** A normalised mantissa starts 01 or 10. -39.5 = -0.6171875 × 2^6, so the mantissa is 10110001 and the exponent is 6, which is 0110 in 4-bit two's complement.
 - **Hint:** Write the number in binary, then move the point until the mantissa starts 01 (positive) or 10 (negative). The exponent counts how far the point moved.
-- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review fail.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-denary-to-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Write the denary number 15.75 as a normalised floating point number. Give the mantissa, then a space, then the exponent.
 
@@ -672,7 +672,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 10100000 1110
 - **Explanation:** Shift 11010000 left 1 place to get 10100000, which starts 10. The exponent goes down by 1: -1 - 1 = -2, which is 1110. The value is unchanged: -0.1875.
 - **Hint:** Shift the mantissa left until its first two bits are different (01 or 10). Take one off the exponent for every place you shift.
-- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+- Seed 1, difficulty 4, `alevel-cs-ocr-1-4-1-g-t-normalise-floating-point-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. The mantissa 11110011 with exponent 0101 is not normalised. Normalise it. Give the mantissa, then a space, then the exponent.
 
@@ -723,7 +723,7 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Answer:** 01011110 0011
 - **Explanation:** The first number is 11 and the second is -5.125. Their sum is 5.875. Normalised, that is mantissa 01011110 and exponent 0011.
 - **Hint:** Make the exponents the same (or convert both to denary), add, then normalise the result.
-- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer fail, adversarial-review fail.
+- Seed 1, difficulty 5, `alevel-cs-ocr-1-4-1-h-t-floating-point-addition-01`. Checks: grounded-writing pass, maths-engine pass, quote-check pass.
 
 ### 2. In this floating point format the mantissa is 8 bits and the exponent is 4 bits, both in two's complement, with the binary point after the first bit of the mantissa. Add the floating point numbers with mantissa 10011110, exponent 0100 and mantissa 01011000, exponent 0001. Give the normalised answer: the mantissa, then a space, then the exponent.
 

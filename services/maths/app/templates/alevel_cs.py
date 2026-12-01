@@ -420,10 +420,31 @@ def _write_fp_den(p):
         + f"{_decimal(mval)} × 2^{p['e']} = {_decimal(value)}.")
 
 
+def _num(text: str) -> Fraction:
+    return Fraction(Decimal(text))
+
+
+def _explained(item: dict, pattern: str):
+    """The numbers an explanation states, read back for the recheck (lead, 2026-12-01)."""
+    return re.search(pattern, item.get("explanation", ""))
+
+
 def _check_fp_den(p, item):
     m = _match(re.escape(FP_FORMAT) + r" What denary number does the mantissa ([01]{8}) with "
                r"exponent ([01]{4}) represent\?", item["prompt"])
-    return _answer_errors(item, _decimal(_fp_value(m.group(1), m.group(2))))
+    errors = _answer_errors(item, _decimal(_fp_value(m.group(1), m.group(2))))
+    said = _explained(item, r"The exponent ([01]{4}) is (-?\d+)\. The mantissa ([01]{8}) is "
+                            r"(-?[\d.]+) .*?(-?[\d.]+) × 2\^(-?\d+) = (-?[\d.]+)\.$")
+    if not said:
+        return errors + ["the explanation does not state the exponent, mantissa and product"]
+    e, mv = _signed_place_value(m.group(2)), _mantissa_value(m.group(1))
+    if (said.group(1), said.group(3)) != (m.group(2), m.group(1)) or int(said.group(2)) != e:
+        errors.append(f"the explanation's exponent {said.group(2)} is not {e}")
+    if _num(said.group(4)) != mv or _num(said.group(5)) != mv or int(said.group(6)) != e:
+        errors.append(f"the explanation's mantissa value {said.group(4)} is not {mv}")
+    if _num(said.group(7)) != mv * Fraction(2) ** e:
+        errors.append(f"the explanation's product {said.group(7)} is not {mv * Fraction(2) ** e}")
+    return errors
 
 
 def _write_den_fp(p):
@@ -459,7 +480,18 @@ def _check_den_fp(p, item):
     m = _match(re.escape(FP_FORMAT) + r" Write the denary number (-?\d+(?:\.\d+)?) as a "
                r"normalised floating point number\. Give the mantissa, then a space, then the "
                r"exponent\.", item["prompt"])
-    return _fp_answer_errors(item, Fraction(Decimal(m.group(1))))
+    errors = _fp_answer_errors(item, Fraction(Decimal(m.group(1))))
+    said = _explained(item, r"= (-?[\d.]+) × 2\^(-?\d+), so the mantissa is ([01]{8}) and the "
+                            r"exponent is (-?\d+), which is ([01]{4}) in")
+    if not said:
+        return errors + ["the explanation does not state the mantissa value and power of 2"]
+    mv, e = _num(said.group(1)), int(said.group(2))
+    if mv * Fraction(2) ** e != _num(m.group(1)) or mv != _mantissa_value(said.group(3)):
+        errors.append(f"the explanation's {said.group(1)} × 2^{e} is not {m.group(1)} with mantissa "
+                      f"{said.group(3)}")
+    if int(said.group(4)) != e or _signed_place_value(said.group(5)) != e:
+        errors.append(f"the explanation's exponent {said.group(4)} ({said.group(5)}) is not {e}")
+    return errors
 
 
 def _write_normalise(p):
@@ -484,7 +516,23 @@ def _check_normalise(p, item):
                item["prompt"])
     if m.group(1)[0] != m.group(1)[1]:
         return ["the question's mantissa is already normalised"]
-    return _fp_answer_errors(item, _fp_value(m.group(1), m.group(2)))
+    errors = _fp_answer_errors(item, _fp_value(m.group(1), m.group(2)))
+    said = _explained(item, r"Shift ([01]{8}) left (\d+) places? to get ([01]{8}), which starts "
+                            r"([01]{2})\. The exponent goes down by (\d+): (-?\d+) - (\d+) = "
+                            r"(-?\d+), which is ([01]{4})\. The value is unchanged: (-?[\d.]+)\.")
+    if not said:
+        return errors + ["the explanation does not state the shift, exponent and value"]
+    k = int(said.group(2))
+    before = _signed_place_value(m.group(2))
+    if said.group(1) != m.group(1) or said.group(3) != (m.group(1)[k:] + "0" * k)[:8] \
+            or said.group(4) != said.group(3)[:2]:
+        errors.append(f"shifting {m.group(1)} left {k} does not give {said.group(3)}")
+    if (int(said.group(5)), int(said.group(7))) != (k, k) or int(said.group(6)) != before \
+            or int(said.group(8)) != before - k or _signed_place_value(said.group(9)) != before - k:
+        errors.append("the explanation's exponent arithmetic is wrong")
+    if _num(said.group(10)) != _fp_value(m.group(1), m.group(2)):
+        errors.append(f"the explanation's value {said.group(10)} is not the question's value")
+    return errors
 
 
 def _write_fp_add(p):
@@ -506,8 +554,15 @@ def _check_fp_add(p, item):
                r"exponent ([01]{4}) and mantissa ([01]{8}), exponent ([01]{4})\. Give the "
                r"normalised answer: the mantissa, then a space, then the exponent\.",
                item["prompt"])
-    total = _fp_value(m.group(1), m.group(2)) + _fp_value(m.group(3), m.group(4))
-    return _fp_answer_errors(item, total)
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    errors = _fp_answer_errors(item, va + vb)
+    said = _explained(item, r"The first number is (-?[\d.]+) and the second is (-?[\d.]+)\. Their "
+                            r"sum is (-?[\d.]+)\.")
+    if not said:
+        return errors + ["the explanation does not state the two values and their sum"]
+    if (_num(said.group(1)), _num(said.group(2)), _num(said.group(3))) != (va, vb, va + vb):
+        errors.append(f"the explanation's values are not {va}, {vb} and {va + vb}")
+    return errors
 
 
 def _encodable(value: Fraction) -> bool:
@@ -630,16 +685,39 @@ def _with_facts(write, facts):
     return wrapped
 
 
+# Lead ruling 2026-12-01: where the recheck proves more than the answer, the record says exactly
+# what (each statement is tied to its check by tests); those templates move to version 2.
+FP_ESTABLISHED = {
+    "floating-point-to-denary": "the answer is the value of the mantissa and exponent, and the "
+                                "exponent's value, the mantissa's value and the product the "
+                                "explanation states are right.",
+    "denary-to-floating-point": "the answer is normalised and worth the number, and the mantissa "
+                                "value, power of 2 and exponent bits the explanation states are "
+                                "right.",
+    "normalise-floating-point": "the answer is normalised and worth the same as the question's "
+                                "number, and the shifted mantissa, the exponent arithmetic and the "
+                                "value the explanation states are right.",
+    "floating-point-addition": "the answer is normalised and worth the sum, and the two values and "
+                               "their sum that the explanation states are right.",
+}
+
+
+def _note(slug: str) -> str:
+    if slug in FP_ESTABLISHED:
+        return ENGINE_NOTE + " The recheck established that " + FP_ESTABLISHED[slug]
+    return ENGINE_NOTE
+
+
 def _t(slug, letter, write, recheck, params, rules=(), difficulty=1, seconds=60, marks=1,
        facts=(), kind="short_answer"):
     topic = _topic(letter)
     write = _with_facts(write, facts)
     return Template(
-        id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
-        type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
+        id=f"{topic}-{slug}", version=2 if slug in FP_ESTABLISHED else 1, topic=topic,
+        learning_point=f"{topic}-lp-{slug}", type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
         source_ref=f"OCR H446 specification 1.4.1({letter})", citations=(sources.ocr_location(topic), dict(sources.NUMBER_REPRESENTATIONS)),
         params=tuple(params), rules=tuple(rules), write=write, recheck=recheck,
-        engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
+        engine_tool="revisionden-cs-engine", engine_note=_note(slug))
 
 
 _N8 = IntParam("n", 1, 255)

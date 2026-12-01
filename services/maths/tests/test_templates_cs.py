@@ -276,3 +276,66 @@ def test_a_hint_that_names_a_to_f_declares_all_six_letter_values(slug):
         statements = " ".join(f["statement"] for f in item["facts"])
         for digit, value in zip("ABCDEF", range(10, 16)):
             assert f"hexadecimal digit {digit} stands for {value} in denary" in statements
+
+
+# Lead, 2026-12-01: the floating point intermediates an explanation states are proved by the
+# recheck (with its own place-value decoder), and the engine record says exactly that.
+FP_RECORDS = {
+    "floating-point-to-denary": "the answer is the value of the mantissa and exponent, and the "
+                                "exponent's value, the mantissa's value and the product the "
+                                "explanation states are right.",
+    "denary-to-floating-point": "the answer is normalised and worth the number, and the mantissa "
+                                "value, power of 2 and exponent bits the explanation states are "
+                                "right.",
+    "normalise-floating-point": "the answer is normalised and worth the same as the question's "
+                                "number, and the shifted mantissa, the exponent arithmetic and the "
+                                "value the explanation states are right.",
+    "floating-point-addition": "the answer is normalised and worth the sum, and the two values and "
+                               "their sum that the explanation states are right.",
+}
+
+
+def _fp_template(slug):
+    return next(t for t in TEMPLATES if t.id.endswith(slug))
+
+
+@pytest.mark.parametrize("slug", list(FP_RECORDS))
+def test_a_floating_point_record_says_the_intermediates_are_checked(slug):
+    for item in generate(_fp_template(slug), 7, NOW):
+        [engine] = [c for c in item["verification"]["checks"] if c["name"] == "maths-engine"]
+        assert engine["notes"].endswith("The recheck established that " + FP_RECORDS[slug])
+
+
+def _bump_first(pattern):
+    """Change the first number the pattern captures in the explanation."""
+    def change(item):
+        item = dict(item)
+        m = re.search(pattern, item["explanation"])
+        old = m.group(1)
+        new = str(Fraction(old) + 1) if "/" not in old else old + "1"
+        new = format(float(Fraction(old) + 1), "g") if "." in old else new
+        item["explanation"] = item["explanation"][:m.start(1)] + new + item["explanation"][m.end(1):]
+        return item
+    return change
+
+
+FP_BREAKS = {
+    "floating-point-to-denary": [r"The exponent [01]{4} is (-?\d+)\.",
+                                 r"The mantissa [01]{8} is (-?[\d.]+)",
+                                 r"= (-?[\d.]+)\.$"],
+    "denary-to-floating-point": [r"= (-?[\d.]+) × 2\^", r"× 2\^(-?\d+)",
+                                 r"the exponent is (-?\d+), which"],
+    "normalise-floating-point": [r"The value is unchanged: (-?[\d.]+)\.",
+                                 r"goes down by (\d+):", r"= (-?\d+), which is"],
+    "floating-point-addition": [r"The first number is (-?[\d.]+)",
+                                r"the second is (-?[\d.]+)\.", r"Their sum is (-?[\d.]+)\."],
+}
+
+
+@pytest.mark.parametrize("slug,pattern", [(s, p) for s, ps in FP_BREAKS.items() for p in ps])
+def test_a_wrong_floating_point_intermediate_is_caught(slug, pattern):
+    from app.templates.core import cross_check
+    template = _fp_template(slug)
+    for seed in range(1, 6):
+        item = _bump_first(pattern)(make_item(template, seed, NOW))
+        assert cross_check(template, draw_params(template, seed), item), (seed, pattern)
