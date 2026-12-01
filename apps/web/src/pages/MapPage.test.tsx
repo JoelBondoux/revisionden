@@ -66,6 +66,17 @@ describe('Topic map screen', () => {
     expect(screen.getByRole('button', { name: 'Next unit' })).toBeDisabled();
   });
 
+  // J17x part 4 (W21b painted sweep): the unit arrows were a thin "‹" / "›" letter, too little
+  // ink to see (1.2:1 measured on what is painted). They are drawn chevron icons now.
+  it('draws the unit arrows as icons, not letters', async () => {
+    renderRoute('/map');
+    for (const name of ['Previous unit', 'Next unit']) {
+      const arrow = await screen.findByRole('button', { name });
+      expect(arrow.querySelector('svg.icon'), name).not.toBeNull();
+      expect(arrow.textContent, name).toBe('');
+    }
+  });
+
   it('moves between units with the arrow keys too', async () => {
     renderRoute('/map');
     const pager = await screen.findByRole('group', { name: 'Units' });

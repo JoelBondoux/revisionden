@@ -913,28 +913,28 @@
           "at": "2026-11-27T15:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:39Z",
-          "notes": "model answered \"acceleration\"; expected \"acceleration\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T10:28:41Z",
-          "notes": "unsupported_claim (hint): The hint states 'Gradient means change in velocity divided by change in time.' The only quoted source supports interpreting gradient of a straight-line graph as a rate of change, but it does not specifically support the factual claim that on a velocity-time graph this rate is 'change in velocity divided by change in time'.; unsupported_claim (explanation): The explanation states 'Gradient = change in velocity ÷ change in time, which is acceleration.' The quoted source supports interpreting gradient as a rate of change, but does not specifically support the claims that on a velocity-time graph the gradient is 'change in velocity divided by change in time' or that this is 'acceleration'."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:03Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:28Z",
+          "notes": "model answered \"acceleration\"; expected \"acceleration\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:29Z",
+          "notes": "no problems found; relied on declared fact 1 (The gradient of a velocity-time graph is the acceleration.)"
         }
       ]
     }

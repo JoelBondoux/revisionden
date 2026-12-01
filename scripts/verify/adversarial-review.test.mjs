@@ -615,3 +615,17 @@ test('a computation step with no rule field counts, so the model cannot skip nam
   const r = await verdict(item, noRule);
   assert.equal(r.result, 'fail');
 });
+
+test('the reviewer sees a program shown in code, with its language (S5 strand 4)', () => {
+  const withCode = {
+    ...item,
+    type: 'short_answer',
+    options: undefined,
+    answer: { accepted: ['6'] },
+    code: 'total = 0\nfor i = 1 to 3\n    total = total + i\nnext i\nprint(total)',
+    code_language: 'pseudocode',
+  };
+  const { prompt } = reviewPrompt(withCode);
+  assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
+  assert.match(prompt, /"code_language": "pseudocode"/);
+});
