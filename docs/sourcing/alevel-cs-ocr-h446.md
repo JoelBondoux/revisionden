@@ -125,6 +125,22 @@ committed (public repository); the quote checker caches it outside the repo.
   - Flip-flop 01 and full adder 09: the "factual errors" are false (2 changes; sum 0). The
     wording could be clearer ("0 inputs are 1"; listing Q's start value with its values after each
     edge): suggestions for individual review.
+- Exact engine records (lead ruling 2026-12-01): each template's engine check now says exactly
+  what its recheck established (for a choice question, that the marked option and no other
+  matches), the reviewer sees it word for word, and tests tie each statement to its check. The
+  template version went to 2, so records reset; quote check 63 of 63. Model checks run once more
+  on every item (accuracy fix, not a re-roll): blind answer 54 of 63 (the same 9 items, all
+  confirmed by code), adversarial review 40 of 63 (up from 29). No "wrong answer" or "second
+  correct option" claims remain. Checked, none is a wrong item:
+  - Karnaugh maps (14): "no sum of products with fewer letters" is true (exhaustive search) but
+    the recheck only tests single-letter drops, so its record does not claim it: individual
+    review. Follow-up: an exhaustive minimality check in the recheck would let the record say it.
+  - Defining a problem and simplifying (5): flag "each other option differs", which the record
+    states (some findings contradict themselves).
+  - Truth table 04 (row values equal to the checked answer bits), full adder 04 (the hint's
+    "column of binary addition") and full adder 09 ("0 inputs are 1" is true): no change needed.
+  - De Morgan 02: a fair wording point; the explanation always says "two NOTs cancel" even when no
+    double negation appears. Suggested template wording fix, for individual review.
 
 ## Still open
 
