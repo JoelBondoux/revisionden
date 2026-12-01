@@ -135,9 +135,11 @@ describe('deciding reports', () => {
   });
 
   it('no error: the item comes back once no open report is left', async () => {
+    // Two families report it (one family's repeat report counts once, F34).
     const { student } = await parentWithStudent();
+    const { student: otherFamily } = await parentWithStudent();
     const first = (await (await report(student.headers)).json()) as { reportId: string };
-    const second = (await (await report(student.headers)).json()) as { reportId: string };
+    const second = (await (await report(otherFamily.headers)).json()) as { reportId: string };
     const headers = await reviewer();
     const decide = (id: string) =>
       t.app.request(

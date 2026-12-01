@@ -1045,6 +1045,10 @@ export const itemReports = pgTable(
   },
   (t) => [
     index('item_reports_item_idx').on(t.itemId, t.status),
+    // F34: one report per family per item version (a repeat adds nothing).
+    uniqueIndex('item_reports_family_item_version_idx').on(t.familyId, t.itemId, t.itemVersion),
+    // F34: counting a family's reports in the last day for the daily cap.
+    index('item_reports_family_created_idx').on(t.familyId, t.createdAt),
     check('item_reports_version_positive', sql`${t.itemVersion} >= 1`),
   ],
 );

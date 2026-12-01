@@ -1,12 +1,13 @@
 /**
- * Tier filter on the server (F30): items a pupil may be picked, given their tier in each subject.
+ * Tier filter on the server (F30): items a pupil may be picked, given their tier in each subject,
+ * and leaving out items their family has an open report on (F34).
  * A Foundation pupil (and a Not sure one, see `NOT_SURE_SEES_HIGHER` in core) is never served an
  * item marked `higher_only` in that subject. Every route that picks items for a pupil adds this
  * condition to its own; answering an item already on screen is not affected.
  */
 import { and, eq, inArray, sql, type SQL } from 'drizzle-orm';
 import { hidesHigherOnly, TierSchema } from '@revisionden/core';
-import { enrolments, items, topics, type Database } from '@revisionden/db';
+import { enrolments, itemReports, items, students, topics, type Database } from '@revisionden/db';
 
 /** The pupil's subjects in which Higher-only items are hidden. */
 export async function subjectsHidingHigher(db: Database, studentId: string): Promise<string[]> {
@@ -23,7 +24,19 @@ export function tierAllowedItem(hiddenSubjectIds: readonly string[]): SQL | unde
   return sql`(not ${items.higherOnly} or ${items.topicId} not in (select ${topics.id} from ${topics} where ${inArray(topics.subjectId, [...hiddenSubjectIds])}))`;
 }
 
+/**
+ * F34: not an item the pupil's family has an open report on. A report over the family's daily
+ * cap hides the item only for that family (until triage decides), not for everyone.
+ */
+export function notReportedByFamilyOf(studentId: string): SQL {
+  return sql`(${items.contentId} is null or ${items.contentId} not in (select ${itemReports.itemId} from ${itemReports} join ${students} on ${students.familyId} = ${itemReports.familyId} where ${students.id} = ${studentId} and ${itemReports.status} = 'open'))`;
+}
+
 /** `base` narrowed to the items this pupil may be picked. */
 export async function pickableFor(db: Database, studentId: string, base: SQL): Promise<SQL> {
-  return and(base, tierAllowedItem(await subjectsHidingHigher(db, studentId)))!;
+  return and(
+    base,
+    tierAllowedItem(await subjectsHidingHigher(db, studentId)),
+    notReportedByFamilyOf(studentId),
+  )!;
 }

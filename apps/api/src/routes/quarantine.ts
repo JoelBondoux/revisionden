@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { and, eq, ne, sql } from 'drizzle-orm';
+import { and, count, eq, gt, ne, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import {
   itemReports,
@@ -11,6 +11,7 @@ import {
 import type { AppEnv } from '../context';
 import { ApiError, notFound } from '../errors';
 import { readJson } from '../http';
+import type { Clock } from '../rate-limit';
 
 /** Content ids, as in content/ (lowercase words joined by hyphens). */
 export const ContentIdSchema = z
@@ -114,8 +115,12 @@ export async function reapplyQuarantine(db: Database) {
 
 const isUuid = (id: string) => z.string().uuid().safeParse(id).success;
 
+/** F34: reports a family may make in a day that hide an item for every family. */
+export const DAILY_HIDING_REPORTS = 20;
+const DAY_MS = 86_400_000;
+
 /** POST /items/:itemId/reports for a student (under /v1/student) or a parent (under /v1). */
-export function reportRoutes(db: Database, reportedBy: 'student' | 'parent') {
+export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clock: Clock) {
   const app = new Hono<AppEnv>();
   app.post('/items/:itemId/reports', async (c) => {
     const param = c.req.param('itemId');
@@ -132,13 +137,44 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent') {
     const itemVersion = input.itemVersion ?? row?.version;
     if (!itemVersion) throw new ApiError(400, 'invalid_request', 'itemVersion is needed');
     const familyId = reportedBy === 'student' ? c.var.student.familyId : c.var.parent.familyId;
+    const sameReport = and(
+      eq(itemReports.familyId, familyId),
+      eq(itemReports.itemId, itemId),
+      eq(itemReports.itemVersion, itemVersion),
+    );
+    // F34: a family's repeat report of the same version adds nothing.
+    const [earlier] = await db.select({ id: itemReports.id }).from(itemReports).where(sameReport);
+    if (earlier) {
+      return c.json({ reportId: earlier.id, quarantined: await isQuarantined(db, itemId) }, 200);
+    }
+    // F34: over the daily cap the report is kept for triage but hides the item only for this
+    // family (the tier filter's pickableFor leaves out items the family has reported).
+    const since = new Date(clock.now().getTime() - DAY_MS);
+    const [recent] = await db
+      .select({ n: count() })
+      .from(itemReports)
+      .where(and(eq(itemReports.familyId, familyId), gt(itemReports.createdAt, since)));
+    const hides = (recent?.n ?? 0) < DAILY_HIDING_REPORTS;
     // Hide first: even if recording the report fails, no student sees the item meanwhile.
-    await quarantine(db, itemId, itemVersion, 'report');
+    if (hides) await quarantine(db, itemId, itemVersion, 'report');
     const [report] = await db
       .insert(itemReports)
-      .values({ itemId, itemVersion, reason: input.reason, reportedBy, familyId })
+      .values({
+        itemId,
+        itemVersion,
+        reason: input.reason,
+        reportedBy,
+        familyId,
+        createdAt: clock.now(),
+      })
+      .onConflictDoNothing()
       .returning({ id: itemReports.id });
-    return c.json({ reportId: report!.id, quarantined: true }, 201);
+    if (!report) {
+      // Two taps at once: the other one recorded it.
+      const [other] = await db.select({ id: itemReports.id }).from(itemReports).where(sameReport);
+      return c.json({ reportId: other!.id, quarantined: await isQuarantined(db, itemId) }, 200);
+    }
+    return c.json({ reportId: report.id, quarantined: hides }, 201);
   });
   return app;
 }

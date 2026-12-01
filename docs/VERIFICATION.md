@@ -220,7 +220,10 @@ approved individually may be batch-sampled; every item still passes steps 1 to 6
 ## 6. Reporting and correction
 
 - Every item has "Report a problem". A report hides the item from all students at once
-  (status `quarantined`) until it is reviewed.
+  (status `quarantined`) until it is reviewed. Limits (F34, lead 2026-12-01, so one account
+  cannot hide everything): one report per family per item version (a repeat is accepted and adds
+  nothing), and at most 20 reports a day per family hide an item for everyone; past that a report
+  is still recorded for triage and hides the item only for the reporting family.
 - A confirmed error: the item is fixed or retired; affected students' scores and mastery are
   recalculated; the cause is recorded in `project_memory/misadventures/`; every item from the same
   batch, writer prompt or source is re-checked.
