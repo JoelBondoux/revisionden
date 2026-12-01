@@ -373,28 +373,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:28Z",
-          "notes": "model answered \"15.6 cm²\"; expected \"15.6\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:30Z",
-          "notes": "unsupported_claim (hint): The hint states that every angle of an equilateral triangle is the same, but the only quoted source supports calculating area, sides or angles of any triangle and does not specifically support this factual property. Under the stated rules, this new factual claim needs a quoted source.; unsupported_claim (explanation): The explanation states 'Every angle is 60°.' The quoted source supports calculating area, sides or angles of any triangle, but does not specifically provide or support the fact that an equilateral triangle has 60° angles, so this factual claim is unsupported by the cited source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:58Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:45Z",
+          "notes": "model answered \"15.6 cm^2\"; expected \"15.6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:48Z",
+          "notes": "unsupported_claim (hint): The hint states that every angle of an equilateral triangle is the same. This is a new factual claim not supported by the declared facts or any quoted source.; unsupported_claim (explanation): The explanation states that every angle is 60°. This depends on the unsupported claim that all angles in an equilateral triangle are equal; that claim is not supported by the declared facts or any quoted source, even though 60° then follows from angles summing to 180°.; relied on declared fact 2 (The angles in a triangle add up to 180°.)"
         }
       ]
     }
@@ -479,11 +479,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:59Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:33Z",
+          "at": "2026-12-01T07:44:50Z",
           "notes": "model answered \"12\"; expected \"12\""
         },
         {
@@ -491,16 +499,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:35Z",
-          "notes": "unsupported_claim (explanation): The statement \"Area = 1/2 ab sin C\" is a factual formula claim, but the only quoted source given is the specification point \"to calculate the area, sides or angles of any triangle\", which does not explicitly state this formula. Per the instructions, factual claims in the explanation need support from the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:59Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:52Z",
+          "notes": "unsupported_claim (explanation): The statement \"b = 12 cm\" adds a unit not established by the algebra shown. The worked equation gives the numerical value b = 12, but no quoted source or declared fact is cited for restating the solved variable with units here.; relied on declared fact 1 (The area of a triangle with sides a and b and included angle C is ½ab sin C.); relied on declared fact 2 (sin 30° = 1/2); confidence medium"
         }
       ]
     }
@@ -661,11 +661,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:01Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:38Z",
+          "at": "2026-12-01T07:44:53Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -673,16 +681,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:40Z",
-          "notes": "unsupported_claim (explanation): The explanation states the specific formula \"The area of any triangle is ½ab sin C, using two sides and the angle between them.\" The quoted source only says students should be able \"to calculate the area, sides or angles of any triangle\" and does not explicitly support or state this formula. This factual claim is therefore not backed up by the provided source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:01Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:55Z",
+          "notes": "unsupported_claim (hint): The hint states that the height can be replaced by b sin C. This is a new factual claim about the perpendicular height in terms of a side and an angle, and it is not supported by a quoted source or a declared fact.; unsupported_claim (explanation): The explanation states the specific formula 'The area of any triangle is ½ab sin C, using two sides and the angle between them.' Although the formula itself matches declared fact 1, the added claim 'using two sides and the angle between them' is not separately supported by a quoted source or declared fact.; relied on declared fact 1 (The area of a triangle with sides a and b and included angle C is ½ab sin C.); confidence medium"
         }
       ]
     }
@@ -839,11 +839,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:03Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:48Z",
+          "at": "2026-12-01T07:44:57Z",
           "notes": "model answered \"3 cm²\"; expected \"3 cm²\""
         },
         {
@@ -851,16 +859,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:52Z",
-          "notes": "unsupported_claim (hint): The hint states \"sin 30° = 1/2.\" This is a factual claim not supported by the quoted source. The source only supports calculating the area, sides or angles of any triangle; it does not provide this trigonometric value.; unsupported_claim (explanation): The explanation uses the formula 1/2 × 2 × 6 × sin 30° for the area of a triangle from two sides and the included angle, but the quoted source does not explicitly support this formula; it only generally states calculating the area, sides or angles of any triangle.; unsupported_claim (explanation): The explanation states sin 30° = 0.5, a factual claim not supported by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:03Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:00Z",
+          "notes": "unsupported_claim (hint): The hint states “sin 30° = 1/2.” This is a new factual claim not covered by the declared fact or the quoted sources, so it needs explicit quoted support.; unsupported_claim (explanation): The explanation uses the factual claim “sin 30° = 0.5” (via “1/2 × 2 × 6 × sin 30° = 6 × 0.5 = 3 cm²”). This trigonometric value is not supported by the declared fact or the quoted sources.; relied on declared fact 1 (The area of a triangle with sides a and b and included angle C is ½ab sin C.)"
         }
       ]
     }
@@ -928,11 +928,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:16:04Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:54Z",
+          "at": "2026-12-01T07:45:01Z",
           "notes": "model answered \"50 cm²\"; expected \"50 cm²\""
         },
         {
@@ -940,16 +948,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:57Z",
-          "notes": "unsupported_claim (hint): The hint states \"sin 90° = 1.\" This is a factual claim not supported by the quoted source. The source only supports calculating the area, sides or angles of any triangle; it does not state trigonometric values.; unsupported_claim (explanation): The explanation uses the formula 1/2 × a × b × sin C, written here as \"1/2 × 10 × 10 × 1 = 50 cm².\" The quoted source supports calculating the area of any triangle, but it does not explicitly provide or support this formula or the trigonometric value used, so these factual claims are unsupported by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:04Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:03Z",
+          "notes": "unsupported_claim (hint): The hint states \"sin 90° = 1.\" This is a factual claim not covered by the declared fact or the quoted sources provided, so it needs its own quoted support.; relied on declared fact 1 (The area of a triangle with sides a and b and included angle C is ½ab sin C.)"
         }
       ]
     }

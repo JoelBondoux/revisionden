@@ -166,6 +166,27 @@ OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
 | `alevel-cs-ocr-1-4-1-i-masks`                       | 1-4-1-i | 7     | yes          |
 | `alevel-cs-ocr-1-4-1-i-shifts`                      | 1-4-1-i | 7     | yes          |
 
+## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
+
+`app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
+for 2.3.1 (e) and (f): bubble sort after a pass, bubble sort pass count, insertion sort after a
+pass, quick sort first partition, binary search items looked at, shortest distance, stack
+contents, circular queue pointers and binary search tree traversals.
+
+- Answers come from the CS engine (`app/cs/tracers.py`). Each `recheck` reads the question back
+  and recomputes with its own short implementation of the stated procedure (Bellman-Ford for the
+  shortest distance), and also checks that the question's numbers are the drawn ones.
+- Each question states the exact procedure it depends on (left-to-right passes, when a bubble
+  sort stops, the pivot rule, `mid = (low + high) DIV 2` with positions from 0, how a circular
+  queue's pointers start and wrap, how values go into the tree, what each traversal visits). A
+  list answer is written with commas, and the question says so.
+- Citations follow the lead's ruling of 2026-12-01: OCR by location only (no quoted text), and a
+  quoted line from the DfE subject content for computer science (Open Government Licence v3.0):
+  "following and writing algorithms" (paragraph 4, page 2), from
+  `alevel_cs_sources.FOLLOWING_ALGORITHMS`. The quote check skips the OCR location citation.
+- Every item lists the procedure it relies on in `facts` (decision 0009) and needs individual
+  human approval.
+
 ## Later
 
 - Fresh numbers per student at run time (the engine serves a new seed per attempt, marked against

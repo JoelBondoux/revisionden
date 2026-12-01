@@ -224,6 +224,15 @@
           }
         }
       }
+    },
+    "code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A program shown under the prompt (lead ruling 2026-12-01): plain text with real newlines, spaces for indentation, at most 30 lines of at most 60 characters, no trailing newline. Template items only; needs code_language. The prompt keeps the question and has no line break."
+    },
+    "code_language": {
+      "enum": ["pseudocode", "lmc"],
+      "description": "The language of code: OCR reference pseudocode or Little Man Computer. Shown as the code block's caption."
     }
   },
   "allOf": [
