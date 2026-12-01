@@ -805,7 +805,8 @@ Tags: #product #rules #limits #defaults
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
   deletes them before dating the section; deploys fold them into the build's copy so the About
   page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
-  without one, unless it is labelled `no-changelog` or only touches tests or CI.
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
