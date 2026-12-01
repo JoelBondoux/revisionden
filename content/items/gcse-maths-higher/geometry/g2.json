@@ -197,28 +197,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:38Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:41Z",
-          "notes": "unsupported_claim (question): The item tests the fact that the set of points a fixed distance from a fixed point is a circle, but the quoted sources only mention using ruler-and-compass constructions to solve loci problems; they do not explicitly support this specific locus fact. No quoted source is provided that states this definition/property.; unsupported_claim (answer): The correctness of 'A circle with centre P and radius 3 cm' is not directly backed by the quoted sources. The cited specification excerpts do not explicitly state that points a fixed distance from a point form a circle.; unsupported_claim (explanation): The explanation claims 'All the points exactly 3 cm from P form a circle with centre P and radius 3 cm.' This mathematical claim is not explicitly supported by the quoted sources provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:11Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:41Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:42Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -309,11 +309,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:12Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:43Z",
+          "at": "2026-12-01T07:44:43Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -321,16 +329,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:45Z",
-          "notes": "unsupported_claim (explanation): The explanation states a locus property: 'Points on the bisector of the angle between two lines are the same distance from each line.' The quoted sources only mention bisecting a given angle and using constructions to solve loci problems; they do not explicitly support this factual claim.; unsupported_claim (answer): The marked answer relies on the unstated locus fact that points equidistant from two intersecting lines lie on the angle bisector. The quoted sources support angle bisection constructions and loci problems generally, but do not explicitly back this specific property.; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:12Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:46Z",
+          "notes": "unsupported_claim (explanation): The explanation states that points on the angle bisector are the same distance from each line. This is the key locus fact needed here, but it is not stated in the quoted official sources. It is only covered by the declared standard definition/approval note, so if that declaration is intended to cover this claim explicitly it should be treated via the declared fact rather than the sources. As written, the quoted sources themselves do not back this factual claim.; confidence medium"
         }
       ]
     }
@@ -421,28 +421,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:47Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:50Z",
-          "notes": "unsupported_claim (question): The item requires knowing that points a fixed distance from a post form the inside of a circle, but the quoted sources only mention using standard ruler-and-compass constructions to solve loci problems. They do not explicitly support the specific claim needed here about the region reachable by the goat.; unsupported_claim (answer): Marking 'Inside a circle of radius 4 m centred on the post' as correct depends on locus knowledge not explicitly stated in the quoted sources. The sources cited are too general to back this specific mathematical claim.; unsupported_claim (explanation): The explanation states that being anywhere up to 4 m from the post is 'the inside of a circle of radius 4 m with the post at its centre'. That mathematical claim is not explicitly backed by the quoted sources provided.; confidence medium"
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:13Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:47Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:48Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -610,11 +610,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:15:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T13:29:50Z",
+          "at": "2026-12-01T07:44:49Z",
           "notes": "model answered \"4\"; expected \"4\""
         },
         {
@@ -622,16 +630,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T13:29:53Z",
-          "notes": "unsupported_claim (hint): The hint states that for a vertical line, the shortest route meeting it at right angles is in a particular direction ('Which direction is that for a vertical line?'). The only quoted source supports that the perpendicular distance is the shortest distance; it does not support the additional factual claim about the direction of a perpendicular to a vertical line.; unsupported_claim (explanation): The explanation states 'The line x = 1 is vertical, so the perpendicular from Q is horizontal.' The quoted source only supports that the perpendicular distance from a point to a line is the shortest distance; it does not support these additional factual claims about identifying x = 1 as vertical or the perpendicular being horizontal."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:15:15Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:52Z",
+          "notes": "unsupported_claim (hint): The hint states that for a vertical line, the shortest route meeting it at right angles is in a particular direction ('Which direction is that for a vertical line?'), which relies on the factual claim that the perpendicular to a vertical line is horizontal. That claim is not supported by the quoted sources, declared facts, definitions, or the engine-checked answer.; unsupported_claim (explanation): The explanation states 'The line x = 1 is vertical', but no quoted source or declared definition is provided to support this factual claim.; unsupported_claim (explanation): The explanation states 'the perpendicular from Q is horizontal', a factual claim not supported by the quoted sources, declared facts, definitions, or the engine-checked answer."
         }
       ]
     }

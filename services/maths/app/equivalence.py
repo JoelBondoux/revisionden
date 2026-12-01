@@ -152,11 +152,16 @@ def parse(
 
     With ``evaluate=False`` the expression keeps the shape the student wrote, which is what
     form checks (factorised, expanded) need. ``functions`` maps single letters to SymPy
-    functions (for example ``f`` to an undefined function, for graph transformations). With
-    ``exact=True`` decimals are read as exact fractions (2.675 is 2675/1000), for rounding.
+    functions (for example ``f`` to an undefined function, for graph transformations).
+
+    This is the engine's one way in for an expression, and a decimal is always read as the exact
+    fraction it writes (0.1 is 1/10, 2.675 is 2675/1000): nothing it returns holds a
+    floating-point number, so no comparison or rounding is ever made in floating point.
+    ``exact`` is kept so existing callers still work; it no longer changes anything.
     With ``euler=True`` the letter e is Euler's number (A-Level); by default it is an unknown.
     """
-    transformations = TRANSFORMATIONS + ((rationalize,) if exact else ())
+    del exact
+    transformations = TRANSFORMATIONS + (rationalize,)
     text = normalise(text)
     _check_text(text)
     text = _bars(text)
