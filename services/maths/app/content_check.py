@@ -123,6 +123,7 @@ COMPUTED_VALUES = {
     "derivative": calculus.derivative_value,
     "integral": calculus.integral_value,
     "compose": functions.compose_value,
+    "inverse": functions.inverse_value,
     "implicit_derivative": calculus.implicit_value,
     "parametric_derivative": calculus.parametric_value,
 }

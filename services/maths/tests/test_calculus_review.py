@@ -84,3 +84,54 @@ def test_a_not_implemented_error_inside_a_check_becomes_that_checks_error(monkey
     ])
     assert results[0]["ok"] is False and "could not check" in results[0]["error"]
     assert results[1] == {"id": "b", "ok": True}
+
+
+def test_a_pole_separates_the_branches_of_an_inverse_as_a_turning_point_does():
+    from app.functions import inverse
+
+    # f(x) = 1/x^2 for x > 0: the point 1 is on the positive branch, so f^-1(1/9) is 3, not -3.
+    check = {"function": "1/x^2", "at": "1/9", "domain_point": "1"}
+    assert inverse({**check, "answer": "3"}) is None
+    assert "is not f^-1(1/9)" in inverse({**check, "answer": "-3"})
+    assert inverse({**check, "domain_point": "-1", "answer": "-3"}) is None
+    # Turning points still separate branches.
+    assert inverse({"function": "x^2", "at": "9", "domain_point": "1", "answer": "-3"}) is not None
+
+
+def test_the_domain_point_cannot_sit_on_a_branch_boundary():
+    from app.functions import inverse
+
+    with pytest.raises(ValueError, match="domain_point"):
+        inverse({"function": "x^2", "at": "9", "domain_point": "0", "answer": "3"})
+    with pytest.raises(ValueError, match="domain_point"):
+        inverse({"function": "1/x^2", "at": "1/9", "domain_point": "0", "answer": "3"})
+
+
+def test_a_numeric_inverse_takes_rounding_tolerance_and_form_like_any_numeric_answer():
+    def ok(check):
+        return run_checks([{"id": "q", "kind": "inverse", **check}])[0]["ok"]
+
+    third = {"function": "3x", "at": "1"}
+    assert ok({**third, "answer": "1/3"})
+    assert ok({**third, "answer": "0.33", "decimal_places": 2})
+    assert not ok({**third, "answer": "0.34", "decimal_places": 2})
+    assert not ok({**third, "answer": "0.333", "decimal_places": 2})
+    assert ok({**third, "answer": "0.33", "tolerance": 0.005})
+    assert ok({**third, "answer": "1/3", "form": "fraction"})
+    assert not ok({**third, "answer": "0.33333", "form": "fraction", "tolerance": 0.001})
+    # The rounded value is of the right branch.
+    root = {"function": "x^2", "at": "2", "domain_point": "1", "decimal_places": 2}
+    assert ok({**root, "answer": "1.41"})
+    assert not ok({**root, "answer": "-1.41"})
+    # An inverse expression (no point) cannot be rounded.
+    [result] = run_checks([{"id": "q", "kind": "inverse", "function": "3x", "answer": "x/3",
+                            "decimal_places": 2}])
+    assert result["ok"] is False and "needs at" in result["error"]
+
+
+def test_a_domain_point_on_a_branch_that_never_reaches_the_value_is_an_error():
+    from app.functions import inverse
+
+    # x^4 - 2x^2 equals 3 only at x = ±√3, but 1/2 lies on the branch between 0 and 1.
+    with pytest.raises(ValueError, match="does not pick out one value"):
+        inverse({"function": "x^4 - 2x^2", "at": "3", "domain_point": "1/2", "answer": "sqrt(3)"})
