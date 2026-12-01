@@ -7,9 +7,7 @@
     "learning_point": "gcse-maths-h-r4-lp-simplify",
     "expected_seconds": 25,
     "prompt": "Write the ratio 12 : 18 in its simplest form.",
-    "answer": {
-      "accepted": ["2:3"]
-    },
+    "answer": { "accepted": ["2:3"] },
     "marks": 1,
     "explanation": "The highest common factor of 12 and 18 is 6. 12 ÷ 6 = 2 and 18 ÷ 6 = 3, so 12 : 18 = 2 : 3.",
     "hint": "Divide both numbers by their highest common factor.",
@@ -17,16 +15,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -70,8 +77,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -84,9 +91,7 @@
     "learning_point": "gcse-maths-h-r4-lp-simplify",
     "expected_seconds": 35,
     "prompt": "Write the ratio 45 : 60 : 75 in its simplest form.",
-    "answer": {
-      "accepted": ["3:4:5"]
-    },
+    "answer": { "accepted": ["3:4:5"] },
     "marks": 1,
     "explanation": "All three numbers divide by 15: 45 ÷ 15 = 3, 60 ÷ 15 = 4 and 75 ÷ 15 = 5. So the ratio is 3 : 4 : 5.",
     "hint": "Find a number that divides all three parts, as large as possible.",
@@ -94,16 +99,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -147,8 +161,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -161,9 +175,7 @@
     "learning_point": "gcse-maths-h-r4-lp-simplify",
     "expected_seconds": 40,
     "prompt": "Write the ratio 1.5 : 2.5 in its simplest form.",
-    "answer": {
-      "accepted": ["3:5"]
-    },
+    "answer": { "accepted": ["3:5"] },
     "marks": 1,
     "explanation": "Multiply both parts by 2 to make whole numbers: 3 : 5. 3 and 5 have no common factor, so this is simplest.",
     "hint": "Multiply both parts by the same number to clear the decimals first.",
@@ -171,16 +183,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -224,8 +245,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -238,9 +259,7 @@
     "learning_point": "gcse-maths-h-r4-lp-simplify",
     "expected_seconds": 50,
     "prompt": "Write the ratio 2/3 : 5/6 in its simplest form.",
-    "answer": {
-      "accepted": ["4:5"]
-    },
+    "answer": { "accepted": ["4:5"] },
     "marks": 1,
     "explanation": "Multiply both parts by 6: 2/3 × 6 = 4 and 5/6 × 6 = 5. So the ratio is 4 : 5.",
     "hint": "Multiply both parts by a common denominator to make whole numbers.",
@@ -248,16 +267,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -301,8 +329,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -315,9 +343,7 @@
     "learning_point": "gcse-maths-h-r4-lp-simplify",
     "expected_seconds": 45,
     "prompt": "Write the ratio of 40 cm to 2 m in its simplest form.",
-    "answer": {
-      "accepted": ["1:5"]
-    },
+    "answer": { "accepted": ["1:5"] },
     "marks": 1,
     "explanation": "2 m = 200 cm, so the ratio is 40 : 200. Divide both by 40: 1 : 5.",
     "hint": "Write both lengths in the same unit before simplifying.",
@@ -325,16 +351,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -349,14 +384,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R4). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 m = 100 cm) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -381,6 +408,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T10:28:35Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -394,9 +429,7 @@
     "expected_seconds": 25,
     "prompt": "What is the ratio 16 : 24 in its simplest form?",
     "options": ["4 : 6", "2 : 3", "8 : 12", "3 : 2"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "The highest common factor of 16 and 24 is 8: 16 ÷ 8 = 2 and 24 ÷ 8 = 3. 4 : 6 and 8 : 12 are equal ratios but can still be simplified, and 3 : 2 is the wrong way round.",
     "hint": "Divide both parts by the largest number that goes into both.",
@@ -404,16 +437,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -457,8 +499,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:48Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -471,13 +513,8 @@
     "learning_point": "gcse-maths-h-r4-lp-unit-ratio",
     "expected_seconds": 35,
     "prompt": "The ratio 8 : 20 can be written in the form 1 : n. Work out n.",
-    "answer": {
-      "value": "2.5",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "20/8"
-    },
+    "answer": { "value": "2.5", "subject": "n" },
+    "verify": { "expression": "20/8" },
     "marks": 1,
     "explanation": "Divide both parts by 8: 8 ÷ 8 = 1 and 20 ÷ 8 = 2.5. So 8 : 20 = 1 : 2.5.",
     "hint": "Divide both parts by the first number.",
@@ -485,16 +522,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -508,14 +554,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R4). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:44:22Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -548,6 +586,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:44:38Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -560,13 +606,8 @@
     "learning_point": "gcse-maths-h-r4-lp-unit-ratio",
     "expected_seconds": 35,
     "prompt": "The ratio 5 : 12 can be written in the form 1 : n. Work out n.",
-    "answer": {
-      "value": "2.4",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "12/5"
-    },
+    "answer": { "value": "2.4", "subject": "n" },
+    "verify": { "expression": "12/5" },
     "marks": 1,
     "explanation": "Divide both parts by 5: 5 ÷ 5 = 1 and 12 ÷ 5 = 2.4. So 5 : 12 = 1 : 2.4.",
     "hint": "Make the first part 1 by dividing both parts by the same number.",
@@ -574,16 +615,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -597,14 +647,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R4). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:44:23Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -637,6 +679,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:44:41Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -649,13 +699,8 @@
     "learning_point": "gcse-maths-h-r4-lp-unit-ratio",
     "expected_seconds": 40,
     "prompt": "The ratio 6 : 15 can be written in the form n : 1. Work out n.",
-    "answer": {
-      "value": "0.4",
-      "subject": "n"
-    },
-    "verify": {
-      "expression": "6/15"
-    },
+    "answer": { "value": "0.4", "subject": "n" },
+    "verify": { "expression": "6/15" },
     "marks": 1,
     "explanation": "Divide both parts by 15: 6 ÷ 15 = 0.4 and 15 ÷ 15 = 1. So 6 : 15 = 0.4 : 1.",
     "hint": "This time make the second part 1: divide both parts by the second number.",
@@ -663,16 +708,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -686,14 +740,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R4). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T11:44:24Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -726,6 +772,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T11:44:43Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -745,16 +799,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -798,8 +861,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:49Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -819,16 +882,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -872,8 +944,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:49Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -893,16 +965,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R4 (page 16; PDF page 28)",
+        "location": "1MA1 R4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 4 (page 8)",
         "quote": "use ratio notation, including reduction to simplest form",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "verification": {
@@ -946,8 +1027,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:49Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:49:09Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

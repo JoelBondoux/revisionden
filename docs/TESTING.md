@@ -195,7 +195,7 @@ sweep does not cover. Data comes from the web app's own mock handlers
   Each row records the stop it was read at (`@ 640`). Before measuring, it waits for animations and for
   fonts: a look's font loads the first time the look is shown. Focus rings are read twice (a ring counts as failing only when
   both readings fail it, so one caught mid-animation cannot flake the run). When the focused
-  control is itself invisible (an answer's hidden radio), the ring is looked for around its label.
+  control is itself invisible (an answer's hidden radio), the ring is looked for around its label. A radio's row is named after its question (`radio: <legend>`), not its own option: options are shuffled on every serve (F22), so the first one in tab order changes from run to run.
   Text too faint to sample is a failure, not a skip (decision 0012). Nightly with every variant
   (`CONTRAST_VARIANTS=1`, 12 shards; also on a pull request labelled `contrast-variants`), and
   with the standard palette on demand, on pull requests

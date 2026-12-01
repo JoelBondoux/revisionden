@@ -55,6 +55,9 @@ teenagers. It replaces a paid revision subscription and runs almost entirely on 
   (the migrator skips older ones) (`decisions/0011-migration-order.md`).
 - Every look, light and dark, meets WCAG 2.2 AA contrast (text 4.5:1, large text and UI parts 3:1),
   measured on the painted page and enforced by the CI contrast sweep (`decisions/0012-contrast-policy.md`).
+- Pearson documents are cited by location only, never quoted or machine-processed; the quoted
+  source for 1MA1 is the DfE subject content under the Open Government Licence
+  (`decisions/0013-pearson-location-citations.md`).
 - Canonical backlog: `docs/BACKLOG.md` (`roadmap/improvement-plan.md` points to it).
 
 ## Maintained Pages
