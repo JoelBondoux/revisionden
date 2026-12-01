@@ -15,6 +15,8 @@ Each check has an ``id`` and a ``kind``:
 - ``identity``: an ``equation`` that must hold for every value of its letters (fact checks).
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
+- CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
+  ``cs_logic_equivalence``.
 
 Run it with ``python -m app.content_check`` from ``services/maths``.
 """
@@ -24,10 +26,11 @@ import sys
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Callable, TextIO
 
-from sympy import N, Rational, simplify
+from sympy import N, Rational
 
 from app import facts
-from app.equivalence import are_equivalent, parse, parse_equation, solutions_match
+from app.cs import facts as cs_facts
+from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
 from app.formula import formulas_match
 from app.working import check_working
@@ -99,7 +102,7 @@ def _formula(check: dict) -> str | None:
 def _identity(check: dict) -> str | None:
     if "=" not in check["equation"]:
         raise ValueError("an identity needs one = sign")
-    if simplify(parse_equation(check["equation"])) == 0:
+    if is_zero(parse_equation(check["equation"])):
         return None
     return f"{check['equation']} is not true for every value"
 
@@ -112,6 +115,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     "formula": _formula,
     "identity": _identity,
     **facts.KINDS,
+    **cs_facts.KINDS,
 }
 
 

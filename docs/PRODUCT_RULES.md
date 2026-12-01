@@ -35,6 +35,19 @@
 - Details settled in code:
   - XP per correct answer: flashcard 5, multiple choice 10, short answer 15, numeric 15, worked
     maths 20, extended answer 30. Part marks earn part of it (rounded). Wrong answers earn 0.
+  - Multiple choice options are shown in a fresh order each time a question is served (F22,
+    marking fairness: the right answer was option 1 in nearly every item). Lessons, the starting
+    test, the 5-a-day and recall checks all use it; "None of these", "All of the above", "Both of
+    them" and "Neither of these" stay last. Marking goes by the option itself (its original
+    position), so attempts, the right-answer highlight and review screens line up whatever the
+    shown order. Read aloud says the options in the shown order ("Option 2" is the second on
+    screen), and a missed question served straight back gets a different order from the one just
+    seen (one order per serve, `useServedOptionOrder`; Codex on #448).
+    `packages/core/src/option-order.ts` (`shuffledOptionOrder`, injected randomness);
+    `apps/web/src/features/learn/shuffle.tsx`. The operator's content review keeps the authored
+    order. Flashcard choices (F20) are shuffled the same way (F22b): a fresh order each time the
+    card is served, marked by the option, and read aloud in the shown order
+    (`useServedChoiceOrder`).
   - Combo bonus (`docs/GAME_FEEL.md`): +5 XP per right answer from the 3rd right answer in a row,
     added to that answer's XP (so levels and rewards count it, with the usual daily cap). Learn
     mode: the API counts the run from the student's own recent answers; a wrong or part-marked
@@ -542,6 +555,23 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
 - Implemented in `selectableItem` and `markItem` (`apps/api/src/learning/items.ts`),
   `UnmarkedAttemptResponseSchema` in core and `LessonPlayer.tsx`.
 
+## A line of typed working the engine cannot read (F27, owner ruling 2026-12-01)
+
+- A line the maths engine cannot read (a stray symbol, a slip) is **not a wrong answer**. The API
+  returns `{ unreadable: true, itemId, line }` (`line` 0-based) and saves nothing: no attempt,
+  score, XP, streak, combo, mastery, review or flashcard change, and no helped flag.
+- The lesson and the starting test stay on the question with the working kept, and say: "We
+  couldn't read line N of your working, so it's not marked. Check it for typing slips: powers
+  like x^2, square roots like √5 or sqrt(5), times as * or ×. Then press Check again." N counts
+  the rows of the working box, blank rows included.
+- Only working the engine can read is marked, right or wrong.
+- The engine reads phone-keyboard notation: `√5`, `2√2` and `√(x + 1)` are square roots, and one
+  `±` in an equation is its two solutions (`x = ±√5` is `x = √5 or x = -√5`).
+- Implemented in `services/maths/app/notation.py` and `working.py` (`UnreadableLine`, 400 with
+  `unreadable_line`), `UnreadableLineError` and `markItem` in the API,
+  `UnreadableAttemptResponseSchema` in core, and `unreadable.tsx`, `LessonPlayer.tsx` and
+  `StartingTestPage.tsx`.
+
 ## Clues and help (F10, owner 2026-11-26)
 
 - **Need a clue?** shows the item's verified hint, with no penalty. It is offered only when a
@@ -621,6 +651,18 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   verified `explanation` as a final "Why" step (enough on its own for a button). No AI-made explanation
   (CLAUDE.md rule 7). Cards without such content, and the student's own cards, have no Explain
   button. Implemented in `packages/core/src/flashcard-explain.ts` (`explain` on each card).
+  F21 (owner, 2026-11-27): Explain sits on the turned-over card face, in its bottom corner (its own
+  button, 44px tap target, beside the card's turn control rather than inside it), so revealing the
+  answer moves nothing below the card: the rating buttons take Show answer's place. The card is as
+  tall as its taller face before and after it turns. The topic shows once, in the deck header (not
+  again on the card).
+- **Multiple choice cards (F20, owner bug, 2026-11-27):** a card made from a multiple choice
+  question (a missed lesson question) carries its options and right answer (`options`,
+  `answerOption`), because its prompt ("Which of these…") makes no sense without them. Its front
+  shows the choices as buttons, with no Show answer; tapping one is the answer: the card turns
+  over to "Right!" or "Not quite. The answer is:" and the right option, and "Next card" saves the
+  rating from it (right Good, wrong Again). Plain recall cards keep Show answer and self-rating.
+  A guard test checks every served card from a multiple choice question has its options.
 
 ## Statistics dashboards (workstream K)
 
@@ -744,10 +786,12 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
     subjects table shows the parent's target. When they differ the tone stays encouraging: no
     red, "fail" or "below" styling or wording.
   - Both must be on the subject's grade scale for its board and tier, best first. A scale is a
-    specification fact, so it is offered only where its official citation is stored
-    (`packages/core/src/target-grades.ts`, `GRADE_SCALES`). Today that is GCSE Maths, Pearson
-    Edexcel 1MA1: higher tier 9 to 3 and U, foundation tier 5 to 1 and U, and 9 to 1 and U while
-    the tier is not chosen (specification page 31). Other subjects and boards, and every A-Level,
+    regulated fact, so it is offered only where its official citation is stored
+    (`packages/core/src/target-grades.ts`, `GRADE_SCALES`). Scales are cited from Ofqual on
+    gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8). Today that is
+    GCSE Maths on Pearson Edexcel: higher tier 9 to 3 and U, foundation tier 5 to 1 and U, and 9 to
+    1 and U while the tier is not chosen (Ofqual GCSE qualification-level conditions, Condition
+    GCSE3.1; GCSE maths subject-level conditions, tiering paragraphs 4 and 5). Other subjects and boards, and every A-Level,
     say "not available yet" until their scale is cited.
   - Changing a subject's board or tier (parent in Parent home, or the child turning Not sure into
     a value in Settings > My subjects) clears either target that is not on the new scale, for
@@ -778,6 +822,10 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   The technical changelog stays on GitHub.
 - Links to every policy in `docs/LEGAL.md`, the open-source licences used by the app (generated
   at build) and "Report a bug" / "Send an idea".
+- **Content credits** (decision 0013, L17): "Contains public sector information licensed under the
+  Open Government Licence v3.0.", word for word, with the licence linked (new tab), for the quoted
+  DfE subject content; and "Exam board specifications are referred to by section number only.
+  Their text is not copied."
 
 ### Policies
 
@@ -1257,8 +1305,8 @@ Requested by the product owner on 2026-11-25.
 - Pages: `/help` (students, also signed out) and `/parent/help` (parent area; adds a "Worried about a
   child?" card with the NSPCC Helpline). Links: for students, a prominent Get help tile at the top
   of Settings (above everything else), reached from the **Me** item, the last item in the main
-  nav (owner, 2026-11-26, W7). The student main nav is now five items: Map, Cards, Plan, Papers
-  and Me; Progress moved onto the Me page as "My progress", right after Get help, and Me is marked
+  nav (owner, 2026-11-26, W7). The student main nav is now Home, Learn (the map), Cards and Me
+  (UX-1, 2026-11-27; Plan and Papers leave it while they are coming soon); Progress moved onto the Me page as "My progress", right after Get help, and Me is marked
   current on `/settings` and `/progress` (and their sub-pages); signed out, the public header; parents, parent home. History: W3
   added a header chip and a map tile, W5 removed the map tile, and W7 removed the student header
   chip and the footer heart link (the owner chose "Settings only" over keeping the footer heart).
@@ -1398,6 +1446,34 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   pupil page). BBC Bitesize and Isaac pages are already made for students.
   All 90 Oak links (84 lessons) were switched and re-read on 2026-11-26; every lesson had a pupil
   page, so none is marked `no_pupil_page`.
+
+### Past papers
+
+- **Past papers** (owner request, 2026-11-27: "the list of links to get past exam papers from
+  various boards"; a cut-down X5, links only, no self-marking yet): a "Past papers" button on
+  each subject's Learn page opens a page of links to the exam boards' own past-paper finders. It
+  is not a nav tab.
+- The student's board for that subject comes first ("Your exam board"), then the other boards that
+  offer the subject ("Other boards"). If the board is not known yet ("Not sure"), or the
+  subjects cannot be loaded, every board that offers the subject is listed ("Exam boards").
+- Links only, each to the board's own public past-paper or finder page, opened in a new tab
+  under the line "Papers and mark schemes are on the exam board's website." ("each exam board's"
+  when the board is not known). Nothing is copied or embedded, nothing is loaded from the boards
+  until a link is tapped, and taps are not recorded.
+- Leaving RevisionDen (L, 2026-11-27, ICO children's code): above the links, a visible note says
+  "These links take you to the exam board's own website. It is not part of RevisionDen and has
+  its own rules, so check with a parent if you're not sure." Each link also says "(opens in a new
+  tab)" to screen readers, and sends no referrer (`rel="noopener noreferrer"`,
+  `referrerPolicy="no-referrer"`), so a board never learns which app page a child came from.
+  Board names only, no board logos.
+- No deep links to papers a board keeps for teachers: we link to the public finder, which shows
+  what students may see. Pearson keeps the last 12 months' papers for teachers; OCR's past paper
+  policy (read 2026-11-27) keeps five years of papers on its site. The page says: "The newest
+  papers are sometimes for teachers only, so ask your teacher if you can't find one."
+
+- Each page was fetched (200) and read, and its title and the date recorded, in
+  `packages/core/src/past-papers.ts`. A test checks that every subject and board we support has a
+  page or an explicit `'none'`.
 
 ### Read aloud and reading comfort
 

@@ -33,8 +33,13 @@ export const REVIEW_SCHEMA = {
       },
     },
     confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+    facts_relied_on: {
+      type: 'array',
+      items: { type: 'integer' },
+      description: 'Numbers of the declared standard facts the review relied on (empty if none).',
+    },
   },
-  required: ['problems', 'confidence'],
+  required: ['problems', 'confidence', 'facts_relied_on'],
   additionalProperties: false,
 };
 
@@ -66,6 +71,15 @@ const PARTS = [
   'explanation',
   'steps',
 ];
+
+/** The sentences of a decision-0008 item's grounded-writing note that name its definition, or null. */
+function definitionOf(item) {
+  const notes = item.verification?.checks?.find((c) => c.name === 'grounded-writing')?.notes ?? '';
+  // Note formats vary ("Decision 0008: … (definition), which …", "… (decision 0008): …"), so
+  // pass every sentence that names the decision (Codex on #433).
+  const sentences = notes.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((t) => /\b0008\b/.test(t));
+  return sentences.length ? sentences.join(' ') : null;
+}
 
 /** The prompt for the reviewer: the whole item including its answer, plus the cited quotes. */
 export function reviewPrompt(item) {
@@ -99,17 +113,31 @@ export function reviewPrompt(item) {
   // What the maths engine really checked (mathsChecks in scripts/content/validate.mjs): a numeric
   // answer against verify.expression; a worked answer, and its model solution steps when it has
   // them. Never the explanation or the hint, so the reviewer must not be told they were checked.
-  const checked =
-    item.type === 'numeric'
+  // A CS template item (S5) is checked by the CS engine: it wrote the answer and the template's
+  // recheck recomputed it by a second method. Only a passing check says so (agreed with S4).
+  const csCheck = (item.verification?.checks ?? []).find(
+    (c) => c.name === 'maths-engine' && c.tool === 'revisionden-cs-engine' && c.result === 'pass',
+  );
+  const csChecked = Boolean(csCheck);
+  const checked = csChecked
+    ? 'the answer'
+    : item.type === 'numeric'
       ? 'the answer'
       : item.type === 'worked_maths'
         ? Array.isArray(item.steps) && item.steps.length > 0
           ? 'the answer and the model solution steps'
           : 'the answer'
         : null;
-  const engine = checked
-    ? `The maths engine has checked ${checked}, and nothing else.`
-    : 'The maths engine has not checked this item.';
+  // Lead ruling 2026-12-01: say exactly what the recheck established for this item, from the
+  // check's own record (each template writes it; services/maths tests tie it to the check).
+  const engine = csChecked
+    ? `The CS engine checked this item. Its record of what its recheck established: "${csCheck.notes ?? 'the answer was computed and a second method agreed.'}" It checked nothing else.`
+    : checked
+      ? `The maths engine has checked ${checked}, and nothing else.`
+      : 'The maths engine has not checked this item.';
+  // A CS item always says what its engine checked, so a correct computed answer is not reported
+  // as unsupported (blind failures still go to individual review, lead ruling 2026-11-27).
+  const engineNote = csChecked ? ['', engine] : [];
   // A hint nudges the method: what the engine checked backs it, not necessarily the specification
   // text. A new fact in it still needs a source (rule 7).
   const hint =
@@ -138,10 +166,46 @@ export function reviewPrompt(item) {
             'are never reordered.',
         ]
       : [];
+  // Declared standard facts (decision 0009) and decision-0008 definitions (lead's ruling for S4):
+  // a matching claim is checked elsewhere (step 4b, or a person), so it is not "unsupported", but
+  // a false or misapplied one is still an error, and anything neither cited nor declared still
+  // needs a source.
+  const facts = Array.isArray(item.facts) ? item.facts : [];
+  const definition = item.needs_human_approval ? definitionOf(item) : null;
+  const declared =
+    facts.length || definition
+      ? [
+          '',
+          ...(facts.length
+            ? [
+                'Declared standard facts (each is checked separately at step 4b, the fact check):',
+                ...facts.map((f, i) => `${i + 1}. ${f.statement}`),
+              ]
+            : []),
+          ...(definition
+            ? [
+                `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
+              ]
+            : []),
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is not unsupported_claim. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
+        ]
+      : [];
+  // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
+  // no quoted text by policy. It places the question in the specification; it is no reason to
+  // fail the item, but it never backs a factual claim.
+  const located = item.citations.some((c) => c.source_type === 'location');
+  const location = located
+    ? [
+        '',
+        'Some sources are cited by location only, by policy: the publisher does not allow its text to be quoted, so no quoted text is shown. Such a source shows where the topic sits in the specification. Its missing text is not grounds for outside_specification or unsupported_claim. It never supports a factual claim: only quoted sources, declared facts and definitions, and what the engine checked do.',
+      ]
+    : [];
   const sources = item.citations.map(
     (c, i) =>
       `${i + 1}. ${c.publisher}, ${c.title} (${c.document_ref}), ${c.location}; supports ${c.supports.join(', ')}:\n` +
-      `   "${c.quote ?? '(no quote yet)'}"`,
+      (c.source_type === 'location'
+        ? '   (cited by location only, by policy; no quoted text)'
+        : `   "${c.quote ?? '(no quote yet)'}"`),
   );
   return {
     system: SYSTEM,
@@ -149,14 +213,25 @@ export function reviewPrompt(item) {
       `Item:\n${JSON.stringify(shown, null, 2)}`,
       ...numbering,
       ...typed,
+      ...engineNote,
       ...hint,
       ...explanation,
       ...order,
+      ...declared,
+      ...location,
       '',
       'Official sources:',
       ...sources,
     ].join('\n'),
   };
+}
+
+/** Audit notes for the declared facts the reviewer relied on ("relied on declared fact 1 (...)"). */
+function relied(item, numbers) {
+  const facts = Array.isArray(item.facts) ? item.facts : [];
+  return numbers
+    .filter((n) => Number.isInteger(n) && n >= 1 && n <= facts.length)
+    .map((n) => `relied on declared fact ${n} (${facts[n - 1].statement})`);
 }
 
 /** Runs the adversarial review for one item: { id, result, problems, check }. */
@@ -166,7 +241,7 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
-  const { problems, confidence } = output;
+  const { problems, confidence, facts_relied_on: reliedOn = [] } = output;
   const sure = confidence === 'high';
   const result = problems.length === 0 && sure ? 'pass' : 'fail';
   const found = problems.length
@@ -182,7 +257,9 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
       tool: `${provider.provider}:${provider.model}`,
       tool_version: modelVersion,
       at: stamp(now()),
-      notes: sure ? found : `${found}; confidence ${confidence}`,
+      notes: [found, ...relied(item, reliedOn), ...(sure ? [] : [`confidence ${confidence}`])].join(
+        '; ',
+      ),
     },
   };
 }

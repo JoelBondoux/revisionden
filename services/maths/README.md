@@ -26,10 +26,12 @@ first line that does not follow from the line before (`null` when every step is 
 
 Everyday notation is read first (`app/notation.py`, matching `packages/core`'s answer
 normaliser): `×`, `·` and `x` between numbers are times, superscripts are powers, `−` and dashes
-are minus, and thousands separators are dropped between groups of exactly three digits.
+are minus, thousands separators are dropped between groups of exactly three digits, `√` is a
+square root (`2√2`, `√(x + 1)`), and one `±` in an equation is its two solutions (F27).
 
 `final_answer_correct` is `null` when no `expected` answer is given. Unreadable or unsafe input
-returns 400.
+returns 400; for `/check-working` the body also names the line, `unreadable_line` (0-based), so
+the student can be asked to retype it (F27).
 
 How steps are compared: expressions must be identical; equations in one unknown must have the
 same solutions (so losing a root, as in `x^2 = 9` to `x = 3`, is caught); equations in several
@@ -39,11 +41,31 @@ Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi`, `+ - * / ^ ( )`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
 multiplication (`3x`, `(x+1)(x+2)`) and `^` for powers are understood.
+
+## Modulus
+
+`abs(2x - 1)` and `|2x - 1|` are the same modulus. Bars pair up from left to right, so
+`|x - 1||x + 1|` is a product of two moduli; bars inside bars are refused because `||x| - 3|` can
+be read two ways (write the inner one as `abs(...)`). An equation with a modulus is solved over
+the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a step with a
+modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
+treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
+`packages/core` does not rewrite them.
+
+## Hyperbolic and inverse functions
+
+`sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
+only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
+the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
+recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on every path: one
+function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
+lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
+in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
 
 ## Content checks
 
@@ -84,8 +106,18 @@ answers by code, with no AI:
   the storage written, the caller's for a byRef parameter) and `{line, output}` per print. No
   Python `eval`; a step limit stops runaway loops. Not yet: files and classes.
 
-Not yet: algorithm tracers (next S5 step), and a content-check kind so `pnpm content:validate`
-re-runs CS answers.
+- `tracers.py`: every intermediate state of bubble, insertion, merge and quick sort, linear and
+  binary search, array stacks and queues (linear or circular, with overflow, underflow, full
+  and empty recorded), binary search tree traversals and search paths, Dijkstra and A* (A* refuses a heuristic that
+  is not consistent, or a goal whose heuristic is not 0). The
+  conventions the specification does not fix (first-item pivot, `mid = (low + high) DIV 2`,
+  alphabetical tie-breaks and so on) are listed in the module; a question that depends on one
+  states it.
+- `lmc.py`: Little Man Computer assembler and simulator with OCR's mnemonics and the
+  alternatives appendix 5d accepts, labels, 100 mailboxes and a trace.
+
+Not yet: a content-check kind so `pnpm content:validate` re-runs CS answers (with the first CS
+items).
 
 ## Run and test
 

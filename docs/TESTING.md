@@ -54,6 +54,7 @@ CI fails below the gate. Raising a gate is welcome; lowering one needs a reason 
   on pull requests into `dev` fails without one (label `no-changelog`, or a test- or CI-only
   change, is exempt). `scripts/changelog.test.mjs` covers the fold and the check (G13).
 - Web tests: every `findBy…` and `waitFor` waits up to 5 seconds for a screen's data and each test has 15 seconds (`apps/web/src/test-setup.ts`), so a slow CI runner does not time a test out while it is still loading. No per-file `LOAD` timeout is needed.
+- Web tests: before counting or checking what a screen shows, wait (`findBy…`) for the last part to load, not only its heading. A count taken while later data is still on its way passes on a fast machine and fails on a slow one (the parent home tile count did, until it waited for the child's tiles).
 
 ## 5. Running tests
 
@@ -190,10 +191,12 @@ sweep does not cover. Data comes from the web app's own mock handlers
   and the first three focus rings, measured on screenshots. At each scroll stop only what is
   fully on show is measured: a line cut by the edge of the screen, or a part under the bottom nav
   or a header, waits for a stop where it shows in full (stops overlap by a fifth of a screen).
+  Text inside a closed `<details>` (outside its summary) is not drawn, so it is not measured until
+  the section is open; SVG text (chart labels) is inked by `fill` and judged on its own fill colour.
   Each row records the stop it was read at (`@ 640`). Before measuring, it waits for animations and for
   fonts: a look's font loads the first time the look is shown. Focus rings are read twice (a ring counts as failing only when
   both readings fail it, so one caught mid-animation cannot flake the run). When the focused
-  control is itself invisible (an answer's hidden radio), the ring is looked for around its label.
+  control is itself invisible (an answer's hidden radio), the ring is looked for around its label. A radio's row is named after its question (`radio: <legend>`), not its own option: options are shuffled on every serve (F22), so the first one in tab order changes from run to run.
   Text too faint to sample is a failure, not a skip (decision 0012). Nightly with every variant
   (`CONTRAST_VARIANTS=1`, 12 shards; also on a pull request labelled `contrast-variants`), and
   with the standard palette on demand, on pull requests
@@ -214,7 +217,8 @@ sweep does not cover. Data comes from the web app's own mock handlers
   apt source (G12).
 - **Steady screens:** anything that changes with every build is held to made-up values, so a
   row's place and key never move with the changelog: `/about` keeps three made-up What's new lines
-  and three licences, and the version footer shows a made-up commit (W21c).
+  and three licences (W21c). (The version footer, which also needed a made-up commit, is gone:
+  UX-1 moved the version line to About only.)
 - **Known failures:** `e2e/tests/contrast-known.json`. A test fails on anything new and on a
   listed failure that is now fixed, so a fix removes its lines in the same change. To refresh the
   list after a fix: run the sweep with `CONTRAST_UPDATE=1` (add `CONTRAST_SWEEP=1` for tier 2),

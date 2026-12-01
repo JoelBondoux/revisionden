@@ -201,9 +201,21 @@ export const UnmarkedAttemptResponseSchema = z.object({
 });
 export type UnmarkedAttemptResponse = z.infer<typeof UnmarkedAttemptResponseSchema>;
 
-/** What answering a question returns: marked, or unmarked (F12). */
+/**
+ * A line of typed working the maths engine could not read (F27), for example a stray symbol. It
+ * is not a wrong answer: nothing is recorded, and the student is asked to retype `line` (0-based).
+ */
+export const UnreadableAttemptResponseSchema = z.object({
+  unreadable: z.literal(true),
+  itemId: IdSchema,
+  line: z.number().int().min(0),
+});
+export type UnreadableAttemptResponse = z.infer<typeof UnreadableAttemptResponseSchema>;
+
+/** What answering a question returns: marked, unmarked (F12) or unreadable (F27). */
 export const LearnAttemptResultSchema = z.union([
   UnmarkedAttemptResponseSchema,
+  UnreadableAttemptResponseSchema,
   LearnAttemptResponseSchema,
 ]);
 export type LearnAttemptResult = z.infer<typeof LearnAttemptResultSchema>;
@@ -242,6 +254,12 @@ export const FlashcardSchema = z.object({
   /** Deck and wrong-answer cards: the content item's id and learning point, for Learn more (Q6b). */
   contentId: text.optional(),
   learningPoint: text.optional(),
+  /**
+   * F20: a card made from a multiple choice question carries its options (its prompt makes no
+   * sense without them) and which one is right, so the pupil answers by tapping one.
+   */
+  options: z.array(text).min(2).optional(),
+  answerOption: z.number().int().min(0).optional(),
 });
 export type Flashcard = z.infer<typeof FlashcardSchema>;
 

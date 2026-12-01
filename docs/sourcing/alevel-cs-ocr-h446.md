@@ -26,14 +26,24 @@ committed (public repository); the quote checker caches it outside the repo.
 - Not included: the programming project (Component 03 or 04, non-exam assessment) and the
   appendices. Appendix 5d (pseudocode, SQL, HTML and Boolean notation) is referenced by 1.2.4,
   1.3.2, 1.3.4 and 1.4.3 and will be read when the engines are built.
-- Every leaf's quote is the point's own wording. Each backs `topic` only: it shows the topic is
-  in the specification, nothing more.
-- Shortened quotes: 1.2.1(c) stops before "role within the Fetch-Decode-Execute Cycle", because
-  the checker's PDF text splits that word ("Fetch - Decode"); 1.2.4(e) starts at "with an
-  understanding of" to skip the appendix cross-reference; 1.2.2(d) leaves out "Translators:";
-  1.3.3(b) and 2.2.2(f) quote the lead-in line before their bullet lists.
-- Quote check (`pnpm content:quote-check --only alevel-computer-science-ocr-h446`), 2026-11-27:
-  111 of 111 citations exact, 0 near matches.
+- Citations are by location only (lead ruling 2026-12-01, following
+  `docs/research/ocr-terms-2026-11.md`): OCR grants no permission to republish its
+  specifications, so a leaf cites its code and page ("H446 1.4.1(b) (page 6; PDF page 12)") with
+  no quoted text, as Pearson documents are cited (decision 0013). Each backs `topic` only: it
+  shows the topic is in the specification, nothing more. Leaf titles are our own wording.
+- The OCR document is no longer fetched: `www.ocr.org.uk` is not on the quote checker's allowed
+  hosts, and the content validator rejects a quoted OCR citation.
+- DfE lines (2026-12-01, lead's go-ahead): 79 of the 111 leaves also quote the DfE subject content
+  line that genuinely covers their topic, backing `topic` only; for example 1.1.1 and 1.1.2 quote
+  "characteristics of contemporary systems architectures, including processors, storage, input,
+  output and their connectivity", 1.2.1 "the need for and functions of systems software", 1.5
+  the line on moral, social, legal and cultural risks, and 2.3.1(d) "Comparison of complexity of
+  algorithms". The mapping is in the tree itself.
+- 32 leaves stay location only, because no DfE line covers them without stretching: 1.2.2(a),
+  (c) to (f); 1.2.3(a), (b); 1.2.4(c), (d); 1.3.1(a) to (d); 1.3.3(c); 1.3.4(a) to (d); 1.4.2(c);
+  2.1.2(a) to (c); 2.1.3(a) to (c); 2.1.4(a) to (c); 2.1.5(a), (b); 2.2.1(e); 2.2.2(f).
+- Quote check (`pnpm content:quote-check --only alevel-computer-science-ocr-h446`), 2026-12-01:
+  pass; all 79 DfE quotes exact on their stated page, and the 111 OCR citations are location only.
 
 ## Engine notation (appendix 5d, printed pages 32 to 43; PDF pages 38 to 49)
 
@@ -44,7 +54,11 @@ committed (public repository); the quote checker caches it outside the repo.
 - Pseudocode: the interpreter follows the appendix 5d guide (printed pages 32 to 37). The
   guide says learners may answer "in any style of pseudocode", so the interpreter computes
   answers to questions; it never marks a student's code. Files and classes are not built yet.
-- LMC mnemonics, SQL, HTML and CSS: read; not built yet.
+- LMC: the simulator uses the mnemonic table on printed page 40 (PDF page 46), including the
+  alternatives OCR accepts. SQL, HTML and CSS: read; not built yet.
+- Standard algorithms (2.3.1(e) and (f)): the specification names them but not their exact
+  variants, so the tracers' conventions are our own, and a question that depends on one must
+  state it.
 - Floating point: the specification names "Representation and normalisation of floating point
   numbers in binary" (1.4.1(g)) but not the format. The engine uses a two's complement mantissa
   and exponent with the binary point after the first bit; each question must state this itself,
@@ -52,10 +66,13 @@ committed (public repository); the quote checker caches it outside the repo.
 
 ## Items, strand 1 (data representation)
 
-- 119 template items (17 templates) for 1.4.1 (b) to (i). Each item's citation is its topic
-  leaf's citation, word for word, with `supports: ["question"]`: the specification puts the
-  question in scope; the answer is computed by the CS engine and rechecked by a second method.
-- Quote check, 2026-11-27: all 119 items pass (exact).
+- 119 template items (17 templates) for 1.4.1 (b) to (i). Each item cites its topic leaf by
+  location (word for word, with `supports: ["question"]`) and quotes the DfE "GCE AS and A level
+  subject content for computer science" (Open Government Licence v3.0): "Number representations
+  and bases" (Annex, Topics, page 3). The answer is computed by the CS engine and rechecked by a
+  second method.
+- Quote check, 2026-12-01: all 119 items pass (the DfE quote is exact; the OCR citation is
+  location only).
 - Unsupported by any cited source (listed in `facts`, decision 0009): two's complement place
   values and negation, sign and magnitude, the meaning of the mantissa bits, the normalisation
   rule, shift fill rules, and AND/OR/XOR. These 70 items need individual human approval.
@@ -71,4 +88,3 @@ committed (public repository); the quote checker caches it outside the repo.
 ## Still open
 
 - Owner to confirm the board.
-- Leaf titles are RevisionDen summaries, not specification text.

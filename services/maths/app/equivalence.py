@@ -2,7 +2,7 @@
 
 Student input is untrusted. Before anything reaches SymPy's parser it must pass these checks:
 
-- only digits, single letters, a short list of function names, + - * / ^ ( ) . and spaces;
+- only digits, single letters, a short list of function names, + - * / ^ ( ) . | and spaces;
 - at most ``MAX_LENGTH`` characters;
 - no scientific-notation literals (``1e999``) and no powers inside exponents (``9^9^9``);
 - numeric exponents no larger than ``MAX_EXPONENT``.
@@ -14,7 +14,30 @@ the symbols and functions listed here can be reached.
 import re
 import string
 
-from sympy import Expr, Pow, Symbol, cos, exp, log, pi, simplify, sin, solve, sqrt, tan
+from sympy import (
+    Abs,
+    Expr,
+    Pow,
+    Symbol,
+    acos,
+    acosh,
+    asin,
+    asinh,
+    atan,
+    atanh,
+    cos,
+    cosh,
+    exp,
+    log,
+    pi,
+    simplify,
+    sin,
+    sinh,
+    solve,
+    sqrt,
+    tan,
+    tanh,
+)
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication,
@@ -28,7 +51,7 @@ from app.notation import normalise
 MAX_LENGTH = 200
 MAX_EXPONENT = 50
 
-ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().\s]+$")
+ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|\s]+$")
 SCIENTIFIC_LITERAL = re.compile(r"\d\.?[eE][+-]?\d")
 FUNCTIONS = {
     "sqrt": sqrt,
@@ -39,6 +62,17 @@ FUNCTIONS = {
     "ln": log,
     "exp": exp,
     "pi": pi,
+    "abs": Abs,
+    # Hyperbolic and inverse functions, under the names A-Level uses (S7).
+    "sinh": sinh,
+    "cosh": cosh,
+    "tanh": tanh,
+    "arsinh": asinh,
+    "arcosh": acosh,
+    "artanh": atanh,
+    "arcsin": asin,
+    "arccos": acos,
+    "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
 
@@ -61,6 +95,42 @@ def _check_text(text: str) -> None:
     for word in re.findall(r"[a-zA-Z]+", text):
         if len(word) > 1 and word not in FUNCTIONS:
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
+
+
+def _bars(text: str) -> str:
+    """Rewrite a modulus written with bars as abs(...): ``|2x - 1|`` becomes ``abs(2x - 1)``.
+
+    Bars pair up from left to right, so ``|x - 1||x + 1|`` is a product of two moduli. Bars inside
+    bars are refused, because ``||x| - 3|`` can be read two ways: write the inner one as abs(...).
+    """
+    if "|" not in text:
+        return text
+    pieces = text.split("|")
+    if len(pieces) % 2 == 0:
+        raise ValueError(f"Unmatched | in {text!r}: a modulus needs a bar on each side")
+    out = pieces[0]
+    for inside, after in zip(pieces[1::2], pieces[2::2]):
+        if not inside.strip():
+            raise ValueError(f"Empty modulus in {text!r}: for a modulus inside a modulus, use abs(...)")
+        if inside.strip()[0] in "+*/^)" or inside.strip()[-1] in "+-*/^(":
+            raise ValueError(f"Could not read the modulus bars in {text!r}: use abs(...) instead")
+        before = "*" if re.search(r"[0-9a-zA-Z)]\s*$", out) else ""
+        then = "*" if re.match(r"\s*[0-9a-zA-Z(]", after) else ""
+        out += f"{before}abs({inside}){then}{after}"
+    return out
+
+
+def writes_modulus(text: str) -> bool:
+    """True when the text is written with a modulus, ``|...|`` or ``abs(...)``.
+
+    Decided from the text, before anything is parsed or subtracted: a modulus that cancels
+    (``|x| + x^2 = |x| - 1``) still makes the equation one about real numbers. The text is split
+    into runs of letters exactly as the parser's name check splits it, so ``2abs(x)`` is seen as
+    the name ``abs`` just as the parser reads it. A run of letters longer than one is always a
+    function name (anything else is refused), so the run ``abs`` can only be the modulus.
+    """
+    text = normalise(text)
+    return "|" in text or "abs" in re.findall(r"[a-zA-Z]+", text)
 
 
 def _check_powers(expr: Expr) -> None:
@@ -86,6 +156,7 @@ def parse(
     transformations = TRANSFORMATIONS + ((rationalize,) if exact else ())
     text = normalise(text)
     _check_text(text)
+    text = _bars(text)
     names = {**_names(), **(functions or {})}
     try:
         unevaluated = parse_expr(
@@ -95,6 +166,8 @@ def parse(
             transformations=transformations,
             evaluate=False,
         )
+        if not isinstance(unevaluated, Expr):  # a bare function name such as "abs"
+            raise ValueError(f"Could not read expression: {text!r}")
         _check_powers(unevaluated)
         if not evaluate:
             return unevaluated
@@ -137,14 +210,41 @@ def parse_equation(text: str) -> Expr:
     return parse(parts[0]) - parse(parts[1])
 
 
+def is_zero(difference: Expr) -> bool:
+    """True when an expression is zero. The engine's one rule for "the same value": every path
+    that compares two values (equivalence, working lines, final answers, content checks,
+    solution sets, formulas) asks this, so they cannot disagree."""
+    if simplify(difference) == 0:
+        return True
+    # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
+    # (ln(3)/2): SymPy shows these are equal only once both are written as logarithms.
+    if not difference.free_symbols and difference.has(asinh, acosh, atanh):
+        return simplify(difference.rewrite(log)) == 0
+    return False
+
+
+def same_value(a: Expr, b: Expr) -> bool:
+    """True when two parsed expressions are mathematically identical (see ``is_zero``)."""
+    return is_zero(a - b)
+
+
 def are_equivalent(a: str, b: str) -> bool:
     """True when two expressions are mathematically identical."""
-    return simplify(parse(a) - parse(b)) == 0
+    return same_value(parse(a), parse(b))
 
 
 def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
     """True when the answers are exactly the solutions of the equation (or expression = 0)."""
     x = Symbol(variable)
-    expected = {simplify(s) for s in solve(parse_equation(expression), x)}
-    given = {simplify(parse(s)) for s in answers}
-    return expected == given
+    equation = parse_equation(expression)
+    if writes_modulus(expression):
+        # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
+        real = Symbol(variable, real=True)
+        expected = solve(equation.subs(x, real), real)
+    else:
+        expected = solve(equation, x)
+    given = [parse(s) for s in answers]
+    # Compared as sets, by value: every solution is given and every given value is a solution.
+    return all(any(same_value(e, g) for g in given) for e in expected) and all(
+        any(same_value(g, e) for e in expected) for g in given
+    )

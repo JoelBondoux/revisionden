@@ -101,10 +101,18 @@ Tags: #product #rules #limits #defaults
   certificates): AQA for GCSE English Language, English Literature, Biology, Chemistry, Physics,
   Combined Science, Drama, French and A-Level Physics; Pearson Edexcel for GCSE Maths, History and
   A-Level Maths, Further Maths; OCR for A-Level Computer Science; WJEC Eduqas only for GCSE Film
-  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson reportedly reserves AI
-  training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
+  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson's website terms reserve
+  text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
+  OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
+  republish specification text outside OCR centres ("All rights reserved"; centres' internal use
+  only; publishers must ask). Lead ruling 2026-12-01: OCR documents are cited by location only
+  (code and page, no quoted text), as Pearson documents are (decision 0013); quoted support comes
+  from the DfE subject content (Open Government Licence) where it covers the point. The content
+  validator rejects a quoted OCR citation and the quote checker never fetches from
+  `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -172,6 +180,9 @@ Tags: #product #rules #limits #defaults
   `apps/web/src/features/stats/countUp.tsx`. Detail: `docs/PRODUCT_RULES.md`.
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, working 20,
   long answer 30; part marks earn part.
+- Multiple choice options are shuffled each serve (F22; "None/All/Both/Neither of …" stay last);
+  marking uses the option's original position, never where it was shown. A flashcard made from a
+  multiple choice question shuffles its choices the same way (F22b).
 - The 14 original rewards keep their ids and avatar items (the 100-day streak unlocks two: crown
   and Alien skin). They are now part of the five-year catalogue (see "Rewards progression").
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, worked maths
@@ -187,7 +198,10 @@ Tags: #product #rules #limits #defaults
   two (crown and Alien skin). `packages/core/src/rewards.ts`, `avatar.ts`.
 - 14 rewards, each unlocking one avatar item: `packages/core/src/rewards.ts`.
 - Only `verified` items reach students. Drafts are served only with `SERVE_DRAFT_CONTENT=true` in
-  development (never staging or production), with a "DRAFT CONTENT" banner; the dev Worker has it on
+  development (never staging or production), marked by one slim line at the very bottom of
+  lessons, the starting test and Cards ("Draft content: not checked yet. For testing only.",
+  `DraftNote`; owner, UX-1, 2026-11-27, so screens look as they will at launch; it was a "DRAFT
+  CONTENT" banner at the top); the dev Worker has it on
   so the family can try the pilot on dev.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
@@ -202,6 +216,10 @@ Tags: #product #rules #limits #defaults
   marked yet ("marked by AI soon"). Without the engine (F12), typed working is never picked for
   students, and one answered anyway is "unmarked": nothing saved, no XP, streak or mastery
   change, and the lesson says it was skipped.
+- A line of typed working the engine cannot read is never marked wrong (F27, owner 2026-12-01):
+  the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
+  helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
+  as a square root and one `±` in an equation as two solutions.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -213,12 +231,18 @@ Tags: #product #rules #limits #defaults
   F7: the card turns both ways by tap, Space or Enter without a new attempt; a new card never
   shows its answer while turning; "Explain" steps come only from verified content (worked steps,
   else inline mark scheme, then `back_formula` and conditions, then the answer, then the verified
-  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used). On
+  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used).
+  F21: Explain is on the turned-over card face (bottom corner), so nothing below the card moves on
+  reveal. F20: cards made from multiple choice questions show their options; tapping one answers
+  and sets the rating (right Good, wrong Again); plain cards keep Show answer and self-rating. On
   2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
   1 numeric (`gcse-maths-h-n7-0001`).
 - Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
-- Installable PWA. Main nav: five items, Map, Cards, Plan, Papers, then **Me** last (bottom bar
-  on phones, side rail from 768px wide). Me shows the student's own avatar (a neutral person icon
+- Installable PWA. Main nav (UX-1, owner-approved UX report, 2026-11-27): **Home · Learn · Cards
+  · Me** (Learn opens the map, `/map`), bottom bar on phones, side rail from 768px wide. Plan and
+  Papers are out of the nav while they are coming soon (they return with the build flag
+  `VITE_COMING_SOON_TABS=1`; `/plan` and `/papers` still open by address). Before UX-1 it was Map,
+  Cards, Plan, Papers, Me, with Home only reachable by tapping Pip. Me shows the student's own avatar (a neutral person icon
   until it loads) and opens `/settings`, "settings and personalisation"; Get help and My progress
   (`/progress`) live there, and Me is marked current on `/settings` and `/progress` (and anything
   under them). Progress is no longer a nav tab (owner, 2026-11-26, W7). The Me page (W9) fits one
@@ -226,7 +250,8 @@ Tags: #product #rules #limits #defaults
   with a "Throw away your changes?" check; the nav avatar updates at once; the API only checks
   items are unlocked, no parent approval or rate limit), then Get help, My progress, My rewards,
   as button tiles with 2–3 word labels (J15a), and two sub-pages: Look and sound (`/settings/look-and-sound`: reading comfort, appearance,
-  effect style, read aloud, sound) and More (`/settings/more`: subjects, reminders, device,
+  effect style, read aloud, sound) and **Subjects, family and feedback** (renamed from "More" in
+  UX-1, 2026-11-27; `/settings/more`: subjects, reminders, device,
   parents, feedback, policies, about, what your parent can see). A parent on `/settings` gets a
   Parent home tile instead of the avatar header. Items share the bar and
   labels wrap, so they fit 320px with text at 200%. Welcome and lessons hide the nav to keep focus. Only a linked student
@@ -247,8 +272,13 @@ Tags: #product #rules #limits #defaults
 - Home and Pip (J15b, owner direction 2026-11-26): `/home` is the student's first screen after
   signing in or unlocking (`/learn` and `DEFAULT_STUDENT_PAGE` go there). One screen: level ring,
   streak, goal rings (daily XP, 5-a-day, cards due), one big next-mission button (else "Pick a
-  topic"), weak spots, a friends-league chip marked Soon, and this week's days studied with the
-  reward gift. Pip is a round "Home" button at the top left of every student screen and lesson; in
+  topic"), weak spots, the friends-league rank chip where friends are on, and this week's days
+  studied with the reward gift. UX-1 (owner-approved UX report and lead's ruling, 2026-11-27):
+  each goal says in words what it counts ("Daily goal: 30 of 50 XP" or "Daily goal smashed!",
+  "0 of 2 questions today", "3 cards to review"); "Fix these" shows the two weakest topics as
+  wrapping chips clamped to two lines (full name as their name and title), then "See all N" to the
+  map, because three did not keep Home on one 390 × 844 screen with long real topic names; the
+  "Friends league · Soon" pill is gone. Pip is a round "Home" button at the top left of every student screen and lesson; in
   a lesson or test he asks "Leave this lesson?" first. He acts about every 8 s, naps 21:00 to 07:00,
   stops after 60 s without input, keeps still in lessons and with reduced motion. In a lesson he reacts once to each marked answer (J14): a nod, a cheer from 3 right in a row or for today's goal, a gentle nod after help, an encouraging head tilt for a wrong answer; none with reduced motion (`features/juice/pip/reactions.ts`). Since J14b the lesson shows him in its own header row (with ×, progress and XP), his line is a speech bubble beside the student's framed avatar (which nods, hops or goes "hmm" with him), and the older second Pip is gone. Only a mounted `LessonPip` (the lesson header) tells the layout to leave out its own Pip row (J14c), so a lesson's loading, error, empty and finished screens keep the layout's Pip and Home button. The lesson screens are one list, `LESSON_PATHS` (`apps/web/src/layout/lessonRoutes.ts`), shared by the routes and the layout: topic lessons, the 5-a-day, practice, the starting test and command words (which counts as a lesson page, so it shows the avatar). In the lesson, words on the look's page ("+XP", the header XP count, the warm-up and come-back note, "Comeback!") use `--color-primary-edge` (a deeper main colour in light mode, the light accent in dark; "+XP" with no shadow), and words on an arena surface (a card painting `--arena-bg`) use `--arena-glow`, so they read in every look, light and dark (J16b, J16c; `e2e/tests/lesson.spec.ts`). He wears one item for the current subject
   and holds its prop in front of his ring (Pip v3, J15b-2: bigger head leaning out of the ring,
@@ -258,9 +288,12 @@ Tags: #product #rules #limits #defaults
   focus stays in it. The student's avatar on the Me item sits in its own ring, head leaning out. The map's
   Today strip moved to Home: the map is now topics only. Code: `apps/web/src/features/home/`,
   `apps/web/src/features/juice/pip/`; e2e `e2e/tests/home.spec.ts`.
-- Map layout (J15c, the winding map from the owner-approved all-themes mockup, revision 5): a big
-  subject box (Pip dressed for the subject, Change) that opens Subject selection; then one unit at
-  a time in a sideways pager (swipe, arrows, arrow keys, dots). Each unit's route is generated from
+- Map layout (J15c, the winding map from the owner-approved all-themes mockup, revision 5; header
+  slimmed in UX-2): one compact line, the subject and level on the top bar's subject chip
+  ("Maths · Higher ▾", name "Maths · Higher, change subject") opening Your subjects; on the map it
+  is the only subject control (the top bar shows the streak there instead), and the path starts in
+  the top third of a 412 x 915 phone; then one unit at a time in a sideways pager (swipe, arrows, arrow keys, dots under the
+  unit heading). Each unit's route is generated from
   a seed (subject + unit) and climbs from the first topic at the bottom to the unit challenge at
   the top, opening on the current topic (the next mission's topic, with a "You are here" tag).
   On a short phone where the unit's scroller runs on under the bottom nav (320 x 640), the
@@ -289,6 +322,18 @@ Tags: #product #rules #limits #defaults
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
   or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+- Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
+  ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
+  then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
+  device per student (`localStorage` `revisionden.subject.<studentId>`) and shared by Home and the
+  map; a subject the student no longer takes falls back to the API default. Cards' deck is not
+  split by subject, so switching there changes only what Home and Learn show. Picker and sheet
+  order (lead's ruling): subjects the student has practised, most recent first (`/map` sends
+  `lastPractisedAt` per subject, the time of the last answer, or null), then the others with
+  questions in the order the family added them, then the coming-soon ones folded into one "N more
+  subjects coming soon" line (a current coming-soon subject stays at the top). Pupils cannot add
+  subjects (a parent's choice, `/parent/subjects/:studentId`), so the picker ends "Want a different
+  subject? Ask a parent", linking to `/ask-a-parent`.
 - Daily flashcard limit (F11, owner 2026-11-26): 20 review cards a day (`DAILY_CARD_LIMIT`),
   "10 more" on request (`EXTRA_CARDS`). Badge and "Due today" show today's remaining (0–20).
   Order: relearning, most overdue for its interval, then weak spots, then recent wrong answers.
@@ -436,9 +481,13 @@ Tags: #product #rules #limits #defaults
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
   `docs/CONTENT_RUN_1MA1.md`; validation does not enforce it yet.
-- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Every pilot
-  citation has a verbatim quote from the 1MA1 specification Issue 2 (or, for the quadratic
-  formula, the DfE subject content DFE-00233-2013), with page and SHA-256. All pilot content is
+- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
+  (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
+  quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
+  the 1MA1 numbering; every entry passes the quote check against the DfE PDF (1,027 on dev before Geometry, plus 289 Geometry entries in #426). The About
+  page's "Content credits" card (L17) shows the OGL v3.0 default attribution word for word ("Contains
+  public sector information licensed under the Open Government Licence v3.0.", licence linked) and
+  says exam board specifications are referred to by section number only and not copied. All pilot content is
   still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
   recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
@@ -448,9 +497,33 @@ Tags: #product #rules #limits #defaults
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
   (April 2026), Components 01 and 02 only (the programming project is non-exam assessment): 111
-  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf has a
-  verbatim quote; all 111 pass the quote check exactly. Draft. Sourcing record:
+  leaves, one per lettered point (1.1.1(a) to 2.3.1(f); 1.5.2 is one leaf). Every leaf is cited
+  by location only (code and page, no quoted text; lead ruling 2026-12-01); 79 leaves also quote
+  the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
+  by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Further Maths (S7, 2026-12-01): board **Pearson Edexcel 9FM0**, A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-further-maths`; topic tree
+  `content/topic-trees/alevel-further-maths-edexcel-9fm0.json` holds the compulsory core only (the
+  half the DfE prescribes, examined as Core Pure): 9 strands, 54 leaves, one per DfE content
+  statement A1 to I9 (proof, complex numbers, matrices, further algebra and functions, further
+  calculus, further vectors, polar coordinates, hyperbolic functions, differential equations).
+  Every quote is from the DfE subject content DFE-00707-2014 (Open Government Licence); all 56
+  pass the quote check exactly. No Pearson document is opened, quoted or processed; Pearson is to
+  be cited by location only, which is still to do. Optional papers are awaiting the owner and are
+  not in the tree. The maths engine cannot yet check complex numbers, matrices, vectors or
+  hyperbolic functions. Draft. Sourcing record:
+  `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
+- A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
+  (owner, 2026-11-27). Subject `alevel-maths`; topic tree
+  `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and
+  Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
+  level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
+  DfE quote; all 88 pass the quote check exactly. Draft, no items yet. Rule for this subject: no
+  Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
+  mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
+  document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
+  follow-up. Sourcing record: `docs/sourcing/alevel-maths-edexcel-9ma0.md`.
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
@@ -469,6 +542,13 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
+  real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
+  inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
+  so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
+  `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
+  the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -482,7 +562,8 @@ Tags: #product #rules #limits #defaults
   decimals are compared without floating-point rounding (T1, 2026-11-26).
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
-  blind check. Rounded numeric answers set `decimal_places` or `significant_figures` (not
+  blind check. A number answer whose question names a letter that is not the answer may instead
+  give `answer.no_subject` (a reason); S4 items must give one or the other. Rounded numeric answers set `decimal_places` or `significant_figures` (not
   `tolerance`): only the value rounded half up and written to that accuracy is right (28.274 and
   28.270 are wrong for 2 dp). Validation requires the field whenever the question asks for
   the answer itself to be rounded ("give your answer correct to…", "round … to…"), not for
@@ -539,7 +620,17 @@ Tags: #product #rules #limits #defaults
   (rows `{line, name, value, cell}` and `{line, output}`; a byRef write names the caller's cell).
   Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
   down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
-  depend on these. Not yet wired into `pnpm content:validate`.
+  depend on these. Tracers (`app/cs/tracers.py`): sorts, searches, stacks, queues, binary
+  search trees, Dijkstra and A*, with chosen conventions (bubble sort stops after a pass with
+  no swaps; quick sort pivots on the first item; merge sort splits at `len // 2`; binary search
+  `mid = (low + high) DIV 2`; ties alphabetical) that questions state when they matter; A*
+  accepts only a consistent heuristic with h(goal) = 0 and refuses any other. LMC
+  (`app/cs/lmc.py`): OCR mnemonics and accepted alternatives; BRP branches on zero or more; a
+  value outside -999 to 999 is an error. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
 
 ## Reminders
 
@@ -655,15 +746,31 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
+  source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
+  by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
+  and it never supports a factual claim: only quoted sources, declared facts and definitions, and
+  what the engine established do. For a CS template item whose `revisionden-cs-engine` check
+  passed, the reviewer sees that check's own record of what the recheck established, word for word,
+  and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
+  engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk) and cached outside git with their SHA-256. "page N" may be the PDF page or the printed
-  page; a specification code must be the nearest code before the quote. Unconfirmable = fail.
+- Quote check: sources are fetched only from official hosts (AQA, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson or OCR, and `location` citations are
+  skipped, decision 0013) and cached outside git with their
+  SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
+  nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
+  which must be the nearest Part heading (a heading element on the page, not a "See Part III"
+  cross-reference in the text) anywhere before the quote. Unconfirmable = fail.
+- UK legislation (citation `source_type` `legislation`, lead's ruling 2026-11-27) may back unit
+  definitions only, for example the Weights and Measures Act 1985, Schedule 1 ("Millilitre =
+  1/1000 litre."). It defines length, area, volume, capacity and mass, not time, so items resting
+  on hours and minutes keep decision-0008 approval.
   Only an exact match (after normalising) passes; a near match (letters only, or words with
   small insertions or reordering, with a confidence) is flagged for a reviewer to confirm.
   Pilot (2026-11-24): 110 of 110 citations found, 108 exact and 2 near.
@@ -690,7 +797,11 @@ Tags: #product #rules #limits #defaults
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem fails the item. Real models never run in
-  tests or CI.
+  tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
+  bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
+  LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
+  S4, lead ruling on #510).
 - Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
   in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
 - Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,
@@ -793,7 +904,9 @@ Tags: #product #rules #limits #defaults
   logged as important); the child's own target is set or cleared by the child on My stats (not
   logged). Each side sees both, with encouraging wording and no red when they differ. Only grades
   on a cited scale: GCSE Maths Edexcel 1MA1 (higher 9–3 and U, foundation 5–1 and U, 9–1 and U
-  with no tier chosen); every other subject and board says "not available yet". Changing the
+  with no tier chosen); every other subject and board says "not available yet". Scales are cited
+  from Ofqual on gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8,
+  2026-12-01). Changing the
   board or tier (parent or child, E3) clears either target that is not on the new scale.
   `enrolments.parent_target_grade` and `student_target_grade` (migration 0017). Detail:
   `docs/PRODUCT_RULES.md` (Statistics dashboards, Target grades).
@@ -986,7 +1099,8 @@ Tags: #product #rules #limits #defaults
   `max-width: 100%`) and wraps its text anywhere (`overflow-wrap: anywhere`), so tile lists fit a
   320px screen with text at 200%. The e2e test "the policies list fits a 320px screen with text at
   200%" (`e2e/tests/pages.spec.ts`, /legal) checks there is no sideways scroll and no tile wider than
-  320px. The version footer's reflow is G's (#224).
+  320px. The version footer is gone (UX-1, 2026-11-27): no page shows a version line any more;
+  About's "This version" card has the version, environment, build date and commit.
 - Button tiles and page transitions (J15a, owner request 2026-11-26): parent home and Policies
   show their links as `ButtonTile`s in a grid (two to a row on phones): a big icon and a 2–3 word
   label, no helper sentence (Policies add who each is for as a badge). Parent home labels: Stats
@@ -1047,6 +1161,9 @@ Tags: #product #rules #limits #defaults
   1.5× slow and 0.5× rushed with marks lost. Board-style papers from our own verified items first;
   official past papers only as links to the board's site (never copied). Detail:
   `docs/EXAM_PRACTICE.md`. Workstream X (queued).
+- Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
+  a link to another website, such as an exam board's, that website's own cookies and privacy rules
+  apply. Not a material change: no new data, purpose or processor, so no re-prompt.
 
 ## Bug Hunter and secret achievements (planned)
 
@@ -1267,6 +1384,19 @@ Tags: #product #rules #limits #defaults
   Maths topics with items (n4, n7, a4, a6, a17, a18, r9, g9, g17), URLs found by web search only.
   Superseded on 2026-11-26 by Q6 (above): every link re-read and match-checked, Bitesize added
   once the provider hosts were allowed in the build environment.
+- Past papers (Q7, owner request 2026-11-27, cut-down X5: links only): page
+  `/learn/subject/:subjectId/past-papers`, from a "Past papers" button on the subject's Learn page
+  (not a nav tab). The student's board first (from `GET /v1/student/subjects`), then the other
+  boards offering the subject; all boards when the board is Not sure. Links open in a new tab, to
+  each board's public finder only (no PDFs, no teacher-only deep links), recorded with status 200,
+  page title and date in `PAST_PAPER_PAGES` (`packages/core/src/past-papers.ts`), checked
+  2026-11-27: AQA www.aqa.org.uk/find-past-papers-and-mark-schemes, Pearson
+  qualifications.pearson.com/en/support/support-topics/exams/past-papers.html, OCR
+  www.ocr.org.uk/qualifications/past-paper-finder/, Eduqas
+  www.eduqas.co.uk/home/past-papers-and-mark-schemes/. Pearson keeps the last 12 months for
+  teachers; OCR's past paper policy keeps five years public. Wording checked by L (2026-11-27):
+  a visible "leaving RevisionDen" note above the links, no referrer sent (`referrerPolicy="no-referrer"`),
+  board names only (no logos).
 - Learn it first, in-house goal (owner direction 2026-11-26, not yet built): RevisionDen should
   eventually write its own verified teaching content (topic notes, explanations per learning
   point, worked examples, code-drawn diagrams) under `docs/VERIFICATION.md`, and retire each

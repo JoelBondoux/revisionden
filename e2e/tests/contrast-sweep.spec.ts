@@ -110,6 +110,11 @@ const SCREENS: Screen[] = [
   { route: '/home', who: 'pupil', visit: '/home' },
   { route: '/map', who: 'pupil', visit: '/map' },
   { route: '/learn/subject/:subjectId', who: 'pupil', visit: '/learn/subject/gcse-maths' },
+  {
+    route: '/learn/subject/:subjectId/past-papers',
+    who: 'pupil',
+    visit: '/learn/subject/gcse-maths/past-papers',
+  },
   { route: '/cards', who: 'pupil', visit: '/cards' },
   { route: '/rewards', who: 'pupil', visit: '/rewards' },
   { route: '/league', who: 'pupil', visit: '/league' },
@@ -195,8 +200,23 @@ const OVERLAYS: Overlay[] = [
     name: 'Subject selection',
     visit: '/map',
     open: async (page) => {
-      await page.getByRole('button', { name: /^Your subject .* Change$/ }).click();
+      // UX-2: the map's subject chip opens Your subjects; its last line opens the picker.
+      await page.getByRole('button', { name: /, change subject$/ }).click();
+      await page
+        .getByRole('dialog', { name: 'Your subjects' })
+        .getByRole('button', { name: 'Add or change subjects' })
+        .click();
       await page.getByRole('region', { name: 'Pick a subject' }).waitFor();
+    },
+  },
+  {
+    // UX-1: the top bar's subject switcher.
+    name: 'Your subjects',
+    visit: '/home',
+    within: '.sheet',
+    open: async (page) => {
+      await page.getByRole('button', { name: /, change subject$/ }).click();
+      await page.getByRole('dialog', { name: 'Your subjects' }).waitFor();
     },
   },
   {
@@ -277,19 +297,6 @@ test(
       'A made-up line about a change, number 3, the same on every run.',
     ]);
     await expect(page.locator('.about__licences li')).toHaveCount(3);
-  },
-);
-
-test(
-  'the footer shows the same made-up commit on every build (after train #403)',
-  { tag: '@contrast' },
-  async ({ page }, info) => {
-    test.skip(info.project.name !== 'desktop', 'one check is enough');
-    await open(page, 'pupil', 'light', '/about', VARIANTS[0]!);
-    await expect(page.locator('.version-footer-item').nth(1)).toHaveText(
-      // Whatever the build's environment (Staging in CI, Development locally): Codex on #406.
-      /^\([A-Za-z]+, abcdef0\)$/,
-    );
   },
 );
 
@@ -390,13 +397,6 @@ async function open(
     tint: variant.reading?.tint ?? null,
   });
   await expect(page.getByRole('alert').filter({ hasText: 'Something went wrong' })).toHaveCount(0);
-  // The footer names this build's commit, which changes with every build; a made-up one keeps
-  // its rows' keys the same (after train #403). Same words, same style.
-  await page.evaluate(() => {
-    for (const item of Array.from(document.querySelectorAll('.version-footer-item')))
-      if (item.textContent?.startsWith('('))
-        item.textContent = item.textContent.replace(/, [0-9a-f]{7,}\)$/, ', abcdef0)');
-  });
   await page.addStyleTag({
     content: '*, *::before, *::after { transition: none !important; animation: none !important; }',
   });

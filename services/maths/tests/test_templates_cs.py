@@ -36,14 +36,25 @@ def test_there_are_enough_templates_for_about_120_items():
     assert len({t.id for t in TEMPLATES}) == len(TEMPLATES)
 
 
+DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/"
+           "A_level_computer_science_subject_content.pdf")
+
+
+# Lead ruling 2026-12-01: OCR is cited by location only (its leaf's citation, word for word), and
+# the quoted support is the DfE subject content for computer science (Open Government Licence).
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
-def test_each_template_cites_its_topic_leaf_word_for_word(template):
+def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
-    [leaf_citation] = LEAVES[template.topic]["citations"]
-    [citation] = template.citations
+    [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
+    ocr, dfe = template.citations
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
-    assert {k: v for k, v in citation.items() if k != "supports"} == same
-    assert citation["supports"] == ["question"]
+    assert {k: v for k, v in ocr.items() if k != "supports"} == same
+    assert ocr["source_type"] == "location" and "quote" not in ocr
+    assert ocr["supports"] == ["question"]
+    assert dfe["source_type"] == "dfe_subject_content" and dfe["url"] == DFE_URL
+    assert dfe["quote"] and dfe["retrieved_at"] and dfe["supports"] == ["question"]
+    if template.topic.startswith("alevel-cs-ocr-1-4-1-"):
+        assert dfe["quote"] == "Number representations and bases"
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)

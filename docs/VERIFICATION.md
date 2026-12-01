@@ -31,11 +31,29 @@ different places. Stored with the content (`content/`), never shown to students.
 
 1. Exam board documents: specification, mark schemes, examiner reports, sample assessment
    materials, required practical handbooks, published grade boundaries.
-2. Government and regulator documents: DfE subject content, Ofqual.
+2. Government and regulator documents: DfE subject content, Ofqual, and UK legislation on
+   www.legislation.gov.uk for the definitions of units of measurement (source type
+   `legislation`, for example the Weights and Measures Act 1985, Schedule 1: "Millilitre = 1/1000
+   litre."; lead's ruling, 2026-11-27). A legislation location names its Part ("Schedule 1, Part
+   III"), and the quote must sit under that Part's heading.
 3. Other authoritative sources (for example national scientific bodies, standard reference
    data). Items relying only on these need human approval before release.
 
 Commercial revision sites, forums and AI output are never sources.
+
+**Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
+and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
+by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
+and no `quote`, `retrieved_at` or `sha256`. Our tools never fetch, store or machine-process
+Pearson documents, and the quote checker skips location citations. The quoted official source is
+the DfE subject content (GCSE: DFE-00233-2013; A-Level: the DfE AS and A level mathematics and
+further mathematics subject content), published under the Open Government Licence v3.0, whose
+statements share the board's numbering. Its attribution, used on the About page, is the OGL
+default: "Contains public sector information licensed under the Open Government Licence v3.0."
+An item with no DfE match keeps the location only and is reviewed individually
+(`needs_human_approval: true`); its quote check then passes with the note "location only:
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
+quote from a Pearson source.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
@@ -72,6 +90,17 @@ only proves the check given, so reviewers check that it captures the fact.
 | `parallel`       | `lines` (two equations), optional `parallel` (true/false)   | Numeric lines: parallel or not as claimed (gradients and intersection agree). Letter gradients: the lines meet at one point exactly when the gradients differ          |
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
+
+**CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
+For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
+the third provider's blind statement, as above; a proof alone never passes a fact.
+
+| Kind                   | Fields                                                                                                | Proves                                                                                                                                                                                                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cs_arithmetic`        | `expression` (whole numbers, `+ - * ^ DIV MOD`, brackets), `value`                                    | The expression equals the value (own parser, no `eval`); a power whose result would pass 4,096 bits is refused before it is worked out                                                                                                                                   |
+| `cs_base`              | `value`, `from_base`, `to_base` (2, 10 or 16), `result`                                               | The conversion, two ways (Python's own and repeated division), which must agree                                                                                                                                                                                          |
+| `cs_signed`            | `representation` (`twos_complement`, `sign_magnitude`), then `bits` and `value`, or `width` (2 to 16) | With bits: their value. With a width: the rule for every pattern of it (two's complement: the leftmost bit is worth -2^(n-1), and inverting then adding 1 negates every pattern except the most negative, which maps to itself; sign and magnitude: sign bit, then size) |
+| `cs_logic_equivalence` | `left`, `right`, optional `equivalent` (default true)                                                 | Equivalent (or not) by truth table over all their letters, in OCR's notation                                                                                                                                                                                             |
 
 **Template items** (workstream T1, `docs/TEMPLATES.md`). Maths items generated by the maths
 engine from a template record `template: {id, version, seed}`. Before one is written, the content
@@ -216,7 +245,8 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (Pearson, AQA, OCR, Eduqas, WJEC, gov.uk) over https, and cached
+`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
+lead ruling 2026-12-01: both are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
@@ -245,6 +275,10 @@ location. The location must be checkable:
 - a spreadsheet (`.xlsx`, `.ods`) location is "sheet, row, cell" (for example `sheet
 French_required_words_(F), row 261, cell C261`), and the quote must equal that cell's text
   (decision 0010; not yet implemented in the checker, so such citations fail until it is);
+- a UK Act or regulation page is located by its Part (`Schedule 1, Part III`): the nearest
+  "Part …" heading before the quote must be that Part. Only a heading element on the page counts
+  (text extraction marks where each heading starts; the marks are kept as positions only, so a quote that runs across a heading still matches exactly), never a "See Part III" cross-reference in
+  the running text;
 - a web page has no pages, so its citations need a code; a location with neither a page nor a
   code fails. Anything the checker cannot confirm fails, for a person to fix.
 
@@ -274,6 +308,38 @@ quoted sources (and, for typed answers, a note of the marking normaliser's rules
 option, content outside the specification, unsupported claims or poor wording; any problem or
 an unsure reviewer fails. Tests use recorded fixtures only.
 
+**Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
+lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
+separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
+also sees the definition named in its grounded-writing note ("Decision 0008: … (the definition)
+that …"). A claim that matches a declared fact or definition is not `unsupported_claim`. The
+reviewer must still report `factual_error` for a declared fact or definition that is false or
+misapplied, and `unsupported_claim` for any claim that is neither cited nor declared. Its output
+lists `facts_relied_on`, recorded in the check notes ("relied on declared fact 1 (…)") so the
+reliance can be audited. The bar is unchanged: every declared fact still has to pass step 4b, and
+0008 items still go to a person.
+
+**Location-only citations and CS engine checks in the review (S5, agreed with S4, 2026-12-01).**
+A source cited by location only (decision 0013 for Pearson; the lead's ruling of 2026-12-01 for
+OCR) is shown to the reviewer as "cited by location only, by policy; no quoted text". The reviewer
+is told it places the topic in the specification, its missing text is not grounds for
+`outside_specification` or `unsupported_claim`, and it never supports a factual claim: only quoted
+sources, declared facts and definitions, and what the engine checked do. A citation by location
+only does not count as citing a claim. When a CS template item's `maths-engine` check passed
+(tool `revisionden-cs-engine`), the reviewer is shown that check's own record of what the
+template's recheck established, word for word (for example, for a Boolean choice question, that
+the marked option and no other has the truth table the question describes), and told the engine
+checked nothing else; a claim that is what the engine established is not `unsupported_claim`.
+Each template writes its own record, and the maths engine tests tie every statement in it to the
+check that backs it (lead ruling, 2026-12-01). A failed check says nothing.
+
+**Number answers in the blind check (S4, 2026-11-27).** A flashcard whose back is a number or a
+fraction, optionally with £ or a unit ("0.1", "1/4", "20 heads", "£121", "180°"), passes when the
+final value of the answer (after its last "=") equals it as a number, so "3/30 = 0.1" matches 0.1;
+any other back is still compared word for word. The final value must be a number on its own (an optional £ before it or a unit after it), so "75\*2", "75^2" and "75 or 76" never match. The number compare fails closed (lead ruling on #433): a number answer passes automatically only when it reads fully as a number, has the key's value, is in the key's form (the same fraction for a fraction key, no fraction otherwise), and after the number carries nothing, the key's own unit or word in a known spelling ("100 centimetres" for "100 cm", "20 head" for "20 heads"), or, when the key has no word, the unit the question asks for ("30000 cm²" for "How many cm² …?"). Anything else (another unit, money or a percentage against a key without one, "thousand", "recurring", a converted form such as "10%" for 0.1, text it cannot parse) is a mismatch, and a mismatch sends the item to individual review: a false mismatch costs a person a minute, a false pass hides a wrong key. One rule decides the text around the number, for every path: a currency sign stands alone or with its own unit's name ("£121", "£121 pounds"), never with anything else ("£121 thousand", "£121 cm", "£121p"); without a sign, the whole tail must be nothing, exactly one known unit spelling, or the key's own word. A test mutates every number key in the bank (other unit, "thousand", "recurring", %, £, $, other form, an extra word, and for currency keys the same with the sign kept) and requires each to fail. One to three letters that are not a unit are algebra, so "2" never matches a back of "2n". The prompt asks for plain calculator notation, never LaTeX, for number and worked answers. An answer written in LaTeX anyway is read into plain notation first (`scripts/verify/plain-notation.mjs`), by a design that cannot change a value (lead ruling on #510): every converted group is bracketed (`\frac{a}{b}` is `((a)/(b))`, `\sqrt{a}` is `sqrt(a)`, `^{a}` is `^(a)`), a converted group next to anything is joined by an explicit `*`, and the converted answer is compared only by the maths engine, never as text, so a conversion can never make a textual match. Worked expressions, worked solutions and plain numeric values (no unit, rounding or asked form) go to the engine; any other item answered in LaTeX goes to a person, and so does LaTeX the converter cannot read (a cube root, a subscript, a matrix, unbalanced braces, `\pm`, which the expression check would read as a single minus, a number just before a fraction, which may be a mixed number, or a command straight after `^` with no braces); each expected solution needs its own given solution. A property test evaluates each converted case at sample points against its intended value. A plain √ or ± is left to the maths engine's own notation rules (F27). A worked expression that is a number is compared
+the same way ("£75", "150/2 = 75"), after the answer passes the number form the item asks for (a fraction, simplest or improper fraction, standard or index form), so "2.4" never matches 12/5 asked as an improper fraction. A blind-answer test runs this compare over every item in the bank: each item's own key passes, and its key with an algebra letter or its fraction form dropped fails. Any other worked expression that is not written the same is
+sent to the maths engine's `expression` check, so "3.6v" matches 18v/5 and "3.5v" does not; the check keeps the item's required form (`answer.form`, or else `verify.form`). If the engine cannot run, the answer is not accepted and the note says the engine was unavailable.
+
 **Hints (S3-A-H, 2026-11-26).** A `hint` is educational content and goes through the same checks
 as the rest of the item (the adversarial review sees it; the blind answer does not). It is a one- or
 two-sentence nudge toward the method, grounded in the item's own steps, explanation and citations,
@@ -291,7 +357,10 @@ ones:
 
 - _Subject._ A numeric or expression answer may declare `answer.subject` (`t`, `f^-1(x)`). An answer
   written `<subject> = RHS` (spaces ignored) is then read as RHS; another letter, or no declared
-  subject, is not. In a student's working the final line may state the subject; with a letter
+  subject, is not. When a number answer's question names a letter that is not the answer (the
+  letter names a curve, a line or a class interval), the item says so with `answer.no_subject`, a
+  short reason; the S4 guard (`scripts/content/s4-marking.test.mjs`) requires one or the other
+  for every S4 number answer whose question has a lone or subscripted letter (Codex on #452). In a student's working the final line may state the subject; with a letter
   subject, a rearranging step may multiply or divide by anything without that letter (so
   `a t = v - u` to `t = (v - u)/a` follows), and a function-notation line such as
   `f^-1(x) = (x + 3)/2` follows from `y = (x + 3)/2`.
@@ -325,6 +394,13 @@ any control character other than tab and newline with a space, and `pnpm content
 any that reach content by hand, naming the field (for example
 `control character U+0000 in verification.checks[5].notes`). Postgres cannot store `\u0000` in
 jsonb, so one such character fails the whole content sync (22P05).
+
+**Modulus (step 5, S7).** `verify.expression`, `verify.equation`, answers and model-solution lines
+may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
+nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
+
+**Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
+`arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

@@ -1,5 +1,6 @@
 // Pipeline step 3 (docs/VERIFICATION.md): a model from a DIFFERENT provider answers the item
 // without seeing the answer. The step passes only if its answer matches, with high confidence.
+import { plainNotation } from './plain-notation.mjs';
 import { createPythonChecker } from '../content/maths-engine.mjs';
 import { stamp } from './record.mjs';
 import { sameAnswer } from '../../packages/core/src/answer-normalise.ts';
@@ -31,14 +32,20 @@ const SYSTEM =
   'independently. Give only the final answer in "answer". Say "low" confidence if the question ' +
   'is ambiguous, has more than one correct answer, or you are not sure.';
 
+// Plain notation is easier to compare than LaTeX (S4); plainNotation() still reads simple LaTeX.
+const PLAIN =
+  ' Write maths in plain calculator notation (sqrt() for roots, ^ for powers, * and /), never LaTeX.';
+
 const HOW = {
   multiple_choice: 'Reply with the number of the correct option only (for example "2").',
   numeric:
-    'Reply with the number (and unit if needed), written to the accuracy the question asks for.',
+    'Reply with the number (and unit if needed), written to the accuracy the question asks for.' +
+    PLAIN,
   short_answer: 'Reply with a short answer: a word, phrase or value.',
   flashcard: 'Reply with what belongs on the back of this flashcard, as briefly as possible.',
   worked_maths:
-    'Reply with the final answer only: all solutions separated by commas, or the expression.',
+    'Reply with the final answer only: all solutions separated by commas, or the expression.' +
+    PLAIN,
 };
 
 const HOW_FORMULA =
@@ -89,6 +96,176 @@ function closeEnough(given, expected, tolerance) {
   const b = toNumber(expected);
   if (a === null || b === null) return false;
   return Math.abs(a - b) <= (tolerance ?? 1e-9 * Math.max(1, Math.abs(b)));
+}
+
+/**
+ * Units of measure and their spellings (Codex on #433): a number flashcard answer that names a
+ * unit must name the same one as the back of the card ("100 km" is not "100 cm"). Count words such
+ * as "heads" or "people" are not units of measure, so they never block a match.
+ * A lone "p" (pence) is left out on purpose: "120p" may be algebra, so it stays word for word.
+ */
+const LENGTHS = {
+  mm: ['millimetre', 'millimeter'],
+  cm: ['centimetre', 'centimeter'],
+  m: ['metre', 'meter'],
+  km: ['kilometre', 'kilometer'],
+};
+const MEASURE_SPELLINGS = {
+  ...Object.fromEntries(
+    Object.entries(LENGTHS).map(([u, w]) => [u, [u, ...w, ...w.map((x) => `${x}s`)]]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(LENGTHS).flatMap(([u, w]) => [
+      [
+        `${u}²`,
+        [`${u}^2`, `${u}2`, ...w.flatMap((x) => [`square ${x}`, `square ${x}s`, `sq ${u}`])],
+      ],
+      [`${u}³`, [`${u}^3`, `${u}3`, ...w.flatMap((x) => [`cubic ${x}`, `cubic ${x}s`])]],
+    ]),
+  ),
+  mg: ['milligram', 'milligrams'],
+  g: ['gram', 'grams', 'gramme', 'grammes'],
+  kg: ['kilogram', 'kilograms', 'kilo', 'kilos'],
+  t: ['tonne', 'tonnes'],
+  ml: ['millilitre', 'millilitres', 'milliliter', 'milliliters'],
+  l: ['litre', 'litres', 'liter', 'liters'],
+  s: ['sec', 'secs', 'second', 'seconds'],
+  min: ['mins', 'minute', 'minutes'],
+  h: ['hr', 'hrs', 'hour', 'hours'],
+  day: ['days'],
+  week: ['weeks'],
+  year: ['years', 'yr', 'yrs'],
+  '°': ['degree', 'degrees', 'deg'],
+  rad: ['radian', 'radians'],
+  '£': ['pound', 'pounds', 'gbp'],
+  $: ['dollar', 'dollars', 'usd'],
+  pence: [],
+  // Imperial units are never the metric unit on a card, so naming one is a mismatch.
+  in: ['inch', 'inches'],
+  ft: ['foot', 'feet'],
+  yd: ['yard', 'yards'],
+  mile: ['miles'],
+  lb: ['lbs', 'pound weight'],
+  oz: ['ounce', 'ounces'],
+  st: ['stone', 'stones'],
+  pt: ['pint', 'pints'],
+  gal: ['gallon', 'gallons'],
+  '°c': ['degrees celsius', 'degree celsius'],
+  '%': ['percent', 'per cent'],
+  'km/h': ['kph', 'kilometres per hour', 'kilometers per hour'],
+  'm/s': ['metres per second', 'meters per second'],
+  mph: ['miles per hour'],
+};
+const MEASURE = new Map(
+  Object.entries(MEASURE_SPELLINGS).flatMap(([unit, spellings]) =>
+    [unit, ...spellings].map((s) => [s, unit]),
+  ),
+);
+
+/** True when `word` is a unit of measure the blind check knows ("g", "cm", "hours"). */
+export function isMeasureUnit(word) {
+  return MEASURE.has(String(word).trim().toLowerCase().replace(/\s+/g, ' '));
+}
+
+const tailText = (t) => String(t).trim().toLowerCase().replace(/\s+/g, ' ').replace(/\.$/, '');
+const singular = (w) => w.replace(/(?:es|s)$/, '');
+
+/**
+ * The final value of an answer as { value, sign, tail }, or null when it is not one number with
+ * at most a currency sign before it and words after it (Codex on #433). "£121" is 121 with sign £;
+ * "3.6 km/h" is 3.6 with tail "km/h"; "20 heads" is 20 with tail "heads". The whole number,
+ * decimals and fractions included, comes first; "75*2", "75 or 76" and "x = 3, 4" are not numbers.
+ * Whether the sign and tail are allowed is decided only by leftover().
+ */
+function readNumber(text) {
+  let t = finalValue(text).replace(/,(?=\d{3})/g, '');
+  const money = /^[£$]\s*/.exec(t);
+  if (money) t = t.slice(money[0].length);
+  const m = /^(-?\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)\s*((?:\^[23]|[^\d=])*)$/.exec(t.trim());
+  if (!m) return null;
+  const tail = tailText(m[2]);
+  if (/^\^|[*+()<>]|\b(?:or|and)\b/.test(tail)) return null;
+  return { value: m[1].replace(/\s+/g, ''), sign: money ? money[0].trim() : null, tail };
+}
+
+/**
+ * The single rule for the text around a number (lead ruling on #433): { unit, word } for what it
+ * says, or null when it is not allowed. A currency sign stands alone or with its own unit's name
+ * after it ("£121", "£121 pounds"); anything else after a sign ("£121 thousand", "£121 cm",
+ * "£121p") is not allowed. Without a sign, the whole tail is either nothing, exactly one known unit
+ * spelling ("cm", "centimetres", "%"), or a word kept for comparison with the key's own word.
+ */
+function leftover(r) {
+  const tail = r.tail;
+  // The whole tail must be one unit spelling ("35 thousand percent" is not %; Codex on #433).
+  const unit = tail === '' ? null : (MEASURE.get(tail) ?? null);
+  if (r.sign) return tail === '' || unit === r.sign ? { unit: r.sign, word: null } : null;
+  if (tail === '') return { unit: null, word: null };
+  return unit ? { unit, word: null } : { unit: null, word: tail };
+}
+
+/** One to three letters that are not a unit ("2n", "120p") may be algebra, so never a number. */
+const algebraTail = (r) => !r.sign && /^[a-z]{1,3}$/.test(r.tail) && !MEASURE.has(r.tail);
+
+/** The unit a question asks for ("How many cm² are there in 3 m²?" asks for cm²), or null. */
+function askedUnit(prompt) {
+  const text = String(prompt ?? '');
+  const patterns = [
+    /how many\s+(.+?)\s+(?:are|is|in|does|do|did|will|would|can|has|have|were|was|make|fit)\b/i,
+    /how many\s+([^?]+?)\s*\?/i,
+    /\b(?:answer|it|this|result)\s+in\s+([^.?,;]+)/i,
+    /\b(?:in|to)\s+([^\s.?,;]+(?:\s+[a-z]+)?)\s*[.?]?\s*$/i,
+  ];
+  for (const re of patterns) {
+    const m = re.exec(text);
+    if (!m) continue;
+    const whole = tailText(m[1]);
+    const unit = MEASURE.get(whole) ?? MEASURE.get(whole.split(' ')[0]);
+    if (unit) return unit;
+  }
+  return null;
+}
+
+/**
+ * Whether answer `a` is, provably, the key's number (lead ruling on #433: the blind check fails
+ * closed). It passes only when the answer reads fully as a number, has the same value, is in the
+ * same form (the same fraction for a fraction key, no fraction otherwise), and after the number
+ * carries either nothing, the key's own unit or word in a known spelling ("100 centimetres" for
+ * "100 cm", "20 head" for "20 heads"), or, when the key has no word, the unit the question asks
+ * for. Anything else (another unit, money or a percentage against a key without one, "thousand",
+ * "recurring", a different form, text the reader cannot parse) is a mismatch, which sends the item
+ * to individual review: a false mismatch costs a person a minute, a false pass hides a wrong key.
+ */
+function sameNumber(a, key, prompt) {
+  const got = readNumber(a);
+  if (!got || algebraTail(got)) return false;
+  const fraction = (v) => v.includes('/');
+  if (fraction(key.value) ? got.value !== key.value : fraction(got.value)) return false;
+  const g = leftover(got);
+  const k = leftover(key);
+  if (!g || !k) return false;
+  if (g.unit || g.word) {
+    if (k.unit) {
+      if (g.unit !== k.unit) return false;
+    } else if (k.word) {
+      if (!g.word || singular(g.word) !== singular(k.word)) return false;
+    } else if (!g.unit || g.unit !== askedUnit(prompt)) return false;
+  }
+  return closeEnough(got.value, key.value);
+}
+
+/** The forms inForm reads (answer.form); verify.form may also name an algebra form. */
+const NUMBER_FORMS = new Set([
+  'fraction',
+  'simplest_fraction',
+  'improper_fraction',
+  'standard_form',
+  'index_form',
+]);
+
+/** The value after the last "=" ("3/30 = 0.1" gives "0.1"), as text. */
+function finalValue(text) {
+  return String(text).split('=').pop().trim();
 }
 
 function sameValue(given, expected) {
@@ -161,8 +338,18 @@ function expectation(item) {
           ),
       };
     }
-    case 'flashcard':
-      return { expected: item.back, matches: (a) => words(a) === words(item.back) };
+    case 'flashcard': {
+      // A number on the back (S4): compare the final value of the answer as a number, so
+      // "3/30 = 0.1" matches 0.1 and "20" matches "20 heads". Words stay word for word. Units
+      // and words after the number follow sameNumber (Codex on #433).
+      const key = readNumber(item.back);
+      const numeric = key !== null && !algebraTail(key) && leftover(key) !== null;
+      return {
+        expected: item.back,
+        matches: (a) =>
+          words(a) === words(item.back) || (numeric && sameNumber(a, key, item.front)),
+      };
+    }
     case 'worked_maths':
       if (item.answer.solutions) {
         const want = item.answer.solutions;
@@ -180,8 +367,21 @@ function expectation(item) {
       }
       return {
         expected: item.answer.expression,
-        matches: (a) =>
-          tight(withoutSubject(String(a), item.answer.subject)) === tight(item.answer.expression),
+        matches: (a) => {
+          const given = withoutSubject(String(a), item.answer.subject);
+          // The asked number form first, as for numeric items (Codex on #433): 12/5, never 2.4.
+          // Algebra forms (factorised, expanded) are the maths engine's to judge.
+          const form = item.answer.form ?? item.verify?.form;
+          if (NUMBER_FORMS.has(form)) {
+            const said = withoutSubject(words(withMinus(String(a))), item.answer.subject);
+            if (!inForm(said, form)) return false;
+          }
+          if (tight(given) === tight(item.answer.expression)) return true;
+          // A number answer (S4): compare the final value as a number ("£75", "150/2 = 75"); a
+          // unit must be the one the question asks for (Codex on #433).
+          const key = { value: item.answer.expression, sign: null, tail: '' };
+          return isPlainNumber(item.answer.expression) && sameNumber(given, key, item.prompt);
+        },
       };
     default:
       return null;
@@ -233,6 +433,97 @@ async function formulaVerdict(item, answer, maths) {
   return { ok: Boolean(result?.ok) && missing.length === 0, notes };
 }
 
+/** A worked expression answer compared by the maths engine's expression check. { ok, notes }. */
+async function expressionVerdict(item, answer, maths) {
+  const given = withoutSubject(String(answer), item.answer.subject).trim();
+  let result;
+  try {
+    [result] = await maths([
+      {
+        id: item.id,
+        kind: 'expression',
+        expression: item.answer.expression,
+        answer: given,
+        form: item.answer.form ?? item.verify?.form,
+        subject: item.answer.subject,
+      },
+    ]);
+  } catch (error) {
+    return {
+      ok: false,
+      notes: [
+        `maths engine unavailable, so the answer is not accepted: ${error.message.split('\n')[0]}`,
+      ],
+    };
+  }
+  return {
+    ok: Boolean(result?.ok),
+    notes: [`maths engine: ${result?.ok ? 'same expression' : 'not the same expression'}`],
+  };
+}
+
+/** Whether the maths engine's expression check finds the same value; an engine error is a no. */
+async function engineAgrees(item, expected, given, maths) {
+  try {
+    const [result] = await maths([
+      { id: item.id, kind: 'expression', expression: String(expected), answer: given },
+    ]);
+    return result?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+const VIA_ENGINE = 'answer was written in LaTeX, so only the maths engine compares it';
+
+/**
+ * An answer read from LaTeX is compared only by the maths engine, never as text, so a conversion
+ * can never make a textual match (lead ruling on #510). Items the engine cannot compare (words,
+ * units, rounding or an asked form on a number) go to a person. { ok, notes }.
+ */
+async function latexVerdict(item, answer, maths) {
+  if (item.type === 'worked_maths' && typeof item.answer?.expression === 'string') {
+    const verdict = await expressionVerdict(item, answer, maths);
+    return { ok: verdict.ok, notes: [VIA_ENGINE, ...verdict.notes] };
+  }
+  if (item.type === 'worked_maths' && Array.isArray(item.answer?.solutions)) {
+    const want = item.answer.solutions;
+    const got = solutionsOf(answer);
+    // Each expected solution needs its own given solution, so a repeat never stands in for a
+    // missing one (Codex on #510).
+    const unused = [...got];
+    let ok = got.length === want.length;
+    for (const w of want) {
+      if (!ok) break;
+      let found = -1;
+      for (let k = 0; k < unused.length && found < 0; k++) {
+        if (await engineAgrees(item, w, unused[k], maths)) found = k;
+      }
+      if (found < 0) ok = false;
+      else unused.splice(found, 1);
+    }
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} solutions`] };
+  }
+  const value = item.answer?.value;
+  if (
+    item.type === 'numeric' &&
+    isPlainNumber(value) &&
+    !item.answer.form &&
+    !item.answer.unit &&
+    !roundingOf(item.answer)
+  ) {
+    const given = withoutSubject(answer, item.answer.subject).trim();
+    const ok = await engineAgrees(item, value, given, maths);
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} value`] };
+  }
+  return {
+    ok: false,
+    notes: [
+      'answer was written in LaTeX and this item can only be compared as written, so a person must check',
+    ],
+  };
+}
+
 const record = (provider, modelVersion, result, notes, now) => ({
   name: 'blind-answer',
   result,
@@ -271,12 +562,31 @@ export async function runBlindAnswer(
     schema: ANSWER_SCHEMA,
     schemaName: 'blind_answer',
   });
-  const formula = item.back_formula ? await formulaVerdict(item, output.answer, maths) : null;
-  const matches = formula ? formula.ok : want.matches(output.answer);
+  // LaTeX read as plain notation (S4); LaTeX it cannot read is a mismatch, never a guess.
+  const answer = plainNotation(output.answer);
+  const unread = answer === null;
+  const converted = !unread && answer !== String(output.answer);
+  const formula = item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
+  const latex = converted && !formula ? await latexVerdict(item, answer, maths) : null;
+  let matches = !unread && (formula ? formula.ok : latex ? latex.ok : want.matches(answer));
+  // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
+  const engine =
+    !matches &&
+    !unread &&
+    !converted &&
+    item.type === 'worked_maths' &&
+    typeof item.answer?.expression === 'string' &&
+    !isPlainNumber(item.answer.expression)
+      ? await expressionVerdict(item, answer, maths)
+      : null;
+  if (engine) matches = engine.ok;
   const sure = output.confidence === 'high';
   const notes = [
-    `model answered "${output.answer}"; expected "${formula ? item.back_formula.formula : want.expected}"`,
+    `model answered "${output.answer}"${converted ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
+    ...(unread ? ['answer has LaTeX the check cannot read, so it is not accepted'] : []),
     ...(formula ? formula.notes : []),
+    ...(latex ? latex.notes : []),
+    ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
   ].join('; ');
   const result = matches && sure ? 'pass' : 'fail';

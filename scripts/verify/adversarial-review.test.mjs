@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reviewPrompt, runAdversarialReview, PROBLEM_KINDS } from './adversarial-review.mjs';
+import {
+  reviewPrompt,
+  runAdversarialReview,
+  PROBLEM_KINDS,
+  REVIEW_SCHEMA,
+} from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
@@ -233,4 +238,198 @@ test('the reviewer is told only what the maths engine really checked, never the 
   const c = reviewPrompt(choice).prompt;
   assert.doesNotMatch(c, /The maths engine has checked/);
   assert.match(c, /hint is a method nudge/i);
+});
+
+const withFacts = {
+  ...item,
+  facts: [
+    {
+      statement: 'Angles on a straight line add up to 180°.',
+      ask: 'What do angles on a line add up to?',
+    },
+    {
+      statement: 'Vertically opposite angles are equal.',
+      ask: 'How are vertically opposite angles related?',
+    },
+  ],
+};
+
+test('the reviewer sees declared facts and is told they are checked at step 4b (S4)', () => {
+  const { prompt } = reviewPrompt(withFacts);
+  assert.match(prompt, /Declared standard facts/);
+  assert.match(prompt, /1\. Angles on a straight line add up to 180°\./);
+  assert.match(prompt, /2\. Vertically opposite angles are equal\./);
+  assert.match(prompt, /not unsupported_claim/);
+  assert.match(prompt, /false or misapplied/);
+  assert.match(prompt, /neither cited nor declared/);
+  assert.match(prompt, /facts_relied_on/);
+});
+
+test('an item without facts or definitions gets no declared-facts section', () => {
+  assert.doesNotMatch(reviewPrompt(item).prompt, /Declared standard (facts|definitions)/);
+});
+
+test('a decision-0008 definition from the writing note is shown as declared (S4)', () => {
+  const defined = {
+    ...item,
+    needs_human_approval: true,
+    verification: {
+      ...item.verification,
+      checks: [
+        {
+          name: 'grounded-writing',
+          result: 'pass',
+          notes:
+            'Written from the spec. Decision 0008: the item rests on a standard definition (a bearing is measured clockwise from north) that the cited specification point names but does not define, so needs_human_approval is set.',
+        },
+      ],
+    },
+  };
+  const { prompt } = reviewPrompt(defined);
+  assert.match(prompt, /Declared standard definitions/);
+  assert.match(prompt, /a bearing is measured clockwise from north/);
+  assert.match(prompt, /approved individually by a person/);
+});
+
+test('the review schema asks which declared facts were relied on', () => {
+  assert.ok(REVIEW_SCHEMA.required.includes('facts_relied_on'));
+  assert.equal(REVIEW_SCHEMA.properties.facts_relied_on.type, 'array');
+});
+
+test('the facts relied on are recorded in the check notes for audit (S4)', async () => {
+  const r = await runAdversarialReview(
+    withFacts,
+    fake({ problems: [], confidence: 'high', facts_relied_on: [1] }),
+    { now: AT },
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(
+    r.check.notes,
+    /no problems found; relied on declared fact 1 \(Angles on a straight line add up to 180°\.\)/,
+  );
+});
+
+test('a reviewer that relies on no declared fact records nothing extra', async () => {
+  const r = await runAdversarialReview(item, fake({ problems: [], confidence: 'high' }), {
+    now: AT,
+  });
+  assert.equal(r.check.notes, 'no problems found');
+});
+
+const noted = (notes) => ({
+  ...item,
+  needs_human_approval: true,
+  verification: {
+    ...item.verification,
+    checks: [{ name: 'grounded-writing', result: 'pass', notes }],
+  },
+});
+
+test('every 0008 note format in the bank is shown to the reviewer (Codex on #433)', () => {
+  // Formats copied from real items: n15-0004 ("), which ...") and a3-0101 ("(decision 0008)").
+  const n15 = noted(
+    'Written from the spec. Decision 0008: the answer rests on the standard definition of an error interval (rounding: lower bound ≤ x < upper bound; truncation: stated value ≤ x < next value), which the 1MA1 spec names (N15) but does not define, so needs_human_approval is set. Hint added.',
+  );
+  assert.match(
+    reviewPrompt(n15).prompt,
+    /standard definition of an error interval \(rounding: lower bound/,
+  );
+  assert.doesNotMatch(reviewPrompt(n15).prompt, /Hint added/);
+  const a3 = noted(
+    'Question scope cited (spec A3). The answer rests on the specification point naming the term plus a standard definition (decision 0008): needs individual human approval.',
+  );
+  assert.match(
+    reviewPrompt(a3).prompt,
+    /Declared standard definitions[\s\S]*plus a standard definition \(decision 0008\)/,
+  );
+});
+
+// Decision 0013 and the lead's OCR ruling (2026-12-01), shape agreed with S4: a board document
+// cited by location only has no quoted text by policy. That is no reason to fail an item, but a
+// location never backs a factual claim: only quoted sources, declared facts and engine checks do.
+const located = {
+  source_type: 'location',
+  publisher: 'Fixture board',
+  title: 'Fixture specification',
+  document_ref: 'FIXTURE-2',
+  url: 'https://example.org/fixture-spec.pdf',
+  location: 'FIXTURE 1.2(a) (page 3; PDF page 9)',
+  supports: ['question'],
+};
+
+test('a location-only citation is shown as cited by location by policy, not as a missing quote', () => {
+  const both = draftItem('fixture-loc', [located, quoted({ quote: 'fixture quoted words' })]);
+  const { prompt } = reviewPrompt(both);
+  assert.match(prompt, /cited by location only, by policy; no quoted text/);
+  assert.doesNotMatch(prompt, /no quote yet/);
+  assert.match(prompt, /FIXTURE 1\.2\(a\)/);
+  assert.match(prompt, /not grounds for outside_specification or unsupported_claim/);
+  assert.match(prompt, /never supports a factual claim/);
+  assert.match(
+    prompt,
+    /only quoted sources, declared facts and definitions, and what the engine checked/,
+  );
+});
+
+test('an item with only quoted sources gets no location note, and a missing quote is still missing', () => {
+  assert.doesNotMatch(reviewPrompt(item).prompt, /cited by location only/);
+  const unquoted = draftItem('fixture-unquoted', [quoted({ quote: undefined })]);
+  assert.match(reviewPrompt(unquoted).prompt, /no quote yet/);
+});
+
+const csChecked = (result) =>
+  draftItem('fixture-cs', [located, quoted()], {
+    type: 'short_answer',
+    answer: { accepted: ['00101100'] },
+    verification: {
+      status: 'draft',
+      version: 1,
+      checks: [
+        {
+          name: 'maths-engine',
+          result,
+          tool: 'revisionden-cs-engine',
+          tool_version: 'fixture v1',
+          at: '2026-12-01T00:00:00Z',
+          notes: 'The CS engine wrote the answer and a second method agreed.',
+        },
+      ],
+    },
+  });
+
+// Lead ruling 2026-12-01: tell the reviewer exactly what the recheck established for this item,
+// nothing more: the CS engine check's own record (written per template, tied to its check by
+// services/maths tests), shown word for word.
+test('the reviewer sees what the CS engine established, word for word, only when its recheck passed', () => {
+  const passed = reviewPrompt(csChecked('pass')).prompt;
+  assert.match(
+    passed,
+    /The CS engine checked this item\. Its record of what its recheck established: "The CS engine wrote the answer and a second method agreed\." It checked nothing else\./,
+  );
+  const failed = reviewPrompt(csChecked('fail')).prompt;
+  assert.doesNotMatch(failed, /CS engine checked this item/);
+  const otherTool = csChecked('pass');
+  otherTool.verification.checks[0].tool = 'revisionden-maths-templates';
+  assert.doesNotMatch(reviewPrompt(otherTool).prompt, /CS engine checked this item/);
+});
+
+test('a CS item with no declared facts still sees what the engine established (S4)', () => {
+  const plain = csChecked('pass');
+  assert.equal(plain.facts, undefined);
+  const { prompt } = reviewPrompt(plain);
+  assert.match(prompt, /Its record of what its recheck established/);
+  assert.doesNotMatch(prompt, /Declared standard facts/);
+});
+
+test('a claim the engine checked is not unsupported, alongside declared facts', () => {
+  const withBoth = { ...csChecked('pass'), facts: withFacts.facts };
+  const { prompt } = reviewPrompt(withBoth);
+  assert.match(
+    prompt,
+    /matches a declared fact or definition, or is what the engine established, is not unsupported_claim/,
+  );
+  assert.match(prompt, /neither cited nor declared/);
+  assert.match(prompt, /A citation by location only does not count as citing a claim\./);
+  const factsOnly = reviewPrompt(withFacts).prompt;
+  assert.doesNotMatch(factsOnly, /or is what the engine established/);
 });
