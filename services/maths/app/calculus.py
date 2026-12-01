@@ -33,7 +33,7 @@ In these checks the letter e is Euler's number.
 """
 
 from sympy import (
-    Expr, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo,
+    Expr, Function, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo,
     preorder_traversal, solve, solveset, zoo,
 )
 from sympy.calculus.util import continuous_domain
@@ -72,13 +72,32 @@ def read(text: str, evaluate: bool = True) -> Expr:
     return parse(text, evaluate=evaluate, exact=True, euler=True)
 
 
-def defined_on(function: Expr, x: Symbol, within=S.Reals):
-    """The real values of x (inside ``within``) where the function itself is defined.
+def _evaluated(tree: Expr) -> Expr:
+    """An unevaluated tree, evaluated in the ordinary way."""
+    return tree.func(*[_evaluated(arg) for arg in tree.args]) if tree.args else tree
 
-    Differentiating can lose this: ln(x) is only defined for x > 0, but its derivative 1/x has a
-    value at -1. Every method solves and evaluates on the function's own domain.
+
+def written_domain(text: str, x: Symbol, within=S.Reals):
+    """The real values of x (inside ``within``) where the expression AS WRITTEN is defined.
+
+    The one domain decision for every rule. Reading x^3/x gives x^2, which is defined at 0, and
+    differentiating ln(x) gives 1/x, which is defined at -1; the written function is defined at
+    neither. So the domain is taken from the unevaluated expression: every denominator, root,
+    logarithm and other restricted part counts, whether or not it would cancel.
     """
-    return continuous_domain(function, x, within)
+    domain = within
+    for part in preorder_traversal(read(text, evaluate=False)):
+        if part.is_Pow and part.exp.is_Integer and part.exp > 0:
+            continue
+        if not (part.is_Pow or isinstance(part, Function)):
+            continue
+        piece = part.func(*[_evaluated(arg) for arg in part.args])
+        if x not in piece.free_symbols:
+            if piece.has(zoo, nan, oo, -oo) or piece.is_real is False:
+                raise ValueError(f"{text} is not defined in the real numbers")
+            continue
+        domain = domain & continuous_domain(piece, x, within)
+    return domain
 
 
 def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
@@ -107,7 +126,8 @@ def written_here(text: str, values: dict, what: str) -> None:
 def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
              written: str | None = None) -> Expr:
     """The expression's value at a point, or an error when it is not defined there."""
-    if defined_on(expr, x).contains(point) is not S.true:
+    domain = continuous_domain(expr, x, S.Reals) if written is None else written_domain(written, x)
+    if domain.contains(point) is not S.true:
         raise ValueError(f"{what} is not defined at {x} = {point}")
     if written is not None:
         written_here(written, {x: point}, what)
@@ -141,7 +161,7 @@ def integral_value(check: dict) -> Expr:
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
     function, lower, upper = read(check["function"]), read(check["lower"]), read(check["upper"])
-    if Interval(Min(lower, upper), Max(lower, upper)).is_subset(defined_on(function, x)) is not True:
+    if Interval(Min(lower, upper), Max(lower, upper)).is_subset(written_domain(check["function"], x)) is not True:
         raise ValueError(f"{check['function']} is not defined all the way from "
                          f"{check['lower']} to {check['upper']}")
     value = integrate(function, (x, lower, upper))
@@ -207,7 +227,7 @@ def derivative_roots(check: dict) -> str | None:
     order = _order(check)
     function = read(check["function"])
     # Only where the function itself is defined: ln(x) - x^2/2 has no stationary point at -1.
-    found = solveset(diff(function, x, order), x, domain=defined_on(function, x, _interval(check)))
+    found = solveset(diff(function, x, order), x, domain=written_domain(check["function"], x, _interval(check)))
     if not found.is_FiniteSet:
         # A periodic derivative is zero endlessly often: never accept part of the set.
         raise ValueError("the derivative is not zero at a finite set of values: give an interval "
