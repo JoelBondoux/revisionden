@@ -117,12 +117,27 @@ test('pull requests edit row files, never the generated page; trains must commit
   assert.match(stale.reason, /pnpm workstreams:build/);
 });
 
-test('the committed page is exactly what the row files build (G14b)', async () => {
-  const committed = readFileSync(new URL('../docs/WORKSTREAMS.md', import.meta.url), 'utf8');
+test('the row files are valid and every row reaches the built page (G14b)', async () => {
+  // Not "committed page == build": a feature PR edits only its row file and leaves the
+  // generated page alone, so that equality holds only on merge trains, where the Workstreams
+  // page check (pageCheck, train/*) enforces it (Codex on #540).
   const template = readFileSync(new URL(`../${TEMPLATE}`, import.meta.url), 'utf8');
   const rows = readRows(new URL(`../${ROWS_DIR}/`, import.meta.url));
   assert.deepEqual(rowProblems(rows, template), []);
-  assert.equal(await buildPage(template, rows), committed);
+  const built = await buildPage(template, rows);
+  const cells = (line) =>
+    line
+      .split('|')
+      .slice(1, -1)
+      .map((c) => c.trim())
+      .join('|');
+  const builtRows = new Set(
+    built
+      .split('\n')
+      .filter((l) => l.startsWith('|'))
+      .map(cells),
+  );
+  for (const r of rows) assert.ok(builtRows.has(cells(r.row)), `${r.id} is on the built page`);
 });
 
 test('reading the row files skips only the page template, so the $ row (_24.md) is kept', async () => {

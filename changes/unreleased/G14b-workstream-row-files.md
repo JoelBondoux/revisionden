@@ -5,3 +5,4 @@
 ### Fixed
 
 - G14b: `pnpm workstreams:dedupe` dated rows with plain `git blame`, so a formatting commit could make a stale duplicate row look newest (Codex on #537). It now blames with `-w` and skips every commit that changed the page only in whitespace; the migration was regenerated with it, which keeps the newer W (UX-1 in review) and Q (Q8) rows. History-backed test in `scripts/workstreams.test.mjs`.
+- G14b: the script tests no longer require the committed `docs/WORKSTREAMS.md` to equal the build, which failed every feature PR that edits only its row file (Codex on #540). They check that the row files are valid and every row reaches the built page; exact equality stays a merge-train-only check (Workstreams page check on `train/...`).
