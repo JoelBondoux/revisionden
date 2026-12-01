@@ -1,0 +1,646 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-01",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 1 and 0. How many times does Q change value over the four rising edges?",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Write down Q after each rising edge, starting from its first value, and count the changes.",
+    "explanation": "Q goes 0, 1, 1, 1, 0: it changes 2 times.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:13Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:19Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:21Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-02",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 0, 1 and 0. How many times does Q change value over the four rising edges?",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Write down Q after each rising edge, starting from its first value, and count the changes.",
+    "explanation": "Q goes 1, 0, 0, 1, 0: it changes 3 times.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:14Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:22Z",
+          "notes": "model answered \"2\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:25Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-03",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 0. How many times does Q change value over the four rising edges?",
+    "answer": { "accepted": ["3"] },
+    "marks": 1,
+    "hint": "Write down Q after each rising edge, starting from its first value, and count the changes.",
+    "explanation": "Q goes 1, 0, 1, 1, 0: it changes 3 times.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:14Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:27Z",
+          "notes": "model answered \"2\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:28Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-04",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 0 and 0. What is Q just after the 4th rising edge?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "At a rising edge, look only at D at that moment.",
+    "explanation": "At the 4th rising edge D is 0, so Q becomes 0 and holds it until the next rising edge.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:29Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:31Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-05",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 1. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 0, 0 and 1. How many times does Q change value over the four rising edges?",
+    "answer": { "accepted": ["2"] },
+    "marks": 1,
+    "hint": "Write down Q after each rising edge, starting from its first value, and count the changes.",
+    "explanation": "Q goes 1, 1, 0, 0, 1: it changes 2 times.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:32Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:33Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-06",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 1, 1, 1 and 0. What is Q just after the 1st rising edge?",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "At a rising edge, look only at D at that moment.",
+    "explanation": "At the 1st rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:35Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:36Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-d-type-flip-flop-07",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-d-type-flip-flop",
+    "expected_seconds": 90,
+    "prompt": "A D type flip-flop changes its output Q only at a rising edge of the clock: at each rising edge Q takes the value D has at that moment, and between rising edges Q holds its value. Q starts at 0. At the 1st, 2nd, 3rd and 4th rising edges D is 0, 1, 1 and 1. What is Q just after the 2nd rising edge?",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "At a rising edge, look only at D at that moment.",
+    "explanation": "At the 2nd rising edge D is 1, so Q becomes 1 and holds it until the next rising edge.",
+    "facts": [
+      {
+        "statement": "A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.",
+        "ask": "How does the output of a D type flip-flop respond to its D input and the clock?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop", "version": 2, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-d-type-flip-flop v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-d-type-flip-flop (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, simulating the flip-flop edge by edge; the two agreed. The recheck established that the answer follows from simulating Q at each rising edge."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:37Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:38Z",
+          "notes": "no problems found; relied on declared fact 1 (A D type flip-flop is edge-triggered: at each rising edge of the clock its output Q takes the value of the D input, and Q holds that value until the next rising edge.)"
+        }
+      ]
+    }
+  }
+]

@@ -58,7 +58,8 @@
           "result": "pass",
           "tool": "review-model",
           "tool_version": "1",
-          "at": "2026-11-24T12:00:00Z"
+          "at": "2026-11-24T12:00:00Z",
+          "notes": "2 of 2 runs passed. | run 1 (fixture-run-1): no problems found | run 2 (fixture-run-2): no problems found"
         },
         {
           "name": "maths-engine",

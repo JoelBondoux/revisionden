@@ -63,6 +63,7 @@ import type { MathsEngine } from '../learning/maths-engine';
 import { awardXp, getProgress } from '../learning/progress';
 import { creditableXp } from '../daily-limit/state';
 import { topicAndDescendants } from '../learning/topic-tree';
+import { pickableFor } from '../learning/tier-filter';
 import {
   findConfidence,
   findEasier,
@@ -146,13 +147,13 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const selectable = selectableItem(config.serveDraftContent, mathsEngine !== undefined);
   const lessonReady = lessonReadyItem(config.serveDraftContent, mathsEngine !== undefined);
 
-  /** Servable items with their topic titles, in a stable order. */
-  async function loadItems(where: SQL, limit?: number) {
+  /** Items this student may be picked (tier filter, F30), with topic titles, in a stable order. */
+  async function loadItems(studentId: string, where: SQL, limit?: number) {
     const query = db
       .select({ item: items, topicTitle: topics.title, subjectId: topics.subjectId })
       .from(items)
       .innerJoin(topics, eq(topics.id, items.topicId))
-      .where(and(selectable, where))
+      .where(and(await pickableFor(db, studentId, selectable), where))
       .orderBy(asc(items.difficulty), asc(items.contentId));
     return limit === undefined ? query : query.limit(limit);
   }
@@ -167,7 +168,9 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   }
 
   async function subjectLesson(studentId: string, subjectId: string, count: number) {
-    const rows = (await loadItems(eq(topics.subjectId, subjectId))).filter((r) => !isPilotStep(r));
+    const rows = (await loadItems(studentId, eq(topics.subjectId, subjectId))).filter(
+      (r) => !isPilotStep(r),
+    );
     const levels = await masteryByTopic(studentId);
     const dueCards = await db
       .select({ itemId: flashcards.itemId, dueAt: flashcards.dueAt })
@@ -204,7 +207,8 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   async function withWarmUps(studentId: string, subjectId: string | undefined, list: LearnItem[]) {
     if (!subjectId) return list;
     // A warm-up already in the lesson moves to the front instead of showing twice.
-    const warm = await warmUps(db, selectable, studentId, [subjectId], clock.now());
+    const pickable = await pickableFor(db, studentId, selectable);
+    const warm = await warmUps(db, pickable, studentId, [subjectId], clock.now());
     const warmIds = new Set(warm.map((i) => i.id));
     return [...warm, ...list.filter((i) => !warmIds.has(i.id))];
   }
@@ -215,7 +219,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     if (query.topicId) {
       // A unit's id gives its challenge: items from every topic in the unit.
       const topicIds = await topicAndDescendants(db, query.topicId);
-      const loaded = await loadItems(inArray(items.topicId, topicIds));
+      const loaded = await loadItems(studentId, inArray(items.topicId, topicIds));
       // The interactive pilot (W8) leads a weak-spot topic's lesson and is otherwise left out.
       const show =
         loaded.some(isPilotStep) &&
@@ -233,6 +237,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
 
   app.get('/command-words', async (c) => {
     const rows = await loadItems(
+      c.var.student.studentId,
       sql`${items.tags} @> ${JSON.stringify([COMMAND_WORD_TAG])}::jsonb`,
     );
     return c.json(lessonResponse(rows.map((r) => toLearnItem(r.item, r.topicTitle))));
@@ -262,7 +267,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
       .select({ topicId: topics.id, title: topics.title, items: sql<number>`count(*)::int` })
       .from(items)
       .innerJoin(topics, eq(topics.id, items.topicId))
-      .where(and(lessonReady, eq(topics.subjectId, subjectId)))
+      .where(and(await pickableFor(db, studentId, lessonReady), eq(topics.subjectId, subjectId)))
       .groupBy(topics.id, topics.title)
       .orderBy(asc(topics.id));
     const levels = await masteryByTopic(studentId);
@@ -288,7 +293,7 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
 
   app.post('/starting-tests', async (c) => {
     const { subjectId } = await readJson(c, StartingTestRequestSchema);
-    const rows = await loadItems(eq(topics.subjectId, subjectId));
+    const rows = await loadItems(c.var.student.studentId, eq(topics.subjectId, subjectId));
     const now = clock.now();
     const picked = pickStartingTest(
       rows.map(({ item }) => ({
@@ -497,11 +502,12 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     // Help after a miss: a similar question (unless this was the retry), an easier one for a
     // step down after a second miss, and a confidence question the student got right before.
     const missed = timed && (!marked.correct || helped);
+    const pickable = missed ? await pickableFor(db, studentId, selectable) : selectable;
     const help = missed
       ? {
-          similar: input.retry ? null : await findSimilar(db, selectable, studentId, row, now),
-          easier: await findEasier(db, selectable, studentId, row, now),
-          confidence: await findConfidence(db, selectable, studentId, row),
+          similar: input.retry ? null : await findSimilar(db, pickable, studentId, row, now),
+          easier: await findEasier(db, pickable, studentId, row, now),
+          confidence: await findConfidence(db, pickable, studentId, row),
         }
       : { similar: null };
 
