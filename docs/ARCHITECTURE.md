@@ -452,7 +452,7 @@ code) and its other `/api/auth/*` routes.
 **Content in the database.** `pnpm --filter @revisionden/api content:sync` loads `content/` into
 `topics` and `items` (keyed by `items.content_id`), keeping each item's verification status and
 version. What a student may see is decided when items are served: only `verified`, plus drafts
-with `SERVE_DRAFT_CONTENT=true` in development. Content type names `worked_maths` and
+with `SERVE_DRAFT_CONTENT=true` in development or staging (never production). Content type names `worked_maths` and
 `extended_answer` are stored as the core item types `working` and `long_answer`.
 
 ## Conventions

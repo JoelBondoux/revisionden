@@ -51,3 +51,17 @@ def test_an_unreadable_line_is_still_reported_as_unreadable():
 def test_the_other_expected_kinds_are_unchanged():
     assert check_working(["2x = 8", "x = 4"], {"solutions": ["4"]}).final_answer_correct is True
     assert check_working(["2x + 2x"], {"expression": "4x"}).final_answer_correct is True
+
+
+def test_a_live_check_on_an_equation_tries_it_doubled_and_a_near_miss():
+    from app.content_check import run_check
+    live = {"id": "a", "kind": "working", "live": {"euler": True, "real": True},
+            "lines": ["y = 2x - 1"], "expected": {"equation": "y = 2x - 1", "euler": True}}
+    assert run_check(live)["ok"]
+
+
+def test_an_equation_answer_reads_e_as_the_item_does():
+    from app.working import check_working
+    line = ["y = exp(1)*x"]
+    assert check_working(line, {"equation": "y = e*x", "euler": True}).final_answer_correct
+    assert not check_working(line, {"equation": "y = e*x"}).final_answer_correct

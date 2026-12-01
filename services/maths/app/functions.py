@@ -17,15 +17,21 @@ Each check returns ``None`` when the answer is right, or the reason it is not. B
 """
 
 from sympy import (
-    Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root, sign,
+    count_ops, Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root,
+    sign,
     solveset,
 )
 from sympy.calculus.util import function_range
 
 from app.calculus import (
-    answer_of, breaks_in, differentiate, piece_domain, read, restricted_parts, roots_in,
-    same, value_at, variable_of, written_domain,
+    answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
+    same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
+
+
+MAX_COMPOSED = 6
+MAX_COMPOSED_POWER = 50      # the reader's own limit on an exponent
+MAX_COMPOSED_SIZE = 200
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -35,11 +41,21 @@ def _composite(check: dict, x: Symbol) -> Expr:
         raise ValueError("composite must name the functions in order, for example fg")
     if str(x) in functions:
         raise ValueError("a function cannot have the same name as the variable")
+    if len(order) > MAX_COMPOSED:
+        raise ValueError(f"composite names at most {MAX_COMPOSED} functions")
     result: Expr = x
+    power = 1
     for name in reversed(order):
         if name not in functions:
             raise ValueError(f"{name} is not defined in functions")
-        result = read(functions[name]).subs(x, result)
+        function = read(functions[name])
+        # What bounds the work: functions put inside each other multiply their powers and their
+        # size. Both are refused from what is written, before anything is expanded or compared.
+        power *= highest_power(function)
+        result = function.subs(x, result)
+        if power > MAX_COMPOSED_POWER or count_ops(result) > MAX_COMPOSED_SIZE:
+            raise ValueError(f"the composite {order} is too large to check: powers above "
+                             f"{MAX_COMPOSED_POWER} or more than {MAX_COMPOSED_SIZE} operations")
     return result
 
 
@@ -66,9 +82,23 @@ def compose(check: dict) -> str | None:
         if same(compose_value(check), answer):
             return None
         return f"{check['answer']} is not {name}({check['at']})"
-    if same(composite, answer):
-        return None
-    return f"{check['answer']} is not {name}({x})"
+    if not same(composite, answer):
+        return f"{check['answer']} is not {name}({x})"
+    return undefined_somewhere(check, x, lambda window: _composite_domain(check, x, window),
+                               (composite, answer), f"{name}({x})")
+
+
+def _composite_domain(check: dict, x: Symbol, within):
+    """Where the composite is defined, one function at a time: x must be a value the inner
+    function takes, and its result a value the next one takes."""
+    domain, inner = within, x
+    for name in reversed(check["composite"]):
+        text = check["functions"][name]
+        # A part that becomes a constant when the inner function is put in is still checked.
+        parts = [piece.subs(x, inner) for piece in restricted_parts(read(text, evaluate=False))]
+        domain = domain & parts_domain(parts, x, within, f"{name} of {inner}")
+        inner = read(text).subs(x, inner)
+    return domain
 
 
 def _intervals(domain) -> list:
@@ -231,13 +261,18 @@ def inverse(check: dict) -> str | None:
     image = function_range(function, x, branch)
     whole = written_domain(check["function"], x)
     try:
-        if branch == whole:
-            # The branch is all of f's domain: g only has to be real on the image, since
-            # f(g(b)) = b in the reals already puts g(b) where f is defined.
-            lands = image.is_subset(_real_domain(answer_text(check), x, image))
-        else:
-            lands = function_range(back, x, image).is_subset(branch.closure)
-    except (NotImplementedError, ValueError, TypeError):
+        # On every path: g as written must be defined across the whole image (x/sqrt(x) is not
+        # sqrt(x): it has no value at 0).
+        defined = inside(image, _real_domain(typed_answer(check), x, image))
+        if defined is False:
+            return f"{check['answer']} is not defined everywhere the inverse is"
+        # Where the branch is all of f's domain that is enough, since f(g(b)) = b in the reals
+        # already puts g(b) where f is defined. Otherwise g's values must lie on the branch.
+        lands = defined if defined is not True or branch == whole else function_range(
+            back, x, image).is_subset(branch.closure)
+    except (NotImplementedError, ValueError, TypeError) as err:
+        if "not defined in the real numbers" in str(err):
+            raise
         lands = None
     if lands is False:
         return f"{check['answer']} is the wrong branch: its values are not all on the branch"
@@ -246,22 +281,15 @@ def inverse(check: dict) -> str | None:
     return None
 
 
-def answer_text(check: dict) -> str:
-    """The answer as typed, past ``<subject> =`` when the check declares that subject."""
-    text = check["answer"]
-    return text.partition("=")[2] if check.get("subject") and "=" in text else text
-
-
 def _real_domain(text: str, x: Symbol, within):
     """Where an answer is real, reading an odd root as the real root (defined for every real)."""
-    domain = within
+    parts = []
     for piece in restricted_parts(read(text, evaluate=False)):
-        if x not in piece.free_symbols:
-            continue
-        if piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1:
+        odd_root = piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1
+        if odd_root and x in piece.free_symbols:
             piece = piece.base if piece.exp > 0 else 1 / piece.base
-        domain = domain & piece_domain(piece, x, within)
-    return domain
+        parts.append(piece)
+    return parts_domain(parts, x, within, text)
 
 
 KINDS = {"compose": compose, "inverse": inverse}

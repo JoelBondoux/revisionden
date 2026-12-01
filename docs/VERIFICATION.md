@@ -79,6 +79,32 @@ match, with high confidence throughout. Items whose facts all pass go into norma
 that fails or cannot be proved keeps `needs_human_approval` for individual review. An engine proof
 only proves the check given, so reviewers check that it captures the fact.
 
+**Shared standard results** (S4 declaration pass, lead ruling 2026-12-01). A rule many items rely
+on is declared once in `content/standard-results/<subject>.json` (schema
+`standard-results.schema.json`, one schema for every subject) as `{ id, statement, ask, route,
+citations?, needs_human_approval?, verification }`, and items name it in `relies_on`. The `route`
+records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
+never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
+(the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). The
+validator (`pnpm content:validate`) refuses a result marked verified without a passing check for
+its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+on an unknown result, and a verified item that relies on a result that is not verified. When an
+item's review passes, the tool stores the SHA-256 of each relied-on statement in
+`verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
+whose stored hash differs from the current statement is stale and refused until it is reviewed
+again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
+through the declared-facts pointer check, where a result that does not itself state the claim
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
+shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
+after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
+A `declared_fact` pointer at that number resolves (noted as "backed by declared_fact N (standard
+result <id>)"); an unverified, missing or unlisted result is not shown, so a claim leaning on it
+stays unbacked. The hashes are written only on a two-run review pass, and only for the results the reviewer saw
+(verified at review time), never on a fail or a `--single-run`. The prompt also says that substituting the item's own numbers into its own
+expression is computation with an empty rule, not a rule.
+
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
 `engine` can be one of these kinds (the schema refuses any other). None uses AI:
 
@@ -124,7 +150,7 @@ methods the letter e is Euler's number.
 | `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`)                                                                                                                                                                                                                                                                                                                                                                              |
+| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`). A value that is not a number in any input is an error, and an answer whose powers, once put into the equation, would pass degree 50 is refused before anything is compared                                                                                                                                                                                                  |
 
 A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
 `form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
@@ -140,9 +166,10 @@ a non-zero constant multiple of the same for the other, exactly, and both are re
 written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
 2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
 multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
-Anything unreadable fails closed. It is the comparison for any answer that is an equation "in any
-form", in the blind-answer check and elsewhere. Live marking reaches it through the working
-check: an expected answer `{"equation": "..."}` marks the final line only, with this rule.
+A side that is not a number (1/0) is an error. What bounds the work: the number of terms each
+side would have when multiplied out is counted from how it is written, and an equation above 500
+is refused before anything is expanded (live marking then marks it not correct rather than
+hanging).
 
 Two rules hold for every one of these methods:
 
@@ -168,6 +195,15 @@ Two rules hold for every one of these methods:
   ln|2x + 1|/2 and -ln|cos x| for their functions. An indefinite integral must be defined
   wherever the function is: ln x + c is an integral of 1/x only for x > 0, so it is accepted only
   when the item states that with `domain: ["0", null]` (an open interval; null means no bound).
+- **Not a number, not accepted.** A value that is not a number (1/0, 0/0) is refused in every
+  input of every method, by the one reader: a function, an answer, a point, a limit, an end of a
+  domain or interval. Infinity and nan cannot be typed at all.
+- **What bounds the work.** Oversized input is refused from what is written, before anything is
+  expanded, solved or integrated: an expression is at most 200 characters with powers up to 50
+  (the reader); a derivative's `order` is at most 10; a composite names at most 6 functions,
+  and its powers multiplied together stay within 50 and its size within 200 operations; a
+  definite integral of anything but a polynomial is refused above the 12th power (it would be
+  integrated by parts once per power); a numeric scan is always 3600 steps.
 - **Proved, not sampled.** A finite set of test values can show an answer is wrong; it never
   shows one is right. So: every root set is proved complete (algebra for polynomials, factor by
   factor; anything with sin, ln or e^x needs a bounded interval, and a numeric scan can only
@@ -183,6 +219,28 @@ Two rules hold for every one of these methods:
   cannot be verified here and then marked wrong for the learner who types it.
   A model answer that is itself an equation (y = 2x - 1) goes through the same check as an
   equation in any form (`expected.equation` on `/check-working`).
+  The model answer compared with itself would always pass, so the same check is also run on the
+  answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
+  unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
+  answer held to a form is checked against the near miss only.
+- **Live marking reads the item the way content checking did.** `/check-working` takes two
+  options in `expected`, both false by default: `euler` (the letter e is Euler's number) and
+  `real` (every letter is a real number, so sqrt(x^2) is |x|). They select the same reader
+  content checking uses (`app.equivalence.reader`). Request contract for the app (F27 part two):
+  for a `worked_maths` item whose `verify.method` is one of the A-Level methods in this
+  section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
+  other item send what is sent today. **Until F27 part two lands the app does not send these
+  options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
+  wrong. They stay drafts until then.
+- **An answer with a point removed is not the answer.** The answer as written must be defined
+  wherever the right answer is, for every method that compares an expression (`derivative`,
+  `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
+  `partial_fractions`): 2x^2/x is not 2x, and x/sqrt(x) is not the inverse of x^2 on x >= 0. One
+  rule (`calculus.defined_wherever`). A restricted part is never dropped because it has no x
+  in it: a part that is, or becomes, a constant must be a real, finite one, so a composite such
+  as f(g(x)) with f = sqrt(x)^2 and g = -1 is an error, not -1 (`calculus.parts_domain`, the
+  one place parts become a domain). Not covered: `implicit_derivative` as an expression, which
+  has two letters; it is compared on the curve by algebra only (recorded limit).
   Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
   as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
   so counts as expanded. Content validation matches live marking on this rather than being
@@ -337,13 +395,13 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                      |
-| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256 |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review (providers: `anthropic`, `openai`, `gemini`); costs money     |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)   |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)              |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                         |
+| Command                                                | Step | What it does                                                                                                                                               |
+| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
 
 `--write` only changes draft content: verified versions are immutable.
 
@@ -427,6 +485,27 @@ facts or definitions on the item. Computation is still checked for correctness, 
 record or the reviewer's literal factual_error check. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
+
+**The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
+calls and passes only if both runs pass. If they disagree, the check fails with the notes
+"reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
+both runs' notes, each with the provider's own response id ("run 1 (chatcmpl-…): …"), so a later
+reader can see they were separate draws. A two-run pass is the only review whose notes start with
+the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS` in `scripts/verify/record.mjs`), and code
+reads it with `isTwoRunReviewPass(check)`, never by parsing the rest of the notes. The content
+validator uses it: a verified item needs a two-run review pass. No call pins its sampling
+(temperature or seed).
+`--single-run` runs the review once for cheap exploration: that run is printed and never recorded,
+so it can never mark an item as passed review. The reason is a variance study on a fixed sample of
+40 of S4's 172 GCSE items (seed 532; gpt-5.4, review only, 2026-12-01): the same code run twice
+flipped 10 of 40 verdicts (25%; 7 pass to fail, 3 fail to pass). Every flip came from
+`unsupported_claim`: the code's decision was consistent, but the model listed different borderline
+claims each time (a factorisation stated in an explanation, a restated definition); `wrong_answer`
+was stable. Pinning temperature 0 and a seed made the runs agree (1 flip in 40) but only froze one
+draw: 6 items passed both pinned runs and failed an unpinned one. Two unpinned runs that must both
+pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" recorded from a
+single run before this rule stays valid on a draft, but the item is checked again under the two-run
+rule before anyone marks it verified.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
