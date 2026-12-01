@@ -130,10 +130,12 @@ function linkErrors(content) {
     subjects.add(data.id);
   }
   const schemeLevels = new Map();
+  const schemeTexts = new Map();
   for (const { file, data } of content.markSchemes) {
     claim(data.id, file);
     markSchemes.add(data.id);
     if (data.levels) schemeLevels.set(data.id, new Set(data.levels.map((l) => l.level)));
+    schemeTexts.set(data.id, JSON.stringify(data));
   }
   for (const { file, data } of content.diagrams ?? []) {
     claim(data.id, file);
@@ -176,6 +178,7 @@ function linkErrors(content) {
       fail('checked_by must include maths-engine for maths items');
     }
     codeErrors(item).forEach(fail);
+    equationFormErrors(item, schemeTexts.get(item.mark_scheme_ref) ?? '').forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
@@ -647,6 +650,34 @@ function controlCharacterErrors(content) {
 
 // Lead ruling 2026-12-01 (S5 strand 4): a program is shown in `code` under the prompt.
 export const CODE_LIMITS = { lines: 30, width: 60 };
+
+/**
+ * Phrases that ask for an answer in a particular form (S4, lead ruling 2026-12-01). An item that
+ * uses one cannot declare answer.equation (any equivalent equation accepted), or "2y = 12 - x"
+ * would pass for "in the form y = mx + c". The one list; when unsure, add the phrase and refuse.
+ */
+export const FORM_PHRASES = [
+  /\bin the form\b/i,
+  /\bof the form\b/i,
+  /\bgive your answer as\b/i,
+  /\bwrite (?:it|this|your answer|the equation) as\b/i,
+  /\bwhere (?:[a-z], )*[a-z],? and [a-z] are (?:integers|whole numbers)/i,
+  /\binteger coefficients\b/i,
+  /\bsimplest form\b/i,
+  /\bin terms of\b/i,
+  /\bthe subject\b/i,
+];
+
+/** answer.equation must not be declared where the prompt or mark scheme asks for a form. */
+export function equationFormErrors(item, schemeText = '') {
+  if (item.answer?.equation !== true) return [];
+  const text = `${item.prompt ?? ''}\n${schemeText}`;
+  return FORM_PHRASES.some((re) => re.test(text))
+    ? [
+        'answer.equation accepts any form, but the question asks for a particular form; remove answer.equation or reword',
+      ]
+    : [];
+}
 
 export function codeErrors(item) {
   const errors = [];
