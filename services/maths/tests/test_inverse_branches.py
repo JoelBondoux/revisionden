@@ -6,9 +6,10 @@ one to one: it ends at turning points (which belong to it) and at breaks in the 
 import pytest
 from sympy import Interval, S, Symbol, pi, solveset, sympify
 
+from app.calculus import letter
 from app.functions import inverse
 
-x = Symbol("x")
+x = letter("x")      # the engine's own real variable
 
 
 def passes(check: dict) -> bool:

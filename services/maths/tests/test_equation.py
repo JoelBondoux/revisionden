@@ -1,0 +1,99 @@
+"""The "same equation" check: two equations define the same relation.
+
+Used to compare an answer that is an equation "in any form" (a line, a circle, a Cartesian
+curve): one side minus the other must be a non-zero constant multiple of the same for the other
+equation, exactly, and the two must be restricted as written in the same way.
+"""
+import pytest
+
+from app.content_check import run_check
+from app.equation import same_equation
+
+
+def ok(expected: str, given: str, **more) -> bool:
+    return run_check({"id": "e", "kind": "equation", "expected": expected, "given": given,
+                      **more})["ok"]
+
+
+def error(expected, given, **more) -> str:
+    result = run_check({"id": "e", "kind": "equation", "expected": expected, "given": given,
+                        **more})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+@pytest.mark.parametrize("expected, given", [
+    ("x + 2y = 12", "y = -x/2 + 6"),
+    ("x + 2y = 12", "2y = 12 - x"),
+    ("x + 2y = 12", "y = -1/2*x + 6"),
+    ("y = -x/2 + 6", "y = -1/2*x + 6"),
+    ("x^2 + y^2 = 25", "y^2 = 25 - x^2"),
+    ("x^2 + y^2 = 25", "2x^2 + 2y^2 - 50 = 0"),
+    ("(x - 2)^2 + (y + 3)^2 = 25", "x^2 + y^2 - 4x + 6y - 12 = 0"),
+    ("y = 4x/3 - 5x^2/144", "y = (4/3)x - (5/144)x^2"),
+    ("y = 2x + 1", "0 = 2x - y + 1"),
+    ("y = 2x + 1", "-3y = -6x - 3"),
+    ("y = 1/x", "y = 2/(2x)"),
+    ("y = 1/(x - 1)", "y = -1/(1 - x)"),
+    ("y = sqrt(x)", "2y = 2sqrt(x)"),
+    ("y = 0.5x + 0.1", "10y = 5x + 1"),
+])
+def test_two_forms_of_one_equation_are_the_same(expected, given):
+    assert ok(expected, given)
+    assert ok(given, expected)
+    assert same_equation(expected, given)
+
+
+@pytest.mark.parametrize("expected, given", [
+    ("y = -x/2 + 6", "y = -x/2 + 7"),                 # a different line
+    ("y = -x/2 + 6", "2y = -x + 6"),                  # one side doubled, the other not
+    ("y = 1", "x y = x"),                             # a multiple that depends on a letter
+    ("y = 2x + 1", "(y - 2x - 1)(x - 5) = 0"),        # an extra factor
+    ("y = 2x + 1", "(y - 2x - 1)^2 = 0"),
+    ("y = 1/x", "x y = 1"),                           # restricted differently as written
+    ("y = 1/x", "x = 1/y"),
+    ("y = x", "y = x^2/x"),                           # x = 0 is removed in one form only
+    ("y = sqrt(x)", "y^2 = x"),
+    ("y = x", "y = sqrt(x)^2"),
+    ("y = ln(x) - ln(x) + x", "y = x"),
+    ("x^2 + y^2 = 25", "x^2 + y^2 = 5"),
+    ("x^2 + y^2 = 25", "x^2 + 2y^2 = 25"),
+    ("y = 2x + 1", "y = 2x + 1 + k"),
+    ("y = 2x", "0 = 0"),
+    ("y = 2x", "x = x"),
+    ("y = 2x", "0(y - 2x) = 0"),
+])
+def test_a_different_relation_is_not_the_same(expected, given):
+    assert not ok(expected, given)
+    assert not ok(given, expected)
+    assert not same_equation(expected, given)
+
+
+@pytest.mark.parametrize("expected, given", [
+    ("y = 2x + 1", "2x + 1"),                 # no equals sign
+    ("y = 2x + 1", "y = 2x + 1 = 3"),         # two
+    ("2x + 1", "y = 2x + 1"),
+    ("y = 2x + 1", "y = 2x +"),
+    ("y = 2x + 1", "y = 2x + __import__"),
+    ("y = 2x + 1", ""),
+    ("y = 2x + 1", "y = 1/0"),
+    ("y = 2x + 1", None),
+    ("y = 2x + 1", 7),
+])
+def test_anything_unreadable_fails_closed(expected, given):
+    error(expected, given)
+    assert not same_equation(expected, given) if isinstance(given, str) and isinstance(
+        expected, str) else True
+
+
+def test_the_letter_e_is_an_unknown_unless_the_check_says_otherwise():
+    assert ok("y = e^x", "2y = 2e^x")
+    assert ok("ln(y) = x", "2ln(y) = 2x", euler=True)
+    assert not ok("y = e", "y = 3")
+    assert ok("y = ln(e^3)", "y = 3", euler=True)
+    assert not ok("y = ln(e^3)", "y = 3")
+
+
+def test_missing_fields_are_errors():
+    result = run_check({"id": "e", "kind": "equation", "expected": "y = x"})
+    assert not result["ok"] and result["error"].startswith("could not check")

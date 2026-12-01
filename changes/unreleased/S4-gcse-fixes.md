@@ -1,0 +1,4 @@
+### Changed
+
+- Content (S4, lead request): four GCSE Maths Higher wordings fixed after the blind and review re-run. G3-0112 now says "convex polygon", matching its declared fact. G4-0102 asks which quadrilateral _always_ has the properties, so an inclusive kite is no longer a second answer. G13-0103 says the pyramid stands on its base and the plan shows every edge seen from above. P6-0112's hint no longer gives the answer away. All four were re-run: the ambiguity and second-answer findings are gone, and only the reviewer's general unsupported-claim notes remain, for individual review.
+- Content (S4, lead clearance): the 14 GCSE items without a `learning_point` (11 in `pilot.json`, 3 interactive area models) are now tagged. Only the tag was added. A new guard, `scripts/content/learning-points.test.mjs`, requires every live item in the bank to have a learning point and every learning point to have at least 3 live items.
