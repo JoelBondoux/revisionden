@@ -14,13 +14,14 @@ import { useApiResource } from '../../api/useApiResource';
 import { Button, ButtonLink } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { MathText } from '../../components/MathText';
+import { ProgramBlock } from '../../components/ProgramBlock';
 import { StepThrough } from '../../components/StepThrough';
 import { ArenaProgress } from '../juice';
 import { subjectLabel, useLearnApi, type FlashcardRating } from '../learn/learnApi';
 import { NewRewards } from '../learn/NewRewards';
 import { DraftNote } from '../learn/parts';
 import { useSound } from '../sound';
-import { ReadAloudButton } from '../read-aloud';
+import { ReadAloudButton, programToSpeech } from '../read-aloud';
 import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
 import './flashcards.css';
 
@@ -141,6 +142,10 @@ function FlipCard({
           </div>
         </div>
       </div>
+      {/* W29: a program-tracing card's program sits under the card, not on it: a scrollable block
+          inside the turnable card would catch its taps. It stays after the turn (the answer is
+          about it). */}
+      {card.code && <ProgramBlock code={card.code} />}
       {flipped && revealed && card.explain && onExplain && (
         <Button variant="secondary" className="flip-card__explain" onClick={onExplain}>
           Explain
@@ -375,7 +380,11 @@ function ReviewSession({
         text={
           flipped
             ? [card.back, card.sourceRef].filter(Boolean).join('. ')
-            : [card.front, ...(card.options ?? [])].join('. ')
+            : [
+                card.front,
+                ...(card.code ? [programToSpeech(card.code)] : []),
+                ...(card.options ?? []),
+              ].join('. ')
         }
         label="Read the card aloud"
       />

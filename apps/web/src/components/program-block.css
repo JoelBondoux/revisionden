@@ -1,0 +1,43 @@
+/*
+ * W29: a program shown with a question. The block scrolls inside itself both ways: a long line
+ * sideways (never wrapped mid-line, never pushing the page sideways) and a long program up and
+ * down, so the answer and its button still fit one phone screen (a contained scroller, allowed
+ * by the one-screen rule). Colours are the surface, border and text tokens every look already
+ * passes the contrast sweep with.
+ */
+.program {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  max-height: min(17em, 40dvh);
+  margin: var(--space-2) 0 var(--space-3);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.program__code {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.95em;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 4;
+  text-align: left;
+}
+
+.program__number {
+  display: inline-block;
+  min-width: 2ch;
+  margin-right: 1.5ch;
+  text-align: right;
+  color: var(--color-text-secondary);
+  user-select: none;
+}

@@ -93,6 +93,8 @@ interface State {
   ownCount: number;
   /** F20: a card made from a multiple choice question comes first in the deck. */
   choiceCard: boolean;
+  /** W29: a card made from a program-tracing question comes first in the deck. */
+  programCard: boolean;
 }
 
 const fresh = (): State => ({
@@ -106,6 +108,7 @@ const fresh = (): State => ({
   help: {},
   shaky: false,
   choiceCard: false,
+  programCard: false,
 });
 let state = fresh();
 
@@ -141,6 +144,11 @@ export function mockSimilar(itemId: string, similar: LearnItem) {
 /** F20: the deck starts with a card made from a multiple choice question (made-up options). */
 export function mockChoiceCard() {
   state.choiceCard = true;
+}
+
+/** W29: the deck starts with a card made from a program-tracing question (made-up program). */
+export function mockProgramCard() {
+  state.programCard = true;
 }
 
 /** The next right answer is marked shaky (too slow). */
@@ -210,7 +218,16 @@ const choiceCard = (): Flashcard => ({
   explain: ['Demo choice step', 'Answer: Demo option B'],
 });
 
+/** A made-up demo program (not educational content), indented, for program cards (W29). */
+export const DEMO_PROGRAM = 'demo = 1\nwhile demo < 4\n    demo = demo * 2\nprint(demo)';
+
+const programCard = (): Flashcard => ({
+  ...card(4, 'Demo: what does this print?', 'Demo 8', 'wrong_answer'),
+  code: DEMO_PROGRAM,
+});
+
 const deckCards = () => [
+  ...(state.programCard ? [programCard()] : []),
   ...(state.choiceCard ? [choiceCard()] : []),
   {
     ...card(1, 'Demo front 1', 'Demo back 1', 'deck'),
