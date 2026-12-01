@@ -15,6 +15,7 @@ import type { AppEnv } from '../context';
 import { selectableItem, toLearnItem } from '../learning/items';
 import { topicAndDescendants } from '../learning/topic-tree';
 import type { LearnDeps } from './learn';
+import { pickableFor } from '../learning/tier-filter';
 
 const RecallQuerySchema = z.object({ topicId: z.string().min(1) });
 
@@ -45,7 +46,7 @@ export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDep
             .where(
               and(
                 eq(attempts.studentId, studentId),
-                servable,
+                await pickableFor(db, studentId, servable),
                 ne(items.type, 'flashcard'),
                 ne(items.type, 'extended_answer'),
                 inArray(topics.subjectId, subjectIds),

@@ -87,6 +87,9 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
+    or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
+    is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)
