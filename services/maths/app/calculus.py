@@ -11,10 +11,14 @@ Bad input raises ``ValueError``. No AI involved.
   derivative is the function, so any antiderivative passes; it must end in a constant of
   integration (a letter added on its own) unless ``constant`` is false.
 
+- ``derivative_roots``: ``function``, ``solutions``; optional ``variable``, ``order``. The
+  solutions must be exactly the real values where that derivative is zero (stationary points
+  for order 1).
+
 In these checks the letter e is Euler's number.
 """
 
-from sympy import Expr, Integral, Symbol, diff, integrate, simplify
+from sympy import Expr, Integral, Symbol, diff, integrate, simplify, solve
 
 from app.equivalence import parse
 
@@ -114,4 +118,16 @@ def integral(check: dict) -> str | None:
     return None
 
 
-KINDS = {"derivative": derivative, "integral": integral}
+def derivative_roots(check: dict) -> str | None:
+    x = variable_of(check)
+    order = _order(check)
+    found = solve(diff(read(check["function"]), x, order), x)
+    expected = {simplify(s) for s in found if s.is_real is not False}
+    given = {simplify(read(s)) for s in check["solutions"]}
+    if expected == given:
+        return None
+    name = "derivative" if order == 1 else f"derivative of order {order}"
+    return f"{check['solutions']} are not where the {name} of {check['function']} is zero"
+
+
+KINDS = {"derivative": derivative, "integral": integral, "derivative_roots": derivative_roots}

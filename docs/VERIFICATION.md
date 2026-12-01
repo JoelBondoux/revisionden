@@ -88,6 +88,34 @@ the third provider's blind statement, as above; a proof alone never passes a fac
 | `cs_signed`            | `representation` (`twos_complement`, `sign_magnitude`), then `bits` and `value`, or `width` (2 to 16) | With bits: their value. With a width: the rule for every pattern of it (two's complement: the leftmost bit is worth -2^(n-1), and inverting then adding 1 negates every pattern except the most negative, which maps to itself; sign and magnitude: sign bit, then size) |
 | `cs_logic_equivalence` | `left`, `right`, optional `equivalent` (default true)                                                 | Equivalent (or not) by truth table over all their letters, in OCR's notation                                                                                                                                                                                             |
 
+**A-Level verify methods (maths engine, workstream S6).** An item's `verify` block can name a
+method the engine works out **from the function in the question**, so the writer never supplies
+the derivative, integral, composite or inverse that the answer is checked against
+(`services/maths/app/calculus.py`, `functions.py`, `partial_fractions.py`; none uses AI). In these
+methods the letter e is Euler's number.
+
+| Method              | Item type and fields                                                                                         | The engine checks                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `derivative`        | worked: `function`, optional `variable`, `order` (1 to 10). numeric: also `at`                               | It differentiates the function; `answer.expression` must equal the result, or `answer.value` its value at `at`                                                                                           |
+| `integral`          | worked: `function`, optional `variable`, `constant`. numeric: `function`, `lower`, `upper`                   | Indefinite: the derivative of `answer.expression` is the function (any antiderivative passes) and it adds a constant of integration unless `constant` is false. Definite: the value                      |
+| `compose`           | worked: `functions` (name to rule), `composite` (`"fg"` is f(g(x))), optional `variable`. numeric: also `at` | It builds the composite, right-hand function first; `answer.expression` must equal it, or `answer.value` its value at `at`                                                                               |
+| `inverse`           | worked: `function`, optional `variable`, `domain_point`. numeric: also `at`                                  | `answer.expression` g is the inverse when f(g(x)) = x; with `domain_point` (any value a of the stated domain) also g(f(a)) = a, which picks the branch of x^2. Numeric: the value of the inverse at `at` |
+| `partial_fractions` | worked: `expression`, optional `variable`                                                                    | `answer.expression` equals the expression **and** is a sum of polynomial terms and constants over powers of one linear factor, no denominator used twice                                                 |
+| `derivative_roots`  | worked: `function`, optional `variable`, `order`; `answer.solutions`                                         | The solutions are exactly the real values where that derivative is zero (stationary points for order 1); `steps` are checked as solving steps                                                            |
+
+A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
+`form` exactly as a plain numeric item does. `steps` are refused with `derivative`, `integral`,
+`compose`, `inverse` and `partial_fractions`: the lines of such working are not equal to one
+another, so the line-by-line check does not apply, and an unchecked model solution is not allowed;
+the working goes in the explanation. An integral the engine cannot do is an error, never a pass.
+
+Two options on existing methods, both off by default so nothing else changes: `real: true` on
+`solve` counts only real roots (x^3 + 2 = 10 has the one solution 2; by default complex roots
+count), and `euler: true` on `solve` or on a numeric `verify.expression` reads the letter e as
+Euler's number (ln(e^3) is 3; by default e is an unknown). Not built: products of two letters
+written together ("xh"). They would also have to be accepted by the step checker that marks
+students' working, which is a wider change; write `x*h`, or use multiple choice.
+
 **Template items** (workstream T1, `docs/TEMPLATES.md`). Maths items generated by the maths
 engine from a template record `template: {id, version, seed}`. Before one is written, the content
 checks (step 5) and an independent recheck of the question text must agree with the template's

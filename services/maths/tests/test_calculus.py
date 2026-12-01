@@ -110,3 +110,25 @@ def test_the_letter_e_is_eulers_number_in_calculus():
     assert derivative({"function": "4e^(3x)", "answer": "12e^(3x)"}) is None
     assert derivative({"function": "e^x", "at": "0", "answer": "1"}) is None
     assert derivative({"function": "ln(x)", "at": "e", "answer": "1/e"}) is None
+
+
+def test_derivative_roots_finds_where_the_derivative_is_zero_from_the_function_itself():
+    from app.calculus import derivative_roots
+
+    cubic = {"function": "x^3 - 12x", "solutions": ["2", "-2"]}
+    assert derivative_roots(cubic) is None
+    assert "are not where" in derivative_roots({**cubic, "solutions": ["2"]})
+    assert derivative_roots({**cubic, "solutions": ["2", "-2", "0"]}) is not None
+    # Order 2: where the second derivative is zero (candidates for points of inflection).
+    assert derivative_roots({"function": "x^3 - 6x^2 + 4", "order": 2, "solutions": ["2"]}) is None
+    # Only real roots count: x^4/4 + x has derivative x^3 + 1, zero only at x = -1.
+    assert derivative_roots({"function": "x^4/4 + x", "solutions": ["-1"]}) is None
+    assert derivative_roots({"function": "t e^(-t)", "variable": "t", "solutions": ["1"]}) is None
+
+
+def test_derivative_roots_is_registered_with_the_content_checker():
+    from app.content_check import run_checks
+
+    [result] = run_checks([{"id": "q", "kind": "derivative_roots", "function": "x^2 - 6x",
+                            "solutions": ["3"]}])
+    assert result == {"id": "q", "ok": True}
