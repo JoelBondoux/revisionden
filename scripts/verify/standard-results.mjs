@@ -1,0 +1,158 @@
+// Verifying shared standard results (lead ruling 2026-12-01, docs/VERIFICATION.md). A quoted result
+// becomes verified only after (1) the exact quote-check passes, (2) a two-run model check, by a
+// different provider from the writer, says the quote states the result with nothing added, and
+// (3) the owner signs off the generated one-page list as one batch (a human-approval check). An
+// engine proof replaces (2); definitions keep individual approval.
+import { writerProviderOf } from './blind-answer.mjs';
+import { stamp, TWO_RUN_PASS } from './record.mjs';
+
+export const QUOTE_STATES_SCHEMA = {
+  type: 'object',
+  properties: {
+    states: {
+      type: 'boolean',
+      description: 'True only if the quote itself states the whole result.',
+    },
+    added: {
+      type: 'array',
+      items: { type: 'string' },
+      description:
+        'Each condition, formula, case or convention in the result that the quote does not contain.',
+    },
+    confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
+    reason: { type: 'string' },
+  },
+  required: ['states', 'added', 'confidence', 'reason'],
+  additionalProperties: false,
+};
+
+const SYSTEM = [
+  'You check a maths result against a quote from an official Department for Education document.',
+  'The quote is copied from extracted PDF text, so superscripts may appear as plain digits',
+  "(for example 'r 2' for r squared) and symbols may be spaced out.",
+  'Answer one question: does the quoted text state this result, with nothing added?',
+  'The result may reword the quote or use standard notation for the same thing.',
+  'List in "added" every condition, formula, case, definition or convention the result states',
+  'that the quote does not contain. Mentioning the topic is not stating the result.',
+  'If you are unsure, say states: false.',
+].join(' ');
+
+/** The prompt for one run: our statement and the official quote, nothing else. */
+export const quoteStatesPrompt = (statement, quote) => ({
+  system: SYSTEM,
+  prompt:
+    `Result:\n${statement}\n\nQuote from the official document:\n"${quote}"\n\n` +
+    'Does the quoted text state this result, with nothing added?',
+});
+
+const officialQuote = (r) =>
+  (r.citations ?? []).find(
+    (c) => c.quote && /department for education|gov\.uk/i.test(`${c.publisher} ${c.url}`),
+  );
+
+const passed = (r, name) =>
+  r.verification?.checks?.some((c) => c.name === name && c.result === 'pass');
+
+async function once(statement, quote, provider) {
+  const { output, modelVersion, responseId } = await provider.complete({
+    ...quoteStatesPrompt(statement, quote),
+    schema: QUOTE_STATES_SCHEMA,
+    schemaName: 'quote_states_result',
+  });
+  const problems = [
+    ...(output.states ? [] : ['the quote does not state it']),
+    ...(output.added?.length ? [`adds: ${output.added.join('; ')}`] : []),
+    ...(output.confidence === 'high' ? [] : [`confidence ${output.confidence}`]),
+  ];
+  const notes = problems.length ? `${problems.join('; ')} (${output.reason})` : output.reason;
+  return { ok: problems.length === 0, notes, modelVersion, responseId };
+}
+
+/** Runs the two-run check for one quote-route result: { id, result, check }. */
+export async function runQuoteStatesResult(result, provider, { now = () => new Date() } = {}) {
+  if (result.route !== 'quote') throw new Error('only quote-route results are checked this way');
+  if (!passed(result, 'quote-check')) {
+    throw new Error(`${result.id} needs a passing quote-check first`);
+  }
+  const writer = writerProviderOf(result);
+  if (provider.provider === writer) {
+    throw new Error(`the check must come from a different provider from the writer (${writer})`);
+  }
+  const quote = officialQuote(result)?.quote;
+  if (!quote) throw new Error(`${result.id} has no quoted DfE or gov.uk citation`);
+  const runs = [];
+  for (let i = 0; i < 2; i += 1) runs.push(await once(result.statement, quote, provider));
+  const ok = runs.filter((r) => r.ok).length;
+  const verdict = ok === runs.length ? 'pass' : 'fail';
+  const head =
+    ok === runs.length
+      ? TWO_RUN_PASS
+      : ok === 0
+        ? `${runs.length} of ${runs.length} runs failed.`
+        : `model unstable — not verified: ${ok} of ${runs.length} runs passed.`;
+  const each = runs.map((r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.notes}`);
+  return {
+    id: result.id,
+    result: verdict,
+    check: {
+      name: 'quote-states-result',
+      result: verdict,
+      tool: `${provider.provider}:${provider.model}`,
+      tool_version: [...new Set(runs.map((r) => r.modelVersion))].join(' / '),
+      at: stamp(now()),
+      notes: [head, ...each].join(' | '),
+    },
+  };
+}
+
+// The model checks each route needs before the owner's sign-off (validate.mjs adds human-approval).
+const BEFORE_SIGN_OFF = {
+  quote: ['quote-check', 'quote-states-result'],
+  engine: ['maths-engine'],
+  'fact-check': ['fact-check'],
+  definition: [],
+};
+
+const sourceOf = (c) => [c.publisher, c.title, c.location].filter(Boolean).join(', ');
+
+/** The one-page list the owner signs off as one batch, as Markdown. */
+export function signOffList(content) {
+  const relying = new Map();
+  for (const { data } of content.items) {
+    for (const id of data.relies_on ?? []) relying.set(id, [...(relying.get(id) ?? []), data.id]);
+  }
+  const lines = [
+    '# Standard results for sign-off',
+    '',
+    'Generated by `pnpm content:results --list`. Each result is declared once and backs every item',
+    'listed under it. Signing off means: the statement is right, and the quote or proof backs it.',
+    '',
+  ];
+  for (const { data: file } of content.standardResults ?? []) {
+    for (const r of file.results ?? []) {
+      const checks = (r.verification?.checks ?? [])
+        .filter((c) => c.result === 'pass')
+        .map((c) => c.name);
+      const missing = (BEFORE_SIGN_OFF[r.route] ?? []).filter((n) => !checks.includes(n));
+      const items = relying.get(r.id) ?? [];
+      const failed = (n) =>
+        r.verification?.checks?.some((c) => c.name === n && c.result === 'fail');
+      const why = (n) => (failed(n) ? `${n} failed` : `needs ${n}`);
+      lines.push(`## ${r.id}`, '', `- Statement: ${r.statement}`, `- Route: ${r.route}`);
+      const q = officialQuote(r);
+      if (q) lines.push(`- Source: ${sourceOf(q)}`, `- Quote: "${q.quote}"`);
+      const proof = r.verification?.checks?.find(
+        (c) => c.name === 'maths-engine' && c.result === 'pass',
+      );
+      if (proof) lines.push(`- Proof: maths engine, ${proof.notes ?? 'passed'}`);
+      lines.push(
+        `- Status: ${r.verification?.status}`,
+        `- Checks passed: ${checks.filter((n) => n !== 'grounded-writing').join(', ') || 'none'}`,
+        `- Ready for sign-off: ${missing.length ? `no (${missing.map(why).join(', ')})` : 'yes'}`,
+        `- Items relying on it (${items.length}): ${items.join(', ') || 'none'}`,
+        '',
+      );
+    }
+  }
+  return lines.join('\n');
+}

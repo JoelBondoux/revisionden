@@ -39,6 +39,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-01T12:42:58Z",
             "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "fail",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T12:50:57Z",
+            "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EqHbpNj2orAVVb9d5o2JCCzJXE9ao): the quote does not state it; adds: the definitions that r is the radius and d is the diameter (The quote states the formula 'circumference of a circle = 2 π r = π d', but it does not state what r and d represent. The result adds that r is the radius and d is the diameter.) | run 2 (chatcmpl-EqHbr2yLO8sQeHwHa6wd2fRUiXEa7): the quote does not state it; adds: the definitions that r is the radius and d is the diameter (The quote states the formula 'circumference of a circle = 2 π r = π d', but it does not state what r and d represent. The result adds those definitions.)"
           }
         ]
       }
@@ -81,6 +89,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-01T12:42:58Z",
             "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T12:51:01Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHbt1h9IhIm2yqKG2A5bh3ikK52F): The quote states 'area of a circle = π r 2', where the extracted PDF text uses 'r 2' for r squared. This is the same formula as 'The area of a circle with radius r is πr²', with no extra conditions or conventions added. | run 2 (chatcmpl-EqHbvEzNAnxs80049sA1TgM7925bO): The quote states 'area of a circle = π r 2', which is standard extracted-text formatting for πr². This is the same result as 'The area of a circle with radius r is πr²', with no extra conditions or formulas added."
           }
         ]
       }
@@ -123,6 +139,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-01T12:42:59Z",
             "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "fail",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T12:51:06Z",
+            "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EqHbx0ciKWlSBwkWc84Aq2YabdyeC): the quote does not state it; adds: that the formula applies in a right-angled triangle; that c is the hypotenuse; that a and b are the shorter sides (The quote gives only the name of the theorem and the equation \"a 2 + b 2 = c 2\". It does not itself state the right-angled-triangle condition or identify which side is the hypotenuse and which are the other two sides.) | run 2 (chatcmpl-EqHc0VlGRpq7PFo6I3uZe7r2nv4P2): the quote does not state it; adds: that the formula applies in a right-angled triangle; that c is the hypotenuse; that a and b are the shorter sides (The quote gives only the name of the theorem and the formula 'a 2 + b 2 = c 2'. It does not itself state the condition that the triangle is right-angled or identify which sides a, b, and c represent.)"
           }
         ]
       }
@@ -165,6 +189,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-01T12:43:00Z",
             "notes": "citation 1: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T12:51:09Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHc2et4PawkBIU1i4cqvDfDzhMaO): The quote exactly states: 'the base angles of an isosceles triangle are equal', which matches the result with nothing added. | run 2 (chatcmpl-EqHc4chrl6vuukXkrDGwk9ydZTKk0): The quote exactly matches the result: it states that the base angles of an isosceles triangle are equal, with no extra conditions or conventions needed."
           }
         ]
       }

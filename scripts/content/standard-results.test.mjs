@@ -266,7 +266,7 @@ test('a verified item cannot rely on a result that is not verified', async () =>
 });
 
 test('a verified item needs the hash of each result it relies on, and a changed statement makes it stale', async () => {
-  const good = result({ verification: verifiedWith('maths-engine') });
+  const good = result({ verification: verifiedWith('maths-engine', 'human-approval') });
   assert.deepEqual(
     await messages(
       withResult(good, [verifiedItem({ 'gcse-maths-result-gradient': statementHash(good) })]),
@@ -303,27 +303,60 @@ const verifiedWith = (...names) => ({
   checks: names.map(passed),
 });
 
-test('a verified result needs the passing check for its route', async () => {
+const twoRun = () => ({
+  ...passed('quote-states-result'),
+  notes: '2 of 2 runs passed. | run 1 | run 2',
+});
+
+test('a verified result needs the passing checks for its route and the owner sign-off', async () => {
+  const quoted = { citations: [quotedCitation({ quote: 'find the gradient' })] };
   const cases = [
-    ['engine', 'maths-engine', {}],
-    ['fact-check', 'fact-check', {}],
-    ['definition', 'human-approval', { needs_human_approval: true }],
-    ['quote', 'quote-check', { citations: [quotedCitation({ quote: 'find the gradient' })] }],
+    ['engine', ['maths-engine'], {}],
+    ['fact-check', ['fact-check'], {}],
+    ['definition', [], { needs_human_approval: true }],
+    ['quote', ['quote-check', 'quote-states-result'], quoted],
   ];
-  for (const [route, check, extra] of cases) {
-    const without = withResult(
-      result({ route, ...extra, verification: verifiedWith('schema') }),
+  for (const [route, checks, extra] of cases) {
+    const need = [...checks, 'human-approval'];
+    for (const missing of need) {
+      const v = verifiedWith(...need.filter((n) => n !== missing && n !== 'quote-states-result'));
+      if (need.includes('quote-states-result') && missing !== 'quote-states-result') {
+        v.checks.push(twoRun());
+      }
+      const bad = withResult(result({ route, ...extra, verification: v }), []);
+      assert.ok(
+        (await messages(bad)).some((m) =>
+          m.includes(`a verified ${route} result needs a passing ${missing} check`),
+        ),
+        `${route} without ${missing}`,
+      );
+    }
+    const v = verifiedWith(...need.filter((n) => n !== 'quote-states-result'));
+    if (need.includes('quote-states-result')) v.checks.push(twoRun());
+    assert.deepEqual(
+      await messages(withResult(result({ route, ...extra, verification: v }), [])),
       [],
-    );
-    assert.ok(
-      (await messages(without)).some((m) =>
-        m.includes(`a verified ${route} result needs a passing ${check} check`),
-      ),
       route,
     );
-    const ok = withResult(result({ route, ...extra, verification: verifiedWith(check) }), []);
-    assert.deepEqual(await messages(ok), [], route);
   }
+});
+
+test('a single-run quote-states-result pass does not verify a quoted result', async () => {
+  const v = verifiedWith('quote-check', 'human-approval');
+  v.checks.push({ ...passed('quote-states-result'), notes: 'one run' });
+  const bad = withResult(
+    result({
+      route: 'quote',
+      citations: [quotedCitation({ quote: 'find the gradient' })],
+      verification: v,
+    }),
+    [],
+  );
+  assert.ok(
+    (await messages(bad)).some((m) =>
+      m.includes('a verified quote result needs a passing quote-states-result check'),
+    ),
+  );
 });
 
 test('every standard result citation follows the citation rules, whatever its route (decision 0013)', async () => {
@@ -345,7 +378,7 @@ test('every standard result citation follows the citation rules, whatever its ro
 });
 
 test('a verified result cannot keep a failed check', async () => {
-  const v = verifiedWith('maths-engine');
+  const v = verifiedWith('maths-engine', 'human-approval');
   v.checks.push({ ...v.checks[0], name: 'quote-check', result: 'fail' });
   const bad = withResult(result({ verification: v }), []);
   assert.ok(
@@ -356,7 +389,7 @@ test('a verified result cannot keep a failed check', async () => {
 });
 
 test('an edit to a verified standard result needs a higher version', () => {
-  const old = result({ verification: verifiedWith('maths-engine') });
+  const old = result({ verification: verifiedWith('maths-engine', 'human-approval') });
   const before = withResult(old, []);
   const edited = { ...old, statement: 'The gradient is rise over run.' };
   const same = immutabilityErrors(before, withResult(edited, [])).map((e) => e.message);

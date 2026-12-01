@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters, isTwoRunReviewPass } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunReviewPass, TWO_RUN_PASS } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -114,11 +114,14 @@ const isOfficialQuote = (c) =>
     (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
 
 // The check that backs each route: a result is usable only once that check has passed.
-const ROUTE_CHECK = {
-  quote: 'quote-check',
-  engine: 'maths-engine',
-  'fact-check': 'fact-check',
-  definition: 'human-approval',
+// What a verified result needs, by route (lead ruling 2026-12-01). Every route ends with the
+// owner's one-batch sign-off of the results list (human-approval). A quote also needs the two-run
+// model check that the quote states the result with nothing added; an engine proof replaces it.
+const ROUTE_CHECKS = {
+  quote: ['quote-check', 'quote-states-result', 'human-approval'],
+  engine: ['maths-engine', 'human-approval'],
+  'fact-check': ['fact-check', 'human-approval'],
+  definition: ['human-approval'],
 };
 
 /** Shared standard results and the items that rely on them (S4 declaration pass). */
@@ -149,10 +152,16 @@ function standardResultErrors(content) {
           fail(`a verified standard result has a failed ${c.name} check`);
         }
       }
-      const check = ROUTE_CHECK[r.route];
-      const ok = r.verification.checks.some((c) => c.name === check && c.result === 'pass');
-      if (r.verification.status === 'verified' && !ok) {
-        fail(`a verified ${r.route} result needs a passing ${check} check`);
+      if (r.verification.status === 'verified') {
+        for (const check of ROUTE_CHECKS[r.route] ?? []) {
+          const ok = r.verification.checks.some(
+            (c) =>
+              c.name === check &&
+              c.result === 'pass' &&
+              (check !== 'quote-states-result' || String(c.notes ?? '').startsWith(TWO_RUN_PASS)),
+          );
+          if (!ok) fail(`a verified ${r.route} result needs a passing ${check} check`);
+        }
       }
     }
   }
