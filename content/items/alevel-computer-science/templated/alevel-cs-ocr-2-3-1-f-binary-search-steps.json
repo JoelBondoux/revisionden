@@ -228,6 +228,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:08:59Z",
+          "notes": "model answered \"28, 67, 91, 92\"; expected \"28, 67, 91, 92\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:03Z",
+          "notes": "unsupported_claim (question): The item tests detailed execution of a binary search algorithm using specific variables and the formula mid = (low + high) DIV 2, but the only quoted source support is the very broad statement \"following and writing algorithms\". Source 1 provides no quote at all (\"no quote yet\"), so there is no quoted official support for binary search or this exact procedure.; unsupported_claim (explanation): The explanation gives specific algorithmic steps and values (low, high, mid, and the visited items), but no quoted source supports these factual claims because source 1 has no quote and source 2 only says \"following and writing algorithms\"."
         }
       ]
     }
@@ -295,6 +311,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:06Z",
+          "notes": "model answered \"61, 12\"; expected \"61, 21, 4, 12\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:11Z",
+          "notes": "outside_specification (question): The item requires tracing a specific binary search procedure using zero-based indexing, DIV, and the exact update rules for low, high and mid. The quoted sources only support broad coverage of 'following and writing algorithms' and do not include the OCR quote for binary search content ('no quote yet'). On the evidence provided, this specific binary search trace is not supported by the quoted official sources.; unsupported_claim (question): The question assumes and teaches a specific binary search method: positions numbered from 0, mid = (low + high) DIV 2, and updating low to mid + 1 or high to mid - 1. These are factual/method claims not backed by the quoted sources provided.; unsupported_claim (explanation): The explanation states a full worked binary search trace and concludes 'It finds 12 at position 1.' These algorithm-specific claims are not backed by the quoted official sources provided."
         }
       ]
     }
@@ -362,6 +394,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:13Z",
+          "notes": "model answered \"41, 7, 8\"; expected \"41, 7, 8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:09:17Z",
+          "notes": "unsupported_claim (question): The question tests detailed mechanics of binary search using 0-based positions, mid = (low + high) DIV 2, and updating low/high by mid ± 1, but the only quoted source support is \"following and writing algorithms\". Source 1 provides no quote, so there is no quoted official source backing binary search itself or these specific algorithm details.; unsupported_claim (explanation): The explanation gives specific binary-search steps and claims it finds 8 at position 2, but these factual claims are not backed by any quoted official source. Source 1 has no quote, and Source 2 is too general to support these specific claims."
         }
       ]
     }
