@@ -1091,6 +1091,123 @@ test('a vertical tab or carriage return is refused too; only tab and newline are
   assert.match(messages(errors), /control character U\+000D in prompt/);
 });
 
+// Tiers (S4, lead ruling 2026-12-01): learning points are declared on their topic, with an
+// optional tier "higher"; Foundation is everything not marked higher.
+const withPoints = (points, extra = {}) => {
+  const t = structuredClone(tree);
+  Object.assign(t.topics[0].children[0], { learning_points: points }, extra);
+  return at('topic-trees/tree.json', t);
+};
+const lp = (id) => ({ ...numericItem, learning_point: id });
+
+test('an item whose learning point is declared on its topic passes', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [withPoints([{ id: 'gcse-maths-h-a17-lp-solve' }])],
+      items: [at('items/a.json', lp('gcse-maths-h-a17-lp-solve'))],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('an item whose learning point is not declared on its topic fails, once the topic declares any', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [withPoints([{ id: 'gcse-maths-h-a17-lp-solve' }])],
+      items: [at('items/a.json', lp('gcse-maths-h-a17-lp-other'))],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /learning point gcse-maths-h-a17-lp-other is not declared on topic gcse-maths-h-a17/,
+  );
+});
+
+test('an item with no learning point fails when its topic declares learning points', async () => {
+  const bare = structuredClone(numericItem);
+  delete bare.learning_point;
+  const errors = await validateContent(
+    content({
+      topicTrees: [withPoints([{ id: 'gcse-maths-h-a17-lp-solve' }])],
+      items: [at('items/a.json', bare)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /topic gcse-maths-h-a17 declares learning points, so the item needs one/,
+  );
+});
+
+test('an item with no learning point still passes when its topic declares none', async () => {
+  const bare = structuredClone(numericItem);
+  delete bare.learning_point;
+  const errors = await validateContent(content({ items: [at('items/a.json', bare)] }), {
+    checkMaths: fakeEngine(),
+  });
+  assert.deepEqual(errors, []);
+});
+
+test('a declared learning point must belong to its topic and be listed once', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [
+        withPoints([
+          { id: 'gcse-maths-h-a17-lp-solve' },
+          { id: 'gcse-maths-h-a17-lp-solve' },
+          { id: 'gcse-maths-h-a18-lp-elsewhere' },
+        ]),
+      ],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(messages(errors), /learning point gcse-maths-h-a17-lp-solve is listed twice/);
+  assert.match(
+    messages(errors),
+    /learning point gcse-maths-h-a18-lp-elsewhere must start with gcse-maths-h-a17-lp-/,
+  );
+});
+
+test('a higher-only topic may only declare higher learning points', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [
+        withPoints(
+          [{ id: 'gcse-maths-h-a17-lp-solve', tier: 'higher' }, { id: 'gcse-maths-h-a17-lp-easy' }],
+          { higher_only: true },
+        ),
+      ],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /gcse-maths-h-a17 is higher only, so learning point gcse-maths-h-a17-lp-easy needs tier "higher"/,
+  );
+});
+
+test('an item can narrow its tier to higher but never widen a higher learning point', async () => {
+  const higher = withPoints([{ id: 'gcse-maths-h-a17-lp-solve', tier: 'higher' }]);
+  const ok = await validateContent(
+    content({
+      topicTrees: [withPoints([{ id: 'gcse-maths-h-a17-lp-solve' }])],
+      items: [at('items/a.json', { ...lp('gcse-maths-h-a17-lp-solve'), tier: 'higher' })],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(ok, []);
+  const wide = await validateContent(
+    content({
+      topicTrees: [higher],
+      items: [at('items/a.json', { ...lp('gcse-maths-h-a17-lp-solve'), tier: 'foundation' })],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.ok(wide.length > 0, 'a tier other than "higher" on an item is rejected');
+});
+
 // Lead ruling 2026-12-01 (S5 strand 4): a program is shown in its own `code` field under the
 // prompt, with `code_language`, within limits, and only on template items.
 const programItem = {
