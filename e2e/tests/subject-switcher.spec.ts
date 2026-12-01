@@ -55,11 +55,15 @@ test('switching subject from Home carries over to Learn and is remembered', asyn
   expect(asked).toContain('biology');
 
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Learn' }).click();
-  await expect(switcher(page)).toHaveText(/^Biology ▾/);
-  await expect(page.locator('.map-play')).toContainText('Biology');
+  // UX-2: on the map the subject chip is the map's own, with the level.
+  await expect(
+    page.getByRole('button', { name: 'Biology · Higher, change subject' }),
+  ).toBeVisible();
 
   await page.reload();
-  await expect(switcher(page)).toHaveText(/^Biology ▾/);
+  await expect(page.getByRole('button', { name: 'Biology · Higher, change subject' })).toHaveText(
+    /^Biology · Higher ▾/,
+  );
 });
 
 test('the switcher is on Cards too, and its last line opens the subject picker', async ({
@@ -77,25 +81,43 @@ test('the switcher is on Cards too, and its last line opens the subject picker',
   await expect(page.getByRole('region', { name: 'Pick a subject' })).toBeVisible();
 });
 
-test('the subject picker lists the current subject, then ones you can start, then folds the rest', async ({
+test('the subject picker lists recent subjects first, then ones to start, then folds the rest', async ({
   page,
 }) => {
+  // Lead's ruling (UX-1): practised subjects most recent first, then the others with questions,
+  // then the coming-soon ones folded; pupils cannot add subjects, so a parent is the way.
   const many = [
-    { subjectId: 'art', subject: 'Art', hasContent: false },
-    { subjectId: 'biology', subject: 'Biology', hasContent: true },
-    { subjectId: 'chemistry', subject: 'Chemistry', hasContent: false },
-    { subjectId: 'maths', subject: 'Maths', hasContent: true },
+    { subjectId: 'art', subject: 'Art', hasContent: false, lastPractisedAt: null },
+    {
+      subjectId: 'biology',
+      subject: 'Biology',
+      hasContent: true,
+      lastPractisedAt: '2026-11-20T10:00:00.000Z',
+    },
+    { subjectId: 'chemistry', subject: 'Chemistry', hasContent: false, lastPractisedAt: null },
+    { subjectId: 'french', subject: 'French', hasContent: true, lastPractisedAt: null },
+    {
+      subjectId: 'maths',
+      subject: 'Maths',
+      hasContent: true,
+      lastPractisedAt: '2026-11-26T10:00:00.000Z',
+    },
   ];
   await seedApp(page, 'pupil');
   await page.route('**/v1/student/map**', (route) =>
     route.fulfill({ json: { ...topicMap, subjectId: 'maths', subject: 'Maths', subjects: many } }),
   );
   await page.goto('/map');
-  await page.locator('.map-play').click();
+  await page.getByRole('button', { name: /, change subject$/ }).click();
+  await page
+    .getByRole('dialog', { name: 'Your subjects' })
+    .getByRole('button', { name: 'Add or change subjects' })
+    .click();
   const picker = page.getByRole('region', { name: 'Pick a subject' });
-  await expect(picker.locator('.map-subjects-grid').getByRole('button')).toHaveText([
+  await expect(picker.locator('.map-subjects-grid').first().getByRole('button')).toHaveText([
     /^Maths/,
     /^Biology/,
+    /^French/,
   ]);
   const later = picker.getByText('2 more subjects coming soon');
   await expect(later).toBeVisible();
@@ -103,6 +125,9 @@ test('the subject picker lists the current subject, then ones you can start, the
   await later.click();
   await expect(picker.getByRole('button', { name: 'Art Coming soon' })).toBeVisible();
   await expect(picker.getByRole('button', { name: 'Chemistry Coming soon' })).toBeVisible();
+  await expect(picker).toContainText('Want a different subject?');
+  await picker.getByRole('link', { name: 'Ask a parent' }).click();
+  await expect(page).toHaveURL(/\/ask-a-parent$/);
 });
 
 // Codex on #423: a long subject name in the top bar, at 320px with text at 200%, must not push
@@ -127,7 +152,10 @@ test.describe('at 320px with text at 200%', () => {
       );
       await page.goto(path);
       await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-      const button = page.getByRole('button', { name: /^Computer Science ?, change subject$/ });
+      const button = page.getByRole('button', {
+        // On /map the chip also shows the level (UX-2): "Computer Science · Higher".
+        name: /^Computer Science( · \w+)? ?, change subject$/,
+      });
       await expect(button).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await expect

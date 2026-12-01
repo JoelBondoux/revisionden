@@ -49,7 +49,8 @@ def compose_value(check: dict) -> Expr:
     value = read(check["at"])
     for name in reversed(check["composite"]):
         # One function at a time, so a value an inner function cannot take is never passed on.
-        value = value_at(read(check["functions"][name]), x, value, name)
+        value = value_at(read(check["functions"][name]), x, value, name,
+                         written=check["functions"][name])
     return value
 
 
