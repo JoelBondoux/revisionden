@@ -32,15 +32,39 @@ export function useServedOptionOrder(
   item: LearnItem | undefined,
   serve: number | string,
 ): number[] | undefined {
+  return useServedOrder(
+    item?.type === 'multiple_choice' ? item.options : undefined,
+    item?.id,
+    serve,
+  );
+}
+
+/**
+ * F22b: the same for a flashcard's choices (a card made from a multiple choice question).
+ * Undefined for a card without choices.
+ */
+export function useServedChoiceOrder(
+  options: readonly string[] | undefined,
+  cardId: string | undefined,
+  serve: number | string,
+): number[] | undefined {
+  return useServedOrder(options, cardId, serve);
+}
+
+function useServedOrder(
+  options: readonly string[] | undefined,
+  id: string | undefined,
+  serve: number | string,
+): number[] | undefined {
   const rng = useContext(ShuffleContext);
-  const key = `${serve}:${item?.id ?? ''}`;
+  const key = `${serve}:${id ?? ''}`;
   const draw = (previous?: number[]) =>
-    item?.type === 'multiple_choice' ? shuffledOptionOrder(item.options, rng, previous) : undefined;
-  const [served, setServed] = useState(() => ({ key, itemId: item?.id, order: draw() }));
+    options ? shuffledOptionOrder(options, rng, previous) : undefined;
+  const [served, setServed] = useState(() => ({ key, id, order: draw() }));
   if (served.key !== key) {
     // A retry of the same question never shows its options in the order just seen.
-    const previous = served.itemId === item?.id ? served.order : undefined;
-    const next = { key, itemId: item?.id, order: draw(previous) };
+    const previous = served.id === id ? served.order : undefined;
+    const next = { key, id, order: draw(previous) };
     setServed(next);
     return next.order;
   }

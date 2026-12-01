@@ -181,7 +181,8 @@ Tags: #product #rules #limits #defaults
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, working 20,
   long answer 30; part marks earn part.
 - Multiple choice options are shuffled each serve (F22; "None/All/Both/Neither of …" stay last);
-  marking uses the option's original position, never where it was shown.
+  marking uses the option's original position, never where it was shown. A flashcard made from a
+  multiple choice question shuffles its choices the same way (F22b).
 - The 14 original rewards keep their ids and avatar items (the 100-day streak unlocks two: crown
   and Alien skin). They are now part of the five-year catalogue (see "Rewards progression").
 - XP per correct answer: flashcard 5, multiple choice 10, short answer or numeric 15, worked maths
@@ -545,6 +546,9 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
+  `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
+  the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are
@@ -742,6 +746,14 @@ Tags: #product #rules #limits #defaults
   exists), stored with the content and not shown in the app. Full protocol: `docs/VERIFICATION.md`.
 - Release needs: quote found in source, blind answer by a second provider, adversarial review,
   exact checks, schema validation, and human approval (or a zero-defect 10% batch sample).
+- Adversarial review and location-only citations (S5, agreed with S4, lead ruling 2026-12-01): a
+  source cited by location only (Pearson, decision 0013; OCR) is shown as "cited by location only,
+  by policy"; its missing text is never grounds for `outside_specification` or `unsupported_claim`,
+  and it never supports a factual claim: only quoted sources, declared facts and definitions, and
+  what the engine established do. For a CS template item whose `revisionden-cs-engine` check
+  passed, the reviewer sees that check's own record of what the recheck established, word for word,
+  and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
+  engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
@@ -785,7 +797,11 @@ Tags: #product #rules #limits #defaults
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem fails the item. Real models never run in
-  tests or CI.
+  tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
+  answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
+  bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
+  LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
+  S4, lead ruling on #510).
 - Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
   in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
 - Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,
