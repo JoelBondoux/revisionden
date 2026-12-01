@@ -260,15 +260,15 @@ def test_the_same_cases_still_work_away_from_the_removed_point():
 
 
 def test_there_is_one_domain_routine():
-    """Only calculus.py asks SymPy for a domain: written_domain, and value_at for an expression
-    the engine derived itself (a derivative has no written form)."""
+    """Only calculus.piece_domain asks SymPy for a domain. written_domain uses it on each written
+    part; value_at and breaks_in use it for an expression the engine derived itself."""
     for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
                  "sequences.py"):
         path = APP / name
         if not path.exists():
             continue
         calls = len(re.findall(r"continuous_domain\(", path.read_text()))
-        assert calls == (2 if name == "calculus.py" else 0), (name, calls)
+        assert calls == (1 if name == "calculus.py" else 0), (name, calls)
 
 
 def test_a_differential_equation_respects_the_written_domain():
@@ -294,7 +294,6 @@ def test_the_reader_and_the_variable_agree_that_letters_are_real():
 
 @pytest.mark.parametrize("function, answer", [
     ("1/x", "ln(abs(x)) + c"),
-    ("1/x", "ln(x) + c"),                        # as the items state it, for x > 0
     ("1/(2x + 1)", "ln(abs(2x + 1))/2 + c"),
     ("tan(x)", "ln(abs(1/cos(x))) + c"),
     ("tan(x)", "-ln(abs(cos(x))) + c"),

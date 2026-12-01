@@ -105,6 +105,8 @@ Tags: #product #rules #limits #defaults
   text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- A-Level target boards (owner, 2026-11-27): Maths and Further Maths = Pearson Edexcel, Computer
+  Science = OCR H446, Physics = AQA.
 - OCR terms (research, read 2026-12-01): no clause on AI, AI training or text and data mining on
   OCR's copyright policy, website terms, H446 specification or robots.txt; but no permission to
   republish specification text outside OCR centres ("All rights reserved"; centres' internal use
@@ -495,6 +497,40 @@ Tags: #product #rules #limits #defaults
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
   approval; A18-0002 after it was compared by formula, #111). The topic tree's 2 near matches (A22,
   A25) were confirmed by the owner. Owner's review steps: `docs/REVIEW_GUIDE.md`.
+- A-Level Computer Science (S5, 2026-11-27): board **OCR H446**, confirmed by the owner on
+  2026-11-27 (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
+- GCSE Maths tiers (S4, lead ruling 2026-12-01): one shared 1MA1 bank serves Higher and
+  Foundation. The topic tree declares every learning point on its topic (`learning_points`, 331),
+  with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
+  Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
+  Higher because their only plain-type words are formula symbols). An item may narrow itself with
+  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
+  it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
+  scope fails until it has a row;
+  it can never widen its learning point. Everything else is for both tiers. Source of the split:
+  the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
+  on the content identified by the standard and the underlined type" and "Only the more highly
+  attaining students will be assessed on the content identified by bold type". The validator
+  checks every item's learning point is declared on its topic, and that an item on a topic that
+  declares learning points has one. How a pupil picks a tier in the app
+  is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
+  items, #539).
+- Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
+  quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
+  OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
+  prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
+  at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
+  or two units converted. The 1 / 2 line is
+  counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
+  formula or one unit conversion. A tag that follows the rule stands even when another rater
+  disagrees. A "recalled formula" is only one on the guide's closed list (compound
+  measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
+  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  the guide.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0
@@ -536,11 +572,17 @@ Tags: #product #rules #limits #defaults
   `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
   `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
   `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
-  point or with one arbitrary constant). The letter e is Euler's number in them. Model solution
+  point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
+  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
-  check an answer, the engine is extended first. Details: `docs/VERIFICATION.md`.
+  check an answer, the engine is extended first. An indefinite integral must be defined wherever
+  the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
+  `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
+  and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
+  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). Details:
+  `docs/VERIFICATION.md`.
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
@@ -569,6 +611,21 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+  the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
+  equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
+  complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
+  modulus_argument, exponential). Used by content validation only: live marking of a typed
+  complex answer and the blind-answer comparison are not wired up yet, so complex items stay
+  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+- sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
+  and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
+  `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
+  reciprocal written out and are undefined where it is. `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -634,13 +691,28 @@ Tags: #product #rules #limits #defaults
   denary answers are `numeric` items, marked by value (1.1250 is 1.125), with a place-value sum
   the maths engine re-evaluates; hexadecimal answers also accept a `0x` prefix or a leading 0.
   Items whose hint or explanation states a rule the specification does not (two's complement
-  place values, normalisation, shift and mask rules) list `facts` and need individual human
-  approval (decision 0009); 70 of the 119.
+  place values, normalisation, shift and mask rules, hexadecimal digit values) list `facts` and
+  need individual human approval (decision 0009); 98 of the 119.
+- A-Level Computer Science items, strand 2 (S5, 2026-11-27): 63 draft template items for Boolean
+  algebra (1.4.3 (a) to (e)) from `app/templates/alevel_cs_boolean.py`. A Boolean expression is
+  never marked as free text: a question asks for a column of bits, one bit, a count, or one of four
+  options (`multiple_choice`) of which exactly one is equivalent. Truth tables list rows in
+  counting order, top row first; Karnaugh maps use the order 00, 01, 11, 10 for rows and columns,
+  and the question says so; a Karnaugh map question asks for the simplest sum of products. All 63 list `facts` and need individual human approval. Each cites its leaf by location and quotes the DfE line "Boolean algebra".
 - A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
   tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
   procedure it depends on; list answers are written with commas. Citations: OCR by location only,
   plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
   2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
+- Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
+  program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
+  of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
+  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
+  `code_language`, required with code). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
+  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  tokens); read aloud says the caption and line count, then reads it line by line in words (no
+  indentation for Little Man Computer, whose label column is padding).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -771,7 +843,8 @@ Tags: #product #rules #limits #defaults
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
   deletes them before dating the section; deploys fold them into the build's copy so the About
   page shows unreleased What's new lines. The **Changelog fragment** check fails a PR into `dev`
-  without one, unless it is labelled `no-changelog` or only touches tests or CI.
+  without a newly added one (editing or deleting another fragment does not count), unless it is
+  labelled `no-changelog`, is a merge train (head branch `train/...`) or only touches tests or CI.
 - `GET /health` always answers with the version: `ok` (200) when configured, `misconfigured`
   (503) while a required secret is missing. Dev and staging deploys accept `misconfigured`;
   production does not.
@@ -837,7 +910,14 @@ Tags: #product #rules #limits #defaults
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer must come from a different provider from the writer (Claude by default) and be
-  highly confident; any adversarial-review problem fails the item. Real models never run in
+  highly confident; any adversarial-review problem it counts fails the item. The verdict comes
+  from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
+  `backed_ref` point at something the item really has (a declared fact by number, a declared
+  definition, a passing engine record, or a quoted, not location-only, source by number) is not
+  counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
+  substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
+  definition or convention; standard rules are declared as facts on the item. A review
+  with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
