@@ -77,19 +77,21 @@ def test_an_unreadable_boolean_expression_is_an_error_not_a_proof():
 
 
 def test_the_item_schema_allows_exactly_the_engine_fact_kinds():
+    """The schema's fact kinds are exactly the engine's registry (content_check.KINDS), so a new
+    engine (S6 calculus, S7 complex numbers and matrices) only registers its kinds there."""
     import json
     from pathlib import Path
 
-    from app import facts
+    from app import content_check
     from app.cs import facts as cs_facts
 
     schema = json.loads((Path(__file__).resolve().parents[3]
                          / "content/schemas/item.schema.json").read_text())
     allowed = set(schema["properties"]["facts"]["items"]["properties"]["engine"]["properties"]
                   ["kind"]["enum"])
-    assert set(cs_facts.KINDS) <= allowed
-    assert allowed - {"identity", "value", "solve", "expression", "formula"} == set(
-        facts.KINDS) | set(cs_facts.KINDS)
+    assert set(cs_facts.KINDS) <= set(content_check.KINDS)
+    # "working" checks a learner's worked answer, not a fact, so a fact may not use it.
+    assert allowed == set(content_check.KINDS) - {"working"}
 
 
 @pytest.mark.parametrize("expression", ["(2 + 3", "2 ^ -1", "7 DIV 0", "7 MOD 0", "2 3", "2 +",
