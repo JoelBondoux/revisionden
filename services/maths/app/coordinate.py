@@ -39,6 +39,8 @@ is Euler's number.
   turn of a circle or ellipse). Anything else is an error: the check says it cannot decide.
 """
 
+import re
+
 from sympy import (
     Expr, FiniteSet, Integer, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
     expand_trig, factor_list, fraction, oo, resultant, simplify, sin, solve, sqrt, tan, together,
@@ -46,10 +48,11 @@ from sympy import (
 from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
-from app.calculus import read, real_here, written_domain
+from app.calculus import letter, read, real_here, written_domain
+from app.equation import same_equation
 from app.equivalence import is_zero
 
-X, Y = Symbol("x"), Symbol("y")
+X, Y = letter("x"), letter("y")      # the reader's own real variables
 Line = tuple[Expr, Expr, Expr]      # (a, b, c): ax + by + c = 0
 Circle = tuple[Expr, Expr, Expr]    # (centre x, centre y, radius squared)
 
@@ -96,6 +99,12 @@ def _polynomial(text: str, name: str) -> Poly:
         return Poly(difference, X, Y)
     except PolynomialError as err:
         raise ValueError(f"{name} is not a polynomial equation in x and y") from err
+
+
+def _same_as(curve: Expr, answer) -> bool:
+    """The answer is the equation curve = 0 in some form (app/equation.py decides)."""
+    typed = re.sub(r"\bE\b", "e", str(curve).replace("**", "^"))
+    return same_equation(f"{typed} = 0", answer, euler=True)
 
 
 def _only(check: dict, names: tuple[str, ...], what: str) -> str:
@@ -191,14 +200,11 @@ def _line_answer(check: dict, line: Line) -> str | None:
     layout = check.get("layout")
     if layout is not None and layout not in ("explicit", "integer"):
         raise ValueError("layout must be explicit or integer")
-    wrong = f"{check['answer']} is not the line"
-    answer = _polynomial(check["answer"], "answer")
-    if answer.total_degree() != 1:     # zero, a constant, an extra factor, a curve
-        return wrong
-    p, q, r = answer.coeff_monomial(X), answer.coeff_monomial(Y), answer.coeff_monomial(1)
     a, b, c = line
-    if not (_zero(p * b - q * a) and _zero(p * c - r * a) and _zero(q * c - r * b)):
-        return wrong
+    # The same line, by the one "same equation" rule: a zero multiple, an extra factor, a curve
+    # or a form restricted differently as written all fail.
+    if not _same_as(a * X + b * Y + c, check["answer"]):
+        return f"{check['answer']} is not the line"
     if layout and not _in_layout(check["answer"], layout):
         return f"{check['answer']} is not written in the {layout} layout"
     return None
@@ -275,10 +281,8 @@ def circle(check: dict) -> str | None:
             return None
         return f"{check['answer']} is not the {check['find'].replace('_', ' ')} of the circle"
     a, b, r2 = _circle_of(check)
-    answer = _polynomial(check["answer"], "answer")
-    k = answer.coeff_monomial(X**2)
     # The same circle is a non-zero multiple of (x - a)^2 + (y - b)^2 - r^2, and nothing else.
-    if _zero(k) or not _zero(answer.as_expr() - k * expand((X - a)**2 + (Y - b)**2 - r2)):
+    if not _same_as(expand((X - a)**2 + (Y - b)**2 - r2), check["answer"]):
         return f"{check['answer']} is not the circle"
     return None
 
@@ -335,7 +339,7 @@ def _parameter(check: dict) -> Symbol:
     name = check.get("parameter", "t")
     if not isinstance(name, str) or len(name) != 1 or not name.isalpha() or name in "xye":
         raise ValueError("parameter must be one letter, not x, y or e")
-    return Symbol(name)
+    return letter(name)
 
 
 def _rational(expr: Expr, t: Symbol, u: Symbol) -> Expr:
