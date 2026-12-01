@@ -5,10 +5,11 @@ import random
 import pytest
 from sympy import Rational, Symbol, real_roots, sympify
 
+from app.calculus import letter
 from app.content_check import run_check
 from app.coordinate import cartesian, circle, circle_tangent, intersection, line
 
-x, y, t = Symbol("x"), Symbol("y"), Symbol("t")
+x, y, t = letter("x"), letter("y"), letter("t")      # the engine's real variables
 
 
 def ok(kind: str, **check) -> bool:
@@ -335,10 +336,14 @@ def test_the_engine_eliminates_the_parameter_itself():
 @pytest.mark.parametrize("answer", [
     "y = x^2/2", "y = x^2/4 + 1", "x = y^2/4", "0 = 0", "0(y - x^2/4) = 0",
     "(4y - x^2)(x - 1) = 0", "(4y - x^2)^2 = 0", "(4y - x^2)(4y - x^2 + 1) = 0",
-    "y = t^2", "y = x^2/4 + k", "4y - x^2", "y = sqrt(x^4)/4",
+    "y = t^2", "y = x^2/4 + k", "4y - x^2", "y = sqrt(x^2)/4",
 ])
 def test_a_different_curve_a_zero_multiple_or_an_extra_factor_never_passes(answer):
     assert not ok("cartesian", x="2t", y="t^2", answer=answer)
+
+
+def test_letters_are_real_so_the_root_of_a_fourth_power_is_the_square():
+    assert ok("cartesian", x="2t", y="t^2", answer="y = sqrt(x^4)/4")
 
 
 def test_a_parametrisation_that_gives_only_part_of_the_curve_must_say_which_part():

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createValidators } from './schemas.mjs';
-import { mathsChecks } from './validate.mjs';
+import { liveAnswerChecks, mathsChecks } from './validate.mjs';
 import { citation, draft } from './test-helpers.mjs';
 
 const validators = createValidators();
@@ -862,4 +862,43 @@ test('triangle, sector and graph items send what the question gives and what to 
   for (const verify of wrong) {
     assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
   }
+});
+
+// Codex review of the train with #493: content checking and live marking must agree.
+test('the answer form is sent with every computed method, and the model answer is put through live marking', () => {
+  const item = worked(
+    { method: 'derivative', function: '0.1x' },
+    { expression: '1/10', form: 'fraction', subject: 'dy/dx' },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'derivative',
+      function: '0.1x',
+      answer: '1/10',
+      subject: 'dy/dx',
+      form: 'fraction',
+    },
+  ]);
+  assert.deepEqual(liveAnswerChecks([item]), [
+    {
+      id: 'w-1#live',
+      kind: 'working',
+      lines: ['1/10'],
+      expected: { expression: '1/10', form: 'fraction', subject: 'dy/dx' },
+    },
+  ]);
+  const roots = worked(
+    { method: 'derivative_roots', function: 'x^2 - 0.3x' },
+    { solutions: ['3/20'], form: 'fraction' },
+  );
+  assert.equal(check(roots)[0].form, 'fraction');
+  // Every worked item with an expression answer gets the live check, whatever its method.
+  const plain = worked(
+    { method: 'expression', expression: '2(x + 1)', form: 'expanded' },
+    { expression: '2x + 2' },
+  );
+  const [live] = liveAnswerChecks([plain]);
+  assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
 });

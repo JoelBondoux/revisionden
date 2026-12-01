@@ -196,6 +196,15 @@ Two rules hold for every one of these methods:
   is real and finite there (`real_here`): ln(-1) = ln(-1) does not put (-1, -1) on the curve
   ln x = ln y, because the two sides agree only through values that are not real. Each side of an
   equation is checked on its own.
+- **Letters are real numbers.** The reader says so once (`calculus.read`, `calculus.letter`), so the
+  derivative of ln|x| is 1/x and ln|x| + c is accepted as an integral of 1/x, as are
+  ln|2x + 1|/2 and -ln|cos x| for their functions. ln x + c is accepted too, on the x > 0 the
+  item states.
+- **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
+  expanded), every method holds the model answer to it, by the same rule live marking uses; a
+  form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
+  worked item's model answer through the live-marking check as one typed line, so an answer
+  cannot be verified here and then marked wrong for the learner who types it.
 
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)

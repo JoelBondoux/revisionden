@@ -22,7 +22,7 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 from sympy import Abs, Expr, Poly, Symbol, acos, asin, cos, pi, simplify, sin, sqrt, tan
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import read, real_here, written_here
+from app.calculus import letter, read, real_here, written_here
 from app.equivalence import same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -231,7 +231,7 @@ def trig_graph_value(check: dict) -> Expr:
     find = check.get("find")
     if find not in ("period", "amplitude", "maximum", "minimum"):
         raise ValueError("find must be period, amplitude, maximum or minimum")
-    x = Symbol("x")
+    x = letter("x")
     function = read(check["function"])
     if not function.free_symbols <= {x}:
         raise ValueError("the function must be written in x only")
