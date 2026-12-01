@@ -761,8 +761,10 @@ Tags: #product #rules #limits #defaults
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem fails the item. Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
-  answer is read into plain notation (`scripts/verify/plain-notation.mjs`) and LaTeX it cannot
-  read is a mismatch (fails closed, S4).
+  answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
+  bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
+  LaTeX it cannot read, or on an item the engine cannot compare, goes to a person (fails closed,
+  S4, lead ruling on #510).
 - Exact checks: units, chemical equation balancing and equation-sheet lookups, for facts named
   in an item's `exact` block; equation sheets live in `content/equation-sheets/`.
 - Review queue at `/review` for parent accounts given a reviewer role (subject-specialist,

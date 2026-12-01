@@ -462,6 +462,68 @@ async function expressionVerdict(item, answer, maths) {
   };
 }
 
+/** Whether the maths engine's expression check finds the same value; an engine error is a no. */
+async function engineAgrees(item, expected, given, maths) {
+  try {
+    const [result] = await maths([
+      { id: item.id, kind: 'expression', expression: String(expected), answer: given },
+    ]);
+    return result?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+const VIA_ENGINE = 'answer was written in LaTeX, so only the maths engine compares it';
+
+/**
+ * An answer read from LaTeX is compared only by the maths engine, never as text, so a conversion
+ * can never make a textual match (lead ruling on #510). Items the engine cannot compare (words,
+ * units, rounding or an asked form on a number) go to a person. { ok, notes }.
+ */
+async function latexVerdict(item, answer, maths) {
+  if (item.type === 'worked_maths' && typeof item.answer?.expression === 'string') {
+    const verdict = await expressionVerdict(item, answer, maths);
+    return { ok: verdict.ok, notes: [VIA_ENGINE, ...verdict.notes] };
+  }
+  if (item.type === 'worked_maths' && Array.isArray(item.answer?.solutions)) {
+    const want = item.answer.solutions;
+    const got = solutionsOf(answer);
+    const unused = new Set(got);
+    for (const w of want) {
+      let found = null;
+      for (const g of unused) {
+        if (await engineAgrees(item, w, g, maths)) {
+          found = g;
+          break;
+        }
+      }
+      if (found === null) break;
+      unused.delete(found);
+    }
+    const ok = got.length === want.length && unused.size === 0;
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} solutions`] };
+  }
+  const value = item.answer?.value;
+  if (
+    item.type === 'numeric' &&
+    isPlainNumber(value) &&
+    !item.answer.form &&
+    !item.answer.unit &&
+    !roundingOf(item.answer)
+  ) {
+    const given = withoutSubject(answer, item.answer.subject).trim();
+    const ok = await engineAgrees(item, value, given, maths);
+    return { ok, notes: [VIA_ENGINE, `maths engine: ${ok ? 'same' : 'not the same'} value`] };
+  }
+  return {
+    ok: false,
+    notes: [
+      'answer was written in LaTeX and this item can only be compared as written, so a person must check',
+    ],
+  };
+}
+
 const record = (provider, modelVersion, result, notes, now) => ({
   name: 'blind-answer',
   result,
@@ -503,12 +565,15 @@ export async function runBlindAnswer(
   // LaTeX read as plain notation (S4); LaTeX it cannot read is a mismatch, never a guess.
   const answer = plainNotation(output.answer);
   const unread = answer === null;
+  const converted = !unread && answer !== String(output.answer);
   const formula = item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
-  let matches = !unread && (formula ? formula.ok : want.matches(answer));
+  const latex = converted && !formula ? await latexVerdict(item, answer, maths) : null;
+  let matches = !unread && (formula ? formula.ok : latex ? latex.ok : want.matches(answer));
   // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
   const engine =
     !matches &&
     !unread &&
+    !converted &&
     item.type === 'worked_maths' &&
     typeof item.answer?.expression === 'string' &&
     !isPlainNumber(item.answer.expression)
@@ -517,9 +582,10 @@ export async function runBlindAnswer(
   if (engine) matches = engine.ok;
   const sure = output.confidence === 'high';
   const notes = [
-    `model answered "${output.answer}"${answer !== null && answer !== String(output.answer) ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
+    `model answered "${output.answer}"${converted ? ` (read as "${answer}")` : ''}; expected "${item.back_formula ? item.back_formula.formula : want.expected}"`,
     ...(unread ? ['answer has LaTeX the check cannot read, so it is not accepted'] : []),
     ...(formula ? formula.notes : []),
+    ...(latex ? latex.notes : []),
     ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
   ].join('; ');
