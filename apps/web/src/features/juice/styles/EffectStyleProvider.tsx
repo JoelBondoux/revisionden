@@ -143,27 +143,38 @@ export function EffectStyleProvider({
   const [earned, setEarned] = useState<readonly EffectStyleId[]>([]);
   const [testerStyles, setTesterStyles] = useState<readonly EffectStyleId[] | null>(null);
   const [trying, setTrying] = useState<EffectStyleId | null>(() => loadTrying(deviceStorage()));
-  // Which student the last load was for, whether it worked, and whether one is in flight.
-  const status = useRef<{ for: string | null; ok: boolean; busy: boolean }>({
+  // Which student the last load was for, whether it worked, whether one is in flight, and whether
+  // a check was asked for while it was (that check runs once it finishes, so it is never dropped).
+  const status = useRef<{ for: string | null; ok: boolean; busy: boolean; again: boolean }>({
     for: null,
     ok: false,
     busy: false,
+    again: false,
   });
 
   const load = useCallback(() => {
-    if (!studentId || quiet || status.current.busy) return;
+    if (!studentId || quiet) return;
+    if (status.current.busy) {
+      if (status.current.for === studentId) status.current.again = true;
+      return;
+    }
     const forStudent = studentId;
-    status.current = { for: forStudent, ok: false, busy: true };
+    status.current = { for: forStudent, ok: false, busy: true, again: false };
+    const settle = (ok: boolean) => {
+      const again = status.current.again;
+      status.current = { for: forStudent, ok, busy: false, again: false };
+      if (again) load();
+    };
     loadUnlocked()
       .then((result) => {
         if (status.current.for !== forStudent) return;
-        status.current = { for: forStudent, ok: true, busy: false };
         const access: EffectStyleAccess = isStyleList(result) ? { unlocked: result } : result;
         setEarned(access.unlocked.filter(isEffectStyleId));
         setTesterStyles(access.testerStyles ? access.testerStyles.filter(isEffectStyleId) : null);
+        settle(true);
       })
       .catch(() => {
-        if (status.current.for === forStudent) status.current.busy = false;
+        if (status.current.for === forStudent) settle(false);
       });
   }, [studentId, quiet, loadUnlocked]);
 
@@ -172,7 +183,7 @@ export function EffectStyleProvider({
     if (status.current.for === studentId) return;
     setEarned([]);
     setTesterStyles(null);
-    status.current = { for: studentId, ok: false, busy: false };
+    status.current = { for: studentId, ok: false, busy: false, again: false };
   }, [studentId]);
 
   useEffect(() => {
