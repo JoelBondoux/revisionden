@@ -1,6 +1,6 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
-// Any problem, or an unsure reviewer, fails the step.
+// Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
 import { stamp } from './record.mjs';
 
 export const PROBLEM_KINDS = [
@@ -11,7 +11,12 @@ export const PROBLEM_KINDS = [
   'outside_specification',
   'unsupported_claim',
   'wording',
+  'computation',
 ];
+
+// Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from these structured fields, not
+// the reviewer's free text. A claim is backed only if its pointer resolves on the item.
+export const BACKING = ['nothing', 'declared_fact', 'definition', 'engine_record', 'quoted_source'];
 
 export const REVIEW_SCHEMA = {
   type: 'object',
@@ -27,8 +32,24 @@ export const REVIEW_SCHEMA = {
             description: 'question, answer, option N, explanation, hint ...',
           },
           description: { type: 'string' },
+          backed_by: {
+            type: 'string',
+            enum: BACKING,
+            description:
+              'What in this item backs the claim the problem is about: a declared fact, a declared definition, the engine record, a quoted source, or nothing.',
+          },
+          rule: {
+            type: 'string',
+            description:
+              'For computation: the rule, definition or convention the step uses (a formula, what a notation means); empty if it only computes with the numbers. Empty for other kinds.',
+          },
+          backed_ref: {
+            type: 'integer',
+            description:
+              'For declared_fact, the number of the declared fact; for quoted_source, the number of the official source. 0 otherwise.',
+          },
         },
-        required: ['kind', 'part', 'description'],
+        required: ['kind', 'part', 'description', 'backed_by', 'backed_ref', 'rule'],
         additionalProperties: false,
       },
     },
@@ -53,9 +74,11 @@ const SYSTEM = [
   '- second_correct_option: another option or answer is also correct;',
   '- outside_specification: the content goes beyond the cited specification;',
   '- unsupported_claim: a claim that the quoted sources do not back up;',
-  '- wording: unclear, misleading or unsuitable wording for the age group.',
+  '- wording: unclear, misleading or unsuitable wording for the age group;',
+  "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Leave rule empty for every other kind.",
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
+  'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
 
 const PARTS = [
@@ -189,7 +212,7 @@ export function reviewPrompt(item) {
                 `Declared standard definitions (decision 0008; this item is approved individually by a person): ${definition}`,
               ]
             : []),
-          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is not unsupported_claim. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
+          `A claim that matches a declared fact or definition${csChecked ? ', or is what the engine established,' : ''} is backed: if you list it, give that backing in backed_by and backed_ref, and it does not count against the item. Still report factual_error if a declared fact or definition is false or misapplied here, and still report unsupported_claim for any claim that is neither cited nor declared${csChecked ? ' nor established by the engine' : ''}. A citation by location only does not count as citing a claim. List in facts_relied_on the numbers of the declared facts you relied on.`,
         ]
       : [];
   // Decision 0013 and the OCR ruling (2026-12-01): a board document cited by location only has
@@ -236,6 +259,39 @@ function relied(item, numbers) {
     .map((n) => `relied on declared fact ${n} (${facts[n - 1].statement})`);
 }
 
+/**
+ * What a problem's backed_by points at on this item, as an audit label ("declared_fact 2"), or
+ * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
+ * citation by location only never backs a claim.
+ */
+export function backing(item, problem) {
+  const ref = problem.backed_ref;
+  const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
+  switch (problem.backed_by) {
+    case 'declared_fact': {
+      const facts = Array.isArray(item.facts) ? item.facts : [];
+      return inRange(facts) ? `declared_fact ${ref}` : null;
+    }
+    case 'definition':
+      return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
+    case 'engine_record':
+      return (item.verification?.checks ?? []).some(
+        (c) => c.name === 'maths-engine' && c.result === 'pass',
+      )
+        ? 'engine_record'
+        : null;
+    case 'quoted_source': {
+      const citations = item.citations ?? [];
+      if (!inRange(citations)) return null;
+      const c = citations[ref - 1];
+      const quote = typeof c.quote === 'string' ? c.quote.trim() : '';
+      return c.source_type !== 'location' && quote !== '' ? `quoted_source ${ref}` : null;
+    }
+    default:
+      return null;
+  }
+}
+
 /** Runs the adversarial review for one item: { id, result, problems, check }. */
 export async function runAdversarialReview(item, provider, { now = () => new Date() } = {}) {
   const { output, modelVersion } = await provider.complete({
@@ -243,11 +299,41 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
-  const { problems, confidence, facts_relied_on: reliedOn = [] } = output;
-  const sure = confidence === 'high';
-  const result = problems.length === 0 && sure ? 'pass' : 'fail';
+  const { problems: listed, confidence, facts_relied_on: reliedOn = [] } = output;
+  // An unsupported_claim is not counted only when its backed_by points at something this item
+  // really has (lead ruling 2026-12-01, #532); a missing or unresolved pointer counts as unbacked.
+  // Lead ruling 2026-12-01 (#532): a computation that names no rule, definition or convention is
+  // not a sourced fact; one that names a rule needs a backing like an unsupported_claim. A missing
+  // rule field counts as naming one, so the model cannot skip it.
+  const pureComputation = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() === '';
+  const needsSource = (p) =>
+    p.kind === 'unsupported_claim' || (p.kind === 'computation' && !pureComputation(p));
+  const backed = (p) => needsSource(p) && backing(item, p) !== null;
+  const exempt = (p) => pureComputation(p) || backed(p);
+  const problems = listed.filter((p) => !exempt(p));
+  const notCounted = listed
+    .filter(exempt)
+    .map((p) =>
+      pureComputation(p)
+        ? `not counted: ${p.kind} (${p.part}): ${p.description}`
+        : `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p)}: ${p.description}`,
+    );
+  // A review with no counted problems passes whatever its stated confidence (lead ruling
+  // 2026-12-01); the confidence is recorded for the person who approves the item.
+  const result = problems.length === 0 ? 'pass' : 'fail';
+  const uses = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() !== ''
+      ? ` (uses ${p.rule.trim()})`
+      : '';
+  const claimed = (p) =>
+    needsSource(p) && p.backed_by && p.backed_by !== 'nothing'
+      ? ` (claimed backing ${p.backed_by}${p.backed_ref ? ` ${p.backed_ref}` : ''} does not resolve)`
+      : '';
   const found = problems.length
-    ? problems.map((p) => `${p.kind} (${p.part}): ${p.description}`).join('; ')
+    ? problems
+        .map((p) => `${p.kind} (${p.part}): ${p.description}${uses(p)}${claimed(p)}`)
+        .join('; ')
     : 'no problems found';
   return {
     id: item.id,
@@ -259,9 +345,12 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
       tool: `${provider.provider}:${provider.model}`,
       tool_version: modelVersion,
       at: stamp(now()),
-      notes: [found, ...relied(item, reliedOn), ...(sure ? [] : [`confidence ${confidence}`])].join(
-        '; ',
-      ),
+      notes: [
+        found,
+        ...notCounted,
+        ...relied(item, reliedOn),
+        ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
+      ].join('; '),
     },
   };
 }

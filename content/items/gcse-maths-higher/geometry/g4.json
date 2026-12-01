@@ -92,11 +92,11 @@
     "difficulty": 3,
     "learning_point": "gcse-maths-h-g4-lp-quad-properties",
     "expected_seconds": 35,
-    "prompt": "Which quadrilateral has four equal sides and diagonals that cross at right angles, but does not have to have right angles at its corners?",
+    "prompt": "Which quadrilateral always has four equal sides and diagonals that cross at right angles, but does not have to have right angles at its corners?",
     "options": ["Rhombus", "Rectangle", "Trapezium", "Kite"],
     "answer": { "option": 0 },
     "marks": 1,
-    "explanation": "A rhombus has four equal sides and its diagonals cross at right angles. Its corners need not be right angles (a square is a special rhombus).",
+    "explanation": "A rhombus always has four equal sides and its diagonals cross at right angles. Its corners need not be right angles (a square is a special rhombus). A kite also has diagonals that cross at right angles, but its four sides are not always equal.",
     "hint": "Which shape is like a square that has been pushed over?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G4",
     "checked_by": ["author"],
@@ -157,7 +157,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:54Z",
+          "at": "2026-12-01T07:50:56Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -165,8 +165,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:00Z",
-          "notes": "second_correct_option (option 3): A kite can also be understood to have diagonals that cross at right angles, and some kites have four equal sides; in that case the four-equal-sides condition describes a rhombus, which is a special kite under some definitions. Because the item does not state properties such as 'opposite sides parallel' or 'exactly two pairs of equal adjacent sides', a student using an inclusive definition of kite could reasonably see 'Kite' as also correct.; unsupported_claim (hint): The hint says 'like a square that has been pushed over'. This introduces a factual characterisation of the shape that is not supported by the quoted source text. It is also a near-giveaway description of a rhombus.; wording (hint): The hint is very leading: 'like a square that has been pushed over' strongly points straight to rhombus rather than providing a neutral method nudge.; unsupported_claim (explanation): The explanation claims 'Its corners need not be right angles (a square is a special rhombus).' While this is standard school geometry, it is not stated in the quoted sources and must rely on a declared definition to avoid being unsupported. No declared fact explicitly listed here states that a square is a special rhombus or that a rhombus need not have right angles.; confidence medium"
+          "at": "2026-12-01T07:51:00Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific properties: 'A rhombus always has four equal sides and its diagonals cross at right angles', 'Its corners need not be right angles', 'a square is a special rhombus', and 'A kite also has diagonals that cross at right angles, but its four sides are not always equal.' The quoted source only says students should derive and apply properties and definitions of these quadrilaterals; it does not quote these particular properties, and no declared standard definition text is provided beyond a general note.; unsupported_claim (hint): The hint says 'Which shape is like a square that has been pushed over?' This introduces a factual characterisation of a rhombus/square relationship that is not backed by any quoted source or declared definition text.; confidence medium"
         }
       ]
     }

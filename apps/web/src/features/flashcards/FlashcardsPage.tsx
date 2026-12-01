@@ -14,6 +14,7 @@ import { useApiResource } from '../../api/useApiResource';
 import { Button, ButtonLink } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { MathText } from '../../components/MathText';
+import { ShownProgram } from '../../components/ProgramBlock';
 import { StepThrough } from '../../components/StepThrough';
 import { ArenaProgress } from '../juice';
 import { subjectLabel, useLearnApi, type FlashcardRating } from '../learn/learnApi';
@@ -21,7 +22,7 @@ import { NewRewards } from '../learn/NewRewards';
 import { DraftNote } from '../learn/parts';
 import { useServedChoiceOrder } from '../learn/shuffle';
 import { useSound } from '../sound';
-import { ReadAloudButton } from '../read-aloud';
+import { ReadAloudButton, cardSpeechText } from '../read-aloud';
 import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
 import './flashcards.css';
 
@@ -383,12 +384,13 @@ function ReviewSession({
         onChoose={choose}
         onExplain={explaining ? undefined : () => setExplaining(true)}
       />
+      {/* W29: a program-tracing card's program sits under the card, outside it and its wrap: a
+          scrollable block on the card would catch its taps, and inside the wrap the Explain
+          button (placed on the wrap's corner) would cover it (Codex on #517). It stays after
+          the turn, as the answer is about it. */}
+      <ShownProgram of={card} />
       <ReadAloudButton
-        text={
-          flipped
-            ? [card.back, card.sourceRef].filter(Boolean).join('. ')
-            : [card.front, ...(choiceOrder ?? []).map((i) => card.options![i]!)].join('. ')
-        }
+        text={cardSpeechText(card, flipped, choiceOrder)}
         label="Read the card aloud"
       />
       {error === 'review' && (

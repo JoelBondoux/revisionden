@@ -205,3 +205,17 @@ def test_the_list_of_restricted_parts_is_shared_not_rewritten_here():
     assert all(part.has(z) or part.is_number for part in parts)
     source = (pathlib.Path(__file__).resolve().parent.parent / "app" / "complex_numbers.py").read_text()
     assert "restricted_parts" in source and not re.search(r"preorder_traversal", source)
+
+
+def test_complex_mode_reads_sec_cosec_and_cot_through_the_same_reader():
+    from app.complex_numbers import parse_complex
+    from app.equivalence import is_name, is_zero, parse
+
+    assert is_zero(parse_complex("sec(pi/3) + i cot(pi/4)") - parse_complex("2 + i"))
+    assert is_zero(parse_complex("cosec(z)") - parse_complex("1/sin(z)"))
+    # The complex names are names only for a complex reading: the one rule decides both.
+    assert is_name("arg", {"arg": None}) and not is_name("arg")
+    with pytest.raises(ValueError, match="Unknown name 'arg'"):
+        parse("arg(x)")
+    with pytest.raises(ValueError, match="Unknown name 'sech'"):
+        parse_complex("sech(z)")
