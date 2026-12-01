@@ -494,12 +494,14 @@ Tags: #product #rules #limits #defaults
   `docs/sourcing/alevel-further-maths-edexcel-9fm0.md`.
 - A-Level Further Maths items, complex numbers (S7, 2026-12-01): 132 draft items for B1 to B11 in
   `content/items/alevel-further-maths/complex-numbers/`, 31 learning points, at least 3 items
-  each, all with a hint and an explanation. 35 numeric items are checked by the maths engine in
-  real arithmetic; the other 97 (answers such as a + bi) rest on an exact SymPy check made when
-  written, because the engine cannot read complex numbers yet. All 215 quotes exact. Blind answer
-  (OpenAI only, Gemini capped): 116 agree; the 16 that do not were recomputed and the keyed
-  answers are right. Adversarial review: 88 pass, 5 to run again after a hint change; the 39 failures ask for quoted sources for
-  standard method facts. Fact check not run. All of these go to individual review.
+  each, all with a hint and an explanation. 100 are checked by the maths engine: 40 numeric (a
+  real value) and 60 worked maths with a one-line answer in complex mode (a complex number or a
+  root set, with its form checked where asked). 32 stay multiple choice because the engine cannot
+  check them (loci, reading a diagram, "in terms of" identities, statements) and are reviewed
+  individually; they are listed in the sourcing record. No short-answer items. All 215 quotes
+  exact. Blind answer (OpenAI only, Gemini capped): 120 agree, 12 do not and each keyed answer
+  was recomputed. Adversarial review is on record for 64 items (45 pass) and is to be run again
+  on the 68 that changed. Fact check not run.
 - A-Level Maths (S6, 2026-12-01): board **Pearson Edexcel 9MA0**, from the A-Level target boards
   (owner, 2026-11-27). Subject `alevel-maths`; topic tree
   `content/topic-trees/alevel-maths-edexcel-9ma0.json`: Pure (61 leaves), Statistics (14) and

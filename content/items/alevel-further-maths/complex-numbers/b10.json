@@ -2,25 +2,25 @@
   {
     "id": "alevel-fm-b10-0001",
     "topic": "alevel-fm-core-b10",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
     "expected_seconds": 120,
     "prompt": "Find all the solutions of z^3 = 8.",
-    "options": [
-      "z = 2 only",
-      "z = 2 and z = 1 ± √3 i",
-      "z = 2 and z = -1 ± √3 i",
-      "z = ±2 and z = 2i"
-    ],
     "answer": {
-      "option": 2
+      "solutions": ["2", "-1 + sqrt(3)i", "-1 - sqrt(3)i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^3 = 8",
+      "variable": "z",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "8 has modulus 8 and argument 0 (or 2π, or -2π). The cube roots have modulus 2 and arguments 0, 2π/3 and -2π/3: z = 2, and z = 2(cos(2π/3) ± i sin(2π/3)) = -1 ± √3 i.",
-    "hint": "A cubic has three roots. Write 8 as 8e^(i × 0), take the cube root of the modulus, and use the arguments 0, 2π/3 and -2π/3.",
+    "hint": "A cubic has three roots. Write 8 in the form re^(iθ), take the cube root of the modulus, and share a full turn equally between the three arguments.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -44,7 +44,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^3 = 8 are exactly 2 and -1 ± √3 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^3 = 8 are exactly 2 and -1 ± √3 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -56,28 +56,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:09Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:13Z",
-          "notes": "unsupported_claim (question): The prompt asks students to find all solutions of z^3 = 8, but the provided official source quote is truncated to only 'Find the n distinct' and does not supply enough evidence to support this specific complex-roots question.; unsupported_claim (answer): The marked answer uses the complex cube roots of 8, but the quoted source is incomplete and does not explicitly support solving this type of equation from the evidence shown.; unsupported_claim (explanation): The explanation uses modulus-argument form and cube roots with arguments 0, 2π/3 and -2π/3, but these claims are not backed by the quoted source as provided, which is incomplete."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:50Z",
+          "notes": "model answered \"2, -1 + sqrt(3)i, -1 - sqrt(3)i\"; expected \"2, -1 + sqrt(3)i, -1 - sqrt(3)i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -85,25 +85,30 @@
   {
     "id": "alevel-fm-b10-0002",
     "topic": "alevel-fm-core-b10",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 4,
     "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
     "expected_seconds": 150,
     "prompt": "Find all the solutions of z^4 = -16.",
-    "options": [
-      "z = ±2 and z = ±2i",
-      "z = ±2i only",
-      "z = 2 ± 2i and z = -2 ± 2i",
-      "z = √2 ± √2 i and z = -√2 ± √2 i"
-    ],
     "answer": {
-      "option": 3
+      "solutions": [
+        "sqrt(2) + sqrt(2)i",
+        "sqrt(2) - sqrt(2)i",
+        "-sqrt(2) + sqrt(2)i",
+        "-sqrt(2) - sqrt(2)i"
+      ]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^4 = -16",
+      "variable": "z",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "-16 = 16e^(iπ). The fourth roots have modulus 2 and arguments π/4, 3π/4, -3π/4 and -π/4. Since 2cos(π/4) = 2sin(π/4) = √2, the roots are √2 ± √2 i and -√2 ± √2 i.",
     "hint": "Write -16 as 16e^(iπ). Take the fourth root of the modulus and divide the argument by 4, then step round by a quarter turn each time.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -127,7 +132,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^4 = -16 are exactly ±√2 ± √2 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^4 = -16 are exactly ±√2 ± √2 i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -139,28 +144,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:16Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:17Z",
-          "notes": "no problems found; confidence low"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:53Z",
+          "notes": "model answered \"sqrt(2) + sqrt(2)i, -sqrt(2) + sqrt(2)i, -sqrt(2) - sqrt(2)i, sqrt(2) - sqrt(2)i\"; expected \"sqrt(2) + sqrt(2)i, sqrt(2) - sqrt(2)i, -sqrt(2) + sqrt(2)i, -sqrt(2) - sqrt(2)i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -168,25 +173,25 @@
   {
     "id": "alevel-fm-b10-0003",
     "topic": "alevel-fm-core-b10",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
     "expected_seconds": 100,
     "prompt": "Find both solutions of z^2 = 2i.",
-    "options": [
-      "z = 1 - i and z = -1 + i",
-      "z = √2 i and z = -√2 i",
-      "z = 1 + i and z = -1 - i",
-      "z = 1 + i only"
-    ],
     "answer": {
-      "option": 2
+      "solutions": ["1 + i", "-1 - i"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^2 = 2i",
+      "variable": "z",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "2i = 2e^(iπ/2). The square roots have modulus √2 and arguments π/4 and π/4 + π. √2(cos(π/4) + i sin(π/4)) = 1 + i, and the other root is its negative, -1 - i. Check: (1 + i)^2 = 1 + 2i - 1 = 2i.",
     "hint": "Write 2i in the form re^(iθ). Take the square root of the modulus and halve the argument; the second root is half a turn further round.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -210,7 +215,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^2 = 2i are exactly 1 + i and -1 - i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: the roots of z^2 = 2i are exactly 1 + i and -1 - i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -222,28 +227,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:18Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:22Z",
-          "notes": "unsupported_claim (question): The source excerpt provided is incomplete: it only shows 'Find the n distinct' from content statement B10. That does not explicitly support the full question 'Find both solutions of z^2 = 2i.', so the question is not fully backed by the quoted source.; unsupported_claim (answer): The correctness of the marked option depends on finding roots of a complex number, but the quoted source excerpt is incomplete and does not explicitly support this specific skill.; unsupported_claim (explanation): The explanation uses polar/exponential form and the rule 'take square roots by halving the argument', but the quoted source excerpt provided does not include enough detail to support these claims.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:56Z",
+          "notes": "model answered \"1 + i, -1 - i\"; expected \"1 + i, -1 - i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -251,25 +256,26 @@
   {
     "id": "alevel-fm-b10-0004",
     "topic": "alevel-fm-core-b10",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 4,
     "learning_point": "alevel-fm-core-b10-lp-finding-nth-roots",
     "expected_seconds": 120,
-    "prompt": "Find the principal arguments (between -π and π) of the three cube roots of 8i.",
-    "options": [
-      "π/2, -5π/6 and -π/6",
-      "π/6, π/3 and π/2",
-      "π/6, π/2 and 5π/6",
-      "π/6, 5π/6 and -π/2"
-    ],
+    "prompt": "Solve z^3 = 8i. Give each root in the form re^(iθ), with r > 0 and -π < θ ≤ π.",
     "answer": {
-      "option": 3
+      "solutions": ["2e^(i pi/6)", "2e^(5i pi/6)", "2e^(-i pi/2)"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "z^3 = 8i",
+      "variable": "z",
+      "domain": "complex",
+      "form": "exponential"
     },
     "marks": 1,
     "explanation": "8i = 8e^(iπ/2). The first cube root has argument (π/2)/3 = π/6. Adding 2π/3 each time gives 5π/6 and then 9π/6 = 3π/2, which is -π/2 as a principal argument.",
     "hint": "8i has argument π/2. Divide that by 3 for the first root, then keep adding a third of a full turn.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B10 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -293,7 +299,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: √3 + i, -√3 + i and -2i each cube to 8i exactly, and their principal arguments are π/6, 5π/6 and -π/2. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B10). Checked with SymPy: √3 + i, -√3 + i and -2i each cube to 8i exactly, and their principal arguments are π/6, 5π/6 and -π/2. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -305,28 +311,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:24Z",
-          "notes": "model answered \"2\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:51:29Z",
-          "notes": "unsupported_claim (question): The prompt asks for the principal arguments of the three cube roots of 8i, but the only quoted source is truncated to 'Find the n distinct' and does not explicitly support finding roots or arguments of complex numbers in this form.; unsupported_claim (answer): The marked answer depends on results about cube roots and principal arguments of complex numbers, but the quoted source provided is incomplete and does not explicitly back this content.; unsupported_claim (hint): The hint states '8i has argument π/2' and describes generating cube-root arguments by dividing by 3 and adding a third of a full turn, but no quoted source explicitly supports these claims.; unsupported_claim (explanation): The explanation uses exponential form 8e^(iπ/2), cube-root argument rules, and conversion of 3π/2 to the principal argument -π/2, but the quoted source provided does not explicitly support these claims."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:46:59Z",
+          "notes": "model answered \"2e^(i pi/6), 2e^(i 5pi/6), 2e^(i -pi/2)\"; expected \"2e^(i pi/6), 2e^(5i pi/6), 2e^(-i pi/2)\"; maths engine (complex): not the same answer, or not in the asked form"
         }
       ]
     }

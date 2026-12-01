@@ -3,6 +3,7 @@
 // Pearson document (docs/research/pearson-terms-2026-11.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadContent } from './validate.mjs';
@@ -133,6 +134,36 @@ test('every complex numbers topic (B1 to B11) has items', () => {
   for (const { node } of treeLeaves) {
     if (strandOf(node.id) === 'B') assert.ok(covered.has(node.id), `${node.id} has no items`);
   }
+});
+
+test('complex-number answers are engine-checked, and typed complex answers go through complex mode', () => {
+  const engineChecked = items.filter(({ data }) => ['numeric', 'worked_maths'].includes(data.type));
+  assert.ok(engineChecked.length >= 100, `only ${engineChecked.length} engine-checked items`);
+  for (const { data } of items) {
+    // A typed answer such as "7 - 2i" is never left to the text matcher.
+    assert.notEqual(data.type, 'short_answer', data.id);
+    // A complex answer or root set is worked maths in complex mode; a real value stays numeric.
+    if (data.type === 'worked_maths') assert.equal(data.verify.domain, 'complex', data.id);
+    if (data.type !== 'multiple_choice') {
+      assert.ok(data.checked_by.includes('maths-engine'), data.id);
+    }
+  }
+});
+
+test('the complex-number items the engine cannot check are multiple choice and listed for review', () => {
+  const unchecked = items
+    .filter(({ data }) => data.type === 'multiple_choice')
+    .map(({ data }) => data.id.replace('alevel-fm-', '').toUpperCase());
+  assert.ok(unchecked.length <= 32, `${unchecked.length} items are not engine-checked`);
+  const record = readFileSync(
+    join(
+      dirname(fileURLToPath(import.meta.url)),
+      '../../docs/sourcing/alevel-further-maths-edexcel-9fm0.md',
+    ),
+    'utf8',
+  );
+  for (const id of unchecked)
+    assert.ok(record.includes(id), `${id} is not listed in the sourcing record`);
 });
 
 test('Further Maths items for the optional papers do not exist yet', () => {

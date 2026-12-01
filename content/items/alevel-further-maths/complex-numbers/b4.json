@@ -163,20 +163,25 @@
   {
     "id": "alevel-fm-b4-0003",
     "topic": "alevel-fm-core-b4",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 1,
     "learning_point": "alevel-fm-core-b4-lp-plotting-points",
     "expected_seconds": 20,
-    "prompt": "The point (0, -6) on an Argand diagram represents which complex number?",
-    "options": ["-6", "-6i", "6i", "6"],
+    "prompt": "The point (0, -6) on an Argand diagram represents which complex number? Give your answer in the form a + bi.",
     "answer": {
-      "option": 1
+      "expression": "-6i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "0 - 6i",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "The point (x, y) represents x + iy. Here x = 0 and y = -6, so the number is 0 - 6i = -6i.",
     "hint": "The x-coordinate is the real part and the y-coordinate is the imaginary part.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -200,7 +205,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: 0 + (-6)i = -6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: 0 + (-6)i = -6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -212,28 +217,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:12Z",
-          "notes": "model answered \"1\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:13Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:49Z",
+          "notes": "model answered \"-6i\"; expected \"-6i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -591,20 +596,25 @@
   {
     "id": "alevel-fm-b4-0008",
     "topic": "alevel-fm-core-b4",
-    "type": "short_answer",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b4-lp-adding-as-vectors",
     "expected_seconds": 60,
     "prompt": "On an Argand diagram, O is the origin, A represents 2 + 3i and B represents 4 - i. OACB is a parallelogram. Which complex number does C represent? Give your answer in the form a + bi.",
     "answer": {
-      "accepted": ["6 + 2i"],
-      "any_order": true
+      "expression": "6 + 2i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(2 + 3i) + (4 - i)",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "In parallelogram OACB, C is reached by going from O to A and then moving by the same step as O to B. So C represents the sum (2 + 3i) + (4 - i) = 6 + 2i.",
     "hint": "In the parallelogram OACB, the journey from O to C is the journey O to A followed by the journey O to B. What does that do to the complex numbers?",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -628,7 +638,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: (2 + 3i) + (4 - i) = 6 + 2i; with O, A, C, B in order round the parallelogram, C = A + B. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: (2 + 3i) + (4 - i) = 6 + 2i; with O, A, C, B in order round the parallelogram, C = A + B. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -640,28 +650,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:25Z",
-          "notes": "model answered \"6 + 2i\"; expected \"6 + 2i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:26Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:51Z",
+          "notes": "model answered \"6 + 2i\"; expected \"6 + 2i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -669,20 +679,25 @@
   {
     "id": "alevel-fm-b4-0009",
     "topic": "alevel-fm-core-b4",
-    "type": "short_answer",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b4-lp-adding-as-vectors",
     "expected_seconds": 45,
     "prompt": "On an Argand diagram, A represents 1 + 4i and B represents 5 + 8i. Which complex number does the midpoint of AB represent? Give your answer in the form a + bi.",
     "answer": {
-      "accepted": ["3 + 6i"],
-      "any_order": true
+      "expression": "3 + 6i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "((1 + 4i) + (5 + 8i))/2",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "A is (1, 4) and B is (5, 8). The midpoint is ((1 + 5)/2, (4 + 8)/2) = (3, 6), which represents 3 + 6i.",
     "hint": "Find the midpoint of the two points as you would with coordinates: average the real parts and average the imaginary parts.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -706,7 +721,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: ((1 + 4i) + (5 + 8i))/2 = 3 + 6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: ((1 + 4i) + (5 + 8i))/2 = 3 + 6i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -718,28 +733,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:27Z",
-          "notes": "model answered \"3 + 6i\"; expected \"3 + 6i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:28Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:53Z",
+          "notes": "model answered \"3 + 6i\"; expected \"3 + 6i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -747,20 +762,25 @@
   {
     "id": "alevel-fm-b4-0010",
     "topic": "alevel-fm-core-b4",
-    "type": "short_answer",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b4-lp-adding-as-vectors",
     "expected_seconds": 45,
     "prompt": "On an Argand diagram, A represents z = 3 + i and B represents w = 7 + 4i. Which complex number represents the step from A to B? Give your answer in the form a + bi.",
     "answer": {
-      "accepted": ["4 + 3i"],
-      "any_order": true
+      "expression": "4 + 3i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(7 + 4i) - (3 + i)",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "The step from A to B is w - z = (7 + 4i) - (3 + i) = 4 + 3i: 4 across and 3 up.",
     "hint": "The step from A to B is 'end minus start'. Subtract the complex numbers.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B4 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -784,7 +804,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: (7 + 4i) - (3 + i) = 4 + 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B4). Checked with SymPy: (7 + 4i) - (3 + i) = 4 + 3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -796,28 +816,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:29Z",
-          "notes": "model answered \"4 + 3i\"; expected \"4 + 3i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:30Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:55Z",
+          "notes": "model answered \"4 + 3i\"; expected \"4 + 3i\"; maths engine (complex): same answer"
         }
       ]
     }

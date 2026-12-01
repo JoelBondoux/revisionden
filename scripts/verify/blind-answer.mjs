@@ -46,6 +46,19 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
+// Items that opt in to complex mode (S7, verify.domain): how to type the answer so the maths
+// engine can read it. Only these items get this line. (Matrices follow with the matrix items.)
+const HOW_DOMAIN = {
+  complex:
+    'Write it in plain calculator notation: i for the imaginary unit, pi, sqrt(), ^ for powers, ' +
+    '* or a space between factors, for example 3 - 4i, 2(cos(pi/6) + i sin(pi/6)) or ' +
+    'sqrt(2)e^(i pi/4). Separate several solutions with commas.',
+};
+const optedIn = (item) =>
+  item.type === 'worked_maths' && Object.hasOwn(HOW_DOMAIN, item.verify?.domain ?? '')
+    ? item.verify.domain
+    : null;
+
 /** The prompt sent to the second model. It never contains the answer, explanation or hint. */
 export function blindAnswerPrompt(item) {
   const lines = [];
@@ -55,6 +68,7 @@ export function blindAnswerPrompt(item) {
     lines.push('Options:', ...item.options.map((o, i) => `${i}. ${o}`));
   }
   lines.push('', item.back_formula ? HOW_FORMULA : HOW[item.type]);
+  if (optedIn(item)) lines.push(HOW_DOMAIN[optedIn(item)]);
   return { system: SYSTEM, prompt: lines.join('\n') };
 }
 
@@ -455,6 +469,51 @@ async function expressionVerdict(item, answer, maths) {
   };
 }
 
+/**
+ * A worked answer on an item that opted in to complex mode (S7), compared by the maths
+ * engine as live marking compares it: one line of working against the expected answer, in that
+ * domain. Fail closed: an engine error, an unreadable answer or anything but a clear "correct" is
+ * a mismatch. { ok, notes }.
+ */
+async function domainVerdict(item, answer, maths) {
+  const domain = optedIn(item);
+  const { verify } = item;
+  const text = withMinus(String(answer)).trim();
+  let line = text;
+  const expected = { domain };
+  if (item.answer.solutions) {
+    // "a, b", "z = a, z = b" or "z = a or z = b": one line stating each root for the unknown.
+    const unknown = verify.variable ?? 'z';
+    const parts = text
+      .split(/\s+or\s+|\s+and\s+|[,;]/)
+      .map((part) => part.replace(/^\s*[A-Za-z]\s*=/, '').trim())
+      .filter(Boolean);
+    line = parts.map((part) => `${unknown} = ${part}`).join(' or ');
+    expected.solutions = item.answer.solutions;
+  } else {
+    expected.expression = verify.expression;
+  }
+  if (verify.form) expected.form = verify.form;
+  let result;
+  try {
+    [result] = line ? await maths([{ id: item.id, kind: 'working', lines: [line], expected }]) : [];
+  } catch (error) {
+    return {
+      ok: false,
+      notes: [
+        `maths engine unavailable, so the answer is not accepted: ${error.message.split('\n')[0]}`,
+      ],
+    };
+  }
+  const ok = result?.ok === true;
+  return {
+    ok,
+    notes: [
+      `maths engine (${domain}): ${ok ? 'same answer' : 'not the same answer, or not in the asked form'}`,
+    ],
+  };
+}
+
 const record = (provider, modelVersion, result, notes, now) => ({
   name: 'blind-answer',
   result,
@@ -494,10 +553,14 @@ export async function runBlindAnswer(
     schemaName: 'blind_answer',
   });
   const formula = item.back_formula ? await formulaVerdict(item, output.answer, maths) : null;
-  let matches = formula ? formula.ok : want.matches(output.answer);
+  // Opt-in items (S7) are decided by the engine alone, before any text or number compare, so
+  // "3 + 4i" can never partly match "3". Every other item goes on exactly as before.
+  const domain = optedIn(item) ? await domainVerdict(item, output.answer, maths) : null;
+  let matches = domain ? domain.ok : formula ? formula.ok : want.matches(output.answer);
   // A worked expression written differently (S4): the maths engine decides ("3.6v" for 18v/5).
   const engine =
     !matches &&
+    !domain &&
     item.type === 'worked_maths' &&
     typeof item.answer?.expression === 'string' &&
     !isPlainNumber(item.answer.expression)
@@ -508,6 +571,7 @@ export async function runBlindAnswer(
   const notes = [
     `model answered "${output.answer}"; expected "${formula ? item.back_formula.formula : want.expected}"`,
     ...(formula ? formula.notes : []),
+    ...(domain ? domain.notes : []),
     ...(engine ? engine.notes : []),
     ...(sure ? [] : [`confidence ${output.confidence}`]),
   ].join('; ');

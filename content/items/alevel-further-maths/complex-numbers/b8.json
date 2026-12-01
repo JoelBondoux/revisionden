@@ -188,25 +188,25 @@
   {
     "id": "alevel-fm-b8-0003",
     "topic": "alevel-fm-core-b8",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b8-lp-powers",
     "expected_seconds": 60,
-    "prompt": "Use de Moivre's theorem to simplify (cos(π/12) + i sin(π/12))^4.",
-    "options": [
-      "√3/2 + (1/2)i",
-      "cos(π/48) + i sin(π/48)",
-      "1/2 + (√3/2)i",
-      "4cos(π/12) + 4i sin(π/12)"
-    ],
+    "prompt": "Use de Moivre's theorem to simplify (cos(π/12) + i sin(π/12))^4. Give your answer in the form a + bi.",
     "answer": {
-      "option": 2
+      "expression": "1/2 + (sqrt(3)/2)i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(cos(pi/12) + i sin(pi/12))^4",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "By de Moivre's theorem the angle is multiplied by 4: (cos(π/12) + i sin(π/12))^4 = cos(π/3) + i sin(π/3) = 1/2 + (√3/2)i.",
     "hint": "De Moivre's theorem says what happens to the angle when cos θ + i sin θ is raised to a power. Then use exact values.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -230,7 +230,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy to 30 digits: (cos(π/12) + i sin(π/12))^4 = 1/2 + (√3/2)i; none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy to 30 digits: (cos(π/12) + i sin(π/12))^4 = 1/2 + (√3/2)i; none of the wrong options has that value. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -242,28 +242,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:47:22Z",
-          "notes": "model answered \"0\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:47:23Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:36Z",
+          "notes": "model answered \"1/2 + (sqrt(3)/2)i\"; expected \"1/2 + (sqrt(3)/2)i\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -271,13 +271,19 @@
   {
     "id": "alevel-fm-b8-0004",
     "topic": "alevel-fm-core-b8",
-    "type": "short_answer",
+    "type": "worked_maths",
     "difficulty": 4,
     "learning_point": "alevel-fm-core-b8-lp-powers",
     "expected_seconds": 100,
     "prompt": "Use de Moivre's theorem to find (1 - i)^6. Give your answer in the form a + bi.",
     "answer": {
-      "accepted": ["8i", "0 + 8i"]
+      "expression": "8i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(1 - i)^6",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 3,
     "mark_scheme": [
@@ -288,7 +294,7 @@
     "explanation": "1 - i = √2(cos(-π/4) + i sin(-π/4)). By de Moivre's theorem, (1 - i)^6 = (√2)^6 (cos(-3π/2) + i sin(-3π/2)) = 8 × (0 + i) = 8i.",
     "hint": "Write 1 - i in modulus-argument form (the argument is negative). Raise the modulus to the power and multiply the argument by the power.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B8 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -312,7 +318,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: (1 - i)^6 = 8i exactly. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B8). Checked with SymPy: (1 - i)^6 = 8i exactly. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -324,28 +330,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:47:26Z",
-          "notes": "model answered \"-8i\"; expected \"8i | 0 + 8i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:47:30Z",
-          "notes": "unsupported_claim (question): The prompt asks students to use de Moivre's theorem to find (1 - i)^6, but the only cited source says students should 'Understand de Moivre’s theorem and use it to find multiple angle formulae and sums of series'. It does not explicitly support raising a given complex number in modulus-argument form to a power.; unsupported_claim (mark_scheme): The mark scheme requires finding the modulus √2 and argument -π/4 of 1 - i and then applying de Moivre's theorem to compute a power of a complex number. The cited source does not explicitly support this use; it only mentions using de Moivre’s theorem to find multiple angle formulae and sums of series.; unsupported_claim (explanation): The explanation states '1 - i = √2(cos(-π/4) + i sin(-π/4))'. This mathematical claim is not backed by the quoted official source, which does not mention converting a complex number to modulus-argument form.; unsupported_claim (explanation): The explanation applies de Moivre's theorem directly to compute (1 - i)^6 from polar form. The cited source does not explicitly support this application; it only mentions multiple angle formulae and sums of series.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:40Z",
+          "notes": "model answered \"-8i\"; expected \"8i\"; maths engine (complex): not the same answer, or not in the asked form"
         }
       ]
     }

@@ -267,20 +267,24 @@
   {
     "id": "alevel-fm-b5-0004",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 1,
     "learning_point": "alevel-fm-core-b5-lp-modulus",
     "expected_seconds": 40,
     "prompt": "Find the exact value of |2 - 3i|.",
-    "options": ["√5", "13", "√13", "5"],
     "answer": {
-      "option": 2
+      "expression": "sqrt(13)"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "abs(2 - 3i)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "|2 - 3i| = √(2^2 + (-3)^2) = √(4 + 9) = √13.",
     "hint": "Square the real part and the imaginary part, add them, then take the square root.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -304,7 +308,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |2 - 3i| = √13. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: |2 - 3i| = √13. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -316,28 +320,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:38Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:39Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:57Z",
+          "notes": "model answered \"sqrt(13)\"; expected \"sqrt(13)\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -345,20 +349,24 @@
   {
     "id": "alevel-fm-b5-0005",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b5-lp-argument",
     "expected_seconds": 45,
     "prompt": "Find arg z for z = 1 + i. Give the principal argument, where -π < arg z ≤ π.",
-    "options": ["π/4", "π/2", "3π/4", "-π/4"],
     "answer": {
-      "option": 0
+      "expression": "pi/4"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(1 + i)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "1 + i is at (1, 1), in the first quadrant. The angle with the positive real axis has tan θ = 1/1, so arg z = π/4.",
     "hint": "Plot the point and find the angle its line from the origin makes with the positive real axis, measured anticlockwise.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -382,7 +390,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(1 + i) = π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(1 + i) = π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -394,28 +402,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:41Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:42Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:47:59Z",
+          "notes": "model answered \"pi/4\"; expected \"pi/4\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -423,20 +431,24 @@
   {
     "id": "alevel-fm-b5-0006",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b5-lp-argument",
     "expected_seconds": 60,
     "prompt": "Find arg z for z = -1 + √3 i. Give the principal argument, where -π < arg z ≤ π.",
-    "options": ["π/3", "-π/3", "5π/6", "2π/3"],
     "answer": {
-      "option": 3
+      "expression": "2pi/3"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-1 + sqrt(3)i)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "-1 + √3 i is at (-1, √3), in the second quadrant. The acute angle with the negative real axis has tan = √3/1, so it is π/3. The argument is π - π/3 = 2π/3.",
     "hint": "Sketch the point first to see which quadrant it is in. Find the acute angle with the real axis, then adjust for the quadrant.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -460,7 +472,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-1 + √3 i) = 2π/3. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-1 + √3 i) = 2π/3. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -472,28 +484,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:44Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:45Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:02Z",
+          "notes": "model answered \"2pi/3\"; expected \"2pi/3\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -501,20 +513,24 @@
   {
     "id": "alevel-fm-b5-0007",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b5-lp-argument",
     "expected_seconds": 60,
     "prompt": "Find arg z for z = -2 - 2i. Give the principal argument, where -π < arg z ≤ π.",
-    "options": ["-3π/4", "3π/4", "5π/4", "-π/4"],
     "answer": {
-      "option": 0
+      "expression": "-3pi/4"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-2 - 2i)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "-2 - 2i is at (-2, -2), in the third quadrant. The acute angle with the negative real axis is π/4. Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4. (5π/4 is the same direction but is outside the principal range.)",
     "hint": "Sketch the point first. It is below the real axis, so the principal argument is negative.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -538,7 +554,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-2 - 2i) = -3π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-2 - 2i) = -3π/4. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -550,28 +566,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:46Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:49Z",
-          "notes": "unsupported_claim (hint): The hint states 'It is below the real axis, so the principal argument is negative.' This is a mathematical claim used to justify the sign of the argument, but the only quoted source is a broad specification statement about converting between Cartesian and modulus-argument form; it does not explicitly support this claim.; unsupported_claim (explanation): The explanation includes unsupported mathematical claims not backed by the quoted source, such as '-2 - 2i is at (-2, -2), in the third quadrant', 'The acute angle with the negative real axis is π/4', and 'Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4'. The provided source only broadly states that students should convert between Cartesian and modulus-argument form, and does not explicitly support these individual claims."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:04Z",
+          "notes": "model answered \"-3pi/4\"; expected \"-3pi/4\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -579,20 +595,24 @@
   {
     "id": "alevel-fm-b5-0008",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b5-lp-argument",
     "expected_seconds": 30,
     "prompt": "Find arg z for z = -5. Give the principal argument, where -π < arg z ≤ π.",
-    "options": ["0", "-π", "π", "π/2"],
     "answer": {
-      "option": 2
+      "expression": "pi"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "arg(-5)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "-5 is on the negative real axis, half a turn from the positive real axis, so arg z = π. (-π points the same way but is not in the range -π < arg z ≤ π.)",
     "hint": "Where is -5 on an Argand diagram? Find the angle from the positive real axis round to that direction.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -616,7 +636,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-5) = π. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(-5) = π. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -628,28 +648,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:50Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:51Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:06Z",
+          "notes": "model answered \"pi\"; expected \"pi\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -657,20 +677,24 @@
   {
     "id": "alevel-fm-b5-0009",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b5-lp-argument",
     "expected_seconds": 60,
     "prompt": "z = 3 + 4i. Find arg z in radians, to 3 significant figures.",
-    "options": ["0.927", "0.644", "53.1", "2.21"],
     "answer": {
-      "option": 0
+      "value": "0.927",
+      "significant_figures": 3
+    },
+    "verify": {
+      "expression": "arg(3 + 4i)",
+      "domain": "complex"
     },
     "marks": 1,
     "explanation": "3 + 4i is at (3, 4), in the first quadrant, so tan θ = 4/3 and θ = 0.92729... radians, which is 0.927 to 3 significant figures. (53.1 is the same angle in degrees.)",
     "hint": "The point is in the first quadrant, so the argument is the angle whose tangent is (imaginary part)/(real part). Make sure your calculator is in radians.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -694,7 +718,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(3 + 4i) = 0.92729...; the wrong options are arctan(3/4) = 0.644, the angle in degrees 53.1, and π - 0.927 = 2.21. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: arg(3 + 4i) = 0.92729...; the wrong options are arctan(3/4) = 0.644, the angle in degrees 53.1, and π - 0.927 = 2.21. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -706,28 +730,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:52Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:45:54Z",
-          "notes": "unsupported_claim (explanation): The explanation states that 3 + 4i is at (3, 4), is in the first quadrant, and that tan θ = 4/3. The only cited source supports converting between Cartesian and modulus-argument form, but does not explicitly support these intermediate geometric/trigonometric claims. Per the instructions, factual claims in the explanation need quoted source support.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:09Z",
+          "notes": "model answered \"0.927 rad\"; expected \"0.927\""
         }
       ]
     }
@@ -735,25 +759,25 @@
   {
     "id": "alevel-fm-b5-0010",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
     "expected_seconds": 75,
     "prompt": "Write z = √3 + i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
-    "options": [
-      "2(cos(π/6) + i sin(π/6))",
-      "2(cos(π/3) + i sin(π/3))",
-      "4(cos(π/6) + i sin(π/6))",
-      "√3(cos(π/6) + i sin(π/6))"
-    ],
     "answer": {
-      "option": 0
+      "expression": "2(cos(pi/6) + i sin(pi/6))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "sqrt(3) + i",
+      "domain": "complex",
+      "form": "modulus_argument"
     },
     "marks": 1,
     "explanation": "r = √((√3)^2 + 1^2) = √4 = 2. The point (√3, 1) is in the first quadrant with tan θ = 1/√3, so θ = π/6. So z = 2(cos(π/6) + i sin(π/6)).",
     "hint": "Find the modulus r with Pythagoras and the argument θ from a sketch, then write r(cos θ + i sin θ).",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -777,7 +801,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 2(cos(π/6) + i sin(π/6)) = √3 + i exactly, and none of the three wrong options equals √3 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 2(cos(π/6) + i sin(π/6)) = √3 + i exactly, and none of the three wrong options equals √3 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -789,28 +813,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:08Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:09Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:11Z",
+          "notes": "model answered \"2(cos(pi/6) + i sin(pi/6))\"; expected \"2(cos(pi/6) + i sin(pi/6))\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -818,25 +842,25 @@
   {
     "id": "alevel-fm-b5-0011",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
     "expected_seconds": 75,
     "prompt": "Write z = -1 + i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
-    "options": [
-      "√2(cos(π/4) + i sin(π/4))",
-      "√2(cos(-π/4) + i sin(-π/4))",
-      "2(cos(3π/4) + i sin(3π/4))",
-      "√2(cos(3π/4) + i sin(3π/4))"
-    ],
     "answer": {
-      "option": 3
+      "expression": "sqrt(2)(cos(3pi/4) + i sin(3pi/4))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-1 + i",
+      "domain": "complex",
+      "form": "modulus_argument"
     },
     "marks": 1,
     "explanation": "r = √((-1)^2 + 1^2) = √2. The point (-1, 1) is in the second quadrant, at an acute angle π/4 to the negative real axis, so θ = π - π/4 = 3π/4. So z = √2(cos(3π/4) + i sin(3π/4)).",
     "hint": "Find the modulus r with Pythagoras. Sketch the point to get the right quadrant for the argument θ.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -860,7 +884,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: √2(cos(3π/4) + i sin(3π/4)) = -1 + i exactly, and none of the three wrong options equals -1 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: √2(cos(3π/4) + i sin(3π/4)) = -1 + i exactly, and none of the three wrong options equals -1 + i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -872,28 +896,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:11Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:12Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:14Z",
+          "notes": "model answered \"sqrt(2)(cos(3pi/4) + i sin(3pi/4))\"; expected \"sqrt(2)(cos(3pi/4) + i sin(3pi/4))\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -901,25 +925,25 @@
   {
     "id": "alevel-fm-b5-0012",
     "topic": "alevel-fm-core-b5",
-    "type": "multiple_choice",
+    "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-fm-core-b5-lp-writing-in-modulus-argument-form",
     "expected_seconds": 60,
     "prompt": "Write z = -3i in modulus-argument form, r(cos θ + i sin θ), with r > 0 and -π < θ ≤ π.",
-    "options": [
-      "3(cos(π/2) + i sin(π/2))",
-      "3(cos 0 + i sin 0)",
-      "3(cos π + i sin π)",
-      "3(cos(-π/2) + i sin(-π/2))"
-    ],
     "answer": {
-      "option": 3
+      "expression": "3(cos(-pi/2) + i sin(-pi/2))"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "-3i",
+      "domain": "complex",
+      "form": "modulus_argument"
     },
     "marks": 1,
     "explanation": "-3i is at (0, -3), on the negative imaginary axis. Its distance from the origin is 3 and it is a quarter turn clockwise from the positive real axis, so θ = -π/2. So z = 3(cos(-π/2) + i sin(-π/2)).",
     "hint": "Where is -3i on an Argand diagram? Its distance from the origin is r, and the angle round from the positive real axis is θ.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -943,7 +967,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 3(cos(-π/2) + i sin(-π/2)) = -3i exactly, and none of the three wrong options equals -3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 3(cos(-π/2) + i sin(-π/2)) = -3i exactly, and none of the three wrong options equals -3i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -955,28 +979,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:14Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:52:15Z",
-          "notes": "no problems found"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:16Z",
+          "notes": "model answered \"3(cos(-pi/2) + i sin(-pi/2))\"; expected \"3(cos(-pi/2) + i sin(-pi/2))\"; maths engine (complex): same answer"
         }
       ]
     }
@@ -984,19 +1008,25 @@
   {
     "id": "alevel-fm-b5-0013",
     "topic": "alevel-fm-core-b5",
-    "type": "short_answer",
+    "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-fm-core-b5-lp-converting-to-cartesian-form",
     "expected_seconds": 45,
     "prompt": "z = 4(cos(π/2) + i sin(π/2)). Write z in the form a + bi.",
     "answer": {
-      "accepted": ["4i", "0 + 4i"]
+      "expression": "4i"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "4(cos(pi/2) + i sin(pi/2))",
+      "domain": "complex",
+      "form": "cartesian"
     },
     "marks": 1,
     "explanation": "cos(π/2) = 0 and sin(π/2) = 1, so z = 4(0 + i × 1) = 4i.",
     "hint": "Work out cos(π/2) and sin(π/2) exactly, then multiply out the bracket.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement B5 (Complex numbers); prescribed core of A-Level Further Maths",
-    "checked_by": ["author"],
+    "checked_by": ["maths-engine", "author"],
     "citations": [
       {
         "source_type": "dfe_subject_content",
@@ -1020,7 +1050,7 @@
           "tool": "anthropic:content-session",
           "tool_version": "S7 writer 2026-12-01",
           "result": "pass",
-          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 4(cos(π/2) + i sin(π/2)) = 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working.",
+          "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE B5). Checked with SymPy: 4(cos(π/2) + i sin(π/2)) = 4i. Not engine-checked: the maths engine cannot read this answer type yet, so the answer rests on the exact SymPy check made when the item was written. Numbers in the hint and explanation were checked by hand against the same working. Converted on 2026-12-01 to an engine-checked answer in complex mode (verify.domain: complex): the answer is now checked by the maths engine, and the earlier sentence about not being engine-checked no longer applies. The blind answer and adversarial review made on the earlier form were removed, to be run again.",
           "at": "2026-12-01T04:30:00Z"
         },
         {
@@ -1032,28 +1062,28 @@
           "notes": "citation 1: found on page 7 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:46:06Z",
-          "notes": "model answered \"4i\"; expected \"4i | 0 + 4i\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:46:08Z",
-          "notes": "unsupported_claim (explanation): The explanation states the exact values cos(π/2) = 0 and sin(π/2) = 1, but the only quoted source supports converting between Cartesian and modulus-argument forms of complex numbers and does not explicitly support these trigonometric values. Any factual claim in the explanation needs support from the quoted sources.; unsupported_claim (hint): The hint tells students to work out cos(π/2) and sin(π/2) exactly. The quoted source supports conversion between Cartesian and modulus-argument forms, but does not explicitly support exact trigonometric values, so this new factual claim is not backed by the cited source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
-          "at": "2026-12-01T03:53:51Z"
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked in complex mode (verify.domain: complex)",
+          "at": "2026-12-01T05:46:17Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:48:18Z",
+          "notes": "model answered \"4i\"; expected \"4i\"; maths engine (complex): same answer"
         }
       ]
     }
