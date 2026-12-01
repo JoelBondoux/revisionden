@@ -693,28 +693,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:35Z",
-          "notes": "model answered \"282.7 cm³\"; expected \"282.7\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:38Z",
-          "notes": "unsupported_claim (hint): The hint states, \"A cylinder is a prism with a circular cross-section.\" This is a new factual claim not backed by the quoted sources. The cited specification supports calculating volumes of right prisms including cylinders, but does not itself state this classification."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:18:12Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:29Z",
+          "notes": "model answered \"282.7 cm^3\"; expected \"282.7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:35Z",
+          "notes": "unsupported_claim (explanation): The statement \"The cross-section is a circle\" is a new factual claim not backed by the quoted sources or the declared fact. The sources support calculating volume of cylinders and area of a circle, and the declared fact gives the prism volume method, but none of the quoted material provided here states that a cylinder's cross-section is a circle.; unsupported_claim (explanation): The statement \"The cross-section is a circle of area π × 3² = 9π cm²\" relies on the uncited claim that the relevant cross-section is circular and on using the circle area formula, but no quoted source gives the formula itself. Source 4 only identifies the topic \"area of a circle\" by quoted label, not the formula, so this exact factual step is not supported by the quoted sources or declared facts.; unsupported_claim (explanation): The step \"Volume = 9π × 10\" uses the prism method correctly, but it also depends on the unsupported claim that the cross-sectional area is 9π cm² for this cylinder.; unsupported_claim (hint): The hint says \"A cylinder is a prism with a circular cross-section.\" The part \"a prism with a circular cross-section\" is a new factual claim not backed by the quoted sources or the declared fact. The instruction specifically requires such a new factual claim in the hint to have a quoted source.; relied on declared fact 1 (The volume of a prism is the area of its cross-section times its length.)"
         }
       ]
     }
@@ -1061,11 +1061,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:14:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:50Z",
+          "at": "2026-12-01T07:44:36Z",
           "notes": "model answered \"27 cm³\"; expected \"27 cm³\""
         },
         {
@@ -1073,16 +1081,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:52Z",
-          "notes": "unsupported_claim (explanation): The explanation states '3 × 3 × 3 = 27 cm³.' The cited source supports applying volume formulae for cuboids and other right prisms, but it does not explicitly support the unstated factual claim that the volume of a cube is found by multiplying the side length by itself three times. Since every factual claim in the explanation needs quoted source support, this claim is unsupported by the provided source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:14:28Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:39Z",
+          "notes": "unsupported_claim (hint): The hint gives a new factual method claim, 'Multiply the side by itself three times,' which is not supported by any quoted source or declared fact. The only declared fact is about prisms having volume = cross-sectional area × length, and the quoted source mentions calculating volume of cuboids and other right prisms, but does not quote this cube-specific rule.; unsupported_claim (explanation): The explanation states '3 × 3 × 3 = 27 cm³.' The arithmetic 3 × 3 × 3 = 27 is fine, but the step uses an unstated cube-volume rule to conclude the volume is 27 cm³. That rule is not supported by any quoted source or declared fact.; relied on declared fact 1 (The volume of a prism is the area of its cross-section times its length.)"
         }
       ]
     }

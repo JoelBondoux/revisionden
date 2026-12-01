@@ -59,11 +59,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:17:29Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:34Z",
+          "at": "2026-12-01T07:45:07Z",
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
@@ -71,16 +79,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:36Z",
-          "notes": "unsupported_claim (hint): The hint states 'It is the longest chord of the circle.' Although mathematically true, this is a new factual claim about circle properties that is not supported by the quoted source, which only lists circle definitions and properties to identify and apply and does not specifically state that the diameter is the longest chord."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:17:29Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:10Z",
+          "notes": "unsupported_claim (hint): The hint states \"It is the longest chord of the circle.\" This is a factual claim about a diameter/chord property, but the quoted sources only support identifying circle definitions and properties in general and do not quote this specific property. It is not covered by the declared standard definition.; unsupported_claim (explanation): The explanation says \"A chord through the centre goes right across the circle: it is a diameter.\" The identifying claim that a chord through the centre is a diameter is covered by the declared standard circle definitions, but the extra wording \"goes right across the circle\" is an additional factual description not backed by a quoted source or declared definition."
         }
       ]
     }
@@ -504,28 +504,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:30Z",
-          "notes": "model answered \"9 cm\"; expected \"9\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:33Z",
-          "notes": "unsupported_claim (hint): The hint states a factual property/definition of the diameter ('goes from one side through the centre to the other'). The source only says students should identify and apply circle definitions and properties, but does not itself quote or support this specific definition. Under the stated rule, this is a new factual claim needing a quoted source.; unsupported_claim (explanation): The explanation states the factual property 'The diameter is twice the radius'. The provided source does not explicitly quote or support this specific property, only that students should identify and apply circle definitions and properties. Under the stated rule, this factual claim needs a quoted source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:17:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:11Z",
+          "notes": "model answered \"9 cm\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:12Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -850,28 +850,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:44Z",
-          "notes": "model answered \"Diameter\"; expected \"diameter\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:47Z",
-          "notes": "unsupported_claim (hint): The hint states a new factual property, 'It passes through the centre.' The cited source supports knowing the definitions/properties of circle terms, but the quotation provided does not explicitly state that the longest chord passes through the centre or that a diameter is a chord through the centre, so this claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation makes factual claims not explicitly supported by the quoted source: 'The longest chord passes through the centre' and 'it is a diameter.' The provided specification quote only lists circle definitions/properties to identify and apply, without giving these specific facts."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:17:37Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:13Z",
+          "notes": "model answered \"Diameter\"; expected \"diameter\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:14Z",
+          "notes": "no problems found"
         }
       ]
     }
