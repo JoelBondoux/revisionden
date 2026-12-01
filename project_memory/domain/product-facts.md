@@ -232,6 +232,12 @@ Tags: #product #rules #limits #defaults
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
   as a square root and one `±` in an equation as two solutions.
+- Answer forms in typed working (F33, lead 2026-12-01), judged on the final line as written, the
+  same for live marking and content checks (`services/maths/app/working.py`): "factorised" means
+  factorised fully over the integers (a number times factors, each with no common factor and not
+  splitting further), so `3x(2x - 5)` is right and `x(6x - 15)` or `1*(6x^2 - 15x)` are not;
+  "expanded" means no bracketed sum is left multiplied, raised to a power or divided, so
+  `2(x - 1) + 1`, `-(x + 1) + 3` and `(x + 1)/2` are not expanded.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 

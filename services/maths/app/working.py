@@ -20,9 +20,22 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import (
+    Expr,
+    FiniteSet,
+    Mul,
+    Pow,
+    S,
+    Symbol,
+    Union,
+    expand,
+    factor_list,
+    simplify,
+    solveset,
+)
+from sympy.polys.polyerrors import PolynomialError
 
-from app.equivalence import parse, same_value, writes_modulus
+from app.equivalence import _evaluated, parse, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -198,13 +211,94 @@ def _solved_values(eq: Equation) -> list[Expr]:
     return values
 
 
+def _written_factors(tree: Expr) -> list[Expr]:
+    """The factors of a product as written, with ``(x + 3)^2`` read as two ``(x + 3)``."""
+    if isinstance(tree, Mul):
+        return [f for arg in tree.args for f in _written_factors(arg)]
+    if isinstance(tree, Pow) and tree.exp.is_Integer and tree.exp > 0:
+        return _written_factors(tree.base) * int(tree.exp)
+    return [tree]
+
+
+def _irreducible(factor: Expr) -> bool:
+    """A factor that cannot be factorised further over the integers: its coefficients have no
+    common factor and it does not split. A factor that is not a polynomial is left as it is."""
+    try:
+        content, parts = factor_list(factor)
+    except PolynomialError:
+        return True
+    if abs(content) != 1 or len(parts) != 1:
+        return False
+    power = parts[0][1]
+    # (x + 1)^(1/2) or x^n is left as written; only a whole power above 1 splits further.
+    return not (power.is_Integer and power > 1) if hasattr(power, "is_Integer") else power == 1
+
+
+def _factorised_fully(text: str) -> bool:
+    """Written as a product (F33): a number times factors, each one irreducible over the
+    integers, so ``3x(2x - 5)`` is factorised fully but ``x(6x - 15)`` and ``1*(6x^2 - 15x)``
+    are not."""
+    written = parse(text, evaluate=False)
+    if not isinstance(written, (Mul, Pow)):
+        return False
+    factors = [_evaluated(f) for f in _written_factors(written)]
+    letters = [f for f in factors if f.free_symbols]
+    return len(letters) > 0 and all(_irreducible(f) for f in letters)
+
+
+FUNCTION_BEFORE = re.compile(r"(sqrt|sin|cos|tan|ln|log|exp|abs)$")
+
+
+def _sum_brackets(text: str):
+    """Each bracketed sum in the text, with what is written just before and after it."""
+    stack = []
+    for i, ch in enumerate(text):
+        if ch == "(":
+            stack.append(i)
+        elif ch == ")" and stack:
+            start = stack.pop()
+            inside = text[start + 1 : i]
+            depth = 0
+            is_sum = False
+            for j, c in enumerate(inside):
+                depth += c == "("
+                depth -= c == ")"
+                if depth == 0 and c in "+-" and j > 0:
+                    is_sum = True
+            if is_sum:
+                yield text[:start], text[i + 1 :]
+
+
+def _bracket_multiplied_in_text(text: str) -> bool:
+    """A bracketed sum with a factor, a minus sign, a power or a division written next to it.
+    SymPy multiplies out ``-(x + 1)`` and ``(x + 1)/2`` even when keeping the written shape, so
+    the text is read instead of the tree."""
+    squashed = normalise(text).replace(" ", "")
+    for before, after in _sum_brackets(squashed):
+        if FUNCTION_BEFORE.search(before):
+            continue
+        if before and (before[-1].isalnum() or before[-1] in ")*-."):
+            return True
+        if after and (after[0].isalnum() or after[0] in "(*^/"):
+            return True
+    return False
+
+
+def _expanded(line: Line) -> bool:
+    """No bracket left to multiply out, judged on the line as written (F33: ``2(x - 1) + 1`` is
+    not expanded, though it reads as ``2x - 1``), and nothing that expanding would change."""
+    if _bracket_multiplied_in_text(line.text):
+        return False
+    return expand(line.expression) == line.expression
+
+
 def _in_form(line: Line, form: str | None) -> bool:
     if form in FORMS:
         return in_form(line.text, form)
     if form == "factorised":
-        return isinstance(parse(line.text, evaluate=False), (Mul, Pow))
+        return _factorised_fully(line.text)
     if form == "expanded":
-        return expand(line.expression) == line.expression
+        return _expanded(line)
     return True
 
 
