@@ -16,7 +16,10 @@ Each check returns ``None`` when the answer is right, or the reason it is not. B
   values a across the branch.
 """
 
-from sympy import Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, solveset
+from sympy import (
+    Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root, sign,
+    solveset,
+)
 from sympy.calculus.util import continuous_domain, function_range
 
 from app.calculus import answer_of, read, same, value_at, variable_of
@@ -74,10 +77,25 @@ def _intervals(domain) -> list:
 
 
 def _turning_points(function: Expr, x: Symbol, stretch: Interval):
-    turning = solveset(diff(function, x), x, domain=stretch)
-    if turning != S.EmptySet and not turning.is_FiniteSet:
+    """Where the function changes direction on the stretch: only these end a branch.
+
+    A stationary point of inflection (x = 0 for x^3) is not one: the gradient is zero there but
+    has the same sign on both sides, so the function is still one to one across it.
+    """
+    gradient = diff(function, x)
+    flat = solveset(gradient, x, domain=stretch)
+    if flat != S.EmptySet and not flat.is_FiniteSet:
         raise ValueError("the function turns endlessly often: declare a domain it is one to one on")
-    return turning
+    inside = sorted(point for point in flat if point not in (stretch.start, stretch.end))
+    marks = [stretch.start, *inside, stretch.end]
+    turning = []
+    for place, point in enumerate(inside, start=1):
+        before, after = marks[place - 1], marks[place + 1]
+        left = point - 1 if before == -oo else (before + point) / 2
+        right = point + 1 if after == oo else (point + after) / 2
+        if sign(gradient.subs(x, left)) != sign(gradient.subs(x, right)):
+            turning.append(point)
+    return FiniteSet(*turning)
 
 
 def _branch(check: dict, function: Expr, x: Symbol):
@@ -129,7 +147,12 @@ def inverse_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("an inverse compared as a number needs at")
     function = read(check["function"])
-    found = solveset(function - read(check["at"]), x, domain=_branch(check, function, x))
+    branch, target = _branch(check, function, x), read(check["at"])
+    try:
+        reached = function_range(function, x, branch).contains(target)
+    except (NotImplementedError, ValueError):
+        reached = None
+    found = S.EmptySet if reached is S.false else solveset(function - target, x, domain=branch)
     if found == S.EmptySet:
         raise ValueError(f"{check['at']} is not a value of the function on this branch, "
                          "so the inverse is not defined there")
@@ -154,6 +177,28 @@ def _samples(branch) -> list[Expr]:
     return points
 
 
+def _real_roots(expr: Expr) -> Expr:
+    """Odd roots as A-Level means them: the real root, so (-8)^(1/3) is -2."""
+    return expr.replace(
+        lambda part: part.is_Pow and part.exp.is_Rational and part.exp.q % 2 == 1 and part.exp.q > 1,
+        lambda part: real_root(part.base, part.exp.q) ** part.exp.p)
+
+
+def _in_image(function: Expr, x: Symbol, branch) -> Expr:
+    """A value known only to lie in the branch's image: what the inverse is fed."""
+    try:
+        image = function_range(function, x, branch)
+    except (NotImplementedError, ValueError):
+        image = S.Reals
+    if isinstance(image, Interval) and image.start.is_finite:
+        return image.start + Symbol("s_", positive=True) if image.left_open else (
+            image.start + Symbol("s_", nonnegative=True))
+    if isinstance(image, Interval) and image.end.is_finite:
+        return image.end - Symbol("s_", positive=True) if image.right_open else (
+            image.end - Symbol("s_", nonnegative=True))
+    return Symbol("s_", real=True)
+
+
 def inverse(check: dict) -> str | None:
     x = variable_of(check)
     function = read(check["function"])
@@ -163,14 +208,16 @@ def inverse(check: dict) -> str | None:
         return f"{check['answer']} is not f^-1({check['at']})"
     answer = answer_of(check)
     branch = _branch(check, function, x)
-    # f(g(x)) = x, for real x (ln(e^x) is x only when x is real).
-    real = Symbol(str(x), real=True)
-    if not same(function.subs(x, answer).subs(x, real), real):
+    # f(g(b)) = b for every b the inverse is fed: the branch's image, not every real number
+    # (sqrt(b^2) is b for b >= 0 only; ln(e^b) is b only when b is real).
+    fed = _in_image(function, x, branch)
+    if not same(function.subs(x, answer.subs(x, fed)), fed):
         return f"{check['answer']} is not the inverse of {check['function']}"
     # And g must land back on the branch: g(f(a)) = a for values a across it.
+    back = _real_roots(answer)
     start = [read(check["domain_point"])] if "domain_point" in check else []
     for value in start + _samples(branch):
-        if not same(answer.subs(x, function.subs(x, value)), value):
+        if not same(back.subs(x, function.subs(x, value)), value):
             return (f"{check['answer']} is the wrong branch: "
                     f"f^-1(f({value})) is not {value}")
     return None
