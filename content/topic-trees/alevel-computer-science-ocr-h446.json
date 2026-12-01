@@ -23,11 +23,11 @@
       },
       {
         "name": "quote-check",
-        "result": "fail",
+        "result": "pass",
         "tool": "revisionden-quote-check",
         "tool_version": "1.0.0",
-        "at": "2026-12-01T04:16:39Z",
-        "notes": "citation 1: location only, not fetched; citation 2: location only, not fetched; citation 3: location only, not fetched; citation 4: location only, not fetched; citation 5: location only, not fetched; citation 6: location only, not fetched; citation 7: location only, not fetched; citation 8: location only, not fetched; citation 9: location only, not fetched; citation 10: location only, not fetched; citation 11: location only, not fetched; citation 12: location only, not fetched; citation 13: location only, not fetched; citation 14: location only, not fetched; citation 15: location only, not fetched; citation 16: location only, not fetched; citation 17: location only, not fetched; citation 18: location only, not fetched; citation 19: location only, not fetched; citation 20: location only, not fetched; citation 21: location only, not fetched; citation 22: location only, not fetched; citation 23: location only, not fetched; citation 24: location only, not fetched; citation 25: location only, not fetched; citation 26: location only, not fetched; citation 27: location only, not fetched; citation 28: location only, not fetched; citation 29: location only, not fetched; citation 30: location only, not fetched; citation 31: location only, not fetched; citation 32: location only, not fetched; citation 33: location only, not fetched; citation 34: location only, not fetched; citation 35: location only, not fetched; citation 36: location only, not fetched; citation 37: location only, not fetched; citation 38: location only, not fetched; citation 39: location only, not fetched; citation 40: location only, not fetched; citation 41: location only, not fetched; citation 42: location only, not fetched; citation 43: location only, not fetched; citation 44: location only, not fetched; citation 45: location only, not fetched; citation 46: location only, not fetched; citation 47: location only, not fetched; citation 48: location only, not fetched; citation 49: location only, not fetched; citation 50: location only, not fetched; citation 51: location only, not fetched; citation 52: location only, not fetched; citation 53: location only, not fetched; citation 54: location only, not fetched; citation 55: location only, not fetched; citation 56: location only, not fetched; citation 57: location only, not fetched; citation 58: location only, not fetched; citation 59: location only, not fetched; citation 60: location only, not fetched; citation 61: location only, not fetched; citation 62: location only, not fetched; citation 63: location only, not fetched; citation 64: location only, not fetched; citation 65: location only, not fetched; citation 66: location only, not fetched; citation 67: location only, not fetched; citation 68: location only, not fetched; citation 69: location only, not fetched; citation 70: location only, not fetched; citation 71: location only, not fetched; citation 72: location only, not fetched; citation 73: location only, not fetched; citation 74: location only, not fetched; citation 75: location only, not fetched; citation 76: location only, not fetched; citation 77: location only, not fetched; citation 78: location only, not fetched; citation 79: location only, not fetched; citation 80: location only, not fetched; citation 81: location only, not fetched; citation 82: location only, not fetched; citation 83: location only, not fetched; citation 84: location only, not fetched; citation 85: location only, not fetched; citation 86: location only, not fetched; citation 87: location only, not fetched; citation 88: location only, not fetched; citation 89: location only, not fetched; citation 90: location only, not fetched; citation 91: location only, not fetched; citation 92: location only, not fetched; citation 93: location only, not fetched; citation 94: location only, not fetched; citation 95: location only, not fetched; citation 96: location only, not fetched; citation 97: location only, not fetched; citation 98: location only, not fetched; citation 99: location only, not fetched; citation 100: location only, not fetched; citation 101: location only, not fetched; citation 102: location only, not fetched; citation 103: location only, not fetched; citation 104: location only, not fetched; citation 105: location only, not fetched; citation 106: location only, not fetched; citation 107: location only, not fetched; citation 108: location only, not fetched; citation 109: location only, not fetched; citation 110: location only, not fetched; citation 111: location only, not fetched"
+        "at": "2026-12-01T04:54:56Z",
+        "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 3: location only, not fetched; citation 4: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 5: location only, not fetched; citation 6: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 7: location only, not fetched; citation 8: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 9: location only, not fetched; citation 10: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 11: location only, not fetched; citation 12: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 13: location only, not fetched; citation 14: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 15: location only, not fetched; citation 16: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 17: location only, not fetched; citation 18: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 19: location only, not fetched; citation 20: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 21: location only, not fetched; citation 22: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 23: location only, not fetched; citation 24: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 25: location only, not fetched; citation 26: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 27: location only, not fetched; citation 28: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 29: location only, not fetched; citation 30: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 31: location only, not fetched; citation 32: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 33: location only, not fetched; citation 34: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 35: location only, not fetched; citation 36: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 37: location only, not fetched; citation 38: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 39: location only, not fetched; citation 40: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 41: location only, not fetched; citation 42: location only, not fetched; citation 43: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 44: location only, not fetched; citation 45: location only, not fetched; citation 46: location only, not fetched; citation 47: location only, not fetched; citation 48: location only, not fetched; citation 49: location only, not fetched; citation 50: location only, not fetched; citation 51: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 52: location only, not fetched; citation 53: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 54: location only, not fetched; citation 55: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 56: location only, not fetched; citation 57: location only, not fetched; citation 58: location only, not fetched; citation 59: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 60: location only, not fetched; citation 61: location only, not fetched; citation 62: location only, not fetched; citation 63: location only, not fetched; citation 64: location only, not fetched; citation 65: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 66: location only, not fetched; citation 67: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 68: location only, not fetched; citation 69: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 70: location only, not fetched; citation 71: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 72: location only, not fetched; citation 73: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 74: location only, not fetched; citation 75: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 76: location only, not fetched; citation 77: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 78: location only, not fetched; citation 79: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 80: location only, not fetched; citation 81: location only, not fetched; citation 82: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 83: location only, not fetched; citation 84: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 85: location only, not fetched; citation 86: location only, not fetched; citation 87: location only, not fetched; citation 88: location only, not fetched; citation 89: location only, not fetched; citation 90: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 91: location only, not fetched; citation 92: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 93: location only, not fetched; citation 94: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 95: location only, not fetched; citation 96: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 97: location only, not fetched; citation 98: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 99: location only, not fetched; citation 100: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 101: location only, not fetched; citation 102: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 103: location only, not fetched; citation 104: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 105: location only, not fetched; citation 106: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 107: location only, not fetched; citation 108: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 109: location only, not fetched; citation 110: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 111: location only, not fetched; citation 112: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 113: location only, not fetched; citation 114: location only, not fetched; citation 115: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 116: location only, not fetched; citation 117: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 118: location only, not fetched; citation 119: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 120: location only, not fetched; citation 121: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 122: location only, not fetched; citation 123: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 124: location only, not fetched; citation 125: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 126: location only, not fetched; citation 127: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 128: location only, not fetched; citation 129: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 130: location only, not fetched; citation 131: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 132: location only, not fetched; citation 133: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 134: location only, not fetched; citation 135: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 136: location only, not fetched; citation 137: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 138: location only, not fetched; citation 139: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 140: location only, not fetched; citation 141: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 142: location only, not fetched; citation 143: location only, not fetched; citation 144: location only, not fetched; citation 145: location only, not fetched; citation 146: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 147: location only, not fetched; citation 148: location only, not fetched; citation 149: location only, not fetched; citation 150: location only, not fetched; citation 151: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 152: location only, not fetched; citation 153: location only, not fetched; citation 154: location only, not fetched; citation 155: location only, not fetched; citation 156: location only, not fetched; citation 157: location only, not fetched; citation 158: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 159: location only, not fetched; citation 160: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 161: location only, not fetched; citation 162: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 163: location only, not fetched; citation 164: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 165: location only, not fetched; citation 166: location only, not fetched; citation 167: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 168: location only, not fetched; citation 169: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 170: location only, not fetched; citation 171: found on page 1 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 172: location only, not fetched; citation 173: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 174: location only, not fetched; citation 175: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 176: location only, not fetched; citation 177: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 178: location only, not fetched; citation 179: location only, not fetched; citation 180: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 181: location only, not fetched; citation 182: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 183: location only, not fetched; citation 184: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 185: location only, not fetched; citation 186: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 187: location only, not fetched; citation 188: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9); citation 189: location only, not fetched; citation 190: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
       }
     ]
   },
@@ -53,6 +53,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.1(a) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -69,6 +81,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.1(b) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -85,6 +109,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.1(c) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -101,6 +137,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.1(d) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -117,6 +165,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.1(e) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -139,6 +199,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.2(a) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -155,6 +227,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.2(b) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -171,6 +255,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.2(c) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -193,6 +289,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.3(a) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -209,6 +317,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.3(b) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -225,6 +345,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.3(c) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -241,6 +373,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.1.3(d) (page 6; PDF page 12)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of contemporary systems architectures, including processors, storage, input, output and their connectivity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -269,6 +413,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(a) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -285,6 +441,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(b) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -301,6 +469,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(c) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -317,6 +497,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(d) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -333,6 +525,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(e) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -349,6 +553,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(f) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -365,6 +581,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(g) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -381,6 +609,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.1(h) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -419,6 +659,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.2(b) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the need for and functions of systems software",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -537,6 +789,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.3(c) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "following and writing algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -559,6 +823,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.4(a) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -575,6 +851,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.4(b) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -623,6 +911,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.2.4(e) (page 7; PDF page 13)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -721,6 +1021,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(a) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -737,6 +1049,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(b) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "methods of capturing, selecting, exchanging and managing data to produce information for a particular purpose",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -753,6 +1077,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(c) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -769,6 +1105,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(d) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -785,6 +1133,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(e) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -801,6 +1161,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.2(f) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the use of databases to store, retrieve and manipulate data, including database programming and producing a data model",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -823,6 +1195,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.3(a) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -839,6 +1223,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.3(b) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -871,6 +1267,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.3(d) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -887,6 +1295,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.3.3(e) (page 8; PDF page 14)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "characteristics of networks and the importance of networking protocols and standards",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -985,6 +1405,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(a) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1001,6 +1433,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(b) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1017,6 +1461,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(c) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1033,6 +1489,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(d) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1049,6 +1517,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(e) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1065,6 +1545,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(f) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1081,6 +1573,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(g) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1097,6 +1601,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(h) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1113,6 +1629,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(i) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Number representations and bases",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1129,6 +1657,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.1(j) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "data representation",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1151,6 +1691,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.2(a) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1167,6 +1719,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.2(b) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "the concept of data type, including primitive data types and complex data structures",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1205,6 +1769,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.3(a) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1221,6 +1797,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.3(b) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1237,6 +1825,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.3(c) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1253,6 +1853,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.3(d) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1269,6 +1881,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.4.3(e) (page 9; PDF page 15)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Boolean algebra",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1297,6 +1921,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.5.1(a) (page 10; PDF page 16)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1313,6 +1949,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.5.1(b) (page 10; PDF page 16)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1329,6 +1977,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.5.1(c) (page 10; PDF page 16)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1345,6 +2005,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 1.5.1(d) (page 10; PDF page 16)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1363,6 +2035,18 @@
               "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
               "location": "H446 1.5.2 (page 10; PDF page 16)",
               "supports": ["topic"]
+            },
+            {
+              "source_type": "dfe_subject_content",
+              "publisher": "Department for Education",
+              "title": "GCE AS and A level subject content for computer science",
+              "document_ref": "DFE-00359-2014 (April 2014)",
+              "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+              "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+              "quote": "the individual (moral), social (ethical), legal and cultural opportunities and risks of digital technology",
+              "retrieved_at": "2026-12-01",
+              "supports": ["topic"],
+              "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
             }
           ]
         }
@@ -1389,6 +2073,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.1(a) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1405,6 +2101,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.1(b) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1421,6 +2129,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.1(c) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1437,6 +2157,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.1(d) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1507,6 +2239,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.2(d) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1577,6 +2321,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.1.3(d) (page 11; PDF page 17)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1697,6 +2453,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.1(a) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1713,6 +2481,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.1(b) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1729,6 +2509,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.1(c) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)",
+                  "quote": "fundamentals of programming",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1745,6 +2537,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.1(d) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "to appropriately structure programs into modular parts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1777,6 +2581,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.1(f) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the need for and characteristics of a variety of programming paradigms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }
@@ -1799,6 +2615,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.2(a) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Aims and objectives, paragraph 3 (PDF page 1)",
+                  "quote": "the ability to analyse problems in computational terms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1815,6 +2643,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.2(b) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Aims and objectives, paragraph 3 (PDF page 1)",
+                  "quote": "the ability to analyse problems in computational terms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1831,6 +2671,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.2(c) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "take a systematic approach to problem solving",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1847,6 +2699,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.2(d) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "take a systematic approach to problem solving",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1863,6 +2727,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.2.2(e) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Skills, paragraph 6 (page 2; PDF page 2)",
+                  "quote": "use abstraction effectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1907,6 +2783,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(a) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+                  "quote": "following and writing algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1923,6 +2811,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(b) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the importance of the efficiency of an algorithm",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1939,6 +2839,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(c) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "the importance of the efficiency of an algorithm",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1955,6 +2867,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(d) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+                  "quote": "Comparison of complexity of algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1971,6 +2895,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(e) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "standard algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             },
@@ -1987,6 +2923,18 @@
                   "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
                   "location": "H446 2.3.1(f) (page 12; PDF page 18)",
                   "supports": ["topic"]
+                },
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "GCE AS and A level subject content for computer science",
+                  "document_ref": "DFE-00359-2014 (April 2014)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+                  "location": "Subject content, Knowledge and understanding, paragraph 5 (page 2; PDF page 2)",
+                  "quote": "standard algorithms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
                 }
               ]
             }

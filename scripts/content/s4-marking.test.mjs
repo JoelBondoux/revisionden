@@ -102,7 +102,7 @@ export function promptVariables(prompt) {
 /** The answer is a number (numeric items, or short answers whose accepted forms are numbers). */
 const numberAnswer = (i) =>
   i.type === 'numeric' ||
-  (i.type === 'short_answer' && i.answer.accepted.every((a) => /^\s*[-£]?\d[\d.,/ ]*$/.test(a)));
+  (i.type === 'short_answer' && i.answer.accepted.some((a) => /^\s*[-£]?\d[\d.,/ ]*$/.test(a)));
 
 /** Tokens of an any_order answer that hold two or more letters in a row ("HT"). */
 export function multiLetterTokens(answer) {
@@ -110,6 +110,14 @@ export function multiLetterTokens(answer) {
     .split(/[,;\s]+/)
     .filter((t) => /[A-Za-z]{2,}/.test(t));
 }
+
+test('a short answer with any number among its accepted forms counts as a number answer (Copilot on #447)', () => {
+  // A word form beside a number ("forty-two") must not switch off the subject guard.
+  const mixed = { type: 'short_answer', answer: { accepted: ['42', 'forty-two'] } };
+  assert.equal(numberAnswer(mixed), true);
+  const words = { type: 'short_answer', answer: { accepted: ['chord'] } };
+  assert.equal(numberAnswer(words), false);
+});
 
 test('askedLetter finds a single-letter unknown and ignores words and names', () => {
   assert.equal(askedLetter('3 : 5 = 12 : x. Work out x.'), 'x');
