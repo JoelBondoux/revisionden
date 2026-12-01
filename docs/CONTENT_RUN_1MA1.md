@@ -126,7 +126,8 @@ When a question asks for rounding ("to 2 decimal places", "to 3 significant figu
 nearest whole number"), set answer.decimal_places or answer.significant_figures (not tolerance)
 and write answer.value to exactly that accuracy. When the answer is the value of a letter or
 function ("make t the subject", "find f^-1(x)"), set answer.subject (e.g. "t" or "f^-1(x)") so
-answers written "t = ..." are accepted.
+answers written "t = ..." are accepted. If a number answer's question names a letter that is not
+the answer (a curve, line or class interval), set answer.no_subject to a short reason instead.
 Short answers need only one written form: spaces, capitals, minus signs, × or *, ÷, superscripts,
 ≤ and √ are matched automatically (and units in their usual spellings, F25). Set
 answer.kind: "hex" for a hexadecimal answer (F24: 0x2F, 2f and 02F all match 2F). Set answer.any_order: true when order does not matter (a
