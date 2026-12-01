@@ -1,0 +1,803 @@
+[
+  {
+    "id": "alevel-maths-b2-0101",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b2-lp-simplifying-surds",
+    "expected_seconds": 60,
+    "prompt": "√75 - √12 can be written as k√3, where k is an integer. Find the value of k.",
+    "answer": {
+      "value": "3",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "(sqrt(75) - sqrt(12))/sqrt(3)"
+    },
+    "marks": 1,
+    "hint": "Write each number under a root as a square number times the number under the final root. Then take the square root of each square number.",
+    "explanation": "75 = 25 × 3, so √75 = 5√3. 12 = 4 × 3, so √12 = 2√3. Then 5√3 - 2√3 = 3√3, so k = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:31Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0102",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b2-lp-simplifying-surds",
+    "expected_seconds": 70,
+    "prompt": "√98 + √50 - √8 can be written as k√2, where k is an integer. Find the value of k.",
+    "answer": {
+      "value": "10",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "(sqrt(98) + sqrt(50) - sqrt(8))/sqrt(2)"
+    },
+    "marks": 1,
+    "hint": "Write each number under a root as a square number times the number under the final root. Then collect the surds like terms in algebra.",
+    "explanation": "√98 = 7√2, √50 = 5√2 and √8 = 2√2. Then 7√2 + 5√2 - 2√2 = 10√2, so k = 10.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:32Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "model answered \"12\"; expected \"10\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0103",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b2-lp-simplifying-surds",
+    "expected_seconds": 70,
+    "prompt": "√180 - √45 + √20 can be written as k√5, where k is an integer. Find the value of k.",
+    "answer": {
+      "value": "5",
+      "subject": "k"
+    },
+    "verify": {
+      "expression": "(sqrt(180) - sqrt(45) + sqrt(20))/sqrt(5)"
+    },
+    "marks": 1,
+    "hint": "Write each number under a root as a square number times the number under the final root. Then collect the surds like terms in algebra.",
+    "explanation": "√180 = 6√5, √45 = 3√5 and √20 = 2√5. Then 6√5 - 3√5 + 2√5 = 5√5, so k = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:33Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:43Z",
+          "notes": "model answered \"7\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0104",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b2-lp-rationalising-denominators",
+    "expected_seconds": 100,
+    "prompt": "(2 + √3)/(2 - √3) can be written as a + b√3, where a and b are integers. Find the value of a.",
+    "answer": {
+      "value": "7",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "((2 + sqrt(3))/(2 - sqrt(3)) + (2 - sqrt(3))/(2 + sqrt(3)))/2"
+    },
+    "marks": 2,
+    "hint": "Multiply the top and the bottom by the bottom with its sign changed. The bottom becomes a whole number.",
+    "explanation": "Multiply top and bottom by (2 + √3). The top is (2 + √3)^2 = 4 + 4√3 + 3 = 7 + 4√3. The bottom is 4 - 3 = 1. So the fraction is 7 + 4√3 and a = 7.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:34Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:46Z",
+          "notes": "model answered \"7\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0105",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b2-lp-rationalising-denominators",
+    "expected_seconds": 100,
+    "prompt": "4/(3 - √5) can be written as a + b√5, where a and b are integers. Find the value of a.",
+    "answer": {
+      "value": "3",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "(4/(3 - sqrt(5)) + 4/(3 + sqrt(5)))/2"
+    },
+    "marks": 2,
+    "hint": "Multiply the top and the bottom by the bottom with its sign changed. The bottom becomes a whole number, which then divides the top.",
+    "explanation": "Multiply top and bottom by (3 + √5). The top is 4(3 + √5) = 12 + 4√5. The bottom is 9 - 5 = 4. Dividing by 4 gives 3 + √5, so a = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:35Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:49Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:50Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0106",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b2-lp-rationalising-denominators",
+    "expected_seconds": 110,
+    "prompt": "(4 + √2)/(3 - √2) can be written as a + b√2, where a and b are integers. Find the value of a.",
+    "answer": {
+      "value": "2",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "((4 + sqrt(2))/(3 - sqrt(2)) + (4 - sqrt(2))/(3 + sqrt(2)))/2"
+    },
+    "marks": 2,
+    "hint": "Multiply the top and the bottom by the bottom with its sign changed. Expand the top, then divide each part by the new bottom.",
+    "explanation": "Multiply top and bottom by (3 + √2). The top is 12 + 4√2 + 3√2 + 2 = 14 + 7√2. The bottom is 9 - 2 = 7. Dividing by 7 gives 2 + √2, so a = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:36Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "model answered \"4\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:54Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0107",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b2-lp-expanding-surd-brackets",
+    "expected_seconds": 80,
+    "prompt": "(3 + √2)(5 - √2) can be written as a + b√2, where a and b are integers. Find the value of a.",
+    "answer": {
+      "value": "13",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "((3 + sqrt(2))(5 - sqrt(2)) + (3 - sqrt(2))(5 + sqrt(2)))/2"
+    },
+    "marks": 1,
+    "hint": "Multiply out the brackets as you would in algebra. Remember that a square root times itself gives the number under the root.",
+    "explanation": "Expanding: 15 - 3√2 + 5√2 - 2, because √2 × √2 = 2. Collecting terms gives 13 + 2√2, so a = 13.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:37Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:56Z",
+          "notes": "model answered \"13\"; expected \"13\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0108",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b2-lp-expanding-surd-brackets",
+    "expected_seconds": 80,
+    "prompt": "(2 + √5)^2 can be written as a + b√5, where a and b are integers. Find the value of b.",
+    "answer": {
+      "value": "4",
+      "subject": "b"
+    },
+    "verify": {
+      "expression": "((2 + sqrt(5))^2 - (2 - sqrt(5))^2)/(2sqrt(5))"
+    },
+    "marks": 1,
+    "hint": "Write the square as two brackets and multiply them out. The two middle terms are the same, so they add.",
+    "explanation": "(2 + √5)(2 + √5) = 4 + 2√5 + 2√5 + 5 = 9 + 4√5, so b = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:38Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:59Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:00Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b2-0109",
+    "topic": "alevel-maths-b2",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b2-lp-expanding-surd-brackets",
+    "expected_seconds": 90,
+    "prompt": "(4 - √3)(2 + 3√3) can be written as a + b√3, where a and b are integers. Find the value of a.",
+    "answer": {
+      "value": "-1",
+      "subject": "a"
+    },
+    "verify": {
+      "expression": "((4 - sqrt(3))(2 + 3sqrt(3)) + (4 + sqrt(3))(2 - 3sqrt(3)))/2"
+    },
+    "marks": 1,
+    "hint": "Multiply out the brackets as you would in algebra. Remember that a square root times itself gives the number under the root.",
+    "explanation": "Expanding: 8 + 12√3 - 2√3 - 9, because √3 × 3√3 = 9. Collecting terms gives -1 + 10√3, so a = -1.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B2",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+        "quote": "Use and manipulate surds, including rationalising the denominator",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B2); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:39Z",
+          "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:02Z",
+          "notes": "model answered \"-1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:04Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'because √3 × 3√3 = 9'. This is a new factual claim not backed by the quoted source. Per the instruction, any factual claim in the explanation needs a quoted source, and the only source cited is a broad specification statement ('Use and manipulate surds...'), not this specific algebraic fact."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,803 @@
+[
+  {
+    "id": "alevel-maths-b10-0101",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 110,
+    "prompt": "(5x + 1)/((x - 1)(x + 2)) = A/(x - 1) + B/(x + 2) for all values of x except 1 and -2. Find the value of A.",
+    "answer": {
+      "value": "2",
+      "subject": "A"
+    },
+    "verify": {
+      "expression": "(5*1 + 1)/(1 + 2)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 5x + 1 = A(x + 2) + B(x - 1). Putting x = 1 makes the B term zero: 6 = 3A, so A = 2. (Putting x = -2 gives B = 3.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:19Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0102",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 110,
+    "prompt": "(7x - 1)/((x + 1)(x - 3)) = A/(x + 1) + B/(x - 3) for all values of x except -1 and 3. Find the value of B.",
+    "answer": {
+      "value": "5",
+      "subject": "B"
+    },
+    "verify": {
+      "expression": "(7*3 - 1)/(3 + 1)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 7x - 1 = A(x - 3) + B(x + 1). Putting x = 3 makes the A term zero: 20 = 4B, so B = 5. (Putting x = -1 gives A = 2.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:20Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:40Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0103",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b10-lp-two-linear-factors",
+    "expected_seconds": 110,
+    "prompt": "(x + 7)/((x - 2)(x + 1)) = A/(x - 2) + B/(x + 1) for all values of x except 2 and -1. Find the value of B.",
+    "answer": {
+      "value": "-2",
+      "subject": "B"
+    },
+    "verify": {
+      "expression": "(-1 + 7)/(-1 - 2)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives x + 7 = A(x + 1) + B(x - 2). Putting x = -1 makes the A term zero: 6 = -3B, so B = -2. (Putting x = 2 gives A = 3.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:21Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:43Z",
+          "notes": "model answered \"3\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:44Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0104",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 130,
+    "prompt": "(6x + 4)/(x(x + 1)(x + 2)) = A/x + B/(x + 1) + C/(x + 2) for all values of x except 0, -1 and -2. Find the value of C.",
+    "answer": {
+      "value": "-4",
+      "subject": "C"
+    },
+    "verify": {
+      "expression": "(6*(-2) + 4)/((-2)(-2 + 1))"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 6x + 4 = A(x + 1)(x + 2) + Bx(x + 2) + Cx(x + 1). Putting x = -2 makes the A and B terms zero: -8 = C × (-2) × (-1) = 2C, so C = -4. (Also A = 2 and B = 2.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:21Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:48Z",
+          "notes": "model answered \"1\"; expected \"-4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0105",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 130,
+    "prompt": "(x + 5)/((x - 1)(x + 1)(x + 2)) = A/(x - 1) + B/(x + 1) + C/(x + 2) for all values of x except 1, -1 and -2. Find the value of B.",
+    "answer": {
+      "value": "-2",
+      "subject": "B"
+    },
+    "verify": {
+      "expression": "(-1 + 5)/((-1 - 1)(-1 + 2))"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives x + 5 = A(x + 1)(x + 2) + B(x - 1)(x + 2) + C(x - 1)(x + 1). Putting x = -1 makes the A and C terms zero: 4 = B × (-2) × 1, so B = -2. (Also A = 1 and C = 1.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:22Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:52Z",
+          "notes": "model answered \"-1/2\"; expected \"-2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0106",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-three-linear-factors",
+    "expected_seconds": 130,
+    "prompt": "12/((x - 1)(x + 1)(x - 2)) = A/(x - 1) + B/(x + 1) + C/(x - 2) for all values of x except 1, -1 and 2. Find the value of C.",
+    "answer": {
+      "value": "4",
+      "subject": "C"
+    },
+    "verify": {
+      "expression": "12/((2 - 1)(2 + 1))"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every bracket except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 12 = A(x + 1)(x - 2) + B(x - 1)(x - 2) + C(x - 1)(x + 1). Putting x = 2 makes the A and B terms zero: 12 = C × 1 × 3, so C = 4. (Also A = -6 and B = 2.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:23Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:56Z",
+          "notes": "model answered \"2\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:57Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0107",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 130,
+    "prompt": "(3x + 5)/((x - 1)(x + 1)^2) = A/(x - 1) + B/(x + 1) + C/(x + 1)^2 for all values of x except 1 and -1. Find the value of C.",
+    "answer": {
+      "value": "-1",
+      "subject": "C"
+    },
+    "verify": {
+      "expression": "(3*(-1) + 5)/(-1 - 1)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every term except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 3x + 5 = A(x + 1)^2 + B(x - 1)(x + 1) + C(x - 1). Putting x = -1 makes the A and B terms zero: 2 = -2C, so C = -1. (Also A = 2 and B = -2.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:24Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:00Z",
+          "notes": "model answered \"1\"; expected \"-1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:01Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0108",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 130,
+    "prompt": "(2x + 13)/((x + 2)(x - 1)^2) = A/(x + 2) + B/(x - 1) + C/(x - 1)^2 for all values of x except -2 and 1. Find the value of C.",
+    "answer": {
+      "value": "5",
+      "subject": "C"
+    },
+    "verify": {
+      "expression": "(2*1 + 13)/(1 + 2)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every term except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 2x + 13 = A(x - 1)^2 + B(x + 2)(x - 1) + C(x + 2). Putting x = 1 makes the A and B terms zero: 15 = 3C, so C = 5. (Also A = 1 and B = -1.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:25Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:03Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:05Z",
+          "notes": "unsupported_claim (explanation): The statement '(Also A = 1 and B = -1.)' is an extra factual claim not needed to find C, and the item provides no quoted source backing this additional result. The review instructions require any factual claim in the explanation to have a quoted source."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b10-0109",
+    "topic": "alevel-maths-b10",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b10-lp-repeated-linear-factor",
+    "expected_seconds": 130,
+    "prompt": "9/((x - 2)(x + 1)^2) = A/(x - 2) + B/(x + 1) + C/(x + 1)^2 for all values of x except 2 and -1. Find the value of C.",
+    "answer": {
+      "value": "-3",
+      "subject": "C"
+    },
+    "verify": {
+      "expression": "9/(-1 - 2)"
+    },
+    "marks": 2,
+    "hint": "Multiply both sides by the whole denominator on the left. Then choose the value of x that makes every term except the one you want equal to zero.",
+    "explanation": "Multiplying through gives 9 = A(x + 1)^2 + B(x - 2)(x + 1) + C(x - 2). Putting x = -1 makes the A and B terms zero: 9 = -3C, so C = -3. (Also A = 1 and B = -1.)",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B10",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+        "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B10); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:28:25Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:07Z",
+          "notes": "model answered \"1\"; expected \"-3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]

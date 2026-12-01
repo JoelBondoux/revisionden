@@ -1,0 +1,803 @@
+[
+  {
+    "id": "alevel-maths-b9-0101",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b9-lp-translations",
+    "expected_seconds": 50,
+    "prompt": "The curve y = f(x) has a turning point at (2, 5). What are the coordinates of the turning point of the curve y = f(x + 3)?",
+    "options": ["(5, 5)", "(-1, 5)", "(2, 8)", "(2, 2)"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "A number added inside the bracket moves the curve sideways, and in the opposite direction to the sign.",
+    "explanation": "y = f(x + 3) is the curve y = f(x) moved 3 units to the left. The x-coordinate goes from 2 to 2 - 3 = -1 and the y-coordinate stays 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(x + 3) is the graph of y = f(x) moved 3 units in the negative x-direction: each point (x, y) moves to (x - 3, y).",
+        "ask": "How is the graph of y = f(x + 3) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(x + 3)",
+          "image": "(x - 3, y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:46Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:35Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "unsupported_claim (question): The item asks about the transformation from y = f(x) to y = f(x + 3), but the only quoted source is a very general statement: \"Understand the effect of simple transformations on the graph of\". It does not explicitly support turning points or the specific horizontal translation rule needed here.; unsupported_claim (hint): The hint states a specific transformation rule: \"A number added inside the bracket moves the curve sideways, and in the opposite direction to the sign.\" The quoted source does not explicitly provide this rule, so this factual claim is not backed by the supplied source.; unsupported_claim (explanation): The explanation states specific factual claims about the transformation: \"y = f(x + 3) is the curve y = f(x) moved 3 units to the left\" and \"The x-coordinate goes from 2 to 2 - 3 = -1 and the y-coordinate stays 5.\" These claims are mathematically correct, but the quoted source does not explicitly back them up.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0102",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b9-lp-translations",
+    "expected_seconds": 50,
+    "prompt": "The curve y = f(x) has a turning point at (1, -4). What are the coordinates of the turning point of the curve y = f(x) + 6?",
+    "options": ["(7, -4)", "(1, -10)", "(1, 2)", "(-5, -4)"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A number added outside the bracket changes every y-value by that amount.",
+    "explanation": "y = f(x) + 6 is the curve y = f(x) moved 6 units up. The x-coordinate stays 1 and the y-coordinate goes from -4 to -4 + 6 = 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(x) + 6 is the graph of y = f(x) moved 6 units in the positive y-direction: each point (x, y) moves to (x, y + 6).",
+        "ask": "How is the graph of y = f(x) + 6 related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(x) + 6",
+          "image": "(x, y + 6)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:47Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:41Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:45Z",
+          "notes": "unsupported_claim (question): The question relies on knowing that adding 6 to f(x) translates the graph vertically and hence moves the turning point from (1, -4) to (1, 2). The quoted source only states 'Understand the effect of simple transformations on the graph of' and is truncated, so it does not explicitly support this specific transformation claim.; unsupported_claim (answer): The marked answer '(1, 2)' depends on the unsupported claim that y = f(x) + 6 moves the graph 6 units up, which is not fully evidenced by the truncated quoted source.; unsupported_claim (hint): The hint states 'A number added outside the bracket changes every y-value by that amount.' This is a factual claim about graph transformations, but the quoted source provided is too incomplete to support it explicitly.; unsupported_claim (explanation): The explanation states that 'y = f(x) + 6 is the curve y = f(x) moved 6 units up' and that the y-coordinate changes from -4 to 2. These are factual claims not explicitly backed by the truncated source quotation provided.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0103",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b9-lp-translations",
+    "expected_seconds": 50,
+    "prompt": "The curve y = f(x) has a turning point at (-3, 2). What are the coordinates of the turning point of the curve y = f(x - 4)?",
+    "options": ["(-7, 2)", "(-3, 6)", "(-3, -2)", "(1, 2)"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "A number subtracted inside the bracket moves the curve sideways, and in the opposite direction to the sign.",
+    "explanation": "y = f(x - 4) is the curve y = f(x) moved 4 units to the right. The x-coordinate goes from -3 to -3 + 4 = 1 and the y-coordinate stays 2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(x - 4) is the graph of y = f(x) moved 4 units in the positive x-direction: each point (x, y) moves to (x + 4, y).",
+        "ask": "How is the graph of y = f(x - 4) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(x - 4)",
+          "image": "(x + 4, y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:47Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:47Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:50Z",
+          "notes": "unsupported_claim (question): The question relies on knowing that replacing x by x - 4 in y = f(x) translates the graph 4 units horizontally, but the only quoted source is truncated to 'Understand the effect of simple transformations on the graph of' and does not explicitly include or evidence this specific transformation rule.; unsupported_claim (hint): The hint states a factual transformation rule: 'A number subtracted inside the bracket moves the curve sideways, and in the opposite direction to the sign.' The quoted source provided does not explicitly support this rule, so this claim is not backed by the supplied source.; unsupported_claim (explanation): The explanation states that y = f(x - 4) is y = f(x) moved 4 units to the right, and uses this to change the turning point from (-3, 2) to (1, 2). The supplied quoted source does not explicitly support this transformation fact."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0104",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b9-lp-stretches",
+    "expected_seconds": 50,
+    "prompt": "The point (4, 6) lies on the curve y = f(x). Which point must lie on the curve y = 2f(x)?",
+    "options": ["(4, 12)", "(8, 6)", "(2, 6)", "(4, 3)"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "A number multiplying the whole function changes the y-values only.",
+    "explanation": "y = 2f(x) doubles every y-value and leaves the x-values alone. So (4, 6) moves to (4, 12).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = 2f(x) is the graph of y = f(x) stretched by scale factor 2 in the y-direction: each point (x, y) moves to (x, 2y).",
+        "ask": "How is the graph of y = 2f(x) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "2f(x)",
+          "image": "(x, 2y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:48Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:52Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:53Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0105",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b9-lp-stretches",
+    "expected_seconds": 50,
+    "prompt": "The point (4, 6) lies on the curve y = f(x). Which point must lie on the curve y = f(2x)?",
+    "options": ["(8, 6)", "(2, 6)", "(4, 12)", "(4, 3)"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "A number multiplying x inside the bracket changes the x-values only, and it does the opposite of what you might expect.",
+    "explanation": "For y = f(2x) to give the same y-value, 2x must equal 4, so x = 2. Every x-value is halved and the y-values stay the same, so (4, 6) moves to (2, 6).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(2x) is the graph of y = f(x) stretched by scale factor 1/2 in the x-direction: each point (x, y) moves to (x/2, y).",
+        "ask": "How is the graph of y = f(2x) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(2x)",
+          "image": "(x/2, y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:49Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:55Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:58Z",
+          "notes": "unsupported_claim (question): The item asks about the transformation from y = f(x) to y = f(2x), but the only quoted source is truncated to 'Understand the effect of simple transformations on the graph of' and does not explicitly include or evidence this specific transformation rule. The quoted source as given is insufficient to support the item.; unsupported_claim (answer): The marked answer '(2, 6)' depends on the specific transformation property of y = f(2x), but the quoted source provided does not explicitly support that claim.; unsupported_claim (explanation): The explanation states transformation rules such as '2x must equal 4', 'Every x-value is halved' and 'the y-values stay the same'. These are mathematical claims not backed by the quoted source as provided."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0106",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b9-lp-stretches",
+    "expected_seconds": 50,
+    "prompt": "The point (6, -2) lies on the curve y = f(x). Which point must lie on the curve y = f(x/3)?",
+    "options": ["(2, -2)", "(6, -6)", "(18, -2)", "(6, -2/3)"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "A number dividing x inside the bracket changes the x-values only, and it does the opposite of what you might expect.",
+    "explanation": "For y = f(x/3) to give the same y-value, x/3 must equal 6, so x = 18. Every x-value is multiplied by 3 and the y-values stay the same, so (6, -2) moves to (18, -2).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(x/3) is the graph of y = f(x) stretched by scale factor 3 in the x-direction: each point (x, y) moves to (3x, y).",
+        "ask": "How is the graph of y = f(x/3) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(x/3)",
+          "image": "(3x, y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "Understand the effect of simple transformations on the graph of",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:50Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:00Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:03Z",
+          "notes": "unsupported_claim (hint): The hint makes a general claim about transformations: 'A number dividing x inside the bracket changes the x-values only, and it does the opposite of what you might expect.' The quoted source only states 'Understand the effect of simple transformations on the graph of' and does not explicitly support this specific rule or the claim that it is 'the opposite of what you might expect'.; unsupported_claim (explanation): The explanation states specific transformation rules: 'For y = f(x/3) to give the same y-value, x/3 must equal 6, so x = 18. Every x-value is multiplied by 3 and the y-values stay the same.' The quoted source provided is too truncated and only generally mentions understanding effects of simple transformations; it does not explicitly back these specific claims.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0107",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b9-lp-combined-transformations",
+    "expected_seconds": 70,
+    "prompt": "The point (3, 4) lies on the curve y = f(x). Which point must lie on the curve y = 2f(x) + 1?",
+    "options": ["(3, 10)", "(6, 5)", "(4, 8)", "(3, 9)"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "Both changes are outside the bracket, so only the y-value changes. Do the multiplying before the adding.",
+    "explanation": "The x-value stays 3. The y-value is doubled and then 1 is added: 2 × 4 + 1 = 9. So the point is (3, 9).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = 2f(x) + 1 is the graph of y = f(x) stretched by scale factor 2 in the y-direction and then moved up 1: each point (x, y) moves to (x, 2y + 1).",
+        "ask": "How is the graph of y = 2f(x) + 1 related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "2f(x) + 1",
+          "image": "(x, 2y + 1)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "and combinations of these transformations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:05Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:31Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:49Z",
+          "notes": "unsupported_claim (question): The item relies on the transformation rule that going from y=f(x) to y=2f(x)+1 keeps the same x-value and changes the y-value to 2y+1. The only quoted source is 'and combinations of these transformations', which does not explicitly state this rule or support working from a point on y=f(x) to a point on y=2f(x)+1.; unsupported_claim (hint): The hint states 'Both changes are outside the bracket, so only the y-value changes. Do the multiplying before the adding.' This uses specific transformation facts and notation-based reasoning that are not backed by the quoted source.; unsupported_claim (explanation): The explanation states 'The x-value stays 3. The y-value is doubled and then 1 is added: 2 × 4 + 1 = 9.' These transformation claims are not supported by the quoted source provided."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0108",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b9-lp-combined-transformations",
+    "expected_seconds": 70,
+    "prompt": "The point (4, 1) lies on the curve y = f(x). Which point must lie on the curve y = f(2x) - 3?",
+    "options": ["(2, -2)", "(8, -2)", "(2, 4)", "(8, 4)"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "The change inside the bracket affects the x-value and the change outside affects the y-value. Deal with them separately.",
+    "explanation": "Inside the bracket, 2x must equal 4, so x = 2. Outside, 3 is subtracted from the y-value: 1 - 3 = -2. So the point is (2, -2).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = f(2x) - 3 is the graph of y = f(x) stretched by scale factor 1/2 in the x-direction and then moved down 3: each point (x, y) moves to (x/2, y - 3).",
+        "ask": "How is the graph of y = f(2x) - 3 related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "f(2x) - 3",
+          "image": "(x/2, y - 3)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "and combinations of these transformations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:08Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:32Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:51Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b9-0109",
+    "topic": "alevel-maths-b9",
+    "type": "multiple_choice",
+    "difficulty": 4,
+    "learning_point": "alevel-maths-b9-lp-combined-transformations",
+    "expected_seconds": 70,
+    "prompt": "The point (2, 5) lies on the curve y = f(x). Which point must lie on the curve y = -f(x + 1)?",
+    "options": ["(3, -5)", "(1, -5)", "(-1, 5)", "(1, 5)"],
+    "answer": {
+      "option": 1
+    },
+    "marks": 1,
+    "hint": "The change inside the bracket affects the x-value and the change outside affects the y-value. Deal with them separately.",
+    "explanation": "Inside the bracket, x + 1 must equal 2, so x = 1. Outside, the minus sign changes the sign of the y-value: 5 becomes -5. So the point is (1, -5).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B9",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "The graph of y = -f(x + 1) is the graph of y = f(x) moved 1 unit in the negative x-direction and reflected in the x-axis: each point (x, y) moves to (x - 1, -y).",
+        "ask": "How is the graph of y = -f(x + 1) related to the graph of y = f(x)?",
+        "engine": {
+          "kind": "transformation",
+          "graph": "-f(x + 1)",
+          "image": "(x - 1, -y)"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+        "quote": "and combinations of these transformations",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B9); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session. The transformation rule is listed in facts with a maths engine proof. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:11Z",
+          "notes": "model answered \"0\"; expected \"1\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:33Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:55Z",
+          "notes": "unsupported_claim (question): The item relies on specific graph transformation rules for y = -f(x + 1) (a horizontal shift and reflection), but the only quoted source is the broad statement 'and combinations of these transformations'. No quoted source here states the actual transformation facts needed to determine the image of (2, 5).; unsupported_claim (hint): The hint states specific transformation rules: 'The change inside the bracket affects the x-value and the change outside affects the y-value.' Those factual claims are not supported by the quoted source provided.; unsupported_claim (explanation): The explanation uses specific transformation facts: 'Inside the bracket, x + 1 must equal 2, so x = 1. Outside, the minus sign changes the sign of the y-value.' These claims are not backed up by the quoted source supplied."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]

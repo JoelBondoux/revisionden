@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "alevel-maths-b8-0101",
+    "topic": "alevel-maths-b8",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-composite-function-values",
+    "expected_seconds": 60,
+    "prompt": "f(x) = 2x + 3 and g(x) = x^2. Find fg(4), where fg(x) means f(g(x)).",
+    "answer": {
+      "value": "35"
+    },
+    "verify": {
+      "expression": "2*4^2 + 3"
+    },
+    "marks": 1,
+    "hint": "Work from the inside out: use the function nearest the number first, then put its answer into the other function.",
+    "explanation": "First g(4) = 4^2 = 16. Then f(16) = 2 × 16 + 3 = 35.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:35Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:36Z",
+          "notes": "model answered \"35\"; expected \"35\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:37Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0102",
+    "topic": "alevel-maths-b8",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-composite-function-values",
+    "expected_seconds": 60,
+    "prompt": "f(x) = x^2 - 1 and g(x) = 3x + 2. Find gf(3), where gf(x) means g(f(x)).",
+    "answer": {
+      "value": "26"
+    },
+    "verify": {
+      "expression": "3*(3^2 - 1) + 2"
+    },
+    "marks": 1,
+    "hint": "Work from the inside out: use the function nearest the number first, then put its answer into the other function.",
+    "explanation": "First f(3) = 3^2 - 1 = 8. Then g(8) = 3 × 8 + 2 = 26.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:36Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:39Z",
+          "notes": "model answered \"26\"; expected \"26\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:40Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0103",
+    "topic": "alevel-maths-b8",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-composite-function-values",
+    "expected_seconds": 60,
+    "prompt": "f(x) = 12/x and g(x) = x + 7. Find fg(-3), where fg(x) means f(g(x)).",
+    "answer": {
+      "value": "3"
+    },
+    "verify": {
+      "expression": "12/(-3 + 7)"
+    },
+    "marks": 1,
+    "hint": "Work from the inside out: use the function nearest the number first, then put its answer into the other function.",
+    "explanation": "First g(-3) = -3 + 7 = 4. Then f(4) = 12/4 = 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer backed by the maths engine (verify.expression is built from the numbers in the question). The answer and every number in the explanation were also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:37Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:42Z",
+          "notes": "model answered \"-3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:43Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0104",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-composite-function-expressions",
+    "expected_seconds": 100,
+    "prompt": "f(x) = 2x + 3 and g(x) = x^2. Find gf(x), where gf(x) means g(f(x)). Expand and simplify your answer.",
+    "answer": {
+      "expression": "4x^2 + 12x + 9"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(2x + 3)^2",
+      "form": "expanded"
+    },
+    "steps": ["(2x + 3)^2", "4x^2 + 6x + 6x + 9", "4x^2 + 12x + 9"],
+    "marks": 2,
+    "hint": "Put the whole expression for the inner function in place of x in the outer function. Then multiply out.",
+    "explanation": "gf(x) = g(2x + 3) = (2x + 3)^2. Expanding: 4x^2 + 6x + 6x + 9 = 4x^2 + 12x + 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:38Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:45Z",
+          "notes": "model answered \"4x^2 + 12x + 9\"; expected \"4x^2 + 12x + 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:46Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0105",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-composite-function-expressions",
+    "expected_seconds": 100,
+    "prompt": "f(x) = x^2 + 1 and g(x) = 3x - 2. Find fg(x), where fg(x) means f(g(x)). Expand and simplify your answer.",
+    "answer": {
+      "expression": "9x^2 - 12x + 5"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(3x - 2)^2 + 1",
+      "form": "expanded"
+    },
+    "steps": ["(3x - 2)^2 + 1", "9x^2 - 12x + 4 + 1", "9x^2 - 12x + 5"],
+    "marks": 2,
+    "hint": "Put the whole expression for the inner function in place of x in the outer function. Then multiply out.",
+    "explanation": "fg(x) = f(3x - 2) = (3x - 2)^2 + 1. Expanding: 9x^2 - 12x + 4 + 1 = 9x^2 - 12x + 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:39Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:48Z",
+          "notes": "model answered \"9x^2 - 12x + 5\"; expected \"9x^2 - 12x + 5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:49Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0106",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-composite-function-expressions",
+    "expected_seconds": 110,
+    "prompt": "f(x) = x - 4 and g(x) = x^2 + 2x. Find gf(x), where gf(x) means g(f(x)). Expand and simplify your answer.",
+    "answer": {
+      "expression": "x^2 - 6x + 8"
+    },
+    "verify": {
+      "method": "expression",
+      "expression": "(x - 4)^2 + 2(x - 4)",
+      "form": "expanded"
+    },
+    "steps": ["(x - 4)^2 + 2(x - 4)", "x^2 - 8x + 16 + 2x - 8", "x^2 - 6x + 8"],
+    "marks": 2,
+    "hint": "Put the whole expression for the inner function in place of every x in the outer function. Then multiply out.",
+    "explanation": "gf(x) = g(x - 4) = (x - 4)^2 + 2(x - 4). Expanding: x^2 - 8x + 16 + 2x - 8 = x^2 - 6x + 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Answer and every step backed by the maths engine (equivalent to the expression in the question, and written in expanded form).  The explanation was also checked with SymPy by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:40Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:51Z",
+          "notes": "model answered \"x^2 - 6x + 8\"; expected \"x^2 - 6x + 8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0107",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-inverse-function-values",
+    "expected_seconds": 70,
+    "prompt": "f(x) = 3x - 5. Find the value of f^-1(7), where f^-1 is the inverse function of f.",
+    "answer": {
+      "solutions": ["4"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "3x - 5 = 7"
+    },
+    "steps": ["3x - 5 = 7", "3x = 12", "x = 4"],
+    "marks": 2,
+    "hint": "The inverse function undoes f. So you are looking for the value of x that f turns into the number given.",
+    "explanation": "f^-1(7) is the value of x for which f(x) = 7. Solving 3x - 5 = 7 gives 3x = 12, so x = 4.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:40Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:54Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:30:58Z",
+          "notes": "unsupported_claim (question): The item asks students to find f^-1(7) for a given function, but the only quoted source is the broad statement 'Understand and use composite functions; inverse functions and their graphs'. This source does not specifically support evaluating an inverse function at a value for a given linear function, so the exact task is not backed by the quoted source.; unsupported_claim (hint): The hint states 'The inverse function undoes f' and 'you are looking for the value of x that f turns into the number given.' These are factual claims about inverse functions, but no quoted source is provided beyond the broad specification line, so these claims are not directly backed by the quoted sources.; unsupported_claim (explanation): The explanation states 'f^-1(7) is the value of x for which f(x) = 7.' This is a factual claim about inverse functions, but the quoted source only gives the broad topic area and does not explicitly support this statement.; confidence medium"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0108",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-inverse-function-values",
+    "expected_seconds": 100,
+    "prompt": "f(x) = (2x + 1)/(x - 3), where x ≠ 3. Find the value of f^-1(5), where f^-1 is the inverse function of f.",
+    "answer": {
+      "solutions": ["16/3"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(2x + 1)/(x - 3) = 5"
+    },
+    "steps": ["(2x + 1)/(x - 3) = 5", "2x + 1 = 5x - 15", "16 = 3x", "x = 16/3"],
+    "marks": 2,
+    "hint": "The inverse function undoes f. So you are looking for the value of x that f turns into the number given.",
+    "explanation": "f^-1(5) is the value of x for which f(x) = 5. Multiplying (2x + 1)/(x - 3) = 5 by (x - 3) gives 2x + 1 = 5x - 15. Adding 15 to both sides and subtracting 2x gives 16 = 3x, so x = 16/3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:41Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:00Z",
+          "notes": "model answered \"8\"; expected \"16/3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:33:41Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0109",
+    "topic": "alevel-maths-b8",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-inverse-function-values",
+    "expected_seconds": 80,
+    "prompt": "f(x) = √(x + 1), where x ≥ -1. Find the value of f^-1(3), where f^-1 is the inverse function of f.",
+    "answer": {
+      "solutions": ["8"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "sqrt(x + 1) = 3"
+    },
+    "steps": ["sqrt(x + 1) = 3", "x + 1 = 9", "x = 8"],
+    "marks": 2,
+    "hint": "The inverse function undoes f. So you are looking for the value of x that f turns into the number given.",
+    "explanation": "f^-1(3) is the value of x for which f(x) = 3. Squaring both sides of √(x + 1) = 3 gives x + 1 = 9, so x = 8.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+        "quote": "Understand and use composite functions; inverse functions and their graphs",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. Solutions and every step backed by the maths engine.  Every number in the explanation was also checked with exact arithmetic (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:29:42Z",
+          "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:07Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:08Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "notes": "pnpm content:validate: answer and every step checked",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0110",
+    "topic": "alevel-maths-b8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-range-of-a-function",
+    "expected_seconds": 50,
+    "prompt": "f(x) = x^2 + 3 for all real values of x. What is the range of f?",
+    "options": ["f(x) > 3", "f(x) ≥ 0", "f(x) ≥ 3", "all real numbers"],
+    "answer": {
+      "option": 2
+    },
+    "marks": 1,
+    "hint": "The range is the set of values the function can give out. What is the smallest value x^2 can take, and is it reached?",
+    "explanation": "x^2 is never negative, and it equals 0 when x = 0. So the smallest value of f(x) is 0 + 3 = 3, and it is reached. Larger x gives larger values without limit, so the range is f(x) ≥ 3.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Overarching themes, mathematical argument, language and proof, fourth statement (page 4)",
+        "quote": "Understand and use the definition of a function; domain and range of functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:10Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:29Z",
+          "notes": "citation 1: found on page 4 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0111",
+    "topic": "alevel-maths-b8",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-b8-lp-range-of-a-function",
+    "expected_seconds": 60,
+    "prompt": "f(x) = (x - 2)^2 - 5 for all real values of x. What is the range of f?",
+    "options": ["f(x) ≥ 2", "f(x) ≤ -5", "f(x) ≥ 5", "f(x) ≥ -5"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "hint": "The range is the set of values the function can give out. What is the smallest value the squared bracket can take?",
+    "explanation": "The squared bracket is never negative, and it equals 0 when x = 2. So the smallest value of f(x) is 0 - 5 = -5. Other values of x give larger values without limit, so the range is f(x) ≥ -5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Overarching themes, mathematical argument, language and proof, fourth statement (page 4)",
+        "quote": "Understand and use the definition of a function; domain and range of functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:15Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:30Z",
+          "notes": "citation 1: found on page 4 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:50Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'The squared bracket is never negative, and it equals 0 when x = 2. So the smallest value of f(x) is 0 - 5 = -5. Other values of x give larger values without limit'. These mathematical claims are not backed by any quoted source. The only cited source supports knowing domain and range of functions, not these specific properties of squaring or this worked argument.; unsupported_claim (hint): The hint says 'What is the smallest value the squared bracket can take?' This relies on the mathematical claim that a squared expression has a least value, but no quoted source is provided to support that claim. Under the stated rules, new factual claims in the hint need quoted support."
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-b8-0112",
+    "topic": "alevel-maths-b8",
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-b8-lp-range-of-a-function",
+    "expected_seconds": 60,
+    "prompt": "f(x) = 2x + 1 for 0 ≤ x ≤ 4. What is the range of f?",
+    "options": ["1 ≤ f(x) ≤ 9", "0 ≤ f(x) ≤ 4", "f(x) ≥ 1", "1 ≤ f(x) ≤ 8"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "hint": "This is a straight line that only exists between two values of x. Find the value of the function at each end.",
+    "explanation": "f is a straight line that goes up as x increases. At x = 0, f(x) = 1. At x = 4, f(x) = 9. So the range is 1 ≤ f(x) ≤ 9.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference B8",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Overarching themes, mathematical argument, language and proof, fourth statement (page 4)",
+        "quote": "Understand and use the definition of a function; domain and range of functions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-01T04:30:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference B8); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:31:22Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:32:30Z",
+          "notes": "citation 1: found on page 4 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T03:32:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids and links valid",
+          "at": "2026-12-01T03:34:00Z"
+        }
+      ]
+    }
+  }
+]
