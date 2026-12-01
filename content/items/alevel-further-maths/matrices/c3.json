@@ -13,14 +13,10 @@
       "Rotation of 90° anticlockwise about the origin",
       "Reflection in the y-axis"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[0, -1], [1, 0]]"
-      },
+      "where": { "M": "[[0, -1], [1, 0]]" },
       "options": [
         ["M = rotation(-90)"],
         ["M = reflection(45)"],
@@ -116,14 +112,10 @@
       "Rows (0, 1) and (1, 0)",
       "Rows (-1, 0) and (0, -1)"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "reflection(0)"
-      },
+      "where": { "M": "reflection(0)" },
       "options": [
         ["[[1, 0], [0, -1]] = M"],
         ["[[-1, 0], [0, 1]] = M"],
@@ -219,14 +211,10 @@
       "Reflection in the x-axis",
       "Reflection in the line y = x"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[0, 1], [1, 0]]"
-      },
+      "where": { "M": "[[0, 1], [1, 0]]" },
       "options": [
         ["M = reflection(135)"],
         ["M = rotation(90)"],
@@ -322,14 +310,10 @@
       "Rows (0, 3) and (3, 0)",
       "Rows (3, 3) and (3, 3)"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "enlargement(3)"
-      },
+      "where": { "M": "enlargement(3)" },
       "options": [
         ["[[3, 0], [0, 1]] = M"],
         ["[[3, 0], [0, 3]] = M"],
@@ -425,14 +409,10 @@
       "An enlargement with scale factor 2, centre the origin",
       "A reflection in the y-axis"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[2, 0], [0, 1]]"
-      },
+      "where": { "M": "[[2, 0], [0, 1]]" },
       "options": [
         ["M = stretch(1, 2)"],
         ["M = stretch(2, 1)"],
@@ -528,14 +508,10 @@
       "Rows (0, 1) and (1, 0)",
       "Rows (0, -1) and (1, 0)"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "rotation(180)"
-      },
+      "where": { "M": "rotation(180)" },
       "options": [
         ["[[1, 0], [0, -1]] = M"],
         ["[[-1, 0], [0, -1]] = M"],
@@ -625,14 +601,8 @@
     "learning_point": "alevel-fm-core-c3-lp-images-of-points",
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 1) and (-1, 3). It maps the point (4, 5) to the point (a, b). Find the value of a.",
-    "answer": {
-      "value": "13",
-      "subject": "a"
-    },
-    "verify": {
-      "expression": "entry([[2, 1], [-1, 3]] * [[4], [5]], 1, 1)",
-      "domain": "matrix"
-    },
+    "answer": { "value": "13", "subject": "a" },
+    "verify": { "expression": "entry([[2, 1], [-1, 3]] * [[4], [5]], 1, 1)", "domain": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (4, 5). The top entry is row 1 times the vector: 2 × 4 + 1 × 5 = 13. So a = 13.",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
@@ -727,13 +697,8 @@
     "learning_point": "alevel-fm-core-c3-lp-images-of-points",
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (0, -1) and (1, 0). Find the x-coordinate of the image of the point (3, 7).",
-    "answer": {
-      "value": "-7"
-    },
-    "verify": {
-      "expression": "entry([[0, -1], [1, 0]] * [[3], [7]], 1, 1)",
-      "domain": "matrix"
-    },
+    "answer": { "value": "-7" },
+    "verify": { "expression": "entry([[0, -1], [1, 0]] * [[3], [7]], 1, 1)", "domain": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (3, 7). The top entry is row 1 times the vector: 0 × 3 + (-1) × 7 = -7. (The image is (-7, 3).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
@@ -834,9 +799,7 @@
       "Rows (2, -3) and (5, 4)",
       "Rows (-3, 2) and (4, 5)"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
       "options": [
@@ -952,13 +915,8 @@
     "learning_point": "alevel-fm-core-c3-lp-images-of-points",
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (1, 4) and (2, -3). Find the y-coordinate of the image of the point (-2, 1).",
-    "answer": {
-      "value": "-7"
-    },
-    "verify": {
-      "expression": "entry([[1, 4], [2, -3]] * [[-2], [1]], 2, 1)",
-      "domain": "matrix"
-    },
+    "answer": { "value": "-7" },
+    "verify": { "expression": "entry([[1, 4], [2, -3]] * [[-2], [1]], 2, 1)", "domain": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (-2, 1). The bottom entry is row 2 times the vector: 2 × (-2) + (-3) × 1 = -4 - 3 = -7. (The image is (2, -7).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The bottom entry of the answer is the new y-coordinate.",
@@ -1054,9 +1012,7 @@
     "expected_seconds": 45,
     "prompt": "Transformation A is represented by the matrix A and transformation B by the matrix B. Which matrix represents A followed by B?",
     "options": ["BA", "AB", "A + B", "B - A"],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "verify": {
       "domain": "matrix",
       "where": {
@@ -1166,9 +1122,7 @@
     "learning_point": "alevel-fm-core-c3-lp-successive-transformations",
     "expected_seconds": 100,
     "prompt": "P is the matrix with rows (1, 0) and (0, -1) (reflection in the x-axis). Q is the matrix with rows (0, -1) and (1, 0) (rotation of 90° anticlockwise about the origin). Which matrix represents the reflection followed by the rotation? Write your answer by rows, like [[1, 2], [3, 4]].",
-    "answer": {
-      "expression": "[[0, 1], [1, 0]]"
-    },
+    "answer": { "expression": "[[0, 1], [1, 0]]" },
     "verify": {
       "method": "expression",
       "expression": "[[0, -1], [1, 0]] * [[1, 0], [0, -1]]",
@@ -1275,14 +1229,10 @@
       "The identity (nothing moves)",
       "Rotation of 180° about the origin"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "Q": "[[0, -1], [1, 0]]"
-      },
+      "where": { "Q": "[[0, -1], [1, 0]]" },
       "options": [
         ["Q^2 = rotation(-90)"],
         ["Q^2 = reflection(45)"],
@@ -1384,9 +1334,7 @@
     "learning_point": "alevel-fm-core-c3-lp-successive-transformations",
     "expected_seconds": 100,
     "prompt": "A is the matrix with rows (1, 2) and (0, 1) and B is the matrix with rows (3, 0) and (1, 1). The transformation A followed by the transformation B is represented by the matrix C. Find the entry in row 2, column 2 of C.",
-    "answer": {
-      "value": "3"
-    },
+    "answer": { "value": "3" },
     "verify": {
       "expression": "entry([[3, 0], [1, 1]] * [[1, 2], [0, 1]], 2, 2)",
       "domain": "matrix"
@@ -1492,14 +1440,10 @@
       "Rows (1, 0, 0), (0, 1, 0) and (0, 0, -1)",
       "Rows (-1, 0, 0), (0, -1, 0) and (0, 0, -1)"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "mirrorx()"
-      },
+      "where": { "M": "mirrorx()" },
       "options": [
         ["[[-1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
         ["[[1, 0, 0], [0, -1, 0], [0, 0, 1]] = M"],
@@ -1524,6 +1468,18 @@
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C3 (page 8)",
+        "quote": "3-D transformations confined to reflection in one of x = 0, y = 0, z = 0 or rotation about one of the coordinate axes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
     "verification": {
@@ -1537,14 +1493,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C3). Checked with SymPy: the matrix maps (2, 3, 4) to (-2, 3, 4). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T06:17:13Z",
-          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
           "name": "schema",
@@ -1571,12 +1519,12 @@
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:08:24Z",
-          "notes": "outside_specification (question): The item asks for a 3×3 matrix for a reflection in the plane x = 0, i.e. a specific 3-D transformation. The quoted specification only supports 'single transformations in 3-D' and does not explicitly include reflections in planes in 3-D, so this exact content is not clearly backed by the source provided.; unsupported_claim (hint): The hint states that 'A reflection in the plane x = 0 changes the sign of one coordinate and leaves the other two alone.' This is a factual mathematical claim about 3-D reflections, but no quoted source supports this claim.; unsupported_claim (explanation): The explanation states that reflecting in the plane x = 0 sends (x, y, z) to (-x, y, z). This factual claim is not backed by the quoted source.; unsupported_claim (explanation): The explanation states that '(1, 0, 0) goes to (-1, 0, 0) and the other two columns stay the same', relying on the standard basis/column interpretation for transformation matrices. That claim is not supported by the quoted source.; confidence medium"
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:34:43Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         }
       ]
     }
@@ -1595,14 +1543,10 @@
       "Rows (1, 0, 0), (0, 1, 0) and (0, 0, 1)",
       "Rows (1, 0, 0), (0, 1, 0) and (0, 0, -1)"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "mirrorz()"
-      },
+      "where": { "M": "mirrorz()" },
       "options": [
         ["[[-1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
         ["[[1, 0, 0], [0, -1, 0], [0, 0, 1]] = M"],
@@ -1627,6 +1571,18 @@
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C3 (page 8)",
+        "quote": "3-D transformations confined to reflection in one of x = 0, y = 0, z = 0 or rotation about one of the coordinate axes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
     "verification": {
@@ -1640,14 +1596,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C3). Checked with SymPy: the matrix maps (2, 3, 4) to (2, 3, -4). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T06:17:13Z",
-          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
           "name": "schema",
@@ -1674,12 +1622,12 @@
           "notes": "model answered \"3\"; expected \"3\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:08:28Z",
-          "notes": "unsupported_claim (question): The item asks for a matrix representing a reflection in the plane z = 0, but the only quoted source says students should 'use matrices to represent ... single transformations in 3-D'. It does not specifically support knowledge of the matrix for reflection in the plane z = 0, nor reflections in 3-D explicitly.; unsupported_claim (answer): The marked answer identifies the matrix diag(1,1,-1) as the reflection in the plane z = 0, but this specific mathematical claim is not supported by the quoted source.; unsupported_claim (hint): The hint states that a reflection in the plane z = 0 changes the sign of one coordinate and leaves the other two unchanged. This is a new factual claim not backed by the quoted source.; unsupported_claim (explanation): The explanation states that reflecting in the plane z = 0 sends (x, y, z) to (x, y, -z), so the matrix has rows (1, 0, 0), (0, 1, 0) and (0, 0, -1). These specific factual claims are not supported by the quoted source."
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:34:44Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         }
       ]
     }
@@ -1698,14 +1646,10 @@
       "Reflection in the plane y = 0",
       "Rotation of 180° about the y-axis"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[1, 0, 0], [0, -1, 0], [0, 0, 1]]"
-      },
+      "where": { "M": "[[1, 0, 0], [0, -1, 0], [0, 0, 1]]" },
       "options": [["M = mirrorx()"], ["M = mirrorz()"], ["M = mirrory()"], ["M = rotationy(180)"]]
     },
     "marks": 1,
@@ -1725,6 +1669,18 @@
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C3 (page 8)",
+        "quote": "3-D transformations confined to reflection in one of x = 0, y = 0, z = 0 or rotation about one of the coordinate axes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
     "verification": {
@@ -1738,14 +1694,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C3). Checked with SymPy: the matrix maps (2, 3, 4) to (2, -3, 4); a 180° rotation about the y-axis would give (-2, 3, -4). The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T06:17:13Z",
-          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
           "name": "schema",
@@ -1772,12 +1720,12 @@
           "notes": "model answered \"2\"; expected \"2\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:08:32Z",
-          "notes": "unsupported_claim (question): The item asks students to identify a specific 3D transformation represented by a 3×3 matrix, but the only cited source says students should 'Use matrices to represent linear transformations in 2-D; successive transformations; single transformations in 3-D'. This does not explicitly support classifying 3D matrices as named transformations such as reflections in coordinate planes or rotations about axes.; unsupported_claim (option 0): The named transformation 'Reflection in the plane x = 0' is not specifically supported by the quoted source.; unsupported_claim (option 1): The named transformation 'Reflection in the plane z = 0' is not specifically supported by the quoted source.; unsupported_claim (option 2): The named transformation 'Reflection in the plane y = 0' is not specifically supported by the quoted source.; unsupported_claim (option 3): The named transformation 'Rotation of 180° about the y-axis' is not specifically supported by the quoted source.; unsupported_claim (explanation): The explanation claims that mapping (x, y, z) to (x, -y, z) 'is a reflection in the plane y = 0' and compares it with a 180° rotation about the y-axis. These named geometric interpretations are not backed by the quoted source.; confidence medium"
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:34:45Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         }
       ]
     }
@@ -1796,14 +1744,10 @@
       "Rows (1, 0, 0), (0, 0, -1) and (0, 1, 0)",
       "Rows (0, 0, -1), (0, 1, 0) and (1, 0, 0)"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "R": "rotationz(90)"
-      },
+      "where": { "R": "rotationz(90)" },
       "options": [
         ["[[0, 1, 0], [-1, 0, 0], [0, 0, 1]] = R"],
         [
@@ -1832,6 +1776,18 @@
         "retrieved_at": "2026-12-01",
         "supports": ["question"],
         "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Further mathematics AS and A level content",
+        "document_ref": "DFE-00707-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a8185ebe5274a2e8ab54725/GCE_AS_and_A_level_subject_content_for_further_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, section C (Matrices), content statement C3 (page 8)",
+        "quote": "3-D transformations confined to reflection in one of x = 0, y = 0, z = 0 or rotation about one of the coordinate axes",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb"
       }
     ],
     "verification": {
@@ -1845,14 +1801,6 @@
           "result": "pass",
           "notes": "Written by this session from the cited DfE content statement only. Question scope cited (DfE C3). Checked with SymPy: the matrix maps (1, 0, 0) to (0, 1, 0), (0, 1, 0) to (-1, 0, 0), fixes (0, 0, 1) and has determinant 1; its transpose turns the other way. The maths engine works the answer out: each option carries its claims (verify.options), and the engine proves the keyed option and proves every other option wrong (matrix_choice). Numbers in the hint and explanation were checked by hand against the same working.",
           "at": "2026-12-01T04:30:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T06:17:13Z",
-          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         },
         {
           "name": "schema",
@@ -1879,12 +1827,12 @@
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:08:36Z",
-          "notes": "outside_specification (question): The item asks for a 3×3 matrix for a rotation about the z-axis and discusses images of basis vectors in 3-D. The cited source only supports 'single transformations in 3-D' at a broad level, but does not specifically support 3-D rotation matrices or choosing the correct 3×3 matrix for a named axis rotation. With only the quoted source, this is beyond what is explicitly backed.; unsupported_claim (hint): The hint states 'the three images are the columns of the matrix'. This is a factual mathematical claim about how a transformation matrix is constructed, but no quoted source supports this claim.; unsupported_claim (explanation): The explanation states that (1, 0, 0) goes to (0, 1, 0), (0, 1, 0) goes to (-1, 0, 0), and (0, 0, 1) stays fixed under the stated rotation. These are factual mathematical claims, but no quoted source supports them.; unsupported_claim (explanation): The explanation states 'Those images are the columns' of the matrix. This is a factual mathematical claim about matrix representation of transformations, but no quoted source supports it.; confidence medium"
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T08:34:46Z",
+          "notes": "citation 1: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb); citation 2: found on page 8 (sha256 cb800f94210a6832419c87189a3f323f21418e7584e2bf0a66d19932ad0b30fb)"
         }
       ]
     }

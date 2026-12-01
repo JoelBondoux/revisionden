@@ -13,9 +13,7 @@
       "They are all the same plane",
       "At exactly one point"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "explanation": "When det M is not 0, M has an inverse and v = M^-1 b is the one and only solution. A single solution (x, y, z) is a single point, so the three planes meet at exactly one point.",
     "hint": "When the determinant is not 0, M has an inverse. How many solutions does multiplying b by that inverse give?",
@@ -96,9 +94,7 @@
       "There are exactly two solutions",
       "There is always no solution"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "explanation": "When det M = 0 the planes do not meet at a single point. Either they have no point in common (no solution: the equations are inconsistent), or they share a whole line or plane of points (infinitely many solutions).",
     "hint": "With det M = 0 there is no inverse, so the planes cannot meet at a single point. What other arrangements of three planes are there?",
@@ -179,9 +175,7 @@
       "Two of the planes are parallel and never meet, so there is no solution",
       "Two of the planes are the same plane"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
       "where": {
@@ -284,9 +278,7 @@
       "Two of the planes are parallel and never meet, so there is no solution",
       "The three planes form a triangular prism, so there is no solution"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "verify": {
       "domain": "matrix",
       "where": {
@@ -385,19 +377,14 @@
     "prompt": "Consider the equations x + y = 1, y + z = 1 and x - z = 1. No two of these planes are parallel. How do the three planes meet?",
     "options": [
       "They meet at exactly one point",
-      "They form a triangular prism: each pair meets in a line, but no point lies on all three",
+      "No point lies on all three: each pair of planes meets in a line, and the three lines are parallel (the planes form a triangular prism)",
       "They meet along a common line (a sheaf)",
       "They are all the same plane"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]",
-        "u": "[[1], [1], [1]]"
-      },
+      "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [1]]" },
       "options": [
         ["det(M) != 0"],
         [
@@ -412,7 +399,7 @@
       ]
     },
     "marks": 1,
-    "explanation": "Subtracting the second equation from the first gives x - z = 0, but the third says x - z = 1. That is a contradiction, so no point lies on all three planes. No two are parallel, so each pair meets in a line and the three lines are parallel: a triangular prism.",
+    "explanation": "Subtracting the second equation from the first gives x - z = 0, but the third says x - z = 1. That is a contradiction, so no point lies on all three planes. No two are parallel, so each pair meets in a line, and the three lines are parallel to one another. This arrangement is called a triangular prism.",
     "hint": "Subtract the second equation from the first and compare the result with the third equation.",
     "source_ref": "DfE Further mathematics AS and A level content (DFE-00707-2014), content statement C8 (Matrices); prescribed core of A-Level Further Maths",
     "checked_by": ["maths-engine", "author"],
@@ -471,16 +458,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:20:01Z",
+          "at": "2026-12-01T08:35:02Z",
           "notes": "model answered \"2\"; expected \"1\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:10:21Z",
-          "notes": "wrong_answer (answer): Option 1 is not correct. Solving the system: from (x+y=1)−(y+z=1) we get x−z=0, but the third equation requires x−z=1, so there is no common point to all three planes. Pairwise intersections are lines, but they are parallel, which is the standard 'triangular prism' configuration represented by option 1 only if one interprets it loosely. However the statement 'each pair meets in a line, but no point lies on all three' also describes three planes whose pairwise intersection lines are concurrent in different ways unless the parallel-line condition is included. The option's label 'triangular prism' is therefore not a precise geometric description of these specific planes.; factual_error (explanation): The explanation concludes 'the three lines are parallel: a triangular prism.' The first clause is true here, but the final label is inaccurate: the three planes themselves do not 'form a triangular prism'; rather, they are three side faces of a triangular prism arrangement. As written, the explanation overstates the geometry and does not match a precise standard description.; wording (option 1): \"They form a triangular prism\" is imprecise/misleading wording for the age group. Three planes do not by themselves form a prism as a solid; at most they can be arranged like three side faces of a triangular prism. This may confuse students even if the intended configuration is the one with parallel intersection lines.; confidence medium"
         }
       ]
     }
@@ -499,15 +478,10 @@
       "They form a triangular prism, so there is no solution",
       "Two of the planes are the same plane"
     ],
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]",
-        "u": "[[1], [1], [0]]"
-      },
+      "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [0]]" },
       "options": [
         [
           "consistent(M, u)",

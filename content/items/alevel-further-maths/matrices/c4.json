@@ -13,14 +13,10 @@
       "There is no such point",
       "The origin (0, 0)"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[a, b], [c, d]]"
-      },
+      "where": { "M": "[[a, b], [c, d]]" },
       "options": [
         ["M * [[1], [1]] = [[1], [1]]"],
         ["M * [[1], [0]] = [[1], [0]]"],
@@ -116,14 +112,10 @@
       "Every point on the line y = x",
       "Every point on the x-axis"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[2, 1], [0, 1]]"
-      },
+      "where": { "M": "[[2, 1], [0, 1]]" },
       "options": [
         ["det(M - identity(2)) != 0"],
         ["M * [[x], [-x]] = [[x], [-x]]", "rank(M - identity(2)) = 1"],
@@ -224,14 +216,10 @@
       "Every point on the line y = x",
       "Every point in the plane"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[0, 1], [1, 0]]"
-      },
+      "where": { "M": "[[0, 1], [1, 0]]" },
       "options": [
         ["det(M - identity(2)) != 0"],
         ["M * [[x], [-x]] = [[x], [-x]]"],
@@ -321,13 +309,8 @@
     "learning_point": "alevel-fm-core-c4-lp-invariant-points",
     "expected_seconds": 100,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (3, -2) and (1, 0). The point (k, 4) is an invariant point. Find the value of k.",
-    "answer": {
-      "value": "4",
-      "subject": "k"
-    },
-    "verify": {
-      "expression": "(3*4 - 2*4)/1"
-    },
+    "answer": { "value": "4", "subject": "k" },
+    "verify": { "expression": "(3*4 - 2*4)/1" },
     "marks": 2,
     "mark_scheme": ["M1 for the image (3k - 8, k) set equal to (k, 4)", "A1 for k = 4"],
     "explanation": "The image of (k, 4) is (3k - 8, k). For an invariant point this equals (k, 4). The bottom entries give k = 4, and the top entries agree: 3 × 4 - 8 = 4.",
@@ -417,14 +400,10 @@
       "There are none",
       "The x-axis and the y-axis only"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[2, 0], [0, 3]]"
-      },
+      "where": { "M": "[[2, 0], [0, 3]]" },
       "options": [
         ["parallel(M * [[1], [1]], [[1], [1]])"],
         ["parallel(M * [[1], [m]], [[1], [m]])"],
@@ -524,14 +503,10 @@
       "y = x and y = -x",
       "y = 2x and y = -2x"
     ],
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[1, 2], [2, 1]]"
-      },
+      "where": { "M": "[[1, 2], [2, 1]]" },
       "options": [
         ["parallel(M * [[1], [1]], [[1], [1]])", "not parallel(M * [[1], [-1]], [[1], [-1]])"],
         ["parallel(M * [[1], [0]], [[1], [0]])", "parallel(M * [[0], [1]], [[0], [1]])"],
@@ -633,14 +608,10 @@
       "There are none",
       "Every line through the origin"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "enlargement(2)"
-      },
+      "where": { "M": "enlargement(2)" },
       "options": [
         [
           "parallel(M * [[1], [0]], [[1], [0]])",
@@ -733,21 +704,17 @@
     "difficulty": 4,
     "learning_point": "alevel-fm-core-c4-lp-invariant-lines",
     "expected_seconds": 100,
-    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 1). Which statement about the x-axis is true?",
+    "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 0) and (0, 1). Which statement correctly describes the x-axis under this transformation?",
     "options": [
       "It is a line of invariant points",
       "It is not an invariant line",
       "Only the point (1, 0) on it is invariant",
       "It is an invariant line, but its points (apart from the origin) are not invariant points"
     ],
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "verify": {
       "domain": "matrix",
-      "where": {
-        "M": "[[2, 0], [0, 1]]"
-      },
+      "where": { "M": "[[2, 0], [0, 1]]" },
       "options": [
         ["M * [[x], [0]] = [[x], [0]]"],
         ["not parallel(M * [[1], [0]], [[1], [0]])"],
@@ -816,19 +783,11 @@
         },
         {
           "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:18:58Z",
-          "notes": "model answered \"3\"; expected \"3\""
-        },
-        {
-          "name": "adversarial-review",
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T08:09:03Z",
-          "notes": "ambiguity (question): The phrase 'about the x-axis' is broad enough that more than one listed property could be interpreted as a true statement. For this transformation, the x-axis is indeed an invariant line, and the stronger statement 'It is an invariant line, but its points (apart from the origin) are not invariant points' is true; however 'Only the point (1, 0) on it is invariant' is false while 'It is a line of invariant points' is false. The wording would be clearer as 'Which statement correctly describes the x-axis under this transformation?'.; unsupported_claim (hint): The hint introduces definitions: 'An invariant line is mapped to itself as a whole; its points may still move along it. A line of invariant points has every point fixed.' These are factual mathematical claims, but the only quoted source is the specification statement 'Find invariant points and lines for a linear transformation', which does not supply these definitions.; unsupported_claim (explanation): The explanation relies on the criterion that if points of the form (x,0) map to points still on the x-axis then the x-axis is an invariant line, and on the distinction between invariant lines and invariant points. Those mathematical claims are not backed by the quoted source, which only states that students should 'Find invariant points and lines for a linear transformation'.; confidence medium"
+          "at": "2026-12-01T08:34:59Z",
+          "notes": "model answered \"0\"; expected \"3\""
         }
       ]
     }

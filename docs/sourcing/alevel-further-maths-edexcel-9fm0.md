@@ -251,8 +251,11 @@ is counted as engine-worked only when the engine derives its answer (lead ruling
 `supports: ["question"]`. A second citation is added where the DfE appendices state the fact in
 words: Appendix A notation 8.2 ("zero matrix") and 8.3 ("identity matrix") for C2, 8.7 (the image
 of a column vector) and the Appendix B statement that AB is the transformation B followed by A for
-C3, and 8.4 ("the inverse of the matrix M") for C6. Quote check, 2026-12-01: 111 of 111 citations
-exact, 0 near matches.
+C3, and 8.4 ("the inverse of the matrix M") for C6. The four 3D items (C3-0015 to C3-0018) also
+quote the part of the C3 statement that names the 3D transformations in scope ("3-D
+transformations confined to reflection in one of x = 0, y = 0, z = 0 or rotation about one of the
+coordinate axes"), added after the adversarial review showed the short quote did not cover them.
+Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
 
 **How the answers were checked.**
 
@@ -307,11 +310,14 @@ exact, 0 near matches.
 
 **Model checks** (OpenAI `gpt-5.4-2026-03-05`; Gemini capped).
 
-- Blind answer: 78 of 85 agree. Matrix answers were compared by the maths engine in matrix mode
-  (fail closed). The 7 on record as failed are C1-0013, C3-0014, C4-0002, C5-0004, C7-0005,
-  C7-0006 and C8-0005. Every one of the seven keyed answers is worked out by the engine (four
-  numbers, three multiple choice), and each was also recomputed by hand: the model was wrong each
-  time. None was re-run to get a pass.
+- Blind answer: 77 of 85 agree. Matrix answers were compared by the maths engine in matrix mode
+  (fail closed). The 8 on record as failed are C1-0013, C3-0014, C4-0002, C4-0008, C5-0004,
+  C7-0005, C7-0006 and C8-0005. Every one of the eight keyed answers is worked out by the engine
+  (four numbers, four multiple choice), and each was also recomputed by hand: the model was wrong
+  each time. None was re-run to get a pass. C4-0008 and C8-0005 were reworded after the
+  adversarial review (below), so their blind answer was run once on the new wording: C8-0005
+  disagreed as before, and C4-0008, which had agreed, now disagrees (the model picked "a line of
+  invariant points", though (x, 0) moves to (2x, 0)).
 - One exception, recorded so it is not mistaken for a re-roll: on the first run five matrix
   answers (C3-0012, C6-0005, C6-0006, C6-0008, C6-0013) were marked as mismatches although the
   model's matrix was identical to the key. The cause was this workstream switching the working
@@ -319,7 +325,12 @@ exact, 0 near matches.
   matrices and failed closed, as designed. Those five were run once more with the engine in place
   and all agree. Lesson recorded: never switch branches while a model check is running.
 - Adversarial review: run once on all 85, on 2026-12-01, with the reviewer as it is on `dev`
-  after #507: 52 pass, 33 fail. None was run again.
+  after #507: 52 pass, 33 fail. None was run again. Six of the 33 were then changed in answer to
+  the review (lead, 2026-12-01), so their records were removed rather than left on old text and
+  they wait for one more review once the next reviewer change is on `dev`: the four 3D items
+  (fuller DfE quote), C4-0008 (the question now reads "which statement correctly describes the
+  x-axis under this transformation?") and C8-0005 (the option and explanation now state what
+  happens before naming it a triangular prism). On record now: 79 items, 52 pass, 27 fail.
   - The 33: C1-0012, C2-0001, C2-0007, C3-0001, C3-0002, C3-0003, C3-0004, C3-0005, C3-0006, C3-0015,
     C3-0016, C3-0017, C3-0018, C4-0003, C4-0005, C4-0006, C4-0007, C4-0008, C5-0001, C5-0008,
     C5-0009, C5-0010, C5-0011, C5-0012, C6-0012, C6-0015, C7-0001, C7-0002, C7-0003, C8-0002,
@@ -333,15 +344,14 @@ exact, 0 near matches.
     real gap in the citation, not in the item: the quote stops at "single transformations in 3-D",
     and the same DfE statement goes on to confine them to "reflection in one of x = 0, y = 0,
     z = 0 or rotation about one of the coordinate axes". Quoting that bracket is the fix, and it
-    applies to all four 3D items; it has not been made yet, because changing a citation means
-    the item must be reviewed again.
+    applies to all four 3D items. Made on 2026-12-01 (see Citations above).
   - Three question a keyed answer, and in each the engine has proved the key and disproved the
     other options: C4-0005 (the reviewer suggests "every line through the origin" could also be
     right, while agreeing only the two axes are invariant), C4-0008 (asks for the wording "which
     statement correctly describes the x-axis"), and C8-0005 (agrees there is no common point and
     the three lines of intersection are parallel, but objects to calling that a triangular
     prism, which is the usual name at this level). These three go to individual review with the
-    reviewer's notes on record; the wording points are cheap to take if the reviewer agrees.
+    reviewer's notes; the two wording points were taken (above), and C4-0005 stays as it is.
   - As for strand B, declaring engine-proved facts (`matrix_value`) on the items is the way to
     clear the `unsupported_claim` findings.
 - Fact check (step 4b): **not run** (capped). One item lists `facts` and has
@@ -362,5 +372,6 @@ fail to meet at one point.
 - Complex numbers: 12 blind-answer disagreements and 32 items the engine cannot check, for
   individual review; 51 adversarial-review failures (a quoted source wanted for standard
   facts, none a wrong answer), to be cleared by declaring engine-proved facts; fact check not run.
-- Matrices: 7 blind-answer disagreements, 6 conceptual items the engine cannot work out and 33
-  adversarial-review failures, for individual review; fact check not run.
+- Matrices: 8 blind-answer disagreements, 6 conceptual items the engine cannot work out and 27
+  adversarial-review failures, for individual review; 6 changed items wait for their review;
+  fact check not run.
