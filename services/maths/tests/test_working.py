@@ -227,10 +227,23 @@ def test_a_letter_answer_may_be_written_either_way_round():
         assert result.final_answer_correct is True, final
 
 
-def test_many_repeated_letter_alternatives_are_checked_quickly():
-    import time
+def test_many_repeated_letter_alternatives_try_only_a_bounded_number_of_readings(monkeypatch):
+    # What "quickly" protected: a line of letter-to-letter alternatives (a = x) has several
+    # readings each, so trying every combination grows exponentially. Repeats are dropped and
+    # at most MAX_READINGS combinations are tried, so count the combinations rather than time
+    # them (a wall-clock limit flaked on a busy CI runner).
+    import app.working as working
 
-    start = time.monotonic()
+    tried = []
+    real_product = working.product
+
+    def counting_product(*groups):
+        for combination in real_product(*groups):
+            tried.append(combination)
+            yield combination
+
+    monkeypatch.setattr(working, "product", counting_product)
+
     line = ", ".join(["a = x"] * 30)
     result = check_working(["x + a = 2a", line], expected={"solutions": ["2"]})
     assert result.final_answer_correct is False
@@ -239,7 +252,24 @@ def test_many_repeated_letter_alternatives_are_checked_quickly():
     many = ", ".join(f"{a} = {b}" for a, b in zip("abcdefghijklm", "nopqrstuvwxyz"))
     result = check_working([many], expected={"solutions": list("abcdefghijklm")})
     assert result.final_answer_correct is True
-    assert time.monotonic() - start < 5
+    # 30 repeats are one equation; 13 different pairs keep one wanted reading each.
+    assert len(tried) <= 2
+
+
+def test_more_readings_than_the_limit_are_refused_without_trying_them(monkeypatch):
+    import app.working as working
+
+    tried = []
+    monkeypatch.setattr(working, "product", lambda *groups: tried.append(groups) or iter(()))
+    # Seven different pairs, each readable either way round and both readings wanted: 2^7 = 128
+    # combinations, over MAX_READINGS (64), so none is tried and the answer is not accepted.
+    letters = "abcdefg"
+    others = "hijklmn"
+    line = ", ".join(f"{a} = {b}" for a, b in zip(letters, others))
+    result = check_working([line], expected={"solutions": list(letters + others)})
+    assert working.MAX_READINGS < 2 ** len(letters)
+    assert result.final_answer_correct is False
+    assert tried == []
 
 
 def test_decimals_in_working_are_compared_exactly_not_as_rounded_floats():

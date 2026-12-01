@@ -12,6 +12,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "C × 256 + 7 × 16 + 4 × 1 = 3072 + 112 + 4 = 3188.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -40,14 +120,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 6,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -55,7 +135,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -63,8 +143,24 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:18Z",
+          "at": "2026-12-01T06:11:43Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:12:02Z",
+          "notes": "model answered \"3188\"; expected \"3188\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:12:03Z",
+          "notes": "no problems found; relied on declared fact 1 (In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.); relied on declared fact 4 (The hexadecimal digit C stands for 12 in denary.)"
         }
       ]
     }
@@ -82,6 +178,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "F × 256 + 7 × 16 + 4 × 1 = 3840 + 112 + 4 = 3956.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -110,14 +286,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 6,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -125,7 +301,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -133,7 +309,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:19Z",
+          "at": "2026-12-01T06:11:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -152,6 +328,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "3 × 256 + F × 16 + 3 × 1 = 768 + 240 + 3 = 1011.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -180,14 +436,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 6,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -195,7 +451,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -203,7 +459,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:19Z",
+          "at": "2026-12-01T06:11:44Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -222,6 +478,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "A × 256 + 5 × 16 + 1 × 1 = 2560 + 80 + 1 = 2641.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -250,14 +586,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -265,7 +601,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -273,7 +609,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:20Z",
+          "at": "2026-12-01T06:11:45Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -292,6 +628,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "7 × 256 + F × 16 + 7 × 1 = 1792 + 240 + 7 = 2039.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -320,14 +736,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -335,7 +751,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -343,7 +759,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:20Z",
+          "at": "2026-12-01T06:11:45Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -362,6 +778,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "F × 256 + D × 16 + E × 1 = 3840 + 208 + 14 = 4062.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -390,14 +886,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 5,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -405,7 +901,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -413,7 +909,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:21Z",
+          "at": "2026-12-01T06:11:46Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -432,6 +928,86 @@
     "marks": 1,
     "hint": "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
     "explanation": "2 × 256 + C × 16 + 6 × 1 = 512 + 192 + 6 = 710.",
+    "facts": [
+      {
+        "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal 100 is 256 in denary.",
+        "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "100",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "256"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit A stands for 10 in denary.",
+        "ask": "What does the hexadecimal digit A stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "A",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "10"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit B stands for 11 in denary.",
+        "ask": "What does the hexadecimal digit B stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "B",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "11"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit C stands for 12 in denary.",
+        "ask": "What does the hexadecimal digit C stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "C",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "12"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit D stands for 13 in denary.",
+        "ask": "What does the hexadecimal digit D stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "D",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "13"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit E stands for 14 in denary.",
+        "ask": "What does the hexadecimal digit E stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "E",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "14"
+        }
+      },
+      {
+        "statement": "The hexadecimal digit F stands for 15 in denary.",
+        "ask": "What does the hexadecimal digit F stand for in denary?",
+        "engine": {
+          "kind": "cs_base",
+          "value": "F",
+          "from_base": 16,
+          "to_base": 10,
+          "result": "15"
+        }
+      }
+    ],
+    "needs_human_approval": true,
     "source_ref": "OCR H446 specification 1.4.1(f)",
     "checked_by": ["maths-engine", "author"],
     "citations": [
@@ -460,14 +1036,14 @@
     "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 4,
+      "version": 6,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-denary (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -475,7 +1051,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T06:11:33Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -483,7 +1059,7 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:21Z",
+          "at": "2026-12-01T06:11:46Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
