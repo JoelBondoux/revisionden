@@ -134,8 +134,11 @@
   border-color: var(--arena-on-option);
 }
 
+/* Looks that give answers a shadow of their own (Doodle Diary, Sticker Book) must not hide where
+   the keyboard is, so the focus ring wins in every look (J21). Once an answer is marked its radio
+   is disabled, so this never meets the marked-answer rules. */
 .answer-option:has(input:focus-visible) {
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring) !important;
 }
 
 .answer-option--right {
