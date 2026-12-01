@@ -135,8 +135,10 @@ Two rules hold for every one of these methods:
   (`services/maths/app/calculus.py`, `read`), which takes a decimal as the exact fraction it writes
   (2.675 is 2675/1000, never a binary float). So a value ending in 5 rounds half up, as the
   rounding rule above requires. A test fails if any A-Level module calls the parser another way.
-- **Only where the function is defined.** A method solves and evaluates on the function's own real
-  domain. Differentiating can lose that: ln x is only defined for x > 0, though its derivative 1/x
+- **Only where the function is defined.** A method solves and evaluates on the real domain of the
+  function **as the item writes it** (`written_domain`, the one domain routine): x^3/x is not
+  defined at 0 although it reads as x^2, and (x^2 - 1)/(x - 1) is not defined at 1. Every
+  denominator, root and logarithm in the written expression counts, whether or not it cancels. Differentiating can lose that: ln x is only defined for x > 0, though its derivative 1/x
   has a value at -1. So stationary points outside the domain are not solutions; a value, gradient
   or tangent asked for at a point where the function (or its derivative) is not defined is an
   error; a definite integral across a point where the function is not defined (1/x from -1 to 1)
