@@ -514,7 +514,10 @@ Tags: #product #rules #limits #defaults
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
   prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
   at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
-  or two units converted. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  or two units converted. The 1 / 2 line is
+  counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
+  formula or one unit conversion. A tag that follows the rule stands even when another rater
+  disagrees. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
