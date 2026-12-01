@@ -553,8 +553,10 @@ Tags: #product #rules #limits #defaults
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
   draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close, and a root set is right
-  only when each answer is proved to satisfy the equation and the answers are proved distinct.
+  and one exact equality rule: no value is equal because it is close. A root set is checked
+  without a solver: the equation must be a polynomial in the unknown, the number of roots is
+  counted from that polynomial, each answer is proved to be a root and the answers are proved
+  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.

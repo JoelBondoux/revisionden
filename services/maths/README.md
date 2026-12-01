@@ -83,9 +83,12 @@ multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i
 with a space or `*` between letters (`i y`, `i pi/2`). Complex mode has no reader or
 equality rule of its own: it is the ordinary reader (`parse`) with these names added, and values
 are compared by the one exact rule (`is_zero`), so nothing is equal because it is close (a long
-decimal is never `pi` or `sqrt(2)`). A root set is right when each answer is proved to satisfy the
-equation, the answers are proved different from one another, and there are as many as the equation
-has distinct roots. The same input limits apply, and powers are checked before anything is worked
+decimal is never `pi` or `sqrt(2)`). A root set is checked without a
+solver: the equation must be a polynomial in the unknown once fractions are cleared, its roots
+are the roots of one polynomial (each once, leaving out any value where a written denominator is
+0), and their number is that polynomial's degree. The answers are right when there are that many,
+each is proved to be a root, and they are proved different from one another. An equation that is
+not a polynomial (`exp(z) = 1` has infinitely many roots) is refused. The same input limits apply, and powers are checked before anything is worked
 out. Model-solution `steps` are not checked in complex mode yet, so the schema
 refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
 used by content validation only.

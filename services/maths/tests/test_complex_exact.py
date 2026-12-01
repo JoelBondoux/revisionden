@@ -80,3 +80,51 @@ def test_root_sets_in_any_exact_form_match(equation, roots):
 def test_complex_mode_reads_decimals_exactly_too(text):
     for evaluate in (True, False):
         assert not parse_complex(text, evaluate=evaluate).atoms(Float)
+
+
+# ---- every root, and only an equation whose roots can all be counted (Codex on #495) --------------
+
+@pytest.mark.parametrize("equation,answers", [
+    ("exp(z) = 1", ["0"]),                 # every 2 pi i k is a root; a solver returns only 0
+    ("e^z = 1", ["0"]),
+    ("sin(z) = 0", ["0"]),
+    ("cos(z) = 2", ["0"]),
+    ("z^(1/2) = 2", ["4"]),
+    ("z = z", ["1"]),                      # every number is a root
+    ("z^2 = a", ["1", "-1"]),              # a letter in the equation
+    ("|z| = 1", ["1", "-1", "i", "-i"]),   # a circle of roots
+    ("conj(z) = z", ["1"]),
+])
+def test_an_equation_whose_roots_cannot_all_be_counted_is_refused(equation, answers):
+    with pytest.raises(ValueError):
+        roots_match(equation, answers)
+    from app.content_check import run_check
+
+    assert not run_check({"id": "c", "kind": "complex_solve", "equation": equation, "solutions": answers})["ok"]
+
+
+@pytest.mark.parametrize("equation,roots", [
+    ("z^2 - (3 + 2i)z + (1 + 3i) = 0", ["1 + i", "2 + i"]),          # complex coefficients
+    ("(z - 1)^2 (z + 2) = 0", ["1", "-2"]),                           # a repeated root counts once
+    ("(z^2 + 1)^2 = 0", ["i", "-i"]),
+    ("(z^2 - 1)/(z - 1) = 0", ["-1"]),                                # 1 is not a root: the equation is not defined there
+    ("(z - 1)^2 (z + 2)/(z - 1) = 0", ["-2"]),
+    ("z + 4/z = 0", ["2i", "-2i"]),
+    ("z^2 = 3 + 4i", ["2 + i", "-2 - i"]),
+    ("z^2 - 2 sqrt(3) z + 4 = 0", ["sqrt(3) + i", "sqrt(3) - i"]),
+    ("z^4 + 4 = 0", ["1 + i", "1 - i", "-1 + i", "-1 - i"]),
+    ("2z = 6", ["3"]),
+    ("z^2 = pi", ["sqrt(pi)", "-sqrt(pi)"]),                          # pi as a coefficient is still a polynomial
+    ("z^2 - 2 pi z + pi^2 = 0", ["pi"]),
+])
+def test_the_number_of_roots_is_counted_exactly_from_the_polynomial(equation, roots):
+    assert roots_match(equation, roots)
+    assert not roots_match(equation, roots[:-1])
+    assert not roots_match(equation, [*roots, "5"])
+    assert not roots_match(equation, [*roots, roots[0]])
+
+
+def test_a_root_of_the_denominator_is_never_a_root_of_the_equation():
+    assert not roots_match("(z^2 - 1)/(z - 1) = 0", ["1", "-1"])
+    assert not roots_match("(z^2 - 1)/(z - 1) = 0", ["1"])
+    assert not roots_match("(z - 1)^2 (z + 2)/(z - 1) = 0", ["1", "-2"])
