@@ -488,7 +488,10 @@ Tags: #product #rules #limits #defaults
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `domain: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
 - The engine reads everyday notation before parsing (T2, `services/maths/app/notation.py`, same
   rules as `packages/core/src/answer-normalise.ts`): × · ⋅ and x between numbers are times,
   superscripts are powers, the unicode minus and dashes are minus, and thousands separators are

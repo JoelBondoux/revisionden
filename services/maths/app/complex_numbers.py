@@ -316,6 +316,121 @@ def _solve(check: dict) -> str | None:
     return None
 
 
+ALTERNATIVES = re.compile(r"\s+or\s+|,")
+MAX_LINES = 50
+
+
+def _roots(equations: list[tuple[Expr, Expr]]) -> list | None:
+    """The distinct complex roots of a line of equations in one unknown, as numbers; None when the
+    line has no unknown or more than one."""
+    symbols = set().union(*((lhs - rhs).free_symbols for lhs, rhs in equations))
+    if len(symbols) != 1:
+        return None
+    (unknown,) = symbols
+    found: list = []
+    try:
+        for lhs, rhs in equations:
+            for root in solve(lhs - rhs, unknown):
+                value = N(root, DIGITS)
+                if value.free_symbols:
+                    return None
+                if not any(abs(value - other) < CLOSE for other in found):
+                    found.append(value)
+    except NotImplementedError as err:
+        raise ValueError("could not solve a line of working") from err
+    return found
+
+
+def _same_roots(a: list, b: list) -> bool:
+    return len(a) == len(b) and all(any(abs(x - y) < CLOSE for y in b) for x in a)
+
+
+def _read_line(text: str) -> tuple[str, Expr | None, list[tuple[Expr, Expr]], list[str]]:
+    """A line of working: an expression, or equations joined by ``or`` or commas. Returns the text,
+    the expression (or None), the equations, and the text of each equation's two sides."""
+    text = normalise(text)
+    if "=" not in text:
+        return text, parse_complex(text), [], []
+    equations, sides_text = [], []
+    for part in ALTERNATIVES.split(text):
+        sides = part.split("=")
+        if len(sides) != 2:
+            raise ValueError(f"Each equation needs exactly one = sign: {part!r}")
+        equations.append((parse_complex(sides[0]), parse_complex(sides[1])))
+        sides_text.extend(side.strip() for side in sides)
+    return text, None, equations, sides_text
+
+
+def _line_follows(before, after) -> bool:
+    if (before[1] is None) != (after[1] is None):
+        return False  # an expression never follows from an equation, or the other way round
+    if before[1] is not None:
+        return _is_zero(before[1] - after[1])
+    roots_before, roots_after = _roots(before[2]), _roots(after[2])
+    if roots_before is None or roots_after is None:
+        return False
+    return _same_roots(roots_before, roots_after)
+
+
+def _final(line, expected: dict) -> tuple[bool, bool | None]:
+    """(final answer correct, form ok). The answer is correct only with the right value AND the
+    asked form; form ok is False for a right value in the wrong form, True when both are right,
+    and None when no form was asked or the value is wrong."""
+    form = expected.get("form")
+    text, expression, equations, sides_text = line
+    if "solutions" in expected:
+        if not equations:
+            return False, None
+        values, written = [], []
+        for index, (lhs, rhs) in enumerate(equations):
+            # Each equation must state a value: <letter> = <number>, either way round.
+            if isinstance(lhs, Symbol) and not rhs.free_symbols:
+                values.append(N(rhs, DIGITS))
+                written.append(sides_text[2 * index + 1])
+            elif isinstance(rhs, Symbol) and not lhs.free_symbols:
+                values.append(N(lhs, DIGITS))
+                written.append(sides_text[2 * index])
+            else:
+                return False, None
+        wanted = [N(parse_complex(s), DIGITS) for s in expected["solutions"]]
+        distinct: list = []
+        for value in values:
+            if not any(abs(value - other) < CLOSE for other in distinct):
+                distinct.append(value)
+        if len(distinct) != len(values) or not _same_roots(values, wanted):
+            return False, None
+    else:
+        if expression is None or not _is_zero(expression - parse_complex(expected["expression"])):
+            return False, None
+        written = [text]
+    if form is None:
+        return True, None
+    in_form = all(in_complex_form(w, form) for w in written)
+    return in_form, in_form
+
+
+def check_complex_working(lines: list[str], expected: dict) -> tuple[int | None, bool | None, bool | None]:
+    """Lines of working in complex mode (``expected["domain"] == "complex"``).
+
+    Returns (index of the first line that does not follow from the one before, or None; whether
+    the final answer is correct, or None when no answer is expected; the form flag from
+    ``_final``). Expression lines follow when they are the same complex number; equation lines in
+    one unknown follow when they have the same complex roots.
+    """
+    if not lines:
+        raise ValueError("Give at least one line of working")
+    if len(lines) > MAX_LINES:
+        raise ValueError(f"Give at most {MAX_LINES} lines of working")
+    if expected.get("form") is not None and expected["form"] not in FORMS:
+        raise ValueError(f"unknown complex form {expected['form']!r}: use one of {', '.join(FORMS)}")
+    read = [_read_line(text) for text in lines]
+    first_wrong = next((i for i in range(1, len(read)) if not _line_follows(read[i - 1], read[i])), None)
+    if "solutions" not in expected and "expression" not in expected:
+        return first_wrong, None, None
+    correct, form_ok = _final(read[-1], expected)
+    return first_wrong, correct, form_ok
+
+
 KINDS: dict[str, Callable[[dict], str | None]] = {
     "complex_value": _value,
     "complex_expression": _expression,

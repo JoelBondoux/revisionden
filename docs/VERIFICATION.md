@@ -377,8 +377,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order                          |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

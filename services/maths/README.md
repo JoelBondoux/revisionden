@@ -75,9 +75,15 @@ multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i
 `3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
 with a space or `*` between letters (`i y`, `i pi/2`). Values are compared exactly where SymPy can,
 otherwise to 40 decimal places. The same input limits apply, and powers are checked before
-anything is worked out. Model-solution `steps` are not checked in complex mode yet, so the schema
-refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
-used by content validation only.
+anything is worked out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+number, equation lines in one unknown when they have the same complex roots. A final root set is
+written `z = ... or z = ...`. When a `form` is asked, the reply also carries
+`final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
+marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
+means both are right. The field is left out when no complex form was asked, so replies for real
+working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+separate piece of work.
 
 ## Content checks
 
