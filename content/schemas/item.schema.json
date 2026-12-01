@@ -211,7 +211,8 @@
                   "partial_fractions",
                   "tangent",
                   "implicit_derivative",
-                  "parametric_derivative"
+                  "parametric_derivative",
+                  "differential_equation"
                 ]
               }
             }
@@ -910,10 +911,19 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: only roots in this closed interval count. Needed when the derivative is zero endlessly often (sin x)."
                 }
               },
               "additionalProperties": false,
-              "description": "answer.solutions must be exactly the real values where the derivative (of that order) is zero: stationary points for order 1."
+              "description": "answer.solutions must be exactly the real values, or the values in interval, where the derivative (of that order) is zero: stationary points for order 1."
             },
             {
               "type": "object",
@@ -982,6 +992,37 @@
               },
               "additionalProperties": false,
               "description": "answer.expression is dy/dx in the parameter."
+            },
+            {
+              "type": "object",
+              "required": ["method", "rhs"],
+              "properties": {
+                "method": {
+                  "const": "differential_equation"
+                },
+                "rhs": {
+                  "$ref": "#/$defs/maths"
+                },
+                "variable": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "dependent": {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z]$"
+                },
+                "through": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "A point the solution passes through, variable first: [\"0\", \"3\"]."
+                }
+              },
+              "additionalProperties": false,
+              "description": "answer.expression gives y in terms of x and solves dy/dx = rhs: the particular solution through the point, or without one the general solution with exactly one arbitrary constant."
             }
           ]
         },
@@ -1015,7 +1056,8 @@
                       "partial_fractions",
                       "tangent",
                       "implicit_derivative",
-                      "parametric_derivative"
+                      "parametric_derivative",
+                      "differential_equation"
                     ]
                   }
                 }
