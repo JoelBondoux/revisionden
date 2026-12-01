@@ -4,7 +4,9 @@ import {
   programLines,
   programTitle,
   type ProgramLanguage,
+  type Flashcard,
   type LearnItem,
+  type ProgramSource,
   type PowerPart,
 } from '@revisionden/core';
 
@@ -115,11 +117,31 @@ export function programToSpeech(code: string, language?: ProgramLanguage): strin
 }
 
 /**
+ * The one way read aloud says a question's or card's program (W29, lead): the same source as
+ * `ShownProgram`, so a program on screen is always read, and only then.
+ */
+export function programSpeech(of: ProgramSource): string[] {
+  return of.code ? [programToSpeech(of.code, of.codeLanguage)] : [];
+}
+
+/** What read aloud says for a card: its front, program and options (in the order shown), or its back. */
+export function cardSpeechText(
+  card: Pick<Flashcard, 'front' | 'back' | 'sourceRef' | 'options' | 'code' | 'codeLanguage'>,
+  flipped: boolean,
+  order?: readonly number[],
+): string {
+  if (flipped) return [card.back, card.sourceRef].filter(Boolean).join('. ');
+  return [card.front, ...programSpeech(card), ...(order ?? []).map((i) => card.options![i]!)].join(
+    '. ',
+  );
+}
+
+/**
  * What read aloud says for a question: the prompt, then any options or unit. Options are read in
  * the order shown (`order`, F22), so "Option 2" is the second one on screen.
  */
 export function itemSpeechText(item: LearnItem, order?: readonly number[]): string {
-  const program = item.code ? [programToSpeech(item.code, item.codeLanguage)] : [];
+  const program = programSpeech(item);
   if (item.type === 'flashcard') return [mathsToSpeech(item.front), ...program].join(' ');
   const parts = [mathsToSpeech(item.prompt)];
   parts.push(...program);

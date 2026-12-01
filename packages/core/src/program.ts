@@ -46,3 +46,9 @@ export function programTitle(language?: ProgramLanguage): string {
   if (language === 'lmc') return 'Little Man Computer program';
   return 'Program';
 }
+
+/** Anything that may carry a program: a question or a card (W29). */
+export interface ProgramSource {
+  code?: string;
+  codeLanguage?: ProgramLanguage;
+}

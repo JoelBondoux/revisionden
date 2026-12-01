@@ -93,8 +93,8 @@ interface State {
   ownCount: number;
   /** F20: a card made from a multiple choice question comes first in the deck. */
   choiceCard: boolean;
-  /** W29: a card made from a program-tracing question comes first in the deck. */
-  programCard: boolean;
+  /** W29: a card made from a program-tracing question comes first in the deck (a choice card if so). */
+  programCard: false | 'plain' | 'choice';
   /** W29: the lesson starts with a program-tracing question. */
   programQuestion: boolean;
 }
@@ -150,8 +150,8 @@ export function mockChoiceCard() {
 }
 
 /** W29: the deck starts with a card made from a program-tracing question (made-up program). */
-export function mockProgramCard() {
-  state.programCard = true;
+export function mockProgramCard(kind: 'plain' | 'choice' = 'plain') {
+  state.programCard = kind;
 }
 
 /** W29: the lesson starts with a program-tracing question (made-up program). */
@@ -239,6 +239,7 @@ const programCard = (): Flashcard => ({
   ...card(4, 'Demo: what does this print?', 'Demo 8', 'wrong_answer'),
   code: DEMO_PROGRAM,
   codeLanguage: 'pseudocode',
+  ...(state.programCard === 'choice' ? { options: ['Demo 4', 'Demo 8'], answerOption: 1 } : {}),
 });
 
 const programQuestion = (): LearnItem =>

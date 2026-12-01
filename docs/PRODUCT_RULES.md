@@ -1485,6 +1485,9 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   pseudocode), 6 lines" or "Little Man Computer program, 6 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
+  for every item type in the lesson, the starting test (which now has Read aloud too, options in
+  the order shown) and Cards; a test runs every type on every surface.
 - **Reading comfort** settings per device: a dyslexia-friendly font (self-hosted, open licence, no
   third-party font service), larger text, more line and letter spacing, and a soft tinted background
   option. These apply across the app and are remembered on the device.

@@ -2,6 +2,7 @@
 
 - Computer Science questions can now show a short program to trace, laid out like real code with
   numbered lines; read aloud reads it line by line.
+- The starting test now has a Read aloud button for each question.
 
 ### Added
 

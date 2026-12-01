@@ -14,7 +14,7 @@ import { useApiResource } from '../../api/useApiResource';
 import { Button, ButtonLink } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { MathText } from '../../components/MathText';
-import { ProgramBlock } from '../../components/ProgramBlock';
+import { ShownProgram } from '../../components/ProgramBlock';
 import { StepThrough } from '../../components/StepThrough';
 import { ArenaProgress } from '../juice';
 import { subjectLabel, useLearnApi, type FlashcardRating } from '../learn/learnApi';
@@ -22,7 +22,7 @@ import { NewRewards } from '../learn/NewRewards';
 import { DraftNote } from '../learn/parts';
 import { useServedChoiceOrder } from '../learn/shuffle';
 import { useSound } from '../sound';
-import { ReadAloudButton, programToSpeech } from '../read-aloud';
+import { ReadAloudButton, cardSpeechText } from '../read-aloud';
 import { LearnMore, learnLinksByTopic, learnMoreLinks } from '../learn-links';
 import './flashcards.css';
 
@@ -149,7 +149,7 @@ function FlipCard({
       {/* W29: a program-tracing card's program sits under the card, not on it: a scrollable block
           inside the turnable card would catch its taps. It stays after the turn (the answer is
           about it). */}
-      {card.code && <ProgramBlock code={card.code} language={card.codeLanguage} />}
+      <ShownProgram of={card} />
       {flipped && revealed && card.explain && onExplain && (
         <Button variant="secondary" className="flip-card__explain" onClick={onExplain}>
           Explain
@@ -389,15 +389,7 @@ function ReviewSession({
         onExplain={explaining ? undefined : () => setExplaining(true)}
       />
       <ReadAloudButton
-        text={
-          flipped
-            ? [card.back, card.sourceRef].filter(Boolean).join('. ')
-            : [
-                card.front,
-                ...(card.code ? [programToSpeech(card.code, card.codeLanguage)] : []),
-                ...(choiceOrder ?? []).map((i) => card.options![i]!),
-              ].join('. ')
-        }
+        text={cardSpeechText(card, flipped, choiceOrder)}
         label="Read the card aloud"
       />
       {error === 'review' && (

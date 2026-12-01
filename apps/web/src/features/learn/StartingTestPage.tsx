@@ -15,7 +15,9 @@ import { ArenaProgress } from '../juice';
 import { useSound } from '../sound';
 import { useLearnApi } from './learnApi';
 import { NewRewards } from './NewRewards';
+import { ReadAloudButton, itemSpeechText } from '../read-aloud';
 import { DraftNote, ItemInput, toAnswer, type Draft } from './parts';
+import { useServedOptionOrder } from './shuffle';
 import { MORE_TIME_SECONDS, canAddTime, secondsLeft as timeLeft } from './startingTestTime';
 import { typedRow, UnreadableLineNote } from './unreadable';
 
@@ -85,6 +87,8 @@ function Runner({
   // F17: "More time" adds two minutes, up to ten times (WCAG 2.2.1 extend).
   const extraSeconds = useRef(0);
   const [moreTimeUsed, setMoreTimeUsed] = useState(0);
+  // F22: read aloud reads the options in the order this question shows them (W29 added read aloud).
+  const optionOrder = useServedOptionOrder(test.items[index], index);
   const leftNow = useCallback(
     () =>
       timeLeft({
@@ -190,7 +194,15 @@ function Runner({
         )}
       </div>
       <h1>Starting test</h1>
-      <ItemInput key={item.id} item={item} draft={draft} disabled={busy} onChange={setDraft} />
+      <ReadAloudButton text={itemSpeechText(item, optionOrder)} label="Read the question aloud" />
+      <ItemInput
+        key={item.id}
+        item={item}
+        draft={draft}
+        disabled={busy}
+        onChange={setDraft}
+        optionOrder={optionOrder}
+      />
       <div className="lesson__footer">
         {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
         {error && (

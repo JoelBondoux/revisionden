@@ -1,4 +1,9 @@
-import { programLines, programTitle, type ProgramLanguage } from '@revisionden/core';
+import {
+  programLines,
+  programTitle,
+  type ProgramLanguage,
+  type ProgramSource,
+} from '@revisionden/core';
 import './program-block.css';
 
 /**
@@ -41,4 +46,12 @@ export function ProgramBlock({ code, language }: { code: string; language?: Prog
       {block}
     </div>
   );
+}
+
+/**
+ * The one way a question or card shows its program (W29, lead): every surface uses this, and
+ * read aloud uses `programSpeech` on the same source, so what is shown is what is read.
+ */
+export function ShownProgram({ of }: { of: ProgramSource }) {
+  return of.code ? <ProgramBlock code={of.code} language={of.codeLanguage} /> : null;
 }
