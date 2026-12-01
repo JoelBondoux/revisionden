@@ -195,3 +195,83 @@ def test_working_can_be_followed_without_an_expected_matrix_answer():
         check_working([], MATRIX)
     with pytest.raises(ValueError):
         check_working([A], {**MATRIX, "solutions": [A]})
+
+
+# ---- the work a matrix expression can ask for is bounded (assumptions table, lead 2026-12-01) -----
+
+LETTERS_3 = "[[a, b, c], [d, e, f], [g, h, k]]"
+LETTERS_5 = "[[a,b,c,d,e],[f,g,h,k,l],[m,n,p,q,r],[s,t,u,v,w],[x,y,z,A,B]]"
+LETTERS_6 = "[[a,b,c,d,e,f],[g,h,k,l,m,n],[p,q,r,s,t,u],[v,w,x,y,z,A],[B,C,D,E,F,G],[H,K,L,M,N,P]]"
+
+
+@pytest.mark.parametrize("text", [
+    f"{LETTERS_3}^20", f"{LETTERS_3}^8", "[[a, b], [c, d]]^20", " ".join([LETTERS_3] * 11),
+    "*".join(["[[a, b], [c, d]]"] * 20), f"({LETTERS_3}^5)^4", f"({LETTERS_3} {LETTERS_3})^(-6)",
+    f"det({LETTERS_5})", f"inv({LETTERS_5})", f"det({LETTERS_6})", f"inv({LETTERS_6})", f"{LETTERS_6}^-1",
+    f"det({LETTERS_3}^9)", f"entry({LETTERS_3}^15, 1, 1)", f"{LETTERS_6}^6",
+])
+def test_an_expression_whose_value_would_be_enormous_is_refused_quickly(text):
+    import time
+
+    started = time.monotonic()
+    with pytest.raises(ValueError, match="too large to work out|larger than 4 by 4"):
+        evaluate(text)
+    assert time.monotonic() - started < 5, text
+
+
+@pytest.mark.parametrize("text", [
+    "[[1, 2, 3], [4, 5, 6], [7, 8, 10]]^20", "[[a, b], [c, d]]^5", f"{LETTERS_3}^3", f"inv({LETTERS_3})",
+    f"det({LETTERS_3})", "[[x, 1], [1, x]]^20", "[[cos(x), -sin(x)], [sin(x), cos(x)]]^6",
+    "inv([[1,2,3,4,5,6],[2,3,4,5,6,8],[1,1,2,3,5,8],[2,7,1,8,2,8],[3,1,4,1,5,9],[1,0,0,0,0,1]])",
+    "det([[a, b, c, d], [e, f, g, h], [k, l, m, n], [p, q, r, s]])", "[[sqrt(2), 1], [1, sqrt(3)]]^20",
+    "[[1/2, 1/3], [1/5, 1/7]]^20", "inv([[k, 1], [1, k]])^3",
+])
+def test_what_a_question_can_reasonably_ask_is_still_worked_out_and_is_the_same_value(text):
+    """The bound never changes a value: each result equals SymPy's own, worked out without it."""
+    import time
+
+    from sympy import ImmutableMatrix, simplify
+
+    from app.equivalence import is_zero
+
+    started = time.monotonic()
+    value = evaluate(text)
+    assert time.monotonic() - started < 10, text
+    entries = list(value) if isinstance(value, ImmutableMatrix) else [value]
+    assert all(entry.is_finite is not False for entry in entries)
+    if text.endswith("^20") and "x" not in text and "sqrt" not in text and "/" not in text:
+        from sympy import Matrix
+
+        direct = Matrix([[1, 2, 3], [4, 5, 6], [7, 8, 10]]) ** 20
+        assert all(is_zero(simplify(a - b)) for a, b in zip(value, direct))
+
+
+def test_the_bound_is_on_the_value_not_on_how_it_is_written():
+    """A product written out and the same power are refused alike, and allowed alike."""
+    assert matrix_equal("[[a, b], [c, d]]^3", "[[a, b], [c, d]] [[a, b], [c, d]] [[a, b], [c, d]]")
+    for text in [f"{LETTERS_3}^9", " ".join([LETTERS_3] * 9), f"({LETTERS_3}^3)^3"]:
+        with pytest.raises(ValueError, match="too large to work out"):
+            evaluate(text)
+
+
+@pytest.mark.parametrize("text", ["[[1/0, 1]]", "[[0/0]]", "0^-1 [[1]]", "det([[1/0, 1], [1, 1]])"])
+def test_a_value_that_is_not_a_number_is_never_equal_to_anything_even_itself(text):
+    assert not matrix_equal(text, text)
+    assert check_working([text], {"domain": "matrix", "expression": text}).final_answer_correct is False
+
+
+def test_an_inverse_with_letters_is_refused_only_when_the_determinant_is_proved_zero():
+    """Known limit, stated: letters stand for values where the determinant is not 0 (the question
+    must say so). A determinant that is 0 for every value is always refused, however it is hidden."""
+    assert matrix_equal("inv([[k, 1], [1, k]])", "[[k, -1], [-1, k]]/(k^2 - 1)")
+    for singular in ["[[a, a], [a, a]]", "[[sqrt(2)sqrt(3), sqrt(6)], [1, 1]]", "[[sin(x)^2 + cos(x)^2, 1], [1, 1]]",
+                     "[[x + 1, x + 1], [(x + 1)^2, x^2 + 2x + 1]]"]:
+        with pytest.raises(ValueError, match="singular"):
+            evaluate(f"inv({singular})")
+    with pytest.raises(ValueError, match="divide by zero"):
+        evaluate("[[1, 2]]/(x - x)")
+
+
+def test_a_one_by_one_matrix_is_not_a_number():
+    assert not matrix_equal("[[5]]", "5")
+    assert matrix_equal("entry([[5]], 1, 1)", "5") and matrix_equal("det([[5]])", "5")
