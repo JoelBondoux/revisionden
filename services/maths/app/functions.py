@@ -23,8 +23,8 @@ from sympy import (
 from sympy.calculus.util import function_range
 
 from app.calculus import (
-    answer_of, breaks_in, differentiate, piece_domain, read, restricted_parts, roots_in,
-    same, value_at, variable_of, written_domain,
+    answer_of, breaks_in, differentiate, inside, piece_domain, read, restricted_parts, roots_in,
+    same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
 
 
@@ -66,9 +66,24 @@ def compose(check: dict) -> str | None:
         if same(compose_value(check), answer):
             return None
         return f"{check['answer']} is not {name}({check['at']})"
-    if same(composite, answer):
-        return None
-    return f"{check['answer']} is not {name}({x})"
+    if not same(composite, answer):
+        return f"{check['answer']} is not {name}({x})"
+    return undefined_somewhere(check, x, lambda window: _composite_domain(check, x, window),
+                               (composite, answer), f"{name}({x})")
+
+
+def _composite_domain(check: dict, x: Symbol, within):
+    """Where the composite is defined, one function at a time: x must be a value the inner
+    function takes, and its result a value the next one takes."""
+    domain, inner = within, x
+    for name in reversed(check["composite"]):
+        text = check["functions"][name]
+        for piece in restricted_parts(read(text, evaluate=False)):
+            piece = piece.subs(x, inner)
+            if x in piece.free_symbols:
+                domain = domain & piece_domain(piece, x, within)
+        inner = read(text).subs(x, inner)
+    return domain
 
 
 def _intervals(domain) -> list:
@@ -231,12 +246,15 @@ def inverse(check: dict) -> str | None:
     image = function_range(function, x, branch)
     whole = written_domain(check["function"], x)
     try:
-        if branch == whole:
-            # The branch is all of f's domain: g only has to be real on the image, since
-            # f(g(b)) = b in the reals already puts g(b) where f is defined.
-            lands = image.is_subset(_real_domain(answer_text(check), x, image))
-        else:
-            lands = function_range(back, x, image).is_subset(branch.closure)
+        # On every path: g as written must be defined across the whole image (x/sqrt(x) is not
+        # sqrt(x): it has no value at 0).
+        defined = inside(image, _real_domain(typed_answer(check), x, image))
+        if defined is False:
+            return f"{check['answer']} is not defined everywhere the inverse is"
+        # Where the branch is all of f's domain that is enough, since f(g(b)) = b in the reals
+        # already puts g(b) where f is defined. Otherwise g's values must lie on the branch.
+        lands = defined if defined is not True or branch == whole else function_range(
+            back, x, image).is_subset(branch.closure)
     except (NotImplementedError, ValueError, TypeError):
         lands = None
     if lands is False:
@@ -244,12 +262,6 @@ def inverse(check: dict) -> str | None:
     if lands is not True:
         raise ValueError("could not prove that the inverse's values all lie on the branch")
     return None
-
-
-def answer_text(check: dict) -> str:
-    """The answer as typed, past ``<subject> =`` when the check declares that subject."""
-    text = check["answer"]
-    return text.partition("=")[2] if check.get("subject") and "=" in text else text
 
 
 def _real_domain(text: str, x: Symbol, within):

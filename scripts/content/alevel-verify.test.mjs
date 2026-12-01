@@ -395,7 +395,15 @@ test('the answer form is sent with every computed method, and the model answer i
       id: 'w-1#live',
       kind: 'working',
       lines: ['1/10'],
-      expected: { expression: '1/10', form: 'fraction', subject: 'dy/dx' },
+      // How content checking read the item, and the same options sent to live marking.
+      live: { euler: true, real: true },
+      expected: {
+        expression: '1/10',
+        form: 'fraction',
+        subject: 'dy/dx',
+        euler: true,
+        real: true,
+      },
     },
   ]);
   const roots = worked(
@@ -410,6 +418,8 @@ test('the answer form is sent with every computed method, and the model answer i
   );
   const [live] = liveAnswerChecks([plain]);
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
+  // A GCSE item is read the plain way: no options are sent.
+  assert.deepEqual(live.live, {});
 });
 
 test('an indefinite integral can state the domain it is meant on, open at either end', () => {

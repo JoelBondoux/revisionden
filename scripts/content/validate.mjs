@@ -611,7 +611,8 @@ function engineValue(answer) {
 
 /**
  * Content checking and live marking must agree: each worked item's model answer, typed as one
- * line, has to pass the same check a learner's answer gets (form and subject included). An
+ * line, has to pass the same check a learner's answer gets (form and subject included), and so
+ * does the answer written another way (the engine writes it), while a near miss must fail. An
  * answer that is itself an equation is marked another way and is not checked here.
  */
 export function liveAnswerChecks(items) {
@@ -624,7 +625,16 @@ export function liveAnswerChecks(items) {
     const expected = { expression: answer.expression };
     if (form) expected.form = form;
     if (answer.subject) expected.subject = answer.subject;
-    checks.push({ id: `${item.id}#live`, kind: 'working', lines: [answer.expression], expected });
+    // The reading content checking used (A-Level methods: e is Euler's number, letters are
+    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
+    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    checks.push({
+      id: `${item.id}#live`,
+      kind: 'working',
+      lines: [answer.expression],
+      live,
+      expected: { ...expected, ...live },
+    });
   }
   return checks;
 }

@@ -170,6 +170,25 @@ Two rules hold for every one of these methods:
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
   worked item's model answer through the live-marking check as one typed line, so an answer
   cannot be verified here and then marked wrong for the learner who types it.
+  The model answer compared with itself would always pass, so the same check is also run on the
+  answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
+  unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
+  answer held to a form is checked against the near miss only.
+- **Live marking reads the item the way content checking did.** `/check-working` takes two
+  options in `expected`, both false by default: `euler` (the letter e is Euler's number) and
+  `real` (every letter is a real number, so sqrt(x^2) is |x|). They select the same reader
+  content checking uses (`app.equivalence.reader`). Request contract for the app (F27 part two):
+  for a `worked_maths` item whose `verify.method` is one of the A-Level methods in this
+  section, send `expected: { expression, form?, subject?, euler: true, real: true }`; for every
+  other item send what is sent today. **Until F27 part two lands the app does not send these
+  options, so A-Level items are not live-markable**: a learner's exp(x) for e^x would be marked
+  wrong. They stay drafts until then.
+- **An answer with a point removed is not the answer.** The answer as written must be defined
+  wherever the right answer is, for every method that compares an expression (`derivative`,
+  `integral`, `compose`, `inverse` on every path, `tangent`, `parametric_derivative`,
+  `partial_fractions`): 2x^2/x is not 2x, and x/sqrt(x) is not the inverse of x^2 on x >= 0. One
+  rule (`calculus.defined_wherever`). Not covered: `implicit_derivative` as an expression, which
+  has two letters; it is compared on the curve by algebra only (recorded limit).
   Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
   as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
   so counts as expanded. Content validation matches live marking on this rather than being

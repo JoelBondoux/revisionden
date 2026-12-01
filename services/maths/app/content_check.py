@@ -32,15 +32,18 @@ Run it with ``python -m app.content_check`` from ``services/maths``.
 """
 
 import json
+import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Callable, TextIO
 
-from sympy import N, Rational
+from sympy import N, Rational, sstr
 
 from app import calculus, complex_numbers, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
-from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
+from app.equivalence import (
+    are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
+)
 from app.forms import FORMS, in_form
 from app.formula import formulas_match
 from app.working import check_working, without_subject
@@ -103,6 +106,43 @@ def _working(check: dict) -> str | None:
         return f"model solution goes wrong at line {result.first_wrong_line + 1}"
     if not result.final_answer_correct:
         return "model solution does not reach the expected final answer"
+    if "live" in check:
+        return _marked_like_a_learner(check["expected"], check["live"])
+    return None
+
+
+def _printed(expression: str, read) -> str | None:
+    """The answer as the engine itself would write it (exp(3x) for e^(3x), terms reordered), in
+    the notation a learner types; None when that cannot be read back."""
+    text = re.sub(r"\bE\b", "e", sstr(read(expression)).replace("**", "^").replace(
+        "Abs(", "abs(").replace("log(", "ln("))
+    try:
+        read(text)
+    except ValueError:
+        return None
+    return text
+
+
+def _marked_like_a_learner(expected: dict, reading: dict) -> str | None:
+    """Live marking must accept the model answer written another way, and refuse a near miss.
+
+    A model answer compared only with itself always passes, whatever the reading. So the same
+    check a learner's answer gets is also run on the answer as the engine prints it, on the
+    answer as an unsimplified fraction, and on the answer plus 1, which must be marked wrong.
+    An answer held to a written form is only checked against the near miss: another way of
+    writing it would not be in that form.
+    """
+    if "expression" not in expected:
+        return None
+    # Printed with the reading content checking used; marked with what live marking is sent.
+    read = reader(euler=reading.get("euler", False), real=reading.get("real", False))
+    model = expected["expression"]
+    if expected.get("form") is None:
+        for other in (_printed(model, read), f"2({model})/2"):
+            if other is not None and not check_working([other], expected).final_answer_correct:
+                return f"live marking refuses the answer written another way: {other}"
+    if check_working([f"({model}) + 1"], expected).final_answer_correct:
+        return f"live marking accepts a wrong answer: ({model}) + 1"
     return None
 
 

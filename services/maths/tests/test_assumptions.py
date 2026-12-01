@@ -130,3 +130,70 @@ def test_two_stretches_that_share_even_one_value_are_not_one_to_one():
     assert "one to one" in error("inverse", function="x*sqrt(x^2 - 1)", at="2*sqrt(3)", answer="2")
     assert ok("inverse", function="x*sqrt(x^2 - 1)", at="2*sqrt(3)", answer="2", domain_point="3")
     assert ok("inverse", function="1/x", answer="1/x")
+
+
+# --- the answer AS WRITTEN is defined wherever the right answer is (seventh round) -------------
+
+def wrong(kind: str, **check) -> str:
+    result = run_check({"id": "a", "kind": kind, **check})
+    assert not result["ok"] and not result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+def test_an_inverse_as_written_is_defined_across_the_whole_image_on_every_path():
+    # x/sqrt(x) reads as sqrt(x) but is not defined at 0, and the image of x^2 on x >= 0 has 0.
+    assert "not defined" in wrong("inverse", function="x^2", domain_point="1", answer="x/sqrt(x)")
+    assert ok("inverse", function="x^2", domain_point="1", answer="sqrt(x)")
+    assert "not defined" in wrong("inverse", function="x^3", answer="x^(4/3)/x")
+    assert ok("inverse", function="x^3", answer="x^(1/3)")
+
+
+@pytest.mark.parametrize("kind, check, written, removable", [
+    ("derivative", {"function": "x^2"}, "2x", "2x^2/x"),
+    ("derivative", {"function": "sin(x)"}, "cos(x)", "x*cos(x)/x"),
+    ("tangent", {"function": "x^2", "at": "1"}, "2x - 1", "(2x^2 - x)/x"),
+    ("compose", {"functions": {"f": "x + 1", "g": "x^2"}, "composite": "fg"}, "x^2 + 1",
+     "(x^3 + x)/x"),
+    ("parametric_derivative", {"x": "2t", "y": "t^2 + t^3"}, "t + 3t^2/2", "(t^2 + 3t^3/2)/t"),
+    ("partial_fractions", {"expression": "1/((x - 1)(x + 2))"},
+     "1/(3(x - 1)) - 1/(3(x + 2))", "x/(3x(x - 1)) - 1/(3(x + 2))"),
+])
+def test_an_answer_with_a_point_removed_is_not_the_answer(kind, check, written, removable):
+    assert ok(kind, **check, answer=written)
+    assert "not defined" in wrong(kind, **check, answer=removable)
+
+
+def test_answers_that_are_undefined_only_where_the_right_answer_is_still_pass():
+    assert ok("derivative", function="ln(x)", answer="1/x")
+    assert ok("derivative", function="tan(x)", answer="1/cos(x)^2")
+    assert ok("derivative", function="sqrt(x)", answer="1/(2sqrt(x))")
+    assert ok("derivative", function="abs(x)", answer="abs(x)/x")
+    assert ok("compose", functions={"f": "1/x", "g": "1/x"}, composite="fg", answer="x")
+    assert ok("parametric_derivative", x="t^2", y="t^3", answer="3t/2")
+
+
+# --- live marking reads an item the way content checking does (seventh round) ------------------
+
+def test_working_reads_e_and_real_letters_when_the_item_says_so():
+    from app.working import check_working
+    assert check_working(["exp(x)"], {"expression": "e^x", "euler": True}).final_answer_correct
+    assert not check_working(["exp(x)"], {"expression": "e^x"}).final_answer_correct
+    assert check_working(["abs(x)"], {"expression": "sqrt(x^2)", "real": True}).final_answer_correct
+    assert not check_working(["abs(x)"], {"expression": "sqrt(x^2)"}).final_answer_correct
+    assert check_working(["ln(e^2) = x", "x = 2"], {"solutions": ["2"], "euler": True}
+                         ).final_answer_correct
+
+
+def test_a_live_check_tries_another_way_of_writing_the_answer_and_a_near_miss():
+    # "live" says how content checking read the item; "expected" is what live marking is sent.
+    a_level = {"euler": True, "real": True}
+    live = {"id": "a", "kind": "working", "live": a_level, "lines": ["2e^(3x)"]}
+    assert run_check({**live, "expected": {"expression": "2e^(3x)", **a_level}})["ok"]
+    # Sent without the item's reading, the same answer written as exp() would be marked wrong.
+    result = run_check({**live, "expected": {"expression": "2e^(3x)"}})
+    assert not result["ok"] and "written another way" in result["error"]
+    assert run_check({"id": "a", "kind": "working", "live": {}, "lines": ["x^2 + c"],
+                      "expected": {"expression": "x^2 + c"}})["ok"]
+    # An answer held to a form is checked against the near miss only.
+    assert run_check({"id": "a", "kind": "working", "live": {}, "lines": ["(x + 1)(x + 2)"],
+                      "expected": {"expression": "(x + 1)(x + 2)", "form": "factorised"}})["ok"]
