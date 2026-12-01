@@ -800,7 +800,9 @@ Tags: #product #rules #limits #defaults
   from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
   `backed_ref` point at something the item really has (a declared fact by number, a declared
   definition, a passing engine record, or a quoted, not location-only, source by number) is not
-  counted; an unresolved pointer counts as unbacked. A review
+  counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
+  substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
+  definition or convention; standard rules are declared as facts on the item. A review
   with no counted problems passes at any stated confidence (recorded in the notes). Real models never run in
   tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group

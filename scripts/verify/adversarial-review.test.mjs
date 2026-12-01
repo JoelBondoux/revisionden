@@ -60,6 +60,7 @@ test('the reviewer is asked about every kind of problem the protocol names', () 
     'outside_specification',
     'unsupported_claim',
     'wording',
+    'computation',
   ]);
   const { system } = reviewPrompt(item);
   for (const kind of PROBLEM_KINDS) assert.match(system, new RegExp(kind));
@@ -109,6 +110,8 @@ test('the review schema makes every problem say what backs the claim, or that no
   const problem = REVIEW_SCHEMA.properties.problems.items;
   assert.ok(problem.required.includes('backed_by'));
   assert.ok(problem.required.includes('backed_ref'));
+  assert.ok(problem.required.includes('rule'));
+  assert.equal(problem.properties.rule.type, 'string');
   assert.equal(problem.properties.backed_ref.type, 'integer');
   assert.deepEqual(problem.properties.backed_by.enum, [
     'nothing',
@@ -548,4 +551,67 @@ test('a claimed backing that does not resolve is recorded with the failing claim
     r.check.notes,
     /^unsupported_claim \(explanation\): Fixture claim\. \(claimed backing declared_fact 3 does not resolve\)/,
   );
+});
+
+// Lead ruling 2026-12-01 (#532): a step that only computes with the item's own numbers or
+// expressions is not a sourced fact. The reviewer tags it "computation" and names any rule it uses;
+// the code, not the model, exempts it, and only when it names no rule, definition or convention.
+const computation = (rule, extra = {}) => ({
+  kind: 'computation',
+  part: 'explanation',
+  description: 'Fixture step.',
+  backed_by: 'nothing',
+  backed_ref: 0,
+  rule,
+  ...extra,
+});
+
+test('the reviewer is told to tag a step that only computes as computation and name any rule it uses', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /computation: a step that only computes with this item's own numbers/);
+  assert.match(system, /name in rule the rule, definition or convention it uses/);
+});
+
+test("a step that only computes with the item's numbers is not counted", async () => {
+  const r = await verdict(item, computation(''));
+  assert.equal(r.result, 'pass');
+  assert.equal(
+    r.check.notes,
+    'no problems found; not counted: computation (explanation): Fixture step.',
+  );
+});
+
+test('a computation step that names a rule, definition or convention still needs a backing', async () => {
+  for (const rule of [
+    'gradient = change in y ÷ change in x',
+    'sin = opposite ÷ hypotenuse',
+    'fg(x) means f(g(x))',
+    'East is 090°',
+  ]) {
+    const r = await verdict(item, computation(rule));
+    assert.equal(r.result, 'fail', rule);
+    assert.match(
+      r.check.notes,
+      new RegExp(
+        `^computation \\(explanation\\): Fixture step\\. \\(uses ${rule.replace(/[()]/g, '\\$&')}\\)`,
+      ),
+      rule,
+    );
+  }
+});
+
+test('a computation step whose rule resolves to a declared fact is not counted', async () => {
+  const r = await verdict(
+    withFacts,
+    computation('angles on a line', { backed_by: 'declared_fact', backed_ref: 1 }),
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /not counted: computation \(explanation\) backed by declared_fact 1/);
+});
+
+test('a computation step with no rule field counts, so the model cannot skip naming its rule', async () => {
+  const noRule = computation('');
+  delete noRule.rule;
+  const r = await verdict(item, noRule);
+  assert.equal(r.result, 'fail');
 });

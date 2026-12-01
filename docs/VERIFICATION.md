@@ -315,7 +315,13 @@ the pointer on the item: a declared fact must exist at that number, a definition
 that number with quoted text (never a citation by location only). An `unsupported_claim` whose
 pointer resolves is not counted (it is kept in the notes as "not counted: … backed by
 declared_fact 2"); a missing or unresolved pointer counts as unbacked and fails, and any other
-problem fails. A review with no
+problem fails. A step that only computes with the item's own numbers or expressions (arithmetic,
+substitution, rearranging) is not a sourced fact: the reviewer tags it `computation` and names in
+`rule` any rule, definition or convention it uses, and the code exempts it only when `rule` is
+empty; one that names a rule (the gradient rule, the sine ratio, what fg(x) means, how bearings are
+written) needs a resolving backing like an `unsupported_claim`, so standard rules are declared as
+facts or definitions on the item. Computation is still checked for correctness, by the engine
+record or the reviewer's literal factual_error check. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 

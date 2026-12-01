@@ -11,6 +11,7 @@ export const PROBLEM_KINDS = [
   'outside_specification',
   'unsupported_claim',
   'wording',
+  'computation',
 ];
 
 // Lead ruling 2026-12-01 (S4's GCSE re-run): the verdict comes from these structured fields, not
@@ -37,13 +38,18 @@ export const REVIEW_SCHEMA = {
             description:
               'What in this item backs the claim the problem is about: a declared fact, a declared definition, the engine record, a quoted source, or nothing.',
           },
+          rule: {
+            type: 'string',
+            description:
+              'For computation: the rule, definition or convention the step uses (a formula, what a notation means); empty if it only computes with the numbers. Empty for other kinds.',
+          },
           backed_ref: {
             type: 'integer',
             description:
               'For declared_fact, the number of the declared fact; for quoted_source, the number of the official source. 0 otherwise.',
           },
         },
-        required: ['kind', 'part', 'description', 'backed_by', 'backed_ref'],
+        required: ['kind', 'part', 'description', 'backed_by', 'backed_ref', 'rule'],
         additionalProperties: false,
       },
     },
@@ -68,7 +74,8 @@ const SYSTEM = [
   '- second_correct_option: another option or answer is also correct;',
   '- outside_specification: the content goes beyond the cited specification;',
   '- unsupported_claim: a claim that the quoted sources do not back up;',
-  '- wording: unclear, misleading or unsuitable wording for the age group.',
+  '- wording: unclear, misleading or unsuitable wording for the age group;',
+  "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Leave rule empty for every other kind.",
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
   'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only.',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
@@ -293,22 +300,38 @@ export async function runAdversarialReview(item, provider, { now = () => new Dat
   const { problems: listed, confidence, facts_relied_on: reliedOn = [] } = output;
   // An unsupported_claim is not counted only when its backed_by points at something this item
   // really has (lead ruling 2026-12-01, #532); a missing or unresolved pointer counts as unbacked.
-  const backed = (p) => p.kind === 'unsupported_claim' && backing(item, p) !== null;
-  const problems = listed.filter((p) => !backed(p));
+  // Lead ruling 2026-12-01 (#532): a computation that names no rule, definition or convention is
+  // not a sourced fact; one that names a rule needs a backing like an unsupported_claim. A missing
+  // rule field counts as naming one, so the model cannot skip it.
+  const pureComputation = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() === '';
+  const needsSource = (p) =>
+    p.kind === 'unsupported_claim' || (p.kind === 'computation' && !pureComputation(p));
+  const backed = (p) => needsSource(p) && backing(item, p) !== null;
+  const exempt = (p) => pureComputation(p) || backed(p);
+  const problems = listed.filter((p) => !exempt(p));
   const notCounted = listed
-    .filter(backed)
-    .map(
-      (p) => `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p)}: ${p.description}`,
+    .filter(exempt)
+    .map((p) =>
+      pureComputation(p)
+        ? `not counted: ${p.kind} (${p.part}): ${p.description}`
+        : `not counted: ${p.kind} (${p.part}) backed by ${backing(item, p)}: ${p.description}`,
     );
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.
   const result = problems.length === 0 ? 'pass' : 'fail';
+  const uses = (p) =>
+    p.kind === 'computation' && typeof p.rule === 'string' && p.rule.trim() !== ''
+      ? ` (uses ${p.rule.trim()})`
+      : '';
   const claimed = (p) =>
-    p.kind === 'unsupported_claim' && p.backed_by && p.backed_by !== 'nothing'
+    needsSource(p) && p.backed_by && p.backed_by !== 'nothing'
       ? ` (claimed backing ${p.backed_by}${p.backed_ref ? ` ${p.backed_ref}` : ''} does not resolve)`
       : '';
   const found = problems.length
-    ? problems.map((p) => `${p.kind} (${p.part}): ${p.description}${claimed(p)}`).join('; ')
+    ? problems
+        .map((p) => `${p.kind} (${p.part}): ${p.description}${uses(p)}${claimed(p)}`)
+        .join('; ')
     : 'no problems found';
   return {
     id: item.id,
