@@ -21,7 +21,7 @@ async function pagesOf(source) {
  */
 export async function checkCitation(citation, store) {
   const base = { url: citation.url, page: null, sha256: null };
-  // Decision 0019: a location citation has no quote and its document is never fetched.
+  // Decision 0013: a location citation has no quote and its document is never fetched.
   if (citation.source_type === 'location') return { ...base, result: 'location' };
   if (!citation.quote) return { ...base, result: 'fail', reason: 'the citation has no quote yet' };
   let source;

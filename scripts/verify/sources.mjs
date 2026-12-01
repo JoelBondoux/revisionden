@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * Official sources the quote checker may fetch (docs/VERIFICATION.md section 2). Never Pearson:
- * its terms reserve text and data mining and AI training (decision 0019).
+ * its terms reserve text and data mining and AI training (decision 0013).
  */
 export const ALLOWED_HOSTS = [
   'www.aqa.org.uk',

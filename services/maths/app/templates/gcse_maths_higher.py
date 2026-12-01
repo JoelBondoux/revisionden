@@ -2,7 +2,7 @@
 
 Each citation is copied exactly from items already in the same topic whose quote check passed
 (docs/VERIFICATION.md); a test checks that, so no citation is new. Pearson is cited by location
-only and the quote comes from the DfE subject content (decision 0019).
+only and the quote comes from the DfE subject content (decision 0013).
 """
 
 import re
@@ -18,7 +18,7 @@ from app.templates.text import bracket, linear, polynomial, signed_term, sum_of,
 
 X, Y = Symbol("x"), Symbol("y")
 
-# Decision 0019: Pearson's terms reserve text and data mining, so its specification is cited by
+# Decision 0013: Pearson's terms reserve text and data mining, so its specification is cited by
 # location only. The quoted official source is the DfE subject content (Open Government Licence),
 # whose statements share the 1MA1 numbering (N1 to N16, A1 to A25 and so on).
 _PEARSON = {

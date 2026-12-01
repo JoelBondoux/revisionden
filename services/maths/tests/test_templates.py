@@ -121,7 +121,7 @@ def test_items_have_the_content_item_shape(template):
         assert item["id"].startswith(template.topic + "-t")
         assert item["explanation"] and item["hint"]
         assert "maths-engine" in item["checked_by"]
-        # Decision 0019: Pearson by location only, and a quoted DfE source beside it.
+        # Decision 0013: Pearson by location only, and a quoted DfE source beside it.
         pearson = [c for c in item["citations"] if c["publisher"] == "Pearson Edexcel"]
         assert pearson and all(c["source_type"] == "location" and "quote" not in c for c in pearson)
         assert any(c["publisher"] == "DfE" and c["quote"] for c in item["citations"])

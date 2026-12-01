@@ -310,7 +310,7 @@ function workedFormErrors(item) {
 
 const wordCount = (text) => text.trim().split(/\s+/).length;
 
-// Decision 0019: Pearson's terms reserve text and data mining and AI training, so a Pearson
+// Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
 // document (by publisher or by web address) is cited by location only, never quoted.
 const PEARSON_HOST = /(^|\.)pearson\.com$/i;
 export function isPearsonCitation(c) {
@@ -400,7 +400,7 @@ function citationErrors(content) {
           fail('a location citation has no quote, retrieved_at or sha256');
         }
         if (isPearsonCitation(c) && (!isLocation(c) || c.quote)) {
-          fail('Pearson sources are cited by location only, with no quote (decision 0019)');
+          fail('Pearson sources are cited by location only, with no quote (decision 0013)');
         }
         if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
           fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
@@ -476,7 +476,7 @@ export function auditReport(content, { filter, detail = false } = {}) {
       version: verification.version,
       citations: citations.length,
       quoted,
-      // A location citation never has a quote (decision 0019), so it is never missing one.
+      // A location citation never has a quote (decision 0013), so it is never missing one.
       needs_sourcing: quoted < citations.filter((c) => !isLocation(c)).length,
       needs_human_approval: extra.needs_human_approval === true,
       sources: citations.map((c) => `${c.publisher} ${c.document_ref} ${c.location}`),

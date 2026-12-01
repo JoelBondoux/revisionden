@@ -1,4 +1,4 @@
-// Owner decision 0019 (docs/VERIFICATION.md section 2): Pearson's terms reserve text and data
+// Owner decision 0013 (docs/VERIFICATION.md section 2): Pearson's terms reserve text and data
 // mining and AI training, so RevisionDen cites Pearson documents by location only. No item, topic
 // tree, mark scheme or diagram may carry a quote from a Pearson source, and every Pearson citation
 // must be of type `location`. The quoted official source for 1MA1 content is the DfE subject
