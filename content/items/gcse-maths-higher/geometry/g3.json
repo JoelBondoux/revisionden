@@ -1087,10 +1087,10 @@
     "difficulty": 1,
     "learning_point": "gcse-maths-h-g3-lp-angle-recall",
     "expected_seconds": 10,
-    "front": "The exterior angles of any polygon add up to how many degrees?",
+    "front": "The exterior angles of any convex polygon add up to how many degrees?",
     "back": "360°",
-    "explanation": "Walking round a polygon you make one full turn, so the exterior angles add up to 360°.",
-    "hint": "Think about walking all the way round the shape.",
+    "explanation": "Walking round a convex polygon you turn through each exterior angle once and make one full turn, so the exterior angles add up to 360°.",
+    "hint": "Picture walking all the way round the shape, turning at each corner.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G3",
     "checked_by": ["author"],
     "citations": [
@@ -1155,7 +1155,7 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:02Z",
+          "at": "2026-12-01T07:50:51Z",
           "notes": "model answered \"360°\"; expected \"360°\""
         },
         {
@@ -1163,8 +1163,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:06Z",
-          "notes": "factual_error (question): The question says 'any polygon', but the declared fact only supports 360° for any convex polygon. For non-convex polygons, taking one exterior angle at each vertex in the usual school sense does not always sum to 360°, so 'any polygon' overstates the supported fact.; unsupported_claim (hint): The hint says 'Think about walking all the way round the shape.' This introduces the factual claim that walking round the polygon corresponds to the exterior-angle result, but no quoted source supports this method claim, and it is not covered by the declared fact.; unsupported_claim (explanation): The explanation claims 'Walking round a polygon you make one full turn'. That is a factual claim about the turning-angle interpretation, but no quoted source supports it, and it is not the same as the declared fact.; factual_error (explanation): The explanation applies the 'one full turn' argument to 'a polygon' in general, but the declared fact only establishes 360° for convex polygons. So as written it overgeneralises beyond what is supported here.; relied on declared fact 1 (The exterior angles of any convex polygon add up to 360°.)"
+          "at": "2026-12-01T07:50:54Z",
+          "notes": "unsupported_claim (hint): The hint says, \"Picture walking all the way round the shape, turning at each corner.\" This introduces the factual idea that the exterior angles correspond to the turning made when walking round the polygon. That claim is not one of the declared facts and is not supported by a quoted source.; unsupported_claim (explanation): The explanation claims, \"Walking round a convex polygon you turn through each exterior angle once and make one full turn.\" The first part introduces the factual claim that each exterior angle equals the turning at a corner when walking round the polygon, and the second part claims this walk makes one full turn. These claims are not covered by the declared fact and are not supported by a quoted source.; relied on declared fact 1 (The exterior angles of any convex polygon add up to 360°.)"
         }
       ]
     }
