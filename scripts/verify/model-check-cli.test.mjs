@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run } from './model-check-cli.mjs';
+import { statementHash } from '../content/validate.mjs';
 import { draftItem } from './test-content.mjs';
 
 const fake = (provider, output) => ({
@@ -288,4 +289,102 @@ test('--single-run needs --review', async () => {
   });
   assert.equal(code, 2);
   assert.match(out.lines.join('\n'), /--single-run/);
+});
+
+// Lead ruling 2026-12-01, format agreed with S4 (#570): the CLI loads the shared standard
+// results, shows the verified ones an item relies on to the reviewer, and on a two-run pass pins
+// each relied-on result by writing verification.relies_on_hashes (statementHash from validate.mjs).
+const RULE = 'Fixture rule: the fixture quantity is twice the fixture input.';
+async function contentWithResults(items, status = 'verified') {
+  const root = await contentDir(items);
+  await mkdir(join(root, 'standard-results'), { recursive: true });
+  await writeFile(
+    join(root, 'standard-results/fixture.json'),
+    JSON.stringify({
+      subject: 'fixture-subject',
+      results: [
+        {
+          id: 'fixture-result-a',
+          statement: RULE,
+          ask: 'Fixture?',
+          route: 'engine',
+          verification: { status, version: 1, checks: [] },
+        },
+      ],
+    }),
+  );
+  return root;
+}
+const relyingItem = { ...item, relies_on: ['fixture-result-a'] };
+const recordingReviewer = (output) => ({
+  ...fake('gemini', output),
+  prompts: [],
+  async complete(req) {
+    this.prompts.push(req.prompt);
+    this.calls += 1;
+    return { output, modelVersion: 'gemini-fixture-model-001' };
+  },
+});
+
+test('a two-run pass records the hash of every standard result the item relies on', async () => {
+  const root = await contentWithResults([relyingItem]);
+  const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
+  const code = await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
+  assert.equal(code, 0);
+  assert.match(reviewer.prompts[0], /standard result fixture-result-a; route: engine/);
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.deepEqual(saved.verification.relies_on_hashes, {
+    'fixture-result-a': statementHash({ statement: RULE }),
+  });
+});
+
+test('a failing review records no hashes', async () => {
+  const root = await contentWithResults([relyingItem]);
+  const flaggedReview = {
+    problems: [
+      {
+        kind: 'wording',
+        part: 'prompt',
+        description: 'Fixture wording.',
+        backed_by: 'nothing',
+        backed_ref: 0,
+        rule: '',
+      },
+    ],
+    confidence: 'high',
+    facts_relied_on: [],
+  };
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => fake('gemini', flaggedReview),
+  });
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal(saved.verification.relies_on_hashes, undefined);
+});
+
+test('a single run records no hashes', async () => {
+  const root = await contentWithResults([relyingItem]);
+  const before = await readFile(join(root, 'items/f.json'), 'utf8');
+  await run(['--content', root, '--review', 'gemini', '--single-run', '--write'], {
+    ...io(),
+    providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
+  });
+  assert.equal(await readFile(join(root, 'items/f.json'), 'utf8'), before);
+});
+
+// S4, 2026-12-01: a hash pins only a result the reviewer saw (verified at review time); once the
+// result is verified the item needs a fresh two-run review, which then writes the hash.
+test('an unverified standard result is not shown to the reviewer and gets no hash', async () => {
+  const root = await contentWithResults([relyingItem], 'draft');
+  const reviewer = recordingReviewer({ problems: [], confidence: 'high', facts_relied_on: [] });
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
+  assert.doesNotMatch(reviewer.prompts[0], /fixture-result-a/);
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal(saved.verification.relies_on_hashes, undefined);
 });
