@@ -1,0 +1,646 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-01",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = ¬(¬A ⊕ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["00010100"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 00010100.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:11Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:09:55Z",
+          "notes": "model answered \"00100011\"; expected \"00010100\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:09:56Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-02",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = (A ∨ B) ∧ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["00010101"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 0; 111 gives 1. So the Q column is 00010101.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:11Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:09:58Z",
+          "notes": "model answered \"00010111\"; expected \"00010101\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:09:59Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-03",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = ¬A ∨ ¬B. Work row by row with AB = 00, 01, 10, 11 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["1110"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (AB): 00 gives 1; 01 gives 1; 10 gives 1; 11 gives 0. So the Q column is 1110.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:11Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:01Z",
+          "notes": "model answered \"1110\"; expected \"1110\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:02Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-04",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = (A ∧ ¬B) ∨ (¬B ∧ ¬C). Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["10001100"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 1; 001 gives 0; 010 gives 0; 011 gives 0; 100 gives 1; 101 gives 1; 110 gives 0; 111 gives 0. So the Q column is 10001100.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:12Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:04Z",
+          "notes": "model answered \"10101000\"; expected \"10001100\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:07Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific row values ('000 gives 1; 001 gives 0; ...') and the final Q column, but the explanation itself is not covered by a quoted source. Although the engine checked the answer bits match the expression on the stated rows, it did not check the explanation, and these explicit factual claims therefore lack quoted-source support under the stated policy.; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).); confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-05",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = (¬A ⊕ B) ∨ C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["11010111"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 0; 011 gives 1; 100 gives 0; 101 gives 1; 110 gives 1; 111 gives 1. So the Q column is 11010111.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:12Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:09Z",
+          "notes": "model answered \"11111101\"; expected \"11010111\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:10Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-06",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = (¬A ⊕ B) ∨ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["11101011"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 1; 001 gives 1; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 1; 111 gives 1. So the Q column is 11101011.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:13Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:12Z",
+          "notes": "model answered \"11111100\"; expected \"11101011\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:13Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-d-t-truth-table-07",
+    "topic": "alevel-cs-ocr-1-4-3-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-d-lp-truth-table",
+    "expected_seconds": 150,
+    "prompt": "Complete the truth table for Q = (A ⊕ B) ∧ ¬C. Work row by row with ABC = 000, 001, 010, 011, 100, 101, 110, 111 (top row first) and give the Q column as one string of bits, top row first.",
+    "answer": { "accepted": ["00101000"] },
+    "marks": 1,
+    "hint": "Take one row at a time: put in the values of the letters, work out each bracket, then the operation outside it.",
+    "explanation": "Row by row (ABC): 000 gives 0; 001 gives 0; 010 gives 1; 011 gives 0; 100 gives 1; 101 gives 0; 110 gives 0; 111 gives 0. So the Q column is 00101000.",
+    "facts": [
+      {
+        "statement": "In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).",
+        "ask": "In OCR A-Level Computer Science Boolean algebra, what do the symbols ∧, ∨, ¬ and ⊕ mean?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(d) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-d-truth-table", "version": 2, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 4,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-d-truth-table v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-d-truth-table (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, its own evaluator built on Python's ast module, not the CS engine; the two agreed. The recheck established that each bit of the answer is the expression's value on that row, with the rows in the stated order."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:13Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:16Z",
+          "notes": "model answered \"00101000\"; expected \"00101000\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:17Z",
+          "notes": "no problems found; relied on declared fact 1 (In OCR's Boolean notation ∧ means AND, ∨ means OR, ¬ means NOT and ⊕ means XOR (exclusive OR).)"
+        }
+      ]
+    }
+  }
+]
