@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// pnpm content:model-check --blind <provider> --review <provider> [--only <id>] [--write]
+// pnpm content:model-check --blind <provider> --review <provider> [--single-run] [--only <id>] [--write]
 // Pipeline steps 3 and 4: blind answer by a second provider, then adversarial review.
 // Providers: anthropic, openai, gemini. Keys and model ids come from the environment
 // (ANTHROPIC_API_KEY + VERIFY_ANTHROPIC_MODEL, OPENAI_API_KEY + VERIFY_OPENAI_MODEL,
@@ -7,12 +7,15 @@
 // the AI Gateway, set <PROVIDER>_BASE_URL to the gateway URL and AI_GATEWAY_TOKEN.
 // --fact-check <provider> [--fact-judge <provider>] runs step 4b (decision 0009) for items that list
 // `facts`: a third provider states each fact blind and the judge (default gemini) compares it.
+// The review runs twice and passes only if both runs pass (lead ruling 2026-12-01, see
+// docs/VERIFICATION.md). --single-run runs it once for cheap exploration: that run is printed,
+// never recorded, so it can never mark an item as passed review.
 // This calls real models and costs money: it never runs in CI.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadContent } from '../content/validate.mjs';
-import { runAdversarialReview } from './adversarial-review.mjs';
+import { runAdversarialReview, runReviewTwice } from './adversarial-review.mjs';
 import { runBlindAnswer } from './blind-answer.mjs';
 import { runBlindMarking } from './blind-marking.mjs';
 import { runFactCheck } from './fact-check.mjs';
@@ -40,6 +43,7 @@ export async function run(argv, deps = {}) {
         blind: { type: 'string' },
         review: { type: 'string' },
         write: { type: 'boolean' },
+        'single-run': { type: 'boolean' },
         'fact-check': { type: 'string' },
         'fact-judge': { type: 'string' },
       },
@@ -54,6 +58,11 @@ export async function run(argv, deps = {}) {
     );
     return 2;
   }
+  const single = Boolean(values['single-run']);
+  if (single && !values.review) {
+    err('--single-run needs --review <provider>.');
+    return 2;
+  }
   const steps = [
     ...(values.blind
       ? [{ name: 'blind-answer', run: runBlindAnswer, provider: providerFor(values.blind) }]
@@ -62,7 +71,8 @@ export async function run(argv, deps = {}) {
       ? [
           {
             name: 'adversarial-review',
-            run: runAdversarialReview,
+            run: single ? runAdversarialReview : runReviewTwice,
+            explore: single,
             provider: providerFor(values.review),
           },
         ]
@@ -112,6 +122,14 @@ export async function run(argv, deps = {}) {
         // Each stage sees the checks recorded earlier in this run (the fact-check must know which
         // provider gave the blind answer just saved).
         const r = await run(updated, step.provider, { now });
+        if (step.explore) {
+          // One run is never a review pass: print it for exploration and record nothing.
+          out(
+            `single run, not recorded (${r.result})  ${data.id}  ${r.check.name}  ${r.check.notes}`,
+          );
+          ok = false;
+          continue;
+        }
         out(
           `${r.result === 'pass' ? 'pass' : 'FAIL'}  ${data.id}  ${r.check.name}  ${r.check.notes}`,
         );

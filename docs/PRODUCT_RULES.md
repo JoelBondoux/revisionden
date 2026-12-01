@@ -87,6 +87,9 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
+    or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
+    is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)
@@ -315,8 +318,9 @@ Product owner decision, 2026-11-25: **parent view only**.
 ## Learning loop (workstream F)
 
 - **Content gate.** Students only ever see items whose verification status is `verified`.
-  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development (never in staging or
-  production), and the app then shows a "DRAFT CONTENT" banner. Quarantined and retired items
+  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development or staging (never in
+  production; staging since the owner's decision of 2026-12-01), and each draft screen then shows
+  the slim note "Draft content: not checked yet. For testing only." Quarantined and retired items
   are never served. Answers to items that may not be served are refused (404).
 - **Starting test** per subject: about 5 minutes (300 seconds, up to 10 questions), Test mode
   (no feedback until the end). One question per topic before a second from any topic, middle
@@ -466,7 +470,7 @@ positive whole numbers; negatives later).
   limit. Parents and the
   operator see it with the family's feedback.
 - **Hidden until verified:** the pilot items are draft content, so production does not serve
-  them until they pass `docs/VERIFICATION.md`; development serves drafts with the DRAFT banner.
+  them until they pass `docs/VERIFICATION.md`; development and staging serve drafts with the draft note.
   The specification citation (1MA1 Higher, A4, page 14 / PDF page 26: "factorising quadratic
   expressions of the form") is quote-checked.
 
@@ -562,7 +566,7 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   score, XP, streak, combo, mastery, review or flashcard change, and no helped flag.
 - The lesson and the starting test stay on the question with the working kept, and say: "We
   couldn't read line N of your working, so it's not marked. Check it for typing slips: powers
-  like x^2, square roots like √5 or sqrt(5), times as * or ×. Then press Check again." N counts
+  like x^2, square roots like √5 or sqrt(5), times as \* or ×. Then press Check again." N counts
   the rows of the working box, blank rows included.
 - Only working the engine can read is marked, right or wrong.
 - The engine reads phone-keyboard notation: `√5`, `2√2` and `√(x + 1)` are square roots, and one
@@ -1481,6 +1485,13 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   speech voices (Web Speech API), preferring voices that run on the device (`localService`); where
   only online voices exist the setting explains that the device's speech service may process the
   text, and it stays off by default. Speed control. Maths is read sensibly (for example "x squared").
+  A program in a question (W29) is announced with its language and length ("Program (OCR
+  pseudocode), 6 lines" or "Little Man Computer program, 6 lines") and read line
+  by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
+  words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
+  for every item type in the lesson, the starting test (which now has Read aloud too, options in
+  the order shown) and Cards; a test runs every type on every surface.
 - **Reading comfort** settings per device: a dyslexia-friendly font (self-hosted, open licence, no
   third-party font service), larger text, more line and letter spacing, and a soft tinted background
   option. These apply across the app and are remembered on the device.
@@ -1522,6 +1533,12 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     moments, and the Me page.
   - Not covered: reading pages (Get help, About, policies, long explanations, parent stats). These
     may scroll.
+  - Programs in questions (W29, A-Level Computer Science program tracing, up to 30 lines of
+    60 characters): a numbered monospace code block under the prompt that scrolls inside itself,
+    sideways for a long line (never wrapped, never moving the page) and up and down past about
+    11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
+    Cards the program sits under the card (not on it, which turns on a tap) and stays after the
+    turn.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,
