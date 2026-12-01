@@ -93,9 +93,19 @@ equation as written: a function of the unknown makes it not a polynomial even wh
 cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
 zeros, cancelled or not. The list of what counts as restricted as written is one function,
 `restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
-out. Model-solution `steps` are not checked in complex mode yet, so the schema
-refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
-used by content validation only.
+out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
+expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+number, equation lines in one unknown when they have the same complex roots (the same root polynomial,
+so no solver is used here either). A final root set is
+written `z = ... or z = ...`, with the same letter for every root and each root once. A whole line
+obeys the length limit of one expression before it is split into alternatives, an equation line
+with no unknown or more than one never follows, and a value that is not a number (`1/0`) is never
+a right answer. When a `form` is asked, the reply also carries
+`final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
+marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
+means both are right. The field is left out when no complex form was asked, so replies for real
+working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+separate piece of work.
 
 ## sec, cosec and cot
 
@@ -119,6 +129,95 @@ recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on ev
 function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
 lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
 in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
+
+## Matrices (opt-in)
+
+`app/matrices.py`. The ordinary parser refuses square brackets, and that does not change. An item
+opts in with `verify.domain: "matrix"`; the check kind is `matrix_value` (numeric items and
+worked maths with `method: "expression"`).
+
+- A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
+  ordinary expressions, read by the ordinary parser.
+- `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
+  side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
+  `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).
+- Two matrices are equal when they are the same size and every entry is equal. A 1 by 1 matrix is
+  not a number.
+- Sizes that do not fit, a singular inverse, a determinant of a non-square matrix, and anything
+  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20. The work is bounded by the value, however it is written: a
+  product or power whose entries would be too large (a matrix of letters to a high power) is
+  refused before it is worked out, and a determinant or inverse of a matrix with letters is at
+  most 4 by 4. With letters, an inverse is refused when the determinant is proved to be 0; the
+  letters otherwise stand for values where it is not 0, which the question must state.
+- Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
+  answer (`check_working`, `POST /check-working`): each line must have the same value as the one
+  before. A matrix answer has no `form` and no `solutions`.
+- Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`; one row as a matrix: `row(M, n)`. Matrices the engine works out itself:
+  `identity(n)`, `zero(n)` or `zero(rows, columns)`, and the standard transformations, with angles
+  in degrees, anticlockwise: `rotation(angle)` about the origin; `reflection(angle)` in the line
+  through the origin at that angle to the x-axis (0 is the x-axis, 45 is y = x, 90 is the y-axis,
+  135 is y = -x); `enlargement(k)` or `enlargement(k, 3)`; `stretch(kx, ky)`; `shearx(k)`,
+  `sheary(k)`; in three dimensions `rotationx(angle)`, `rotationy(angle)`, `rotationz(angle)`
+  (right-handed: a quarter turn about z takes the x-axis to the y-axis) and `mirrorx()`,
+  `mirrory()`, `mirrorz()` for reflection in the plane x = 0, y = 0 or z = 0.
+- A check may name matrices (`where: {"A": "[[1, 1], [0, 1]]"}`, single letters). Any other single
+  letter is an unknown, so `[[a, b], [c, d]]` stands for any 2 by 2 matrix.
+
+### Multiple choice worked out by the engine (`matrix_choice`)
+
+`app/matrix_choice.py`. A multiple-choice item is engine-checked only when the engine derives its
+answer. The item gives each option a list of claims (`verify.options`, with `verify.domain:
+"matrix"`), and the check passes only when **every claim of the keyed option is proved and every
+other option has a claim that is proved false**. A wrong key fails, a second right option fails,
+and an option the engine cannot decide fails.
+
+| Claim              | Proved when                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `X = Y`            | Same size and every entry equal, by the one equality rule; with letters, for every value   |
+| `X != Y`           | A different size, or an entry that is clearly different (with letters: for some values)    |
+| `defined(X)`       | X has a value (sizes fit, no inverse of a singular matrix)                                 |
+| `parallel(u, v)`   | Column vectors u and v are multiples of each other (`parallel(M*d, d)`: an invariant line) |
+| `consistent(M, b)` | The equations M v = b have a solution (numbers only: the ranks of M and of M with b agree) |
+| `not ...`          | In front of `defined`, `parallel` or `consistent`: the opposite is proved                  |
+| `... or ...`       | Any part is proved (proved false only when every part is proved false)                     |
+
+A side of `=` that is not defined makes the claim false. Numbers are used only to prove two values different (clearly apart at 60 digits, or an exact
+fraction that is not 0), never to prove them equal. A value that is not a number (`1/0`) is not
+defined in any claim. Whether an inverse (or a division) that depends on letters is defined is not
+decided either way: it exists for some values of the letters and not for others. An equation with
+such an inverse is a statement wherever the inverse exists, and `where` may not name one. The zero
+vector counts as parallel to every vector.
+
+## Roots of polynomial equations (opt-in)
+
+`app/polynomial_roots.py`. An item opts in with `verify.domain: "roots"`; the check kinds are
+`roots_value` (numeric items) and `roots_expression` (worked maths with `method: "expression"`).
+Roots mode is the ordinary reader with a few names added, and values are compared by the one exact
+rule. **The engine never solves the equation**: it uses the relations between the roots and the
+coefficients, which is what the topic is.
+
+- `roots(p, x, expression)`: the value of `expression` for the roots of the quadratic, cubic or
+  quartic `p` in `x` (which may be written as an equation). The roots are named `alpha`, `beta`,
+  `gamma`, `delta`, as many as the degree. The expression must be a function of the whole set of
+  roots: one that changes when the roots are renamed (`alpha - beta`) is refused, as is one that
+  leaves a root's name out of a symmetric pattern. Other letters in the coefficients stay letters,
+  so `roots(x^2 + p x + q, x, alpha^2 + beta^2)` is `p^2 - 2q`. With letters the answer is for
+  the general case: the letters stand for values where the equation keeps its degree and the
+  answer exists (`-p/q` needs q not 0), which the question must state; what is 0 for every value
+  is refused. An expression of degree more than 16 in the roots is refused before any work is
+  done, and a coefficient or value that is not a number (`1/0`) is refused everywhere.
+- `transformed(p, x, m x + c, w)`: the polynomial in `w` whose roots are `m r + c` for each root
+  `r` of `p`, with the same leading coefficient as `p`. The change must be linear, with numbers
+  for `m` (not 0) and `c`.
+- `verify.expression` is read in roots mode. **The answer is read by the ordinary parser**, so it
+  cannot repeat what it was asked for.
+- The question decides what kind of answer is right. `verify.expression` written as an expression
+  asks for the same expression. Written as an equation (`transformed(...) = 0`) it asks for an
+  equation: that one multiplied through by any number other than 0 and arranged in any way. An
+  expression is never right for an equation, or the other way round, and `0 = 0` is never right.
+- Lines of working (`check_working`, `POST /check-working` with `domain: "roots"`): an expression
+  follows from an expression with the same value, an equation from the same equation multiplied
+  through; an expression never follows from an equation. No `form`, no `solutions`.
 
 ## Content checks
 
