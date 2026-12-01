@@ -22,12 +22,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -39,20 +39,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -60,24 +61,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:03Z",
-          "notes": "model answered \"26, 21, 63, 50, 62, 75, 74\"; expected \"26, 21, 63, 50, 62, 75, 74\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:07Z",
-          "notes": "unsupported_claim (question): The item relies on specific facts about binary search trees and pre-order traversal (that smaller values go left, larger values go right, and that pre-order visits node, then left subtree, then right subtree), but the only quoted sources provided do not contain those definitions. Source 1 has '(no quote yet)' and source 2 only says 'following and writing algorithms', which does not support these specific claims.; unsupported_claim (hint): The hint 'Draw the tree first, one insertion at a time, then walk it.' assumes and refers to the BST construction/traversal method, but the quoted sources do not support these specific factual claims because source 1 has no quote and source 2 is too general.; unsupported_claim (explanation): The explanation states 'The root is 26. Walking the tree pre-order gives 26, 21, 63, 50, 62, 75, 74.' These are factual claims about BST insertion and pre-order traversal, but the quoted sources do not back them up: source 1 has no quote and source 2 is only a general statement about algorithms."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:26Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -105,12 +98,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -122,20 +115,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -143,24 +137,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:10Z",
-          "notes": "model answered \"4, 9, 2, 94, 68, 58, 20\"; expected \"4, 9, 2, 94, 68, 58, 20\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:14Z",
-          "notes": "unsupported_claim (question): The item relies on specific binary search tree insertion and post-order traversal rules ('smaller values going to the left and larger values to the right' and 'post-order traversal visits a node's left subtree, then its right subtree, then the node'), but the quoted official sources provided do not contain those definitions or any quoted content about trees/traversals. The only quoted source text is 'following and writing algorithms', which does not support these specific claims.; unsupported_claim (explanation): The explanation states 'The root is 20. Walking the tree post-order gives 4, 9, 2, 94, 68, 58, 20.' The quoted sources provided do not support the binary search tree construction rule or the definition of post-order traversal needed to justify this claim."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:26Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -188,12 +174,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -205,20 +191,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -226,24 +213,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:17Z",
-          "notes": "model answered \"80, 33, 35, 40, 83, 91, 84\"; expected \"80, 33, 35, 40, 83, 91, 84\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:20Z",
-          "notes": "unsupported_claim (question): The item relies on specific binary search tree insertion and pre-order traversal rules, but the provided OCR source has no quote ('no quote yet'), and the DfE quote only says 'following and writing algorithms'. That does not directly support binary search trees, insertion rules, or traversal orders.; unsupported_claim (hint): The hint says 'Draw the tree first, one insertion at a time, then walk it.' This introduces a factual method claim about constructing the binary search tree by insertion, but the quoted sources provided do not support binary search tree insertion or traversal procedures.; unsupported_claim (explanation): The explanation states 'The root is 80. Walking the tree pre-order gives 80, 33, 35, 40, 83, 91, 84.' These are factual claims about binary search tree construction and traversal, but the quoted sources provided do not support them."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -271,12 +250,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -288,20 +267,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -309,24 +289,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:23Z",
-          "notes": "model answered \"55, 52, 9, 11, 82, 80, 86\"; expected \"55, 52, 9, 11, 82, 80, 86\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:26Z",
-          "notes": "unsupported_claim (question): The question relies on specific knowledge of binary search trees and pre-order traversal, but the quoted OCR source provides no actual quoted wording ('(no quote yet)'). Without a supporting quote, the source evidence given does not back this content.; unsupported_claim (explanation): The explanation states 'The root is 55. Walking the tree pre-order gives 55, 52, 9, 11, 82, 80, 86.' These are factual claims about binary search tree construction and pre-order traversal, but the cited OCR source has no quoted text to support them."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -354,12 +326,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -371,20 +343,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -392,24 +365,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:28Z",
-          "notes": "model answered \"5, 14, 21, 36, 62, 64, 99\"; expected \"5, 14, 21, 36, 62, 64, 99\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:31Z",
-          "notes": "unsupported_claim (question): The question relies on specific knowledge of binary search trees and in-order traversal, but the cited OCR source provides no supporting quote ('no quote yet'). The DfE quote 'following and writing algorithms' is too general to support these specific computer science facts.; unsupported_claim (explanation): The explanation states 'The root is 36. Walking the tree in-order gives 5, 14, 21, 36, 62, 64, 99.' These are factual claims about binary search tree insertion and traversal, but the cited sources do not support them because the OCR source has no quote and the DfE quote is only a general statement about algorithms."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -437,12 +402,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -454,20 +419,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -475,24 +441,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:34Z",
-          "notes": "model answered \"72, 58, 11, 47, 59, 62, 95\"; expected \"72, 58, 11, 47, 59, 62, 95\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:37Z",
-          "notes": "unsupported_claim (question): The item relies on specific binary search tree insertion rules and pre-order traversal definitions ('smaller values going to the left and larger values to the right' and 'A pre-order traversal visits a node, then its left subtree, then its right subtree'), but the quoted official sources do not provide these definitions. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not support these factual claims.; unsupported_claim (explanation): The explanation states 'The root is 72. Walking the tree pre-order gives 72, 58, 11, 47, 59, 62, 95.' These claims depend on binary search tree insertion and pre-order traversal rules that are not supported by the quoted sources."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -520,12 +478,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (e) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -537,20 +495,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-e-tree-traversal", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-e-tree-traversal v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-e-tree-traversal (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -558,24 +517,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:39Z",
-          "notes": "model answered \"10, 12, 44, 49, 66, 89, 90\"; expected \"10, 12, 44, 49, 66, 89, 90\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:08:43Z",
-          "notes": "unsupported_claim (question): The item relies on knowledge of binary search trees, insertion rules ('smaller values going to the left and larger values to the right'), and in-order traversal, but the quoted OCR source provides no actual supporting quotation ('(no quote yet)'). The only other quoted source is the very general statement 'following and writing algorithms', which does not specifically support binary search trees or tree traversals.; unsupported_claim (explanation): The explanation states 'The root is 12. Walking the tree in-order gives 10, 12, 44, 49, 66, 89, 90.' These are factual claims about binary search tree construction and traversal, but no quoted official source specifically supports this content because the OCR source has no quotation and the DfE quote is only the general phrase 'following and writing algorithms'."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:28Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

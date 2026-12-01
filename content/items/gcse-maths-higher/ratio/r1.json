@@ -7,13 +7,8 @@
     "learning_point": "gcse-maths-h-r1-lp-standard-units",
     "expected_seconds": 30,
     "prompt": "Change 4.75 litres to ml.",
-    "answer": {
-      "value": "4750",
-      "unit": "ml"
-    },
-    "verify": {
-      "expression": "4.75 * 1000"
-    },
+    "answer": { "value": "4750", "unit": "ml" },
+    "verify": { "expression": "4.75 * 1000" },
     "marks": 1,
     "explanation": "There are 1000 millilitres in 1 litre, so multiply by 1000: 4.75 × 1000 = 4750 ml.",
     "hint": "Think about how many millilitres make 1 litre, then multiply.",
@@ -21,16 +16,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -45,14 +49,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R1). Answer backed by the maths engine. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 litre = 1000 ml = 1000 cm³) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T12:43:30Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -85,6 +81,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T12:43:55Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -97,13 +101,8 @@
     "learning_point": "gcse-maths-h-r1-lp-standard-units",
     "expected_seconds": 45,
     "prompt": "Change 6 m² to cm².",
-    "answer": {
-      "value": "60000",
-      "unit": "cm²"
-    },
-    "verify": {
-      "expression": "6 * 100^2"
-    },
+    "answer": { "value": "60000", "unit": "cm²" },
+    "verify": { "expression": "6 * 100^2" },
     "marks": 1,
     "explanation": "1 m = 100 cm, so 1 m² = 100 × 100 = 10 000 cm². Then 6 × 10 000 = 60 000 cm².",
     "hint": "A square metre is 100 cm by 100 cm. Work out how many cm² that is first.",
@@ -111,16 +110,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -173,8 +181,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:31Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -187,13 +195,8 @@
     "learning_point": "gcse-maths-h-r1-lp-standard-units",
     "expected_seconds": 40,
     "prompt": "Change 3 hours 24 minutes to hours. Give your answer as a decimal.",
-    "answer": {
-      "value": "3.4",
-      "unit": "hours"
-    },
-    "verify": {
-      "expression": "3 + 24/60"
-    },
+    "answer": { "value": "3.4", "unit": "hours" },
+    "verify": { "expression": "3 + 24/60" },
     "marks": 1,
     "explanation": "24 minutes is 24/60 of an hour = 0.4 hours. So 3 hours 24 minutes = 3 + 0.4 = 3.4 hours.",
     "hint": "Write the minutes as a fraction of 60, then change that fraction to a decimal.",
@@ -201,16 +204,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -263,8 +275,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:31Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -277,13 +289,8 @@
     "learning_point": "gcse-maths-h-r1-lp-standard-units",
     "expected_seconds": 50,
     "prompt": "Change 0.0085 m³ to cm³.",
-    "answer": {
-      "value": "8500",
-      "unit": "cm³"
-    },
-    "verify": {
-      "expression": "0.0085 * 100^3"
-    },
+    "answer": { "value": "8500", "unit": "cm³" },
+    "verify": { "expression": "0.0085 * 100^3" },
     "marks": 1,
     "explanation": "1 m = 100 cm, so 1 m³ = 100 × 100 × 100 = 1 000 000 cm³. Then 0.0085 × 1 000 000 = 8500 cm³.",
     "hint": "A cubic metre is 100 cm by 100 cm by 100 cm. Find how many cm³ that is, then multiply.",
@@ -291,16 +298,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -353,8 +369,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:31Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -367,13 +383,8 @@
     "learning_point": "gcse-maths-h-r1-lp-compound-units",
     "expected_seconds": 50,
     "prompt": "Change a speed of 72 km/h to m/s.",
-    "answer": {
-      "value": "20",
-      "unit": "m/s"
-    },
-    "verify": {
-      "expression": "72 * 1000 / 3600"
-    },
+    "answer": { "value": "20", "unit": "m/s" },
+    "verify": { "expression": "72 * 1000 / 3600" },
     "marks": 1,
     "explanation": "72 km = 72 000 m, and 1 hour = 3600 seconds. So the speed is 72 000 ÷ 3600 = 20 m/s.",
     "hint": "Change the kilometres to metres and the hour to seconds, then divide.",
@@ -381,16 +392,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -443,8 +463,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:31Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -457,13 +477,8 @@
     "learning_point": "gcse-maths-h-r1-lp-compound-units",
     "expected_seconds": 60,
     "prompt": "A metal has a density of 7.8 g/cm³. Write this density in kg/m³.",
-    "answer": {
-      "value": "7800",
-      "unit": "kg/m³"
-    },
-    "verify": {
-      "expression": "7.8 * 100^3 / 1000"
-    },
+    "answer": { "value": "7800", "unit": "kg/m³" },
+    "verify": { "expression": "7.8 * 100^3 / 1000" },
     "marks": 1,
     "explanation": "1 m³ = 1 000 000 cm³, so 1 m³ of the metal has mass 7.8 × 1 000 000 = 7 800 000 g. That is 7 800 000 ÷ 1000 = 7800 kg, so 7800 kg/m³.",
     "hint": "Find the mass in grams of 1 m³ of the metal, then change grams to kilograms.",
@@ -471,16 +486,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -533,8 +557,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -547,13 +571,8 @@
     "learning_point": "gcse-maths-h-r1-lp-compound-units",
     "expected_seconds": 40,
     "prompt": "Water flows from a tap at 0.4 litres per second. Write this rate in litres per minute.",
-    "answer": {
-      "value": "24",
-      "unit": "litres per minute"
-    },
-    "verify": {
-      "expression": "0.4 * 60"
-    },
+    "answer": { "value": "24", "unit": "litres per minute" },
+    "verify": { "expression": "0.4 * 60" },
     "marks": 1,
     "explanation": "There are 60 seconds in a minute, so in one minute 0.4 × 60 = 24 litres flow out.",
     "hint": "How many seconds are in one minute? Multiply the rate per second by that.",
@@ -561,16 +580,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -623,8 +651,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -637,13 +665,8 @@
     "learning_point": "gcse-maths-h-r1-lp-compound-units",
     "expected_seconds": 120,
     "prompt": "An object moves at v m/s. Write an expression in the form kv for its speed in km/h.",
-    "answer": {
-      "expression": "3.6*v"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "v * 3600 / 1000"
-    },
+    "answer": { "expression": "3.6*v" },
+    "verify": { "method": "expression", "expression": "v * 3600 / 1000" },
     "steps": ["v * 3600 / 1000", "3600*v/1000", "3.6*v"],
     "marks": 2,
     "mark_scheme": ["M1 for v × 3600 (metres in one hour)", "A1 for 3.6v"],
@@ -653,16 +676,25 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -677,14 +709,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R1). Answer backed by the maths engine (answer and every step). Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 km = 1000 m and 1 hour = 3600 seconds) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "maths-engine",
@@ -717,6 +741,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T10:28:38Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -736,16 +768,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -760,14 +801,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R1). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 litre = 1000 ml = 1000 cm³) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -792,6 +825,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T10:28:41Z",
           "notes": "unsupported_claim (hint): The hint states '\"Milli\" means one thousandth.' This is a new factual claim, but the only quoted source supports changing between related standard units and does not support the meaning of the prefix 'milli'.; unsupported_claim (explanation): The explanation states '\"Milli\" means one thousandth', which is a factual claim not supported by the quoted source.; unsupported_claim (explanation): The explanation concludes 'so 1 litre = 1000 ml.' The quoted source supports conversion between related standard units in general, but it does not specifically state the litre–millilitre relationship, so this exact factual claim is not backed by the provided source."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -811,16 +852,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -835,14 +885,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R1). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 km = 1000 m and 1 hour = 3600 seconds) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -867,6 +909,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T10:28:43Z",
           "notes": "no problems found"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }
@@ -886,16 +936,25 @@
     "checked_by": ["author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Pearson Edexcel",
         "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
         "document_ref": "1MA1 Issue 2 (June 2015)",
         "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
-        "retrieved_at": "2026-11-27",
-        "location": "Higher tier knowledge, skills and understanding, 3. Ratio, proportion and rates of change, content reference R1 (page 16; PDF page 28)",
+        "location": "1MA1 R1",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 1 (page 8)",
         "quote": "change freely between related standard units (e.g. time, length, area, volume/capacity, mass) and compound units (e.g. speed, rates of pay, prices, density, pressure) in numerical and algebraic contexts",
+        "retrieved_at": "2026-11-27",
         "supports": ["question"],
-        "sha256": "c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b"
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
     "needs_human_approval": true,
@@ -910,14 +969,6 @@
           "result": "pass",
           "notes": "Written by this session (S4) from the 1MA1 specification excerpt only; the question is original, not taken from any past paper. Question scope cited (spec R1). No engine check applies to this item type; the answer and every number in the explanation were checked with exact arithmetic (SymPy) by this session. Explanation arithmetic checked with exact arithmetic (SymPy). Hint is a method nudge written from this item's own working; it does not state the answer. Decision 0008: the answer rests on standard unit definitions or a standard compound-measure definition (1 litre = 1000 ml = 1000 cm³) that no 1MA1 or DfE document states, and the maths engine cannot prove a unit definition, so needs_human_approval is set and the owner approves this item individually.",
           "at": "2026-11-27T12:00:00Z"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-11-27T10:27:32Z",
-          "notes": "citation 1: found on page 28 (sha256 c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b)"
         },
         {
           "name": "schema",
@@ -942,6 +993,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-11-27T10:28:47Z",
           "notes": "unsupported_claim (hint): The hint states 'One millilitre is the same as one cubic centimetre.' The only quoted source supports changing between related standard units for volume/capacity, but it does not explicitly state this equivalence. As a new factual claim, it needs direct support from a quoted source.; unsupported_claim (explanation): The explanation states '1 litre is the same as 1000 ml, and 1 ml = 1 cm³'. These are factual unit equivalences, but the quoted source does not explicitly provide either equivalence. Since factual claims in the explanation need quoted support, these claims are unsupported by the source provided."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:57Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     }

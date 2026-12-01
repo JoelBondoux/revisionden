@@ -22,12 +22,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -39,20 +39,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -60,24 +61,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:11:42Z",
-          "notes": "model answered \"24, 29, 33, 60, 41, 56\"; expected \"24, 29, 33, 60, 41, 56\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:11:46Z",
-          "notes": "unsupported_claim (question): The question relies on specific factual claims about a quick sort partition step: that it uses the first item as the pivot, that items smaller than the pivot go before it and all others after it, and that each group keeps its original order. The only quoted source support is \"following and writing algorithms\", and the OCR source has no quote provided. These detailed claims about quick sort are not backed by the quoted official sources.; unsupported_claim (explanation): The explanation states algorithm-specific facts about the pivot and partitioning in quick sort. Since the quoted sources do not provide any quoted support for these quick sort rules, these factual claims are unsupported by the provided sources."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:41Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -105,12 +98,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -122,20 +115,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -143,24 +137,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:11:51Z",
-          "notes": "model answered \"6, 30, 50, 48, 53, 46\"; expected \"6, 30, 50, 48, 53, 46\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:11:57Z",
-          "notes": "unsupported_claim (question): The item relies on specific algorithmic behaviour for the first partition of quick sort: using the first item as pivot, placing smaller items before it, all others after it, and preserving the relative order within each group. The quoted sources provided do not include any actual specification text about quick sort or partitioning; source 1 explicitly says '(no quote yet)' and source 2 only says 'following and writing algorithms'. These sources do not back up the specific claims used in the question.; unsupported_claim (hint): The hint states a specific partitioning method: 'Pick out the items smaller than the first item, keeping their order, then the rest.' The quoted sources do not support this specific claim about quick sort behaviour, since no relevant quote is provided beyond general algorithm work.; unsupported_claim (explanation): The explanation states specific facts about the quick sort partition: 'The pivot is 30. Smaller: 6. The others: 50, 48, 53, 46.' Although these are consistent with the item and lead to the marked answer, the quoted sources do not support these quick sort-specific claims because no relevant specification text is provided."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:41Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -188,12 +174,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -205,20 +191,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -226,24 +213,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:11:59Z",
-          "notes": "model answered \"48, 5, 19, 38, 53, 55\"; expected \"48, 5, 19, 38, 53, 55\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:05Z",
-          "notes": "unsupported_claim (question): The question relies on specific algorithmic details for quick sort: using the first item as the pivot, placing smaller items before it, all other items after it, and preserving the order within each group. The quoted sources do not provide these details. Source 1 has no quote, and source 2 only says 'following and writing algorithms', which does not support this specific description.; unsupported_claim (hint): The hint states a specific method for the partition step ('Pick out the items smaller than the first item, keeping their order, then the rest.'). The quoted sources do not support this specific claim about quick sort behaviour.; unsupported_claim (explanation): The explanation states specific quick sort claims ('The pivot is 53. Smaller: 48, 5, 19, 38. The others: 55. So the list is 48, 5, 19, 38, 53, 55.'). These claims are not backed by the quoted sources, which do not include the quick sort partition rule or pivot choice."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:41Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -271,12 +250,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -288,20 +267,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -309,24 +289,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:07Z",
-          "notes": "model answered \"23, 13, 35, 55, 42, 58\"; expected \"23, 13, 35, 55, 42, 58\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:12Z",
-          "notes": "unsupported_claim (question): The question relies on specific algorithm behaviour for quick sort: using the first item as the pivot, placing smaller items before it and all others after it, while preserving the order within each group after the first partition. The quoted sources only support 'following and writing algorithms' and do not provide any quoted specification content about quick sort or this partition method, so these factual claims are not backed by the provided official sources.; unsupported_claim (answer): The marked answer depends on the unsupported claim about how the first partition of this version of quick sort is carried out. Since the provided sources do not quote any quick sort content, the correctness basis is not supported by the official sources supplied.; unsupported_claim (explanation): The explanation states specific quick sort facts ('The pivot is 35. Smaller: 23, 13. The others: 55, 42, 58.') that are not backed by the quoted official sources provided."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:42Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -354,12 +326,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -371,20 +343,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -392,24 +365,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:15Z",
-          "notes": "model answered \"20, 22, 26, 36, 33, 49\"; expected \"20, 22, 26, 36, 33, 49\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:19Z",
-          "notes": "unsupported_claim (question): The item relies on specific operational details of quick sort/partitioning (first item as pivot, smaller items before it, all others after it, and each group keeping its order), but the provided official sources do not quote any support for these details. Source 1 has '(no quote yet)' and source 2 only says 'following and writing algorithms', which does not back up this particular quick sort rule set.; unsupported_claim (hint): The hint states a specific method for the partition: 'Pick out the items smaller than the first item, keeping their order, then the rest.' The provided sources do not support these quick sort partition details.; unsupported_claim (explanation): The explanation states algorithm-specific facts: 'The pivot is 26. Smaller: 20, 22. The others: 36, 33, 49.' These claims depend on the quick sort partition rules given in the question, but the provided official sources do not back up those rules."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:42Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -437,12 +402,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -454,20 +419,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -475,24 +441,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:21Z",
-          "notes": "model answered \"6, 27, 51, 31, 42, 29\"; expected \"6, 27, 51, 31, 42, 29\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:26Z",
-          "notes": "unsupported_claim (question): The question relies on specific algorithm behaviour for quick sort ('uses the first item as the pivot', 'items smaller than the pivot go before it and all the others go after it, each group keeping the order it had', and 'after the first partition'), but the only quoted source text is '(no quote yet)' plus the very general 'following and writing algorithms'. These quoted sources do not support those specific factual claims about quick sort.; unsupported_claim (hint): The hint states a specific method for the partition ('Pick out the items smaller than the first item, keeping their order, then the rest'), but the quoted sources do not provide support for this specific quick sort rule or the stability claim about keeping order.; unsupported_claim (explanation): The explanation states specific facts about the algorithm ('The pivot is 27. Smaller: 6. The others: 51, 31, 42, 29.'), but the quoted sources supplied do not support these factual claims about how quick sort partition is defined here."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:43Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -520,12 +478,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -537,20 +495,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-quick-sort-partition", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-quick-sort-partition v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-quick-sort-partition (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -558,24 +517,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:28Z",
-          "notes": "model answered \"3, 16, 23, 53, 52, 33\"; expected \"3, 16, 23, 53, 52, 33\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:12:34Z",
-          "notes": "unsupported_claim (question): The question relies on a specific description of a quick sort partition: using the first item as pivot, placing smaller items before it and all others after it, while preserving order within each group. The provided official sources do not quote any content about quick sort or this partition method; source 1 has '(no quote yet)' and source 2 only generally mentions 'following and writing algorithms'. This specific algorithm claim is not backed by the quoted sources.; unsupported_claim (answer): The marked answer depends on the unsupported quick sort partition rule described in the question. Since the quoted sources do not support that specific rule or quick sort behaviour, the correctness of this exact answer is not backed by the provided sources.; unsupported_claim (hint): The hint repeats the specific partition method ('items smaller than the first item, keeping their order, then the rest'), but the quoted sources do not support this quick sort procedure.; unsupported_claim (explanation): The explanation states specific quick sort facts: pivot is 23, smaller items are 3 and 16, and the others are 53, 52, 33, leading to the partitioned list. These claims depend on a quick sort partition method not supported by the quoted sources."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:43Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

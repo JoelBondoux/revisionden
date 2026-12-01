@@ -5,40 +5,26 @@ Answers are written with the CS engine (``app.cs.bases``, ``app.cs.floating``). 
 ``recheck`` reads the question text back and recomputes the answer by a second method (place
 values, Python's own integer conversions, digit tables), so the two must agree.
 
-Citations are the topic tree leaf's own citation (its quote passed the quote check), copied with
-``supports`` set to ``question``: the specification shows the question is in scope; the answer
-is backed by the engine. Every question states the conventions it depends on (bit widths, two's
+Citations (lead ruling 2026-12-01): the topic leaf's OCR citation by location only, and a quoted
+line from the DfE subject content (``alevel_cs_sources``); the answer is backed by the engine. Every question states the conventions it depends on (bit widths, two's
 complement, the floating point format), so no item relies on a choice the specification leaves
 open.
 """
 
-import json
 import re
 from decimal import Decimal
 from fractions import Fraction
-from pathlib import Path
 
 from app.cs import bases, floating
 from app.templates import alevel_cs_tracing
+from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
-_TREE = Path(__file__).resolve().parents[4] / "content/topic-trees/alevel-computer-science-ocr-h446.json"
 _PLACES = [128, 64, 32, 16, 8, 4, 2, 1]
 _HEX = "0123456789ABCDEF"
 FP_FORMAT = ("In this floating point format the mantissa is 8 bits and the exponent is 4 bits, "
              "both in two's complement, with the binary point after the first bit of the "
              "mantissa.")
-
-
-def _leaf_citation(topic: str) -> dict:
-    def leaves(nodes):
-        for node in nodes:
-            yield from leaves(node["children"]) if "children" in node else [node]
-
-    tree = json.loads(_TREE.read_text())
-    leaf = next(n for n in leaves(tree["topics"]) if n["id"] == topic)
-    [citation] = leaf["citations"]
-    return {**citation, "supports": ["question"]}
 
 
 def _topic(letter: str) -> str:
@@ -603,7 +589,7 @@ def _t(slug, letter, write, recheck, params, rules=(), difficulty=1, seconds=60,
     return Template(
         id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
         type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
-        source_ref=f"OCR H446 specification 1.4.1({letter})", citations=(_leaf_citation(topic),),
+        source_ref=f"OCR H446 specification 1.4.1({letter})", citations=(sources.ocr_location(topic), dict(sources.NUMBER_REPRESENTATIONS)),
         params=tuple(params), rules=tuple(rules), write=write, recheck=recheck,
         engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
 

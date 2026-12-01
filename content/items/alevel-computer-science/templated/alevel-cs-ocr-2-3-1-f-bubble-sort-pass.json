@@ -22,12 +22,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -39,20 +39,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -60,24 +61,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:17Z",
-          "notes": "model answered \"22, 57, 47, 46, 43, 59\"; expected \"22, 57, 47, 46, 43, 59\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:20Z",
-          "notes": "unsupported_claim (question): The question relies on specific knowledge of bubble sort ('in each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger') but the cited OCR source contains no quotation ('no quote yet'). With no quoted source backing this algorithm description, the claim is unsupported.; unsupported_claim (explanation): The explanation states the result of pass 1 for a bubble sort, but there is no quoted source supporting the bubble sort procedure because the cited OCR source has no quote. Any factual claim in the explanation therefore lacks source support."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -105,12 +98,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -122,20 +115,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -143,24 +137,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:23Z",
-          "notes": "model answered \"12, 7, 21, 38, 41, 47\"; expected \"12, 21, 7, 38, 41, 47\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:26Z",
-          "notes": "unsupported_claim (question): The item relies on specific factual details of bubble sort ('in each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger'), but source 1 provides no quoted text ('no quote yet'). The only quoted support is the very general statement 'following and writing algorithms', which does not back up these detailed claims about bubble sort.; unsupported_claim (explanation): The explanation states specific intermediate results for passes of a bubble sort, but there is no quoted official source supporting the bubble sort procedure because source 1 has no quote. These factual claims are therefore unsupported by the provided sources."
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:35Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -188,12 +174,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -205,20 +191,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -226,24 +213,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:28Z",
-          "notes": "model answered \"38, 41, 17, 48, 56, 58\"; expected \"38, 41, 17, 48, 56, 58\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:32Z",
-          "notes": "unsupported_claim (question): The question relies on knowledge of how bubble sort works ('A bubble sort puts this list into ascending order... comparing each pair of neighbouring items and swapping them if the left one is larger'), but source 1 provides no quoted text ('no quote yet'). Source 2 only supports the general area 'following and writing algorithms', not this specific bubble sort description.; unsupported_claim (explanation): The explanation states 'Pass by pass: after pass 1, 38, 41, 17, 48, 56, 58.' This is correct for the given list, but the factual claim is not backed by the quoted official sources because there is no quoted source text covering bubble sort or this pass result."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -271,12 +250,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -288,20 +267,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -309,24 +289,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:35Z",
-          "notes": "model answered \"10, 29, 8, 9, 11, 59\"; expected \"10, 29, 8, 9, 11, 59\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:38Z",
-          "notes": "unsupported_claim (question): The item relies on specific factual details of bubble sort ('In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger'), but source 1 has no quoted text ('no quote yet') and source 2 only supports the broad area 'following and writing algorithms'. The detailed algorithm description is therefore not backed by the quoted official sources.; unsupported_claim (explanation): The explanation states a specific result for pass 1 of bubble sort. Because the detailed bubble sort procedure is not supported by the quoted sources provided, this factual claim is unsupported by the official source extracts."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -354,12 +326,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -371,20 +343,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -392,24 +365,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:40Z",
-          "notes": "model answered \"17, 23, 27, 39, 40, 45\"; expected \"17, 23, 27, 39, 40, 45\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:43Z",
-          "notes": "unsupported_claim (question): The item relies on a specific definition of a bubble sort pass ('goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger'), but the only quoted official source given is 'following and writing algorithms', which does not support this factual claim about bubble sort. Source 1 has '(no quote yet)', so there is no quoted source backing the algorithm description.; unsupported_claim (explanation): The explanation states specific intermediate results for bubble sort passes ('after pass 1, 23, 17, 39, 27, 40, 45; after pass 2, 17, 23, 27, 39, 40, 45'), but no quoted source supports these factual claims about the bubble sort process because Source 1 has no quote and Source 2 only says 'following and writing algorithms'."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:36Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -437,12 +402,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -454,20 +419,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -475,24 +441,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:45Z",
-          "notes": "model answered \"4, 30, 21, 34, 38, 56\"; expected \"4, 30, 21, 34, 38, 56\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:48Z",
-          "notes": "unsupported_claim (question): The item relies on a specific definition of one 'pass' of bubble sort ('it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger'), but source 1 provides no quoted text at all ('no quote yet'). The only quoted source is the very general 'following and writing algorithms', which does not specifically support this bubble sort procedure.; unsupported_claim (explanation): The explanation gives specific intermediate lists for passes 1, 2 and 3, but these claims are not backed by a quoted official source because source 1 has no quote and source 2 is only the general statement 'following and writing algorithms'."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -520,12 +478,12 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Algorithms and programming (Component 02), Algorithms, 2.3.1 Algorithms, point (f) (page 12; PDF page 18)",
+        "location": "H446 2.3.1(f) (page 12; PDF page 18)",
         "supports": ["question"]
       },
       {
@@ -537,20 +495,21 @@
         "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
         "quote": "following and writing algorithms",
         "retrieved_at": "2026-12-01",
-        "supports": ["question"]
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
     "template": { "id": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-2-3-1-f-bubble-sort-pass v1",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Generated from template alevel-cs-ocr-2-3-1-f-bubble-sort-pass (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -558,24 +517,16 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
+          "at": "2026-12-01T04:43:06Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
         },
         {
-          "name": "blind-answer",
+          "name": "quote-check",
           "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:51Z",
-          "notes": "model answered \"31, 22, 26, 9, 50, 57\"; expected \"31, 22, 26, 9, 50, 57\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:10:54Z",
-          "notes": "unsupported_claim (question): The item tests detailed behaviour of bubble sort ('In each pass it goes from left to right, comparing each pair of neighbouring items and swapping them if the left one is larger'), but the cited OCR source provides no quote at all ('(no quote yet)'). Without a quoted source, this algorithm-specific claim is not backed by the official sources.; unsupported_claim (explanation): The explanation gives specific pass results for bubble sort ('after pass 1 ...; after pass 2 ...'), but there is no quoted source supporting these algorithm-specific claims because the OCR source has no quote."
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

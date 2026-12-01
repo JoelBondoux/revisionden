@@ -14,39 +14,11 @@ Citations (lead ruling 2026-12-01): OCR is cited by location only, with no quote
 support is the DfE subject content for computer science (Open Government Licence v3.0).
 """
 
-import json
 import re
-from pathlib import Path
 
 from app.cs import tracers
+from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
-
-_TREE = Path(__file__).resolve().parents[4] / "content/topic-trees/alevel-computer-science-ocr-h446.json"
-DFE_CITATION = {
-    "source_type": "dfe_subject_content",
-    "publisher": "Department for Education",
-    "title": "GCE AS and A level subject content for computer science",
-    "document_ref": "DFE-00359-2014 (April 2014)",
-    "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/"
-           "A_level_computer_science_subject_content.pdf",
-    "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
-    "quote": "following and writing algorithms",
-    "retrieved_at": "2026-12-01",
-    "supports": ["question"],
-}
-
-
-def _ocr_location(topic: str) -> dict:
-    """The topic leaf's citation by location only: no quoted OCR text (lead ruling 2026-12-01)."""
-    def leaves(nodes):
-        for node in nodes:
-            yield from leaves(node["children"]) if "children" in node else [node]
-
-    tree = json.loads(_TREE.read_text())
-    leaf = next(n for n in leaves(tree["topics"]) if n["id"] == topic)
-    [citation] = leaf["citations"]
-    kept = {k: v for k, v in citation.items() if k not in ("quote", "retrieved_at", "sha256")}
-    return {**kept, "supports": ["question"]}
 
 
 def _numbers(text: str) -> list[int]:
@@ -549,7 +521,7 @@ def _t(slug, letter, write, recheck, params, rules=(), difficulty=2, seconds=120
         id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
         type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
         source_ref=f"OCR H446 specification 2.3.1({letter})",
-        citations=(_ocr_location(topic), dict(DFE_CITATION)),
+        citations=(sources.ocr_location(topic), dict(sources.FOLLOWING_ALGORITHMS)),
         params=tuple(params), rules=tuple(rules), write=written, recheck=recheck,
         engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
 

@@ -14,6 +14,11 @@ review and human approval are still to do (workstream V and the product owner).
 | Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification (54 PDF pages) | Issue 2, June 2015 (first teaching September 2015, first certification June 2017) | https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf | `c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b` |
 | Mathematics: GCSE subject content and assessment objectives (DfE, 17 PDF pages)               | DFE-00233-2013, published on GOV.UK 1 November 2013                               | https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf        | `647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6` |
 
+Since 2026-11-27 (decision 0013) the Pearson specification is cited by location only and no
+longer read by our tools; the quotes come from the DfE subject content, whose statements use the
+same numbering (N1 to N16, A1 to A25, R1 to R16, G1 to G25, P1 to P9, S1 to S6). The Pearson row
+above records the copy read before that decision.
+
 The Higher tier content (N1 to S6) is on printed pages 12 to 20 (PDF pages 24 to 32) of the
 specification. The printed page number is 12 lower than the PDF page number throughout.
 

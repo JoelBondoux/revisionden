@@ -80,16 +80,16 @@ test('every H446 specification point appears exactly once', () => {
   assert.deepEqual([...refs].sort(), [...SPEC_REFS].sort());
 });
 
-test('every H446 leaf cites the specification with a quote at a checkable location', () => {
+// Lead ruling 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR is cited by location only.
+test('every H446 leaf cites the specification by location only, at a checkable place', () => {
   for (const { node } of leaves(tree.data.topics)) {
     assert.equal(node.citations.length, 1, node.id);
     const [c] = node.citations;
-    assert.equal(c.source_type, 'specification', node.id);
+    assert.equal(c.source_type, 'location', node.id);
     assert.equal(c.url, SPEC_URL, node.id);
-    assert.ok(c.quote && c.retrieved_at, `${node.id} has no quote`);
-    const code = node.spec_ref[0].replace(/\(.\)$/, '');
-    assert.ok(c.location.includes(code), `${node.id} location does not name ${code}`);
-    assert.match(c.location, /PDF page \d+/, node.id);
+    assert.ok(!c.quote && !c.retrieved_at && !c.sha256, `${node.id} still quotes OCR`);
+    assert.ok(c.location.startsWith(`H446 ${node.spec_ref[0]} `), `${node.id}: ${c.location}`);
+    assert.match(c.location, /\(page \d+; PDF page \d+\)$/, node.id);
   }
 });
 
@@ -105,17 +105,15 @@ test('every A-Level Computer Science item links to an H446 leaf and stays draft'
     assert.ok(ids.has(data.topic), `${data.id} -> ${data.topic}`);
     assert.equal(data.verification.status, 'draft', data.id);
     assert.ok(data.hint && data.explanation, `${data.id} needs a hint and an explanation`);
+    // Lead ruling 2026-12-01: OCR by location only, with a quoted line from the DfE content.
     assert.ok(
-      data.citations.every((c) => c.url === SPEC_URL || c.url === DFE_URL),
+      data.citations.some((c) => c.url === SPEC_URL && c.source_type === 'location' && !c.quote),
       data.id,
     );
-    // Lead ruling 2026-12-01: an OCR citation without a quote is backed by a quoted DfE citation.
-    if (data.citations.some((c) => c.url === SPEC_URL && !c.quote)) {
-      assert.ok(
-        data.citations.some((c) => c.url === DFE_URL && c.quote),
-        data.id,
-      );
-    }
+    assert.ok(
+      data.citations.some((c) => c.url === DFE_URL && c.quote),
+      data.id,
+    );
   }
 });
 
