@@ -669,28 +669,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:37Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:15:41Z",
-          "notes": "unsupported_claim (question): The question asks for the facts used to prove that an exterior angle of a triangle equals the sum of the two opposite interior angles, but the only quoted source is the broad specification point G6. That source supports applying angle facts to derive results, but it does not explicitly state or back up this specific theorem or identify the two facts used in its proof.; unsupported_claim (answer): The marked answer names two specific facts: angles in a triangle add up to 180° and angles on a straight line add up to 180°. The quoted source does not explicitly support these named facts or this exact proof route; it only gives a general statement about applying angle facts.; unsupported_claim (explanation): The explanation states specific angle facts and uses them algebraically: a + b + c = 180 (triangle) and c + e = 180 (straight line). These are factual claims not explicitly backed by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:17:03Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:04Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:05Z",
+          "notes": "no problems found; relied on declared fact 1 (The angles in a triangle add up to 180°.); relied on declared fact 2 (Angles on a straight line add up to 180°.); relied on declared fact 3 (An exterior angle of a triangle equals the sum of the two interior angles opposite it.)"
         }
       ]
     }
@@ -1025,28 +1025,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:55Z",
-          "notes": "model answered \"opposite it\"; expected \"opposite it\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:03:00Z",
-          "notes": "unsupported_claim (question): The flashcard states the exterior-angle theorem ('An exterior angle of a triangle equals the sum of the two interior angles that are opposite it'), but the only quoted source is the broad specification point G6. That source does not explicitly state this theorem, so the specific claim is not directly backed by the quoted source provided.; unsupported_claim (answer): The answer 'opposite it' depends on the specific exterior-angle theorem wording, which is not explicitly supported by the quoted source as given.; unsupported_claim (hint): The hint says 'They are the two angles that do not touch it.' This is a new factual characterization of which interior angles are meant, but no quoted source explicitly supports this statement.; unsupported_claim (explanation): The explanation states 'The exterior angle equals the sum of the two interior angles opposite it (not next to it).' This specific angle fact is not explicitly backed by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:17:07Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:07Z",
+          "notes": "model answered \"not adjacent to it\"; expected \"opposite it\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:08Z",
+          "notes": "no problems found; relied on declared fact 1 (An exterior angle of a triangle equals the sum of the two interior angles opposite it.)"
         }
       ]
     }

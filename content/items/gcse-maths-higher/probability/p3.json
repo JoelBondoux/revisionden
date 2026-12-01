@@ -329,11 +329,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:17Z",
+          "at": "2026-12-01T07:45:15Z",
           "notes": "model answered \"1/8\"; expected \"1/8\""
         },
         {
@@ -341,16 +349,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:20Z",
-          "notes": "unsupported_claim (question): The question states 'A fair 8-sided dice is numbered 1 to 8.' The provided source only supports theoretical probability on the 0–1 scale in general and does not specifically support the factual setup that the die is fair or numbered 1 to 8.; unsupported_claim (hint): The hint says 'How many equally likely outcomes are there?' This introduces the factual claim that the outcomes are equally likely. That follows from the die being fair, but the quoted source does not support that claim.; unsupported_claim (explanation): The explanation states 'There are 8 equally likely outcomes'. This is a factual claim about the sample space and equal likelihood, but the quoted source does not back up this specific claim."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:49Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:17Z",
+          "notes": "unsupported_claim (explanation): The explanation states 'There are 8 equally likely outcomes and one of them is 3'. 'P(3) = 1/8' is supported by declared fact 1 once equal likelihood and the counts are established, but the specific claim that the die is fair so the 8 outcomes are equally likely is not supported by any quoted source or declared fact; the maths engine only checked the answer, not this claim.; relied on declared fact 1 (When all outcomes are equally likely, the probability of an event is the number of outcomes in the event divided by the total number of outcomes.)"
         }
       ]
     }
@@ -527,11 +527,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:49Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:24Z",
+          "at": "2026-12-01T07:45:19Z",
           "notes": "model answered \"1/5\"; expected \"1/5\""
         },
         {
@@ -539,16 +547,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:28Z",
-          "notes": "unsupported_claim (question): The question requires identifying vowels in the word MATHS and using that to calculate a theoretical probability, but the only cited source is a broad probability statement about relating relative expected frequencies to theoretical probability on the 0–1 scale. No quoted source is provided to support the specific factual/language claim needed here about which letters count as vowels.; unsupported_claim (hint): The hint says 'Count the letters and the vowels.' This introduces the factual claim/category that some letters in MATHS are vowels, but no quoted source is provided for that claim.; unsupported_claim (explanation): The explanation states 'MATHS has 5 letters and only A is a vowel'. These are factual claims used to justify the answer, but the quoted source only supports theoretical probability generally and does not back up these specific claims."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:49Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:21Z",
+          "notes": "unsupported_claim (hint): The hint says to 'Count the letters and the vowels.' The claim that the relevant method is to count total letters and vowels is not backed by a quoted source or a declared fact. The engine checked only the answer, not this method claim.; unsupported_claim (explanation): The explanation states 'MATHS has 5 letters and only A is a vowel'. These are factual claims not backed by a quoted source or a declared fact. The maths is correct, but under the given rules factual claims in the explanation need quoted support unless covered by a declared fact.; relied on declared fact 1 (When all outcomes are equally likely, the probability of an event is the number of outcomes in the event divided by the total number of outcomes.)"
         }
       ]
     }
@@ -894,28 +894,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:35Z",
-          "notes": "model answered \"0\"; expected \"0\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:38Z",
-          "notes": "unsupported_claim (hint): The hint 'Bottom of the scale.' introduces the factual claim that an impossible event is at the bottom of the 0–1 probability scale, but the quoted source only says to use 'the 0-1 probability scale' and does not state which events correspond to which positions on it.; unsupported_claim (explanation): The explanation states 'An impossible event is at the bottom of the scale: 0.' The quoted source supports use of the 0–1 probability scale, but does not explicitly support the claim that an impossible event is at the bottom of that scale or has probability 0."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:49Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:23Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:24Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -977,28 +977,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:39Z",
-          "notes": "model answered \"1/4\"; expected \"1/4\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:19:42Z",
-          "notes": "unsupported_claim (hint): The hint introduces a specific conversion method, 'Write it over 100 and simplify.' The only quoted source supports using the 0–1 probability scale, not this fraction-conversion method, so this factual claim/method is not backed by the provided source.; unsupported_claim (explanation): The explanation states '0.25 = 25/100 = 1/4.' While mathematically correct, these factual claims are not supported by the only quoted source, which does not cover converting decimals to fractions."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:49Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:25Z",
+          "notes": "model answered \"1/4\"; expected \"1/4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:26Z",
+          "notes": "no problems found"
         }
       ]
     }

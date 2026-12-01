@@ -30,6 +30,7 @@ const requiredTokens = [
   '--color-pip-ears',
   '--color-pip-muzzle',
   '--font-family',
+  '--font-mono',
   '--font-weight-bold',
   '--font-weight-extrabold',
   '--font-weight-black',
@@ -141,5 +142,25 @@ describe('motion tokens', () => {
 
   it('never pulses faster than 3 times a second (WCAG 2.3.1)', () => {
     expect(Number.parseInt(tokens['--motion-pulse'], 10)).toBeGreaterThanOrEqual(334);
+  });
+});
+
+// J18 (W29, program tracing in A-Level Computer Science): code is set in a monospace font, and
+// keeps it under the dyslexia-friendly font, because its indentation and columns carry meaning.
+describe('the monospace font for code', () => {
+  const baseCss = readFileSync(join(__dirname, 'base.css'), 'utf8').replace(/\s+/g, ' ');
+
+  it('is a system monospace stack', () => {
+    expect(tokens['--font-mono']).toMatch(/^ui-monospace,.*monospace$/);
+  });
+
+  it('sets pre, code, kbd and samp in it', () => {
+    expect(baseCss).toMatch(/pre, code, kbd, samp \{ font-family: var\(--font-mono\); \}/);
+  });
+
+  it('keeps code monospace when the dyslexia-friendly font is on', () => {
+    expect(baseCss).toContain(
+      ":root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp), :root[data-reading-font='dyslexic'] body :is(pre, code, kbd, samp) * { font-family: var(--font-mono) !important; }",
+    );
   });
 });
