@@ -1,0 +1,333 @@
+"""Multiple-choice matrix questions worked out by the engine (workstream S7, lead ruling 2026-12-01).
+
+A multiple-choice item is engine-checked only when the engine derives its answer. Each option
+carries claims in matrix mode; the item passes only when every claim of the keyed option is proved
+AND every other option has a claim that is proved false. So a wrong key, a second right option and
+an option nobody can decide all fail.
+"""
+import itertools
+
+import pytest
+
+from app.content_check import run_check
+from app.matrices import NotDefined, evaluate, same_value
+from app.matrix_choice import decide
+
+
+def value(text, **names):
+    return evaluate(text, {name: evaluate(m) for name, m in names.items()})
+
+
+def same(a, b, **names):
+    return same_value(value(a, **names), value(b, **names))
+
+
+ANGLES = list(range(-360, 361, 15))
+
+
+# ---- the engine works out transformation matrices itself ------------------------------------------
+
+@pytest.mark.parametrize("text,matrix", [
+    ("rotation(90)", "[[0, -1], [1, 0]]"),
+    ("rotation(180)", "[[-1, 0], [0, -1]]"),
+    ("rotation(270)", "[[0, 1], [-1, 0]]"),
+    ("rotation(-90)", "[[0, 1], [-1, 0]]"),
+    ("rotation(45)", "[[sqrt(2)/2, -sqrt(2)/2], [sqrt(2)/2, sqrt(2)/2]]"),
+    ("rotation(60)", "[[1/2, -sqrt(3)/2], [sqrt(3)/2, 1/2]]"),
+    ("reflection(0)", "[[1, 0], [0, -1]]"),       # in the x-axis
+    ("reflection(90)", "[[-1, 0], [0, 1]]"),      # in the y-axis
+    ("reflection(45)", "[[0, 1], [1, 0]]"),       # in y = x
+    ("reflection(135)", "[[0, -1], [-1, 0]]"),    # in y = -x
+    ("reflection(30)", "[[1/2, sqrt(3)/2], [sqrt(3)/2, -1/2]]"),  # in y = (tan 30°)x
+    ("enlargement(3)", "[[3, 0], [0, 3]]"),
+    ("enlargement(-2)", "[[-2, 0], [0, -2]]"),
+    ("enlargement(2, 3)", "[[2, 0, 0], [0, 2, 0], [0, 0, 2]]"),
+    ("stretch(2, 1)", "[[2, 0], [0, 1]]"),
+    ("stretch(1, 5)", "[[1, 0], [0, 5]]"),
+    ("shearx(3)", "[[1, 3], [0, 1]]"),
+    ("sheary(3)", "[[1, 0], [3, 1]]"),
+    ("identity(2)", "[[1, 0], [0, 1]]"),
+    ("identity(3)", "[[1, 0, 0], [0, 1, 0], [0, 0, 1]]"),
+    ("zero(2)", "[[0, 0], [0, 0]]"),
+    ("zero(2, 3)", "[[0, 0, 0], [0, 0, 0]]"),
+    ("mirrorx()", "[[-1, 0, 0], [0, 1, 0], [0, 0, 1]]"),   # reflection in the plane x = 0
+    ("mirrory()", "[[1, 0, 0], [0, -1, 0], [0, 0, 1]]"),
+    ("mirrorz()", "[[1, 0, 0], [0, 1, 0], [0, 0, -1]]"),
+    ("rotationz(90)", "[[0, -1, 0], [1, 0, 0], [0, 0, 1]]"),
+    ("rotationx(90)", "[[1, 0, 0], [0, 0, -1], [0, 1, 0]]"),
+    ("rotationy(90)", "[[0, 0, 1], [0, 1, 0], [-1, 0, 0]]"),
+])
+def test_standard_transformations_have_their_standard_matrices(text, matrix):
+    assert same(text, matrix)
+
+
+@pytest.mark.parametrize("angle", ANGLES)
+def test_every_rotation_keeps_lengths_and_orientation_and_turns_the_x_axis_by_the_angle(angle):
+    r = f"rotation({angle})"
+    assert same(f"det({r})", "1")
+    assert same(f"{r}^T * {r}", "identity(2)")
+    assert same(f"{r} * rotation({-angle})", "identity(2)")
+    assert same(f"{r} * [[1], [0]]", f"[[cos(pi*({angle})/180)], [sin(pi*({angle})/180)]]")
+
+
+@pytest.mark.parametrize("a,b", itertools.product(range(-180, 181, 45), range(0, 181, 30)))
+def test_rotations_compose_by_adding_angles_and_two_reflections_make_a_rotation(a, b):
+    assert same(f"rotation({a}) * rotation({b})", f"rotation({a + b})")
+    assert same(f"reflection({a}) * reflection({b})", f"rotation({2 * (a - b)})")
+
+
+@pytest.mark.parametrize("angle", ANGLES)
+def test_every_reflection_is_its_own_inverse_and_fixes_its_mirror_line(angle):
+    m = f"reflection({angle})"
+    along = f"[[cos(pi*({angle})/180)], [sin(pi*({angle})/180)]]"
+    across = f"[[-sin(pi*({angle})/180)], [cos(pi*({angle})/180)]]"
+    assert same(f"det({m})", "-1")
+    assert same(f"{m} * {m}", "identity(2)")
+    assert same(f"{m} * {along}", along)
+    assert same(f"{m} * {across}", f"-{across}")
+
+
+@pytest.mark.parametrize("axis,angle", itertools.product("xyz", range(-180, 181, 30)))
+def test_a_3d_rotation_fixes_its_axis_keeps_lengths_and_turns_the_right_way(axis, angle):
+    r = f"rotation{axis}({angle})"
+    fixed = {"x": "[[1], [0], [0]]", "y": "[[0], [1], [0]]", "z": "[[0], [0], [1]]"}[axis]
+    assert same(f"{r} * {fixed}", fixed)
+    assert same(f"det({r})", "1")
+    assert same(f"{r}^T * {r}", "identity(3)")
+    assert same(f"{r} * rotation{axis}({-angle})", "identity(3)")
+    # Right-handed: a quarter turn about x takes y to z, about y takes z to x, about z takes x to y.
+    quarter = {"x": ("[[0], [1], [0]]", "[[0], [0], [1]]"), "y": ("[[0], [0], [1]]", "[[1], [0], [0]]"),
+               "z": ("[[1], [0], [0]]", "[[0], [1], [0]]")}[axis]
+    assert same(f"rotation{axis}(90) * {quarter[0]}", quarter[1])
+
+
+@pytest.mark.parametrize("plane", "xyz")
+def test_a_reflection_in_a_coordinate_plane_is_its_own_inverse_and_flips_one_axis(plane):
+    assert same(f"mirror{plane}() * mirror{plane}()", "identity(3)")
+    assert same(f"det(mirror{plane}())", "-1")
+
+
+def test_numbers_about_a_matrix():
+    assert same("rank([[1, 2], [2, 4]])", "1")
+    assert same("rank([[1, 2], [3, 4]])", "2")
+    assert same("rank(zero(3))", "0")
+    assert same("rank([[1, 1, 1], [0, 1, 2], [1, 2, 3]])", "2")
+    assert same("rows([[1, 2, 3], [4, 5, 6]])", "2")
+    assert same("cols([[1, 2, 3], [4, 5, 6]])", "3")
+    assert same("rows(zero(2, 3) * zero(3, 4))", "2") and same("cols(zero(2, 3) * zero(3, 4))", "4")
+
+
+@pytest.mark.parametrize("text", [
+    "rotation()", "rotation(1, 2)", "identity(0)", "identity(7)", "identity(x)", "zero(2, 9)", "mirrorx(1)",
+    "enlargement(2, 4)", "rank(3)", "rank([[x, 1], [1, 2]])", "stretch(2)", "rotation([[1]])", "spin(90)",
+])
+def test_a_constructor_used_wrongly_is_refused(text):
+    with pytest.raises(ValueError):
+        evaluate(text)
+
+
+def test_a_question_can_name_its_matrices():
+    assert same("A*B", "[[2, 1], [1, 1]]", A="[[1, 1], [0, 1]]", B="[[1, 0], [1, 1]]")
+    assert same("B*A", "[[1, 1], [1, 2]]", A="[[1, 1], [0, 1]]", B="[[1, 0], [1, 1]]")
+    assert same("det(M) + x", "x - 2", M="[[1, 2], [3, 4]]")   # other letters stay letters
+    with pytest.raises(ValueError):
+        evaluate("A*B", {"AB": evaluate("[[1]]")})
+
+
+def test_what_is_not_defined_says_so_and_is_not_confused_with_a_typing_mistake():
+    for text in ["zero(2, 3) + zero(3, 2)", "zero(2, 3) * zero(2, 3)", "[[1, 2], [2, 4]]^-1", "det(zero(2, 3))",
+                 "inv(zero(2, 3))", "zero(2, 3)^2"]:
+        with pytest.raises(NotDefined):
+            evaluate(text)
+    with pytest.raises(ValueError) as error:
+        evaluate("[[1, 2], [3, 4]] +")
+    assert not isinstance(error.value, NotDefined)
+
+
+# ---- claims: proved, proved false, or not decided ---------------------------------------------------
+
+A_ANY = {"A": "[[a, b], [c, d]]", "B": "[[p, q], [r, s]]", "v": "[[x], [y]]"}
+
+
+def claim(text, **where):
+    return decide(text, {name: evaluate(m) for name, m in where.items()})
+
+
+@pytest.mark.parametrize("text,where", [
+    ("A * identity(2) = A", A_ANY),
+    ("identity(2) * A = A", A_ANY),
+    ("A + zero(2) = A", A_ANY),
+    ("A * zero(2) = zero(2)", A_ANY),
+    ("A * A^-1 = identity(2)", A_ANY),
+    ("(A^-1)^-1 = A", A_ANY),
+    ("(A*B)^-1 = B^-1 * A^-1", A_ANY),
+    ("B*(A*v) = (B*A)*v", A_ANY),
+    ("det(A*B) = det(A)*det(B)", A_ANY),
+    ("rotation(90) = [[0, -1], [1, 0]]", {}),
+    ("M * [[x], [-x]] = [[x], [-x]]", {"M": "[[2, 1], [0, 1]]"}),      # every point of y = -x is invariant
+    ("defined(zero(2, 3) * zero(3, 4))", {}),
+    ("not defined(zero(2, 3) * zero(2, 3))", {}),
+    ("not defined([[1, 2], [2, 4]]^-1)", {}),
+    ("parallel(M * [[1], [1]], [[1], [1]])", {"M": "[[1, 2], [2, 1]]"}),   # y = x is an invariant line
+    ("parallel(M * [[1], [-1]], [[1], [-1]])", {"M": "[[1, 2], [2, 1]]"}),
+    ("not parallel(M * [[1], [0]], [[1], [0]])", {"M": "[[1, 2], [2, 1]]"}),
+    ("parallel(M * [[1], [m]], [[1], [m]])", {"M": "enlargement(2)"}),      # every line through the origin
+    ("consistent([[1, 1], [1, -1]], [[2], [0]])", {}),
+    ("not consistent([[1, 1, 0], [0, 1, 1], [1, 0, -1]], [[1], [1], [1]])", {}),
+    ("consistent([[1, 1, 0], [0, 1, 1], [1, 0, -1]], [[1], [1], [0]])", {}),
+    ("A*B != B*A", {"A": "[[1, 1], [0, 1]]", "B": "[[1, 0], [1, 1]]"}),
+    ("A*B != B*A", A_ANY),                                                 # not equal for every A and B
+    ("det(M) != 0", {"M": "[[1, 2], [3, 4]]"}),
+    ("rank(M) = 2", {"M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]"}),
+    ("[[1, 2]] != [[1], [2]]", {}),
+    ("[[5]] != 5", {}),
+    ("[[1 + 10^(-45)]] != [[1]]", {}),          # a tiny exact difference is still a difference
+])
+def test_a_true_claim_is_proved(text, where):
+    assert claim(text, **where) is True
+
+
+@pytest.mark.parametrize("text,where", [
+    ("A * identity(2) = identity(2)", A_ANY),
+    ("A * zero(2) = A", A_ANY),
+    ("(A*B)^-1 = A^-1 * B^-1", A_ANY),
+    ("B*(A*v) = (A*B)*v", A_ANY),
+    ("rotation(90) = [[0, 1], [-1, 0]]", {}),
+    ("M * [[x], [x]] = [[x], [x]]", {"M": "[[2, 1], [0, 1]]"}),
+    ("defined(zero(2, 3) + zero(3, 2))", {}),
+    ("not defined(zero(2, 3) * zero(3, 4))", {}),
+    ("parallel(M * [[1], [0]], [[1], [0]])", {"M": "[[1, 2], [2, 1]]"}),
+    ("parallel(M * [[1], [m]], [[1], [m]])", {"M": "[[1, 2], [2, 1]]"}),   # not every line
+    ("consistent([[1, 1, 0], [0, 1, 1], [1, 0, -1]], [[1], [1], [1]])", {}),
+    ("A*B = B*A", {"A": "[[1, 1], [0, 1]]", "B": "[[1, 0], [1, 1]]"}),
+    ("A*B != A*B", A_ANY),
+    ("det(M) = 0", {"M": "[[1, 2], [3, 4]]"}),
+    ("det(M) != -2", {"M": "[[1, 2], [3, 4]]"}),
+    ("[[1, 2]] = [[1], [2]]", {}),
+])
+def test_a_false_claim_is_proved_false(text, where):
+    assert claim(text, **where) is False
+
+
+@pytest.mark.parametrize("text", [
+    "", "rotation(90)", "A = B = C", "parallel([[1], [2]])", "parallel([[1], [2]], [[1], [2], [3]])",
+    "parallel([[1, 2]], [[1, 2]])", "consistent([[1, 2], [3, 4]], [[1], [2], [3]])",
+    "consistent([[a, 1], [1, 2]], [[1], [2]])", "defined([[1, 2], [3, 4]] +)", "not", "[[1, 2] = [[1, 2]]",
+    "1 = 2 or 1 = 1", "rotation(90) == rotation(90)",
+])
+def test_a_claim_the_engine_cannot_read_is_an_error_not_an_answer(text):
+    with pytest.raises(ValueError):
+        claim(text)
+
+
+# ---- the check: the keyed option proved, every other option proved wrong --------------------------
+
+REFLECT_X = {
+    "kind": "matrix_choice",
+    "options": [
+        ["[[1, 0], [0, -1]] = reflection(0)"],
+        ["[[-1, 0], [0, 1]] = reflection(0)"],     # that is the y-axis
+        ["[[0, 1], [1, 0]] = reflection(0)"],      # that is y = x
+        ["[[-1, 0], [0, -1]] = reflection(0)"],    # that is a half turn
+    ],
+    "answer": 0,
+}
+
+
+def run(check, **changes):
+    return run_check({"id": "t", **check, **changes})
+
+
+def test_the_right_key_passes_and_every_other_key_fails():
+    assert run(REFLECT_X)["ok"]
+    for wrong in (1, 2, 3):
+        result = run(REFLECT_X, answer=wrong)
+        assert not result["ok"] and "keyed option" in result["error"]
+
+
+def test_a_second_right_option_fails_the_item():
+    two_right = [*REFLECT_X["options"][:3], ["stretch(1, -1) = reflection(0)"]]
+    result = run(REFLECT_X, options=two_right)
+    assert not result["ok"] and "option 4" in result["error"]
+
+
+def test_an_option_nobody_can_decide_fails_the_item():
+    # pi against its first 50 decimal places: not proved equal (it is not), and too close to be
+    # proved different by numbers. The engine does not guess either way.
+    undecided = [*REFLECT_X["options"][:3], ["[[pi]] = [[3.14159265358979323846264338327950288419716939937510]]"]]
+    assert claim(undecided[3][0]) is None
+    result = run(REFLECT_X, options=undecided)
+    assert not result["ok"] and "option 4" in result["error"]
+    assert not run(REFLECT_X, options=[undecided[3], *REFLECT_X["options"][1:]])["ok"]
+
+
+def test_every_claim_of_the_keyed_option_must_hold_but_one_false_claim_sinks_another_option():
+    check = {
+        "kind": "matrix_choice",
+        "where": {"A": "[[1, 1], [0, 1]]", "B": "[[1, 0], [1, 1]]"},
+        "options": [
+            ["A*B = [[2, 1], [1, 1]]", "B*A = [[2, 1], [1, 1]]"],
+            ["A*B = [[2, 1], [1, 1]]", "B*A = [[1, 1], [1, 2]]"],
+            ["A*B = [[1, 1], [1, 2]]", "B*A = [[2, 1], [1, 1]]"],
+        ],
+        "answer": 1,
+    }
+    assert run(check)["ok"]
+    assert not run(check, answer=0)["ok"]
+    assert not run(check, answer=2)["ok"]
+
+
+@pytest.mark.parametrize("changes", [
+    {"options": []},
+    {"options": [["1 = 1"]]},
+    {"options": [["1 = 1"], []]},
+    {"options": [["1 = 1"], "1 = 2"]},
+    {"options": [["1 = 1"], ["1 = 2"]], "answer": 2},
+    {"options": [["1 = 1"], ["1 = 2"]], "answer": -1},
+    {"options": [["1 = 1"], ["1 = 2"]], "answer": "0"},
+    {"options": [["1 = 1"], ["1 = 2"]], "answer": True},
+    {"options": [["1 = 1"]] + [["1 = 2"]] * 6},
+    {"options": [["1 = 1"] * 9, ["1 = 2"]]},
+    {"where": {"AB": "[[1]]"}},
+    {"where": {"A": "[[1, 2], [3, 4]] +"}},
+    {"where": ["A"]},
+    {"options": [["1 = 1"], ["nonsense claim"]]},
+])
+def test_a_badly_formed_check_is_refused(changes):
+    result = run({"kind": "matrix_choice", "options": [["1 = 1"], ["1 = 2"]], "answer": 0, **changes})
+    assert not result["ok"]
+
+
+def test_named_matrices_can_build_on_earlier_ones():
+    check = {
+        "kind": "matrix_choice",
+        "where": {"A": "rotation(90)", "B": "reflection(0)", "C": "B*A"},   # A first, then B
+        "options": [["C = reflection(135)"], ["C = reflection(45)"], ["C = rotation(90)"], ["C = A*B"]],
+        "answer": 0,
+    }
+    assert run(check)["ok"]
+
+
+QUESTIONS = [
+    # (where, the true claim, plausible wrong claims)
+    ({}, "rotation(90) = [[0, -1], [1, 0]]",
+     ["rotation(90) = [[0, 1], [-1, 0]]", "rotation(90) = [[-1, 0], [0, -1]]", "rotation(90) = [[0, 1], [1, 0]]"]),
+    ({"M": "[[0, 1], [1, 0]]"}, "M = reflection(45)",
+     ["M = reflection(135)", "M = rotation(90)", "M = reflection(0)"]),
+    ({"M": "[[2, 1], [0, 1]]"}, "M * [[x], [-x]] = [[x], [-x]]",
+     ["M * [[x], [x]] = [[x], [x]]", "M * [[x], [0]] = [[x], [0]]", "det(M - identity(2)) != 0"]),
+    ({"M": "[[1, 2], [3, 6]]"}, "det(M) = 0", ["det(M) = 12", "det(M) = -12", "defined(M^-1)"]),
+    ({"A": "[[a, b], [c, d]]", "B": "[[p, q], [r, s]]"}, "(A*B)^-1 = B^-1 * A^-1",
+     ["(A*B)^-1 = A^-1 * B^-1", "(A*B)^-1 = A*B", "(A*B)^-1 = B*A"]),
+    ({}, "rows(zero(2, 3) * zero(3, 4)) = 2", ["rows(zero(2, 3) * zero(3, 4)) = 3", "not defined(zero(2, 3) * zero(3, 4))"]),
+]
+
+
+@pytest.mark.parametrize("where,true,wrong", QUESTIONS)
+def test_wherever_the_right_answer_sits_only_that_position_passes(where, true, wrong):
+    for position in range(len(wrong) + 1):
+        options = [[w] for w in wrong]
+        options.insert(position, [true])
+        for answer in range(len(options)):
+            ok = run({"kind": "matrix_choice", "where": where, "options": options, "answer": answer})["ok"]
+            assert ok is (answer == position), (position, answer)

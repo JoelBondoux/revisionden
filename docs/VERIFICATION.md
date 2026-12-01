@@ -414,6 +414,19 @@ written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has 
 the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
 line. No `form`.
 
+**Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
+multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds
+`verify: { "domain": "matrix", "where": { "M": "…" }, "options": [[claims for option 1], …] }` and
+`checked_by` includes `maths-engine`. The engine check is `matrix_choice`: every claim of the keyed
+option must be proved, and every other option must have a claim that is proved false, so a wrong
+key, a second right option, and an option the engine cannot decide all fail validation. Claims are
+`X = Y`, `X != Y`, `defined(X)`, `parallel(u, v)` and `consistent(M, b)` (with `not` in front of
+the last three), and may use the transformation matrices the engine works out itself
+(`rotation(90)`, `reflection(45)`, `enlargement(3)`, `rotationz(90)`, `mirrorx()` and so on; list
+in `services/maths/README.md`). A claim with letters is a statement about every value of the
+letters. Multiple-choice items without `verify` are not engine-checked and are listed for
+individual review.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional

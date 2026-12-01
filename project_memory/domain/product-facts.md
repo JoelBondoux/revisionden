@@ -554,6 +554,15 @@ Tags: #product #rules #limits #defaults
   fit or a singular inverse. Lines of working and a typed matrix answer are checked through
   `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
   box yet, so matrix items stay draft.
+- Matrix multiple choice worked out by the engine (S7, lead ruling 2026-12-01): a multiple-choice
+  item counts as engine-checked only when the engine derives its answer. It carries claims for
+  each option (`verify.domain: "matrix"`, `verify.options`); the `matrix_choice` check passes only
+  if every claim of the keyed option is proved and every other option has a claim proved false.
+  The engine works out standard transformation matrices itself (rotation, reflection in a line
+  through the origin, enlargement, stretch, shear, 3D rotation about an axis, reflection in a
+  coordinate plane), and decides defined or not, parallel vectors (invariant lines) and whether
+  equations are consistent. Typed matrix entry in the app is later work, so matrix-valued answers
+  stay multiple choice for now. `services/maths/README.md`, `docs/VERIFICATION.md`.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
