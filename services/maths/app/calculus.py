@@ -29,7 +29,7 @@ In these checks the letter e is Euler's number.
 
 from sympy import (
     Expr, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo, simplify,
-    solve, solveset, zoo,
+    preorder_traversal, solve, solveset, zoo,
 )
 from sympy.calculus.util import continuous_domain
 
@@ -76,14 +76,37 @@ def defined_on(function: Expr, x: Symbol, within=S.Reals):
     return continuous_domain(function, x, within)
 
 
-def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function") -> Expr:
+def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
+    """The expression's value, accepted only when every part of it is real and finite there.
+
+    ln(-1) - ln(-1) is zero only because two values that are not real cancel, so the total alone
+    proves nothing: each part is checked. A part that still holds a letter (a constant k) is
+    left alone.
+    """
+    values = values or {}
+    for part in preorder_traversal(expr):
+        value = part.subs(values)
+        if value.free_symbols:
+            continue
+        if value.has(zoo, nan, oo, -oo) or value.is_real is not True:
+            where = ", ".join(f"{letter} = {number}" for letter, number in values.items())
+            raise ValueError(f"{what} is not defined in the real numbers at {where}")
+    return expr.subs(values)
+
+
+def written_here(text: str, values: dict, what: str) -> None:
+    """``real_here`` on the expression as the item writes it, before anything cancels."""
+    real_here(read(text, evaluate=False), values, what)
+
+
+def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function",
+             written: str | None = None) -> Expr:
     """The expression's value at a point, or an error when it is not defined there."""
     if defined_on(expr, x).contains(point) is not S.true:
         raise ValueError(f"{what} is not defined at {x} = {point}")
-    value = expr.subs(x, point)
-    if value.has(zoo, nan, oo, -oo):
-        raise ValueError(f"{what} is not defined at {x} = {point}")
-    return value
+    if written is not None:
+        written_here(written, {x: point}, what)
+    return real_here(expr, {x: point}, what)
 
 
 def same(a: Expr, b: Expr) -> bool:
@@ -103,7 +126,7 @@ def derivative_value(check: dict) -> Expr:
     if "at" not in check:
         raise ValueError("a derivative compared as a number needs at")
     function, point = read(check["function"]), read(check["at"])
-    value_at(function, x, point)
+    value_at(function, x, point, written=check["function"])
     return value_at(diff(function, x, _order(check)), x, point, "the derivative")
 
 
@@ -204,7 +227,7 @@ def tangent(check: dict) -> str | None:
     x = variable_of(check)
     function = read(check["function"])
     point = read(check["at"])
-    height = value_at(function, x, point)
+    height = value_at(function, x, point, written=check["function"])
     gradient = value_at(diff(function, x), x, point, "the gradient")
     name = "tangent"
     if check.get("normal"):
@@ -232,12 +255,13 @@ def implicit_value(check: dict) -> Expr:
     at = dict(zip((x, y), (read(v) for v in check["point"])))
     if not all(v.is_real for v in at.values()):
         raise ValueError("the point must be two real numbers")
+    # Each side must be real there on its own: ln(-1) = ln(-1) is not a point of ln(x) = ln(y).
+    for side in (left, right):
+        if side.strip():
+            written_here(side, at, "the equation")
     if simplify(curve.subs(at)) != 0:
         raise ValueError(f"the point {check['point']} is not on the curve {check['equation']}")
-    value = slope.subs(at)
-    if value.has(zoo, nan, oo, -oo):
-        raise ValueError(f"dy/dx is not defined at the point {check['point']}")
-    return value
+    return real_here(slope, at, "dy/dx")
 
 
 def _on_the_curve(check: dict, value: Expr, answer: Expr) -> bool:
@@ -276,8 +300,8 @@ def parametric_value(check: dict) -> Expr:
     if "at" not in check:
         return up / across
     point = read(check["at"])
-    value_at(x_of, t, point, "x")
-    value_at(y_of, t, point, "y")
+    value_at(x_of, t, point, "x", written=check["x"])
+    value_at(y_of, t, point, "y", written=check["y"])
     run, rise = value_at(across, t, point, "dx/dt"), value_at(up, t, point, "dy/dt")
     if simplify(run) == 0:
         raise ValueError(f"dx/dt is zero at {t} = {check['at']}, so there is no gradient there")

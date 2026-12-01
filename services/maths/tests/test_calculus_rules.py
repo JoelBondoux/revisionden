@@ -129,3 +129,48 @@ def test_values_inside_the_domain_still_work():
 
 def test_a_point_that_is_not_a_plain_number_is_an_error():
     assert "not defined" in error("derivative", function="x^2", at="a", answer="2a")
+
+
+# --- defined in the reals, part by part (Codex review on #493) ---------------------------------
+# ln(-1) - ln(-1) is zero, and so "on the curve", only because two values that are not real
+# cancel. A point or value is accepted only when every part of the expression is real there.
+
+@pytest.mark.parametrize("kind, check", [
+    ("implicit_derivative", {"equation": "ln(x) = ln(y)", "point": ["-1", "-1"], "answer": "1"}),
+    ("implicit_derivative", {"equation": "sqrt(x) - sqrt(y) = 0", "point": ["-4", "-4"],
+                             "answer": "1"}),
+    ("implicit_derivative", {"equation": "y + ln(x) = ln(x) + x", "point": ["-2", "-2"],
+                             "answer": "1"}),
+    ("tangent", {"function": "ln(x) - ln(2x)", "at": "-1", "answer": "0"}),
+    ("derivative", {"function": "x + sqrt(x) - sqrt(x)", "at": "-4", "answer": "1"}),
+    ("compose", {"functions": {"f": "ln(x) - ln(3x)", "g": "x - 5"}, "composite": "fg",
+                 "at": "1", "answer": "-ln(3)"}),
+    ("parametric_derivative", {"x": "t + ln(t) - ln(2t)", "y": "t^2", "at": "-1",
+                               "answer": "-2"}),
+])
+def test_two_values_that_are_not_real_cannot_cancel_their_way_to_a_pass(kind, check):
+    assert "not defined" in error(kind, **check)
+
+
+def test_the_same_checks_pass_where_every_part_is_real():
+    assert ok("implicit_derivative", equation="ln(x) = ln(y)", point=["2", "2"], answer="1")
+    assert ok("implicit_derivative", equation="sqrt(x) - sqrt(y) = 0", point=["4", "4"],
+              answer="1")
+    assert ok("tangent", function="ln(x) - ln(2x)", at="1", answer="-ln(2)")
+    assert ok("parametric_derivative", x="t + ln(t) - ln(2t)", y="t^2", at="1", answer="2")
+
+
+def test_real_here_checks_every_part_not_only_the_total():
+    from sympy import Symbol, log, sqrt
+
+    from app.calculus import real_here
+
+    x, y = Symbol("x"), Symbol("y")
+    assert real_here(log(x) - log(y), {x: 2, y: 2}) == 0
+    for expr, values in [(log(x) - log(y), {x: -1, y: -1}), (sqrt(x) * sqrt(y), {x: -1, y: -1}),
+                         (1 / x + y, {x: 0, y: 1}), (x / y, {x: 1, y: 0})]:
+        with pytest.raises(ValueError, match="not defined"):
+            real_here(expr, values)
+    # A letter that stays a letter (a constant k) is left alone.
+    k = Symbol("k")
+    assert real_here(k * x, {x: 2}) == 2 * k

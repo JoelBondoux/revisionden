@@ -141,6 +141,10 @@ Two rules hold for every one of these methods:
   error; a definite integral across a point where the function is not defined (1/x from -1 to 1)
   is an error, as is one that starts at such a point; and a composite is worked out one function
   at a time, so a value an inner function cannot take is never passed on.
+  A point or value is accepted only when **every part** of the expression, as the item writes it,
+  is real and finite there (`real_here`): ln(-1) = ln(-1) does not put (-1, -1) on the curve
+  ln x = ln y, because the two sides agree only through values that are not real. Each side of an
+  equation is checked on its own.
 
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
