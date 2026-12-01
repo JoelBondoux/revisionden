@@ -129,7 +129,8 @@ function ("make t the subject", "find f^-1(x)"), set answer.subject (e.g. "t" or
 answers written "t = ..." are accepted. If a number answer's question names a letter that is not
 the answer (a curve, line or class interval), set answer.no_subject to a short reason instead.
 Short answers need only one written form: spaces, capitals, minus signs, × or *, ÷, superscripts,
-≤ and √ are matched automatically. Set answer.any_order: true when order does not matter (a
+≤ and √ are matched automatically (and units in their usual spellings, F25). Set
+answer.kind: "hex" for a hexadecimal answer (F24: 0x2F, 2f and 02F all match 2F). Set answer.any_order: true when order does not matter (a
 product, a sum, a list of values, x = 3, y = 2), and answer.units for units the answer may add
 (e.g. ["cm"]). Still list different forms of the value (√32 and 4√2, three and 3).
 Each interchangeable item goes through the pipeline on its own.
