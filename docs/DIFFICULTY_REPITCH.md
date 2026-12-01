@@ -883,7 +883,7 @@ the 37 such topics had fewer than 2 (only 22 items in the whole bank sat at 4 or
 new items (`<topic>-02xx`), all original, each with a DfE quote and a Pearson location; the floor is
 now a test (`scripts/content/tiers.test.mjs`).
 
-Six of them (a19-0201, a22-0202, a24-0202, n8-0201, n8-0202 and n8-0203) are held back in their own draft pull request (lead ruling 2026-12-01 on #587): their answers are a surd or a pair of inequalities, which the app compares as text, so a correct equivalent form ("-2 + 6√5" for "6√5 - 2") would be marked wrong. They wait for equivalence-aware marking in `packages/core`. Until then a19, a22 and a24 have 1 hard item and n8 has none; the floor test lists these four topics as held and fails once any of them meets the floor again.
+Six of them (a19-0201, a22-0202, a24-0202, n8-0201, n8-0202 and n8-0203) were held back in their own pull request (lead ruling 2026-12-01 on #587) until the app marked an equivalent surd or inequality answer as right; with that in place they are live, and every topic meets the floor again.
 
 **How they were pitched.** Each was rated blind by `openai:gpt-5.4-2026-03-05` against this guide,
 never seeing our tag, and anything it put below 4 was looked at again under the written rule.
