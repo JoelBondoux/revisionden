@@ -910,10 +910,19 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 10
+                },
+                "interval": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/maths"
+                  },
+                  "description": "[lower, upper]: only roots in this closed interval count. Needed when the derivative is zero endlessly often (sin x)."
                 }
               },
               "additionalProperties": false,
-              "description": "answer.solutions must be exactly the real values where the derivative (of that order) is zero: stationary points for order 1."
+              "description": "answer.solutions must be exactly the real values, or the values in interval, where the derivative (of that order) is zero: stationary points for order 1."
             },
             {
               "type": "object",

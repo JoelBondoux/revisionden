@@ -330,3 +330,25 @@ test('tangent, implicit and parametric items send the curve as the question give
   );
   assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
 });
+
+test('derivative roots can declare the interval the roots must lie in', () => {
+  const item = worked(
+    { method: 'derivative_roots', function: 'sin(x)', interval: ['0', '2pi'] },
+    { solutions: ['pi/2', '3pi/2'] },
+  );
+  assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(item), [
+    {
+      id: 'w-1',
+      kind: 'derivative_roots',
+      function: 'sin(x)',
+      interval: ['0', '2pi'],
+      solutions: ['pi/2', '3pi/2'],
+    },
+  ]);
+  const oneEnd = worked(
+    { method: 'derivative_roots', function: 'sin(x)', interval: ['0'] },
+    { solutions: ['pi/2'] },
+  );
+  assert.equal(schemaOk(oneEnd), false);
+});
