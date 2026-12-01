@@ -6,6 +6,7 @@ import { and, asc, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import type { Card } from '@revisionden/core';
 import { enrolments, flashcards, items, topics, type Database } from '@revisionden/db';
 import type { ItemRow } from './items';
+import { pickableFor } from './tier-filter';
 
 type CardRow = typeof flashcards.$inferSelect;
 type TopicRow = typeof topics.$inferSelect;
@@ -37,7 +38,10 @@ export function flashcardStore(db: Database, servable: SQL) {
       .orderBy(asc(flashcards.dueAt), asc(flashcards.createdAt));
   }
 
-  /** Makes a row for each servable deck card in the student's subjects not yet seen. */
+  /**
+   * Makes a row for each servable deck card in the student's subjects not yet seen. Deck cards
+   * the pupil's tier excludes are never added (F30); cards they already hold are kept.
+   */
   async function addNewDeckCards(studentId: string, now: Date) {
     const subjects = await db
       .select({ subjectId: enrolments.subjectId })
@@ -50,7 +54,7 @@ export function flashcardStore(db: Database, servable: SQL) {
       .innerJoin(topics, eq(topics.id, items.topicId))
       .where(
         and(
-          servable,
+          await pickableFor(db, studentId, servable),
           eq(items.type, 'flashcard'),
           inArray(
             topics.subjectId,

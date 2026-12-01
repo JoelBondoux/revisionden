@@ -156,7 +156,7 @@ Tags: #product #rules #limits #defaults
   than 3 items in a row from one topic. Implemented in `packages/core/src/next-item.ts`.
 - Tier filter (F30): a Foundation pupil is never served a Higher-only item on any path that picks
   one (topic, unit and subject lessons, command words, starting test, 5-a-day, warm-ups, recall,
-  similar, easier and confidence questions); a Higher-only topic stays locked on their map and
+  similar, easier and confidence questions, new Cards deck cards); a Higher-only topic stays locked on their map and
   out of their topic list. An item is Higher-only when its own `tier`, its learning point's
   `tier` or its topic (or a topic above it) `higher_only` says so, stored as `items.higher_only`
   at content sync. The pupil's tier is per subject (`enrolments.tier`: foundation, higher, none,

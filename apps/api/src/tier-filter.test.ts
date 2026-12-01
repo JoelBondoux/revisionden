@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { and, eq, inArray } from 'drizzle-orm';
-import { attempts, enrolments, items } from '@revisionden/db';
+import { attempts, enrolments, flashcards, items } from '@revisionden/db';
 import type { StudentTier } from '@revisionden/core';
 import { syncContent, type ContentItem, type ContentTopicTree } from './learning/content-sync';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
@@ -80,12 +80,23 @@ const content: ContentItem[] = [
   question('tier-lp-higher-1', 'tier-topic-both', { learning_point: 'tier-lp-higher' }),
   question('tier-topic-higher-1', 'tier-topic-higher'),
   question('tier-topic-higher-2', 'tier-topic-higher-child'),
+  question('tier-card-both', 'tier-topic-both', {
+    type: 'flashcard',
+    front: 'Front',
+    back: 'Back',
+  }),
+  question('tier-card-higher', 'tier-topic-higher-child', {
+    type: 'flashcard',
+    front: 'Front',
+    back: 'Back',
+  }),
 ];
 const HIGHER = [
   'tier-item-higher',
   'tier-lp-higher-1',
   'tier-topic-higher-1',
   'tier-topic-higher-2',
+  'tier-card-higher',
 ];
 
 let t: TestContext;
@@ -114,16 +125,18 @@ async function pupil(nickname: string, tier: StudentTier) {
   // As if answered before a tier change: the strongest test for recall, warm-ups and the 5-a-day.
   const earlier = new Date(t.clock.now().getTime() - 3 * 86_400_000);
   await t.db.insert(attempts).values(
-    [...idOf.values()].map((itemId) => ({
-      studentId: kid.studentId,
-      itemId,
-      answer: 'right',
-      correct: true,
-      score: 1,
-      timeMs: 1000,
-      mode: 'learn',
-      createdAt: earlier,
-    })),
+    [...idOf]
+      .filter(([c]) => !c.startsWith('tier-card'))
+      .map(([, itemId]) => ({
+        studentId: kid.studentId,
+        itemId,
+        answer: 'right',
+        correct: true,
+        score: 1,
+        timeMs: 1000,
+        mode: 'learn',
+        createdAt: earlier,
+      })),
   );
   return kid;
 }
@@ -142,6 +155,8 @@ function higherIn(body: unknown): string[] {
 
 async function everyPath(headers: H) {
   const bodies: Record<string, unknown> = {
+    // Cards: a new pupil's deck is filled from the subject's flashcards on first open.
+    cards: await json('/v1/student/flashcards', headers),
     topicLesson: await json('/v1/student/learn/lesson?topicId=tier-topic-both&count=20', headers),
     higherTopicLesson: await json(
       '/v1/student/learn/lesson?topicId=tier-topic-higher&count=20',
@@ -193,13 +208,13 @@ describe('content sync marks Higher-only items (F30)', () => {
 describe('no path serves a Higher-only item to a Foundation or Not sure pupil (F30)', () => {
   for (const tier of ['foundation', 'not_sure'] as const) {
     it(`keeps every Higher-only item from a ${tier} pupil`, async () => {
-      const { headers } = await pupil(`tier_${tier}`, tier);
+      const { headers, studentId } = await pupil(`tier_${tier}`, tier);
       const bodies = await everyPath(headers);
       for (const [path, body] of Object.entries(bodies)) expect(higherIn(body), path).toEqual([]);
       // Each path did pick something, so the check above is not passing on empty answers.
       const bothIds = ['tier-both-1', 'tier-both-2', 'tier-both-3'].map((c) => idOf.get(c)!);
       for (const path of Object.keys(bodies).filter(
-        (p) => p !== 'higherTopicLesson' && p !== 'topicList',
+        (p) => !['higherTopicLesson', 'topicList', 'cards'].includes(p),
       )) {
         const text = JSON.stringify(bodies[path]);
         expect(
@@ -207,6 +222,13 @@ describe('no path serves a Higher-only item to a Foundation or Not sure pupil (F
           path,
         ).toBe(true);
       }
+      // Cards: the new pupil's deck gets the card for both tiers, never the Higher-only one.
+      const cards = await t.db
+        .select({ itemId: flashcards.itemId })
+        .from(flashcards)
+        .where(and(eq(flashcards.studentId, studentId), eq(flashcards.origin, 'deck')));
+      expect(cards.map((c) => c.itemId)).toEqual([idOf.get('tier-card-both')]);
+      expect(JSON.stringify(bodies.cards)).not.toContain('tier-topic-higher');
       // The Higher-only topic does not show as open in the topic list, so no lesson is empty.
       expect(JSON.stringify(bodies.topicList)).not.toContain('tier-topic-higher');
       // On the map it stays locked (never opens a lesson with no questions).
