@@ -702,6 +702,7 @@
   },
   {
     "id": "gcse-maths-h-g10-0108",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g10",
     "type": "numeric",
     "difficulty": 4,
