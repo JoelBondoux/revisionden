@@ -14,7 +14,30 @@ the symbols and functions listed here can be reached.
 import re
 import string
 
-from sympy import Abs, Expr, Pow, Symbol, cos, exp, log, pi, simplify, sin, solve, sqrt, tan
+from sympy import (
+    Abs,
+    Expr,
+    Pow,
+    Symbol,
+    acos,
+    acosh,
+    asin,
+    asinh,
+    atan,
+    atanh,
+    cos,
+    cosh,
+    exp,
+    log,
+    pi,
+    simplify,
+    sin,
+    sinh,
+    solve,
+    sqrt,
+    tan,
+    tanh,
+)
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication,
@@ -40,6 +63,16 @@ FUNCTIONS = {
     "exp": exp,
     "pi": pi,
     "abs": Abs,
+    # Hyperbolic and inverse functions, under the names A-Level uses (S7).
+    "sinh": sinh,
+    "cosh": cosh,
+    "tanh": tanh,
+    "arsinh": asinh,
+    "arcosh": acosh,
+    "artanh": atanh,
+    "arcsin": asin,
+    "arccos": acos,
+    "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
 
@@ -166,7 +199,14 @@ def parse_equation(text: str) -> Expr:
 
 def are_equivalent(a: str, b: str) -> bool:
     """True when two expressions are mathematically identical."""
-    return simplify(parse(a) - parse(b)) == 0
+    difference = parse(a) - parse(b)
+    if simplify(difference) == 0:
+        return True
+    # A number written with an inverse hyperbolic function (artanh(1/2)) against its logarithm
+    # (ln(3)/2): SymPy shows these are equal only once both are written as logarithms.
+    if not difference.free_symbols and difference.has(asinh, acosh, atanh):
+        return simplify(difference.rewrite(log)) == 0
+    return False
 
 
 def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:

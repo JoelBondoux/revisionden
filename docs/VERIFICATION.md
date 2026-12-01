@@ -366,6 +366,9 @@ jsonb, so one such character fails the whole content sync (22P05).
 may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right and may not be
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
+**Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
+`arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
 balance, coefficients in lowest terms) and `equation_sheet` (`sheet`, `equation`, optional
