@@ -32,6 +32,22 @@ const SCHEMA_FOR = {
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+// Verify methods whose answer is a list of solutions, not one expression.
+const SOLUTION_METHODS = new Set(['solve', 'derivative_roots']);
+// A-Level methods the engine works out from the function itself (services/maths: calculus.py,
+// functions.py, partial_fractions.py). The verify block is sent as it is, under kind = method.
+const COMPUTED_METHODS = new Set([
+  'derivative',
+  'integral',
+  'compose',
+  'inverse',
+  'partial_fractions',
+  'derivative_roots',
+  'tangent',
+  'implicit_derivative',
+  'parametric_derivative',
+  'differential_equation',
+]);
 
 async function filesUnder(dir) {
   try {
@@ -181,7 +197,7 @@ function linkErrors(content) {
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
-      const wants = item.verify.method === 'solve' ? 'solutions' : 'expression';
+      const wants = SOLUTION_METHODS.has(item.verify.method) ? 'solutions' : 'expression';
       if (!(wants in item.answer))
         fail(`verify method ${item.verify.method} needs answer.${wants}`);
     }
@@ -552,15 +568,36 @@ function engineValue(answer) {
   return standard.plain;
 }
 
+/**
+ * Content checking and live marking must agree: each worked item's model answer, typed as one
+ * line, has to pass the same check a learner's answer gets (form and subject included). An
+ * answer that is itself an equation is marked another way and is not checked here.
+ */
+export function liveAnswerChecks(items) {
+  const checks = [];
+  for (const item of items) {
+    if (item.type !== 'worked_maths') continue;
+    const { verify, answer } = item;
+    if (answer.expression === undefined || answer.expression.includes('=')) continue;
+    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+    const expected = { expression: answer.expression };
+    if (form) expected.form = form;
+    if (answer.subject) expected.subject = answer.subject;
+    checks.push({ id: `${item.id}#live`, kind: 'working', lines: [answer.expression], expected });
+  }
+  return checks;
+}
+
 /** The checks to send to the maths engine (services/maths, app.content_check). */
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
     if (item.type === 'numeric') {
+      const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: 'value',
-        expression: item.verify.expression,
+        kind: method ?? 'value',
+        ...fields,
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -587,9 +624,28 @@ export function mathsChecks(items) {
           variable: verify.variable ?? 'x',
           solutions: answer.solutions,
           ...(answer.form ? { form: answer.form } : {}),
+          ...(verify.real ? { real: true } : {}),
+          ...(verify.euler ? { euler: true } : {}),
         });
         expected = { solutions: answer.solutions };
         if (answer.form) expected.form = answer.form;
+      } else if (COMPUTED_METHODS.has(verify.method)) {
+        const { method, ...fields } = verify;
+        const check = { id: item.id, kind: method, ...fields };
+        if (SOLUTION_METHODS.has(method)) {
+          check.solutions = answer.solutions;
+          expected = { solutions: answer.solutions };
+        } else {
+          check.answer = answer.expression;
+          if (answer.subject) check.subject = answer.subject;
+        }
+        // The form the question asks for is enforced by the engine for every method, so a model
+        // answer in the wrong form cannot be verified.
+        if (answer.form) {
+          check.form = answer.form;
+          if (expected) expected.form = answer.form;
+        }
+        checks.push(check);
       } else {
         const check = {
           id: item.id,
@@ -616,12 +672,18 @@ export function mathsChecks(items) {
 
 async function mathsErrors(content, checkMaths) {
   const fileOf = new Map(content.items.map(({ file, data }) => [data.id, file]));
-  const results = await checkMaths(mathsChecks(content.items.map((i) => i.data)));
+  const data = content.items.map((i) => i.data);
+  const results = await checkMaths([...mathsChecks(data), ...liveAnswerChecks(data)]);
   return results
     .filter((r) => !r.ok)
     .map((r) => {
       const [id, part] = r.id.split('#');
-      const label = part === 'steps' ? 'model solution' : 'answer';
+      const label =
+        part === 'steps'
+          ? 'model solution'
+          : part === 'live'
+            ? 'model answer, as live marking would mark it'
+            : 'answer';
       return { file: fileOf.get(id), id, message: `maths engine: ${r.error} (${label})` };
     });
 }
