@@ -607,6 +607,11 @@ Tags: #product #rules #limits #defaults
   Items whose hint or explanation states a rule the specification does not (two's complement
   place values, normalisation, shift and mask rules) list `facts` and need individual human
   approval (decision 0009); 70 of the 119.
+- A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
+  tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
+  procedure it depends on; list answers are written with commas. Citations: OCR by location only,
+  plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
+  2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
