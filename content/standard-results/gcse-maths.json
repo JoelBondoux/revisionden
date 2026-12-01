@@ -45,8 +45,8 @@
             "result": "pass",
             "tool": "openai:gpt-5.4-2026-03-05",
             "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-01T12:58:12Z",
-            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHiqV90zi5Yvr8p7x3lgNXFjyoOe): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.' The result only rephrases the quote and uses standard mathematical notation. | run 2 (chatcmpl-EqHisP6tpb4Lkue0VNmpt0nrmmSWx): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the result 'The circumference of a circle is 2πr, which is also πd' in equivalent wording and notation, with nothing extra added."
+            "at": "2026-12-01T13:12:12Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwPGomj7jHFrBRJ3Kj97e9CU6Mc): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.' No extra conditions, formulas, or conventions are added in the result. | run 2 (chatcmpl-EqHwReDeuxdFkM7SKCtr9ErPfv5qH): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.'"
           }
         ]
       }
@@ -103,8 +103,8 @@
             "result": "pass",
             "tool": "openai:gpt-5.4-2026-03-05",
             "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-01T12:51:01Z",
-            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHbt1h9IhIm2yqKG2A5bh3ikK52F): The quote states 'area of a circle = π r 2', where the extracted PDF text uses 'r 2' for r squared. This is the same formula as 'The area of a circle with radius r is πr²', with no extra conditions or conventions added. | run 2 (chatcmpl-EqHbvEzNAnxs80049sA1TgM7925bO): The quote states 'area of a circle = π r 2', which is standard extracted-text formatting for πr². This is the same result as 'The area of a circle with radius r is πr²', with no extra conditions or formulas added."
+            "at": "2026-12-01T13:12:17Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwTpbCJojZUCUlRnMMCPCTlDUWh): The quote states 'area of a circle = π r 2', where the extracted text 'r 2' corresponds to r squared. This is the same result as 'The area of a circle with radius r is πr²', with only standard mathematical notation/restatement and nothing added. | run 2 (chatcmpl-EqHwVzt7rtB0yDyhhAmWJtehXF1gY): The quote states 'area of a circle = π r 2', where 'r 2' is standard extracted-PDF text for r squared. This matches 'The area of a circle with radius r is πr²' with no added conditions or content."
           }
         ]
       }
@@ -204,8 +204,8 @@
             "result": "pass",
             "tool": "openai:gpt-5.4-2026-03-05",
             "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-01T12:51:09Z",
-            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHc2et4PawkBIU1i4cqvDfDzhMaO): The quote exactly states: 'the base angles of an isosceles triangle are equal', which matches the result with nothing added. | run 2 (chatcmpl-EqHc4chrl6vuukXkrDGwk9ydZTKk0): The quote exactly matches the result: it states that the base angles of an isosceles triangle are equal, with no extra conditions or conventions needed."
+            "at": "2026-12-01T13:12:22Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwXlVudcNiM8iEb5MbKWFgt9wFk): The quote exactly states: 'the base angles of an isosceles triangle are equal', which matches the result with nothing added or omitted. | run 2 (chatcmpl-EqHwadMLAlr4kcBC4QmMcwALwrgJD): The quote exactly matches the result: it states that the base angles of an isosceles triangle are equal, with no extra conditions or additions."
           }
         ]
       }
