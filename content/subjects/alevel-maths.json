@@ -1,0 +1,11 @@
+{
+  "id": "alevel-maths",
+  "name": "Maths",
+  "level": "A-Level",
+  "boards": [
+    {
+      "board": "edexcel",
+      "spec_code": "9MA0"
+    }
+  ]
+}

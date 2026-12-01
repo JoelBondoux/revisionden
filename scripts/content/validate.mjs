@@ -310,6 +310,18 @@ function workedFormErrors(item) {
 
 const wordCount = (text) => text.trim().split(/\s+/).length;
 
+// Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
+// document (by publisher or by web address) is cited by location only, never quoted. Lead ruling
+// 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR grants no permission to republish its
+// specifications, so OCR documents are cited the same way.
+const BOARD_PUBLISHER = /pearson|edexcel|\bocr\b/i;
+const BOARD_HOST = /(^|\.)(pearson\.com|ocr\.org\.uk)$/i;
+export function isBoardOwnedCitation(c) {
+  if (BOARD_PUBLISHER.test(c.publisher ?? '')) return true;
+  return URL.canParse(c.url) && BOARD_HOST.test(new URL(c.url).hostname);
+}
+const isLocation = (c) => c.source_type === 'location';
+
 /** Every citations array in a piece of content, with the parts it belongs to. */
 function citationsOf(kind, data) {
   if (kind === 'topicTrees') {
@@ -343,7 +355,7 @@ function verificationErrors(kind, file, data) {
       fail('verified extended answers need exemplars for the top, middle and low bands');
     }
   }
-  if (citationsOf(kind, data).some((c) => !c.quote)) {
+  if (citationsOf(kind, data).some((c) => !c.quote && !isLocation(c))) {
     fail('verified content needs a quote in every citation');
   }
   if (!verification.reviewed_by) fail('verified content needs reviewed_by (a reviewer role)');
@@ -387,6 +399,12 @@ function citationErrors(content) {
       const fail = (message) => errors.push({ file, id: data.id, message });
       const citations = citationsOf(kind, data);
       for (const c of citations) {
+        if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
+          fail('a location citation has no quote, retrieved_at or sha256');
+        }
+        if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
+          fail('Pearson and OCR sources are cited by location only, with no quote (decision 0013)');
+        }
         if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
           fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
         }
@@ -398,9 +416,12 @@ function citationErrors(content) {
           } else if (index === data.answer.option) fail(`${part} is the correct option`);
         }
       }
-      const unofficial = citations.every((c) => c.source_type === 'other_authoritative');
+      // An item needs a quoted official source; without one a person reviews it individually.
+      const unofficial = citations.every(
+        (c) => c.source_type === 'other_authoritative' || isLocation(c),
+      );
       if (kind === 'items' && unofficial && data.needs_human_approval !== true) {
-        fail('only other_authoritative citations: set needs_human_approval: true');
+        fail('only other_authoritative or location citations: set needs_human_approval: true');
       }
       errors.push(...verificationErrors(kind, file, data));
     }
@@ -458,7 +479,8 @@ export function auditReport(content, { filter, detail = false } = {}) {
       version: verification.version,
       citations: citations.length,
       quoted,
-      needs_sourcing: quoted < citations.length,
+      // A location citation never has a quote (decision 0013), so it is never missing one.
+      needs_sourcing: quoted < citations.filter((c) => !isLocation(c)).length,
       needs_human_approval: extra.needs_human_approval === true,
       sources: citations.map((c) => `${c.publisher} ${c.document_ref} ${c.location}`),
       ...(detail && {

@@ -1,15 +1,15 @@
 /**
  * Target grades (workstream K8, docs/PRODUCT_RULES.md "Statistics dashboards", Target grades).
  * Each enrolled subject has two targets: one set by either parent and the child's own. Both must
- * be on that qualification's grade scale. Grade scales are
- * specification facts, so each one carries its official citation (docs/VERIFICATION.md) and a
- * subject, board and tier with no cited scale has none: no target can be set for it yet.
+ * be on that qualification's grade scale. Grade scales are regulated facts, so each one carries
+ * its official Ofqual citation (docs/VERIFICATION.md) and a subject, board and tier with no cited
+ * scale has none: no target can be set for it yet.
  */
 import { z } from 'zod';
 
 /** A citation record as in docs/VERIFICATION.md section 2. */
 export interface ScaleCitation {
-  source_type: 'specification';
+  source_type: 'ofqual';
   publisher: string;
   title: string;
   document_ref: string;
@@ -31,14 +31,34 @@ export interface GradeScale {
   citations: readonly ScaleCitation[];
 }
 
-const EDEXCEL_1MA1 = {
-  source_type: 'specification',
-  publisher: 'Pearson Edexcel',
-  title: 'Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification',
-  document_ref: '1MA1 Issue 2 (June 2015)',
-  url: 'https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf',
-  retrieved_at: '2026-11-25',
-  sha256: 'c30745f274663c5f910e3706ea836c6f7e95e0a00ff38eac860622232ed84f8b',
+/**
+ * Ofqual's rules for every GCSE (9 to 1), on gov.uk under the Open Government Licence v3.0. Owner
+ * ruling (Q8, 2026-12-01; decision 0013): no exam board text is quoted or stored here, so the scale is cited from
+ * the regulator, not from a board's specification.
+ */
+const OFQUAL_GCSE_QUALIFICATION_LEVEL = {
+  source_type: 'ofqual',
+  publisher: 'Ofqual',
+  title: 'GCSE (9 to 1) Qualification Level Conditions and Requirements',
+  document_ref: 'gov.uk publication, updated 14 July 2026',
+  url: 'https://www.gov.uk/government/publications/gcse-9-to-1-qualification-level-conditions/gcse-9-to-1-qualification-level-conditions-and-requirements',
+  location:
+    'Requirements in relation to the specified levels of attainment to be used for GCSE Qualifications (Condition GCSE3.1), Specified levels of attainment for GCSE Qualifications other than double award qualifications',
+  retrieved_at: '2026-12-01',
+  /** Of the page body HTML as served by the gov.uk content API. */
+  sha256: 'b74be8d62c50efa1534bac264f8f71157cbc03f2c056ebef1307ede8f763b67c',
+} as const;
+
+const OFQUAL_GCSE_MATHS_SUBJECT_LEVEL = {
+  source_type: 'ofqual',
+  publisher: 'Ofqual',
+  title: 'GCSE (9 to 1) Subject Level Conditions and Requirements for Mathematics',
+  document_ref: 'Ofqual/17/6160 (February 2017)',
+  url: 'https://assets.publishing.service.gov.uk/media/5a80549de5274a2e8ab4f874/GCSE_Subject_Level_Conditions_for_Mathematics_Feb_17.pdf',
+  location:
+    'Tiering requirements, Grades available at each tier, paragraphs 4 and 5 (page 14; PDF page 15)',
+  retrieved_at: '2026-12-01',
+  sha256: 'ea7f34e22be32aaeecce301fcf190f84202648990cacb8d16738ae09fbc6a53c',
 } as const;
 
 export const GRADE_SCALES: readonly GradeScale[] = [
@@ -52,25 +72,28 @@ export const GRADE_SCALES: readonly GradeScale[] = [
     },
     citations: [
       {
-        ...EDEXCEL_1MA1,
-        location: 'Assessment information, Awarding and reporting (page 31; PDF page 43)',
+        ...OFQUAL_GCSE_QUALIFICATION_LEVEL,
         quote:
-          'The GCSE (9 to 1) qualification will be graded and certificated on a nine-grade scale from 9 to 1 using the total subject mark where 9 is the highest grade.',
+          'an awarding organisation must ensure that the specified levels of attainment take the form of a nine-point scale from 9 to 1, where 9 represents the highest level of attainment.',
         supports: ['grade scale 9 to 1'],
       },
       {
-        ...EDEXCEL_1MA1,
-        location: 'Assessment information, Awarding and reporting (page 31; PDF page 43)',
+        ...OFQUAL_GCSE_QUALIFICATION_LEVEL,
         quote:
-          'For Foundation tier grades 1 – 5 are available, and for Higher tier grades 4 – 9 are available (grade 3 allowed).',
-        supports: ['foundation tier grades', 'higher tier grades'],
+          'A Learner who does not meet the criteria to be awarded a specified level of attainment on the nine-point scale must be issued with a result of ‘unclassified’.',
+        supports: ['grade U'],
       },
       {
-        ...EDEXCEL_1MA1,
-        location: 'Assessment information, Awarding and reporting (page 31; PDF page 43)',
+        ...OFQUAL_GCSE_MATHS_SUBJECT_LEVEL,
         quote:
-          'Students whose level of achievement is below the minimum judged by Pearson to be of sufficient standard to be recorded on a certificate will receive an unclassified U result.',
-        supports: ['grade U'],
+          'A Learner who takes foundation tier assessments must be awarded a grade within the range of 1 to 5, or be unclassified.',
+        supports: ['foundation tier grades'],
+      },
+      {
+        ...OFQUAL_GCSE_MATHS_SUBJECT_LEVEL,
+        quote:
+          'A Learner who takes higher tier assessments must be awarded a grade within the range of 4 to 9, or be unclassified. However, if the mark achieved by such a Learner is a small number of marks below the 4/3 grade boundary, that Learner may be awarded a grade 3.',
+        supports: ['higher tier grades'],
       },
     ],
   },

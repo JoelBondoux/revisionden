@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number BA as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["10111010", "1011 1010"]
-    },
+    "answer": { "accepted": ["10111010", "1011 1010"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "B = 1011, A = 1010. Together: 10111010.",
@@ -17,33 +15,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -51,7 +54,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -59,24 +62,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:49Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:53:40Z",
-          "notes": "model answered \"10111010\"; expected \"10111010 | 1011 1010\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:53:41Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:16:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -89,9 +76,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number 6D as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["01101101", "0110 1101"]
-    },
+    "answer": { "accepted": ["01101101", "0110 1101"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "6 = 0110, D = 1101. Together: 01101101.",
@@ -99,33 +84,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -133,7 +123,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -141,8 +131,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:50Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -155,9 +145,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number 7C as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["01111100", "0111 1100"]
-    },
+    "answer": { "accepted": ["01111100", "0111 1100"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "7 = 0111, C = 1100. Together: 01111100.",
@@ -165,33 +153,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -199,7 +192,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -207,8 +200,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:51Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -221,9 +214,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number AE as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["10101110", "1010 1110"]
-    },
+    "answer": { "accepted": ["10101110", "1010 1110"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "A = 1010, E = 1110. Together: 10101110.",
@@ -231,33 +222,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -265,7 +261,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -273,8 +269,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:52Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -287,9 +283,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number 5E as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["01011110", "0101 1110"]
-    },
+    "answer": { "accepted": ["01011110", "0101 1110"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "5 = 0101, E = 1110. Together: 01011110.",
@@ -297,33 +291,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -331,7 +330,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -339,8 +338,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:53Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -353,9 +352,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number A9 as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["10101001", "1010 1001"]
-    },
+    "answer": { "accepted": ["10101001", "1010 1001"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "A = 1010, 9 = 1001. Together: 10101001.",
@@ -363,33 +360,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -397,7 +399,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -405,8 +407,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:54Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -419,9 +421,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-f-lp-hexadecimal-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the hexadecimal number 8B as an 8-bit binary number.",
-    "answer": {
-      "accepted": ["10001011", "1000 1011"]
-    },
+    "answer": { "accepted": ["10001011", "1000 1011"] },
     "marks": 1,
     "hint": "Each hexadecimal digit is exactly 4 bits.",
     "explanation": "8 = 1000, B = 1011. Together: 10001011.",
@@ -429,33 +429,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (f) (page 9; PDF page 15)",
-        "quote": "Convert positive integers between binary hexadecimal and denary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(f) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-f-hexadecimal-to-binary (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -463,7 +468,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -471,8 +476,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:55Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:16:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

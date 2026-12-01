@@ -132,8 +132,10 @@ OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
 - Answers come from the CS engine (`app/cs/bases.py`, `app/cs/floating.py`). Each `recheck`
   reads the question text back and recomputes by another method (place values, Python's own
   integer conversions, digit tables, bit weights), so `GenerationError` stops any disagreement.
-- Citations are the topic tree leaf's own citation (quote check passed), with `supports:
-["question"]`; a test checks they match the tree word for word.
+- Citations: the topic tree leaf's own location citation (no quoted text; OCR is cited by location
+  only), with `supports: ["question"]`, plus a quoted line from the DfE subject content for
+  computer science (`app/templates/alevel_cs_sources.py`); a test checks the OCR citation matches
+  the tree word for word.
 - Every question states the conventions it depends on (8 bits, two's complement, the floating
   point format), and a guard test fails if one does not.
 - Hints and explanations that state a rule the specification does not state (two's complement

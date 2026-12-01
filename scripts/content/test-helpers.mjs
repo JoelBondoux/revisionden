@@ -2,10 +2,10 @@
 
 export function citation(overrides = {}) {
   return {
-    source_type: 'specification',
-    publisher: 'Pearson Edexcel',
-    title: 'GCSE (9-1) Mathematics specification',
-    document_ref: '1MA1',
+    source_type: 'dfe_subject_content',
+    publisher: 'DfE',
+    title: 'Mathematics: GCSE subject content and assessment objectives',
+    document_ref: 'DFE-00233-2013',
     url: 'https://example.org/spec',
     location: 'Content reference A17',
     supports: ['question', 'answer'],
