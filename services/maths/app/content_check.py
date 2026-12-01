@@ -19,6 +19,8 @@ Each check has an ``id`` and a ``kind``:
   ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
@@ -36,7 +38,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational
 
-from app import calculus, facts, functions, partial_fractions
+from app import calculus, equation, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
 from app.equivalence import are_equivalent, is_zero, parse, parse_equation, solutions_match
 from app.forms import in_form
@@ -163,6 +165,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **calculus.KINDS,
     **functions.KINDS,
     **partial_fractions.KINDS,
+    **equation.KINDS,
     **{kind: _computed(kind, {**calculus.KINDS, **functions.KINDS}[kind])
        for kind in COMPUTED_VALUES},
 }
