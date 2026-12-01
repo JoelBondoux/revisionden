@@ -1,0 +1,3 @@
+### Added
+
+- S5: A-Level Computer Science strand 3, algorithm tracing (OCR H446 2.3.1 (e) and (f), draft): 63 template items from `services/maths/app/templates/alevel_cs_tracing.py` (bubble, insertion and quick sort steps, binary search, shortest distance, stacks, circular queues, binary search tree traversals). Answers come from the CS engine's tracers and are recomputed by each template's own implementation. They cite OCR by location only, with a quoted line from the DfE subject content (lead ruling 2026-12-01). Tests: `services/maths/tests/test_templates_cs_tracing.py`, `scripts/content/ocr-h446.test.mjs`.
