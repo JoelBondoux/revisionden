@@ -55,6 +55,8 @@ def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(tem
     assert dfe["quote"] and dfe["retrieved_at"] and dfe["supports"] == ["question"]
     if template.topic.startswith("alevel-cs-ocr-1-4-1-"):
         assert dfe["quote"] == "Number representations and bases"
+    if template.topic.startswith("alevel-cs-ocr-2-3-1-"):
+        assert dfe["quote"] == "following and writing algorithms"
 
 
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
@@ -154,6 +156,9 @@ RULE_TEMPLATES = {
     "denary-to-twos-complement", "twos-complement-to-denary", "denary-to-sign-magnitude",
     "twos-complement-subtraction", "floating-point-to-denary", "denary-to-floating-point",
     "normalise-floating-point", "floating-point-addition", "shifts", "masks",
+    "bubble-sort-pass", "bubble-sort-pass-count", "insertion-sort-pass", "quick-sort-partition",
+    "binary-search-steps", "shortest-distance", "stack-contents", "circular-queue-pointers",
+    "tree-traversal",
 }
 
 
