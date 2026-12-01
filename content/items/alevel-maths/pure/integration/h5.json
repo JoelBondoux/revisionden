@@ -7,13 +7,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-substitution",
     "expected_seconds": 130,
     "prompt": "Use a substitution to find ∫ 2x(x^2 + 1)^4 dx. Use c for the constant of integration.",
-    "answer": {
-      "expression": "(x^2 + 1)^5/5 + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "2x(x^2 + 1)^4"
-    },
+    "answer": { "expression": "(x^2 + 1)^5/5 + c" },
+    "verify": { "method": "integral", "function": "2x(x^2 + 1)^4" },
     "marks": 3,
     "hint": "Look for a bracket whose derivative also appears as a factor. Let u be that bracket, replace dx using du, integrate in terms of u, and then put x back.",
     "explanation": "Let u = x^2 + 1, so du = 2x dx. The integral becomes ∫ u^4 du = u^5/5 + c. Putting x back gives (x^2 + 1)^5/5 + c.",
@@ -96,13 +91,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-substitution",
     "expected_seconds": 150,
     "prompt": "Use a substitution to find ∫ x√(x^2 + 3) dx. Use c for the constant of integration.",
-    "answer": {
-      "expression": "(x^2 + 3)^(3/2)/3 + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "x sqrt(x^2 + 3)"
-    },
+    "answer": { "expression": "(x^2 + 3)^(3/2)/3 + c" },
+    "verify": { "method": "integral", "function": "x sqrt(x^2 + 3)" },
     "marks": 3,
     "hint": "Look for a bracket whose derivative also appears as a factor. Let u be that bracket, replace dx using du, integrate in terms of u, and then put x back.",
     "explanation": "Let u = x^2 + 3, so du = 2x dx and x dx = du/2. The integral becomes ∫ (1/2)u^(1/2) du = (1/3)u^(3/2) + c. Putting x back gives (x^2 + 3)^(3/2)/3 + c.",
@@ -143,14 +133,6 @@
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:37:24Z",
-          "notes": "model answered \"(1/3)(x^2+3)^(3/2)+c\"; expected \"(x^2 + 3)^(3/2)/3 + c\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -173,6 +155,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:28Z",
+          "notes": "model answered \"(1/3)*(x^2+3)^(3/2)+c\"; expected \"(x^2 + 3)^(3/2)/3 + c\"; maths engine: same expression"
         }
       ]
     }
@@ -185,13 +175,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-substitution",
     "expected_seconds": 150,
     "prompt": "Use a substitution to find ∫ (2x + 1)/(x^2 + x + 5) dx. Use c for the constant of integration.",
-    "answer": {
-      "expression": "ln(x^2 + x + 5) + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "(2x + 1)/(x^2 + x + 5)"
-    },
+    "answer": { "expression": "ln(x^2 + x + 5) + c" },
+    "verify": { "method": "integral", "function": "(2x + 1)/(x^2 + x + 5)" },
     "marks": 3,
     "hint": "The top is the derivative of the bottom. Let u be the bottom, replace dx using du, integrate in terms of u, and then put x back.",
     "explanation": "Let u = x^2 + x + 5, so du = (2x + 1) dx. The integral becomes ∫ (1/u) du = ln u + c. Putting x back gives ln(x^2 + x + 5) + c. (x^2 + x + 5 is always positive, so the logarithm exists.)",
@@ -201,11 +186,7 @@
       {
         "statement": "1/x integrates to ln x + c, for x > 0.",
         "ask": "What is the integral of 1/x with respect to x, for positive x?",
-        "engine": {
-          "kind": "integral",
-          "function": "1/x",
-          "answer": "ln(x) + c"
-        }
+        "engine": { "kind": "integral", "function": "1/x", "answer": "ln(x) + c" }
       }
     ],
     "citations": [
@@ -251,14 +232,6 @@
           "notes": "model answered \"ln(x^2 + x + 5) + c\"; expected \"ln(x^2 + x + 5) + c\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:37:29Z",
-          "notes": "unsupported_claim (explanation): The statement '(x^2 + x + 5 is always positive, so the logarithm exists.)' is a new factual claim not supported by the quoted source. The provided source only supports use of integration by substitution; it does not support this positivity claim."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -273,6 +246,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:24Z",
+          "notes": "unsupported_claim (explanation): The statement '(x^2 + x + 5 is always positive, so the logarithm exists.)' is a new factual claim not covered by the declared fact or the quoted source. No source is cited for this positivity claim.; relied on declared fact 1 (1/x integrates to ln x + c, for x > 0.)"
         }
       ]
     }
@@ -285,13 +266,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-parts",
     "expected_seconds": 150,
     "prompt": "Use integration by parts to find ∫ x e^x dx. Use c for the constant of integration.",
-    "answer": {
-      "expression": "(x - 1)e^x + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "x e^x"
-    },
+    "answer": { "expression": "(x - 1)e^x + c" },
+    "verify": { "method": "integral", "function": "x e^x" },
     "marks": 3,
     "hint": "Use integration by parts: ∫ u dv = uv - ∫ v du. Choose u to be the part that becomes simpler when you differentiate it.",
     "explanation": "Let u = x and dv = e^x dx, so du = dx and v = e^x. Then ∫ x e^x dx = x e^x - ∫ e^x dx = x e^x - e^x + c, which is (x - 1)e^x + c.",
@@ -332,14 +308,6 @@
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:37:31Z",
-          "notes": "model answered \"x e^x - e^x + c\"; expected \"(x - 1)e^x + c\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -362,6 +330,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:31Z",
+          "notes": "model answered \"x*e^x - e^x + c\"; expected \"(x - 1)e^x + c\"; maths engine: same expression"
         }
       ]
     }
@@ -374,13 +350,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-parts",
     "expected_seconds": 150,
     "prompt": "Use integration by parts to find ∫ x cos x dx, where x is in radians. Use c for the constant of integration.",
-    "answer": {
-      "expression": "x sin(x) + cos(x) + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "x cos(x)"
-    },
+    "answer": { "expression": "x sin(x) + cos(x) + c" },
+    "verify": { "method": "integral", "function": "x cos(x)" },
     "marks": 3,
     "hint": "Use integration by parts: ∫ u dv = uv - ∫ v du. Choose u to be the part that becomes simpler when you differentiate it.",
     "explanation": "Let u = x and dv = cos x dx, so du = dx and v = sin x. Then ∫ x cos x dx = x sin x - ∫ sin x dx = x sin x + cos x + c.",
@@ -421,14 +392,6 @@
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:37:34Z",
-          "notes": "model answered \"x sin x + cos x + c\"; expected \"x sin(x) + cos(x) + c\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -451,6 +414,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:33Z",
+          "notes": "model answered \"x*sin(x)+cos(x)+c\"; expected \"x sin(x) + cos(x) + c\""
         }
       ]
     }
@@ -463,13 +434,8 @@
     "learning_point": "alevel-maths-h5-lp-integration-by-parts",
     "expected_seconds": 150,
     "prompt": "Use integration by parts to find ∫ ln x dx, where x > 0. Use c for the constant of integration.",
-    "answer": {
-      "expression": "x ln(x) - x + c"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "ln(x)"
-    },
+    "answer": { "expression": "x ln(x) - x + c" },
+    "verify": { "method": "integral", "function": "ln(x)" },
     "marks": 3,
     "hint": "Write ln x as ln x times 1. Use integration by parts with u = ln x, because ln x becomes simpler when you differentiate it.",
     "explanation": "Let u = ln x and dv = dx, so du = (1/x) dx and v = x. Then ∫ ln x dx = x ln x - ∫ x × (1/x) dx = x ln x - ∫ 1 dx = x ln x - x + c.",
@@ -510,14 +476,6 @@
           "notes": "citation 1: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:37:36Z",
-          "notes": "model answered \"x ln x - x + c\"; expected \"x ln(x) - x + c\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -540,6 +498,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:35Z",
+          "notes": "model answered \"x*ln(x)-x+c\"; expected \"x ln(x) - x + c\""
         }
       ]
     }
@@ -552,15 +518,8 @@
     "learning_point": "alevel-maths-h5-lp-definite-integrals-by-substitution-or-parts",
     "expected_seconds": 170,
     "prompt": "Use integration by parts to find the value of the integral of x e^x with respect to x from x = 0 to x = 1.",
-    "answer": {
-      "value": "1"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "x e^x",
-      "lower": "0",
-      "upper": "1"
-    },
+    "answer": { "value": "1" },
+    "verify": { "method": "integral", "function": "x e^x", "lower": "0", "upper": "1" },
     "marks": 4,
     "hint": "Use integration by parts: ∫ u dv = uv - ∫ v du. Choose u to be the part that becomes simpler when you differentiate it. Then put in the two limits and subtract.",
     "explanation": "By parts, ∫ x e^x dx = (x - 1)e^x. At x = 1 this is 0 × e = 0. At x = 0 it is (-1) × 1 = -1. So the value is 0 - (-1) = 1.",
@@ -643,16 +602,8 @@
     "learning_point": "alevel-maths-h5-lp-definite-integrals-by-substitution-or-parts",
     "expected_seconds": 170,
     "prompt": "Use a substitution to find the value of the integral of 2x(x^2 + 1)^3 with respect to x from x = 0 to x = 1. Give your answer as a fraction.",
-    "answer": {
-      "value": "15/4",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "2x(x^2 + 1)^3",
-      "lower": "0",
-      "upper": "1"
-    },
+    "answer": { "value": "15/4", "form": "fraction" },
+    "verify": { "method": "integral", "function": "2x(x^2 + 1)^3", "lower": "0", "upper": "1" },
     "marks": 4,
     "hint": "Look for a bracket whose derivative also appears as a factor. Let u be that bracket, replace dx using du, integrate in terms of u, and then put x back. You can change the limits to values of u, or put x back before using the limits.",
     "explanation": "Let u = x^2 + 1, so du = 2x dx. When x = 0, u = 1 and when x = 1, u = 2. The integral becomes ∫ u^3 du from 1 to 2 = [u^4/4] = 4 - 1/4 = 15/4.",
@@ -735,15 +686,8 @@
     "learning_point": "alevel-maths-h5-lp-definite-integrals-by-substitution-or-parts",
     "expected_seconds": 170,
     "prompt": "Use integration by parts to find the value of the integral of ln x with respect to x from x = 1 to x = e.",
-    "answer": {
-      "value": "1"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "ln(x)",
-      "lower": "1",
-      "upper": "e"
-    },
+    "answer": { "value": "1" },
+    "verify": { "method": "integral", "function": "ln(x)", "lower": "1", "upper": "e" },
     "marks": 4,
     "hint": "Write ln x as ln x times 1 and use integration by parts with u = ln x. Then put in the two limits and subtract. Remember that ln e = 1 and ln 1 = 0.",
     "explanation": "By parts, ∫ ln x dx = x ln x - x. At x = e this is e × 1 - e = 0. At x = 1 it is 1 × 0 - 1 = -1. So the value is 0 - (-1) = 1.",

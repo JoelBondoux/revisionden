@@ -313,14 +313,14 @@ S6.
 
 ### Checks run (2026-12-01)
 
-| Step                 | Result                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 2 Quote check        | 54 pass, all exact                                                                                                |
-| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 29 pass, 25 fail (8 model slips, 17 format mismatches; none is an error in the item) |
-| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 32 pass, 22 fail (21 "unsupported claim" only; 1 reviewer confusion)                 |
-| 4b Fact check        | **Not run** (capped): 17 items list `facts`, all with an engine proof                                             |
-| 5 Maths engine       | 51 of 51 numeric and worked items pass; 48 worked out by the engine from the question                             |
-| 6 Schema and links   | Pass                                                                                                              |
+| Step                 | Result                                                                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2 Quote check        | 54 pass, all exact                                                                                                                                           |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 29 pass, 25 fail at first (8 model slips, 17 format mismatches; none is an error in the item); after the re-run 45 pass, 9 fail |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`: 32 pass, 22 fail at first (21 "unsupported claim" only; 1 reviewer confusion); after the re-run 38 pass, 16 fail                |
+| 4b Fact check        | **Not run** (capped): 17 items list `facts`, all with an engine proof                                                                                        |
+| 5 Maths engine       | 51 of 51 numeric and worked items pass; 48 worked out by the engine from the question                                                                        |
+| 6 Schema and links   | Pass                                                                                                                                                         |
 
 - **Blind answer failures** (not re-run to get a pass; the engine's own calculus agrees with every
   item):
@@ -337,6 +337,16 @@ S6.
   constant, because the blind model wrote "+ C"; (2) three H7 explanations now integrate 1/y to
   ln|y|, as the reviewer rightly asked; (3) the three "using a solution" prompts now state the
   differential equation the formula solves, so they sit squarely under H8.
+- **Re-run on 2026-12-01** (once, after the reviewer change #507 and the blind LaTeX fix #510
+  reached dev).
+  - Adversarial review, the 22 failures run again: 6 now pass, 16 still fail. Now 38 pass, 16
+    fail. Still failing: H1 0102, 0104, 0106; H2 0102, 0105, 0106, 0107; H3 0105; H4 0102;
+    H5 0103; H6 0101, 0103; H7 0104; H8 0104, 0105, 0106. Fifteen are "unsupported claim" (for
+    example that a bracket is positive for x > 1, or integrating term by term). H3 0105 is filed
+    as a wrong answer but its text agrees the answer is right.
+  - Blind answer, the 17 format-only failures run again as an accuracy fix: 16 now pass. Now 45
+    pass, 9 fail: the 8 model slips (not re-run) and H3 0108, where the model added "square
+    units" after the right fraction.
 
 ## Still open
 
