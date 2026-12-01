@@ -145,28 +145,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:11Z",
-          "notes": "model answered \"2\"; expected \"2\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:14Z",
-          "notes": "unsupported_claim (question): The prompt states as a factual real-world claim that 'As a car gets older, its value tends to fall.' The cited source only says students should 'recognise correlation and know that it does not indicate causation'; it does not support this specific claim about cars and value.; unsupported_claim (explanation): The explanation states 'As one quantity increases the other decreases,' applying that relationship as a factual claim about the quantities in the question. The quoted source supports recognising negative correlation in scatter graphs, but does not support this specific real-world claim about car age and value."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T03:35:38Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:33Z",
+          "notes": "model answered \"2\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:34Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -236,11 +236,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T03:35:39Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:15Z",
+          "at": "2026-12-01T07:45:35Z",
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
@@ -248,16 +256,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:16Z",
-          "notes": "no problems found; confidence medium"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T03:35:39Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:37Z",
+          "notes": "unsupported_claim (explanation): The explanation claims that for adults, shoe size has no link with a maths test score, and that the other pairs are likely to be correlated. The quoted source supports recognising correlation in scatter graphs generally, but does not support these specific real-world claims about these four variable pairs."
         }
       ]
     }

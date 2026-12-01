@@ -563,8 +563,10 @@ Tags: #product #rules #limits #defaults
   right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
   answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
   Complex mode uses the engine's one reader and one exact equality rule: no value is equal
-  because it is close, and a root set is right only when each answer is proved to satisfy the
-  equation and the answers are proved distinct.
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.
@@ -632,6 +634,11 @@ Tags: #product #rules #limits #defaults
   Items whose hint or explanation states a rule the specification does not (two's complement
   place values, normalisation, shift and mask rules) list `facts` and need individual human
   approval (decision 0009); 70 of the 119.
+- A-Level Computer Science items, strand 3 (S5, 2026-12-01): 63 draft template items for algorithm
+  tracing (2.3.1 (e) and (f)) from `app/templates/alevel_cs_tracing.py`. Each question states the
+  procedure it depends on; list answers are written with commas. Citations: OCR by location only,
+  plus the quoted DfE subject content line "following and writing algorithms" (lead ruling
+  2026-12-01: no quoted OCR text). All 63 list `facts` and need individual human approval.
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -1085,6 +1092,9 @@ Tags: #product #rules #limits #defaults
 - Settled in J17x part 3 (W21b CI contrast list): every typing box without its own class (text, number, date, time and
   the other text-like types, untyped inputs, textareas) has a 2px `--color-control-edge` border (`design/base.css`,
   zero specificity). Starlight's dark secondary text is #e4e0ff.
+- Settled in J17x part 4 (W21b painted list): the map's unit arrows are drawn chevron icons; a `.btn` never
+  shrinks below its words or grows past its row (`flex-shrink: 0`, `max-width: 100%`), and the parent friends
+  rows wrap, so a squeezed "Remove" no longer spills onto the red Block button.
 - Settled in J17y (student report "touch areas don't match the buttons", Galaxy Fold 7 open, 750×832): a pressed
   button only sinks, at most 3px (`translateY`, or `translate` up to 3px each way for hard-shadow looks), with
   no squash or shrink (`apps/web/src/design/press.test.ts`). The report was filed at 05:01 on 26 Nov, 23
