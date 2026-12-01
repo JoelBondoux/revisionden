@@ -469,7 +469,7 @@
     "id": "gcse-maths-h-a23-0106",
     "topic": "gcse-maths-h-a23",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a23-lp-position-to-term",
     "expected_seconds": 30,
     "prompt": "The nth term of a sequence is n^2 + 2n. Work out the 5th term.",

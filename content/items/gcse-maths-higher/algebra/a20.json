@@ -567,7 +567,7 @@
     "id": "gcse-maths-h-a20-0107",
     "topic": "gcse-maths-h-a20",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a20-lp-sign-change",
     "expected_seconds": 30,
     "prompt": "To show that x^3 - 4x - 1 = 0 has a solution between x = 2 and x = 3, you look for a change of sign. Let f(x) = x^3 - 4x - 1. Work out f(2).",
