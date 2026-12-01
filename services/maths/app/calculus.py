@@ -28,8 +28,10 @@ In these checks the letter e is Euler's number.
 """
 
 from sympy import (
-    Expr, Integral, Interval, S, Symbol, diff, idiff, integrate, simplify, solve, solveset,
+    Expr, Integral, Interval, Max, Min, S, Symbol, diff, idiff, integrate, nan, oo, simplify,
+    solve, solveset, zoo,
 )
+from sympy.calculus.util import continuous_domain
 
 from app.equivalence import parse
 
@@ -56,9 +58,32 @@ def answer_of(check: dict) -> Expr:
     return read(text)
 
 
-def read(text: str) -> Expr:
-    """Parse an expression for calculus: the letter e is Euler's number, as A-Level writes it."""
-    return parse(text, euler=True)
+def read(text: str, evaluate: bool = True) -> Expr:
+    """The one reader for every A-Level method.
+
+    The letter e is Euler's number, as A-Level writes it, and a decimal is the exact fraction it
+    writes (2.675 is 2675/1000, never a binary float), so rounding half up is right.
+    """
+    return parse(text, evaluate=evaluate, exact=True, euler=True)
+
+
+def defined_on(function: Expr, x: Symbol, within=S.Reals):
+    """The real values of x (inside ``within``) where the function itself is defined.
+
+    Differentiating can lose this: ln(x) is only defined for x > 0, but its derivative 1/x has a
+    value at -1. Every method solves and evaluates on the function's own domain.
+    """
+    return continuous_domain(function, x, within)
+
+
+def value_at(expr: Expr, x: Symbol, point: Expr, what: str = "the function") -> Expr:
+    """The expression's value at a point, or an error when it is not defined there."""
+    if defined_on(expr, x).contains(point) is not S.true:
+        raise ValueError(f"{what} is not defined at {x} = {point}")
+    value = expr.subs(x, point)
+    if value.has(zoo, nan, oo, -oo):
+        raise ValueError(f"{what} is not defined at {x} = {point}")
+    return value
 
 
 def same(a: Expr, b: Expr) -> bool:
@@ -77,7 +102,9 @@ def derivative_value(check: dict) -> Expr:
     x = variable_of(check)
     if "at" not in check:
         raise ValueError("a derivative compared as a number needs at")
-    return diff(read(check["function"]), x, _order(check)).subs(x, read(check["at"]))
+    function, point = read(check["function"]), read(check["at"])
+    value_at(function, x, point)
+    return value_at(diff(function, x, _order(check)), x, point, "the derivative")
 
 
 def integral_value(check: dict) -> Expr:
@@ -85,7 +112,11 @@ def integral_value(check: dict) -> Expr:
     x = variable_of(check)
     if "lower" not in check or "upper" not in check:
         raise ValueError("a definite integral needs both lower and upper")
-    value = integrate(read(check["function"]), (x, read(check["lower"]), read(check["upper"])))
+    function, lower, upper = read(check["function"]), read(check["lower"]), read(check["upper"])
+    if Interval(Min(lower, upper), Max(lower, upper)).is_subset(defined_on(function, x)) is not True:
+        raise ValueError(f"{check['function']} is not defined all the way from "
+                         f"{check['lower']} to {check['upper']}")
+    value = integrate(function, (x, lower, upper))
     if value.has(Integral):
         raise ValueError(f"could not integrate {check['function']}")
     return value
@@ -146,7 +177,9 @@ def derivative_roots(check: dict) -> str | None:
     """The solutions are every real value, or every value in ``interval``, where it is zero."""
     x = variable_of(check)
     order = _order(check)
-    found = solveset(diff(read(check["function"]), x, order), x, domain=_interval(check))
+    function = read(check["function"])
+    # Only where the function itself is defined: ln(x) - x^2/2 has no stationary point at -1.
+    found = solveset(diff(function, x, order), x, domain=defined_on(function, x, _interval(check)))
     if not found.is_FiniteSet:
         # A periodic derivative is zero endlessly often: never accept part of the set.
         raise ValueError("the derivative is not zero at a finite set of values: give an interval "
@@ -171,14 +204,15 @@ def tangent(check: dict) -> str | None:
     x = variable_of(check)
     function = read(check["function"])
     point = read(check["at"])
-    gradient = diff(function, x).subs(x, point)
+    height = value_at(function, x, point)
+    gradient = value_at(diff(function, x), x, point, "the gradient")
     name = "tangent"
     if check.get("normal"):
         name = "normal"
         if simplify(gradient) == 0:
             raise ValueError("the normal there is vertical, so it has no equation y = ...")
         gradient = -1 / gradient
-    line = gradient * (x - point) + function.subs(x, point)
+    line = gradient * (x - point) + height
     if same(line, answer_of(check)):
         return None
     return f"{check['answer']} is not the {name} to y = {check['function']} at {x} = {check['at']}"
@@ -196,9 +230,14 @@ def implicit_value(check: dict) -> Expr:
     if "point" not in check:
         return slope
     at = dict(zip((x, y), (read(v) for v in check["point"])))
+    if not all(v.is_real for v in at.values()):
+        raise ValueError("the point must be two real numbers")
     if simplify(curve.subs(at)) != 0:
         raise ValueError(f"the point {check['point']} is not on the curve {check['equation']}")
-    return slope.subs(at)
+    value = slope.subs(at)
+    if value.has(zoo, nan, oo, -oo):
+        raise ValueError(f"dy/dx is not defined at the point {check['point']}")
+    return value
 
 
 def _on_the_curve(check: dict, value: Expr, answer: Expr) -> bool:
@@ -232,14 +271,17 @@ def implicit_derivative(check: dict) -> str | None:
 def parametric_value(check: dict) -> Expr:
     """dy/dx for x and y given in a parameter: an expression in it, or its value at ``at``."""
     t = _letter(check, "parameter", "t")
-    across = diff(read(check["x"]), t)
-    up = diff(read(check["y"]), t)
+    x_of, y_of = read(check["x"]), read(check["y"])
+    across, up = diff(x_of, t), diff(y_of, t)
     if "at" not in check:
         return up / across
     point = read(check["at"])
-    if simplify(across.subs(t, point)) == 0:
+    value_at(x_of, t, point, "x")
+    value_at(y_of, t, point, "y")
+    run, rise = value_at(across, t, point, "dx/dt"), value_at(up, t, point, "dy/dt")
+    if simplify(run) == 0:
         raise ValueError(f"dx/dt is zero at {t} = {check['at']}, so there is no gradient there")
-    return (up / across).subs(t, point)
+    return rise / run
 
 
 def parametric_derivative(check: dict) -> str | None:

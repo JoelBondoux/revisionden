@@ -128,6 +128,20 @@ the working goes in the explanation. An integral the engine cannot do is an erro
 answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
 other checks in the run.
 
+Two rules hold for every one of these methods:
+
+- **Exact decimals.** Every method reads its expressions through one reader
+  (`services/maths/app/calculus.py`, `read`), which takes a decimal as the exact fraction it writes
+  (2.675 is 2675/1000, never a binary float). So a value ending in 5 rounds half up, as the
+  rounding rule above requires. A test fails if any A-Level module calls the parser another way.
+- **Only where the function is defined.** A method solves and evaluates on the function's own real
+  domain. Differentiating can lose that: ln x is only defined for x > 0, though its derivative 1/x
+  has a value at -1. So stationary points outside the domain are not solutions; a value, gradient
+  or tangent asked for at a point where the function (or its derivative) is not defined is an
+  error; a definite integral across a point where the function is not defined (1/x from -1 to 1)
+  is an error, as is one that starts at such a point; and a composite is worked out one function
+  at a time, so a value an inner function cannot take is never passed on.
+
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
 differentiates to k e^(kx).

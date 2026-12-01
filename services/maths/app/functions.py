@@ -19,7 +19,7 @@ Each check returns ``None`` when the answer is right, or the reason it is not. B
 from sympy import Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, solveset
 from sympy.calculus.util import continuous_domain, function_range
 
-from app.calculus import answer_of, read, same, variable_of
+from app.calculus import answer_of, read, same, value_at, variable_of
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -42,7 +42,12 @@ def compose_value(check: dict) -> Expr:
     x = variable_of(check)
     if "at" not in check:
         raise ValueError("a composite compared as a number needs at")
-    return _composite(check, x).subs(x, read(check["at"]))
+    _composite(check, x)   # checks the names
+    value = read(check["at"])
+    for name in reversed(check["composite"]):
+        # One function at a time, so a value an inner function cannot take is never passed on.
+        value = value_at(read(check["functions"][name]), x, value, name)
+    return value
 
 
 def compose(check: dict) -> str | None:
