@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useApi } from '../api/ApiContext';
 import { LoadingOrError } from '../api/LoadingOrError';
@@ -15,6 +16,7 @@ import { WigglyMap } from '../map/WigglyMap';
 import '../map/map.css';
 import { useStudent } from '../session/StudentContext';
 import {
+  SubjectSheet,
   chooseSubject,
   loadSubjectMap,
   pickerOrder,
@@ -24,30 +26,56 @@ import {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** The big subject box at the top of the map: Pip dressed for it, and Change (J15c). */
-function PlayBox({
-  subjectId,
+/** "GCSE Higher" → "Higher"; a qualification with no level after it is shown whole (UX-2). */
+export function levelOf(qualification: string): string {
+  const level = qualification.replace(/^(GCSE|A-Level|AS-Level)\s+/i, '').trim();
+  return level || qualification;
+}
+
+/** Where the map puts its streak: the top bar's slot (AppLayout), once it is on the page. */
+const TOP_BAR_SLOT = 'top-bar-slot';
+
+/**
+ * The map's one compact line (UX-2, owner-approved UX report): the subject and level as the same
+ * chip as the top bar's subject switcher (UX-1), opening the same Your subjects sheet. On the map
+ * it replaces the top bar's switcher, so there is exactly one subject control, and the streak moves
+ * to the top bar. It replaced the title row, the big subject box and the qualification line, which
+ * took 40% of a 412 × 915 phone before the path began.
+ */
+function MapBar({
   subject,
   qualification,
-  onChange,
+  streakDays,
 }: {
-  subjectId: string | undefined;
   subject: string;
   qualification: string;
-  onChange: () => void;
+  streakDays: number;
 }) {
+  const label = `${subject} · ${levelOf(qualification)}`;
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => setSlot(document.getElementById(TOP_BAR_SLOT)), []);
+  const streak = (
+    <Pill tone="streak">
+      <FlameIcon />
+      {streakDays} day streak
+    </Pill>
+  );
   return (
-    <div className="map-play-wrap">
-      <button type="button" className="map-play" onClick={onChange}>
-        <PipFigure outfit={outfitFor(subjectId ?? subject)} look={lookFor(today())} />
-        <span className="map-play__text">
-          <small>Your subject</small> <b>{subject}</b>
-        </span>{' '}
-        <span className="map-play__change">Change</span>
+    <div className="map-bar">
+      <button
+        type="button"
+        className="subject-switcher map-bar__subject"
+        aria-haspopup="dialog"
+        // The visible words first, then what it does, as on the top bar's switcher (WCAG 2.5.3).
+        aria-label={`${label}, change subject`}
+        onClick={() => setOpen(true)}
+      >
+        {label} <span aria-hidden="true">▾</span>
       </button>
-      <p className="map-play__qualification">
-        {qualification} {subject}
-      </p>
+      <SubjectSheet open={open} onClose={close} />
+      {slot ? createPortal(streak, slot) : streak}
     </div>
   );
 }
@@ -171,15 +199,7 @@ export function MapPage() {
 
   return (
     <div className="stack map-page">
-      <div className="page-header">
-        <h1>Topic map</h1>
-        {map.status === 'ready' && (
-          <Pill tone="streak">
-            <FlameIcon />
-            {map.data.streakDays} day streak
-          </Pill>
-        )}
-      </div>
+      <h1 className="visually-hidden">Topic map</h1>
       <SubjectsNudge />
       {map.status !== 'ready' ? (
         <LoadingOrError resource={map} />
@@ -206,11 +226,10 @@ export function MapPage() {
               onBack={() => setPicking(false)}
             />
           ) : (
-            <PlayBox
-              subjectId={map.data.subjectId}
+            <MapBar
               subject={map.data.subject}
               qualification={map.data.qualification}
-              onChange={() => setPicking(true)}
+              streakDays={map.data.streakDays}
             />
           )}
           {!picking && map.data.status === 'coming_soon' && (
