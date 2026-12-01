@@ -188,3 +188,9 @@ test('no differentiation answer is checked against a derivative the writer wrote
     assert.doesNotMatch(note, /cannot differentiate/, d.id);
   }
 });
+
+test('modulus items give the engine the equation as the question writes it', () => {
+  const modulus = items.filter((d) => d.learning_point.endsWith('-lp-modulus-equations'));
+  assert.equal(modulus.length, 3);
+  for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
+});
