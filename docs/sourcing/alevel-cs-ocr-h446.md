@@ -88,6 +88,13 @@ committed (public repository); the quote checker caches it outside the repo.
   individual review). The first run of hexadecimal to denary 01 found the hint's "A to F are 10
   to 15" undeclared, which led to declaring all six; it found digits 0 to 9 undeclared too, which
   is left to individual review.
+- Floating point intermediates (lead, 2026-12-01): each floating point recheck now reads back the
+  values its explanation states (the exponent and mantissa values, the power of 2 and product,
+  the shifted mantissa and exponent arithmetic, the two values and their sum) and checks them with
+  its own place-value decoder; the record says so. Version 2 (28 items); quote check 28 of 28.
+  The 4 floating point sample items checked again: review 3 of 4 (all 4 failed before; addition
+  01 still treats the engine record as no support for its values, which the record covers);
+  blind answer 1 of 4 (the same model arithmetic errors).
 - Floating point blind-answer failures (lead ruling 2026-11-27): the four sampled floating point
   items failed blind answer because the model's own arithmetic was wrong (it gave 9, then 4.5,
   for an item whose answer is 1.125). They go to individual review and are not re-run to get a
