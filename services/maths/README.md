@@ -36,8 +36,13 @@ the student can be asked to retype it (F27).
 How steps are compared: expressions must be identical; equations in one unknown must have the
 same solutions (so losing a root, as in `x^2 = 9` to `x = 3`, is caught); equations in several
 letters (rearranging a formula) must be constant multiples of each other.
-Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
-`(6*10^2)*(1.6*10^8)` without floating-point rounding.
+Decimals are read exactly (as fractions) everywhere, not only in working: `parse` in
+`app/equivalence.py` is the engine's one way in for an expression, and nothing it returns holds a
+floating-point number. So `0.1 + 0.2` equals `0.3`, `(6*1.6)*10^10` equals `(6*10^2)*(1.6*10^8)`,
+and `1/3` never equals `0.3333333333`, on every path. Rounding (`decimal_places`,
+`significant_figures`) takes the exact value and rounds half up; a `tolerance` is still a
+tolerance. New code that reads an expression calls `parse` and compares with `same_value`; tests
+fail if a second reader or a second equality rule appears.
 
 ## Input safety
 

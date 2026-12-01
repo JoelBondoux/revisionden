@@ -190,6 +190,7 @@ function linkErrors(content) {
     if (MATHS_TYPES.has(item.type) && !item.checked_by.includes('maths-engine')) {
       fail('checked_by must include maths-engine for maths items');
     }
+    codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
@@ -670,6 +671,36 @@ function controlCharacterErrors(content) {
       }
     }
   }
+  return errors;
+}
+
+// Lead ruling 2026-12-01 (S5 strand 4): a program is shown in `code` under the prompt.
+export const CODE_LIMITS = { lines: 30, width: 60 };
+
+export function codeErrors(item) {
+  const errors = [];
+  if (item.code_language !== undefined && item.code === undefined) {
+    errors.push('code_language without code');
+  }
+  if (item.code === undefined) return errors;
+  if (item.code_language === undefined) errors.push('code needs a code_language');
+  if (!item.template) errors.push('code is only for template items');
+  if (/\n/.test(item.prompt ?? '')) {
+    errors.push('the prompt has a line break; the program belongs in code');
+  }
+  if (item.code.includes('\t')) errors.push('code uses a tab; indent with spaces');
+  if (item.code.endsWith('\n')) errors.push('code ends with a newline');
+  const lines = item.code.replace(/\n$/, '').split('\n');
+  if (lines.length > CODE_LIMITS.lines) {
+    errors.push(`code has ${lines.length} lines; at most ${CODE_LIMITS.lines}`);
+  }
+  lines.forEach((line, i) => {
+    if (line.length > CODE_LIMITS.width) {
+      errors.push(
+        `line ${i + 1} of code has ${line.length} characters; at most ${CODE_LIMITS.width}`,
+      );
+    }
+  });
   return errors;
 }
 
