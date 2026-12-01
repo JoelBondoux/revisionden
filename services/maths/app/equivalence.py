@@ -78,12 +78,15 @@ TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_x
 # Reciprocal trigonometric functions (S7, for A-Level Maths). They are not functions of their own
 # here: the text is rewritten to the reciprocal before it is read, so sec(x) and 1/cos(x) are the
 # same thing to every check, evaluated or as written, and the division is there to be seen.
-RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
+RECIPROCALS = {
+    "sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))",
+    "sech": "(1/cosh({0}))", "cosech": "(1/sinh({0}))", "coth": "(cosh({0})/sinh({0}))",
+}
 MAX_REWRITTEN = 2000
 
 
 def is_name(word: str) -> bool:
-    """True when a run of letters is a name the reader knows (a function, pi, or sec, cosec, cot).
+    """True when a run of letters is a name the reader knows (a function, pi, or a reciprocal such as sec or sech).
     The one rule for this: anything that splits or checks runs of letters asks here."""
     return word in FUNCTIONS or word in RECIPROCALS
 
@@ -109,7 +112,8 @@ def _check_text(text: str) -> None:
 
 
 def _reciprocals(text: str) -> str:
-    """Rewrite ``sec(...)``, ``cosec(...)`` and ``cot(...)`` as the reciprocals they are."""
+    """Rewrite ``sec(...)``, ``cosec(...)``, ``cot(...)`` and their hyperbolic counterparts as the
+    reciprocals they are."""
     out, index = "", 0
     while index < len(text):
         word = re.match(r"[a-zA-Z]+", text[index:])
@@ -138,7 +142,7 @@ def _reciprocals(text: str) -> str:
             raise ValueError(f"{name}() needs something inside its brackets")
         out += RECIPROCALS[name].format(inside)
         if len(out) > MAX_REWRITTEN:
-            raise ValueError("Expression is too long once sec, cosec and cot are written out")
+            raise ValueError("Expression is too long once sec, cosec, cot, sech, cosech and coth are written out")
         index = closing + 1
     return out
 
@@ -207,7 +211,7 @@ def parse(
     transformations = TRANSFORMATIONS + (rationalize,)
     typed = normalise(text)
     _check_text(typed)
-    # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
+    # Errors quote what was typed, not the text after bars and the reciprocal names are rewritten.
     text = _reciprocals(_bars(typed))
     names = {**_names(), **(functions or {})}
     try:

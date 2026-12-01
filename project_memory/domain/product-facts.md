@@ -587,7 +587,9 @@ Tags: #product #rules #limits #defaults
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
-  reciprocal written out and are undefined where it is. `services/maths/README.md`.
+  reciprocal written out and are undefined where it is. `sech(x)`, `cosech(x)` and `coth(x)` are
+  read the same way (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`), from the same table (S7,
+  2026-12-01, for Further Maths strand H). `services/maths/README.md`.
 - Hyperbolic and inverse functions (S7, 2026-12-01): the engine reads `sinh cosh tanh`,
   `arsinh arcosh artanh` and `arcsin arccos arctan` (those spellings only). It does not recognise
   the logarithmic form of an inverse hyperbolic function in a letter, only at numbers.

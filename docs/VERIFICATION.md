@@ -422,7 +422,8 @@ nested (use `abs(...)` inside). A modulus equation is solved over the real numbe
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
-behave exactly as those do on every path and are not defined where the reciprocal is not.
+behave exactly as those do on every path and are not defined where the reciprocal is not. The
+same holds for `sech(x)`, `cosech(x)` and `coth(x)` (`1/cosh(x)`, `1/sinh(x)`, `cosh(x)/sinh(x)`).
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
