@@ -26,10 +26,12 @@ first line that does not follow from the line before (`null` when every step is 
 
 Everyday notation is read first (`app/notation.py`, matching `packages/core`'s answer
 normaliser): `×`, `·` and `x` between numbers are times, superscripts are powers, `−` and dashes
-are minus, and thousands separators are dropped between groups of exactly three digits.
+are minus, thousands separators are dropped between groups of exactly three digits, `√` is a
+square root (`2√2`, `√(x + 1)`), and one `±` in an equation is its two solutions (F27).
 
 `final_answer_correct` is `null` when no `expected` answer is given. Unreadable or unsafe input
-returns 400.
+returns 400; for `/check-working` the body also names the line, `unreadable_line` (0-based), so
+the student can be asked to retype it (F27).
 
 How steps are compared: expressions must be identical; equations in one unknown must have the
 same solutions (so losing a root, as in `x^2 = 9` to `x = 3`, is caught); equations in several
@@ -102,8 +104,18 @@ answers by code, with no AI:
   the storage written, the caller's for a byRef parameter) and `{line, output}` per print. No
   Python `eval`; a step limit stops runaway loops. Not yet: files and classes.
 
-Not yet: algorithm tracers (next S5 step), and a content-check kind so `pnpm content:validate`
-re-runs CS answers.
+- `tracers.py`: every intermediate state of bubble, insertion, merge and quick sort, linear and
+  binary search, array stacks and queues (linear or circular, with overflow, underflow, full
+  and empty recorded), binary search tree traversals and search paths, Dijkstra and A* (A* refuses a heuristic that
+  is not consistent, or a goal whose heuristic is not 0). The
+  conventions the specification does not fix (first-item pivot, `mid = (low + high) DIV 2`,
+  alphabetical tie-breaks and so on) are listed in the module; a question that depends on one
+  states it.
+- `lmc.py`: Little Man Computer assembler and simulator with OCR's mnemonics and the
+  alternatives appendix 5d accepts, labels, 100 mailboxes and a trace.
+
+Not yet: a content-check kind so `pnpm content:validate` re-runs CS answers (with the first CS
+items).
 
 ## Run and test
 
