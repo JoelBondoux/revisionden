@@ -62,6 +62,41 @@ modulus on either side of it is compared over the reals, every other step as bef
 treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
 `packages/core` does not rewrite them.
 
+## Complex mode (opt-in)
+
+`app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
+change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
+the imaginary unit and `e` as Euler's number, and an item asks for them with
+`verify.domain: "complex"`:
+
+| Kind                 | Item                                 | Passes when                                                                                         |
+| -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `complex_value`      | numeric                              | the answer is the value of the expression (rounded as usual if asked; a rounded value must be real) |
+| `complex_expression` | worked maths, `method: "expression"` | the answer is the same complex number, written in `verify.form` if one is set                       |
+| `complex_solve`      | worked maths, `method: "solve"`      | the solutions are exactly the distinct complex roots, in any order (each in `verify.form` if set)   |
+
+In complex mode an expression may use `abs(z)` or `|z|`, `arg(z)` (principal value,
+-π < arg z ≤ π), `re(z)`, `im(z)` and `conj(z)`. Forms: `cartesian` (a + bi: a real part and a real
+multiple of `i`, nothing left to multiply out), `modulus_argument` (`r(cos t + i sin t)`) and
+`exponential` (`r e^(i t)`), the last two with r > 0 and -π < t ≤ π, so
+`3(cos(3pi/2) + i sin(3pi/2))` is refused where `-pi/2` is the principal argument. Write products
+with a space or `*` between letters (`i y`, `i pi/2`). Complex mode has no reader or
+equality rule of its own: it is the ordinary reader (`parse`) with these names added, and values
+are compared by the one exact rule (`is_zero`), so nothing is equal because it is close (a long
+decimal is never `pi` or `sqrt(2)`). A root set is checked without a
+solver: the equation must be a polynomial in the unknown once fractions are cleared, its roots
+are the roots of one polynomial (each once, leaving out any value where a written denominator is
+0), and their number is that polynomial's degree. The answers are right when there are that many,
+each is proved to be a root, and they are proved different from one another. An equation that is
+not a polynomial (`exp(z) = 1` has infinitely many roots) is refused. That is decided from the
+equation as written: a function of the unknown makes it not a polynomial even when it would
+cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rules out its own
+zeros, cancelled or not. The list of what counts as restricted as written is one function,
+`restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
+out. Model-solution `steps` are not checked in complex mode yet, so the schema
+refuses them. Live marking of a student's typed complex answer is not wired up: these kinds are
+used by content validation only.
+
 ## sec, cosec and cot
 
 `sec(x)`, `cosec(x)` and `cot(x)` are read under those names only (`csc`, `sech`, `arcsec` and so
