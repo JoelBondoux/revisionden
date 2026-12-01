@@ -161,28 +161,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:20Z",
-          "notes": "model answered \"3.5 m\"; expected \"3.5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:22Z",
-          "notes": "unsupported_claim (hint): The hint asks 'How many centimetres in a metre?'. This introduces the factual claim that there is a fixed centimetre-to-metre conversion, but the only cited source is the broad specification point 'use standard units of measure and related concepts', which does not state the conversion factor. Under the stated rule for hints, this needs a quoted source.; unsupported_claim (explanation): The explanation states 'There are 100 cm in 1 m'. The cited specification excerpt does not explicitly give this conversion, so this factual claim is not backed by the quoted source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:14:02Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:27Z",
+          "notes": "model answered \"3.5 m\"; expected \"3.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:28Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -255,28 +255,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:25Z",
-          "notes": "model answered \"4.5 litres\"; expected \"4.5\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:27Z",
-          "notes": "unsupported_claim (hint): The hint asks 'How many millilitres in a litre?'. This introduces the factual claim that there is a fixed conversion between millilitres and litres, but no quoted source is provided for that claim beyond the general specification point about using standard units of measure.; unsupported_claim (explanation): The statement 'There are 1000 ml in 1 litre' is a factual claim needed for the conversion, but the quoted source only gives the broad skill 'use standard units of measure and related concepts' and does not explicitly support this specific conversion fact."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:14:03Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:29Z",
+          "notes": "model answered \"4.5 litres\"; expected \"4.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:30Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -621,11 +621,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:14:07Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:39Z",
+          "at": "2026-12-01T07:44:32Z",
           "notes": "model answered \"1000 g\"; expected \"1000 g\""
         },
         {
@@ -633,16 +641,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:40Z",
-          "notes": "unsupported_claim (hint): The hint states '\"Kilo\" means a thousand.' The only quoted source supports using standard units of measure; it does not support this etymological/factual claim, so the hint makes a new unsupported claim.; unsupported_claim (explanation): The explanation states '\"Kilo\" means a thousand,' which is a factual claim not backed by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:14:07Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:34Z",
+          "notes": "unsupported_claim (hint): The hint says '\"Kilo\" means a thousand.' This is a new factual claim not supported by a quoted source or by the declared standard definition. The declared fact covers 1 kg = 1000 g, but not the meaning of the prefix 'kilo' in general.; unsupported_claim (explanation): The explanation says '\"Kilo\" means a thousand,' which is a factual claim not supported by a quoted source or by the declared standard definition. Only 1 kg = 1000 g is declared."
         }
       ]
     }
@@ -705,11 +705,19 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:14:08Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:42Z",
+          "at": "2026-12-01T07:44:35Z",
           "notes": "model answered \"100 cm\"; expected \"100 cm\""
         },
         {
@@ -717,16 +725,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:44Z",
-          "notes": "unsupported_claim (hint): The hint states '\"Centi\" means a hundredth.' This is a new factual claim not supported by the quoted source, which only covers using standard units of measure and related concepts.; unsupported_claim (explanation): The explanation states '\"Centi\" means a hundredth,' which is a factual claim not supported by the quoted source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T04:14:08Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:44:37Z",
+          "notes": "unsupported_claim (hint): The hint states '\"Centi\" means a hundredth.' This is a new factual claim not covered by the declared unit definition (1 m = 100 cm) and not supported by any quoted source.; unsupported_claim (explanation): The explanation states '\"Centi\" means a hundredth,' which is a new factual claim not covered by the declared unit definition (1 m = 100 cm) and not supported by any quoted source."
         }
       ]
     }
@@ -789,28 +789,28 @@
           "at": "2026-11-27T16:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:46Z",
-          "notes": "model answered \"150 minutes\"; expected \"150 minutes\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:02:49Z",
-          "notes": "unsupported_claim (hint): The hint says to 'Multiply by the number of minutes in an hour.' The factual claim that an hour has 60 minutes is not supported by the quoted source, which only broadly mentions use of standard units of measure and related concepts.; unsupported_claim (explanation): The explanation uses '2.5 × 60 = 150 minutes.' This relies on the factual claim that 1 hour = 60 minutes, but that claim is not supported by the quoted source provided."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:14:08Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:38Z",
+          "notes": "model answered \"150 minutes\"; expected \"150 minutes\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:44:39Z",
+          "notes": "no problems found"
         }
       ]
     }

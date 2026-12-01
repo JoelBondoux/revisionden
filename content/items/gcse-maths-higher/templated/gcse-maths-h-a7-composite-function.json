@@ -7,12 +7,8 @@
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 4x + 3 and g(x) = x^2 - 4. Work out fg(-1).",
-    "answer": {
-      "value": "-9"
-    },
-    "verify": {
-      "expression": "4*((-1)^2 + (-4)) + (3)"
-    },
+    "answer": { "value": "-9" },
+    "verify": { "expression": "4*((-1)^2 + (-4)) + (3)" },
     "marks": 2,
     "mark_scheme": ["M1 for g(-1) = -3", "A1 for -9"],
     "hint": "fg(-1) means f(g(-1)): work out g(-1) first.",
@@ -42,11 +38,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a7-composite-function",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "gcse-maths-h-a7-composite-function", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
       "version": 3,
@@ -66,6 +58,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T02:53:34Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:40Z",
+          "notes": "model answered \"-1\"; expected \"-9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:42Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -78,12 +86,8 @@
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 2x - 2 and g(x) = x^2. Work out gf(-3).",
-    "answer": {
-      "value": "64"
-    },
-    "verify": {
-      "expression": "((2)*(-3) + (-2))^2 + (0)"
-    },
+    "answer": { "value": "64" },
+    "verify": { "expression": "((2)*(-3) + (-2))^2 + (0)" },
     "marks": 2,
     "mark_scheme": ["M1 for f(-3) = -8", "A1 for 64"],
     "hint": "gf(-3) means g(f(-3)): work out f(-3) first.",
@@ -113,11 +117,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a7-composite-function",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "gcse-maths-h-a7-composite-function", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
       "version": 4,
@@ -137,6 +137,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T02:53:34Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:43Z",
+          "notes": "model answered \"64\"; expected \"64\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:44Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -149,12 +165,8 @@
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 3x + 4 and g(x) = x^2 - 2. Work out gf(2).",
-    "answer": {
-      "value": "98"
-    },
-    "verify": {
-      "expression": "((3)*(2) + (4))^2 + (-2)"
-    },
+    "answer": { "value": "98" },
+    "verify": { "expression": "((3)*(2) + (4))^2 + (-2)" },
     "marks": 2,
     "mark_scheme": ["M1 for f(2) = 10", "A1 for 98"],
     "hint": "gf(2) means g(f(2)): work out f(2) first.",
@@ -184,11 +196,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a7-composite-function",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "gcse-maths-h-a7-composite-function", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
       "version": 3,
@@ -208,6 +216,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T02:53:34Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:45Z",
+          "notes": "model answered \"34\"; expected \"98\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:46Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -220,12 +244,8 @@
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 5x - 9 and g(x) = x^2 + 1. Work out fg(3).",
-    "answer": {
-      "value": "41"
-    },
-    "verify": {
-      "expression": "5*((3)^2 + (1)) + (-9)"
-    },
+    "answer": { "value": "41" },
+    "verify": { "expression": "5*((3)^2 + (1)) + (-9)" },
     "marks": 2,
     "mark_scheme": ["M1 for g(3) = 10", "A1 for 41"],
     "hint": "fg(3) means f(g(3)): work out g(3) first.",
@@ -255,11 +275,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a7-composite-function",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "gcse-maths-h-a7-composite-function", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
       "version": 3,
@@ -279,6 +295,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T02:53:34Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:49Z",
+          "notes": "model answered \"35\"; expected \"41\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:50Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -291,12 +323,8 @@
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 2x - 6 and g(x) = x^2 + 4. Work out gf(-2).",
-    "answer": {
-      "value": "104"
-    },
-    "verify": {
-      "expression": "((2)*(-2) + (-6))^2 + (4)"
-    },
+    "answer": { "value": "104" },
+    "verify": { "expression": "((2)*(-2) + (-6))^2 + (4)" },
     "marks": 2,
     "mark_scheme": ["M1 for f(-2) = -10", "A1 for 104"],
     "hint": "gf(-2) means g(f(-2)): work out f(-2) first.",
@@ -326,11 +354,7 @@
         "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
       }
     ],
-    "template": {
-      "id": "gcse-maths-h-a7-composite-function",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "gcse-maths-h-a7-composite-function", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
       "version": 3,
@@ -350,6 +374,22 @@
           "tool_version": "sympy 1.13.3",
           "at": "2026-12-01T02:53:34Z",
           "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:52Z",
+          "notes": "model answered \"8\"; expected \"104\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:53Z",
+          "notes": "no problems found"
         }
       ]
     }
