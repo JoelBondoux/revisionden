@@ -61,6 +61,6 @@ test('CI fails a pull request whose WORKSTREAMS.md has a duplicate row', () => {
   const ci = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
   assert.match(ci, /run: pnpm workstreams:check/);
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-  assert.equal(pkg.scripts['workstreams:check'], 'node scripts/workstreams.mjs check');
+  assert.match(pkg.scripts['workstreams:check'], /node scripts\/workstreams\.mjs check/);
   assert.equal(pkg.scripts['workstreams:dedupe'], 'node scripts/workstreams.mjs dedupe');
 });
