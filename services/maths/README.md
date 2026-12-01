@@ -84,6 +84,10 @@ answer out from the function it is given; the letter e is Euler's number in them
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".
 
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
+
 ## Question templates
 
 `app/templates/` writes maths items from templates, correct by construction: SymPy builds the

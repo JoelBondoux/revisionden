@@ -211,7 +211,8 @@
                   "partial_fractions",
                   "tangent",
                   "implicit_derivative",
-                  "parametric_derivative"
+                  "parametric_derivative",
+                  "equation"
                 ]
               }
             }
