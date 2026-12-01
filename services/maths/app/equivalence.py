@@ -75,6 +75,11 @@ FUNCTIONS = {
     "arctan": atan,
 }
 TRANSFORMATIONS = standard_transformations + (implicit_multiplication, convert_xor)
+# Reciprocal trigonometric functions (S7, for A-Level Maths). They are not functions of their own
+# here: the text is rewritten to the reciprocal before it is read, so sec(x) and 1/cos(x) are the
+# same thing to every check, evaluated or as written, and the division is there to be seen.
+RECIPROCALS = {"sec": "(1/cos({0}))", "cosec": "(1/sin({0}))", "cot": "(cos({0})/sin({0}))"}
+MAX_REWRITTEN = 2000
 
 
 def _names() -> dict:
@@ -93,8 +98,43 @@ def _check_text(text: str) -> None:
     if SCIENTIFIC_LITERAL.search(text):
         raise ValueError("Write standard form as a x 10^n, not with e")
     for word in re.findall(r"[a-zA-Z]+", text):
-        if len(word) > 1 and word not in FUNCTIONS:
+        if len(word) > 1 and word not in FUNCTIONS and word not in RECIPROCALS:
             raise ValueError(f"Unknown name {word!r}: use single letters for unknowns")
+
+
+def _reciprocals(text: str) -> str:
+    """Rewrite ``sec(...)``, ``cosec(...)`` and ``cot(...)`` as the reciprocals they are."""
+    out, index = "", 0
+    while index < len(text):
+        word = re.match(r"[a-zA-Z]+", text[index:])
+        if not word:
+            out += text[index]
+            index += 1
+            continue
+        name, after = word.group(0), index + len(word.group(0))
+        if name not in RECIPROCALS:
+            out += name
+            index = after
+            continue
+        opening = after + len(text[after:]) - len(text[after:].lstrip())
+        if opening >= len(text) or text[opening] != "(":
+            raise ValueError(f"Write {name} with brackets: {name}(x)")
+        depth, closing = 0, opening
+        while closing < len(text):
+            depth += {"(": 1, ")": -1}.get(text[closing], 0)
+            if depth == 0:
+                break
+            closing += 1
+        if depth != 0:
+            raise ValueError(f"Unmatched bracket after {name} in {text!r}")
+        inside = _reciprocals(text[opening + 1:closing])
+        if not inside.strip():
+            raise ValueError(f"{name}() needs something inside its brackets")
+        out += RECIPROCALS[name].format(inside)
+        if len(out) > MAX_REWRITTEN:
+            raise ValueError("Expression is too long once sec, cosec and cot are written out")
+        index = closing + 1
+    return out
 
 
 def _bars(text: str) -> str:
@@ -161,7 +201,7 @@ def parse(
     transformations = TRANSFORMATIONS + (rationalize,)
     text = normalise(text)
     _check_text(text)
-    text = _bars(text)
+    text = _reciprocals(_bars(text))
     names = {**_names(), **(functions or {})}
     try:
         unevaluated = parse_expr(

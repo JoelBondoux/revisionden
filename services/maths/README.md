@@ -46,7 +46,7 @@ fail if a second reader or a second equality rule appears.
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan`, `+ - * / ^ ( ) |`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan sec cosec cot`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
@@ -61,6 +61,16 @@ the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a
 modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
 treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
 `packages/core` does not rewrite them.
+
+## sec, cosec and cot
+
+`sec(x)`, `cosec(x)` and `cot(x)` are read under those names only (`csc`, `sech`, `arcsec` and so
+on are refused), and always with brackets. They are not functions of their own: before anything
+is read the text is rewritten to the reciprocal, `(1/cos(x))`, `(1/sin(x))` and
+`(cos(x)/sin(x))`. So no check can treat `sec(x)` and `1/cos(x)` differently, evaluated or as
+written; where the reciprocal is not defined (`sec(pi/2)`) the name is not a number either; and a
+routine that looks at what was written sees the division by `cos(x)`. Names may sit inside names
+(`sec(cot(x))`); a tower that would write out to more than 2,000 characters is refused.
 
 ## Hyperbolic and inverse functions
 
