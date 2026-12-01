@@ -9,7 +9,7 @@ import {
   type Database,
 } from '@revisionden/db';
 import type { AppEnv } from '../context';
-import { ApiError, notFound } from '../errors';
+import { notFound } from '../errors';
 import { readJson } from '../http';
 import type { Clock } from '../rate-limit';
 
@@ -132,10 +132,10 @@ export function reportRoutes(db: Database, reportedBy: 'student' | 'parent', clo
       .where(
         isUuid(param) ? eq(items.id, param) : eq(items.contentId, ContentIdSchema.parse(param)),
       );
-    if (isUuid(param) && !row?.contentId) throw notFound('No such item');
-    const itemId = row?.contentId ?? param;
-    const itemVersion = input.itemVersion ?? row?.version;
-    if (!itemVersion) throw new ApiError(400, 'invalid_request', 'itemVersion is needed');
+    // F34: a report names an item in the database, so it can't hide made-up ids.
+    if (!row?.contentId) throw notFound('No such item');
+    const itemId = row.contentId;
+    const itemVersion = input.itemVersion ?? row.version;
     const familyId = reportedBy === 'student' ? c.var.student.familyId : c.var.parent.familyId;
     const sameReport = and(
       eq(itemReports.familyId, familyId),

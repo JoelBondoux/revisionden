@@ -3,6 +3,8 @@ import { devices, reviewerRoles, studentSessions } from '@revisionden/db';
 import { isQuarantined, quarantinedItemIds } from './routes/quarantine';
 import { STUDENT_COOKIE } from './routes/devices';
 import { hashToken } from './tokens';
+import { syncContent } from './learning/content-sync';
+import { testItems, testTopicTree } from './test/learning-fixtures';
 import { AVATAR, createTestContext, jsonRequest, type TestContext } from './test/helpers';
 
 let t: TestContext;
@@ -15,6 +17,17 @@ beforeEach(async () => {
       randomSeed: () => 42,
       onConfirmedError: async (job) => void confirmed.push(job),
     },
+  });
+  // Reports must name an item in the database (F34): the made-up item the tests report.
+  await syncContent(t.db, {
+    topicTrees: [testTopicTree],
+    items: [
+      {
+        ...testItems[0]!,
+        id: 'fixture-item',
+        verification: { status: 'verified', version: 2, checks: [] },
+      },
+    ],
   });
 });
 afterEach(async () => {

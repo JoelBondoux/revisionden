@@ -954,7 +954,9 @@ Tags: #product #rules #limits #defaults
   Limits (F34, lead 2026-12-01): one report per family per item version (unique index; a repeat
   answers 200 with the first report), and `DAILY_HIDING_REPORTS` = 20 reports per family in the
   last 24 hours hide an item for everyone; past that the report is recorded (triage still sees it)
-  but hides the item only for that family, through `pickableFor` (open reports only). The
+  but hides the item only for that family, through `pickableFor` (open reports of this version or
+  later, so a newer item version lifts it). A report of a content id not in the database is
+  refused (404). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan

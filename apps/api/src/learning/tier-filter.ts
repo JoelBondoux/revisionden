@@ -26,10 +26,12 @@ export function tierAllowedItem(hiddenSubjectIds: readonly string[]): SQL | unde
 
 /**
  * F34: not an item the pupil's family has an open report on. A report over the family's daily
- * cap hides the item only for that family (until triage decides), not for everyone.
+ * cap hides the item only for that family (until triage decides or a newer version arrives).
  */
 export function notReportedByFamilyOf(studentId: string): SQL {
-  return sql`(${items.contentId} is null or ${items.contentId} not in (select ${itemReports.itemId} from ${itemReports} join ${students} on ${students.familyId} = ${itemReports.familyId} where ${students.id} = ${studentId} and ${itemReports.status} = 'open'))`;
+  // Only a report of this version or later hides it: a newer version lifts the family's own
+  // hide, as a newer version lifts a confirmed-error quarantine.
+  return sql`not exists (select 1 from ${itemReports} join ${students} on ${students.familyId} = ${itemReports.familyId} where ${students.id} = ${studentId} and ${itemReports.status} = 'open' and ${itemReports.itemId} = ${items.contentId} and ${itemReports.itemVersion} >= ${items.version})`;
 }
 
 /** `base` narrowed to the items this pupil may be picked. */

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { itemReports, items } from '@revisionden/db';
-import { syncContent } from './learning/content-sync';
+import { syncContent, type ContentItem } from './learning/content-sync';
 import { quarantinedItemIds } from './routes/quarantine';
 import { createTestContext, jsonRequest, type TestContext } from './test/helpers';
 import { TEST_SUBJECT, testItems, testTopicTree } from './test/learning-fixtures';
@@ -17,9 +17,32 @@ type H = Record<string, string>;
 let t: TestContext;
 const DAY = 86_400_000;
 
+/** Made-up items to report (not educational content), so each report names a real item. */
+const extra = (id: string, version = 1): ContentItem => ({
+  ...testItems[1]!,
+  id,
+  topic: 'test-topic-b',
+  verification: { status: 'verified', version, checks: [] },
+});
+const REPORTABLE = [
+  'repeat-item',
+  'versioned-item',
+  'double-tap-item',
+  'cap-item-later',
+  ...Array.from({ length: 20 }, (_, i) => `cap-item-${i + 1}`),
+];
+const content = (overrides: ContentItem[] = []) => ({
+  topicTrees: [testTopicTree],
+  items: [
+    ...testItems.filter((i) => !overrides.some((o) => o.id === i.id)),
+    ...REPORTABLE.map((id) => extra(id)),
+    ...overrides,
+  ],
+});
+
 beforeAll(async () => {
   t = await createTestContext();
-  await syncContent(t.db, { topicTrees: [testTopicTree], items: testItems });
+  await syncContent(t.db, content());
 });
 afterAll(async () => {
   await t.close();
@@ -55,8 +78,8 @@ describe('one report per family per item version (F34)', () => {
       report(kid.headers, 'double-tap-item'),
     ]);
     expect(both.map((r) => r.status).sort()).toEqual([200, 201]);
-    const bodies = await Promise.all(both.map((r) => r.json()));
-    expect(bodies[0].reportId).toBe(bodies[1].reportId);
+    const bodies = (await Promise.all(both.map((r) => r.json()))) as { reportId: string }[];
+    expect(bodies[0]!.reportId).toBe(bodies[1]!.reportId);
     expect(await reportsFor('double-tap-item')).toHaveLength(1);
   });
 
@@ -67,6 +90,15 @@ describe('one report per family per item version (F34)', () => {
     expect((await report(one.headers, 'versioned-item', 2)).status).toBe(201);
     expect((await report(two.headers, 'versioned-item', 2)).status).toBe(201);
     expect(await reportsFor('versioned-item')).toHaveLength(3);
+  });
+});
+
+describe('reports name a real item (F34)', () => {
+  it('refuses a report of a content id that is not in the database, and hides nothing', async () => {
+    const kid = await t.familyStudent('unknown_item_kid', [TEST_SUBJECT]);
+    expect((await report(kid.headers, 'no-such-item')).status).toBe(404);
+    expect(await reportsFor('no-such-item')).toEqual([]);
+    expect((await quarantinedItemIds(t.db)).has('no-such-item')).toBe(false);
   });
 });
 
@@ -97,6 +129,14 @@ describe('a daily cap on reports that hide items for everyone (F34)', () => {
       );
     expect(await lesson(spammer.headers)).not.toContain(row!.id);
     expect(await lesson(other.headers)).toContain(row!.id);
+
+    // A newer version of the item lifts the family's own hide, as with a confirmed error.
+    const [card] = testItems.filter((i) => i.id === 'test-mc-0001');
+    await syncContent(
+      t.db,
+      content([{ ...card!, verification: { ...card!.verification, version: 2 } }]),
+    );
+    expect(await lesson(spammer.headers)).toContain(row!.id);
 
     // A day later the family's reports hide items for everyone again.
     t.clock.advance(DAY + 1000);
