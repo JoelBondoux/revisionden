@@ -7,9 +7,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 66 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["01000010", "0100 0010"]
-    },
+    "answer": { "accepted": ["01000010", "0100 0010"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "66 = 64 + 2. Put a 1 under each of those place values and a 0 under the others: 01000010. Keep the leading zeros so there are 8 bits.",
@@ -17,33 +15,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 1
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -51,7 +54,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -59,24 +62,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:50:58Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
-        },
-        {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:53:14Z",
-          "notes": "model answered \"01000010\"; expected \"01000010 | 0100 0010\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:53:15Z",
-          "notes": "no problems found"
+          "at": "2026-12-01T04:15:52Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -89,9 +76,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 235 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["11101011", "1110 1011"]
-    },
+    "answer": { "accepted": ["11101011", "1110 1011"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "235 = 128 + 64 + 32 + 8 + 2 + 1. Put a 1 under each of those place values and a 0 under the others: 11101011. Keep the leading zeros so there are 8 bits.",
@@ -99,33 +84,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 2
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -133,7 +123,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -141,8 +131,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:50:59Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -155,9 +145,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 237 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["11101101", "1110 1101"]
-    },
+    "answer": { "accepted": ["11101101", "1110 1101"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "237 = 128 + 64 + 32 + 8 + 4 + 1. Put a 1 under each of those place values and a 0 under the others: 11101101. Keep the leading zeros so there are 8 bits.",
@@ -165,33 +153,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 3
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -199,7 +192,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -207,8 +200,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:00Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -221,9 +214,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 180 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["10110100", "1011 0100"]
-    },
+    "answer": { "accepted": ["10110100", "1011 0100"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "180 = 128 + 32 + 16 + 4. Put a 1 under each of those place values and a 0 under the others: 10110100. Keep the leading zeros so there are 8 bits.",
@@ -231,33 +222,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 4
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -265,7 +261,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -273,8 +269,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:00Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:54Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -287,9 +283,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 238 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["11101110", "1110 1110"]
-    },
+    "answer": { "accepted": ["11101110", "1110 1110"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "238 = 128 + 64 + 32 + 8 + 4 + 2. Put a 1 under each of those place values and a 0 under the others: 11101110. Keep the leading zeros so there are 8 bits.",
@@ -297,33 +291,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 5
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -331,7 +330,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -339,8 +338,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:01Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:54Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -353,9 +352,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 32 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["00100000", "0010 0000"]
-    },
+    "answer": { "accepted": ["00100000", "0010 0000"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "32 = 32. Put a 1 under each of those place values and a 0 under the others: 00100000. Keep the leading zeros so there are 8 bits.",
@@ -363,33 +360,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 6
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -397,7 +399,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -405,8 +407,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:02Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:55Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }
@@ -419,9 +421,7 @@
     "learning_point": "alevel-cs-ocr-1-4-1-b-lp-denary-to-binary",
     "expected_seconds": 60,
     "prompt": "Write the denary number 233 as an 8-bit unsigned binary number.",
-    "answer": {
-      "accepted": ["11101001", "1110 1001"]
-    },
+    "answer": { "accepted": ["11101001", "1110 1001"] },
     "marks": 1,
     "hint": "Write the place values 128, 64, 32, 16, 8, 4, 2, 1 and take the biggest ones that fit.",
     "explanation": "233 = 128 + 64 + 32 + 8 + 1. Put a 1 under each of those place values and a 0 under the others: 11101001. Keep the leading zeros so there are 8 bits.",
@@ -429,33 +429,38 @@
     "checked_by": ["maths-engine", "author"],
     "citations": [
       {
-        "source_type": "specification",
+        "source_type": "location",
         "publisher": "Cambridge OCR",
         "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
         "document_ref": "H446 Version 3.0 (April 2026)",
         "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
-        "location": "2c. Content of Computer systems (Component 01), Data types, data structures and algorithms, 1.4.1 Data Types, point (b) (page 9; PDF page 15)",
-        "quote": "Represent positive integers in binary.",
-        "retrieved_at": "2026-11-27",
+        "location": "H446 1.4.1(b) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Number representations and bases",
+        "retrieved_at": "2026-12-01",
         "supports": ["question"],
-        "sha256": "8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44"
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": {
-      "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary",
-      "version": 1,
-      "seed": 7
-    },
+    "template": { "id": "alevel-cs-ocr-1-4-1-b-denary-to-binary", "version": 1, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
           "tool_version": "alevel-cs-ocr-1-4-1-b-denary-to-binary v1",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Generated from template alevel-cs-ocr-1-4-1-b-denary-to-binary (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
@@ -463,7 +468,7 @@
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-11-27T12:00:00Z",
+          "at": "2026-12-01T00:00:00Z",
           "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
         },
         {
@@ -471,8 +476,8 @@
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-11-27T11:51:03Z",
-          "notes": "citation 1: found on page 15 (sha256 8551bc2636fa4d8718d97901b462b0642b4bb6148e06407f662c507750764a44)"
+          "at": "2026-12-01T04:15:55Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
     }

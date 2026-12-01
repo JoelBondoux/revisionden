@@ -1,0 +1,4 @@
+### Changed
+
+- Sources (S5, lead ruling 2026-12-01): OCR documents are cited by location only (`source_type` `location`, for example `H446 1.4.1(b) (page 6; PDF page 12)`), with no quoted text, because OCR gives no permission to republish its specifications. All 111 H446 topic tree leaves are converted. The 119 A-Level Computer Science strand 1 items cite their leaf by location and now quote the DfE "GCE AS and A level subject content for computer science" (Open Government Licence v3.0); all 119 pass the quote check. The content validator's board guard now refuses a quoted OCR citation as well as a Pearson one, and the quote checker no longer fetches from `www.ocr.org.uk`.
+- Docs: the OCR terms research records the ruling and no longer says the change is "as for Pearson" (the citation form is the same; the reason differs).
