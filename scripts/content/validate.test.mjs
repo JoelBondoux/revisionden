@@ -413,6 +413,14 @@ test('verified content may keep a location citation without a quote', async () =
   assert.deepEqual(await check([item]), []);
 });
 
+test('UK legislation is an official source type for unit definitions (S4)', async () => {
+  const cited = {
+    ...numericItem,
+    citations: [citation(), citation({ source_type: 'legislation', publisher: 'UK Parliament' })],
+  };
+  assert.deepEqual(await check([cited]), []);
+});
+
 test('a distractor citation must point at a wrong option', async () => {
   const ok = { ...mc, citations: [citation({ supports: ['question', 'distractor:0'] })] };
   assert.deepEqual(await check([ok]), []);
@@ -561,7 +569,7 @@ test('the audit report lists every piece of content with its sources and status'
   assert.ok(report.some((r) => r.kind === 'topic-tree'));
 });
 
-test('the audit report does not count a location citation as a missing quote (decision 0019)', () => {
+test('the audit report does not count a location citation as a missing quote (decision 0013)', () => {
   const located = {
     ...numericItem,
     citations: [pearsonLocation(), quotedCitation()],
