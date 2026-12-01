@@ -69,6 +69,15 @@ committed (public repository); the quote checker caches it outside the repo.
   rule, shift fill rules, and AND/OR/XOR. These 70 items need individual human approval.
 - Model checks on a sample of 17 (one per template; OpenAI `gpt-5.4-2026-03-05` for blind answer
   and adversarial review, while Gemini is capped): see the PR for results.
+- Model checks re-run on a sample of 17 (the first item of each template), 2026-12-01, with the
+  location-aware reviewer (#507; OpenAI `gpt-5.4-2026-03-05`): blind answer 14 of 17,
+  adversarial review 10 of 17. Every failure was checked by code; none found a wrong answer.
+  The 3 blind failures are floating point items where the model's arithmetic was wrong. Review:
+  2 "factual errors" are false (binary addition 01's carries are 01111000; subtraction 01's
+  negation 00110110 is right); 4 floating point explanations state true intermediate values the
+  engine does not check (individual review). 1 real gap: hexadecimal to binary states "each
+  hexadecimal digit is exactly 4 bits" and the digit values, which no quote backs and no fact
+  declares (decision 0009); the hexadecimal templates should list them as facts (follow-up).
 - Floating point blind-answer failures (lead ruling 2026-11-27): the four sampled floating point
   items failed blind answer because the model's own arithmetic was wrong (it gave 9, then 4.5,
   for an item whose answer is 1.125). They go to individual review and are not re-run to get a

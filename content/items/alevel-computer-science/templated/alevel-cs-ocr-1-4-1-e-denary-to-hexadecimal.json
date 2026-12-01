@@ -64,6 +64,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:10Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:10Z",
+          "notes": "model answered \"B0\"; expected \"B0 | 0B0 | 0xB0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:11Z",
+          "notes": "no problems found"
         }
       ]
     }

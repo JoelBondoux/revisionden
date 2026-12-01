@@ -71,6 +71,22 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:16:33Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:49Z",
+          "notes": "model answered \"11101111\"; expected \"11101111 | 1110 1111\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:50Z",
+          "notes": "no problems found; relied on declared fact 1 (Combining bits with AND gives 1 only where both bits are 1, with OR gives 1 where either bit is 1, and with XOR gives 1 where the two bits are different.)"
         }
       ]
     }
