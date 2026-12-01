@@ -7,15 +7,8 @@
     "learning_point": "alevel-maths-h3-lp-evaluating-definite-integrals",
     "expected_seconds": 90,
     "prompt": "Find the value of the integral of 3x^2 - 2x with respect to x from x = 1 to x = 3.",
-    "answer": {
-      "value": "18"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "3x^2 - 2x",
-      "lower": "1",
-      "upper": "3"
-    },
+    "answer": { "value": "18" },
+    "verify": { "method": "integral", "function": "3x^2 - 2x", "lower": "1", "upper": "3" },
     "marks": 2,
     "hint": "Integrate first, without a constant. Then put in the top limit, put in the bottom limit, and subtract.",
     "explanation": "The integral is [x^3 - x^2] from 1 to 3. At x = 3 this is 27 - 9 = 18. At x = 1 it is 1 - 1 = 0. So the value is 18 - 0 = 18.",
@@ -98,16 +91,8 @@
     "learning_point": "alevel-maths-h3-lp-evaluating-definite-integrals",
     "expected_seconds": 100,
     "prompt": "Find the value of the integral of √x with respect to x from x = 0 to x = 4. Give your answer as a fraction.",
-    "answer": {
-      "value": "16/3",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "sqrt(x)",
-      "lower": "0",
-      "upper": "4"
-    },
+    "answer": { "value": "16/3", "form": "fraction" },
+    "verify": { "method": "integral", "function": "sqrt(x)", "lower": "0", "upper": "4" },
     "marks": 2,
     "hint": "Write the square root as the power 1/2 and integrate. Then put in the top limit, put in the bottom limit, and subtract.",
     "explanation": "√x = x^(1/2), which integrates to (2/3)x^(3/2). At x = 4 this is (2/3) × 8 = 16/3. At x = 0 it is 0. So the value is 16/3.",
@@ -190,15 +175,8 @@
     "learning_point": "alevel-maths-h3-lp-evaluating-definite-integrals",
     "expected_seconds": 90,
     "prompt": "Find the value of the integral of 4x^3 + 1 with respect to x from x = 1 to x = 2.",
-    "answer": {
-      "value": "16"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "4x^3 + 1",
-      "lower": "1",
-      "upper": "2"
-    },
+    "answer": { "value": "16" },
+    "verify": { "method": "integral", "function": "4x^3 + 1", "lower": "1", "upper": "2" },
     "marks": 2,
     "hint": "Integrate first, without a constant. Then put in the top limit, put in the bottom limit, and subtract.",
     "explanation": "The integral is [x^4 + x] from 1 to 2. At x = 2 this is 16 + 2 = 18. At x = 1 it is 1 + 1 = 2. So the value is 18 - 2 = 16.",
@@ -281,16 +259,8 @@
     "learning_point": "alevel-maths-h3-lp-area-under-a-curve",
     "expected_seconds": 110,
     "prompt": "The curve y = 4x - x^2 lies above the x-axis between x = 0 and x = 4. Find the area between the curve and the x-axis. Give your answer as a fraction.",
-    "answer": {
-      "value": "32/3",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "4x - x^2",
-      "lower": "0",
-      "upper": "4"
-    },
+    "answer": { "value": "32/3", "form": "fraction" },
+    "verify": { "method": "integral", "function": "4x - x^2", "lower": "0", "upper": "4" },
     "marks": 3,
     "hint": "The area under a curve that lies above the x-axis is the definite integral of y between the two values of x.",
     "explanation": "The area is the integral of 4x - x^2 from 0 to 4, which is [2x^2 - x^3/3] from 0 to 4. At x = 4 this is 32 - 64/3 = 32/3. At x = 0 it is 0. So the area is 32/3.",
@@ -373,15 +343,8 @@
     "learning_point": "alevel-maths-h3-lp-area-under-a-curve",
     "expected_seconds": 100,
     "prompt": "Find the area between the curve y = x^2 + 1, the x-axis and the lines x = 0 and x = 3.",
-    "answer": {
-      "value": "12"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "x^2 + 1",
-      "lower": "0",
-      "upper": "3"
-    },
+    "answer": { "value": "12" },
+    "verify": { "method": "integral", "function": "x^2 + 1", "lower": "0", "upper": "3" },
     "marks": 3,
     "hint": "The area under a curve that lies above the x-axis is the definite integral of y between the two values of x.",
     "explanation": "The area is the integral of x^2 + 1 from 0 to 3, which is [x^3/3 + x] from 0 to 3. At x = 3 this is 9 + 3 = 12. At x = 0 it is 0. So the area is 12.",
@@ -430,14 +393,6 @@
           "notes": "model answered \"12 square units\"; expected \"12\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:29:54Z",
-          "notes": "wrong_answer (answer): The correct area is ∫_0^3 (x^2 + 1) dx = [x^3/3 + x]_0^3 = (9 + 3) - 0 = 12, so the numerical answer 12 is arithmetically correct; however the item asks for the area between the curve, the x-axis, and x=0 to x=3, which is 12. No problem here.; factual_error (explanation): The explanation evaluates the integral as [x^3/3 + x] from 0 to 3, then states 'At x = 3 this is 9 + 3 = 12. At x = 0 it is 0. So the area is 12.' This calculation is correct, so there is no factual error. However, the review requires reporting only actual problems; this item contains none."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -452,6 +407,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:24Z",
+          "notes": "wrong_answer (answer): The correct area is ∫_0^3 (x^2 + 1) dx = [x^3/3 + x]_0^3 = (9 + 3) - 0 = 12, so the numerical answer 12 is correct; however the prompt asks for the area between the curve, the x-axis, and x=0 to x=3, which is indeed 12. No issue with the answer itself. The actual problem is in the explanation's arithmetic? Rechecking shows the explanation also gives 12 correctly. Therefore no wrong_answer here.; factual_error (explanation): The explanation states that the area is [x^3/3 + x] from 0 to 3, then evaluates at x = 3 as 9 + 3 = 12 and at x = 0 as 0, so the area is 12. This is mathematically correct. No factual error found in the calculation. However, the explanation uses integration facts supported by the specification, so there is no issue.; confidence low"
         }
       ]
     }
@@ -464,15 +427,8 @@
     "learning_point": "alevel-maths-h3-lp-area-under-a-curve",
     "expected_seconds": 110,
     "prompt": "Find the area between the curve y = 6√x, the x-axis and the lines x = 1 and x = 4.",
-    "answer": {
-      "value": "28"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "6sqrt(x)",
-      "lower": "1",
-      "upper": "4"
-    },
+    "answer": { "value": "28" },
+    "verify": { "method": "integral", "function": "6sqrt(x)", "lower": "1", "upper": "4" },
     "marks": 3,
     "hint": "The area under a curve that lies above the x-axis is the definite integral of y between the two values of x. Write the square root as the power 1/2 before you integrate.",
     "explanation": "6√x = 6x^(1/2), which integrates to 4x^(3/2). At x = 4 this is 4 × 8 = 32. At x = 1 it is 4. So the area is 32 - 4 = 28.",
@@ -555,16 +511,8 @@
     "learning_point": "alevel-maths-h3-lp-area-between-two-curves",
     "expected_seconds": 150,
     "prompt": "The line y = x + 6 and the curve y = x^2 meet where x = -2 and x = 3, and the line is above the curve between these points. Find the area enclosed between them. Give your answer as a fraction.",
-    "answer": {
-      "value": "125/6",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "(x + 6) - x^2",
-      "lower": "-2",
-      "upper": "3"
-    },
+    "answer": { "value": "125/6", "form": "fraction" },
+    "verify": { "method": "integral", "function": "(x + 6) - x^2", "lower": "-2", "upper": "3" },
     "marks": 4,
     "hint": "Between the two crossing points, subtract the lower graph from the upper graph. Then integrate the difference between the two values of x.",
     "explanation": "The area is the integral of (x + 6) - x^2 from -2 to 3, which is [x^2/2 + 6x - x^3/3]. At x = 3 this is 9/2 + 18 - 9 = 27/2. At x = -2 it is 2 - 12 + 8/3 = -22/3. So the area is 27/2 + 22/3 = 125/6.",
@@ -605,14 +553,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:30:00Z",
-          "notes": "model answered \"125/6 square units\"; expected \"125/6\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -635,6 +575,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:26Z",
+          "notes": "model answered \"125/6\"; expected \"125/6\""
         }
       ]
     }
@@ -647,16 +595,8 @@
     "learning_point": "alevel-maths-h3-lp-area-between-two-curves",
     "expected_seconds": 150,
     "prompt": "The line y = 4x and the curve y = x^2 meet where x = 0 and x = 4, and the line is above the curve between these points. Find the area enclosed between them. Give your answer as a fraction.",
-    "answer": {
-      "value": "32/3",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "4x - x^2",
-      "lower": "0",
-      "upper": "4"
-    },
+    "answer": { "value": "32/3", "form": "fraction" },
+    "verify": { "method": "integral", "function": "4x - x^2", "lower": "0", "upper": "4" },
     "marks": 4,
     "hint": "Between the two crossing points, subtract the lower graph from the upper graph. Then integrate the difference between the two values of x.",
     "explanation": "The area is the integral of 4x - x^2 from 0 to 4, which is [2x^2 - x^3/3]. At x = 4 this is 32 - 64/3 = 32/3. At x = 0 it is 0. So the area is 32/3.",
@@ -697,14 +637,6 @@
           "notes": "citation 1: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:30:03Z",
-          "notes": "model answered \"\\(\\frac{32}{3}\\) square units\"; expected \"32/3\""
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
@@ -727,6 +659,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:29Z",
+          "notes": "model answered \"32/3 square units\"; expected \"32/3\""
         }
       ]
     }
@@ -739,16 +679,8 @@
     "learning_point": "alevel-maths-h3-lp-area-between-two-curves",
     "expected_seconds": 150,
     "prompt": "The line y = x + 2 and the curve y = x^2 meet where x = -1 and x = 2, and the line is above the curve between these points. Find the area enclosed between them. Give your answer as a fraction.",
-    "answer": {
-      "value": "9/2",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "(x + 2) - x^2",
-      "lower": "-1",
-      "upper": "2"
-    },
+    "answer": { "value": "9/2", "form": "fraction" },
+    "verify": { "method": "integral", "function": "(x + 2) - x^2", "lower": "-1", "upper": "2" },
     "marks": 4,
     "hint": "Between the two crossing points, subtract the lower graph from the upper graph. Then integrate the difference between the two values of x.",
     "explanation": "The area is the integral of (x + 2) - x^2 from -1 to 2, which is [x^2/2 + 2x - x^3/3]. At x = 2 this is 2 + 4 - 8/3 = 10/3. At x = -1 it is 1/2 - 2 + 1/3 = -7/6. So the area is 10/3 + 7/6 = 9/2.",

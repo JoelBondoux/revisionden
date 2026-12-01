@@ -7,15 +7,8 @@
     "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
     "expected_seconds": 90,
     "prompt": "The gradient of a curve is dy/dx = 6x^2 - 4x. Find the increase in y as x increases from 1 to 2.",
-    "answer": {
-      "value": "8"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "6x^2 - 4x",
-      "lower": "1",
-      "upper": "2"
-    },
+    "answer": { "value": "8" },
+    "verify": { "method": "integral", "function": "6x^2 - 4x", "lower": "1", "upper": "2" },
     "marks": 2,
     "hint": "Integrating the gradient gives back the original function. The change in y is the definite integral of dy/dx between the two values of x.",
     "explanation": "The increase in y is the integral of 6x^2 - 4x from 1 to 2. This is [2x^3 - 2x^2] from 1 to 2 = (16 - 8) - (2 - 2) = 8.",
@@ -98,15 +91,8 @@
     "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
     "expected_seconds": 90,
     "prompt": "The gradient of a curve is dy/dx = 3x^2 + 2. Find the increase in y as x increases from 0 to 2.",
-    "answer": {
-      "value": "12"
-    },
-    "verify": {
-      "method": "integral",
-      "function": "3x^2 + 2",
-      "lower": "0",
-      "upper": "2"
-    },
+    "answer": { "value": "12" },
+    "verify": { "method": "integral", "function": "3x^2 + 2", "lower": "0", "upper": "2" },
     "marks": 2,
     "hint": "Integrating the gradient gives back the original function. The change in y is the definite integral of dy/dx between the two values of x.",
     "explanation": "The increase in y is the integral of 3x^2 + 2 from 0 to 2. This is [x^3 + 2x] from 0 to 2 = (8 + 4) - 0 = 12.",
@@ -155,14 +141,6 @@
           "notes": "model answered \"12\"; expected \"12\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:29:47Z",
-          "notes": "unsupported_claim (question): The question requires using the gradient function dy/dx to find the increase in y over an interval, which relies on interpreting change in y as a definite integral of the derivative. The only quoted source given is 'Know and use the Fundamental Theorem of Calculus', and no source is quoted to support the specific claim that the increase in y from x=0 to x=2 can be found from dy/dx in this way.; unsupported_claim (hint): The hint states 'Integrating the gradient gives back the original function' and 'The change in y is the definite integral of dy/dx between the two values of x.' These are factual mathematical claims not explicitly backed by the quoted source as given. Under the instruction, new factual claims in the hint need a quoted source.; unsupported_claim (explanation): The explanation states 'The increase in y is the integral of 3x^2 + 2 from 0 to 2.' This is a factual mathematical claim needing support from the quoted sources, but the only quoted source is too general as presented to back this specific statement.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -177,6 +155,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method integral)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:13Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'The increase in y is the integral of 3x^2 + 2 from 0 to 2.' This uses the idea that the change in y equals the definite integral of dy/dx over the interval, but the only cited source is 'Know and use the Fundamental Theorem of Calculus'. No quoted source is provided to back this specific claim in the item review framework.; confidence medium"
         }
       ]
     }
@@ -189,9 +175,7 @@
     "learning_point": "alevel-maths-h1-lp-change-as-a-definite-integral",
     "expected_seconds": 100,
     "prompt": "Water flows into a tank so that the volume V litres after t minutes satisfies dV/dt = 12t - 3t^2. Find the increase in V between t = 1 and t = 3.",
-    "answer": {
-      "value": "22"
-    },
+    "answer": { "value": "22" },
     "verify": {
       "method": "integral",
       "function": "12t - 3t^2",
@@ -281,15 +265,8 @@
     "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
     "expected_seconds": 130,
     "prompt": "A curve has gradient dy/dx = 6x^2 - 4x and passes through the point (1, 5). Find y in terms of x.",
-    "answer": {
-      "expression": "2x^3 - 2x^2 + 5",
-      "subject": "y"
-    },
-    "verify": {
-      "method": "differential_equation",
-      "rhs": "6x^2 - 4x",
-      "through": ["1", "5"]
-    },
+    "answer": { "expression": "2x^3 - 2x^2 + 5", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "6x^2 - 4x", "through": ["1", "5"] },
     "marks": 3,
     "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
     "explanation": "Integrating, y = 2x^3 - 2x^2 + c. At (1, 5): 5 = 2 - 2 + c, so c = 5. So y = 2x^3 - 2x^2 + 5.",
@@ -338,14 +315,6 @@
           "notes": "model answered \"y = 2x^3 - 2x^2 + 5\"; expected \"2x^3 - 2x^2 + 5\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:29:58Z",
-          "notes": "unsupported_claim (question): The prompt asks candidates to 'Find y in terms of x' from a given derivative and a point, which requires using indefinite integration and a constant of integration. The only cited source is 'Know and use the Fundamental Theorem of Calculus', which does not explicitly support this claim or method.; unsupported_claim (explanation): The explanation states 'Integrating, y = 2x^3 - 2x^2 + c.' This uses indefinite integration and introduction of a constant of integration, but the only quoted source is 'Know and use the Fundamental Theorem of Calculus', which does not explicitly back this step.; unsupported_claim (explanation): The explanation uses substitution of the point '(1, 5)' into the integrated function to determine the constant c. That method is not supported by the quoted source provided.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -360,6 +329,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:18Z",
+          "notes": "unsupported_claim (question): The task requires finding y from dy/dx and a point, i.e. finding an antiderivative and using a constant of integration. The only quoted source given is 'Know and use the Fundamental Theorem of Calculus', which does not explicitly support indefinite integration or solving for the constant from an initial condition.; unsupported_claim (explanation): The explanation claims 'Integrating, y = 2x^3 - 2x^2 + c'. This uses indefinite integration/power rule content not explicitly supported by the only quoted source, which is just 'Know and use the Fundamental Theorem of Calculus'.; confidence medium"
         }
       ]
     }
@@ -372,15 +349,8 @@
     "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
     "expected_seconds": 130,
     "prompt": "A curve has gradient dy/dx = 3x^2 + 2 and passes through the point (2, 15). Find y in terms of x.",
-    "answer": {
-      "expression": "x^3 + 2x + 3",
-      "subject": "y"
-    },
-    "verify": {
-      "method": "differential_equation",
-      "rhs": "3x^2 + 2",
-      "through": ["2", "15"]
-    },
+    "answer": { "expression": "x^3 + 2x + 3", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "3x^2 + 2", "through": ["2", "15"] },
     "marks": 3,
     "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
     "explanation": "Integrating, y = x^3 + 2x + c. At (2, 15): 15 = 8 + 4 + c, so c = 3. So y = x^3 + 2x + 3.",
@@ -463,15 +433,8 @@
     "learning_point": "alevel-maths-h1-lp-curve-through-a-point",
     "expected_seconds": 130,
     "prompt": "A curve has gradient dy/dx = 8x^3 - 1 and passes through the point (1, 4). Find y in terms of x.",
-    "answer": {
-      "expression": "2x^4 - x + 3",
-      "subject": "y"
-    },
-    "verify": {
-      "method": "differential_equation",
-      "rhs": "8x^3 - 1",
-      "through": ["1", "4"]
-    },
+    "answer": { "expression": "2x^4 - x + 3", "subject": "y" },
+    "verify": { "method": "differential_equation", "rhs": "8x^3 - 1", "through": ["1", "4"] },
     "marks": 3,
     "hint": "Integrate dy/dx to get y with a constant of integration. Then put in the coordinates of the point to find the constant.",
     "explanation": "Integrating, y = 2x^4 - x + c. At (1, 4): 4 = 2 - 1 + c, so c = 3. So y = 2x^4 - x + 3.",
@@ -520,14 +483,6 @@
           "notes": "model answered \"y = 2x^4 - x + 3\"; expected \"2x^4 - x + 3\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T05:30:07Z",
-          "notes": "unsupported_claim (question): The task requires integrating dy/dx = 8x^3 - 1 and using a point to determine the constant of integration, but the only cited source is 'Know and use the Fundamental Theorem of Calculus'. That source does not explicitly support finding an antiderivative of a polynomial or solving for a constant of integration from a point.; unsupported_claim (answer): The answer y = 2x^4 - x + 3 is mathematically correct, but the quoted source does not specifically support the antiderivative rule used or determining the integration constant from the condition that the curve passes through (1, 4).; unsupported_claim (explanation): The explanation states 'Integrating, y = 2x^4 - x + c' and then substitutes the point to find c = 3. These are valid mathematical steps, but the quoted source only mentions the Fundamental Theorem of Calculus and does not explicitly back up indefinite integration of a polynomial or finding a constant of integration from a given point."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -542,6 +497,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer worked out by the engine (verify.method differential_equation)",
           "at": "2026-12-01T05:36:22Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:22Z",
+          "notes": "unsupported_claim (question): The item requires integrating dy/dx = 8x^3 - 1 to recover y, but the only quoted source given is 'Know and use the Fundamental Theorem of Calculus'. That source does not explicitly support the rule used here for finding an antiderivative term-by-term, so the mathematical content needed for the question is not backed by the quoted official source.; unsupported_claim (explanation): The step 'Integrating, y = 2x^4 - x + c' is a factual mathematical claim, but the quoted source only states 'Know and use the Fundamental Theorem of Calculus' and does not explicitly support this antiderivative calculation. Under the requirement to check claims against the quoted sources, this step is unsupported by the provided source.; confidence medium"
         }
       ]
     }

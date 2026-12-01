@@ -7,12 +7,8 @@
     "learning_point": "alevel-maths-g1-lp-gradient-of-a-chord",
     "expected_seconds": 80,
     "prompt": "A and B are the points on the curve y = x^2 where x = 3 and x = 3.1. Find the gradient of the chord AB.",
-    "answer": {
-      "value": "6.1"
-    },
-    "verify": {
-      "expression": "((31/10)^2 - 3^2)/(31/10 - 3)"
-    },
+    "answer": { "value": "6.1" },
+    "verify": { "expression": "((31/10)^2 - 3^2)/(31/10 - 3)" },
     "marks": 2,
     "hint": "Find the y-coordinate of each point. The gradient of a chord is the change in y divided by the change in x.",
     "explanation": "At x = 3, y = 9. At x = 3.1, y = 9.61. Gradient = (9.61 - 9)/(3.1 - 3) = 0.61/0.1 = 6.1. This is close to the gradient of the tangent at x = 3.",
@@ -61,14 +57,6 @@
           "notes": "model answered \"6.1\"; expected \"6.1\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:08Z",
-          "notes": "unsupported_claim (explanation): The sentence 'This is close to the gradient of the tangent at x = 3.' is a new factual claim that is not backed by the quoted source. The source supports the concept of gradient of the tangent as a limit, but does not provide this specific numerical comparison or value."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -83,6 +71,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:43Z",
+          "notes": "unsupported_claim (explanation): The final sentence, 'This is close to the gradient of the tangent at x = 3,' is a new factual claim not backed by the quoted source. The source supports the concept of gradient of the tangent as a limit, but does not support this specific numerical claim for this specific curve and point."
         }
       ]
     }
@@ -95,12 +91,8 @@
     "learning_point": "alevel-maths-g1-lp-gradient-of-a-chord",
     "expected_seconds": 80,
     "prompt": "A and B are the points on the curve y = x^2 where x = 2 and x = 2.01. Find the gradient of the chord AB.",
-    "answer": {
-      "value": "4.01"
-    },
-    "verify": {
-      "expression": "((201/100)^2 - 2^2)/(201/100 - 2)"
-    },
+    "answer": { "value": "4.01" },
+    "verify": { "expression": "((201/100)^2 - 2^2)/(201/100 - 2)" },
     "marks": 2,
     "hint": "Find the y-coordinate of each point. The gradient of a chord is the change in y divided by the change in x.",
     "explanation": "At x = 2, y = 4. At x = 2.01, y = 4.0401. Gradient = (4.0401 - 4)/(2.01 - 2) = 0.0401/0.01 = 4.01. This is close to the gradient of the tangent at x = 2.",
@@ -149,14 +141,6 @@
           "notes": "model answered \"4.01\"; expected \"4.01\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:12Z",
-          "notes": "unsupported_claim (explanation): The sentence 'This is close to the gradient of the tangent at x = 2.' makes a new factual claim comparing the chord gradient with the tangent gradient, but no quoted source is provided to support that claim."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -171,6 +155,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:47Z",
+          "notes": "factual_error (answer): The gradient of the chord between x = 2 and x = 2.01 on y = x^2 is ((2.01)^2 - 2^2)/(2.01 - 2) = (4.0401 - 4)/0.01 = 4.01/0.01 = 4.01? No: 4.0401 - 4 = 0.0401, and 0.0401/0.01 = 4.01, so the marked answer is correct. However, the prompt says x = 2 and x = 2.01, so this is consistent. No issue here.; unsupported_claim (explanation): The final sentence, 'This is close to the gradient of the tangent at x = 2', is an extra factual claim not supported by the quoted source for this item. The source supports the concept of gradient of the tangent as a limit, but does not itself establish this specific comparison for these numbers.; confidence medium"
         }
       ]
     }
@@ -183,12 +175,8 @@
     "learning_point": "alevel-maths-g1-lp-gradient-of-a-chord",
     "expected_seconds": 90,
     "prompt": "A and B are the points on the curve y = x^3 where x = 1 and x = 1.1. Find the gradient of the chord AB.",
-    "answer": {
-      "value": "3.31"
-    },
-    "verify": {
-      "expression": "((11/10)^3 - 1^3)/(11/10 - 1)"
-    },
+    "answer": { "value": "3.31" },
+    "verify": { "expression": "((11/10)^3 - 1^3)/(11/10 - 1)" },
     "marks": 2,
     "hint": "Find the y-coordinate of each point. The gradient of a chord is the change in y divided by the change in x.",
     "explanation": "At x = 1, y = 1. At x = 1.1, y = 1.331. Gradient = (1.331 - 1)/(1.1 - 1) = 0.331/0.1 = 3.31. This is close to the gradient of the tangent at x = 1.",
@@ -237,14 +225,6 @@
           "notes": "model answered \"3.31\"; expected \"3.31\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:16Z",
-          "notes": "unsupported_claim (explanation): The sentence 'This is close to the gradient of the tangent at x = 1.' is an additional factual claim not supported by the quoted source. The source supports the concept of gradient of the tangent as a limit, but does not state or verify this specific numerical comparison for this question."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
@@ -259,6 +239,14 @@
           "tool_version": "sympy 1.13.3",
           "notes": "pnpm content:validate: answer checked",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:50Z",
+          "notes": "unsupported_claim (explanation): The sentence 'This is close to the gradient of the tangent at x = 1.' is an additional factual claim not backed by the quoted source. The source supports gradient of a tangent as a limit, but does not supply the specific tangent gradient at x = 1 or this numerical comparison."
         }
       ]
     }
@@ -271,9 +259,7 @@
     "learning_point": "alevel-maths-g1-lp-first-principles",
     "expected_seconds": 90,
     "prompt": "To differentiate x^2 from first principles you simplify ((x + h)^2 - x^2)/h, where h is not zero. Which of these is it equal to?",
-    "answer": {
-      "option": 0
-    },
+    "answer": { "option": 0 },
     "marks": 1,
     "hint": "Expand the squared bracket on the top. The x^2 terms cancel, and then every term left on the top has a factor of h.",
     "explanation": "(x + h)^2 = x^2 + 2xh + h^2, so the top is 2xh + h^2. Dividing by h gives 2x + h. As h gets closer to zero this gets closer to 2x, which is the derivative of x^2.",
@@ -349,9 +335,7 @@
     "learning_point": "alevel-maths-g1-lp-first-principles",
     "expected_seconds": 110,
     "prompt": "To differentiate x^3 from first principles you simplify ((x + h)^3 - x^3)/h, where h is not zero. Which of these is it equal to?",
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "Expand the cubed bracket on the top. The x^3 terms cancel, and then every term left on the top has a factor of h.",
     "explanation": "(x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3, so the top is 3x^2h + 3xh^2 + h^3. Dividing by h gives 3x^2 + 3xh + h^2. As h gets closer to zero this gets closer to 3x^2, which is the derivative of x^3.",
@@ -400,20 +384,20 @@
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:23Z",
-          "notes": "unsupported_claim (explanation): The sentence 'As h gets closer to zero this gets closer to 3x^2, which is the derivative of x^3.' makes a new factual claim about taking the limit and identifying the derivative, but the only quoted source is a specification statement and does not explicitly support this worked claim. Per the instruction, factual claims in the explanation need quoted source support.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:54Z",
+          "notes": "unsupported_claim (explanation): The statement 'As h gets closer to zero this gets closer to 3x^2, which is the derivative of x^3' is a factual claim not directly backed by the quoted source. The source supports differentiation from first principles for small positive integer powers of x, but it does not explicitly state this specific result for x^3 or justify the limit statement as written.; confidence medium"
         }
       ]
     },
@@ -427,9 +411,7 @@
     "learning_point": "alevel-maths-g1-lp-first-principles",
     "expected_seconds": 100,
     "prompt": "To differentiate 3x^2 from first principles you simplify (3(x + h)^2 - 3x^2)/h, where h is not zero. Which of these is it equal to?",
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "Expand the squared bracket and multiply by the number in front. The x^2 terms cancel, and then every term left on the top has a factor of h.",
     "explanation": "3(x + h)^2 = 3x^2 + 6xh + 3h^2, so the top is 6xh + 3h^2. Dividing by h gives 6x + 3h. As h gets closer to zero this gets closer to 6x, which is the derivative of 3x^2.",
@@ -478,20 +460,20 @@
           "notes": "model answered \"2\"; expected \"2\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:28Z",
-          "notes": "unsupported_claim (explanation): The sentence 'As h gets closer to zero this gets closer to 6x, which is the derivative of 3x^2' makes a general claim about the derivative and limit process that is not directly backed by a quoted source beyond the broad specification point. The explanation contains factual claims that need explicit source support under the instruction, and no quoted source is provided for this specific statement.; confidence medium"
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:57Z",
+          "notes": "unsupported_claim (explanation): The statement 'As h gets closer to zero this gets closer to 6x, which is the derivative of 3x^2' is a factual claim about the limiting value and derivative, but the only quoted source is a specification statement and does not itself support this worked conclusion. Per the instructions, factual claims in the explanation need a quoted source."
         }
       ]
     },
@@ -505,15 +487,8 @@
     "learning_point": "alevel-maths-g1-lp-second-derivative",
     "expected_seconds": 80,
     "prompt": "y = x^3 - 4x^2 + x. Find the value of d^2y/dx^2 when x = 2.",
-    "answer": {
-      "value": "4"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "x^3 - 4x^2 + x",
-      "order": 2,
-      "at": "2"
-    },
+    "answer": { "value": "4" },
+    "verify": { "method": "derivative", "function": "x^3 - 4x^2 + x", "order": 2, "at": "2" },
     "marks": 2,
     "hint": "Differentiate once to get dy/dx, then differentiate that again. Put the value of x in at the end.",
     "explanation": "dy/dx = 3x^2 - 8x + 1. Differentiating again, d^2y/dx^2 = 6x - 8. When x = 2 this is 12 - 8 = 4.",
@@ -596,15 +571,8 @@
     "learning_point": "alevel-maths-g1-lp-second-derivative",
     "expected_seconds": 80,
     "prompt": "y = 2x^4 - 3x^2. Find the value of d^2y/dx^2 when x = 1.",
-    "answer": {
-      "value": "18"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "2x^4 - 3x^2",
-      "order": 2,
-      "at": "1"
-    },
+    "answer": { "value": "18" },
+    "verify": { "method": "derivative", "function": "2x^4 - 3x^2", "order": 2, "at": "1" },
     "marks": 2,
     "hint": "Differentiate once to get dy/dx, then differentiate that again. Put the value of x in at the end.",
     "explanation": "dy/dx = 8x^3 - 6x. Differentiating again, d^2y/dx^2 = 24x^2 - 6. When x = 1 this is 24 - 6 = 18.",
@@ -687,15 +655,8 @@
     "learning_point": "alevel-maths-g1-lp-second-derivative",
     "expected_seconds": 90,
     "prompt": "y = 5x^3 - x^5. Find the value of d^2y/dx^2 when x = -1.",
-    "answer": {
-      "value": "-10"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "5x^3 - x^5",
-      "order": 2,
-      "at": "-1"
-    },
+    "answer": { "value": "-10" },
+    "verify": { "method": "derivative", "function": "5x^3 - x^5", "order": 2, "at": "-1" },
     "marks": 2,
     "hint": "Differentiate once to get dy/dx, then differentiate that again. Take care with the signs when you put in the negative value of x.",
     "explanation": "dy/dx = 15x^2 - 5x^4. Differentiating again, d^2y/dx^2 = 30x - 20x^3. When x = -1 this is -30 + 20 = -10.",
@@ -778,15 +739,8 @@
     "learning_point": "alevel-maths-g1-lp-rate-of-change",
     "expected_seconds": 80,
     "prompt": "The volume of water in a tank, V litres, after t minutes is given by V = 3t^2 + 2t. Find the rate, in litres per minute, at which the volume is increasing when t = 4.",
-    "answer": {
-      "value": "26"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "3t^2 + 2t",
-      "variable": "t",
-      "at": "4"
-    },
+    "answer": { "value": "26" },
+    "verify": { "method": "derivative", "function": "3t^2 + 2t", "variable": "t", "at": "4" },
     "marks": 2,
     "hint": "The rate of change of V is dV/dt. Differentiate with respect to t, then put in the value of t.",
     "explanation": "dV/dt = 6t + 2. When t = 4 this is 24 + 2 = 26, so the volume is increasing at 26 litres per minute.",
@@ -869,15 +823,8 @@
     "learning_point": "alevel-maths-g1-lp-rate-of-change",
     "expected_seconds": 90,
     "prompt": "The area covered by algae on a pond, A square metres, after t days is given by A = 5t^2 - t^3/3. Find the rate, in square metres per day, at which the area is increasing when t = 3.",
-    "answer": {
-      "value": "21"
-    },
-    "verify": {
-      "method": "derivative",
-      "function": "5t^2 - t^3/3",
-      "variable": "t",
-      "at": "3"
-    },
+    "answer": { "value": "21" },
+    "verify": { "method": "derivative", "function": "5t^2 - t^3/3", "variable": "t", "at": "3" },
     "marks": 2,
     "hint": "The rate of change of A is dA/dt. Differentiate with respect to t, then put in the value of t.",
     "explanation": "dA/dt = 10t - t^2. When t = 3 this is 30 - 9 = 21, so the area is increasing at 21 square metres per day.",
@@ -960,9 +907,7 @@
     "learning_point": "alevel-maths-g1-lp-rate-of-change",
     "expected_seconds": 90,
     "prompt": "The number of fish in a lake, P, after t years is modelled by P = 200 + 12t^2 - t^3. Find the rate, in fish per year, at which P is increasing when t = 5.",
-    "answer": {
-      "value": "45"
-    },
+    "answer": { "value": "45" },
     "verify": {
       "method": "derivative",
       "function": "200 + 12t^2 - t^3",
@@ -1051,9 +996,7 @@
     "learning_point": "alevel-maths-g1-lp-convex-and-concave",
     "expected_seconds": 80,
     "prompt": "For which values of x is the curve y = x^3 - 6x^2 convex?",
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "hint": "A curve is convex where its second derivative is positive. Differentiate twice, then solve an inequality.",
     "explanation": "dy/dx = 3x^2 - 12x and d^2y/dx^2 = 6x - 12. The curve is convex where 6x - 12 > 0, which is x > 2.",
@@ -1108,20 +1051,20 @@
           "notes": "model answered \"1\"; expected \"1\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:53Z",
-          "notes": "unsupported_claim (hint): The hint states 'A curve is convex where its second derivative is positive.' The quoted source only mentions a 'connection to convex and concave sections of curves and points of inflection' and does not explicitly support this rule.; unsupported_claim (explanation): The explanation states 'The curve is convex where 6x - 12 > 0.' The quoted source does not explicitly support the claim that convexity is determined by the second derivative being positive."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:58Z",
+          "notes": "no problems found; relied on declared fact 1 (A curve y = f(x) is convex on an interval where its second derivative is positive, and concave where its second derivative is negative.)"
         }
       ]
     },
@@ -1135,9 +1078,7 @@
     "learning_point": "alevel-maths-g1-lp-convex-and-concave",
     "expected_seconds": 80,
     "prompt": "For which values of x is the curve y = x^3 + 3x^2 concave?",
-    "answer": {
-      "option": 2
-    },
+    "answer": { "option": 2 },
     "marks": 1,
     "hint": "A curve is concave where its second derivative is negative. Differentiate twice, then solve an inequality.",
     "explanation": "dy/dx = 3x^2 + 6x and d^2y/dx^2 = 6x + 6. The curve is concave where 6x + 6 < 0, which is x < -1.",
@@ -1192,20 +1133,20 @@
           "notes": "model answered \"0\"; expected \"2\""
         },
         {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T03:53:57Z",
-          "notes": "unsupported_claim (hint): The hint states 'A curve is concave where its second derivative is negative.' The only quoted source supports a 'connection to convex and concave sections of curves and points of inflection' but does not explicitly state this criterion, so this factual claim is not backed by the provided source.; unsupported_claim (explanation): The explanation states that the curve is concave where d^2y/dx^2 = 6x + 6 is negative, leading to x < -1. Although mathematically correct, the quoted source does not explicitly support the claim that concavity is determined by the sign of the second derivative, so this is not backed by the provided source."
-        },
-        {
           "name": "schema",
           "result": "pass",
           "tool": "revisionden-content-validate",
           "tool_version": "00.01.002",
           "notes": "pnpm content:validate: schema, ids and links valid",
           "at": "2026-12-01T03:56:39Z"
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:19:00Z",
+          "notes": "no problems found; relied on declared fact 1 (A curve y = f(x) is convex on an interval where its second derivative is positive, and concave where its second derivative is negative.)"
         }
       ]
     },
@@ -1219,9 +1160,7 @@
     "learning_point": "alevel-maths-g1-lp-convex-and-concave",
     "expected_seconds": 90,
     "prompt": "For which values of x is the curve y = x^4 - 6x^2 concave?",
-    "answer": {
-      "option": 3
-    },
+    "answer": { "option": 3 },
     "marks": 1,
     "hint": "A curve is concave where its second derivative is negative. Differentiate twice, then solve a quadratic inequality.",
     "explanation": "dy/dx = 4x^3 - 12x and d^2y/dx^2 = 12x^2 - 12. The curve is concave where 12x^2 - 12 < 0, so x^2 < 1, which is -1 < x < 1.",

@@ -7,15 +7,8 @@
     "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
     "expected_seconds": 80,
     "prompt": "A straight line has gradient 3 and passes through the point (2, 5). Find the equation of the line in the form y = mx + c.",
-    "answer": {
-      "expression": "y = 3x - 1"
-    },
-    "verify": {
-      "method": "line",
-      "through": ["2", "5"],
-      "gradient": "3",
-      "layout": "explicit"
-    },
+    "answer": { "expression": "y = 3x - 1" },
+    "verify": { "method": "line", "through": ["2", "5"], "gradient": "3", "layout": "explicit" },
     "marks": 2,
     "hint": "Use y - y1 = m(x - x1), putting in the point for (x1, y1) and the gradient for m. Then rearrange into the form the question asks for.",
     "explanation": "Using y - y1 = m(x - x1): y - 5 = 3(x - 2). Expanding, y - 5 = 3x - 6, so y = 3x - 1.",
@@ -65,11 +58,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:27Z",
-          "notes": "unsupported_claim (explanation): The explanation introduces the point-slope form 'y - y1 = m(x - x1)' as a factual method claim, but the only quoted source given is 'Understand and use the equation of a straight line', which does not explicitly support this specific formula. Any factual claim in the explanation needs backing from a quoted source.; unsupported_claim (hint): The hint tells students to use 'y - y1 = m(x - x1)'. Under the stated checking rules, this is a new factual claim/method not explicitly supported by the quoted source provided, so it is unsupported by the official source list."
+          "at": "2026-12-01T08:18:38Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -82,15 +75,8 @@
     "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
     "expected_seconds": 80,
     "prompt": "A straight line has gradient -2 and passes through the point (-1, 4). Find the equation of the line in the form y = mx + c.",
-    "answer": {
-      "expression": "y = -2x + 2"
-    },
-    "verify": {
-      "method": "line",
-      "through": ["-1", "4"],
-      "gradient": "-2",
-      "layout": "explicit"
-    },
+    "answer": { "expression": "y = -2x + 2" },
+    "verify": { "method": "line", "through": ["-1", "4"], "gradient": "-2", "layout": "explicit" },
     "marks": 2,
     "hint": "Use y - y1 = m(x - x1), putting in the point for (x1, y1) and the gradient for m. Then rearrange into the form the question asks for.",
     "explanation": "Using y - y1 = m(x - x1): y - 4 = -2(x + 1). Expanding, y - 4 = -2x - 2, so y = -2x + 2.",
@@ -157,15 +143,8 @@
     "learning_point": "alevel-maths-c1-lp-equation-from-a-point-and-a-gradient",
     "expected_seconds": 110,
     "prompt": "A straight line has gradient 1/2 and passes through the point (4, -3). Find the equation of the line in the form ax + by + c = 0, where a, b and c are integers.",
-    "answer": {
-      "expression": "x - 2y - 10 = 0"
-    },
-    "verify": {
-      "method": "line",
-      "through": ["4", "-3"],
-      "gradient": "1/2",
-      "layout": "integer"
-    },
+    "answer": { "expression": "x - 2y - 10 = 0" },
+    "verify": { "method": "line", "through": ["4", "-3"], "gradient": "1/2", "layout": "integer" },
     "marks": 3,
     "hint": "Use y - y1 = m(x - x1) with the point and the gradient. Multiply through to clear the fraction, then collect every term on one side.",
     "explanation": "Using y - y1 = m(x - x1): y + 3 = (1/2)(x - 4). Multiplying by 2, 2y + 6 = x - 4. Taking everything to one side gives x - 2y - 10 = 0.",
@@ -232,9 +211,7 @@
     "learning_point": "alevel-maths-c1-lp-line-through-two-points",
     "expected_seconds": 100,
     "prompt": "Find the equation of the straight line through the points (1, 2) and (3, 8). Give your answer in the form y = mx + c.",
-    "answer": {
-      "expression": "y = 3x - 1"
-    },
+    "answer": { "expression": "y = 3x - 1" },
     "verify": {
       "method": "line",
       "through": ["1", "2"],
@@ -293,8 +270,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:41Z",
-          "notes": "outside_specification (question): The question asks students to find the equation of a straight line through two points. The only cited source says students should 'Understand and use the equation of a straight line', which does not explicitly support deriving an equation from two given points.; unsupported_claim (explanation): The explanation gives specific mathematical claims and method steps, including calculating the gradient as (8 - 2)/(3 - 1) = 3 and using the point-form equation y - 2 = 3(x - 1). No quoted source is provided that supports these specific claims or this method; the only source cited is the broad statement 'Understand and use the equation of a straight line'.; unsupported_claim (hint): The hint introduces specific factual/method claims: that the gradient is 'the change in y divided by the change in x' and that one can use y - y1 = m(x - x1) with either point. These are new factual claims not backed by the quoted source provided."
+          "at": "2026-12-01T08:18:42Z",
+          "notes": "unsupported_claim (question): The task asks students to find the equation of a straight line through two given points in the form y = mx + c, but the only cited source is the A level content statement 'Understand and use the equation of a straight line'. That source does not explicitly support determining a line from two points.; unsupported_claim (explanation): The explanation states the gradient is (8 - 2)/(3 - 1) = 3 and proceeds to form the line from a point and gradient. These methods and claims are not backed by the quoted source, which only says 'Understand and use the equation of a straight line'.; confidence medium"
         }
       ]
     }
@@ -307,9 +284,7 @@
     "learning_point": "alevel-maths-c1-lp-line-through-two-points",
     "expected_seconds": 100,
     "prompt": "Find the equation of the straight line through the points (-2, 5) and (4, -1). Give your answer in the form y = mx + c.",
-    "answer": {
-      "expression": "y = -x + 3"
-    },
+    "answer": { "expression": "y = -x + 3" },
     "verify": {
       "method": "line",
       "through": ["-2", "5"],
@@ -365,11 +340,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:58:45Z",
-          "notes": "unsupported_claim (explanation): The explanation makes specific mathematical claims and calculations (for example the gradient calculation and rearrangement to y = -x + 3), but the only quoted source is a high-level specification statement ('Understand and use the equation of a straight line'). No quoted source is provided to support these factual claims, and the instructions require any factual claim in the explanation to have a quoted source."
+          "at": "2026-12-01T08:18:45Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -382,9 +357,7 @@
     "learning_point": "alevel-maths-c1-lp-line-through-two-points",
     "expected_seconds": 130,
     "prompt": "Find the equation of the straight line through the points (2, 1) and (6, 4). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
-    "answer": {
-      "expression": "3x - 4y - 2 = 0"
-    },
+    "answer": { "expression": "3x - 4y - 2 = 0" },
     "verify": {
       "method": "line",
       "through": ["2", "1"],
@@ -457,15 +430,8 @@
     "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
     "expected_seconds": 70,
     "prompt": "Find the gradient of the straight line 3x + 4y = 12. Give your answer as a fraction.",
-    "answer": {
-      "value": "-3/4",
-      "form": "fraction"
-    },
-    "verify": {
-      "method": "line",
-      "equation": "3x + 4y = 12",
-      "find": "gradient"
-    },
+    "answer": { "value": "-3/4", "form": "fraction" },
+    "verify": { "method": "line", "equation": "3x + 4y = 12", "find": "gradient" },
     "marks": 1,
     "hint": "Rearrange the equation to make y the subject. In y = mx + c the gradient is m and the line crosses the y-axis at c.",
     "explanation": "Rearranging, 4y = -3x + 12, so y = -(3/4)x + 3. The gradient is the number multiplying x, which is -3/4.",
@@ -532,14 +498,8 @@
     "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
     "expected_seconds": 70,
     "prompt": "The straight line 2x - 5y + 20 = 0 crosses the y-axis at the point (0, c). Find the value of c.",
-    "answer": {
-      "value": "4"
-    },
-    "verify": {
-      "method": "line",
-      "equation": "2x - 5y + 20 = 0",
-      "find": "y_intercept"
-    },
+    "answer": { "value": "4" },
+    "verify": { "method": "line", "equation": "2x - 5y + 20 = 0", "find": "y_intercept" },
     "marks": 1,
     "hint": "A line crosses the y-axis where x = 0. Put x = 0 into the equation and solve for y.",
     "explanation": "On the y-axis x = 0, so -5y + 20 = 0. This gives 5y = 20, so y = 4. So c = 4.",
@@ -606,14 +566,8 @@
     "learning_point": "alevel-maths-c1-lp-gradient-and-intercepts",
     "expected_seconds": 70,
     "prompt": "The straight line 5x + 2y - 30 = 0 crosses the x-axis at the point (a, 0). Find the value of a.",
-    "answer": {
-      "value": "6"
-    },
-    "verify": {
-      "method": "line",
-      "equation": "5x + 2y - 30 = 0",
-      "find": "x_intercept"
-    },
+    "answer": { "value": "6" },
+    "verify": { "method": "line", "equation": "5x + 2y - 30 = 0", "find": "x_intercept" },
     "marks": 1,
     "hint": "A line crosses the x-axis where y = 0. Put y = 0 into the equation and solve for x.",
     "explanation": "On the x-axis y = 0, so 5x - 30 = 0. This gives 5x = 30, so x = 6. So a = 6.",
@@ -680,9 +634,7 @@
     "learning_point": "alevel-maths-c1-lp-parallel-lines",
     "expected_seconds": 90,
     "prompt": "Find the equation of the straight line that is parallel to y = 4x + 3 and passes through the point (1, -2). Give your answer in the form y = mx + c.",
-    "answer": {
-      "expression": "y = 4x - 6"
-    },
+    "answer": { "expression": "y = 4x - 6" },
     "verify": {
       "method": "line",
       "through": ["1", "-2"],
@@ -698,10 +650,7 @@
       {
         "statement": "Two straight lines are parallel exactly when they have the same gradient.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
-        "engine": {
-          "kind": "parallel",
-          "lines": ["y = m x + c", "y = n x + d"]
-        }
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
       }
     ],
     "citations": [
@@ -748,11 +697,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:59:03Z",
-          "notes": "unsupported_claim (hint): The hint tells students to use the point-slope form y - y1 = m(x - x1). The only cited source supports gradient conditions for parallel lines; it does not support this specific equation form, and it is not a declared standard fact.; unsupported_claim (explanation): The step 'Using the point (1, -2): y + 2 = 4(x - 1)' relies on the point-slope form of a straight line, which is not supported by the quoted source and is not a declared standard fact.; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
+          "at": "2026-12-01T08:18:46Z",
+          "notes": "no problems found; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
         }
       ]
     }
@@ -765,9 +714,7 @@
     "learning_point": "alevel-maths-c1-lp-parallel-lines",
     "expected_seconds": 120,
     "prompt": "Find the equation of the straight line that is parallel to 2x + 3y = 5 and passes through the point (3, 1). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
-    "answer": {
-      "expression": "2x + 3y - 9 = 0"
-    },
+    "answer": { "expression": "2x + 3y - 9 = 0" },
     "verify": {
       "method": "line",
       "through": ["3", "1"],
@@ -783,10 +730,7 @@
       {
         "statement": "Two straight lines are parallel exactly when they have the same gradient.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
-        "engine": {
-          "kind": "parallel",
-          "lines": ["y = m x + c", "y = n x + d"]
-        }
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
       }
     ],
     "citations": [
@@ -850,9 +794,7 @@
     "learning_point": "alevel-maths-c1-lp-parallel-lines",
     "expected_seconds": 60,
     "prompt": "A straight line is parallel to the line 6x - 2y + 1 = 0. Find the gradient of this line.",
-    "answer": {
-      "value": "3"
-    },
+    "answer": { "value": "3" },
     "verify": {
       "method": "line",
       "through": ["0", "0"],
@@ -868,10 +810,7 @@
       {
         "statement": "Two straight lines are parallel exactly when they have the same gradient.",
         "ask": "For two non-vertical straight lines, how are their gradients related when the lines are parallel?",
-        "engine": {
-          "kind": "parallel",
-          "lines": ["y = m x + c", "y = n x + d"]
-        }
+        "engine": { "kind": "parallel", "lines": ["y = m x + c", "y = n x + d"] }
       }
     ],
     "citations": [
@@ -921,8 +860,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:59:12Z",
-          "notes": "factual_error (explanation): The rearrangement is incorrect. From 6x - 2y + 1 = 0, moving terms gives 2y = 6x + 1, so dividing by 2 gives y = 3x + 1/2 only if the previous step were correct; but substituting y = 3x + 1/2 into the original equation gives 6x - 2(3x + 1/2) + 1 = 0, which is false. The correct rearrangement is -2y = -6x - 1, hence y = 3x + 1/2 after dividing by -2, so the intermediate step shown has the wrong signs.; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
+          "at": "2026-12-01T08:18:50Z",
+          "notes": "factual_error (explanation): The rearrangement is incorrect. From 6x - 2y + 1 = 0, moving terms gives -2y = -6x - 1, so 2y = 6x + 1 only after multiplying by -1; then dividing by 2 gives y = 3x + 1/2. The intermediate step shown skips the sign change and is not a valid direct rearrangement as written.; relied on declared fact 1 (Two straight lines are parallel exactly when they have the same gradient.)"
         }
       ]
     }
@@ -935,9 +874,7 @@
     "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
     "expected_seconds": 110,
     "prompt": "Find the equation of the straight line that is perpendicular to y = 2x - 7 and passes through the point (2, 5). Give your answer in the form y = mx + c.",
-    "answer": {
-      "expression": "y = -x/2 + 6"
-    },
+    "answer": { "expression": "y = -x/2 + 6" },
     "verify": {
       "method": "line",
       "through": ["2", "5"],
@@ -953,10 +890,7 @@
       {
         "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
         "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "citations": [
@@ -994,20 +928,20 @@
           "notes": "citation 1: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
         },
         {
-          "name": "blind-answer",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T06:59:14Z",
-          "notes": "model answered \"y = -\\tfrac{1}{2}x + 6\"; expected \"y = -x/2 + 6\"; maths engine: not the same expression"
-        },
-        {
           "name": "adversarial-review",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T06:59:15Z",
           "notes": "no problems found; relied on declared fact 1 (Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:54Z",
+          "notes": "model answered \"y = -1/2*x + 6\"; expected \"y = -x/2 + 6\"; maths engine: not the same expression"
         }
       ]
     }
@@ -1020,9 +954,7 @@
     "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
     "expected_seconds": 140,
     "prompt": "Find the equation of the straight line that is perpendicular to 3x - 4y = 8 and passes through the point (-3, 1). Give your answer in the form ax + by + c = 0, where a, b and c are integers.",
-    "answer": {
-      "expression": "4x + 3y + 9 = 0"
-    },
+    "answer": { "expression": "4x + 3y + 9 = 0" },
     "verify": {
       "method": "line",
       "through": ["-3", "1"],
@@ -1038,10 +970,7 @@
       {
         "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
         "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "citations": [
@@ -1105,10 +1034,7 @@
     "learning_point": "alevel-maths-c1-lp-perpendicular-lines",
     "expected_seconds": 60,
     "prompt": "A straight line is perpendicular to the line y = 5x + 1. Find the gradient of this line. Give your answer as a fraction.",
-    "answer": {
-      "value": "-1/5",
-      "form": "fraction"
-    },
+    "answer": { "value": "-1/5", "form": "fraction" },
     "verify": {
       "method": "line",
       "through": ["0", "0"],
@@ -1124,10 +1050,7 @@
       {
         "statement": "Two straight lines with gradients m and n are perpendicular exactly when m × n = -1, so a line perpendicular to one of gradient m has gradient -1/m.",
         "ask": "For two straight lines that are perpendicular and not parallel to the axes, how are their gradients related?",
-        "engine": {
-          "kind": "identity",
-          "equation": "1*1 + m*(-1/m) = 0"
-        }
+        "engine": { "kind": "identity", "equation": "1*1 + m*(-1/m) = 0" }
       }
     ],
     "citations": [
@@ -1191,14 +1114,8 @@
     "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
     "expected_seconds": 90,
     "prompt": "The lines y = 2x + 1 and y = 7 - x meet at a point. Find the x-coordinate of this point.",
-    "answer": {
-      "solutions": ["2"]
-    },
-    "verify": {
-      "method": "intersection",
-      "equations": ["y = 2x + 1", "y = 7 - x"],
-      "find": "x"
-    },
+    "answer": { "solutions": ["2"] },
+    "verify": { "method": "intersection", "equations": ["y = 2x + 1", "y = 7 - x"], "find": "x" },
     "marks": 2,
     "hint": "At the point where the lines meet, both equations are true together. Solve them as simultaneous equations.",
     "explanation": "Where the lines meet the two expressions for y are equal: 2x + 1 = 7 - x. So 3x = 6 and x = 2. (Then y = 5 on both lines.)",
@@ -1265,9 +1182,7 @@
     "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
     "expected_seconds": 120,
     "prompt": "The lines 3x + 2y = 12 and x - y = -1 meet at a point. Find the y-coordinate of this point.",
-    "answer": {
-      "solutions": ["3"]
-    },
+    "answer": { "solutions": ["3"] },
     "verify": {
       "method": "intersection",
       "equations": ["3x + 2y = 12", "x - y = -1"],
@@ -1339,14 +1254,8 @@
     "learning_point": "alevel-maths-c1-lp-where-two-lines-meet",
     "expected_seconds": 100,
     "prompt": "The lines y = 3x - 5 and 2x + y = 10 meet at a point. Find the x-coordinate of this point.",
-    "answer": {
-      "solutions": ["3"]
-    },
-    "verify": {
-      "method": "intersection",
-      "equations": ["y = 3x - 5", "2x + y = 10"],
-      "find": "x"
-    },
+    "answer": { "solutions": ["3"] },
+    "verify": { "method": "intersection", "equations": ["y = 3x - 5", "2x + y = 10"], "find": "x" },
     "marks": 2,
     "hint": "At the point where the lines meet, both equations are true together. Solve them as simultaneous equations.",
     "explanation": "Substituting y = 3x - 5 into 2x + y = 10: 2x + 3x - 5 = 10, so 5x = 15 and x = 3. (Then y = 4.)",
@@ -1413,10 +1322,7 @@
     "learning_point": "alevel-maths-c1-lp-straight-line-models",
     "expected_seconds": 90,
     "prompt": "The fare, y pounds, for a taxi journey of x miles is modelled by a straight line. A 2 mile journey costs £7 and a 6 mile journey costs £15. Find the cost of each extra mile in this model, in pounds per mile.",
-    "answer": {
-      "value": "2",
-      "unit": "pounds per mile"
-    },
+    "answer": { "value": "2", "unit": "pounds per mile" },
     "verify": {
       "method": "line",
       "through": ["2", "7"],
@@ -1469,6 +1375,14 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T07:11:18Z",
           "notes": "model answered \"£2 per mile\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T08:18:51Z",
+          "notes": "no problems found"
         }
       ]
     }
@@ -1481,10 +1395,7 @@
     "learning_point": "alevel-maths-c1-lp-straight-line-models",
     "expected_seconds": 110,
     "prompt": "The bill, y pounds, for a plumber who works for x hours is modelled by a straight line. A 2 hour job costs £95 and a 5 hour job costs £185. Find the fixed charge, in pounds, that the model gives for a job of 0 hours.",
-    "answer": {
-      "value": "35",
-      "unit": "pounds"
-    },
+    "answer": { "value": "35", "unit": "pounds" },
     "verify": {
       "method": "line",
       "through": ["2", "95"],
@@ -1557,9 +1468,7 @@
     "learning_point": "alevel-maths-c1-lp-straight-line-models",
     "expected_seconds": 120,
     "prompt": "The depth of water in a tank, y cm, after x minutes is modelled by a straight line. The depth is 80 cm at the start (x = 0) and 50 cm after 10 minutes. Find the equation of the model in the form y = mx + c.",
-    "answer": {
-      "expression": "y = -3x + 80"
-    },
+    "answer": { "expression": "y = -3x + 80" },
     "verify": {
       "method": "line",
       "through": ["0", "80"],
@@ -1632,10 +1541,7 @@
     "learning_point": "alevel-maths-c1-lp-straight-line-models",
     "expected_seconds": 120,
     "prompt": "The depth of water in a tank, y cm, after x minutes is modelled by a straight line. The depth is 60 cm at the start (x = 0) and 40 cm after 8 minutes. Find the time, in minutes, at which the model says the tank is empty.",
-    "answer": {
-      "value": "24",
-      "unit": "minutes"
-    },
+    "answer": { "value": "24", "unit": "minutes" },
     "verify": {
       "method": "line",
       "through": ["0", "60"],
