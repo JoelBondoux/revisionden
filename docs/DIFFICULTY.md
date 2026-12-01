@@ -52,7 +52,11 @@ would use.
   a formula with a different subject from the way it is stated: time or distance from
   speed = distance ÷ time, mass or volume from density = mass ÷ volume, the original price from
   new price = original × multiplier. Putting numbers into y = kx or y = k/x² and solving for k is
-  not a rearrangement.
+  not a rearrangement. For geometry formulas: finding the hypotenuse with Pythagoras
+  (a² + b² = c²) or a side with the cosine rule (a² = b² + c² − 2bc cos A) is direct; finding a
+  shorter side with Pythagoras, any side or angle from a trigonometric ratio (stated as
+  sin θ = opposite ÷ hypotenuse), an angle with the cosine rule, anything with the sine rule, or
+  the angle or radius of a sector or circle from its arc length or area, is a rearrangement.
 - Converting two units in one item (metres and seconds) makes it a 3.
 - One step on its own is a 1; one step that needs a recalled formula (pressure = force ÷ area) or
   one unit conversion is a 2. Pure recall with no working is a 1.
@@ -74,6 +78,8 @@ list, it is not a formula for pitching, and a rater never has to judge "is this 
 - gradient = change in y ÷ change in x;
 - compound interest (and repeated percentage change), amount = original × multiplier^n;
 - the quadratic formula.
+- arc length and sector area (fraction of the circle × circumference or × area), the sine rule,
+  the cosine rule and area = ½ab sin C (added by the Geometry re-pitch).
 
 A strand re-pitch that finds another formula adds it here in the same pull request. Basic facts of
 a topic are not formulas: probabilities sum to 1, expected frequency = probability × trials,

@@ -220,7 +220,10 @@ Tags: #product #rules #limits #defaults
   so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
-  Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
+  Test mode; its answers set first mastery. When time runs out it takes no more answers at once,
+  waits for an answer still being saved (saved or not), then asks for the results, so an answer
+  given in time always counts (W32, `apps/web/src/features/learn/StartingTestPage.tsx`). Lessons
+  are Learn mode at feedback level 1.
 - Wrong lesson answers become flashcards. Flashcard buttons Again/Hard/Good/Easy = SM-2 quality
   1/3/4/5; each shows when the card comes back. Deck XP is per completed session, not per card: 20 XP for a
   session of 5+ cards (ends when the due queue is empty or at 20 cards), whatever the ratings; at
@@ -323,7 +326,8 @@ Tags: #product #rules #limits #defaults
   content data (D7/D8); without it nothing changes. The path breathes gently, still with reduced
   motion and under automation. A locked unit says "Questions for <unit> are on their way. It
   unlocks as soon as they're ready." Code: `apps/web/src/map/`, `apps/web/src/pages/MapPage.tsx`;
-  e2e `e2e/tests/map.spec.ts` (route readability and 3:1 node contrast in every style).
+  e2e `e2e/tests/map.spec.ts` (route readability, 3:1 node contrast, and a done topic's mark 3:1
+  on its node in every style, light and dark, standard and colour-blind: J22).
 - Topic map data (F2, `GET /v1/student/map`): units are the top-level topics of the subject's tree,
   leaf topics in specification order. Locked = a lesson would find no question (UX-3,
   `lessonReadyItem`: servable, typed working only with the maths engine, never pilot steps alone);
@@ -542,7 +546,7 @@ Tags: #product #rules #limits #defaults
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
   measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
-  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  formula, arc length and sector area, sine and cosine rules, ½ab sin C); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
 - What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
   lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
