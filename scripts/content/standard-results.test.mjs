@@ -319,3 +319,32 @@ test('a verified result needs the passing check for its route', async () => {
     assert.deepEqual(await messages(ok), [], route);
   }
 });
+
+test('every standard result citation follows the citation rules, whatever its route (decision 0013)', async () => {
+  const pearson = quotedCitation({
+    source_type: 'specification',
+    publisher: 'Pearson Edexcel',
+    quote: 'gradient',
+  });
+  for (const route of ['engine', 'fact-check', 'quote']) {
+    const extra = route === 'quote' ? [quotedCitation({ quote: 'find the gradient' })] : [];
+    const bad = withResult(result({ route, citations: [...extra, pearson] }), []);
+    assert.ok(
+      (await messages(bad)).some((m) =>
+        /Pearson and OCR sources are cited by location only/.test(m),
+      ),
+      route,
+    );
+  }
+});
+
+test('a verified result cannot keep a failed check', async () => {
+  const v = verifiedWith('maths-engine');
+  v.checks.push({ ...v.checks[0], name: 'quote-check', result: 'fail' });
+  const bad = withResult(result({ verification: v }), []);
+  assert.ok(
+    (await messages(bad)).some((m) =>
+      /verified standard result has a failed quote-check check/.test(m),
+    ),
+  );
+});

@@ -143,6 +143,12 @@ function standardResultErrors(content) {
       if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
         fail('the quote route needs a quoted DfE or gov.uk citation');
       }
+      for (const c of r.citations ?? []) citationRuleErrors(c).forEach(fail);
+      if (r.verification.status === 'verified') {
+        for (const c of r.verification.checks.filter((c) => c.result === 'fail')) {
+          fail(`a verified standard result has a failed ${c.name} check`);
+        }
+      }
       const check = ROUTE_CHECK[r.route];
       const ok = r.verification.checks.some((c) => c.name === check && c.result === 'pass');
       if (r.verification.status === 'verified' && !ok) {
@@ -523,6 +529,23 @@ function verificationErrors(kind, file, data) {
   return errors;
 }
 
+/** The rules every citation follows, wherever it appears. */
+function citationRuleErrors(c) {
+  const errors = [];
+  if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
+    errors.push('a location citation has no quote, retrieved_at or sha256');
+  }
+  if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
+    errors.push(
+      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+    );
+  }
+  if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
+    errors.push(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
+  }
+  return errors;
+}
+
 function citationErrors(content) {
   const errors = [];
   for (const kind of ['items', 'topicTrees', 'markSchemes', 'diagrams']) {
@@ -530,15 +553,7 @@ function citationErrors(content) {
       const fail = (message) => errors.push({ file, id: data.id, message });
       const citations = citationsOf(kind, data);
       for (const c of citations) {
-        if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
-          fail('a location citation has no quote, retrieved_at or sha256');
-        }
-        if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
-          fail('Pearson and OCR sources are cited by location only, with no quote (decision 0013)');
-        }
-        if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
-          fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
-        }
+        citationRuleErrors(c).forEach(fail);
         for (const part of c.supports.filter((p) => p.startsWith('distractor:'))) {
           const index = Number(part.split(':')[1]);
           if (data.type !== 'multiple_choice') fail('only multiple choice items have distractors');
