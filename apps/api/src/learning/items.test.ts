@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { correctAnswerText, markItem, type ItemRow } from './items';
+import { correctAnswerText, markItem, type ItemRow, type Marked } from './items';
 import type { MathsEngine } from './maths-engine';
 
 const row = (type: string, key: Record<string, unknown>, verify = {}, body = {}) =>
@@ -8,8 +8,9 @@ const row = (type: string, key: Record<string, unknown>, verify = {}, body = {})
 describe('answer format when marking', () => {
   it('marks a rounded numeric answer only when written to the asked accuracy', async () => {
     const item = row('numeric', { value: '28.27', decimal_places: 2 });
-    expect((await markItem(item, '28.27', undefined))?.correct).toBe(true);
-    expect((await markItem(item, '28.274', undefined))?.correct).toBe(false);
+    const mark = async (answer: string) => (await markItem(item, answer, undefined)) as Marked;
+    expect((await mark('28.27')).correct).toBe(true);
+    expect((await mark('28.274')).correct).toBe(false);
   });
 
   it('passes the declared subject to the maths engine with the expected expression', async () => {

@@ -3,10 +3,11 @@
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, model_validator
 
 from app.equivalence import are_equivalent, solutions_match
-from app.working import MAX_LINES, check_working
+from app.working import MAX_LINES, UnreadableLine, check_working
 
 app = FastAPI(title="RevisionDen maths engine")
 
@@ -81,6 +82,11 @@ def working(req: WorkingRequest):
     expected = req.expected.model_dump(exclude_none=True) if req.expected else None
     try:
         result = check_working(req.lines, expected)
+    except UnreadableLine as err:
+        # F27: which line to fix, so the student is asked to retype it (never marked wrong).
+        return JSONResponse(
+            status_code=400, content={"detail": str(err), "unreadable_line": err.line}
+        )
     except ValueError as err:
         raise HTTPException(status_code=400, detail=str(err)) from err
     reply = {

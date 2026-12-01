@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Abs, Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
 
-from app.equivalence import parse
+from app.equivalence import parse, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -61,6 +61,25 @@ class Line:
         for eq in self.equations:
             found |= eq.zero_form.free_symbols
         return found
+
+
+class UnreadableLine(ValueError):
+    """A line of working the engine cannot read (F27): the student is told which, and how to
+    type it; it is never marked wrong."""
+
+    def __init__(self, line: int, reason: str):
+        super().__init__(f"Line {line + 1} could not be read: {reason}")
+        self.line = line
+
+
+def _parse_lines(lines: list[str], subject: str | None) -> list["Line"]:
+    parsed = []
+    for index, text in enumerate(lines):
+        try:
+            parsed.append(_parse_line(text, subject))
+        except ValueError as err:
+            raise UnreadableLine(index, str(err)) from err
+    return parsed
 
 
 @dataclass(frozen=True)
@@ -118,7 +137,8 @@ def _same_sets(a, b) -> bool:
 
 
 def _has_modulus(line: Line) -> bool:
-    return any(eq.zero_form.has(Abs) for eq in line.equations)
+    # From the line as written: a modulus that cancels still makes the line one about real numbers.
+    return writes_modulus(line.text)
 
 
 def _solution_set(line: Line, variable: Symbol, real: bool = False):
@@ -244,7 +264,7 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     if len(lines) > MAX_LINES:
         raise ValueError(f"Give at most {MAX_LINES} lines of working")
     subject = (expected or {}).get("subject")
-    parsed = [_parse_line(text, subject) for text in lines]
+    parsed = _parse_lines(lines, subject)
     letter = Symbol(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
     first_wrong = next(
         (i for i in range(1, len(parsed)) if not _follows(parsed[i - 1], parsed[i], letter)),
