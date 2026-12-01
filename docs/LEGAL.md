@@ -97,6 +97,14 @@ hints, so the policies do not change version):
   Oak endorses RevisionDen. Oak content from before that date and anything Oak marks as
   third-party are never used. Source: Oak's terms and conditions, read 2026-11-26.
 
+- **Credit for DfE subject content** (decision 0013). Citations quote the DfE subject content
+  (for example DFE-00233-2013), published under the Open Government Licence v3.0. DfE gives no
+  attribution statement of its own, so the OGL default is used, word for word: "Contains public
+  sector information licensed under the Open Government Licence v3.0.", linked to
+  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/. It is shown on the
+  About page under "Content credits", next to "Exam board specifications are referred to by
+  section number only. Their text is not copied." (Pearson documents are cited by location only.)
+
 - **Truthful to the code.** Every statement about data must match what the code does today
   (`docs/PRIVACY.md`, `docs/AI.md`, `docs/ARCHITECTURE.md`, the code). If the code and a policy
   disagree, it is a bug: fix one in the same PR or record it in
