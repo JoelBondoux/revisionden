@@ -1,0 +1,646 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-01",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the carry out?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:40Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:41Z",
+          "notes": "no problems found; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-02",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 0, B = 1 and carry in 1. What is the value of the sum?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:42Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:43Z",
+          "notes": "no problems found; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-03",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 1, B = 1 and carry in 0. What is the value of the sum?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "2 inputs are 1, so the three bits add up to 2, which is 10 in binary: carry out 1, sum 0. The sum is 0.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:17Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:45Z",
+          "notes": "no problems found; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-04",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 0, B = 0 and carry in 1. What is the value of the sum?",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:47Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:49Z",
+          "notes": "unsupported_claim (hint): The hint states, 'A full adder adds the three input bits together, as in a column of binary addition.' The claim that a full adder adds three input bits is supported by declared fact 1, but the added comparison 'as in a column of binary addition' is a new factual claim not backed by the quoted sources or the engine check.; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-05",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the sum?",
+    "answer": { "accepted": ["1"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The sum is 1.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:18Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:50Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:51Z",
+          "notes": "no problems found; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-07",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 1, B = 0 and carry in 0. What is the value of the carry out?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "1 input is 1, so the three bits add up to 1, which is 01 in binary: carry out 0, sum 1. The carry out is 0.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:19Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:53Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:54Z",
+          "notes": "no problems found; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-4-3-e-t-full-adder-09",
+    "topic": "alevel-cs-ocr-1-4-3-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-4-3-e-lp-full-adder",
+    "expected_seconds": 60,
+    "prompt": "A full adder has inputs A = 0, B = 0 and carry in 0. What is the value of the sum?",
+    "answer": { "accepted": ["0"] },
+    "marks": 1,
+    "hint": "A full adder adds the three input bits together, as in a column of binary addition.",
+    "explanation": "0 inputs are 1, so the three bits add up to 0, which is 00 in binary: carry out 0, sum 0. The sum is 0.",
+    "facts": [
+      {
+        "statement": "A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.",
+        "ask": "What are the sum and carry out of a full adder for each combination of its three inputs?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.4.3(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.4.3(e) (page 9; PDF page 15)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Annex: mathematical skills, Topics (page 3; PDF page 3)",
+        "quote": "Boolean algebra",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-4-3-e-full-adder", "version": 2, "seed": 9 },
+    "verification": {
+      "status": "draft",
+      "version": 3,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-4-3-e-full-adder v2",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-3-e-full-adder (version 2, seed 9) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:05:51Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/logic) wrote the answer, and the template's recheck read the question text back and checked it by a second method, binary arithmetic; the two agreed. The recheck established that the answer is that output of the three input bits, by binary arithmetic."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:06:19Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:56Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:10:57Z",
+          "notes": "factual_error (explanation): The sentence '0 inputs are 1' is false for this question. Here A = 0, B = 0 and carry in = 0, so none of the inputs are 1.; relied on declared fact 1 (A full adder adds three bits (A, B and carry in): its sum output is 1 when an odd number of the inputs are 1, and its carry out is 1 when two or more of the inputs are 1.)"
+        }
+      ]
+    }
+  }
+]
