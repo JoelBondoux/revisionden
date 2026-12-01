@@ -140,8 +140,8 @@ def _branch(check: dict, function: Expr, x: Symbol):
         images.append(function_range(function, x, stretch))
     for i, image in enumerate(images):
         for other in images[i + 1:]:
-            overlap = image & other
-            if overlap != S.EmptySet and not overlap.is_FiniteSet:
+            # Even one shared value means two inputs with one output.
+            if (image & other) != S.EmptySet:
                 raise ValueError(need)
     return defined
 

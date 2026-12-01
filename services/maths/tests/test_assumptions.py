@@ -123,3 +123,10 @@ def test_a_definite_integral_needs_the_function_defined_and_unbroken_all_the_way
     assert "not defined" in error("integral", function="tan(x)", lower="0", upper="2",
                                   answer="0")
     assert ok("integral", function="abs(x)", lower="-1", upper="1", answer="1")
+
+
+def test_two_stretches_that_share_even_one_value_are_not_one_to_one():
+    # x*sqrt(x^2 - 1) sends both -1 and 1 to 0: its two stretches' images meet at one value.
+    assert "one to one" in error("inverse", function="x*sqrt(x^2 - 1)", at="2*sqrt(3)", answer="2")
+    assert ok("inverse", function="x*sqrt(x^2 - 1)", at="2*sqrt(3)", answer="2", domain_point="3")
+    assert ok("inverse", function="1/x", answer="1/x")
