@@ -431,6 +431,11 @@ export function learnRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
     const marked = await markItem(row, input.answer, mathsEngine);
     // F12: it can't be marked now. Nothing is saved, so no XP, streak or mastery change.
     if (!marked) return c.json({ unmarked: true as const, itemId: row.id });
+    // F27: a line the engine could not read is not a wrong answer. Nothing is saved (no score,
+    // XP, streak, mastery or helped flag); the student is asked to retype that line.
+    if ('unreadableLine' in marked) {
+      return c.json({ unreadable: true as const, itemId: row.id, line: marked.unreadableLine });
+    }
     const learning = input.mode === 'learn';
     // F10: answered after "Help me understand" (only for items that have help steps).
     const helped = learning && input.helped === true && helpSteps(row).length > 0;
