@@ -105,6 +105,11 @@ Tags: #product #rules #limits #defaults
   training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
+- OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
+  and data mining on OCR's copyright policy, website terms, H446 specification or robots.txt; but
+  no permission to republish specification text outside OCR centres ("All rights reserved";
+  centres' internal use only; publishers must ask). Until the owner decides, no new OCR quotes
+  beyond those in review. `docs/research/ocr-terms-2026-11.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -213,7 +218,10 @@ Tags: #product #rules #limits #defaults
   F7: the card turns both ways by tap, Space or Enter without a new attempt; a new card never
   shows its answer while turning; "Explain" steps come only from verified content (worked steps,
   else inline mark scheme, then `back_formula` and conditions, then the answer, then the verified
-  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used). On
+  `explanation` as "Why: …"), hidden when there are none (`learning_point` is never used).
+  F21: Explain is on the turned-over card face (bottom corner), so nothing below the card moves on
+  reveal. F20: cards made from multiple choice questions show their options; tapping one answers
+  and sets the rating (right Good, wrong Again); plain cards keep Show answer and self-rating. On
   2026-11-26, 89 of 287 marked items had none of these: 75 of 78 flashcards, 13 short answers and
   1 numeric (`gcse-maths-h-n7-0001`).
 - Flashcard accessibility (F8b): the flip card has no aria-label; its accessible name is the visible face and the turn hint is in `aria-describedby`. Rating buttons are named by their visible text (for example "Good · 1 day"). `e2e/tests/cards.spec.ts` runs axe on both sides of a card at all three sizes (WCAG 2.5.3, Label in Name).
@@ -482,7 +490,8 @@ Tags: #product #rules #limits #defaults
   decimals are compared without floating-point rounding (T1, 2026-11-26).
 - Answer format (S3-A rulings, rules in `packages/core/src/answer-format.ts`): an answer may declare
   `answer.subject` (`t`, `f^-1(x)`), so "t = RHS" counts as RHS in marking, the engine and the
-  blind check. Rounded numeric answers set `decimal_places` or `significant_figures` (not
+  blind check. A number answer whose question names a letter that is not the answer may instead
+  give `answer.no_subject` (a reason); S4 items must give one or the other. Rounded numeric answers set `decimal_places` or `significant_figures` (not
   `tolerance`): only the value rounded half up and written to that accuracy is right (28.274 and
   28.270 are wrong for 2 dp). Validation requires the field whenever the question asks for
   the answer itself to be rounded ("give your answer correct to…", "round … to…"), not for
@@ -551,6 +560,10 @@ Tags: #product #rules #limits #defaults
   accepts only a consistent heuristic with h(goal) = 0 and refuses any other. LMC
   (`app/cs/lmc.py`): OCR mnemonics and accepted alternatives; BRP branches on zero or more; a
   value outside -999 to 999 is an error. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
 
 ## Reminders
 
@@ -673,8 +686,15 @@ Tags: #product #rules #limits #defaults
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
 - Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk) and cached outside git with their SHA-256. "page N" may be the PDF page or the printed
-  page; a specification code must be the nearest code before the quote. Unconfirmable = fail.
+  gov.uk, and www.legislation.gov.uk for unit definitions only) and cached outside git with their
+  SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
+  nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
+  which must be the nearest Part heading (a heading element on the page, not a "See Part III"
+  cross-reference in the text) anywhere before the quote. Unconfirmable = fail.
+- UK legislation (citation `source_type` `legislation`, lead's ruling 2026-11-27) may back unit
+  definitions only, for example the Weights and Measures Act 1985, Schedule 1 ("Millilitre =
+  1/1000 litre."). It defines length, area, volume, capacity and mass, not time, so items resting
+  on hours and minutes keep decision-0008 approval.
   Only an exact match (after normalising) passes; a near match (letters only, or words with
   small insertions or reordering, with a confidence) is flagged for a reviewer to confirm.
   Pilot (2026-11-24): 110 of 110 citations found, 108 exact and 2 near.

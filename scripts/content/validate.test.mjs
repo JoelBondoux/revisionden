@@ -114,6 +114,22 @@ test('a schema error is reported with its file and id', async () => {
   assert.match(errors[0].message, /source_ref/);
 });
 
+test('a number answer may give the reason it has no subject (S4, Codex on #452)', async () => {
+  const withReason = (no_subject) => ({
+    ...numericItem,
+    answer: { value: '90', no_subject },
+  });
+  const ok = await validateContent(
+    content({ items: [at('items/b.json', withReason('x names the line, not the answer.'))] }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(ok, []);
+  const short = await validateContent(content({ items: [at('items/b.json', withReason('no'))] }), {
+    checkMaths: fakeEngine(),
+  });
+  assert.match(messages(short), /no_subject/);
+});
+
 test('a duplicate id fails', async () => {
   const errors = await validateContent(
     content({ items: [at('items/a.json', numericItem), at('items/b.json', numericItem)] }),
@@ -342,6 +358,14 @@ test('an item cited only by other authoritative sources needs human approval', a
   const other = { ...numericItem, citations: [citation({ source_type: 'other_authoritative' })] };
   assert.match(messages(await check([other])), /needs_human_approval: true/);
   assert.deepEqual(await check([{ ...other, needs_human_approval: true }]), []);
+});
+
+test('UK legislation is an official source type for unit definitions (S4)', async () => {
+  const cited = {
+    ...numericItem,
+    citations: [citation(), citation({ source_type: 'legislation', publisher: 'UK Parliament' })],
+  };
+  assert.deepEqual(await check([cited]), []);
 });
 
 test('a distractor citation must point at a wrong option', async () => {
