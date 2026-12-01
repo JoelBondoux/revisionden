@@ -570,3 +570,17 @@ def test_a_closed_curve_is_whole_only_if_its_written_form_is_defined_for_every_p
     assert ok("cartesian", x="3cos(t)", **circle_)
     assert "cannot decide" in error("cartesian", x="3cos(t) + sqrt(t) - sqrt(t)", **circle_)
     assert "cannot decide" in error("cartesian", x="3cos(t) + ln(t) - ln(t)", **circle_)
+
+
+def test_line_and_circle_answers_are_compared_by_the_one_same_equation_rule():
+    """coordinate.py has no comparison of its own for an equation answer (app/equation.py)."""
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "app" / "coordinate.py").read_text()
+    assert "same_equation(" in source
+    assert "p * b - q * a" not in source and "answer.as_expr() - k *" not in source
+    # The rule's own behaviour shows through: a restricted form is not the same line.
+    assert not ok("line", through=[1, 3], gradient=2, answer="(y - 3)/(x - 1) = 2")
+    assert not ok("line", through=[0, 0], gradient=1, answer="y = x^2/x")
+    assert ok("line", through=[0, "e"], gradient=1, answer="y = x + e")
+    assert ok("circle", centre=[0, 0], radius="sqrt(7)", answer="7 = x^2 + y^2")
