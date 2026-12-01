@@ -40,7 +40,7 @@ is Euler's number.
 """
 
 from sympy import (
-    Expr, FiniteSet, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
+    Expr, FiniteSet, Integer, Interval, Poly, S, Symbol, Union, cancel, cos, degree, div, expand,
     expand_trig, factor_list, fraction, oo, resultant, simplify, sin, solve, sqrt, tan, together,
 )
 from sympy.calculus.util import function_range
@@ -149,7 +149,7 @@ def _line_of(check: dict) -> Line:
     way = _only(check, ("gradient", "second_point", "parallel_to", "perpendicular_to"),
                 "a line through a point")
     if way == "gradient":
-        return _line_through(point, _number(check["gradient"], "gradient"), S(-1))
+        return _line_through(point, _number(check["gradient"], "gradient"), Integer(-1))
     if way == "second_point":
         other = _point(check["second_point"], "second_point")
         if _zero(other[0] - point[0]) and _zero(other[1] - point[1]):
