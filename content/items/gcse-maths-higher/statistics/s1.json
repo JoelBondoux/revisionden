@@ -63,11 +63,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:14Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:33:05Z",
+          "at": "2026-12-01T07:45:30Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -75,16 +83,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:33:07Z",
-          "notes": "unsupported_claim (explanation): The explanation states that choosing students at random from the whole register gives every student the same chance, and that the other samples favour particular groups such as cyclists or early arrivals. The only quoted source is the broad specification point about inferring from samples and knowing limitations of sampling; it does not explicitly support these specific claims about equal chance or particular biases."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:14Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:32Z",
+          "notes": "unsupported_claim (explanation): The explanation states that choosing at random from the whole register gives every student the same chance, and that the other samples favour particular groups such as cyclists or early arrivals. These are factual claims about random sampling and bias, but the only quoted source is a broad specification statement about inferring from samples and limitations of sampling; it does not explicitly support these claims. The location-only source cannot support factual claims."
         }
       ]
     }
@@ -243,11 +243,19 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:49:14Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-answer",
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:11Z",
+          "at": "2026-12-01T07:45:33Z",
           "notes": "model answered \"0\"; expected \"0\""
         },
         {
@@ -255,16 +263,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T12:10:12Z",
-          "notes": "unsupported_claim (explanation): The explanation says 'larger random samples tend to give better estimates.' The only quoted source supports knowing the limitations of sampling, but does not specifically state that larger random samples tend to give better estimates, so this claim is not backed by the provided source."
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:49:14Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          "at": "2026-12-01T07:45:34Z",
+          "notes": "unsupported_claim (explanation): The explanation states that 'larger random samples tend to give better estimates.' The quoted source supports knowing the limitations of sampling, but it does not explicitly support this more specific claim about larger random samples giving better estimates.; confidence medium"
         }
       ]
     }
@@ -861,28 +861,28 @@
           "at": "2026-11-27T17:00:00Z"
         },
         {
-          "name": "blind-answer",
-          "result": "pass",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:34:08Z",
-          "notes": "model answered \"50 people\"; expected \"50 people\""
-        },
-        {
-          "name": "adversarial-review",
-          "result": "fail",
-          "tool": "openai:gpt-5.4-2026-03-05",
-          "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-27T11:34:10Z",
-          "notes": "unsupported_claim (explanation): The explanation states \"1/4 × 200 = 50.\" This is a mathematical claim, but the only quoted source is a statistics specification point about inferring properties from a sample; it does not support this arithmetic statement. Per the instructions, any factual claim in the explanation needs a quoted source."
-        },
-        {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:15Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:36Z",
+          "notes": "model answered \"50\"; expected \"50 people\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:37Z",
+          "notes": "no problems found"
         }
       ]
     }
