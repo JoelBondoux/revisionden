@@ -1140,6 +1140,7 @@
     "topic": "gcse-maths-h-a9",
     "type": "flashcard",
     "difficulty": 1,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a9-lp-line-cards",
     "expected_seconds": 15,
     "front": "The gradient of a line perpendicular to a line with gradient 2",

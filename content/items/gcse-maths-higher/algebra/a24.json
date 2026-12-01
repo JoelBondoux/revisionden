@@ -650,6 +650,7 @@
     "topic": "gcse-maths-h-a24",
     "type": "short_answer",
     "difficulty": 1,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a24-lp-geometric",
     "expected_seconds": 60,
     "prompt": "The geometric progression √2, 2, 2√2, 4, ... continues. Write down the next term. Give your answer as a surd.",

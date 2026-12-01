@@ -627,6 +627,7 @@
     "topic": "gcse-maths-h-s5",
     "type": "multiple_choice",
     "difficulty": 1,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-s5-lp-describe",
     "expected_seconds": 30,
     "prompt": "Which of these describes how spread out a population’s values are?",
