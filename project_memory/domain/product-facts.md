@@ -163,6 +163,9 @@ Tags: #product #rules #limits #defaults
   not_sure; a parent can change it, a pupil only from Not sure). Not sure counts as Foundation
   until a tier is chosen (`NOT_SURE_SEES_HIGHER = false` in `packages/core/src/tier.ts`).
   Flashcards the pupil already holds from Higher-only items are hidden, not deleted, while their tier excludes them.
+  Every content sync ends with a tier audit (F32, `auditTierFlags` in `content-sync.ts`) and fails,
+  naming the items, if a Higher-only item is stored as for both tiers; running it on production
+  after a content-column migration is on the release checklist (`docs/ENVIRONMENTS.md`).
 - Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
   50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
   365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only
