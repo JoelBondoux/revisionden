@@ -501,7 +501,7 @@
               "$ref": "#/$defs/maths"
             },
             "domain": {
-              "$ref": "#/$defs/complex_domain"
+              "$ref": "#/$defs/verify_domain"
             }
           },
           "additionalProperties": false,
@@ -597,27 +597,58 @@
                   "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
                 },
                 "domain": {
-                  "$ref": "#/$defs/complex_domain"
+                  "$ref": "#/$defs/verify_domain"
                 }
               },
               "additionalProperties": false,
-              "if": {
-                "required": ["domain"]
-              },
-              "then": {
-                "properties": {
-                  "form": {
-                    "$ref": "#/$defs/complex_form"
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "complex"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "$ref": "#/$defs/complex_form"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["domain"],
+                    "properties": {
+                      "domain": {
+                        "const": "matrix"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "not": {
+                      "required": ["domain"]
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "enum": ["factorised", "expanded"]
+                      }
+                    }
                   }
                 }
-              },
-              "else": {
-                "properties": {
-                  "form": {
-                    "enum": ["factorised", "expanded"]
-                  }
-                }
-              }
+              ]
             }
           ]
         },
@@ -767,6 +798,10 @@
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
       "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
+    },
+    "verify_domain": {
+      "enum": ["complex", "matrix"],
+      "description": "Opt in (S7). complex: the maths engine reads i as the imaginary unit (see complex_domain). matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form."
     }
   }
 }

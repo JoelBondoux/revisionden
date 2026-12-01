@@ -31,8 +31,9 @@ class ExpectedAnswer(BaseModel):
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
-    # Opt in to complex mode (S7): i is the imaginary unit and the three complex forms apply.
-    domain: Literal["complex"] | None = None
+    # Opt in (S7). complex: i is the imaginary unit and the three complex forms apply.
+    # matrix: square brackets are matrices written by rows; the answer is an expression.
+    domain: Literal["complex", "matrix"] | None = None
 
     @model_validator(mode="after")
     def exactly_one_kind(self):
@@ -41,8 +42,10 @@ class ExpectedAnswer(BaseModel):
         complex_form = self.form in ("cartesian", "modulus_argument", "exponential")
         if self.domain == "complex" and self.form is not None and not complex_form:
             raise ValueError("In complex mode the form is cartesian, modulus_argument or exponential")
-        if self.domain is None and complex_form:
+        if self.domain != "complex" and complex_form:
             raise ValueError("A complex form needs domain: complex")
+        if self.domain == "matrix" and (self.form is not None or self.expression is None):
+            raise ValueError("A matrix answer is an expression, with no form")
         return self
 
 

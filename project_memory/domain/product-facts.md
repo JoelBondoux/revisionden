@@ -482,6 +482,12 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Matrices (S7, 2026-12-01): opt-in per item with `verify.domain: "matrix"`. Matrices are written
+  by rows (`[[1, 2], [3, 4]]`); the engine checks sums, scalar multiples, products, whole-number
+  powers, inverses, transposes, determinants and single entries, and refuses sizes that do not
+  fit or a singular inverse. Lines of working and a typed matrix answer are checked through
+  `/check-working` with `domain: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
+  box yet, so matrix items stay draft.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,

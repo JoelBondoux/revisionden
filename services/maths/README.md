@@ -85,6 +85,25 @@ means both are right. The field is left out when no complex form was asked, so r
 working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
 separate piece of work.
 
+## Matrices (opt-in)
+
+`app/matrices.py`. The ordinary parser refuses square brackets, and that does not change. An item
+opts in with `verify.domain: "matrix"`; the check kind is `matrix_value` (numeric items and
+worked maths with `method: "expression"`).
+
+- A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
+  ordinary expressions, read by the ordinary parser.
+- `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
+  side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
+  `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).
+- Two matrices are equal when they are the same size and every entry is equal. A 1 by 1 matrix is
+  not a number.
+- Sizes that do not fit, a singular inverse, a determinant of a non-square matrix, and anything
+  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20.
+- Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
+  answer (`check_working`, `POST /check-working`): each line must have the same value as the one
+  before. A matrix answer has no `form` and no `solutions`.
+
 ## Content checks
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
