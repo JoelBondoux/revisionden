@@ -52,6 +52,7 @@ multiplication (`3x`, `(x+1)(x+2)`) and `^` for powers are understood.
 
 A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
 `integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`differential_equation`,
 `compose`, `inverse` and `partial_fractions`. The engine works the
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
