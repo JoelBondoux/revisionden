@@ -926,6 +926,9 @@ Tags: #product #rules #limits #defaults
   two-run review pass (S5). No results file exists yet; they are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
+- Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
+  after dropping the item's own unit in any spelling ("cm", "centimetres"); another unit or word
+  never matches (n8-0203).
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem it counts fails the item. The verdict comes
   from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
