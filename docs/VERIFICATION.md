@@ -114,6 +114,11 @@ does not back it. A verified result is immutable like other verified content: an
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
+match), but a fact is one statement, so prove it with `matrix_value`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -475,8 +480,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
@@ -484,6 +490,25 @@ behave exactly as those do on every path and are not defined where the reciproca
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.domain: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
+
+**Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
+multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds
+`verify: { "domain": "matrix", "where": { "M": "…" }, "options": [[claims for option 1], …] }` and
+`checked_by` includes `maths-engine`. The engine check is `matrix_choice`: every claim of the keyed
+option must be proved, and every other option must have a claim that is proved false, so a wrong
+key, a second right option, and an option the engine cannot decide all fail validation. Claims are
+`X = Y`, `X != Y`, `defined(X)`, `parallel(u, v)` and `consistent(M, b)` (with `not` in front of
+the last three, and `or` between claims), and may use the transformation matrices the engine works out itself
+(`rotation(90)`, `reflection(45)`, `enlargement(3)`, `rotationz(90)`, `mirrorx()` and so on; list
+in `services/maths/README.md`). A claim with letters is a statement about every value of the
+letters. Multiple-choice items without `verify` are not engine-checked and are listed for
+individual review.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
