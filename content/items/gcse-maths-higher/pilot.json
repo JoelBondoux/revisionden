@@ -962,11 +962,19 @@
           "at": "2026-11-25T16:02:20Z"
         },
         {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T02:48:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
           "name": "blind-marking",
           "result": "pass",
-          "tool": "gemini:gemini-2.5-pro",
-          "tool_version": "gemini-2.5-pro",
-          "at": "2026-11-25T16:41:04Z",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T07:45:17Z",
           "notes": "top: intended 3 marks, marked 3 marks; middle: intended 2 marks, marked 2 marks; low: intended 1 marks, marked 1 marks"
         },
         {
@@ -974,16 +982,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-11-26T10:16:24Z",
+          "at": "2026-12-01T07:45:18Z",
           "notes": "no problems found"
-        },
-        {
-          "name": "quote-check",
-          "result": "pass",
-          "tool": "revisionden-quote-check",
-          "tool_version": "1.0.0",
-          "at": "2026-12-01T02:48:46Z",
-          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
         }
       ]
     },

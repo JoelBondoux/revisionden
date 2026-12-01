@@ -1,0 +1,646 @@
+[
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-01",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 35, pop, push 58, push 32, push 14, push 10, pop, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["58, 32"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 35, 10, 14, in that order. The stack is left holding 58, 32, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:23Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:17Z",
+          "notes": "model answered \"58, 32\"; expected \"58, 32\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:18Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-02",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, pop, push 38, push 29, pop, push 46, push 57, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["38, 46"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 4, 29, 57, in that order. The stack is left holding 38, 46, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:19Z",
+          "notes": "model answered \"38,46\"; expected \"38, 46\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:21Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-03",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 16, push 26, pop, push 7, push 46, push 38, push 60, pop. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["16, 7, 46, 38"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 26, 60, in that order. The stack is left holding 16, 7, 46, 38, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:24Z",
+          "notes": "model answered \"16, 7, 46, 38\"; expected \"16, 7, 46, 38\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:24Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-04",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 6, pop, push 20, pop, push 10, push 18, push 17, push 52. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["10, 18, 17, 52"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 6, 20, in that order. The stack is left holding 10, 18, 17, 52, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:24Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:26Z",
+          "notes": "model answered \"10, 18, 17, 52\"; expected \"10, 18, 17, 52\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:29Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-05",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 58, push 32, push 29, pop, push 54, push 14, pop, push 9. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["58, 32, 54, 9"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 29, 14, in that order. The stack is left holding 58, 32, 54, 9, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:25Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:31Z",
+          "notes": "model answered \"58, 32, 54, 9\"; expected \"58, 32, 54, 9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:32Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-06",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 4, push 28, push 16, pop, pop, pop, push 49, push 50. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["49, 50"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 16, 28, 4, in that order. The stack is left holding 49, 50, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:25Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:34Z",
+          "notes": "model answered \"49, 50\"; expected \"49, 50\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:35Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-2-3-1-e-t-stack-contents-07",
+    "topic": "alevel-cs-ocr-2-3-1-e",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-2-3-1-e-lp-stack-contents",
+    "expected_seconds": 120,
+    "prompt": "A stack can hold 5 items and starts empty. A push adds an item to the top and a pop removes the item at the top. It carries out these operations: push 60, push 30, push 34, pop, push 59, push 57, pop, push 42. Which items are in the stack now, from bottom to top? Give them separated by commas.",
+    "answer": { "accepted": ["60, 30, 59, 42"] },
+    "marks": 1,
+    "hint": "Write the stack down after each operation, with the top at the right.",
+    "explanation": "The pops remove 34, 57, in that order. The stack is left holding 60, 30, 59, 42, bottom to top.",
+    "facts": [
+      {
+        "statement": "A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.",
+        "ask": "How do push and pop work on a stack?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 2.3.1(e)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 2.3.1(e) (page 12; PDF page 18)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "following and writing algorithms",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-2-3-1-e-stack-contents", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-2-3-1-e-stack-contents v1",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Generated from template alevel-cs-ocr-2-3-1-e-stack-contents (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T04:43:06Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/tracers) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation of the stated procedure); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T04:43:26Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:37Z",
+          "notes": "model answered \"60, 30, 59, 42\"; expected \"60, 30, 59, 42\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T05:49:38Z",
+          "notes": "no problems found; relied on declared fact 1 (A stack is last in, first out: a push adds an item to the top and a pop removes the item at the top.)"
+        }
+      ]
+    }
+  }
+]
