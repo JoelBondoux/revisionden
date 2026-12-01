@@ -1141,3 +1141,13 @@
 :root[data-effect-style='comic-pop'] .wiggly-map .path-node__label .hl {
   letter-spacing: 0.08em;
 }
+
+/* J22: a done topic's mark must stand out from its node in every look (e2e map.spec "mark on a
+   done topic"). Rainbow Parade dark draws its tick in currentColor on the light lilac done node,
+   so the tick takes the dark ink there. Sticker Book's and Pop Burst's stars and Comic Pop's tick
+   carry a dark outline in nodeArt.tsx, as their done nodes stay bright in both modes. */
+:root[data-effect-style='rainbow-parade'][data-theme='dark']
+  .wiggly-map
+  .path-node.path-node--done {
+  color: #2a2140;
+}
