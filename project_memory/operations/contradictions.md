@@ -131,12 +131,17 @@
       owner's decision 0013 (2026-11-27, `decisions/0013-pearson-location-citations.md`): Pearson
       is cited by location only and the quoted source is the DfE subject content (Open Government
       Licence); every 1MA1 citation was re-cited. Still open: the AQA question above.
-- [ ] **Pearson grade-scale quotes in `packages/core/src/target-grades.ts`.** Decision 0013 says
+- [x] **Pearson grade-scale quotes in `packages/core/src/target-grades.ts`.** Decision 0013 says
       no Pearson text is quoted or stored, but `GRADE_SCALES` holds three verbatim quotes from the
       1MA1 specification (Awarding and reporting, page 31) with the PDF's SHA-256. Not settled in
       the S4 location-cites PR because `packages/core` belongs to workstream K: the quotes should
       become a Pearson location (`1MA1 Assessment information`) plus an Ofqual or DfE source (Open
       Government Licence) for the 9 to 1 scale and the tier grades.
+      **Settled 2026-12-01 (Q8):** the three Pearson quotes are gone; `GRADE_SCALES` now quotes
+      Ofqual on gov.uk (OGL): the GCSE qualification-level conditions (Condition GCSE3.1: 9 to 1
+      and unclassified) and the GCSE maths subject-level conditions (tiering paragraphs 4 and 5).
+      No Pearson location is kept: the Ofqual rules cover every fact, so nothing points at a
+      Pearson document. A test refuses any board-owned publisher, link or quote in a scale citation.
 - [ ] **Reward stats with no data yet.** Milestones for past papers, mock and assessment grades,
       exams sat, weak spots fixed, perfect sets, gifting and the friends league
       are in the catalogue, but nothing records those numbers yet, so the rewards route counts them

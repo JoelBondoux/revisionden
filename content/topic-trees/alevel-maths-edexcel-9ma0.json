@@ -1,0 +1,1840 @@
+{
+  "id": "alevel-maths-edexcel-9ma0",
+  "subject": "alevel-maths",
+  "board": "edexcel",
+  "specification": {
+    "code": "9MA0",
+    "title": "A Level Mathematics (9MA0) specification",
+    "url": "https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/a-level-l3-mathematics-specification-issue4.pdf",
+    "version": "Issue 4"
+  },
+  "notes": "Board: A-Level target boards (owner, 2026-11-27). No Pearson document was opened, fetched, stored or quoted to build this tree; the specification title, issue and link are as recorded in docs/research/pearson-terms-2026-11.md. Structure, references (A1 to S1) and every quote come from the DfE subject content \"Mathematics AS and A level content\" (April 2016, DFE-00706-2014, Open Government Licence v3.0), which sets the content every A-Level Mathematics specification must include. One leaf per DfE content reference; spec_ref holds the DfE reference, not a Pearson topic number. Topic titles are short summaries written for RevisionDen. Follow-up: add a Pearson location-only citation to each leaf once that citation type is on dev and the section numbers have been supplied.",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-01T03:04:04Z",
+        "notes": "citation 1: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 2: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 3: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 4: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 5: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 6: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 7: found on page 6 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 8: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 9: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 10: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 11: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 12: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 13: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 14: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 15: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 16: found on page 7 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 17: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 18: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 19: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 20: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 21: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 22: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 23: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 24: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 25: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 26: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 27: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 28: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 29: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 30: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 31: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 32: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 33: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 34: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 35: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 36: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 37: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 38: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 39: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 40: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 41: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 42: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 43: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 44: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 45: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 46: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 47: found on page 10 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 48: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 49: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 50: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 51: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 52: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 53: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 54: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 55: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 56: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 57: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 58: found on page 11 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 59: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 60: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 61: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 62: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 63: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 64: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 65: found on page 12 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 66: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 67: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 68: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 69: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 70: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 71: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 72: found on page 13 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 73: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 74: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 75: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 76: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 77: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 78: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 79: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 80: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 81: found on page 14 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 82: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 83: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 84: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 85: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 86: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 87: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d); citation 88: found on page 15 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+      },
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "notes": "pnpm content:validate: schema, ids and links valid",
+        "at": "2026-12-01T03:05:00Z"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "alevel-maths-pure",
+      "title": "Pure mathematics",
+      "children": [
+        {
+          "id": "alevel-maths-pure-a",
+          "title": "Proof",
+          "children": [
+            {
+              "id": "alevel-maths-a1",
+              "title": "Proof by deduction, exhaustion, counter example and contradiction",
+              "spec_ref": ["A1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, A Proof, content reference A1 (page 6)",
+                  "quote": "Understand and use the structure of mathematical proof, proceeding from given assumptions through a series of logical steps to a conclusion; use methods of proof, including proof by deduction, proof by exhaustion",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-b",
+          "title": "Algebra and functions",
+          "children": [
+            {
+              "id": "alevel-maths-b1",
+              "title": "Laws of indices",
+              "spec_ref": ["B1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B1 (page 6)",
+                  "quote": "Understand and use the laws of indices for all rational exponents",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b2",
+              "title": "Surds",
+              "spec_ref": ["B2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B2 (page 6)",
+                  "quote": "Use and manipulate surds, including rationalising the denominator",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b3",
+              "title": "Quadratics: graphs, discriminant and completing the square",
+              "spec_ref": ["B3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B3 (page 6)",
+                  "quote": "Work with quadratic functions and their graphs; the discriminant of a quadratic function, including the conditions for real and repeated roots; completing the square; solution of quadratic equations including solving quadratic equations in a function of the unknown",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b4",
+              "title": "Simultaneous equations",
+              "spec_ref": ["B4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B4 (page 6)",
+                  "quote": "Solve simultaneous equations in two variables by elimination and by substitution, including one linear and one quadratic equation",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b5",
+              "title": "Inequalities",
+              "spec_ref": ["B5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B5 (page 6)",
+                  "quote": "Solve linear and quadratic inequalities in a single variable and interpret such inequalities graphically, including inequalities with brackets and fractions",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b6",
+              "title": "Polynomials, the factor theorem and rational expressions",
+              "spec_ref": ["B6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B6 (page 6)",
+                  "quote": "Manipulate polynomials algebraically, including expanding brackets and collecting like terms, factorisation and simple algebraic division; use of the factor theorem",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b7",
+              "title": "Graphs of functions and proportion",
+              "spec_ref": ["B7"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B7 (page 7)",
+                  "quote": "Understand and use graphs of functions; sketch curves defined by simple equations including polynomials",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b8",
+              "title": "Composite and inverse functions",
+              "spec_ref": ["B8"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B8 (page 7)",
+                  "quote": "Understand and use composite functions; inverse functions and their graphs",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b9",
+              "title": "Graph transformations",
+              "spec_ref": ["B9"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B9 (page 7)",
+                  "quote": "Understand the effect of simple transformations on the graph of",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b10",
+              "title": "Partial fractions",
+              "spec_ref": ["B10"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B10 (page 7)",
+                  "quote": "Decompose rational functions into partial fractions (denominators not more complicated than squared linear terms and with no more than 3 terms, numerators constant or linear)",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-b11",
+              "title": "Modelling with functions",
+              "spec_ref": ["B11"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, B Algebra and functions, content reference B11 (page 7)",
+                  "quote": "Use of functions in modelling, including consideration of limitations and refinements of the models",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-c",
+          "title": "Coordinate geometry",
+          "children": [
+            {
+              "id": "alevel-maths-c1",
+              "title": "Straight lines",
+              "spec_ref": ["C1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C1 (page 7)",
+                  "quote": "gradient conditions for two straight lines to be parallel or perpendicular",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-c2",
+              "title": "Circles",
+              "spec_ref": ["C2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C2 (page 7)",
+                  "quote": "Understand and use the coordinate geometry of the circle including using the equation of a circle in the form",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-c3",
+              "title": "Parametric equations",
+              "spec_ref": ["C3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C3 (page 7)",
+                  "quote": "Understand and use the parametric equations of curves and conversion between Cartesian and parametric forms",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-c4",
+              "title": "Modelling with parametric equations",
+              "spec_ref": ["C4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, C Coordinate geometry in the (x,y) plane, content reference C4 (page 7)",
+                  "quote": "Use parametric equations in modelling in a variety of contexts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-d",
+          "title": "Sequences and series",
+          "children": [
+            {
+              "id": "alevel-maths-d1",
+              "title": "Binomial expansion",
+              "spec_ref": ["D1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D1 (page 8)",
+                  "quote": "Understand and use the binomial expansion of",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-d2",
+              "title": "Sequences and recurrence relations",
+              "spec_ref": ["D2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D2 (page 8)",
+                  "quote": "increasing sequences; decreasing sequences; periodic sequences",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-d3",
+              "title": "Sigma notation",
+              "spec_ref": ["D3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D3 (page 8)",
+                  "quote": "Understand and use sigma notation for sums of series",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-d4",
+              "title": "Arithmetic sequences and series",
+              "spec_ref": ["D4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D4 (page 8)",
+                  "quote": "Understand and work with arithmetic sequences and series, including the formulae for",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-d5",
+              "title": "Geometric sequences and series",
+              "spec_ref": ["D5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D5 (page 8)",
+                  "quote": "term and the sum of a finite geometric series; the sum to infinity of a convergent geometric series",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-d6",
+              "title": "Modelling with sequences and series",
+              "spec_ref": ["D6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, D Sequences and series, content reference D6 (page 8)",
+                  "quote": "Use sequences and series in modelling",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-e",
+          "title": "Trigonometry",
+          "children": [
+            {
+              "id": "alevel-maths-e1",
+              "title": "Sine and cosine rules, area of a triangle and radians",
+              "spec_ref": ["E1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+                  "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e2",
+              "title": "Small angle approximations",
+              "spec_ref": ["E2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E2 (page 8)",
+                  "quote": "Understand and use the standard small angle approximations of sine, cosine and tangent",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e3",
+              "title": "Trigonometric graphs and exact values",
+              "spec_ref": ["E3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E3 (page 8)",
+                  "quote": "Understand and use the sine, cosine and tangent functions; their graphs, symmetries and periodicity",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e4",
+              "title": "Secant, cosecant, cotangent and inverse trigonometric functions",
+              "spec_ref": ["E4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E4 (page 8)",
+                  "quote": "Understand and use the definitions of secant, cosecant and cotangent and of arcsin, arccos and arctan; their relationships to sine, cosine and tangent",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e5",
+              "title": "Trigonometric identities",
+              "spec_ref": ["E5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+                  "quote": "Understand and use",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e6",
+              "title": "Addition and double angle formulae",
+              "spec_ref": ["E6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+                  "quote": "Understand and use double angle formulae; use of formulae for",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e7",
+              "title": "Trigonometric equations",
+              "spec_ref": ["E7"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+                  "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e8",
+              "title": "Trigonometric proofs",
+              "spec_ref": ["E8"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E8 (page 9)",
+                  "quote": "Construct proofs involving trigonometric functions and identities",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-e9",
+              "title": "Trigonometry in context",
+              "spec_ref": ["E9"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, E Trigonometry, content reference E9 (page 9)",
+                  "quote": "Use trigonometric functions to solve problems in context, including problems involving vectors, kinematics and forces",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-f",
+          "title": "Exponentials and logarithms",
+          "children": [
+            {
+              "id": "alevel-maths-f1",
+              "title": "Exponential functions and their graphs",
+              "spec_ref": ["F1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F1 (page 9)",
+                  "quote": "and its graph, where a is positive",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f2",
+              "title": "Gradient of an exponential function",
+              "spec_ref": ["F2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F2 (page 9)",
+                  "quote": "and hence understand why the exponential model is suitable in many applications",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f3",
+              "title": "Logarithms and the natural logarithm",
+              "spec_ref": ["F3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F3 (page 9)",
+                  "quote": "Know and use the function ln x and its graph",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f4",
+              "title": "Laws of logarithms",
+              "spec_ref": ["F4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F4 (page 9)",
+                  "quote": "Understand and use the laws of logarithms:",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f5",
+              "title": "Exponential equations",
+              "spec_ref": ["F5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F5 (page 9)",
+                  "quote": "Solve equations of the form",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f6",
+              "title": "Logarithmic graphs",
+              "spec_ref": ["F6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F6 (page 9)",
+                  "quote": "Use logarithmic graphs to estimate parameters in relationships of the form",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-f7",
+              "title": "Exponential growth and decay",
+              "spec_ref": ["F7"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, F Exponentials and logarithms, content reference F7 (page 9)",
+                  "quote": "Understand and use exponential growth and decay; use in modelling (examples may include the use of e in continuous compound interest, radioactive decay, drug concentration decay, exponential growth as a model for population growth)",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-g",
+          "title": "Differentiation",
+          "children": [
+            {
+              "id": "alevel-maths-g1",
+              "title": "The derivative, first principles and second derivatives",
+              "spec_ref": ["G1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G1 (page 10)",
+                  "quote": "the gradient of the tangent as a limit; interpretation as a rate of change; sketching the gradient function for a given curve; second derivatives; differentiation from first principles for small positive integer powers of x",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-g2",
+              "title": "Differentiating powers, exponentials, logarithms and trigonometric functions",
+              "spec_ref": ["G2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G2 (page 10)",
+                  "quote": "for rational values of n, and related constant multiples, sums and differences",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-g3",
+              "title": "Tangents, normals and stationary points",
+              "spec_ref": ["G3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G3 (page 10)",
+                  "quote": "Apply differentiation to find gradients, tangents and normals, maxima and minima and stationary points",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-g4",
+              "title": "Product, quotient and chain rules",
+              "spec_ref": ["G4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G4 (page 10)",
+                  "quote": "Differentiate using the product rule, the quotient rule and the chain rule, including problems involving connected rates of change and inverse functions",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-g5",
+              "title": "Implicit and parametric differentiation",
+              "spec_ref": ["G5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G5 (page 10)",
+                  "quote": "Differentiate simple functions and relations defined implicitly or parametrically, for first derivative only",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-g6",
+              "title": "Forming differential equations",
+              "spec_ref": ["G6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, G Differentiation, content reference G6 (page 10)",
+                  "quote": "Construct simple differential equations in pure mathematics and in context, (contexts may include kinematics, population growth and modelling the relationship between price and demand)",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-h",
+          "title": "Integration",
+          "children": [
+            {
+              "id": "alevel-maths-h1",
+              "title": "The Fundamental Theorem of Calculus",
+              "spec_ref": ["H1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H1 (page 10)",
+                  "quote": "Know and use the Fundamental Theorem of Calculus",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h2",
+              "title": "Integrating standard functions",
+              "spec_ref": ["H2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H2 (page 10)",
+                  "quote": "and related sums, differences and constant multiples",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h3",
+              "title": "Definite integrals and areas",
+              "spec_ref": ["H3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H3 (page 10)",
+                  "quote": "Evaluate definite integrals; use a definite integral to find the area under a curve",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h4",
+              "title": "Integration as the limit of a sum",
+              "spec_ref": ["H4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H4 (page 11)",
+                  "quote": "Understand and use integration as the limit of a sum",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h5",
+              "title": "Integration by substitution and by parts",
+              "spec_ref": ["H5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H5 (page 11)",
+                  "quote": "Carry out simple cases of integration by substitution and integration by parts; understand these methods as the inverse processes of the chain and product rules respectively",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h6",
+              "title": "Integration using partial fractions",
+              "spec_ref": ["H6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H6 (page 11)",
+                  "quote": "Integrate using partial fractions that are linear in the denominator",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h7",
+              "title": "Solving differential equations by separating variables",
+              "spec_ref": ["H7"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H7 (page 11)",
+                  "quote": "Evaluate the analytical solution of simple first order differential equations with separable variables, including finding particular solutions",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-h8",
+              "title": "Interpreting solutions of differential equations",
+              "spec_ref": ["H8"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, H Integration, content reference H8 (page 11)",
+                  "quote": "Interpret the solution of a differential equation in the context of solving a problem, including identifying limitations of the solution; includes links to kinematics",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-i",
+          "title": "Numerical methods",
+          "children": [
+            {
+              "id": "alevel-maths-i1",
+              "title": "Locating roots by change of sign",
+              "spec_ref": ["I1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, I Numerical methods, content reference I1 (page 11)",
+                  "quote": "Understand how change of sign methods can fail",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-i2",
+              "title": "Iteration and the Newton-Raphson method",
+              "spec_ref": ["I2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, I Numerical methods, content reference I2 (page 11)",
+                  "quote": "Solve equations approximately using simple iterative methods; be able to draw associated cobweb and staircase diagrams",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-i3",
+              "title": "Numerical integration and the trapezium rule",
+              "spec_ref": ["I3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, I Numerical methods, content reference I3 (page 11)",
+                  "quote": "Understand and use numerical integration of functions, including the use of the trapezium rule and estimating the approximate area under a curve and limits that it must lie between",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-i4",
+              "title": "Numerical methods in context",
+              "spec_ref": ["I4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, I Numerical methods, content reference I4 (page 11)",
+                  "quote": "Use numerical methods to solve problems in context",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-pure-j",
+          "title": "Vectors",
+          "children": [
+            {
+              "id": "alevel-maths-j1",
+              "title": "Vectors in two and three dimensions",
+              "spec_ref": ["J1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, J Vectors, content reference J1 (page 11)",
+                  "quote": "Use vectors in two dimensions",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-j2",
+              "title": "Magnitude and direction",
+              "spec_ref": ["J2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, J Vectors, content reference J2 (page 11)",
+                  "quote": "Calculate the magnitude and direction of a vector and convert between",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-j3",
+              "title": "Adding vectors and multiplying by scalars",
+              "spec_ref": ["J3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, J Vectors, content reference J3 (page 12)",
+                  "quote": "Add vectors diagrammatically and perform the algebraic operations of vector addition and multiplication by scalars, and understand their geometrical interpretations",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-j4",
+              "title": "Position vectors and distance",
+              "spec_ref": ["J4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, J Vectors, content reference J4 (page 12)",
+                  "quote": "Understand and use position vectors; calculate the distance between two points represented by position vectors",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-j5",
+              "title": "Vector problems",
+              "spec_ref": ["J5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, J Vectors, content reference J5 (page 12)",
+                  "quote": "Use vectors to solve problems in pure mathematics and in context, including forces",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-maths-statistics",
+      "title": "Statistics",
+      "children": [
+        {
+          "id": "alevel-maths-statistics-k",
+          "title": "Statistical sampling",
+          "children": [
+            {
+              "id": "alevel-maths-k1",
+              "title": "Populations, samples and sampling techniques",
+              "spec_ref": ["K1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, K Statistical sampling, content reference K1 (page 12)",
+                  "quote": "Use samples to make informal inferences about the population",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-statistics-l",
+          "title": "Data presentation and interpretation",
+          "children": [
+            {
+              "id": "alevel-maths-l1",
+              "title": "Diagrams for single-variable data",
+              "spec_ref": ["L1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, L Data presentation and interpretation, content reference L1 (page 12)",
+                  "quote": "Interpret diagrams for single-variable data, including understanding that area in a histogram represents frequency",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-l2",
+              "title": "Scatter diagrams, regression lines and correlation",
+              "spec_ref": ["L2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, L Data presentation and interpretation, content reference L2 (page 12)",
+                  "quote": "Interpret scatter diagrams and regression lines for bivariate data, including recognition of scatter diagrams which include distinct sections of the population (calculations involving regression lines are excluded)",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-l3",
+              "title": "Averages, spread and standard deviation",
+              "spec_ref": ["L3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, L Data presentation and interpretation, content reference L3 (page 12)",
+                  "quote": "Interpret measures of central tendency and variation, extending to standard deviation",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-l4",
+              "title": "Outliers and cleaning data",
+              "spec_ref": ["L4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, L Data presentation and interpretation, content reference L4 (page 13)",
+                  "quote": "Recognise and interpret possible outliers in data sets and statistical diagrams",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-statistics-m",
+          "title": "Probability",
+          "children": [
+            {
+              "id": "alevel-maths-m1",
+              "title": "Mutually exclusive and independent events",
+              "spec_ref": ["M1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, M Probability, content reference M1 (page 13)",
+                  "quote": "Understand and use mutually exclusive and independent events when calculating probabilities",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-m2",
+              "title": "Conditional probability",
+              "spec_ref": ["M2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, M Probability, content reference M2 (page 13)",
+                  "quote": "Understand and use conditional probability, including the use of tree diagrams, Venn diagrams, two-way tables",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-m3",
+              "title": "Modelling with probability",
+              "spec_ref": ["M3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, M Probability, content reference M3 (page 13)",
+                  "quote": "Modelling with probability, including critiquing assumptions made and the likely effect of more realistic assumptions",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-statistics-n",
+          "title": "Statistical distributions",
+          "children": [
+            {
+              "id": "alevel-maths-n1",
+              "title": "Discrete distributions and the binomial distribution",
+              "spec_ref": ["N1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, N Statistical distributions, content reference N1 (page 13)",
+                  "quote": "Understand and use simple, discrete probability distributions (calculation of mean and variance of discrete random variables is excluded), including the binomial distribution, as a model; calculate probabilities using the binomial distribution",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-n2",
+              "title": "The Normal distribution",
+              "spec_ref": ["N2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, N Statistical distributions, content reference N2 (page 13)",
+                  "quote": "Understand and use the Normal distribution as a model; find probabilities using the Normal distribution",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-n3",
+              "title": "Choosing a distribution",
+              "spec_ref": ["N3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, N Statistical distributions, content reference N3 (page 13)",
+                  "quote": "Select an appropriate probability distribution for a context, with appropriate reasoning, including recognising when the binomial or Normal model may not be appropriate",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-statistics-o",
+          "title": "Statistical hypothesis testing",
+          "children": [
+            {
+              "id": "alevel-maths-o1",
+              "title": "The language of hypothesis testing and correlation tests",
+              "spec_ref": ["O1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, O Statistical hypothesis testing, content reference O1 (page 14)",
+                  "quote": "Understand and apply the language of statistical hypothesis testing, developed through a binomial model: null hypothesis, alternative hypothesis, significance level, test statistic, 1-tail test, 2-tail test, critical value, critical region, acceptance region",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-o2",
+              "title": "Hypothesis tests for a binomial proportion",
+              "spec_ref": ["O2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, O Statistical hypothesis testing, content reference O2 (page 14)",
+                  "quote": "Conduct a statistical hypothesis test for the proportion in the binomial distribution and interpret the results in context",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-o3",
+              "title": "Hypothesis tests for the mean of a Normal distribution",
+              "spec_ref": ["O3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, O Statistical hypothesis testing, content reference O3 (page 14)",
+                  "quote": "Conduct a statistical hypothesis test for the mean of a Normal distribution with known, given or assumed variance and interpret the results in context",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alevel-maths-mechanics",
+      "title": "Mechanics",
+      "children": [
+        {
+          "id": "alevel-maths-mechanics-p",
+          "title": "Quantities and units in mechanics",
+          "children": [
+            {
+              "id": "alevel-maths-p1",
+              "title": "Quantities and units",
+              "spec_ref": ["P1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, P Quantities and units in mechanics, content reference P1 (page 14)",
+                  "quote": "Understand and use fundamental quantities and units in the S.I. system: length, time, mass",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-mechanics-q",
+          "title": "Kinematics",
+          "children": [
+            {
+              "id": "alevel-maths-q1",
+              "title": "The language of kinematics",
+              "spec_ref": ["Q1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, Q Kinematics, content reference Q1 (page 14)",
+                  "quote": "Understand and use the language of kinematics: position; displacement; distance travelled; velocity; speed; acceleration",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-q2",
+              "title": "Kinematics graphs",
+              "spec_ref": ["Q2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, Q Kinematics, content reference Q2 (page 14)",
+                  "quote": "Understand, use and interpret graphs in kinematics for motion in a straight line: displacement against time and interpretation of gradient; velocity against time and interpretation of gradient and area under the graph",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-q3",
+              "title": "Constant acceleration formulae",
+              "spec_ref": ["Q3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, Q Kinematics, content reference Q3 (page 14)",
+                  "quote": "Understand, use and derive the formulae for constant acceleration for motion in a straight line",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-q4",
+              "title": "Calculus in kinematics",
+              "spec_ref": ["Q4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, Q Kinematics, content reference Q4 (page 14)",
+                  "quote": "Use calculus in kinematics for motion in a straight line:",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-q5",
+              "title": "Projectiles",
+              "spec_ref": ["Q5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, Q Kinematics, content reference Q5 (page 14)",
+                  "quote": "Model motion under gravity in a vertical plane using vectors; projectiles",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-mechanics-r",
+          "title": "Forces and Newton’s laws",
+          "children": [
+            {
+              "id": "alevel-maths-r1",
+              "title": "Forces and Newton’s first law",
+              "spec_ref": ["R1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R1 (page 15)",
+                  "quote": "Understand the concept of a force; understand and use Newton’s first law",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-r2",
+              "title": "Newton’s second law",
+              "spec_ref": ["R2"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R2 (page 15)",
+                  "quote": "Understand and use Newton’s second law for motion in a straight line",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-r3",
+              "title": "Weight and motion under gravity",
+              "spec_ref": ["R3"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R3 (page 15)",
+                  "quote": "Understand and use weight and motion in a straight line under gravity; gravitational acceleration, g, and its value in S.I. units to varying degrees of accuracy",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-r4",
+              "title": "Newton’s third law, equilibrium and connected particles",
+              "spec_ref": ["R4"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R4 (page 15)",
+                  "quote": "equilibrium of forces on a particle and motion in a straight line",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-r5",
+              "title": "Resultant forces and motion in a plane",
+              "spec_ref": ["R5"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R5 (page 15)",
+                  "quote": "Understand and use addition of forces; resultant forces; dynamics for motion in a plane",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            },
+            {
+              "id": "alevel-maths-r6",
+              "title": "Friction",
+              "spec_ref": ["R6"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, R Forces and Newton’s laws, content reference R6 (page 15)",
+                  "quote": "coefficient of friction; motion of a body on a rough surface; limiting friction and statics",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alevel-maths-mechanics-s",
+          "title": "Moments",
+          "children": [
+            {
+              "id": "alevel-maths-s1",
+              "title": "Moments",
+              "spec_ref": ["S1"],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "DfE",
+                  "title": "Mathematics AS and A level content",
+                  "document_ref": "DFE-00706-2014 (April 2016)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+                  "location": "Detailed content statements, S Moments, content reference S1 (page 15)",
+                  "quote": "Understand and use moments in simple static contexts",
+                  "retrieved_at": "2026-12-01",
+                  "supports": ["topic"],
+                  "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

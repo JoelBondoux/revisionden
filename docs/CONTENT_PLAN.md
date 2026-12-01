@@ -196,14 +196,25 @@ All pilot content is still `draft` until it passes the rest of the pipeline.
 ## A-Level Computer Science (OCR H446, board provisional)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
-Components 01 and 02 in specification version 3.0 (April 2026), 111 leaves, each with a verbatim
-quote that passes the quote check exactly. The board stays provisional until the owner confirms
+Components 01 and 02 in specification version 3.0 (April 2026), 111 leaves, each cited by
+location only (code and page, no quoted text; lead ruling 2026-12-01). The board stays provisional until the owner confirms
 it. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). Still `draft`.
 
 Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in
-`content/items/alevel-computer-science/templated/` (`docs/TEMPLATES.md`), all draft, all quotes
-exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
+`content/items/alevel-computer-science/templated/` (`docs/TEMPLATES.md`), all draft. Each cites
+its leaf by location and quotes the DfE subject content for computer science (Open Government
+Licence); every DfE quote is exact. 70 of them state a rule no cited source states, so they list `facts` and need individual
 human approval (decision 0009).
+
+## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
+
+`content/topic-trees/alevel-further-maths-edexcel-9fm0.json`: one leaf per content statement of
+the prescribed core in the DfE subject content (DFE-00707-2014, sections A to I), 54 leaves, each
+with a verbatim DfE quote that passes the quote check exactly. No Pearson document is opened,
+quoted or processed (`research/pearson-terms-2026-11.md`); Pearson is to be cited by location
+only. The optional papers are awaiting the owner and are not in the tree. Record:
+[`sourcing/alevel-further-maths-edexcel-9fm0.md`](sourcing/alevel-further-maths-edexcel-9fm0.md).
+Still `draft`; no items yet.
 
 ## Citation conventions (settled while sourcing the pilot)
 

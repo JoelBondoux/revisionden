@@ -245,7 +245,8 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (AQA, OCR, Eduqas, WJEC, gov.uk; never Pearson, decision 0013) over https, and cached
+`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
+lead ruling 2026-12-01: both are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
@@ -306,6 +307,24 @@ solutions in any order (a solution may use other letters, `x = 2a`), or the same
 quoted sources (and, for typed answers, a note of the marking normaliser's rules such as spaces and multiply signs, and for `any_order` items a note not to ask for reordered versions of the accepted answers, so it does not ask for forms marking already accepts; and, for an item with a hint, that a hint is a method nudge judged against what the maths engine really checked (the answer, via `verify.expression`, and a worked item's model solution steps), never the explanation: it must not reveal the answer, must agree with the steps, must be mathematically correct and suitable for the age group, and any new factual claim in it still needs a quoted source). The reviewer also carries out each step of the hint, explanation and model solution literally on the question's numbers, and reports a factual_error if doing exactly what it says gives a wrong value or does not reach the marked answer ("write 2.45 over 100" gives 0.0245). The reviewer is told the explanation is never engine-checked, so it checks the explanation independently and needs a quoted source for any factual claim in it and must report factual errors, a wrong answer, ambiguity, a second correct
 option, content outside the specification, unsupported claims or poor wording; any problem or
 an unsure reviewer fails. Tests use recorded fixtures only.
+
+**Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
+lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
+separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
+also sees the definition named in its grounded-writing note ("Decision 0008: … (the definition)
+that …"). A claim that matches a declared fact or definition is not `unsupported_claim`. The
+reviewer must still report `factual_error` for a declared fact or definition that is false or
+misapplied, and `unsupported_claim` for any claim that is neither cited nor declared. Its output
+lists `facts_relied_on`, recorded in the check notes ("relied on declared fact 1 (…)") so the
+reliance can be audited. The bar is unchanged: every declared fact still has to pass step 4b, and
+0008 items still go to a person.
+
+**Number answers in the blind check (S4, 2026-11-27).** A flashcard whose back is a number or a
+fraction, optionally with £ or a unit ("0.1", "1/4", "20 heads", "£121", "180°"), passes when the
+final value of the answer (after its last "=") equals it as a number, so "3/30 = 0.1" matches 0.1;
+any other back is still compared word for word. The final value must be a number on its own (an optional £ before it or a unit after it), so "75\*2", "75^2" and "75 or 76" never match. The number compare fails closed (lead ruling on #433): a number answer passes automatically only when it reads fully as a number, has the key's value, is in the key's form (the same fraction for a fraction key, no fraction otherwise), and after the number carries nothing, the key's own unit or word in a known spelling ("100 centimetres" for "100 cm", "20 head" for "20 heads"), or, when the key has no word, the unit the question asks for ("30000 cm²" for "How many cm² …?"). Anything else (another unit, money or a percentage against a key without one, "thousand", "recurring", a converted form such as "10%" for 0.1, text it cannot parse) is a mismatch, and a mismatch sends the item to individual review: a false mismatch costs a person a minute, a false pass hides a wrong key. One rule decides the text around the number, for every path: a currency sign stands alone or with its own unit's name ("£121", "£121 pounds"), never with anything else ("£121 thousand", "£121 cm", "£121p"); without a sign, the whole tail must be nothing, exactly one known unit spelling, or the key's own word. A test mutates every number key in the bank (other unit, "thousand", "recurring", %, £, $, other form, an extra word, and for currency keys the same with the sign kept) and requires each to fail. One to three letters that are not a unit are algebra, so "2" never matches a back of "2n". A worked expression that is a number is compared
+the same way ("£75", "150/2 = 75"), after the answer passes the number form the item asks for (a fraction, simplest or improper fraction, standard or index form), so "2.4" never matches 12/5 asked as an improper fraction. A blind-answer test runs this compare over every item in the bank: each item's own key passes, and its key with an algebra letter or its fraction form dropped fails. Any other worked expression that is not written the same is
+sent to the maths engine's `expression` check, so "3.6v" matches 18v/5 and "3.5v" does not; the check keeps the item's required form (`answer.form`, or else `verify.form`). If the engine cannot run, the answer is not accepted and the note says the engine was unavailable.
 
 **Hints (S3-A-H, 2026-11-26).** A `hint` is educational content and goes through the same checks
 as the rest of the item (the adversarial review sees it; the blind answer does not). It is a one- or
@@ -380,6 +399,9 @@ stays an ordinary letter). Methods:
 -π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
 value, equation lines by their complex roots). The blind-answer step does not compare complex
 answers yet.
+
+**Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
+`arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

@@ -26,10 +26,12 @@ first line that does not follow from the line before (`null` when every step is 
 
 Everyday notation is read first (`app/notation.py`, matching `packages/core`'s answer
 normaliser): `×`, `·` and `x` between numbers are times, superscripts are powers, `−` and dashes
-are minus, and thousands separators are dropped between groups of exactly three digits.
+are minus, thousands separators are dropped between groups of exactly three digits, `√` is a
+square root (`2√2`, `√(x + 1)`), and one `±` in an equation is its two solutions (F27).
 
 `final_answer_correct` is `null` when no `expected` answer is given. Unreadable or unsafe input
-returns 400.
+returns 400; for `/check-working` the body also names the line, `unreadable_line` (0-based), so
+the student can be asked to retype it (F27).
 
 How steps are compared: expressions must be identical; equations in one unknown must have the
 same solutions (so losing a root, as in `x^2 = 9` to `x = 3`, is caught); equations in several
@@ -39,7 +41,7 @@ Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs`, `+ - * / ^ ( ) |`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
@@ -85,6 +87,14 @@ means both are right. The field is left out when no complex form was asked, so r
 working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
 separate piece of work.
 
+## Hyperbolic and inverse functions
+
+`sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
+only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
+the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
+recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`. The logarithmic form
+in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
+
 ## Content checks
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
@@ -124,8 +134,18 @@ answers by code, with no AI:
   the storage written, the caller's for a byRef parameter) and `{line, output}` per print. No
   Python `eval`; a step limit stops runaway loops. Not yet: files and classes.
 
-Not yet: algorithm tracers (next S5 step), and a content-check kind so `pnpm content:validate`
-re-runs CS answers.
+- `tracers.py`: every intermediate state of bubble, insertion, merge and quick sort, linear and
+  binary search, array stacks and queues (linear or circular, with overflow, underflow, full
+  and empty recorded), binary search tree traversals and search paths, Dijkstra and A* (A* refuses a heuristic that
+  is not consistent, or a goal whose heuristic is not 0). The
+  conventions the specification does not fix (first-item pivot, `mid = (low + high) DIV 2`,
+  alphabetical tie-breaks and so on) are listed in the module; a question that depends on one
+  states it.
+- `lmc.py`: Little Man Computer assembler and simulator with OCR's mnemonics and the
+  alternatives appendix 5d accepts, labels, 100 mailboxes and a trace.
+
+Not yet: a content-check kind so `pnpm content:validate` re-runs CS answers (with the first CS
+items).
 
 ## Run and test
 
