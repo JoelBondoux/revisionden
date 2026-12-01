@@ -24,7 +24,7 @@ from typing import Callable
 
 from sympy import Expr, ImmutableMatrix, N, Rational, Symbol, simplify
 
-from app.equivalence import parse
+from app.equivalence import is_zero, parse
 from app.notation import normalise
 
 MAX_LENGTH = 400
@@ -144,7 +144,7 @@ class _Reader:
             if operator == "/":
                 if _is_matrix(other):
                     raise ValueError("Dividing by a matrix is not defined: multiply by its inverse")
-                if simplify(other) == 0:
+                if is_zero(other):
                     raise ValueError("Cannot divide by zero")
                 value = value / other
             elif _is_matrix(value) and _is_matrix(other):
@@ -238,7 +238,7 @@ def _matrix_power(matrix: ImmutableMatrix, exponent: int) -> ImmutableMatrix:
     if matrix.rows != matrix.cols:
         raise ValueError("Only a square matrix can be raised to a power")
     if exponent < 0:
-        if simplify(matrix.det()) == 0:
+        if is_zero(matrix.det()):
             raise ValueError("A singular matrix (determinant 0) has no inverse")
         matrix, exponent = matrix.inv(), -exponent
     return ImmutableMatrix(matrix**exponent)
@@ -259,11 +259,13 @@ def evaluate(text: str) -> Value:
 
 
 def same_value(a: Value, b: Value) -> bool:
+    """Two matrices are the same when they have the same size and every entry is the same value
+    by the engine's one equality rule; a matrix is never a number."""
     if _is_matrix(a) != _is_matrix(b):
         return False
     if not _is_matrix(a):
-        return simplify(a - b) == 0
-    return a.shape == b.shape and all(simplify(x - y) == 0 for x, y in zip(a, b))
+        return is_zero(a - b)
+    return a.shape == b.shape and all(is_zero(x - y) for x, y in zip(a, b))
 
 
 def matrix_equal(a: str, b: str) -> bool:
