@@ -32,17 +32,58 @@ Licence v3.0.
 | Difficulty | What the item asks                                                                                                  | Pitched toward         |
 | ---------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------- |
 | 1          | Recall a fact, definition or notation, or one routine step with simple numbers.                                     | the grade 2 descriptor |
-| 2          | A routine procedure of one or two steps, or recall used once in a short calculation.                                | the grade 2 descriptor |
-| 3          | A routine single- or multi-step procedure that applies or interprets a formula, definition or notation.             | the grade 5 descriptor |
+| 2          | A routine procedure of at most two steps, even when it uses a recalled formula or definition.                       | the grade 2 descriptor |
+| 3          | Three or more routine steps, or a formula rearranged, or two units converted.                                       | the grade 5 descriptor |
 | 4          | A multi-step problem where the student chooses the method or connects two ideas, or interprets a result in context. | between grade 5 and 8  |
-| 5          | A substantial chain of reasoning: an extended problem, a proof, or a "show that" argument.                          | the grade 8 descriptor |
+| 5          | A substantial chain of reasoning: an extended problem, a longer proof, or a "show that" argument.                   | the grade 8 descriptor |
+
+### Counting steps
+
+The line between 2 and 3 is a step count, so two people pitching the same item agree. A step is
+one line of working a careful student would write: it applies one operation or one recalled fact
+and gives a new value or expression. Adding the parts of a ratio, a one-digit total such as
+7 + 2, or copying a number from the question is not a step on its own. Finding a fraction of an
+amount ("2/5 of 600") is one step. Recalling a formula is not a step; rearranging one is what
+makes an item a 3. Converting one unit (cm to km) is a step; converting two units in one item
+(metres and seconds) makes it a 3.
+
+Levels 4 and 5 are not about the count: an item is a 4 when the student has to choose the method
+or connect two ideas, whatever the number of steps.
+
+### Worked examples
+
+These apply the rule to real items in `content/items/gcse-maths-higher/` (ids shown without the
+`gcse-maths-h-` prefix). The level here is what the rule gives, which is not always the item's
+current tag: the strand-by-strand re-pitch brings tags into line.
+
+| Level | Item       | What the student does                                                                                         | Why this level                        |
+| ----- | ---------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 1     | `r1-0111`  | Flashcard: how many cm³ in 1 litre? Recalls 1000.                                                             | recall, no working                    |
+| 1     | `r4-0112`  | Total parts in 3 : 4 : 1. One sum with small numbers: 8.                                                      | one step, simple numbers              |
+| 2     | `r11-0106` | Pressure from 120 N on 0.4 m². Recalls P = F ÷ A; 120 ÷ 0.4 = 300.                                            | one step with a recalled formula      |
+| 2     | `r5-0103`  | Sugar in 270 g split 7 : 2. 270 ÷ 9 = 30; 30 × 2 = 60.                                                        | two steps                             |
+| 2     | `r5-0106`  | Water in 600 ml when 2/5 is juice. 2/5 of 600 = 240; 600 − 240 = 360.                                         | two steps                             |
+| 3     | `r1-0108`  | Speed v m/s as km/h. Metres to kilometres and seconds to hours: 3.6v.                                         | two units converted                   |
+| 3     | `r6-0108`  | Red is 3/4 of blue, 35 beads, use b. Writes 3/4 b + b = 35; 7/4 b = 35; b = 20.                               | three steps (relation is given)       |
+| 3     | `r11-0103` | Minutes to walk 7.5 km at 5 km/h. Rearranges s = d ÷ t to t = d ÷ s; 1.5 h = 90 minutes.                      | formula rearranged                    |
+| 3     | `r12-0102` | Similar cylinders 4 cm and 10 cm, small volume 32 cm³. 10 ÷ 4 = 2.5; 2.5³ = 15.625; × 32 = 500.               | three steps                           |
+| 4     | `n16-0006` | Lower bound of speed for 100 m (nearest m) in 12.5 s (1 dp). Chooses lower distance ÷ upper time.             | chooses the method                    |
+| 4     | `a5-0104`  | Make b the subject of a = (2b + 3)/(b − 1). b is on both sides, so the student must gather and factorise.     | chooses the method                    |
+| 4     | `a6-0001`  | Prove three consecutive integers sum to a multiple of 3. Picks n, n + 1, n + 2; 3n + 3 = 3(n + 1).            | short proof, student picks the set-up |
+| 5     | `a16-0107` | Tangent to x² + y² = 10 at (1, 3) meets the y-axis. Radius gradient, perpendicular gradient, line, intercept. | chain linking several ideas           |
+| 5     | `a16-0108` | Tangent to x² + y² = 25 at (3, 4) as ax + by = c. Same chain, then rearranges to the required form.           | chain linking several ideas           |
+
+`r1-0108` and `r6-0108` were tagged 4 before this rule; under it both are 3 (no method choice:
+the conversion and the relation are given). `n16-0006` and `a5-0104` are tagged 5 today and come
+down to 4 when Number and Algebra are re-pitched.
 
 Rules of thumb:
 
 - Pitch by what the student must do, not by how hard the topic sounds. A Higher-only topic can
   have a difficulty 1 recall card (for example "√2 × √2").
 - Awkward numbers alone do not raise the difficulty by more than one step.
-- A flashcard is usually 1 or 2; an extended answer is usually 4 or 5.
+- A flashcard is usually 1 or 2; an extended answer is usually 4 or 5. A short standard proof
+  (three or four lines) is a 4; a 5 needs a longer chain.
 - Foundation tier covers grades 1 to 5, so every learning point taught at Foundation should have
   items at difficulty 1 and 2, not only 3 and above.
 

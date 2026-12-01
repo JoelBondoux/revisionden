@@ -505,13 +505,17 @@ Tags: #product #rules #limits #defaults
   the DfE subject content type key (DFE-00233-2013, gov.uk, OGL), "All students will be assessed
   on the content identified by the standard and the underlined type" and "Only the more highly
   attaining students will be assessed on the content identified by bold type". The validator
-  checks every item's learning point is declared on its topic. How a pupil picks a tier in the app
+  checks every item's learning point is declared on its topic, and that an item on a topic that
+  declares learning points has one. How a pupil picks a tier in the app
   is a separate product decision (not built). Foundation-only N16 point: limits of accuracy (3
   items, #539).
 - Item `difficulty` 1 to 5 follows RevisionDen's own pitch guide (`docs/DIFFICULTY.md`), anchored by
   quotation to Ofqual's GCSE (9 to 1) mathematics grade descriptors for grades 2, 5 and 8 (gov.uk,
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
-  prediction.
+  prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
+  at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
+  or two units converted. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  the guide.
 - A-Level Computer Science (S5, 2026-11-27): board **OCR H446, provisional** until the owner
   confirms it (most-used board; no OCR AI clause found). Subject `alevel-computer-science`; topic
   tree `content/topic-trees/alevel-computer-science-ocr-h446.json` from specification version 3.0

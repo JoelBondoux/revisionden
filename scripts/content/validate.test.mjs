@@ -1125,6 +1125,31 @@ test('an item whose learning point is not declared on its topic fails, once the 
   );
 });
 
+test('an item with no learning point fails when its topic declares learning points', async () => {
+  const bare = structuredClone(numericItem);
+  delete bare.learning_point;
+  const errors = await validateContent(
+    content({
+      topicTrees: [withPoints([{ id: 'gcse-maths-h-a17-lp-solve' }])],
+      items: [at('items/a.json', bare)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /topic gcse-maths-h-a17 declares learning points, so the item needs one/,
+  );
+});
+
+test('an item with no learning point still passes when its topic declares none', async () => {
+  const bare = structuredClone(numericItem);
+  delete bare.learning_point;
+  const errors = await validateContent(content({ items: [at('items/a.json', bare)] }), {
+    checkMaths: fakeEngine(),
+  });
+  assert.deepEqual(errors, []);
+});
+
 test('a declared learning point must belong to its topic and be listed once', async () => {
   const errors = await validateContent(
     content({
