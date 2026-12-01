@@ -189,7 +189,8 @@ All pilot content is still `draft` until it passes the rest of the pipeline.
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of
 Components 01 and 02 in specification version 3.0 (April 2026), 111 leaves, each cited by
-location only (code and page, no quoted text; lead ruling 2026-12-01). The board stays provisional until the owner confirms
+location only (code and page, no quoted text; lead ruling 2026-12-01). 79 leaves also quote the
+DfE subject content line that covers their topic; 32 stay location only. The board stays provisional until the owner confirms
 it. Record: [`sourcing/alevel-cs-ocr-h446.md`](sourcing/alevel-cs-ocr-h446.md). Still `draft`.
 
 Items, strand 1 (data representation, 1.4.1 (b) to (i)): 119 template items in

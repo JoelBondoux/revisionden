@@ -10,6 +10,7 @@ import {
   writerProviderOf,
 } from './blind-answer.mjs';
 import { draftItem } from './test-content.mjs';
+import { evaluatingMaths } from './test-evaluate.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
 
@@ -898,4 +899,169 @@ test('every bank item passes with its own key, and fails with its letter or form
   }
   assert.deepEqual(own, []);
   assert.deepEqual(wrong, []);
+});
+
+test('worked maths and number prompts ask for plain calculator notation, never LaTeX (S4)', () => {
+  const worked = draftItem('fixture-plain-prompt', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x' },
+    verify: { method: 'expression', expression: 'x' },
+  });
+  for (const item of [worked, { ...mc, type: 'numeric', options: undefined }]) {
+    const { prompt } = blindAnswerPrompt(item);
+    assert.match(prompt, /plain calculator notation/);
+    assert.match(prompt, /never LaTeX/);
+  }
+});
+
+test('an answer written in LaTeX is compared in plain notation (S4)', async () => {
+  const solve = draftItem('fixture-latex-solve', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { solutions: ['1/2', '-3'] },
+    verify: { method: 'solve', equation: 'x' },
+  });
+  const solved = async (answer, maths) =>
+    (await runBlindAnswer(solve, said(answer), { now: AT, maths })).result;
+  assert.equal(await solved('$x = \\frac{1}{2}, x = -3$', evaluatingMaths), 'pass');
+  assert.equal(await solved('$x = \\frac{1}{3}, x = -3$', evaluatingMaths), 'fail');
+  // Converted text is compared only by the maths engine (lead ruling on #510).
+  assert.equal(await solved('$x = \\frac{1}{2}, x = -3$', noMaths), 'fail');
+  const expr = draftItem('fixture-latex-expr', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '18*v/5' },
+    verify: { method: 'expression', expression: 'v*3600/1000' },
+  });
+  const calls = [];
+  const maths = async (checks) => {
+    calls.push(...checks);
+    return checks.map((c) => ({ id: c.id, ok: c.answer === '((18v)/(5))' }));
+  };
+  const r = await runBlindAnswer(expr, said('\\frac{18v}{5}'), { now: AT, maths });
+  assert.equal(r.result, 'pass');
+  assert.equal(calls[0].answer, '((18v)/(5))');
+  assert.match(
+    r.check.notes,
+    /model answered "\\frac\{18v\}\{5\}" \(read as "\(\(18v\)\/\(5\)\)"\)/,
+  );
+});
+
+test('LaTeX the check cannot read is a mismatch with a note, never a guess (S4, fail closed)', async () => {
+  const item = draftItem('fixture-latex-unread', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '2' },
+    verify: { method: 'expression', expression: '2' },
+  });
+  const r = await runBlindAnswer(item, said('\\sqrt[3]{8}'), { now: AT, maths: noMaths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /LaTeX the check cannot read/);
+});
+
+test('fractions next to each other never pass against a key that ran them together (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-adjacent', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x+1/23/4' },
+    verify: { method: 'expression', expression: 'x+1/23/4' },
+  });
+  const right = draftItem('fixture-latex-adjacent-right', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x+3/8' },
+    verify: { method: 'expression', expression: 'x+3/8' },
+  });
+  const ok = await runBlindAnswer(right, said('x+\\frac{1}{2}\\frac{3}{4}'), {
+    now: AT,
+    maths: evaluatingMaths,
+  });
+  assert.equal(ok.result, 'pass');
+  const r = await runBlindAnswer(item, said('x+\\frac{1}{2}\\frac{3}{4}'), {
+    now: AT,
+    maths: evaluatingMaths,
+  });
+  assert.equal(r.result, 'fail');
+});
+
+test('a converted answer is never accepted by matching text, only by the maths engine (lead ruling on #510)', async () => {
+  const item = draftItem('fixture-latex-text', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x+(1/2)*(3/4)' },
+    verify: { method: 'expression', expression: 'x+(1/2)*(3/4)' },
+  });
+  const r = await runBlindAnswer(item, said('x+\\frac{1}{2}\\frac{3}{4}'), {
+    now: AT,
+    maths: noMaths,
+  });
+  assert.equal(r.result, 'fail');
+  const numeric = draftItem('fixture-latex-numeric', undefined, {
+    type: 'numeric',
+    prompt: 'Fixture?',
+    answer: { value: '0.375' },
+    verify: { expression: '0.375' },
+  });
+  const by = async (maths) =>
+    (await runBlindAnswer(numeric, said('\\frac{3}{8}'), { now: AT, maths })).result;
+  assert.equal(await by(evaluatingMaths), 'pass');
+  assert.equal(await by(noMaths), 'fail');
+});
+
+test('a LaTeX answer on an item the engine cannot compare goes to a person (lead ruling on #510)', async () => {
+  const card = draftItem('fixture-latex-card', undefined, {
+    type: 'flashcard',
+    front: 'Fixture front?',
+    back: '3/8',
+    answer: undefined,
+  });
+  const r = await runBlindAnswer(card, said('\\frac{3}{8}'), { now: AT, maths: evaluatingMaths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /written in LaTeX/);
+});
+
+test('a LaTeX plus-minus never passes against one branch of it (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-pm', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: 'x-1' },
+    verify: { method: 'expression', expression: 'x-1' },
+  });
+  const r = await runBlindAnswer(item, said('x\\pm1'), { now: AT, maths: evaluatingMaths });
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /LaTeX the check cannot read/);
+  const negated = draftItem('fixture-latex-negated', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { expression: '-x/2+1' },
+    verify: { method: 'expression', expression: '-x/2+1' },
+  });
+  const n = await runBlindAnswer(negated, said('$-(x/2+1)$'), { now: AT, maths: evaluatingMaths });
+  assert.equal(n.result, 'fail');
+});
+
+test('a repeated solution never stands in for a missing one (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-repeat', undefined, {
+    type: 'worked_maths',
+    prompt: 'Fixture?',
+    answer: { solutions: ['1', '2'] },
+    verify: { method: 'solve', equation: 'x' },
+  });
+  const run = async (answer) =>
+    (await runBlindAnswer(item, said(answer), { now: AT, maths: evaluatingMaths })).result;
+  assert.equal(await run('$x=1, x=1$'), 'fail');
+  assert.equal(await run('$x=2, x=1, x=1$'), 'fail');
+  assert.equal(await run('$x=2, x=1$'), 'pass');
+});
+
+test('a mixed number in LaTeX is never read as a product (Codex on #510)', async () => {
+  const item = draftItem('fixture-latex-mixed', undefined, {
+    type: 'numeric',
+    prompt: 'Fixture?',
+    answer: { value: '1' },
+    verify: { expression: '1' },
+  });
+  const r = await runBlindAnswer(item, said('2\\frac{1}{2}'), { now: AT, maths: evaluatingMaths });
+  assert.equal(r.result, 'fail');
 });

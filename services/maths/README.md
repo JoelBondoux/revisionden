@@ -41,7 +41,7 @@ Decimals in working are read exactly (as fractions), so `(6*1.6)*10^10` equals
 
 ## Input safety
 
-Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs`, `+ - * / ^ ( ) |`,
+Input is untrusted. After the notation above is rewritten, only digits, single letters, `sqrt sin cos tan log ln exp pi abs sinh cosh tanh arsinh arcosh artanh arcsin arccos arctan`, `+ - * / ^ ( ) |`,
 `.` and spaces are allowed, at most 200 characters per expression. Python builtins are switched
 off during parsing, scientific-notation literals and powers inside exponents are refused, and
 numeric exponents are capped at 50, so input like `9^9^9^9` cannot hang the service. Implicit
@@ -56,6 +56,16 @@ the real numbers (`|2x - 1| = 5` gives 3 and -2), and so is a line of working: a
 modulus on either side of it is compared over the reals, every other step as before. Letters are not assumed real, so `|x|^2` is not
 treated as `x^2`. Typed bars are read by the engine only: the short-answer text normaliser in
 `packages/core` does not rewrite them.
+
+## Hyperbolic and inverse functions
+
+`sinh cosh tanh`, `arsinh arcosh artanh` and `arcsin arccos arctan` are read under those names
+only (`asinh`, `atan`, `sech` and so on are refused). Exact values (`arcsin(1/2)` is `pi/6`) and
+the standard identities (`cosh(x)^2 - sinh(x)^2` is 1, `sinh(x)` is `(exp(x) - exp(-x))/2`) are
+recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on every path: one
+function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
+lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
+in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
 
 ## Content checks
 

@@ -45,7 +45,7 @@ DFE_URL = ("https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634
 @pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
 def test_each_template_cites_its_leaf_by_location_and_quotes_the_dfe_content(template):
     assert template.topic in LEAVES, template.topic
-    [leaf_citation] = LEAVES[template.topic]["citations"]
+    [leaf_citation] = [c for c in LEAVES[template.topic]["citations"] if "ocr.org.uk" in c["url"]]
     ocr, dfe = template.citations
     same = {k: v for k, v in leaf_citation.items() if k != "supports"}
     assert {k: v for k, v in ocr.items() if k != "supports"} == same

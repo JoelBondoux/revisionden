@@ -83,8 +83,9 @@ test('every H446 specification point appears exactly once', () => {
 // Lead ruling 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR is cited by location only.
 test('every H446 leaf cites the specification by location only, at a checkable place', () => {
   for (const { node } of leaves(tree.data.topics)) {
-    assert.equal(node.citations.length, 1, node.id);
-    const [c] = node.citations;
+    const ocr = node.citations.filter((c) => c.url === SPEC_URL);
+    assert.equal(ocr.length, 1, node.id);
+    const [c] = ocr;
     assert.equal(c.source_type, 'location', node.id);
     assert.equal(c.url, SPEC_URL, node.id);
     assert.ok(!c.quote && !c.retrieved_at && !c.sha256, `${node.id} still quotes OCR`);
@@ -95,6 +96,25 @@ test('every H446 leaf cites the specification by location only, at a checkable p
 
 test('the H446 tree stays draft', () => {
   assert.equal(tree.data.verification.status, 'draft');
+});
+
+// Lead, 2026-12-01: a leaf also quotes a DfE subject content line where one genuinely covers it
+// (backing `topic` only); the rest stay location only.
+test('most H446 leaves also quote the DfE subject content line that covers them', () => {
+  const all = leaves(tree.data.topics);
+  let quoted = 0;
+  for (const { node } of all) {
+    const others = node.citations.filter((c) => c.url !== SPEC_URL);
+    assert.ok(others.length <= 1, node.id);
+    for (const c of others) {
+      assert.equal(c.url, DFE_URL, node.id);
+      assert.equal(c.source_type, 'dfe_subject_content', node.id);
+      assert.ok(c.quote && c.retrieved_at && c.location, node.id);
+      assert.deepEqual(c.supports, ['topic'], node.id);
+      quoted += 1;
+    }
+  }
+  assert.ok(quoted >= 70, `only ${quoted} of ${all.length} leaves quote the DfE content`);
 });
 
 test('every A-Level Computer Science item links to an H446 leaf and stays draft', () => {
