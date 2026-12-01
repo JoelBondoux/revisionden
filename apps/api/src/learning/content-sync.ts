@@ -3,7 +3,7 @@
  * status: what students may see is decided when items are served (see `servableItem`), so a
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
-import { sql } from 'drizzle-orm';
+import { inArray, sql } from 'drizzle-orm';
 import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
 import { items, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
@@ -271,5 +271,37 @@ export async function syncContent(
   }
   // Reports and confirmed errors (workstream V) outrank the status copied from content/.
   await reapplyQuarantine(db);
+  // Fail closed (F32): never leave a Higher-only item marked as for both tiers.
+  await assertTierFlags(db, content);
   return { topics: topicRows.length, items: itemRows.length };
+}
+
+type SyncedContent = { topicTrees: ContentTopicTree[]; items: ContentItem[] };
+
+/**
+ * Tier audit (F32): the content ids of synced items that content/ marks Higher-only but the
+ * database stores as for both tiers, so the tier filter would let a Foundation pupil see them.
+ */
+export async function auditTierFlags(db: Database, content: SyncedContent): Promise<string[]> {
+  const tiers = tierMarks(content.topicTrees);
+  const higher = content.items.filter((item) => tiers.higherOnly(item)).map((item) => item.id);
+  if (higher.length === 0) return [];
+  const rows = await db
+    .select({ contentId: items.contentId, higherOnly: items.higherOnly })
+    .from(items)
+    .where(inArray(items.contentId, higher));
+  return rows
+    .filter((r) => !r.higherOnly)
+    .map((r) => r.contentId!)
+    .sort();
+}
+
+/** Throws, naming the items, when the tier audit finds any (run by every content sync). */
+export async function assertTierFlags(db: Database, content: SyncedContent): Promise<void> {
+  const wrong = await auditTierFlags(db, content);
+  if (wrong.length > 0) {
+    throw new Error(
+      `Tier audit failed: ${wrong.length} Higher-only item(s) stored as for both tiers: ${wrong.join(', ')}`,
+    );
+  }
 }

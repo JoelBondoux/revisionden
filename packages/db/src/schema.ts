@@ -1042,11 +1042,32 @@ export const itemReports = pgTable(
     decisionNotes: text('decision_notes'),
     createdAt: createdAt(),
     decidedAt: timestamp('decided_at', { withTimezone: true }),
+    // F34: false when the report came over the family's daily cap, so it hid the item only for
+    // that family; such a report never keeps an item hidden for everyone.
+    hidesGlobally: boolean('hides_globally').notNull().default(true),
   },
   (t) => [
     index('item_reports_item_idx').on(t.itemId, t.status),
+    // F34: one report per family per item version (a repeat adds nothing).
+    uniqueIndex('item_reports_family_item_version_idx').on(t.familyId, t.itemId, t.itemVersion),
     check('item_reports_version_positive', sql`${t.itemVersion} >= 1`),
   ],
+);
+
+/**
+ * F34: how many reports each family has made that hid an item for everyone, per UTC day. Claimed
+ * with one atomic upsert per report, so a burst of reports at once can't pass the daily cap.
+ */
+export const reportAllowances = pgTable(
+  'report_allowances',
+  {
+    familyId: uuid('family_id')
+      .notNull()
+      .references(() => families.id, { onDelete: 'cascade' }),
+    day: date('day').notNull(),
+    used: integer('used').notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.familyId, t.day] })],
 );
 
 /**

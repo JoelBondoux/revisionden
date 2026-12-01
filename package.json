@@ -28,6 +28,7 @@
     "content:model-check": "node scripts/verify/model-check-cli.mjs",
     "content:exact-check": "node scripts/verify/exact/exact-check.mjs",
     "content:audit": "node scripts/verify/audit.mjs",
+    "content:results": "node scripts/verify/results-cli.mjs",
     "evals": "node evals/run.mjs"
   },
   "devDependencies": {

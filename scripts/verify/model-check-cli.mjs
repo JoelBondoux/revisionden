@@ -36,8 +36,12 @@ function withReliesOnHashes(item, standardResults) {
   const hashes = Object.fromEntries(
     ids.filter(seen).map((id) => [id, statementHash(standardResults.get(id))]),
   );
-  if (Object.keys(hashes).length === 0) return item;
-  return { ...item, verification: { ...item.verification, relies_on_hashes: hashes } };
+  // A fresh pass replaces any stored hashes outright: one for a result the item no longer relies
+  // on, or that is no longer verified, must not linger (train #594 review).
+  const verification = { ...item.verification };
+  delete verification.relies_on_hashes;
+  if (Object.keys(hashes).length === 0) return { ...item, verification };
+  return { ...item, verification: { ...verification, relies_on_hashes: hashes } };
 }
 
 export async function run(argv, deps = {}) {

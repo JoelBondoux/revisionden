@@ -163,6 +163,9 @@ Tags: #product #rules #limits #defaults
   not_sure; a parent can change it, a pupil only from Not sure). Not sure counts as Foundation
   until a tier is chosen (`NOT_SURE_SEES_HIGHER = false` in `packages/core/src/tier.ts`).
   Flashcards the pupil already holds from Higher-only items are hidden, not deleted, while their tier excludes them.
+  Every content sync ends with a tier audit (F32, `auditTierFlags` in `content-sync.ts`) and fails,
+  naming the items, if a Higher-only item is stored as for both tiers; running it on production
+  after a content-column migration is on the release checklist (`docs/ENVIRONMENTS.md`).
 - Skip days: earned by weekly goal (default 5 days with the daily goal met; daily goal default
   50 XP), max 2 in a row. Gift days: come with streak milestones (1, 2, 3, 5, 10 for 7, 30, 100,
   365, 1,000 days), added once when the reward is saved (`GET /v1/student/rewards`), only
@@ -217,7 +220,10 @@ Tags: #product #rules #limits #defaults
   so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
-  Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
+  Test mode; its answers set first mastery. When time runs out it takes no more answers at once,
+  waits for an answer still being saved (saved or not), then asks for the results, so an answer
+  given in time always counts (W32, `apps/web/src/features/learn/StartingTestPage.tsx`). Lessons
+  are Learn mode at feedback level 1.
 - Wrong lesson answers become flashcards. Flashcard buttons Again/Hard/Good/Easy = SM-2 quality
   1/3/4/5; each shows when the card comes back. Deck XP is per completed session, not per card: 20 XP for a
   session of 5+ cards (ends when the due queue is empty or at 20 cards), whatever the ratings; at
@@ -232,6 +238,12 @@ Tags: #product #rules #limits #defaults
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
   as a square root and one `±` in an equation as two solutions.
+- Answer forms in typed working (F33, lead 2026-12-01), judged on the final line as written, the
+  same for live marking and content checks (`services/maths/app/working.py`): "factorised" means
+  factorised fully over the integers (a number times factors, each with no common factor and not
+  splitting further), so `3x(2x - 5)` is right and `x(6x - 15)` or `1*(6x^2 - 15x)` are not;
+  "expanded" means no bracketed sum is left multiplied, raised to a power or divided, so
+  `2(x - 1) + 1`, `-(x + 1) + 3` and `(x + 1)/2` are not expanded.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -320,7 +332,8 @@ Tags: #product #rules #limits #defaults
   content data (D7/D8); without it nothing changes. The path breathes gently, still with reduced
   motion and under automation. A locked unit says "Questions for <unit> are on their way. It
   unlocks as soon as they're ready." Code: `apps/web/src/map/`, `apps/web/src/pages/MapPage.tsx`;
-  e2e `e2e/tests/map.spec.ts` (route readability and 3:1 node contrast in every style).
+  e2e `e2e/tests/map.spec.ts` (route readability, 3:1 node contrast, and a done topic's mark 3:1
+  on its node in every style, light and dark, standard and colour-blind: J22).
 - Topic map data (F2, `GET /v1/student/map`): units are the top-level topics of the subject's tree,
   leaf topics in specification order. Locked = a lesson would find no question (UX-3,
   `lessonReadyItem`: servable, typed working only with the maths engine, never pilot steps alone);
@@ -598,6 +611,25 @@ Tags: #product #rules #limits #defaults
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
+- A-Level verify methods (S6, 2026-12-01): the maths engine works these out from the function in
+  the question, so a writer never supplies the derivative or integral an answer is checked
+  against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
+  a constant, with a constant of integration required; definite as a value), `compose`,
+  `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
+  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
+  `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
+  two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
+  check an answer, the engine is extended first. An indefinite integral must be defined wherever
+  the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
+  `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
+  and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
+  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
+  `expected.real` so live marking can read an A-Level item the way content checking did; the
+  app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
+  drafts until it does. Details: `docs/VERIFICATION.md`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -917,13 +949,12 @@ Tags: #product #rules #limits #defaults
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
   `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
-  Items name results in `relies_on`. A result counts as verified only with a passing check for its
-  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  Items name results in `relies_on`. A result counts as verified only with every check its route needs plus the owner's one-batch sign-off (`human-approval`) of the list in `docs/STANDARD_RESULTS_SIGNOFF.md`; a quote also needs a two-run `quote-states-result` pass (`pnpm content:results`), an engine proof replaces that; a verified item may only rely on verified results and stores each statement's SHA-256 in
   `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
   verified relied-on result after the item's own declared facts ("N. <statement> (standard result
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
-  two-run review pass (S5). No results file exists yet; they are added by strand.
+  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -964,7 +995,14 @@ Tags: #product #rules #limits #defaults
   hint, mark scheme, exemplars and checks.
 - Report a problem stores only item, version and a reason (no free text) and hides the item at
   once (status `quarantined` in `items`, kept through content syncs; restored on "no error";
-  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item. The
+  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item.
+  Limits (F34, lead 2026-12-01): one report per family per item version (unique index; a repeat
+  answers 200 with the first report), and `DAILY_HIDING_REPORTS` = 20 reports per family per UTC day hide an item
+  for everyone (claimed with one atomic upsert on `report_allowances`, so a burst can't pass it); past that the report is recorded (triage still sees it)
+  but hides the item only for that family (`hides_globally` false, so it never keeps the item
+  hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
+  later, so a newer item version lifts it). A report of a content id not in the database is
+  refused (404). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan
