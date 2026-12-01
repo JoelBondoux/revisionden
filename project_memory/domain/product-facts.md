@@ -101,8 +101,8 @@ Tags: #product #rules #limits #defaults
   certificates): AQA for GCSE English Language, English Literature, Biology, Chemistry, Physics,
   Combined Science, Drama, French and A-Level Physics; Pearson Edexcel for GCSE Maths, History and
   A-Level Maths, Further Maths; OCR for A-Level Computer Science; WJEC Eduqas only for GCSE Film
-  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson reportedly reserves AI
-  training rights (not confirmed); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
+  Studies. AI terms: AQA forbids its material in AI-assisted works; Pearson's website terms reserve
+  text and data mining and AI training rights (decision 0013); no AI clause found for OCR or WJEC Eduqas. Figures, quotes and
   the recommended build order: `docs/research/board-shares-2026-11.md` (research, 2026-11-25; not
   yet a decision).
 - OCR terms (research, read 2026-12-01; not yet a decision): no clause on AI, AI training or text
@@ -444,9 +444,10 @@ Tags: #product #rules #limits #defaults
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
   `docs/CONTENT_RUN_1MA1.md`; validation does not enforce it yet.
-- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Every pilot
-  citation has a verbatim quote from the 1MA1 specification Issue 2 (or, for the quadratic
-  formula, the DfE subject content DFE-00233-2013), with page and SHA-256. All pilot content is
+- Pilot: GCSE Maths Higher, Pearson Edexcel 1MA1 (content references N1 to S6). Since 2026-11-27
+  (decision 0013) every 1MA1 citation cites Pearson by location only (`1MA1 N7`, no quote) and
+  quotes the DfE subject content DFE-00233-2013 (Open Government Licence), whose statements share
+  the 1MA1 numbering; all 1,027 entries on dev pass the quote check against the DFE PDF. All pilot content is
   still `draft`. Pipeline run 2026-11-25 (S2, `docs/CONTENT_RUN_1MA1.md`): every step
   recorded; blind answer and adversarial review by Gemini (`gemini-2.5-pro`). All 11 items pass
   steps 1 to 6 and wait for the owner (G9 under decision 0008 and the A6 proof with individual
@@ -465,12 +466,12 @@ Tags: #product #rules #limits #defaults
   Mechanics (13), 88 leaves, one per content reference (A1 to S1) of the DfE "Mathematics AS and A
   level content" (April 2016, DFE-00706-2014, Open Government Licence). Every leaf has a verbatim
   DfE quote; all 88 pass the quote check exactly. Draft. Items so far: Pure, algebra and functions
-  (B1 to B11), 117 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 39 learning
+  (B1 to B11), 120 draft items in `content/items/alevel-maths/pure/algebra-functions/`, 40 learning
   points with 3 items each; and differentiation (G1 to G6), 69 draft items in
   `content/items/alevel-maths/pure/differentiation/`, 23 learning points with 3 items each. Every
-  item has a hint and an explanation. 39 items list `facts` and the fact-check stage has not been
-  run. The maths engine cannot differentiate yet, so derivative answers are engine-checked for
-  arithmetic only and the differentiation is author-checked with SymPy. Rule for this subject: no
+  item has a hint and an explanation, and every numeric or worked answer is worked out or checked
+  by the maths engine from the question itself (none is author-checked). 48 items list `facts`
+  and the fact-check stage has not been run. Rule for this subject: no
   Pearson document is fetched, stored, quoted or machine-read (Pearson reserves text and data
   mining and AI rights, `docs/research/pearson-terms-2026-11.md`); quotes come from the DfE
   document only, and `spec_ref` holds the DfE reference. Pearson location-only citations are a
@@ -478,6 +479,17 @@ Tags: #product #rules #limits #defaults
 - Citation `supports` names only what the quote itself backs. A specification quote backs the
   question being in scope (`question`, `topic`); maths answers are backed by the maths engine,
   not by a citation. Sourcing record: `docs/sourcing/gcse-maths-1ma1-pilot.md`.
+- A-Level verify methods (S6, 2026-12-01): the maths engine works these out from the function in
+  the question, so a writer never supplies the derivative or integral an answer is checked
+  against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
+  a constant, with a constant of integration required; definite as a value), `compose`,
+  `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
+  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
+  `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
+  two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
+  check an answer, the engine is extended first. Details: `docs/VERIFICATION.md`.
 - Maths templates (T1, `docs/TEMPLATES.md`): items can be generated by the maths engine from a
   template (`services/maths/app/templates/`), recorded as `template: {id, version, seed}`. The
   same seed always remakes the same item; every instance is cross-checked (content checks plus
@@ -565,6 +577,10 @@ Tags: #product #rules #limits #defaults
   Where appendix 5d is silent it chooses: `/` gives a whole number when exact, `DIV`/`MOD` round
   down, booleans print `true`/`false`, `NOT a==b` is `NOT (a==b)`, `-2^2` is -4; items must not
   depend on these. Not yet wired into `pnpm content:validate`.
+
+- CS fact proofs (S5, 2026-11-27, decision 0009 (b)): a fact's `engine` may be `cs_arithmetic`,
+  `cs_base`, `cs_signed` or `cs_logic_equivalence` (`services/maths/app/cs/facts.py`). Like the
+  maths proofs, each passes a fact only together with a third provider's blind statement.
 
 ## Reminders
 
@@ -686,8 +702,9 @@ Tags: #product #rules #limits #defaults
   more than one level (one mark for mark-point schemes), uncertainty or a marking that does not
   cite the scheme is shown as "check with your teacher", never guessed. When they agree, the
   lower of the two marks is given. Implemented in `packages/core/src/double-marking.ts`.
-- Quote check: sources are fetched only from official hosts (Pearson, AQA, OCR, Eduqas, WJEC,
-  gov.uk, and www.legislation.gov.uk for unit definitions only) and cached outside git with their
+- Quote check: sources are fetched only from official hosts (AQA, OCR, Eduqas, WJEC, gov.uk, and
+  www.legislation.gov.uk for unit definitions only; never Pearson, and `location` citations are
+  skipped, decision 0013) and cached outside git with their
   SHA-256. "page N" may be the PDF page or the printed page; a specification code must be the
   nearest code before the quote; a legislation location names its Part ("Schedule 1, Part III"),
   which must be the nearest Part heading (a heading element on the page, not a "See Part III"
@@ -825,7 +842,9 @@ Tags: #product #rules #limits #defaults
   logged as important); the child's own target is set or cleared by the child on My stats (not
   logged). Each side sees both, with encouraging wording and no red when they differ. Only grades
   on a cited scale: GCSE Maths Edexcel 1MA1 (higher 9–3 and U, foundation 5–1 and U, 9–1 and U
-  with no tier chosen); every other subject and board says "not available yet". Changing the
+  with no tier chosen); every other subject and board says "not available yet". Scales are cited
+  from Ofqual on gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8,
+  2026-12-01). Changing the
   board or tier (parent or child, E3) clears either target that is not on the new scale.
   `enrolments.parent_target_grade` and `student_target_grade` (migration 0017). Detail:
   `docs/PRODUCT_RULES.md` (Statistics dashboards, Target grades).

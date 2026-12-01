@@ -14,7 +14,7 @@ the symbols and functions listed here can be reached.
 import re
 import string
 
-from sympy import Expr, Pow, Symbol, cos, exp, log, pi, simplify, sin, solve, sqrt, tan
+from sympy import E, Expr, Pow, Symbol, cos, exp, log, pi, simplify, sin, solve, sqrt, tan
 from sympy.parsing.sympy_parser import (
     convert_xor,
     implicit_multiplication,
@@ -74,7 +74,8 @@ def _check_powers(expr: Expr) -> None:
 
 
 def parse(
-    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False
+    text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
+    euler: bool = False,
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
 
@@ -82,11 +83,12 @@ def parse(
     form checks (factorised, expanded) need. ``functions`` maps single letters to SymPy
     functions (for example ``f`` to an undefined function, for graph transformations). With
     ``exact=True`` decimals are read as exact fractions (2.675 is 2675/1000), for rounding.
+    With ``euler=True`` the letter e is Euler's number (A-Level); by default it is an unknown.
     """
     transformations = TRANSFORMATIONS + ((rationalize,) if exact else ())
     text = normalise(text)
     _check_text(text)
-    names = {**_names(), **(functions or {})}
+    names = {**_names(), **(functions or {}), **({"e": E} if euler else {})}
     try:
         unevaluated = parse_expr(
             text,
@@ -127,24 +129,31 @@ def _sympy_core() -> dict:
     }
 
 
-def parse_equation(text: str) -> Expr:
+def parse_equation(text: str, euler: bool = False) -> Expr:
     """Parse ``lhs = rhs`` into ``lhs - rhs``, or a plain expression into itself."""
     parts = text.split("=")
     if len(parts) == 1:
-        return parse(text)
+        return parse(text, euler=euler)
     if len(parts) != 2:
         raise ValueError(f"Use exactly one = sign: {text!r}")
-    return parse(parts[0]) - parse(parts[1])
+    return parse(parts[0], euler=euler) - parse(parts[1], euler=euler)
 
 
-def are_equivalent(a: str, b: str) -> bool:
+def are_equivalent(a: str, b: str, euler: bool = False) -> bool:
     """True when two expressions are mathematically identical."""
-    return simplify(parse(a) - parse(b)) == 0
+    return simplify(parse(a, euler=euler) - parse(b, euler=euler)) == 0
 
 
-def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
-    """True when the answers are exactly the solutions of the equation (or expression = 0)."""
+def solutions_match(
+    expression: str, answers: list[str], variable: str = "x", real: bool = False,
+    euler: bool = False,
+) -> bool:
+    """True when the answers are exactly the solutions of the equation (or expression = 0).
+
+    Complex solutions count unless ``real=True`` (A-Level: x^3 = 8 has the one real root 2).
+    """
     x = Symbol(variable)
-    expected = {simplify(s) for s in solve(parse_equation(expression), x)}
-    given = {simplify(parse(s)) for s in answers}
+    found = solve(parse_equation(expression, euler=euler), x)
+    expected = {simplify(s) for s in found if not (real and s.is_real is False)}
+    given = {simplify(parse(s, euler=euler)) for s in answers}
     return expected == given

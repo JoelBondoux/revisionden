@@ -41,6 +41,20 @@ different places. Stored with the content (`content/`), never shown to students.
 
 Commercial revision sites, forums and AI output are never sources.
 
+**Pearson documents: location only** (decision 0013). Pearson's terms reserve text and data mining
+and AI training (`docs/research/pearson-terms-2026-11.md`), so a Pearson-owned document is cited
+by location only: `source_type: "location"`, a `location` such as `1MA1 N7` or `9MA0 Pure 2.3`,
+and no `quote`, `retrieved_at` or `sha256`. Our tools never fetch, store or machine-process
+Pearson documents, and the quote checker skips location citations. The quoted official source is
+the DfE subject content (GCSE: DFE-00233-2013; A-Level: the DfE AS and A level mathematics and
+further mathematics subject content), published under the Open Government Licence v3.0, whose
+statements share the board's numbering. Its attribution, used on the About page, is the OGL
+default: "Contains public sector information licensed under the Open Government Licence v3.0."
+An item with no DfE match keeps the location only and is reviewed individually
+(`needs_human_approval: true`); its quote check then passes with the note "location only:
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
+quote from a Pearson source.
+
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
 board's set-text list for scope, and commentary about the text needs its own citations. Each text
@@ -76,6 +90,52 @@ only proves the check given, so reviewers check that it captures the fact.
 | `parallel`       | `lines` (two equations), optional `parallel` (true/false)   | Numeric lines: parallel or not as claimed (gradients and intersection agree). Letter gradients: the lines meet at one point exactly when the gradients differ          |
 | `trig_value`     | `function` (sin, cos, tan), `degrees`, `value`              | The exact value, or `undefined` (tan 90°)                                                                                                                              |
 | `graph_measure`  | `y`, `x`, `measure` (gradient or area), `is`                | By units: gradient is y per x, area is y times x (distance-time gradient = speed; velocity-time area = displacement)                                                   |
+
+**CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
+For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
+the third provider's blind statement, as above; a proof alone never passes a fact.
+
+| Kind                   | Fields                                                                                                | Proves                                                                                                                                                                                                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `cs_arithmetic`        | `expression` (whole numbers, `+ - * ^ DIV MOD`, brackets), `value`                                    | The expression equals the value (own parser, no `eval`); a power whose result would pass 4,096 bits is refused before it is worked out                                                                                                                                   |
+| `cs_base`              | `value`, `from_base`, `to_base` (2, 10 or 16), `result`                                               | The conversion, two ways (Python's own and repeated division), which must agree                                                                                                                                                                                          |
+| `cs_signed`            | `representation` (`twos_complement`, `sign_magnitude`), then `bits` and `value`, or `width` (2 to 16) | With bits: their value. With a width: the rule for every pattern of it (two's complement: the leftmost bit is worth -2^(n-1), and inverting then adding 1 negates every pattern except the most negative, which maps to itself; sign and magnitude: sign bit, then size) |
+| `cs_logic_equivalence` | `left`, `right`, optional `equivalent` (default true)                                                 | Equivalent (or not) by truth table over all their letters, in OCR's notation                                                                                                                                                                                             |
+
+**A-Level verify methods (maths engine, workstream S6).** An item's `verify` block can name a
+method the engine works out **from the function in the question**, so the writer never supplies
+the derivative, integral, composite or inverse that the answer is checked against
+(`services/maths/app/calculus.py`, `functions.py`, `partial_fractions.py`; none uses AI). In these
+methods the letter e is Euler's number.
+
+| Method                  | Item type and fields                                                                                                     | The engine checks                                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `derivative`            | worked: `function`, optional `variable`, `order` (1 to 10). numeric: also `at`                                           | It differentiates the function; `answer.expression` must equal the result, or `answer.value` its value at `at`                                                                                           |
+| `integral`              | worked: `function`, optional `variable`, `constant`. numeric: `function`, `lower`, `upper`                               | Indefinite: the derivative of `answer.expression` is the function (any antiderivative passes) and it adds a constant of integration unless `constant` is false. Definite: the value                      |
+| `compose`               | worked: `functions` (name to rule), `composite` (`"fg"` is f(g(x))), optional `variable`. numeric: also `at`             | It builds the composite, right-hand function first; `answer.expression` must equal it, or `answer.value` its value at `at`                                                                               |
+| `inverse`               | worked: `function`, optional `variable`, `domain_point`. numeric: also `at`                                              | `answer.expression` g is the inverse when f(g(x)) = x; with `domain_point` (any value a of the stated domain) also g(f(a)) = a, which picks the branch of x^2. Numeric: the value of the inverse at `at` |
+| `partial_fractions`     | worked: `expression`, optional `variable`                                                                                | `answer.expression` equals the expression **and** is a sum of polynomial terms and constants over powers of one linear factor, no denominator used twice                                                 |
+| `derivative_roots`      | worked: `function`, optional `variable`, `order`; `answer.solutions`                                                     | The solutions are exactly the real values where that derivative is zero (stationary points for order 1); `steps` are checked as solving steps                                                            |
+| `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                  | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                      |
+| `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point` | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                     |
+| `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                               | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                            |
+
+A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
+`form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
+`derivative_roots`. With every other method the lines of working are not equal to one another, so
+the line-by-line check does not apply, and an unchecked model solution is not allowed;
+the working goes in the explanation. An integral the engine cannot do is an error, never a pass.
+
+A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
+`{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
+differentiates to k e^(kx).
+
+Two options on existing methods, both off by default so nothing else changes: `real: true` on
+`solve` counts only real roots (x^3 + 2 = 10 has the one solution 2; by default complex roots
+count), and `euler: true` on `solve` or on a numeric `verify.expression` reads the letter e as
+Euler's number (ln(e^3) is 3; by default e is an unknown). Not built: products of two letters
+written together ("xh"). They would also have to be accepted by the step checker that marks
+students' working, which is a wider change; write `x*h`, or use multiple choice.
 
 **Template items** (workstream T1, `docs/TEMPLATES.md`). Maths items generated by the maths
 engine from a template record `template: {id, version, seed}`. Before one is written, the content
@@ -220,7 +280,7 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (Pearson, AQA, OCR, Eduqas, WJEC, gov.uk) over https, and cached
+`scripts/verify/sources.mjs` (AQA, OCR, Eduqas, WJEC, gov.uk; never Pearson, decision 0013) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside

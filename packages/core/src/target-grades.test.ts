@@ -43,15 +43,39 @@ describe('grade scales', () => {
     expect(gradeScaleFor({ subjectId: 'alevel-maths', board: 'Edexcel', tier: 'none' })).toBeNull();
   });
 
-  it('cites the official specification for every scale', () => {
+  it('cites Ofqual on gov.uk (Open Government Licence) for every scale', () => {
     for (const scale of GRADE_SCALES) {
       expect(scale.citations.length).toBeGreaterThan(0);
       for (const c of scale.citations) {
-        expect(c.source_type).toBe('specification');
-        expect(c.url).toMatch(/^https:\/\/qualifications\.pearson\.com\//);
+        expect(c.source_type).toBe('ofqual');
+        expect(c.publisher).toBe('Ofqual');
+        expect(c.url).toMatch(/^https:\/\/(www\.gov\.uk|assets\.publishing\.service\.gov\.uk)\//);
         expect(c.quote.split(/\s+/).length).toBeLessThanOrEqual(50);
       }
     }
+  });
+
+  it('stores no exam board text: no board-owned quote, publisher or link (owner ruling)', () => {
+    const boardHosts = /pearson\.com|aqa\.org\.uk|ocr\.org\.uk|eduqas\.co\.uk|wjec\.co\.uk/i;
+    for (const scale of GRADE_SCALES) {
+      for (const c of scale.citations) {
+        expect(c.publisher).not.toMatch(/pearson|edexcel|aqa|ocr|eduqas|wjec/i);
+        expect(c.url).not.toMatch(boardHosts);
+        expect(c.quote).not.toMatch(/pearson|edexcel/i);
+      }
+    }
+  });
+
+  it('cites the 9 to 1 scale, unclassified, and each maths tier', () => {
+    const supports = GRADE_SCALES.flatMap((s) => s.citations.flatMap((c) => c.supports));
+    expect(supports).toEqual(
+      expect.arrayContaining([
+        'grade scale 9 to 1',
+        'grade U',
+        'foundation tier grades',
+        'higher tier grades',
+      ]),
+    );
   });
 });
 

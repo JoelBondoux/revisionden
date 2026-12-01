@@ -756,10 +756,12 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
     subjects table shows the parent's target. When they differ the tone stays encouraging: no
     red, "fail" or "below" styling or wording.
   - Both must be on the subject's grade scale for its board and tier, best first. A scale is a
-    specification fact, so it is offered only where its official citation is stored
-    (`packages/core/src/target-grades.ts`, `GRADE_SCALES`). Today that is GCSE Maths, Pearson
-    Edexcel 1MA1: higher tier 9 to 3 and U, foundation tier 5 to 1 and U, and 9 to 1 and U while
-    the tier is not chosen (specification page 31). Other subjects and boards, and every A-Level,
+    regulated fact, so it is offered only where its official citation is stored
+    (`packages/core/src/target-grades.ts`, `GRADE_SCALES`). Scales are cited from Ofqual on
+    gov.uk (Open Government Licence), never from exam board text (owner ruling, Q8). Today that is
+    GCSE Maths on Pearson Edexcel: higher tier 9 to 3 and U, foundation tier 5 to 1 and U, and 9 to
+    1 and U while the tier is not chosen (Ofqual GCSE qualification-level conditions, Condition
+    GCSE3.1; GCSE maths subject-level conditions, tiering paragraphs 4 and 5). Other subjects and boards, and every A-Level,
     say "not available yet" until their scale is cited.
   - Changing a subject's board or tier (parent in Parent home, or the child turning Not sure into
     a value in Settings > My subjects) clears either target that is not on the new scale, for
