@@ -469,6 +469,26 @@ test('a fully checked verified item passes', async () => {
   assert.deepEqual(await check([item]), []);
 });
 
+// Lead ruling 2026-12-01: a verified item needs a two-run review pass (docs/VERIFICATION.md); a
+// pass recorded from a single run is checked again under the two-run rule first.
+test('a verified item whose review passed in a single run fails', async () => {
+  const v = verified({ maths: true });
+  const item = {
+    ...numericItem,
+    citations: [quotedCitation()],
+    verification: {
+      ...v,
+      checks: v.checks.map((c) =>
+        c.name === 'adversarial-review' ? { ...c, notes: 'no problems found' } : c,
+      ),
+    },
+  };
+  assert.match(
+    messages(await check([item])),
+    /verified items need a two-run adversarial review pass/,
+  );
+});
+
 test('a verified item whose citations have no quote fails', async () => {
   const item = { ...numericItem, verification: verified({ maths: true }) };
   assert.match(messages(await check([item])), /verified content needs a quote in every citation/);

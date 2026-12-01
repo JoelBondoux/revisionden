@@ -1,7 +1,7 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
 // Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
-import { stamp } from './record.mjs';
+import { stamp, TWO_RUN_PASS } from './record.mjs';
 
 export const PROBLEM_KINDS = [
   'factual_error',
@@ -373,7 +373,7 @@ export async function runReviewTwice(item, provider, { now = () => new Date() } 
   const result = passed === runs.length ? 'pass' : 'fail';
   const head =
     passed === runs.length
-      ? `${passed} of ${runs.length} runs passed.`
+      ? TWO_RUN_PASS
       : passed === 0
         ? `${runs.length} of ${runs.length} runs failed.`
         : `reviewer unstable — individual review: ${passed} of ${runs.length} runs passed.`;

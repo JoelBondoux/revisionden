@@ -8,6 +8,7 @@ import {
   REVIEW_SCHEMA,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
+import { isTwoRunReviewPass } from './record.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
 const fake = (output) => ({
@@ -704,4 +705,19 @@ test('a run without a response id is still told apart by its number', async () =
 test('one run reports its response id', async () => {
   const r = await runAdversarialReview(item, draws(clean), { now: AT });
   assert.equal(r.responseId, 'resp-1');
+});
+
+test('only the two-run review records a pass that code reads as a two-run pass', async () => {
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, clean), { now: AT })).check),
+    true,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, flagged), { now: AT })).check),
+    false,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runAdversarialReview(item, draws(clean), { now: AT })).check),
+    false,
+  );
 });

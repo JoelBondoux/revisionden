@@ -843,7 +843,9 @@ Tags: #product #rules #limits #defaults
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
-  review"; both runs' notes and response ids are kept; no call pins temperature or seed.
+  review"; both runs' notes and response ids are kept; no call pins temperature or seed. A
+  two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
+  `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
   `--single-run` is exploration only and is never recorded. Single-run passes from before stay
   valid on drafts but are checked again under the two-run rule before an item is verified. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an

@@ -329,7 +329,11 @@ in the notes for the person who approves the item. Tests use recorded fixtures o
 calls and passes only if both runs pass. If they disagree, the check fails with the notes
 "reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
 both runs' notes, each with the provider's own response id ("run 1 (chatcmpl-…): …"), so a later
-reader can see they were separate draws. No call pins its sampling (temperature or seed).
+reader can see they were separate draws. A two-run pass is the only review whose notes start with
+the fixed prefix "2 of 2 runs passed." (`TWO_RUN_PASS` in `scripts/verify/record.mjs`), and code
+reads it with `isTwoRunReviewPass(check)`, never by parsing the rest of the notes. The content
+validator uses it: a verified item needs a two-run review pass. No call pins its sampling
+(temperature or seed).
 `--single-run` runs the review once for cheap exploration: that run is printed and never recorded,
 so it can never mark an item as passed review. The reason is a variance study on a fixed sample of
 40 of S4's 172 GCSE items (seed 532; gpt-5.4, review only, 2026-12-01): the same code run twice
