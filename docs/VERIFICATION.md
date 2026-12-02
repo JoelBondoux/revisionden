@@ -592,7 +592,8 @@ may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right 
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
-`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+`verify.mode: "complex"` (a mode is never written in `verify.domain`, which is a set of values: the
+interval an inverse or an integral is meant on). Only then does the engine read `i` as the imaginary unit (elsewhere it
 stays an ordinary letter). Methods:
 
 | Item                               | Engine check         | Confirms                                                                                        |
@@ -602,8 +603,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they

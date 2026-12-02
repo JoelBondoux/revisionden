@@ -327,6 +327,7 @@ function linkErrors(content) {
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
+    modeErrors(item).forEach(fail);
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
@@ -416,6 +417,17 @@ function askedForm(prompt) {
   // A decimal point (0.375) or the dots of a recurring decimal (0.2727...) end no sentence.
   const text = prompt.replace(/(\d)\.(?=\d)/g, '$1').replace(/\.{3}|…/g, '');
   return ASKS_FOR_FORM.find(([, asks]) => asks.test(text))?.[0] ?? null;
+}
+
+/**
+ * One field, one meaning: verify.mode switches the maths engine's mode (complex); verify.domain is
+ * a set of values (the interval an inverse or an integral is meant on). A mode written in
+ * verify.domain is refused, with where it goes.
+ */
+export function modeErrors(item) {
+  const domain = item.verify?.domain;
+  if (typeof domain !== 'string') return [];
+  return [`verify.domain is a set of values, not a mode: write verify.mode: "${domain}"`];
 }
 
 /** A numeric answer in a form: the question asks for it, the answer says so, and is in it. */
@@ -737,15 +749,19 @@ export function liveAnswerChecks(items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
     if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.domain === 'complex') continue;
     const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
     const expected = { expression: answer.expression };
     if (form) expected.form = form;
     if (answer.subject) expected.subject = answer.subject;
-    // The reading content checking used (A-Level methods: e is Euler's number, letters are
-    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
-    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    // The reading content checking used. Live marking must be sent the same options on
+    // /check-working: expected.mode for an item in complex mode (S7), or expected.euler and
+    // .real for the A-Level methods (e is Euler's number, letters are real).
+    const live =
+      verify.mode === 'complex'
+        ? { mode: 'complex' }
+        : COMPUTED_METHODS.has(verify.method)
+          ? { euler: true, real: true }
+          : {};
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
@@ -762,7 +778,7 @@ export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
     // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
-    const complex = item.verify?.domain === 'complex';
+    const complex = item.verify?.mode === 'complex';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
@@ -788,7 +804,6 @@ export function mathsChecks(items) {
       const { verify, answer } = item;
       let expected;
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -806,6 +821,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { mode: 'complex', solutions: answer.solutions }
+              : { mode: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {

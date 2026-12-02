@@ -439,11 +439,29 @@ test('an indefinite integral can state the domain it is meant on, open at either
   );
 });
 
-test('a worked item in complex mode gets no ordinary working check until working reads that mode', () => {
+test('a worked item in complex mode gets the live check in complex mode, with its form', () => {
+  // Working reads complex mode (S7), so the model answer typed as one line must pass the check a
+  // learner's answer gets: the same mode and the same form, never the ordinary reader.
   const complex = worked(
-    { method: 'expression', expression: 'conj(3 + 4i)', domain: 'complex' },
+    { method: 'expression', expression: 'conj(3 + 4i)', mode: 'complex', form: 'cartesian' },
     { expression: '3 - 4i' },
   );
   assert.ok(schemaOk(complex), JSON.stringify(validators.item.errors));
-  assert.deepEqual(liveAnswerChecks([complex]), []);
+  assert.deepEqual(liveAnswerChecks([complex]), [
+    {
+      id: `${complex.id}#live`,
+      kind: 'working',
+      lines: ['3 - 4i'],
+      live: { mode: 'complex' },
+      expected: { expression: '3 - 4i', form: 'cartesian', mode: 'complex' },
+    },
+  ]);
+  const plain = worked(
+    { method: 'expression', expression: 'conj(3 + 4i)', mode: 'complex' },
+    { expression: '3 - 4i' },
+  );
+  assert.deepEqual(liveAnswerChecks([plain])[0].expected, {
+    expression: '3 - 4i',
+    mode: 'complex',
+  });
 });
