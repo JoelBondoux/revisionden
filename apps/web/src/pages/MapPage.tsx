@@ -241,7 +241,11 @@ export function MapPage() {
               onChoose={setSubjectId}
             />
           )}
-          {!picking && <WigglyMap key={map.data.subjectId} map={map.data} onLocked={setToast} />}
+          {/* W35 (lead ruling): a coming-soon subject may already have its topic tree, every topic
+              locked. Show the notice only, never a map of locked topics. */}
+          {!picking && map.data.status !== 'coming_soon' && (
+            <WigglyMap key={map.data.subjectId} map={map.data} onLocked={setToast} />
+          )}
         </>
       )}
       {toast && <Toast message={toast} onDismiss={dismissToast} />}
