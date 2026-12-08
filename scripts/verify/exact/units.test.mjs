@@ -84,3 +84,26 @@ test('reads a bracketed denominator', () => {
   assert.deepEqual(parseUnit('J/(kg K)').dims, parseUnit('J kg^-1 K^-1').dims);
   assert.throws(() => parseUnit('J/(kg K'), /unknown unit/);
 });
+
+// S8 (lead ruling 2026-12-08): GCSE Physics asks for the moment of a force and a spring constant.
+test('knows the moment of a force (N m) and a spring constant (N/m)', () => {
+  assert.deepEqual(checkUnit('N m', 'moment'), { ok: true });
+  assert.deepEqual(checkUnit('N cm', 'moment'), { ok: true });
+  assert.deepEqual(checkUnit('N/m', 'spring_constant'), { ok: true });
+  assert.deepEqual(checkUnit('N/cm', 'spring_constant'), { ok: true });
+  assert.deepEqual(parseUnit('N/m').dims, parseUnit('kg s^-2').dims);
+});
+
+test('still fails closed for the new quantities', () => {
+  assert.equal(checkUnit('N', 'moment').ok, false);
+  assert.equal(checkUnit('N m', 'spring_constant').ok, false);
+  assert.equal(checkUnit('N/m', 'moment').ok, false);
+  assert.equal(checkUnit('N per m', 'spring_constant').ok, false, 'an unknown unit is refused');
+  assert.equal(checkUnit('N m', 'torque').ok, false, 'an unknown quantity is refused');
+});
+
+test('a unit of energy is still called an energy unit when it does not fit', () => {
+  // A moment has the same dimension as energy; the message keeps the first, more usual name.
+  assert.match(checkUnit('N m', 'force').error, /is a energy unit, not force/);
+  assert.match(checkUnit('N/m', 'force').error, /is a spring_constant unit, not force/);
+});

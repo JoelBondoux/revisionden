@@ -146,6 +146,10 @@ Tags: #product #rules #limits #defaults
   `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
   Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
   Draft; tier flags provisional.
+- Units checker (`scripts/verify/exact/units.mjs`, S8 2026-12-08): it also knows the quantities
+  `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
+  energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
+  refused.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
