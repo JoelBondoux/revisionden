@@ -122,3 +122,34 @@ def test_a_side_that_is_not_a_number_is_refused():
                             ("y = 1/0", "y = 1/0"), ("y = x/0", "y = x/0")]:
         result = run_check({"id": "a", "kind": "equation", "expected": expected, "given": given})
         assert not result["ok"] and result["error"].startswith("could not check"), result
+
+
+def test_the_size_guard_runs_before_any_expanding_inside_a_function_too():
+    """Codex P1 on #551: the argument of a function was expanded while collecting restrictions,
+    before the size guard ran. The guard now reads the trees as written, first."""
+    import multiprocessing
+    from app.content_check import run_check
+    from app.working import check_working
+
+    big = "w = sin((x + 1)^50*(y + 2)^50*(z + 3)^40)"
+
+    def work(queue):
+        result = run_check({"id": "a", "kind": "equation", "expected": big, "given": big})
+        live = check_working([big], {"equation": big}).final_answer_correct
+        queue.put((result, live))
+
+    queue = multiprocessing.Queue()
+    process = multiprocessing.Process(target=work, args=(queue,))
+    process.start()
+    process.join(10)
+    if process.is_alive():
+        process.terminate()
+        pytest.fail("the equation check ran for more than 10 seconds instead of refusing")
+    result, live = queue.get(timeout=5)
+    assert not result["ok"] and "too large" in result["error"]
+    assert live is False
+    # Roots and logarithms of large products are caught the same way.
+    for other in ("y = sqrt((x + 1)^50*(z + 2)^50*(x - z)^40)",
+                  "y = 1/((x + 1)^50*(z + 2)^50*(x - z)^40)"):
+        assert "too large" in run_check(
+            {"id": "a", "kind": "equation", "expected": other, "given": other})["error"]
