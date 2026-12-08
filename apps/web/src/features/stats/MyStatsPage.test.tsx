@@ -75,6 +75,33 @@ describe('My stats', () => {
     expect(screen.getByRole('region', { name: 'Personal bests' })).toHaveTextContent('Not yet');
   });
 
+  it('shows subjects for fun apart, with no grades (F36)', async () => {
+    await open();
+    const fun = screen.getByRole('region', { name: 'For fun' });
+    expect(within(fun).getByText('Drama')).toBeInTheDocument();
+    expect(within(fun).getByRole('progressbar', { name: 'Drama mastery' })).toBeInTheDocument();
+    expect(within(fun).getByText('+5 this week')).toBeInTheDocument();
+    expect(fun).toHaveTextContent("They don't count in grades.");
+    expect(fun).toHaveTextContent('6 questions · 67% right');
+    expect(fun).not.toHaveTextContent(/grade:|target/i);
+    expect(
+      within(screen.getByRole('region', { name: 'Mastery by subject' })).queryByText('Drama'),
+    ).toBeNull();
+  });
+
+  it('hides For fun when there are no subjects for fun', async () => {
+    server.use(
+      http.get('*/v1/student/stats', () =>
+        HttpResponse.json({
+          ...demoStats('week'),
+          forFun: { subjects: [], answered: 0, accuracy: null },
+        }),
+      ),
+    );
+    await open();
+    expect(screen.queryByRole('region', { name: 'For fun' })).toBeNull();
+  });
+
   it('shows a retry when stats cannot load', async () => {
     server.use(http.get('*/v1/student/stats', () => HttpResponse.json({}, { status: 500 })));
     renderRoute('/progress');

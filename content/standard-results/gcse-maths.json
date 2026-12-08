@@ -143,7 +143,10 @@
       "statement": "In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².",
       "ask": "What does Pythagoras' theorem say about the sides of a right-angled triangle?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2" },
+      "engine": {
+        "kind": "identity",
+        "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -275,7 +278,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -301,6 +304,14 @@
             "tool_version": "gpt-5.4-2026-03-05",
             "at": "2026-12-08T03:00:04Z",
             "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfiqiayTvKYGDolnL0a6oFHD3EU7): The quote explicitly gives the three trigonometric ratios for angle θ in a right-angled triangle: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent. The result is just a rephrasing with standard fraction notation and the right-angled-triangle context already present in the quote. | run 2 (chatcmpl-Esfisc5i7fxYbCZPFlp12ylUK2xer): The quote explicitly states the three trigonometric ratios for angle θ in a right-angled triangle: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent. The result is just a standard notational rewording of the same content, with nothing extra added."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\"."
           }
         ]
       }
@@ -310,7 +321,10 @@
       "statement": "When multiplying powers of the same base, add the indices: aᵐ × aⁿ = aᵐ⁺ⁿ.",
       "ask": "What is aᵐ × aⁿ as a single power of a?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "a**m * a**n = a**(m + n)" },
+      "engine": {
+        "kind": "identity",
+        "equation": "a**m * a**n = a**(m + n)"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -326,7 +340,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -352,6 +366,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T02:59:51Z",
             "notes": "identity proved: a**m * a**n = a**(m + n)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\"."
           }
         ]
       }
@@ -361,7 +383,10 @@
       "statement": "When dividing powers of the same base, subtract the indices: aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
       "ask": "What is aᵐ ÷ aⁿ as a single power of a?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "a**m / a**n = a**(m - n)" },
+      "engine": {
+        "kind": "identity",
+        "equation": "a**m / a**n = a**(m - n)"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -377,7 +402,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -403,6 +428,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T02:59:52Z",
             "notes": "identity proved: a**m / a**n = a**(m - n)"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\"."
           }
         ]
       }
@@ -412,7 +445,10 @@
       "statement": "Multiplying a single term over a bracket: a(b + c) = ab + ac. Read the other way, this takes out a common factor.",
       "ask": "What is a(b + c) when the bracket is multiplied out?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "a*(b + c) = a*b + a*c" },
+      "engine": {
+        "kind": "identity",
+        "equation": "a*(b + c) = a*b + a*c"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -428,7 +464,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -454,6 +490,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T02:59:52Z",
             "notes": "identity proved: a*(b + c) = a*b + a*c"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\"."
           }
         ]
       }
@@ -463,7 +507,10 @@
       "statement": "(x + a)(x + b) = x² + (a + b)x + ab. Read the other way, this factorises a quadratic.",
       "ask": "What is (x + a)(x + b) when it is multiplied out?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "(x + a)*(x + b) = x**2 + (a + b)*x + a*b" },
+      "engine": {
+        "kind": "identity",
+        "equation": "(x + a)*(x + b) = x**2 + (a + b)*x + a*b"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -479,7 +526,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -505,6 +552,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-08T02:59:53Z",
             "notes": "identity proved: (x + a)*(x + b) = x**2 + (a + b)*x + a*b"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\"."
           }
         ]
       }
@@ -515,7 +570,20 @@
       "ask": "What does gf(x) mean?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-column-vector-directions",
@@ -523,7 +591,20 @@
       "ask": "In a column vector, what do the top and bottom numbers mean?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-triangle-side-labels",
@@ -531,7 +612,20 @@
       "ask": "In a triangle ABC, how is the side opposite each angle labelled?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-bearings",
@@ -539,7 +633,20 @@
       "ask": "How is a bearing measured and written?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-full-turn",
@@ -547,7 +654,20 @@
       "ask": "How many degrees are in a full turn, and what do the angles of a pie chart add up to?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-regular-polygon",
@@ -555,7 +675,20 @@
       "ask": "What is a regular polygon, and what symmetry does one with n sides have?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-cube",
@@ -563,7 +696,20 @@
       "ask": "How many faces, edges and vertices does a cube have, and what shape are its faces?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-08",
+            "at": "2026-12-08T03:18:00Z",
+            "notes": "Owner sign-off of the twelve shared GCSE basics on the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md), 2026-12-08, about 03:18 UTC: the lead session listed the twelve results by name and the owner replied, in that session, \"yes to all 12 facts\". This definition was on the list as needing individual approval; the list the owner answered named all twelve results, this one included."
+          }
+        ]
+      }
     }
   ]
 }

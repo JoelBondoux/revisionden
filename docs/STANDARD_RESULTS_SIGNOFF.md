@@ -63,8 +63,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: quote
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 20 (page 10)
 - Quote: "the trigonometric ratios, sin θ = opposite hypotenuse , cos θ = adjacent hypotenuse and tan θ = opposite adjacent ; apply them to find angles and lengths in right-angled triangles"
-- Status: draft
-- Checks passed: quote-check, quote-states-result
+- Status: verified
+- Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (45): gcse-maths-h-g20-0105, gcse-maths-h-g20-0106, gcse-maths-h-g20-0107, gcse-maths-h-g20-0108, gcse-maths-h-g20-0109, gcse-maths-h-g20-0111, gcse-maths-h-g20-0112, gcse-maths-h-g20-0113, gcse-maths-h-g20-0201, gcse-maths-h-g20-0202, gcse-maths-h-g21-0101, gcse-maths-h-g21-0102, gcse-maths-h-g21-0103, gcse-maths-h-g21-0104, gcse-maths-h-g21-0105, gcse-maths-h-g21-0106, gcse-maths-h-g21-0107, gcse-maths-h-g21-0108, gcse-maths-h-g21-0109, gcse-maths-h-g21-0110, gcse-maths-h-g21-0111, gcse-maths-h-g21-0112, gcse-maths-h-g22-0101, gcse-maths-h-g22-0102, gcse-maths-h-g22-0103, gcse-maths-h-g22-0104, gcse-maths-h-g22-0105, gcse-maths-h-g22-0106, gcse-maths-h-g22-0107, gcse-maths-h-g22-0110, gcse-maths-h-g22-0112, gcse-maths-h-g22-0113, gcse-maths-h-g22-0201, gcse-maths-h-g23-0101, gcse-maths-h-g23-0102, gcse-maths-h-g23-0103, gcse-maths-h-g23-0104, gcse-maths-h-g23-0105, gcse-maths-h-g23-0106, gcse-maths-h-g23-0107, gcse-maths-h-g23-0108, gcse-maths-h-g23-0109, gcse-maths-h-g23-0110, gcse-maths-h-g23-0111, gcse-maths-h-g23-0201
 
@@ -77,6 +77,9 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
 - Status: draft
 - Checks passed: quote-check, maths-engine
+- Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (4): gcse-maths-h-a4-0109, gcse-maths-h-n7-0006, gcse-maths-h-n7-0008, gcse-maths-h-n9-0004
 
@@ -89,6 +92,9 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
 - Status: draft
 - Checks passed: quote-check, maths-engine
+- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (1): gcse-maths-h-a4-0111
 
@@ -101,6 +107,9 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
 - Status: draft
 - Checks passed: quote-check, maths-engine
+- Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (11): gcse-maths-h-a14-0106, gcse-maths-h-a17-0102, gcse-maths-h-a17-0107, gcse-maths-h-a17-0108, gcse-maths-h-a3-0105, gcse-maths-h-a3-0109, gcse-maths-h-a4-0108, gcse-maths-h-a6-0101, gcse-maths-h-a6-0104, gcse-maths-h-a6-0113, gcse-maths-h-a17-0001
 
@@ -113,6 +122,9 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
 - Status: draft
 - Checks passed: quote-check, maths-engine
+- Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (34): gcse-maths-h-a11-0101, gcse-maths-h-a11-0201, gcse-maths-h-a18-0101, gcse-maths-h-a18-0102, gcse-maths-h-a18-0112, gcse-maths-h-a18-0201, gcse-maths-h-a19-0106, gcse-maths-h-a19-0107, gcse-maths-h-a21-0106, gcse-maths-h-a22-0106, gcse-maths-h-a22-0107, gcse-maths-h-a22-0109, gcse-maths-h-a4-0102, gcse-maths-h-a4-0103, gcse-maths-h-a4-0104, gcse-maths-h-a4-0105, gcse-maths-h-a4-0107, gcse-maths-h-a4-0112, gcse-maths-h-a4-0201, gcse-maths-h-a4-0202, gcse-maths-h-a6-0101, gcse-maths-h-a6-0102, gcse-maths-h-a6-0103, gcse-maths-h-a6-0105, gcse-maths-h-a6-0107, gcse-maths-h-a6-0108, gcse-maths-h-a6-0109, gcse-maths-h-a4-area-0002, gcse-maths-h-a4-area-0003, gcse-maths-h-n8-0007, gcse-maths-h-n8-0014, gcse-maths-h-n8-0015, gcse-maths-h-a18-0001, gcse-maths-h-a4-0002
 
@@ -120,8 +132,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: gf(x) means g(f(x)): apply f first, then apply g to the result.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (5): gcse-maths-h-a7-0108, gcse-maths-h-a7-0109, gcse-maths-h-a7-0110, gcse-maths-h-a7-0113, gcse-maths-h-a7-0201
 
@@ -129,8 +141,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In a column vector with top number a and bottom number b, a is the movement in the x direction (positive to the right, negative to the left) and b is the movement in the y direction (positive up, negative down).
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (6): gcse-maths-h-g24-0101, gcse-maths-h-g24-0102, gcse-maths-h-g24-0107, gcse-maths-h-g24-0108, gcse-maths-h-g24-0109, gcse-maths-h-g24-0110
 
@@ -138,8 +150,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In a triangle ABC, the side opposite angle A is labelled a (lower case), the side opposite angle B is b, and the side opposite angle C is c.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (2): gcse-maths-h-g1-0106, gcse-maths-h-g22-0112
 
@@ -147,8 +159,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: A bearing is an angle measured clockwise from north, written with three figures (for example 045°).
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (8): gcse-maths-h-g15-0101, gcse-maths-h-g15-0102, gcse-maths-h-g15-0103, gcse-maths-h-g15-0104, gcse-maths-h-g15-0108, gcse-maths-h-g15-0109, gcse-maths-h-g15-0110, gcse-maths-h-g22-0201
 
@@ -156,8 +168,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: A full turn is 360°, so the angles at the centre of a pie chart add up to 360°.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (7): gcse-maths-h-g1-0102, gcse-maths-h-g1-0108, gcse-maths-h-g3-0111, gcse-maths-h-g3-0112, gcse-maths-h-s2-0108, gcse-maths-h-s2-0109, gcse-maths-h-s2-0110
 
@@ -165,8 +177,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: A regular polygon has all its sides equal and all its angles equal; an equilateral triangle and a square are regular. A regular polygon with n sides has n lines of symmetry and rotational symmetry of order n.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (6): gcse-maths-h-g1-0101, gcse-maths-h-g1-0103, gcse-maths-h-g1-0104, gcse-maths-h-g1-0109, gcse-maths-h-g1-0110, gcse-maths-h-g3-0108
 
@@ -174,8 +186,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: A cube has 6 faces, all identical squares, 12 edges and 8 vertices.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (1): gcse-maths-h-g13-0109
 
