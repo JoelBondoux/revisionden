@@ -592,7 +592,8 @@ may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right 
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
-`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+`verify.mode: "complex"` (a mode is never written in `verify.domain`, which is a set of values: the
+interval an inverse or an integral is meant on). Only then does the engine read `i` as the imaginary unit (elsewhere it
 stays an ordinary letter). Methods:
 
 | Item                               | Engine check         | Confirms                                                                                        |
