@@ -278,3 +278,18 @@ def test_the_live_answer_check_in_complex_mode_still_refuses_a_wrong_model_answe
     assert run_check(formed) == {"id": "f#live", "ok": True}
     assert run_check({**formed, "lines": ["(-5 + 10i)/5"]})["ok"] is False        # right value, wrong form
     assert run_check({**formed, "lines": ["-1 - 2i"]})["ok"] is False
+
+
+@pytest.mark.parametrize("line", [
+    "z^2/z = 0", "0 = z^2/z", "z*z/z = 0", "z + z - z = 0", "1*z = 0", "z = 0*z", "z = z - z", "z = 0 + (z - z)",
+])
+def test_a_final_root_is_read_from_the_line_as_written_not_after_it_is_simplified(line):
+    # Each of these reads as "z = 0" only once something is cancelled; z^2/z = 0 has no root at all.
+    # The unknown side must be the bare letter as written, and the value side must name no letter.
+    result = check_working([line], {"mode": "complex", "solutions": ["0"]})
+    assert result.final_answer_correct is False
+
+
+@pytest.mark.parametrize("line", ["z = 0", "0 = z", "(z) = 0", "z = 2 - 2", "z = 0i"])
+def test_a_final_root_written_as_a_letter_and_a_value_is_still_accepted(line):
+    assert check_working([line], {"mode": "complex", "solutions": ["0"]}).final_answer_correct is True
