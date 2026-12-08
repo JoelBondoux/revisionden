@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   LEVEL_LABELS,
@@ -30,29 +30,55 @@ const KIND_OPTIONS: { value: EnrolmentKind; label: string }[] = [
 ];
 
 /**
- * Study or Interest (F36). Interest to study saves straight away; study to interest first shows a
- * confirm line, because it clears both target grades.
+ * Study or Interest (F36). Interest to study saves straight away; study to interest first asks,
+ * because it clears both target grades. While asking, the saved kind stays checked and focus moves
+ * to the confirm button, which carries the warning. A subject outside the child's level can only
+ * be for interest, so Study is not offered and the card says why.
  */
 function KindControl({
   nickname,
   name,
   kind,
+  studyAllowed,
+  levelLabel,
   onChange,
 }: {
   nickname: string;
   name: string;
   kind: EnrolmentKind;
+  studyAllowed: boolean;
+  levelLabel: string;
   onChange: (kind: EnrolmentKind) => void;
 }) {
   const [confirming, setConfirming] = useState(false);
+  const fieldset = useRef<HTMLFieldSetElement>(null);
+  const ask = useRef<HTMLDivElement>(null);
+  const warningId = useId();
+  const titleId = useId();
+  useEffect(() => {
+    if (confirming) ask.current?.querySelector('button')?.focus();
+  }, [confirming]);
+  const cancel = () => {
+    setConfirming(false);
+    // Back to the choice the parent was on, so keyboard users do not lose their place.
+    fieldset.current?.querySelectorAll<HTMLElement>('[role="radio"]')[1]?.focus();
+  };
+  if (!studyAllowed) {
+    return (
+      <p className="secondary-text">
+        {name} is {levelLabel === 'A-Level' ? 'an' : 'a'} {levelLabel} subject, so for {nickname} it
+        can only be for interest.
+      </p>
+    );
+  }
   return (
-    <fieldset className="choice-fieldset">
+    <fieldset className="choice-fieldset" ref={fieldset}>
       <legend className="choice-fieldset__legend">Study or interest</legend>
       <ChoiceGroup<EnrolmentKind>
         label={`${name} kind`}
         showLabel={false}
         options={KIND_OPTIONS}
-        value={confirming ? 'interest' : kind}
+        value={kind}
         onChange={(value) => {
           if (value === kind) return setConfirming(false);
           if (value === 'interest') return setConfirming(true);
@@ -60,12 +86,16 @@ function KindControl({
         }}
       />
       {confirming && (
-        <div className="stack">
-          <p>
+        <div className="stack" role="group" aria-labelledby={titleId} ref={ask}>
+          <p id={titleId} className="visually-hidden">
+            Make {name} Interest?
+          </p>
+          <p id={warningId}>
             Both of {nickname}&apos;s target grades for {name} will be cleared. {name} will not
             count in any grades.
           </p>
           <Button
+            aria-describedby={warningId}
             onClick={() => {
               setConfirming(false);
               onChange('interest');
@@ -73,7 +103,7 @@ function KindControl({
           >
             Yes, make {name} Interest
           </Button>
-          <Button variant="secondary" onClick={() => setConfirming(false)}>
+          <Button variant="secondary" onClick={cancel}>
             Keep it as Study
           </Button>
         </div>
@@ -84,11 +114,14 @@ function KindControl({
 
 function SubjectCard({
   nickname,
+  level,
   subject,
   onChange,
   onRemove,
 }: {
   nickname: string;
+  /** The child's level: a study subject must be at it. */
+  level: Level;
   subject: ParentSubject;
   onChange: (change: ParentUpdateSubjectRequest) => void;
   onRemove: () => void;
@@ -111,6 +144,8 @@ function SubjectCard({
         nickname={nickname}
         name={name}
         kind={kind}
+        studyAllowed={kind === 'study' || findSubject(subject.subjectId)?.level === level}
+        levelLabel={LEVEL_LABELS[findSubject(subject.subjectId)?.level ?? level]}
         onChange={(value) => onChange({ kind: value })}
       />
       {confirming ? (
@@ -331,6 +366,7 @@ export function SubjectsPage() {
             <SubjectCard
               key={s.subjectId}
               nickname={child.student.nickname}
+              level={child.level}
               subject={s}
               onChange={(change) =>
                 run(() => api.updateChildSubject(studentId, s.subjectId, change))

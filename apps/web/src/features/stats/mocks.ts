@@ -157,7 +157,7 @@ export function resetTargetGradeMocks(
   targetState = { parent: options.parentTarget ?? null, student: options.studentTarget ?? null };
 }
 
-const demoTargets = (): TargetGrades => ({
+export const demoTargets = (): TargetGrades => ({
   subjects: [
     {
       subjectId: 'gcse-maths',

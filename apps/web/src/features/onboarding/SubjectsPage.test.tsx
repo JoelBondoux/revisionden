@@ -175,18 +175,39 @@ describe('SubjectsPage (parent)', () => {
 
     await user.click(within(kind).getByRole('radio', { name: 'Interest' }));
     expect(api.updateChildSubject).not.toHaveBeenCalled();
-    expect(
-      within(maths).getByText(
-        "Both of Comet_7's target grades for Maths will be cleared. Maths will not count in any grades.",
-      ),
-    ).toBeInTheDocument();
+    // Nothing is saved yet, so the saved kind stays checked until the parent confirms.
+    expect(within(kind).getByRole('radio', { name: 'Study' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    expect(within(kind).getByRole('radio', { name: 'Interest' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
+    // The confirm is announced: focus moves to it, and its button carries the warning.
+    const yes = within(maths).getByRole('button', { name: 'Yes, make Maths Interest' });
+    expect(yes).toHaveFocus();
+    expect(yes).toHaveAccessibleDescription(
+      "Both of Comet_7's target grades for Maths will be cleared. Maths will not count in any grades.",
+    );
+    expect(within(maths).getByRole('group', { name: 'Make Maths Interest?' })).toBeInTheDocument();
     await user.click(within(maths).getByRole('button', { name: 'Keep it as Study' }));
     expect(within(maths).queryByText(/target grades for Maths will be cleared/)).toBeNull();
+    expect(within(kind).getByRole('radio', { name: 'Interest' })).toHaveFocus();
 
     await user.click(within(kind).getByRole('radio', { name: 'Interest' }));
     await user.click(within(maths).getByRole('button', { name: 'Yes, make Maths Interest' }));
     expect(api.updateChildSubject).toHaveBeenCalledWith(ID, 'gcse-maths', { kind: 'interest' });
     expect(await within(card('Maths')).findByText('Interest', { selector: '.pill' })).toBeVisible();
+  });
+
+  it("offers only Interest for a subject outside the child's level, and says why", async () => {
+    setup([subject('alevel-physics', 'AQA', 'none', true, 'interest')]);
+    const physics = await screen.findByRole('region', { name: 'Physics' });
+    expect(within(physics).queryByRole('radio', { name: 'Study' })).toBeNull();
+    expect(physics).toHaveTextContent(
+      'Physics is an A-Level subject, so for Comet_7 it can only be for interest.',
+    );
   });
 
   it('turns interest back into study straight away', async () => {

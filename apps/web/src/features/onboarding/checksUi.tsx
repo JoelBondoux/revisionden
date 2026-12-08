@@ -147,12 +147,17 @@ const removeError = (err: unknown) =>
 function RemoveForFun({ name, onRemove }: { name: string; onRemove: () => Promise<void> }) {
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string>();
+  const [saving, setSaving] = useState(false);
   const remove = async () => {
+    if (saving) return;
+    setSaving(true);
     setError(undefined);
     try {
       await onRemove();
     } catch (err) {
       setError(removeError(err));
+    } finally {
+      setSaving(false);
     }
   };
   return (
@@ -163,7 +168,7 @@ function RemoveForFun({ name, onRemove }: { name: string; onRemove: () => Promis
             Your progress in {name} is kept. It comes back if you add {name} again.
           </p>
           <div className="chip-row">
-            <Button variant="danger" onClick={remove}>
+            <Button variant="danger" onClick={remove} disabled={saving}>
               Yes, remove {name}
             </Button>
             <Button variant="secondary" onClick={() => setConfirming(false)}>

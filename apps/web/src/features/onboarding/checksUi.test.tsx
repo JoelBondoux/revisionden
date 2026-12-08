@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import {
@@ -153,6 +153,33 @@ describe('MySubjectsCard: subjects for fun (F36)', () => {
     await user.click(within(drama!).getByRole('button', { name: 'Yes, remove Drama' }));
     expect(api.removeMySubject).toHaveBeenCalledWith('gcse-drama');
     await vi.waitFor(() => expect(api.getMySubjects).toHaveBeenCalledTimes(2));
+  });
+
+  it('cannot send the remove twice while it is saving', async () => {
+    let finish: () => void = () => undefined;
+    const api = fakeOnboardingApi({
+      getMySubjects: vi.fn(async () => ({
+        enrolments: [interest('gcse-drama', 'AQA', 'none')],
+        toCheckLater: 0,
+      })),
+      removeMySubject: vi.fn(
+        () =>
+          new Promise<void>((resolve) => {
+            finish = resolve;
+          }),
+      ),
+    });
+    const user = userEvent.setup();
+    renderWith(api, <MySubjectsCard />);
+    await user.click(await screen.findByRole('button', { name: 'Remove Drama' }));
+    const yes = screen.getByRole('button', { name: 'Yes, remove Drama' });
+    await user.click(yes);
+    expect(yes).toBeDisabled();
+    await user.click(yes);
+    expect(api.removeMySubject).toHaveBeenCalledTimes(1);
+    await act(async () => finish());
+    await vi.waitFor(() => expect(api.getMySubjects).toHaveBeenCalledTimes(2));
+    await screen.findByRole('list', { name: 'My subjects' });
   });
 
   it('says to ask a parent when a subject cannot be removed', async () => {
