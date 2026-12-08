@@ -84,3 +84,60 @@ test('reads a bracketed denominator', () => {
   assert.deepEqual(parseUnit('J/(kg K)').dims, parseUnit('J kg^-1 K^-1').dims);
   assert.throws(() => parseUnit('J/(kg K'), /unknown unit/);
 });
+
+// S4 for the lead, 2026-12-08: the app writes some units out in words (packages/core
+// unitSpellings, e.g. gcse-maths-h-n13-0003's "minutes"). Each listed word means one symbol;
+// any other word is still refused, never guessed.
+test('reads the unit words the app uses, as the symbol they stand for', () => {
+  const same = [
+    ['minutes', 'min'],
+    ['minute', 'min'],
+    ['mins', 'min'],
+    ['hours', 'h'],
+    ['hour', 'h'],
+    ['hrs', 'h'],
+    ['seconds', 's'],
+    ['secs', 's'],
+    ['days', 'h'],
+    ['metres', 'm'],
+    ['meters', 'm'],
+    ['centimetres', 'cm'],
+    ['millimetres', 'mm'],
+    ['kilometres', 'km'],
+    ['grams', 'g'],
+    ['kilograms', 'kg'],
+    ['milligrams', 'mg'],
+    ['litres', 'l'],
+    ['liters', 'l'],
+    ['millilitres', 'ml'],
+    ['degrees', '°'],
+    ['percent', '%'],
+    ['pounds', '£'],
+    ['pence', 'p'],
+  ];
+  for (const [word, symbol] of same) {
+    assert.deepEqual(parseUnit(word).dims, parseUnit(symbol).dims, word);
+  }
+  assert.equal(convert(2, 'hours', 'minutes'), 120);
+  assert.equal(convert(1, 'days', 'hours'), 24);
+  assert.equal(convert(90, 'seconds', 'minutes'), 1.5);
+  assert.equal(convert(3, 'litres', 'millilitres'), 3000);
+  assert.ok(Math.abs(convert(1.5, 'kilometres', 'metres') - 1500) < 1e-9);
+});
+
+test('the unit of gcse-maths-h-n13-0003 is a unit of time', () => {
+  assert.deepEqual(checkUnit('minutes', 'time'), { ok: true });
+  assert.equal(checkUnit('minutes', 'length').ok, false);
+});
+
+test('reads "per" between units as a division', () => {
+  assert.equal(convert(1, 'litres per minute', 'l/min'), 1);
+  assert.deepEqual(parseUnit('km per hour').dims, dimensionOf('speed'));
+  assert.deepEqual(parseUnit('metres per second').dims, dimensionOf('speed'));
+});
+
+test('unit words are not prefixed, and other words are still refused', () => {
+  for (const word of ['kminutes', 'milliminutes', 'furlongs', 'minutess', 'per', 'per minute']) {
+    assert.throws(() => parseUnit(word), /unknown unit|empty unit/, word);
+  }
+});
