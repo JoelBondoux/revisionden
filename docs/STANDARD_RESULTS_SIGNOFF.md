@@ -9,8 +9,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical and allied industries (page 31)
 - Quote: "calculate the percentage yield of a reaction product from the actual yield of a reaction"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -20,8 +20,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical and allied industries (page 31)
 - Quote: "define the atom economy of a reaction"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -31,8 +31,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution."
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -42,8 +42,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "molar gas volume at room temperature and pressure (assumed to be 24dm 3 )"
-- Status: draft
-- Checks passed: quote-check, quote-states-result
+- Status: verified
+- Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (0): none
 
@@ -53,8 +53,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -64,8 +64,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution."
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -75,8 +75,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "calculate relative formula masses of species separately and in a balanced chemical equation."
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -86,8 +86,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -97,8 +97,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 29)
 - Quote: "is related to the mass of the solute and the volume of the solution"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -108,8 +108,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: definition
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "recall and use the definitions of the Avogadro constant (in standard form) and of the mole"
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -117,8 +117,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of hydrogen (H) is taken as 1, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -126,8 +126,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of carbon (C) is taken as 12, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -135,8 +135,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of nitrogen (N) is taken as 14, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -144,8 +144,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of oxygen (O) is taken as 16, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -153,8 +153,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of sodium (Na) is taken as 23, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -162,8 +162,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of magnesium (Mg) is taken as 24, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -171,8 +171,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of aluminium (Al) is taken as 27, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -180,17 +180,17 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of sulfur (S) is taken as 32, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
 ## gcse-chemistry-result-ar-chlorine
 
-- Statement: In GCSE calculations the relative atomic mass of chlorine (Cl) is taken as 35.5, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to one decimal place, the value usually used in GCSE chemistry; CIAAW's value lies exactly halfway between two one-decimal values, and it is rounded up.
+- Statement: For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -198,8 +198,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of potassium (K) is taken as 39, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -207,8 +207,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of calcium (Ca) is taken as 40, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 
@@ -216,8 +216,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In GCSE calculations the relative atomic mass of copper (Cu) is taken as 63.5, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to one decimal place, the value usually used in GCSE chemistry.
 - Route: definition
-- Status: draft
-- Checks passed: quote-check
+- Status: verified
+- Checks passed: quote-check, human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (0): none
 

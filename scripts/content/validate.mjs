@@ -766,15 +766,20 @@ export function liveAnswerChecks(items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
     if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.mode === 'complex') continue;
     const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
     const expected = { expression: answer.expression };
     if (form) expected.form = form;
     if (answer.subject) expected.subject = answer.subject;
-    // The reading content checking used (A-Level methods: e is Euler's number, letters are
-    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
-    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    // The reading content checking used. Live marking must be sent the same options on
+    // /check-working: expected.mode for an item in one of the engine's modes (S7: complex,
+    // matrix), or expected.euler and .real for the A-Level methods (e is Euler's number, letters
+    // are real).
+    const live =
+      verify.mode !== undefined
+        ? { mode: verify.mode }
+        : COMPUTED_METHODS.has(verify.method)
+          ? { euler: true, real: true }
+          : {};
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
@@ -790,14 +795,15 @@ export function liveAnswerChecks(items) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
-    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : (method ?? 'value'),
-        ...(complex ? { expression: item.verify.expression } : fields),
+        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
+        ...(complex || matrix ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -816,8 +822,24 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (matrix) {
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'matrix', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -835,6 +857,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { mode: 'complex', solutions: answer.solutions }
+              : { mode: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {

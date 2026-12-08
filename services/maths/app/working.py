@@ -99,6 +99,9 @@ def _parse_lines(lines: list[str], subject: str | None, read=parse) -> list["Lin
 class WorkingResult:
     first_wrong_line: int | None
     final_answer_correct: bool | None
+    # Complex mode only: False for a right value in the wrong form, True when value and form are
+    # both right, None when no form was asked (or outside complex mode).
+    final_answer_form_ok: bool | None = None
 
 
 LETTER = re.compile(r"[A-Za-z]")
@@ -348,8 +351,26 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     answer form from ``app/forms.py``), either with an
     optional ``subject`` that the final line may state (``t = ...``). ``euler: true`` reads the
     letter e as Euler's number and ``real: true`` reads every letter as a real number, as the
-    item's content check did (``app.equivalence.reader``).
+    item's content check did (``app.equivalence.reader``). With ``mode: "complex"`` the lines are
+    read in complex mode (``app/complex_numbers.py``) and ``form`` may be ``cartesian``,
+    ``modulus_argument`` or ``exponential``.
     """
+    if isinstance((expected or {}).get("domain"), str):
+        # The mode switch is ``mode``. Left in under its old name it must not be ignored: the lines
+        # would be read as real working.
+        raise ValueError('an engine mode is given as "mode", not "domain"')
+    if (expected or {}).get("mode") == "complex":
+        # Opt-in (S7): i is the imaginary unit. Everything below is untouched without the opt-in.
+        from app.complex_numbers import check_complex_working
+
+        return WorkingResult(*check_complex_working(lines, expected))
+    if (expected or {}).get("mode") == "matrix":
+        # Opt-in (S7): square brackets are matrices, written by rows.
+        from app.matrices import check_matrix_working
+
+        return WorkingResult(*check_matrix_working(lines, expected))
+    if (expected or {}).get("form") in ("cartesian", "modulus_argument", "exponential"):
+        raise ValueError("a complex form needs mode: complex")
     if not lines:
         raise ValueError("Give at least one line of working")
     if len(lines) > MAX_LINES:
