@@ -265,6 +265,10 @@ time) and 1.3.2 (d) (an SQL SELECT with AND, a DELETE, an INNER JOIN lookup).
 - The CS engine writes the answer (`app/cs/systems.py`; SQL runs in SQLite on an in-memory copy of
   the tables). Each `recheck` first checks the jobs or tables in the question are the drawn ones,
   then works the answer out with its own plain Python (never `app/cs/systems.py` or SQLite).
+- Bounds (lead, 2026-12-08): at most 10 jobs of 1 to 100 units, tables of at most 50 rows and 10
+  columns holding whole numbers or text, one statement of the expected kind (a SELECT runs
+  read-only), at most 1000 characters, stopped after about 100,000 SQLite steps. Anything else is
+  refused, never answered.
 - Every scheduling question states its conventions: all jobs arrive together at the start in the
   stated order, what a time slice does, and what waiting time means. Ties cannot happen (shortest
   job first draws different times).

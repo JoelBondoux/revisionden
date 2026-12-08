@@ -73,3 +73,66 @@ def test_a_delete_reports_the_records_left_in_the_table():
 def test_the_tables_are_not_changed_by_running_a_query():
     systems.records_after(TABLES, "DELETE FROM Product WHERE Price < 1000", "Product")
     assert len(TABLES["Product"][1]) == 4
+
+
+# --- assumptions table (lead, 2026-12-08): the work is bounded, and non-numbers are refused ---
+
+@pytest.mark.parametrize("time", [2.5, True, "3", None, float("nan")])
+def test_a_job_time_that_is_not_a_whole_number_is_refused(time):
+    with pytest.raises(ValueError):
+        systems.first_come_first_served([("A", time)])
+
+
+@pytest.mark.parametrize("q", [0, 1.5, True, "2", None])
+def test_a_time_slice_that_is_not_a_positive_whole_number_is_refused(q):
+    with pytest.raises(ValueError):
+        systems.round_robin(JOBS, q)
+
+
+def test_scheduling_work_is_bounded():
+    with pytest.raises(ValueError):
+        systems.round_robin([(f"J{i}", 1) for i in range(systems.MAX_JOBS + 1)], 1)
+    with pytest.raises(ValueError):
+        systems.round_robin([("A", systems.MAX_TIME + 1)], 1)
+    with pytest.raises(ValueError):
+        systems.round_robin([("A", 2)], systems.MAX_TIME + 1)
+    biggest = [(f"J{i}", systems.MAX_TIME) for i in range(systems.MAX_JOBS)]
+    run = systems.round_robin(biggest, 1)
+    assert run.finish[f"J{systems.MAX_JOBS - 1}"] == systems.MAX_JOBS * systems.MAX_TIME
+
+
+@pytest.mark.parametrize("value", [1.5, True, None, float("nan"), b"x"])
+def test_a_table_value_that_is_not_a_whole_number_or_text_is_refused(value):
+    with pytest.raises(ValueError):
+        systems.run_sql({"T": (["X"], [(value,)])}, "SELECT X FROM T")
+
+
+def test_table_size_is_bounded():
+    rows = [(i,) for i in range(systems.MAX_ROWS + 1)]
+    with pytest.raises(ValueError):
+        systems.run_sql({"T": (["X"], rows)}, "SELECT X FROM T")
+    with pytest.raises(ValueError):
+        systems.run_sql({"T": (["X", "Y"], [(1,)])}, "SELECT X FROM T")
+
+
+def test_only_one_statement_of_the_expected_kind_runs():
+    for query in ["DELETE FROM Product", "SELECT 1; DELETE FROM Product",
+                  "ATTACH DATABASE ':memory:' AS other", "PRAGMA table_info(Product)",
+                  "WITH x AS (SELECT 1) DELETE FROM Product"]:
+        with pytest.raises(ValueError):
+            systems.run_sql(TABLES, query)
+    for statement in ["SELECT * FROM Product", "DROP TABLE Product",
+                      "DELETE FROM Product; DELETE FROM Supplier"]:
+        with pytest.raises(ValueError):
+            systems.records_after(TABLES, statement, "Product")
+
+
+def test_sql_work_is_bounded():
+    endless = ("WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n) "
+               "SELECT count(*) FROM n")
+    with pytest.raises(ValueError):
+        systems.run_sql(TABLES, endless)
+    with pytest.raises(ValueError):
+        systems.run_sql(TABLES, "SELECT length(zeroblob(100000000))")
+    with pytest.raises(ValueError):
+        systems.run_sql(TABLES, "SELECT Name FROM Product WHERE " + "Price > 1 AND " * 400 + "1")
