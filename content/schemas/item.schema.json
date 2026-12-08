@@ -556,8 +556,8 @@
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
                 },
-                "domain": {
-                  "$ref": "#/$defs/complex_domain"
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
                 }
               },
               "additionalProperties": false,
@@ -1242,8 +1242,8 @@
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
                 },
-                "domain": {
-                  "$ref": "#/$defs/complex_domain"
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
                 },
                 "form": {
                   "$ref": "#/$defs/complex_form"
@@ -1251,7 +1251,7 @@
               },
               "additionalProperties": false,
               "dependentRequired": {
-                "form": ["domain"]
+                "form": ["mode"]
               }
             },
             {
@@ -1267,13 +1267,13 @@
                 "form": {
                   "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
                 },
-                "domain": {
-                  "$ref": "#/$defs/complex_domain"
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
                 }
               },
               "additionalProperties": false,
               "if": {
-                "required": ["domain"]
+                "required": ["mode"]
               },
               "then": {
                 "properties": {
@@ -1891,9 +1891,9 @@
             "required": ["verify"],
             "properties": {
               "verify": {
-                "required": ["domain"],
+                "required": ["mode"],
                 "properties": {
-                  "domain": {
+                  "mode": {
                     "const": "complex"
                   }
                 }
@@ -2063,9 +2063,9 @@
       },
       "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     },
-    "complex_domain": {
+    "maths_mode": {
       "const": "complex",
-      "description": "Opt in to complex mode (S7): the maths engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj. Without it, i is an ordinary letter."
+      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. A mode is never written in verify.domain, which is a set of values."
     },
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
