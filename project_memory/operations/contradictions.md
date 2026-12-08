@@ -5,6 +5,15 @@
 
 ## Open
 
+- [ ] **Rights notice (L18): solicitor review, and the rights holder's name.** The root `LICENSE`
+      and terms of use 1.1 section 8 (all rights reserved; no copying, AI training or text and
+      data mining without permission; gov.uk, open-source and exam board carve-outs) are drafts.
+      A solicitor should review the wording and whether the text and data mining reservation is
+      effective (written in plain words, no section numbers). The rights holder is the
+      placeholder `{{RIGHTS_HOLDER}}`: the lead relayed that the owner approved naming a trading
+      name, but that conflicts with CLAUDE.md rule 5 and `docs/LEGAL.md` "No
+      personal details", so it waits for the owner's own confirmation (2026-12-08).
+
 - [ ] **Lead's triage (L14) sends feedback text to an AI session, but privacy notice 9.3 says
       feedback is never sent automatically to any other service.** `docs/legal/privacy-notice.md`
       9.3 (and the processors list) against `apps/api/src/feedback/triage.ts`. Not settled: the
