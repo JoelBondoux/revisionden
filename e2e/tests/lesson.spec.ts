@@ -307,3 +307,111 @@ for (const scheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+/*
+ * J19 (W29 sweep, lead): the header XP count read 3.52:1 in Garden Grow dark once a question made
+ * the page taller than the screen: the look's page glow moves with the page's height and landed
+ * behind "0 XP". The count sits on a solid chip now, so no page art can show behind it.
+ */
+for (const scheme of ['light', 'dark'] as const) {
+  test(`the XP count reads on a page taller than the screen, in every look, ${scheme} mode`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'phone', 'The look checks run on the phone');
+    test.setTimeout(180_000);
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await stubLesson(page, true, 1);
+    await page.route('**/v1/student/rewards/effect-styles', (route) =>
+      route.fulfill({ json: { unlocked: ALL_STYLES } }),
+    );
+    await page.goto('/learn/topic/demo-topic');
+    await expect(page.locator('.lesson__xp')).toBeVisible();
+    await page.addStyleTag({
+      content: '* { animation: none !important; transition: none !important; }',
+    });
+    const failures: string[] = [];
+    for (const extra of [40, 400]) {
+      // A long question: the page grows, and the look's glow and texture move with it.
+      await page.evaluate((px) => {
+        (document.querySelector('.lesson') as HTMLElement).style.paddingBottom = `${px}px`;
+      }, extra);
+      for (const style of ALL_STYLES) {
+        await page.evaluate((s) => (document.documentElement.dataset.effectStyle = s), style);
+        // Scrolled a little (the page art stays put while the header moves over it), up to as
+        // far as the page goes, while the XP count is still on screen.
+        for (const top of [0, 33, 100]) {
+          const shown = await page.evaluate((y) => {
+            window.scrollTo({ top: y, behavior: 'instant' });
+            return document.querySelector('.lesson__xp')!.getBoundingClientRect().top >= 0;
+          }, top);
+          if (!shown) continue;
+          await settle(page);
+          for (const f of await paintedTextFailures(page, { only: '.lesson__xp' }))
+            failures.push(`${style} +${extra}px @ ${top}: ${f}`);
+        }
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+}
+
+// J22 (new-pupil walk-through, lead): before an answer is picked, Check is disabled. Its label
+// still has to read, or a new pupil sees an empty bar under the question (it was the page's line
+// colour on itself in Doodle Diary dark). Disabled controls are outside WCAG 1.4.3, so the painted
+// sweep skips them; this holds the label to 4.5:1 anyway, in every look, light and dark, standard
+// and colour-blind colours.
+for (const scheme of ['light', 'dark'] as const) {
+  test(`Check reads before an answer is picked, in every look, ${scheme} mode`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'phone', 'The look checks run on the phone');
+    await page.emulateMedia({ colorScheme: scheme });
+    await stubLesson(page, true, 1);
+    await page.route('**/v1/student/rewards/effect-styles', (route) =>
+      route.fulfill({ json: { unlocked: ALL_STYLES } }),
+    );
+    await page.goto('/learn/topic/demo-topic');
+    const check = page.getByRole('button', { name: 'Check' });
+    await expect(check).toBeDisabled();
+    const failures: string[] = [];
+    for (const style of ALL_STYLES) {
+      for (const palette of ['standard', 'colourblind']) {
+        const ratio = await page.evaluate(
+          ([s, p]) => {
+            const root = document.documentElement;
+            root.dataset.effectStyle = s;
+            if (p === 'colourblind') root.dataset.palette = p;
+            else delete root.dataset.palette;
+            const ctx = document.createElement('canvas').getContext('2d')!;
+            const parse = (c: string) => {
+              ctx.clearRect(0, 0, 1, 1);
+              ctx.fillStyle = '#000';
+              ctx.fillStyle = c;
+              ctx.fillRect(0, 0, 1, 1);
+              const d = ctx.getImageData(0, 0, 1, 1).data;
+              return [d[0]!, d[1]!, d[2]!, d[3]! / 255];
+            };
+            const lum = ([r, g, b]: number[]) => {
+              const f = (c: number) =>
+                (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+              return 0.2126 * f(r!) + 0.7152 * f(g!) + 0.0722 * f(b!);
+            };
+            const over = (c: number[], bg: number[]) =>
+              c.slice(0, 3).map((v, i) => v * c[3]! + bg[i]! * (1 - c[3]!));
+            const btn = document.querySelector<HTMLElement>('button[type=submit]:disabled')!;
+            const cs = getComputedStyle(btn);
+            const page = parse(getComputedStyle(document.body).backgroundColor);
+            const fill = over(parse(cs.backgroundColor), over(page, [255, 255, 255]));
+            const ink = over(parse(cs.color), fill);
+            const [x, y] = [lum(ink), lum(fill)].sort((m, n) => n - m) as [number, number];
+            return (x + 0.05) / (y + 0.05);
+          },
+          [style, palette],
+        );
+        if (ratio < 4.5) failures.push(`${style} ${palette}: ${ratio.toFixed(2)}:1`);
+      }
+    }
+    expect(failures).toEqual([]);
+  });
+}

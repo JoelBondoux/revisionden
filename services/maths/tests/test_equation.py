@@ -97,3 +97,28 @@ def test_the_letter_e_is_an_unknown_unless_the_check_says_otherwise():
 def test_missing_fields_are_errors():
     result = run_check({"id": "e", "kind": "equation", "expected": "y = x"})
     assert not result["ok"] and result["error"].startswith("could not check")
+
+
+# --- standing rows: what bounds the work, and non-numbers (2026-12-01) --------------------------
+
+def test_an_equation_too_large_to_expand_is_refused_before_any_work():
+    import time
+    from app.content_check import run_check
+    from app.equation import same_equation
+    big = "(x + 1)^50*(y + 2)^50*(x - y)^40 = 1"
+    start = time.monotonic()
+    result = run_check({"id": "a", "kind": "equation", "expected": big, "given": big})
+    assert not result["ok"] and "too large" in result["error"]
+    assert same_equation(big, big) is False          # live marking: refused, not hung
+    assert time.monotonic() - start < 2
+    # Ordinary curves are far inside the limit.
+    assert same_equation("(x - 1)^2 + (y + 2)^2 = 25", "x^2 - 2x + y^2 + 4y = 20")
+    assert same_equation("y = x^40", "2y = 2x^40")
+
+
+def test_a_side_that_is_not_a_number_is_refused():
+    from app.content_check import run_check
+    for expected, given in [("y = 2x + 1", "y = 2x + 1 + 1/0"), ("y = 2x + 0/0", "y = 2x"),
+                            ("y = 1/0", "y = 1/0"), ("y = x/0", "y = x/0")]:
+        result = run_check({"id": "a", "kind": "equation", "expected": expected, "given": given})
+        assert not result["ok"] and result["error"].startswith("could not check"), result

@@ -1,10 +1,11 @@
 // Validates the content folder: schemas, unique ids, links between files, and maths answers.
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -20,6 +21,7 @@ const FOLDERS = {
   markSchemes: 'mark-schemes',
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
+  standardResults: 'standard-results',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -28,6 +30,7 @@ const SCHEMA_FOR = {
   markSchemes: 'markScheme',
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
+  standardResults: 'standardResults',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
@@ -87,6 +90,7 @@ export async function loadContent(root) {
     markSchemes: [],
     diagrams: [],
     learnLinks: [],
+    standardResults: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -117,6 +121,105 @@ export async function loadContent(root) {
   return content;
 }
 
+/** SHA-256 (hex) of a standard result's statement; items store it in verification.relies_on_hashes. */
+export function statementHash(result) {
+  return createHash('sha256').update(result.statement, 'utf8').digest('hex');
+}
+
+/** The shared standard results under root/standard-results, as a Map of id to result. */
+export async function loadStandardResults(root) {
+  const map = new Map();
+  for (const path of await jsonFiles(join(root, FOLDERS.standardResults))) {
+    const data = JSON.parse(await readFile(path, 'utf8'));
+    for (const r of data.results ?? []) map.set(r.id, { ...r, subject: data.subject });
+  }
+  return map;
+}
+
+// A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
+// sheet or specification (lead ruling 2026-12-01).
+export const isOfficialQuote = (c) =>
+  Boolean(c.quote) &&
+  !isBoardOwnedCitation(c) &&
+  (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||
+    (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
+
+// What a verified result needs, by route (lead ruling 2026-12-01). Every route ends with the
+// owner's one-batch sign-off of the results list (human-approval). A quote also needs the two-run
+// model check that the quote states the result with nothing added; an engine proof replaces it.
+const ROUTE_CHECKS = {
+  quote: ['quote-check', 'quote-states-result', 'human-approval'],
+  engine: ['maths-engine', 'human-approval'],
+  'fact-check': ['fact-check', 'human-approval'],
+  definition: ['human-approval'],
+};
+
+/** Shared standard results and the items that rely on them (S4 declaration pass). */
+function standardResultErrors(content) {
+  const errors = [];
+  const subjects = new Set(content.subjects.map(({ data }) => data.id));
+  const results = new Map();
+  for (const { file, data } of content.standardResults ?? []) {
+    if (!subjects.has(data.subject)) {
+      errors.push({ file, message: `unknown subject ${data.subject}` });
+    }
+    for (const r of data.results) {
+      const fail = (message) => errors.push({ file, id: r.id, message });
+      if (!r.id.startsWith(`${data.subject}-result-`)) {
+        fail(`a standard result id must start with ${data.subject}-result-`);
+      }
+      if (results.has(r.id)) fail(`standard result ${r.id} is declared more than once`);
+      results.set(r.id, r);
+      if (r.route === 'definition' && r.needs_human_approval !== true) {
+        fail('a definition needs needs_human_approval: true (individual approval)');
+      }
+      if (r.route === 'engine' && !r.engine)
+        fail('an engine result needs an engine proof (engine)');
+      if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
+        fail('the quote route needs a quoted DfE or gov.uk citation');
+      }
+      for (const c of r.citations ?? []) citationRuleErrors(c).forEach(fail);
+      if (r.verification.status === 'verified') {
+        for (const c of r.verification.checks.filter((c) => c.result === 'fail')) {
+          fail(`a verified standard result has a failed ${c.name} check`);
+        }
+      }
+      if (r.verification.status === 'verified') {
+        for (const check of ROUTE_CHECKS[r.route] ?? []) {
+          const ok = r.verification.checks.some((c) =>
+            check === 'quote-states-result'
+              ? isTwoRunPass(c, check)
+              : c.name === check && c.result === 'pass',
+          );
+          if (!ok) fail(`a verified ${r.route} result needs a passing ${check} check`);
+        }
+      }
+    }
+  }
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const relies = item.relies_on ?? [];
+    const hashes = item.verification?.relies_on_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!relies.includes(id)) fail(`stores a hash for ${id}, which it does not rely on`);
+    }
+    for (const id of relies) {
+      const r = results.get(id);
+      if (!r) {
+        fail(`relies on unknown standard result ${id}`);
+        continue;
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (r.verification.status !== 'verified') fail(`relies on ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for ${id}; re-run the review`);
+      else if (hashes[id] !== statementHash(r)) {
+        fail(`standard result ${id} has changed since it was checked; re-run the review`);
+      }
+    }
+  }
+  return errors;
+}
+
 function* walkTopics(nodes) {
   for (const node of nodes ?? []) {
     yield node;
@@ -141,6 +244,28 @@ function schemaErrors(content, validators) {
   return errors;
 }
 
+/**
+ * The learning points a leaf topic declares, as a Map of id to tier (S4, lead ruling 2026-12-01).
+ * Each id starts with the topic id and "-lp-", is listed once, and on a higher-only topic every
+ * point is tier "higher". Foundation is every point without tier "higher"; an item's own tier can
+ * only be "higher" (schema), so it can never widen its learning point.
+ */
+function learningPoints(node, file, errors) {
+  const map = new Map();
+  for (const point of node.learning_points) {
+    const fail = (message) => errors.push({ file, id: node.id, message });
+    if (!point.id.startsWith(`${node.id}-lp-`)) {
+      fail(`learning point ${point.id} must start with ${node.id}-lp-`);
+    }
+    if (map.has(point.id)) fail(`learning point ${point.id} is listed twice`);
+    if (node.higher_only && point.tier !== 'higher') {
+      fail(`${node.id} is higher only, so learning point ${point.id} needs tier "higher"`);
+    }
+    map.set(point.id, point.tier ?? null);
+  }
+  return map;
+}
+
 function linkErrors(content) {
   const errors = [];
   const seen = new Map();
@@ -153,6 +278,7 @@ function linkErrors(content) {
   };
   const subjects = new Set();
   const topics = new Map();
+  const points = new Map();
   const markSchemes = new Set();
   const diagrams = new Set();
 
@@ -178,6 +304,7 @@ function linkErrors(content) {
     for (const node of walkTopics(data.topics)) {
       claim(node.id, file);
       topics.set(node.id, { leaf: !node.children });
+      if (node.learning_points) points.set(node.id, learningPoints(node, file, errors));
     }
   }
   for (const { file, data: item } of content.items) {
@@ -186,6 +313,13 @@ function linkErrors(content) {
     const fail = (message) => errors.push({ file, id: item.id, message });
     if (!topic) fail(`topic ${item.topic} does not exist`);
     else if (!topic.leaf) fail(`topic ${item.topic} must be a leaf topic`);
+    // Once a topic declares its learning points, every item names one of them (S4 tiers).
+    const declared = points.get(item.topic);
+    if (declared && !item.learning_point) {
+      fail(`topic ${item.topic} declares learning points, so the item needs one`);
+    } else if (declared && !declared.has(item.learning_point)) {
+      fail(`learning point ${item.learning_point} is not declared on topic ${item.topic}`);
+    }
     if (item.mark_scheme_ref && !markSchemes.has(item.mark_scheme_ref)) {
       fail(`mark scheme ${item.mark_scheme_ref} does not exist`);
     }
@@ -392,6 +526,17 @@ function verificationErrors(kind, file, data) {
   }
   if (!verification.reviewed_by) fail('verified content needs reviewed_by (a reviewer role)');
   const passed = (name) => verification.checks.some((c) => c.name === name && c.result === 'pass');
+  // Lead ruling 2026-12-01 (docs/VERIFICATION.md): the review must have passed under the two-run
+  // rule; a pass recorded from one run is checked again before the item is verified.
+  if (
+    kind === 'items' &&
+    passed('adversarial-review') &&
+    !verification.checks.some(isTwoRunReviewPass)
+  ) {
+    fail(
+      'verified items need a two-run adversarial review pass ("2 of 2 runs passed."); check a single-run pass again first',
+    );
+  }
   // Decision 0009: a fact that fails the fact-check keeps the item for individual review, so a
   // failed fact-check is allowed only with needs_human_approval and a passing human-approval.
   const factFailAllowed = data.needs_human_approval === true && passed('human-approval');
@@ -424,6 +569,23 @@ function verificationErrors(kind, file, data) {
   return errors;
 }
 
+/** The rules every citation follows, wherever it appears. */
+function citationRuleErrors(c) {
+  const errors = [];
+  if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
+    errors.push('a location citation has no quote, retrieved_at or sha256');
+  }
+  if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
+    errors.push(
+      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+    );
+  }
+  if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
+    errors.push(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
+  }
+  return errors;
+}
+
 function citationErrors(content) {
   const errors = [];
   for (const kind of ['items', 'topicTrees', 'markSchemes', 'diagrams']) {
@@ -431,15 +593,7 @@ function citationErrors(content) {
       const fail = (message) => errors.push({ file, id: data.id, message });
       const citations = citationsOf(kind, data);
       for (const c of citations) {
-        if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
-          fail('a location citation has no quote, retrieved_at or sha256');
-        }
-        if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
-          fail('Pearson and OCR sources are cited by location only, with no quote (decision 0013)');
-        }
-        if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
-          fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
-        }
+        citationRuleErrors(c).forEach(fail);
         for (const part of c.supports.filter((p) => p.startsWith('distractor:'))) {
           const index = Number(part.split(':')[1]);
           if (data.type !== 'multiple_choice') fail('only multiple choice items have distractors');
@@ -543,6 +697,10 @@ function versioned(content) {
   for (const kind of Object.keys(KIND_LABEL)) {
     for (const { file, data } of content[kind] ?? []) byId.set(data.id, { file, data });
   }
+  // Each shared standard result is versioned on its own, by its result id.
+  for (const { file, data } of content.standardResults ?? []) {
+    for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -585,20 +743,38 @@ function engineValue(answer) {
 
 /**
  * Content checking and live marking must agree: each worked item's model answer, typed as one
- * line, has to pass the same check a learner's answer gets (form and subject included). An
- * answer that is itself an equation is marked another way and is not checked here.
+ * line, has to pass the same check a learner's answer gets (form and subject included), and so
+ * does the answer written another way (the engine writes it), while a near miss must fail. An
+ * answer that is itself an equation (a line, a circle) is marked as an equation in any form.
  */
 export function liveAnswerChecks(items) {
   const checks = [];
   for (const item of items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
-    if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-    const expected = { expression: answer.expression };
-    if (form) expected.form = form;
-    if (answer.subject) expected.subject = answer.subject;
-    checks.push({ id: `${item.id}#live`, kind: 'working', lines: [answer.expression], expected });
+    if (answer.expression === undefined) continue;
+    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
+    if (verify.domain === 'complex') continue;
+    // The reading content checking used (A-Level methods: e is Euler's number, letters are
+    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
+    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    let expected;
+    if (answer.expression.includes('=')) {
+      // An equation is compared as a relation: only the reading of e applies to it.
+      expected = { equation: answer.expression, ...(live.euler ? { euler: true } : {}) };
+    } else {
+      const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+      expected = { expression: answer.expression, ...live };
+      if (form) expected.form = form;
+      if (answer.subject) expected.subject = answer.subject;
+    }
+    checks.push({
+      id: `${item.id}#live`,
+      kind: 'working',
+      lines: [answer.expression],
+      live,
+      expected,
+    });
   }
   return checks;
 }
@@ -607,12 +783,14 @@ export function liveAnswerChecks(items) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
+    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    const complex = item.verify?.domain === 'complex';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: method ?? 'value',
-        ...fields,
+        kind: complex ? 'complex_value' : (method ?? 'value'),
+        ...(complex ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -631,6 +809,27 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (complex) {
+        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
+        const check =
+          verify.method === 'solve'
+            ? {
+                id: item.id,
+                kind: 'complex_solve',
+                equation: verify.equation,
+                variable: verify.variable ?? 'z',
+                solutions: answer.solutions,
+              }
+            : {
+                id: item.id,
+                kind: 'complex_expression',
+                expression: verify.expression,
+                answer: answer.expression,
+              };
+        if (verify.form) check.form = verify.form;
+        checks.push(check);
+        continue;
+      }
       if (verify.method === 'solve') {
         checks.push({
           id: item.id,
@@ -642,14 +841,16 @@ export function mathsChecks(items) {
           ...(verify.real ? { real: true } : {}),
           ...(verify.euler ? { euler: true } : {}),
         });
-        expected = { solutions: answer.solutions };
+        // The steps are read the way the answer was: e as Euler's number where the item says so.
+        expected = { solutions: answer.solutions, ...(verify.euler ? { euler: true } : {}) };
         if (answer.form) expected.form = answer.form;
       } else if (COMPUTED_METHODS.has(verify.method)) {
         const { method, ...fields } = verify;
         const check = { id: item.id, kind: method, ...fields };
         if (SOLUTION_METHODS.has(method)) {
           check.solutions = answer.solutions;
-          expected = { solutions: answer.solutions };
+          // An A-Level method: its steps are read with e as Euler's number and real letters.
+          expected = { solutions: answer.solutions, euler: true, real: true };
         } else {
           check.answer = answer.expression;
           if (answer.subject) check.subject = answer.subject;
@@ -759,7 +960,12 @@ export async function validateContent(content, { checkMaths, validators = create
     ...schemaErrors(content, validators),
   ];
   if (errors.length) return errors;
-  errors.push(...linkErrors(content), ...citationErrors(content), ...learnLinkErrors(content));
+  errors.push(
+    ...linkErrors(content),
+    ...citationErrors(content),
+    ...learnLinkErrors(content),
+    ...standardResultErrors(content),
+  );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);
 }
