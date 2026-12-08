@@ -13,6 +13,7 @@ import {
   ParentUpdateSubjectRequestSchema,
   StudentAddSubjectRequestSchema,
   validateAvatar,
+  enrolmentKind,
   validateInterestChoice,
   validateSubjectChoices,
   type Enrolment,
@@ -354,10 +355,11 @@ export function parentSubjectRoutes({
   app.post('/:id/subjects', async (c) => {
     const student = await requireFamilyStudent(db, c.var.parent.familyId, c.req.param('id'));
     const choice = await readJson(c, AddSubjectRequestSchema);
-    checkChoice(student.yearGroup, choice, choice.kind);
+    const kind = enrolmentKind(choice);
+    checkChoice(student.yearGroup, choice, kind);
     const [row] = await db
       .insert(enrolments)
-      .values({ studentId: student.id, ...choice })
+      .values({ studentId: student.id, ...choice, kind })
       .onConflictDoNothing()
       .returning();
     if (!row) throw new ApiError(409, 'already_added', 'This subject is already on the list');

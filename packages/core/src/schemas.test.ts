@@ -96,8 +96,7 @@ describe('students', () => {
 
 describe('enrolments', () => {
   it('parses a valid enrolment, allowing "not sure" for board and tier', () => {
-    // An enrolment with no kind is a study subject (F36).
-    expect(EnrolmentSchema.parse(enrolment)).toEqual({ ...enrolment, kind: 'study' });
+    expect(EnrolmentSchema.parse(enrolment)).toEqual(enrolment);
     const unsure = { subjectId: 'gcse-biology', board: 'not_sure', tier: 'not_sure' };
     expect(CreateEnrolmentRequestSchema.parse(unsure)).toEqual(unsure);
   });

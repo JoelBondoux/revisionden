@@ -6,7 +6,7 @@ import {
   UpdateSubjectChoiceRequestSchema,
 } from './onboarding-schemas';
 import { EnrolmentKindSchema, EnrolmentSchema } from './schemas';
-import { studyFirst, validateInterestChoice } from './interest-subjects';
+import { enrolmentKind, studyFirst, validateInterestChoice } from './interest-subjects';
 
 /** F36 (owner approved 2026-12-08): interest subjects are never graded; rewards accrue as normal. */
 describe('enrolment kind', () => {
@@ -18,7 +18,8 @@ describe('enrolment kind', () => {
       board: 'AQA',
       tier: 'higher',
     });
-    expect(parsed.kind).toBe('study');
+    expect(enrolmentKind(parsed)).toBe('study');
+    expect(enrolmentKind({ kind: 'interest' })).toBe('interest');
   });
 });
 
@@ -26,7 +27,7 @@ describe('who may set the kind', () => {
   const choice = { subjectId: 'gcse-maths', board: 'AQA', tier: 'higher' } as const;
 
   it('lets a parent add a subject as study (the default) or interest', () => {
-    expect(AddSubjectRequestSchema.parse(choice).kind).toBe('study');
+    expect(enrolmentKind(AddSubjectRequestSchema.parse(choice))).toBe('study');
     expect(AddSubjectRequestSchema.parse({ ...choice, kind: 'interest' }).kind).toBe('interest');
   });
 

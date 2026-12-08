@@ -30,7 +30,7 @@ const ForFunSubjectSchema = z
 
 /**
  * F36: interest subjects never count in grading or study effort; they are shown apart. Missing in
- * a response from an older API, it reads as empty.
+ * a response from an older API, which means no interest subjects.
  */
 export const StudentForFunSchema = z
   .object({
@@ -40,7 +40,7 @@ export const StudentForFunSchema = z
     accuracy: Percent.nullable(),
   })
   .strict()
-  .default({ subjects: [], answered: 0, accuracy: null });
+  .optional();
 
 export const ParentForFunSchema = z
   .object({
@@ -50,7 +50,7 @@ export const ParentForFunSchema = z
     accuracy: Percent.nullable(),
   })
   .strict()
-  .default({ subjects: [], activeMinutes: 0, accuracy: null });
+  .optional();
 
 export const StudentStatsSchema = z
   .object({
