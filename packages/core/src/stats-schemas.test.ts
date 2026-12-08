@@ -63,6 +63,7 @@ const sampleDashboard: ParentDashboard = {
 
 describe('stats schemas', () => {
   it('accepts a full student stats response', () => {
+    // An older response without For fun still parses (F36).
     expect(StudentStatsSchema.parse(sampleStudentStats)).toEqual(sampleStudentStats);
   });
 
