@@ -110,3 +110,19 @@ Checked so far: by script on every page; by eye: not yet. Person's check: **not 
 | DfE-B7.2.9  | 18   | Variants in coding DNA and protein activity                | Whole point       | describe how genetic variants may influence phenotype; in coding DNA by altering the activity of a protein                                     |
 | DfE-B7.2.10 | 18   | Variants in non-coding DNA and gene expression             | Whole point       | describe how genetic variants may influence phenotype in non-coding DNA by altering how genes are expressed.                                   |
 | DfE-B7.5.3  | 19   | Main steps in genetic engineering                          | Whole point       | describe the main steps in the process of genetic engineering                                                                                  |
+
+## Physics equations (Appendix 1, pages 46 and 47): 4 Higher-only equations
+
+The appendix is headed "Equations required for higher tier only are underlined". The script
+found four underlined equations; the other 24 are for both tiers. Person's check: **not done**.
+
+| Standard result                              | Page | Higher-only    | Underlined words in the DfE document                                                                                                                        |
+| -------------------------------------------- | ---- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gcse-physics-result-momentum`               | 46   | Whole equation | momentum = mass x velocity                                                                                                                                  |
+| `gcse-physics-result-force-on-conductor`     | 47   | Whole equation | force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length                                   |
+| `gcse-physics-result-transformer-turns`      | 47   | Whole equation | potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil |
+| `gcse-physics-result-liquid-column-pressure` | 47   | Whole equation | pressure due to a column of liquid = height of column x density of liquid x g                                                                               |
+
+Worth a second look: the transformer power equation (primary p.d. x primary current = secondary
+p.d. x secondary current) is **not** underlined, although the transformer content in the body
+(DfE-P7.3.2, DfE-P7.5.1) is.

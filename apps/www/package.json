@@ -2,6 +2,7 @@
   "name": "@revisionden/www",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "The public RevisionDen website (revisionden.com): static pages, no client scripts.",
   "scripts": {
