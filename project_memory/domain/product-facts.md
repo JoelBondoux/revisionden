@@ -750,11 +750,15 @@ Tags: #product #rules #limits #defaults
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close. A root set is checked
-  without a solver: the equation must be a polynomial in the unknown, the number of roots is
-  counted from that polynomial, each answer is proved to be a root and the answers are proved
-  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `mode: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+  Complex mode uses the engine's one reader and one exact equality rule: no value is equal
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
