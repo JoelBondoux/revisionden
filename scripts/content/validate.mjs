@@ -292,7 +292,7 @@ function linkErrors(content) {
     }
     for (const node of walkTopics(data.topics)) {
       claim(node.id, file);
-      topics.set(node.id, { leaf: !node.children });
+      topics.set(node.id, { leaf: !node.children, tree: data });
       if (node.learning_points) points.set(node.id, learningPoints(node, file, errors));
     }
   }
@@ -302,6 +302,11 @@ function linkErrors(content) {
     const fail = (message) => errors.push({ file, id: item.id, message });
     if (!topic) fail(`topic ${item.topic} does not exist`);
     else if (!topic.leaf) fail(`topic ${item.topic} must be a leaf topic`);
+    // S8 (lead ruling 2026-12-08): Higher-only flags read from page images are provisional until
+    // a person has checked them, and until then nothing in that tree is released.
+    if (topic?.tree.tier_flags === 'provisional' && item.verification?.status === 'verified') {
+      fail(`the tier flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
     if (declared && !item.learning_point) {

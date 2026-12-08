@@ -1,6 +1,7 @@
 import { http, HttpResponse, type RequestHandler } from 'msw';
 import {
   OnboardChildRequestSchema,
+  StudentAddSubjectRequestSchema,
   examSeasonFor,
   levelForYear,
   toCheckLaterCount,
@@ -45,6 +46,16 @@ export const onboardingHandlers: RequestHandler[] = [
   http.get('*/v1/student/subjects', () =>
     HttpResponse.json({ enrolments: family.children[0]!.enrolments, toCheckLater: 0 }),
   ),
+  // F36: the student adds a subject for fun (always interest) or removes one. Nothing is kept.
+  http.post('*/v1/student/subjects', async ({ request }) => {
+    const body = StudentAddSubjectRequestSchema.safeParse(await request.json());
+    if (!body.success) return new HttpResponse(null, { status: 400 });
+    return HttpResponse.json(
+      { ...body.data, studentId: family.children[0]!.student.id, kind: 'interest' },
+      { status: 201 },
+    );
+  }),
+  http.delete('*/v1/student/subjects/:subjectId', () => new HttpResponse(null, { status: 204 })),
   http.get('*/v1/student/avatar', () =>
     HttpResponse.json({ avatarCode: family.children[0]!.student.avatarCode, earnedRewardIds: [] }),
   ),
@@ -63,7 +74,7 @@ export const onboardingHandlers: RequestHandler[] = [
     const id = crypto.randomUUID();
     const child: OnboardedChild = {
       student: { id, ...student },
-      enrolments: subjects.map((s) => ({ ...s, studentId: id })),
+      enrolments: subjects.map((s) => ({ ...s, studentId: id, kind: 'study' as const })),
       level: levelForYear(student.yearGroup)!,
       examSeason: examSeasonFor(student.yearGroup, new Date())!,
       toCheckLater: toCheckLaterCount(subjects),

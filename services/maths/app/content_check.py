@@ -265,6 +265,11 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
+    except calculus.CompletenessNotProved as err:
+        # A distinct outcome, never a pass: each root given was verified and no other was seen,
+        # but the engine has no proof that these are all of them. It needs a person's approval.
+        return {"id": check.get("id"), "ok": False, "error": str(err),
+                "outcome": "completeness_not_proved"}
     except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
