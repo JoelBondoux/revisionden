@@ -51,10 +51,12 @@ CI fails below the gate. Raising a gate is welcome; lowering one needs a reason 
 - A flaky test is a bug: fix it or delete it the same day.
 - Changelog: add a fragment, `changes/unreleased/<your-branch>.md` (`changes/README.md`), not a line
   in `CHANGELOG.md`. `pnpm changelog:check` checks every fragment; the **Changelog fragment** check
-  on pull requests into `dev` fails without one (label `no-changelog`, or a test- or CI-only
+  on pull requests into `dev` fails without a newly added one (label `no-changelog`, a `train/...` merge train, or a test- or CI-only
   change, is exempt). `scripts/changelog.test.mjs` covers the fold and the check (G13).
-- Workstreams page: `pnpm workstreams:check` (in CI) fails on a duplicate workstream id in
-  `docs/WORKSTREAMS.md`; `pnpm workstreams:dedupe` fixes one. `scripts/workstreams.test.mjs` (G14).
+- Workstreams page: rows live in `docs/workstreams/<ID>.md` and `pnpm workstreams:build` generates
+  `docs/WORKSTREAMS.md`. `pnpm workstreams:check` (in CI) checks the row files and that the page has
+  one row per id; the **Workstreams page** check stops PRs editing the generated page.
+  `scripts/workstreams.test.mjs` (G14) and `scripts/workstream-rows.test.mjs` (G14b).
 - Web tests: every `findBy…` and `waitFor` waits up to 5 seconds for a screen's data and each test has 15 seconds (`apps/web/src/test-setup.ts`), so a slow CI runner does not time a test out while it is still loading. No per-file `LOAD` timeout is needed.
 - Web tests: before counting or checking what a screen shows, wait (`findBy…`) for the last part to load, not only its heading. A count taken while later data is still on its way passes on a fast machine and fails on a slow one (the parent home tile count did, until it waited for the child's tiles).
 
@@ -105,7 +107,10 @@ sweep does this (W21, section 7): its tier 1 tests are tagged `@contrast`, the s
 (`--grep-invert @contrast`), the `contrast` job runs them once, and **End-to-end result** needs it
 too. Tier 2 (`@contrast-painted`) has its own workflow, `contrast-painted.yml`. Before each
 `playwright install --with-deps` the jobs delete the runner image's `packages.microsoft.com` apt
-source, which is no longer signed on ubuntu-26.04 and can fail `apt-get update` (G12).
+source, which is no longer signed on ubuntu-26.04 and can fail `apt-get update` (G12). The install
+itself runs through `bash scripts/retry.sh 3 20 …` (up to three attempts, 20 s then 40 s apart),
+after a step that points apt at the runner's Azure mirror instead of security.ubuntu.com and sets
+`Acquire::Retries "5"`, because security.ubuntu.com sometimes refuses a runner for minutes (G15).
 Every axe check goes through `axeWhenSettled(page)` (`e2e/tests/support/axe.ts`): it waits for
 finite animations to finish first, because axe measures colours as drawn and a button still fading
 in reads as low contrast. The rules stay WCAG 2.2 A/AA (or what the check passes in `configure`).

@@ -9,7 +9,7 @@ power of one linear factor, with no two terms over the same denominator.
 
 from sympy import Add, Expr, Poly, Symbol, cancel, factor_list, fraction, together
 
-from app.calculus import read, same, variable_of
+from app.calculus import read, same, undefined_somewhere, variable_of, written_domain
 
 
 def _term_denominator(term: Expr, x: Symbol) -> Expr | None:
@@ -51,7 +51,8 @@ def partial_fractions(check: dict) -> str | None:
     # Keep the shape the writer typed: an evaluated parse would let SymPy regroup the terms.
     if not _in_form(read(check["answer"], evaluate=False), x):
         return f"{check['answer']} is not written as partial fractions"
-    return None
+    return undefined_somewhere(check, x, lambda window: written_domain(
+        check["expression"], x, window), (), "the fraction")
 
 
 KINDS = {"partial_fractions": partial_fractions}

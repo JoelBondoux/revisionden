@@ -87,6 +87,9 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
+    or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
+    is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)
@@ -312,16 +315,120 @@ Product owner decision, 2026-11-25: **parent view only**.
 /v1/students/:id/link-tokens/:tokenId`, `POST /v1/device/link` with `{ code }`,
   `GET /v1/students/:id/devices` (with `deviceType`).
 
+## Interest subjects (F36, owner approved 2026-12-08; lead rulings on #622)
+
+A pupil may take any GCSE or A-Level subject just for interest, outside their normal study. This
+is allowed and encouraged. An interest subject never counts in any grading. It is a game mechanic
+only: it earns XP, streaks, rewards and unlocks exactly like a study subject.
+
+**Kind of subject.** Each enrolment is either `study` (the default, and every subject that exists
+today) or `interest`. It is a property of the enrolment, not of the pupil, so it adds no personal
+data.
+
+- **Adding.**
+  - The pupil can add a subject in Settings > My subjects, but **only as an interest subject**.
+    A pupil can never add a study subject. Today only a parent can add subjects.
+  - The parent's Add a subject form (Parent home) offers Study or Interest, with Study selected by
+    default.
+  - When a pupil adds or removes an interest subject, the parents are told: it goes in the family
+    activity log and appears in the "new since last visit" notice (no push notification).
+- **Changing.**
+  - Only a parent can change a subject's kind, either way, at any time. It is logged as an
+    important change ("changed {nickname}'s subjects").
+  - Turning a study subject into an interest subject first shows the parent a confirm line saying
+    that both target grades will be cleared.
+  - The pupil cannot change the kind.
+- **Removing.** A parent can remove any subject, as today. The pupil can remove an interest
+  subject but not a study subject.
+- **School year.** A study subject must fit the school year, as today (Years 9–11 GCSE, 12–13
+  A-Level). An interest subject can be any subject currently offered, at either level. Subjects
+  the owner has paused are not offered.
+- **Boards and tiers.**
+  - These are still chosen for an interest subject, exactly as for a study subject.
+  - Not sure is allowed and counts as a thing to check.
+  - A tiered GCSE left on Not sure is treated as Foundation until a tier is chosen (F30), so the
+    tier filter and content picking work as normal.
+- **Switching back and forth.**
+  - Switching kind keeps all answers, mastery and rewards.
+  - Study to interest clears both target grades, after the parent confirms.
+  - Interest to study starts with no targets.
+
+**Every place a grade is worked out or shown, and what an interest subject does there:**
+
+| Where                                                                                        | Today                              | Interest subject                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target grades (K8): `stats/target-grades.ts` routes, the Target grades panel, My stats       | Two targets per enrolled subject   | Not listed and cannot be set: `PUT` returns 422 `interest_subject`. Switching to interest clears both targets.                                                                                                    |
+| "On target" and "how far below" in the parent subjects table                                 | From the parent's target           | Never shown                                                                                                                                                                                                       |
+| Predicted grade: `stats/adapters.ts` `grades()`, both stats pages                            | Always null ("Not set up yet")     | Always null. When predicted grades are built, an interest subject never gets one.                                                                                                                                 |
+| Feedback levels: `core/feedback-level.ts`, moved by grade boundaries (not wired up yet)      | By target or predicted grade       | No grade boundary applies. The topic stays on the starting level (results after every question).                                                                                                                  |
+| Subjects table: mastery, change and grades on My stats, the parent dashboard and Save as PDF | One table                          | Moved to a separate **For fun** group under the table: mastery % and change only, no grade columns. Empty groups are hidden.                                                                                      |
+| Weak spots (stats)                                                                           | Every enrolled subject             | Leaves out interest subjects, which are shown only in the For fun group.                                                                                                                                          |
+| Mock and assessment results (`exams`), school report grades and effort scores                | Not entered yet                    | Never count towards a predicted grade, and are never compared with a target. The milestones "Target grade in a mock" and "Beat a target grade" cannot be earned from an interest subject, since it has no target. |
+| Starting test                                                                                | Sets first mastery. Gives no grade | Unchanged. The pupil may take one.                                                                                                                                                                                |
+| Answer standard levels (S4, levels 2 and 3)                                                  | Never shown as a grade             | Unchanged                                                                                                                                                                                                         |
+
+**Things that work exactly as for study subjects:** XP, double XP, the app-wide streak, gift and
+skip days, rewards, styles, badges, milestones (other than the two target ones), the map, lessons,
+recall checks and the friends league.
+
+**Effort figures** (lead ruling) count study subjects only. This covers active minutes, accuracy,
+the study time chart and healthy habits, on both stats pages and the PDF. Interest practice is shown
+separately under **For fun** (minutes and accuracy). Interest practice never meets a requirement set
+for a study subject, for example the extra daily goal a low effort score adds in that subject. It
+still keeps the app-wide streak going and earns XP, since rewards accrue as normal.
+
+**Study subjects come first.** Interest subjects never crowd study subjects out:
+
+- **Daily 5-a-day (`routes/daily.ts`).** Picks from study subjects first. Interest topics only
+  fill slots that study subjects cannot.
+- **Flashcards (`learning/flashcard-store.ts`, 20 a day).** Due study cards come before due
+  interest cards. New deck cards from interest subjects are added after study ones.
+- **Reminders.** Only ever name a study subject. A pupil with only interest subjects still gets
+  their normal reminder.
+- **Parent focus.** A parent may still choose an interest subject as the focus, since that is
+  their explicit choice.
+- **Mixed-subject lessons.** A subject's own lesson is unchanged. Any lesson drawn from several
+  subjects picks from study subjects first.
+
+**Data.** The kind is a new column, `enrolments.kind` (`study` or `interest`, default `study`,
+with a check constraint). It appears in the family data download. Existing enrolments become
+`study`.
+
+**APIs.**
+
+- `POST /v1/student/subjects` lets the pupil add an interest subject, with
+  `{ subjectId, board, tier }`. It always creates an interest subject, and returns 409
+  `already_added` if the subject is already on the list. The parents are told (logged as
+  `subject_added_by_student`).
+- `DELETE /v1/student/subjects/:subjectId` removes an interest subject only. It returns 403
+  `study_subject` otherwise. The parents are told (`subject_removed_by_student`).
+- The parent's `POST /v1/students/:id/subjects` takes an optional `kind`.
+- `PATCH /v1/students/:id/enrolments/:subjectId` takes `kind`.
+- Every enrolment the API returns carries `kind`.
+
+**Web (W).**
+
+- Add an interest subject in My subjects (interest only), and Remove for an interest subject.
+- The Study or Interest choice on the parent's Add a subject form.
+- A kind control in Parent home, with the confirm line about targets when moving study to
+  interest.
+- A For fun group (subjects, minutes, accuracy) on My stats, the parent dashboard and its PDF.
+- An "Interest" tag on the map and in My subjects.
+- The pupil's add and remove shown in the family activity and the "new since last visit" notice.
+
 ## Learning loop (workstream F)
 
 - **Content gate.** Students only ever see items whose verification status is `verified`.
-  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development (never in staging or
-  production), and the app then shows a "DRAFT CONTENT" banner. Quarantined and retired items
+  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development or staging (never in
+  production; staging since the owner's decision of 2026-12-01), and each draft screen then shows
+  the slim note "Draft content: not checked yet. For testing only." Quarantined and retired items
   are never served. Answers to items that may not be served are refused (404).
 - **Starting test** per subject: about 5 minutes (300 seconds, up to 10 questions), Test mode
   (no feedback until the end). One question per topic before a second from any topic, middle
   difficulty (3) preferred; no flashcards or long answers. Its answers set the first mastery for
-  each topic it covers.
+  each topic it covers. When time runs out it takes no more answers at once, waits for an answer
+  still being saved (saved or not), then marks what was answered: an answer given in time always
+  counts.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.
@@ -466,7 +573,7 @@ positive whole numbers; negatives later).
   limit. Parents and the
   operator see it with the family's feedback.
 - **Hidden until verified:** the pilot items are draft content, so production does not serve
-  them until they pass `docs/VERIFICATION.md`; development serves drafts with the DRAFT banner.
+  them until they pass `docs/VERIFICATION.md`; development and staging serve drafts with the draft note.
   The specification citation (1MA1 Higher, A4, page 14 / PDF page 26: "factorising quadratic
   expressions of the form") is quote-checked.
 
@@ -562,7 +669,7 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
   score, XP, streak, combo, mastery, review or flashcard change, and no helped flag.
 - The lesson and the starting test stay on the question with the working kept, and say: "We
   couldn't read line N of your working, so it's not marked. Check it for typing slips: powers
-  like x^2, square roots like √5 or sqrt(5), times as * or ×. Then press Check again." N counts
+  like x^2, square roots like √5 or sqrt(5), times as \* or ×. Then press Check again." N counts
   the rows of the working box, blank rows included.
 - Only working the engine can read is marked, right or wrong.
 - The engine reads phone-keyboard notation: `√5`, `2√2` and `√(x + 1)` are square roots, and one
@@ -884,7 +991,9 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   tags their reports "Tester".
 
 - Kinds: **bug**, **idea**, **something confusing**, **other**. (Mistakes in a question keep
-  using "Report a problem" on the item, which quarantines it.) Also, from the interactive lesson
+  using "Report a problem" on the item, which quarantines it: one report per family per item
+  version, and at most 20 a day per family hide an item for everyone; past that a report is kept
+  for triage and hides the item for that family only (F34).) Also, from the interactive lesson
   pilot only, the one-tap **lesson_helped** / **lesson_not_helped** ("Did this help?"), which
   carry the item and no text and do not count towards the 5 a day (W8).
 - Optional text up to 500 characters. Before saving, the same checks as the AI privacy filter
@@ -1481,6 +1590,13 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   speech voices (Web Speech API), preferring voices that run on the device (`localService`); where
   only online voices exist the setting explains that the device's speech service may process the
   text, and it stays off by default. Speed control. Maths is read sensibly (for example "x squared").
+  A program in a question (W29) is announced with its language and length ("Program (OCR
+  pseudocode), 6 lines" or "Little Man Computer program, 6 lines") and read line
+  by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
+  words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
+  What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
+  for every item type in the lesson, the starting test (which now has Read aloud too, options in
+  the order shown) and Cards; a test runs every type on every surface.
 - **Reading comfort** settings per device: a dyslexia-friendly font (self-hosted, open licence, no
   third-party font service), larger text, more line and letter spacing, and a soft tinted background
   option. These apply across the app and are remembered on the device.
@@ -1522,6 +1638,12 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
     moments, and the Me page.
   - Not covered: reading pages (Get help, About, policies, long explanations, parent stats). These
     may scroll.
+  - Programs in questions (W29, A-Level Computer Science program tracing, up to 30 lines of
+    60 characters): a numbered monospace code block under the prompt that scrolls inside itself,
+    sideways for a long line (never wrapped, never moving the page) and up and down past about
+    11 lines, so a 30-line program still leaves the answer and Check on one 390 × 844 screen. On
+    Cards the program sits under the card (not on it, which turns on a tap) and stays after the
+    turn.
   - Contained scrollers are allowed (lead ruling, 2026-11-26): a row of chips or badges that
     scrolls sideways, or a list inside a card that scrolls up and down. The page itself never
     scrolls sideways. Sideways rows use scroll snap and an edge fade that shows there is more,

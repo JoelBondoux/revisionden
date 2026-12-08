@@ -44,34 +44,50 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 1 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 1 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:24Z",
+          "at": "2026-12-01T06:21:29Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:22:21Z",
+          "notes": "model answered \"72\"; expected \"1.125\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T06:22:22Z",
+          "notes": "no problems found; relied on declared fact 1 (In a two's complement mantissa with the binary point after the first bit, the first bit is worth -1 and the bits after the point are worth 1/2, 1/4, 1/8 and so on.)"
         }
       ]
     }
@@ -121,33 +137,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 2 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 2 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:25Z",
+          "at": "2026-12-01T06:21:29Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -198,33 +214,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 3 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 3 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:25Z",
+          "at": "2026-12-01T06:21:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -275,33 +291,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 4 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 4 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:26Z",
+          "at": "2026-12-01T06:21:30Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -352,33 +368,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 5 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 5 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:26Z",
+          "at": "2026-12-01T06:21:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -429,33 +445,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 6 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 6 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:26Z",
+          "at": "2026-12-01T06:21:31Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
@@ -506,33 +522,33 @@
         "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
       }
     ],
-    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 1, "seed": 7 },
+    "template": { "id": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary", "version": 2, "seed": 7 },
     "verification": {
       "status": "draft",
-      "version": 3,
+      "version": 4,
       "checks": [
         {
           "name": "grounded-writing",
           "result": "pass",
           "tool": "revisionden-maths-templates",
-          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v1",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+          "tool_version": "alevel-cs-ocr-1-4-1-g-floating-point-to-denary v2",
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Generated from template alevel-cs-ocr-1-4-1-g-floating-point-to-denary (version 2, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
         },
         {
           "name": "maths-engine",
           "result": "pass",
           "tool": "revisionden-cs-engine",
           "tool_version": "sympy 1.13.3",
-          "at": "2026-12-01T00:00:00Z",
-          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed."
+          "at": "2026-12-01T06:21:25Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs) wrote the answer, and the template's recheck read the question text back and recomputed the answer by a second method (place values, Python's own conversions, digit tables or bit weights); the two agreed. The recheck established that the answer is the value of the mantissa and exponent, and the exponent's value, the mantissa's value and the product the explanation states are right."
         },
         {
           "name": "quote-check",
           "result": "pass",
           "tool": "revisionden-quote-check",
           "tool_version": "1.0.0",
-          "at": "2026-12-01T04:16:27Z",
+          "at": "2026-12-01T06:21:32Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 3 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
         }
       ]
