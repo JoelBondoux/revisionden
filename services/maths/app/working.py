@@ -364,6 +364,11 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
         from app.complex_numbers import check_complex_working
 
         return WorkingResult(*check_complex_working(lines, expected))
+    if (expected or {}).get("mode") == "matrix":
+        # Opt-in (S7): square brackets are matrices, written by rows.
+        from app.matrices import check_matrix_working
+
+        return WorkingResult(*check_matrix_working(lines, expected))
     if (expected or {}).get("form") in ("cartesian", "modulus_argument", "exponential"):
         raise ValueError("a complex form needs mode: complex")
     if not lines:

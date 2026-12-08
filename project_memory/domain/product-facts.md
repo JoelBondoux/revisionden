@@ -127,7 +127,16 @@ Tags: #product #rules #limits #defaults
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
   shown only by underlining, which text extraction loses, so Higher-only flags need a person's
-  check. Combined (Trilogy) or separate sciences: not yet known, so the build serves both.
+  check. Combined or separate sciences: the owner said "Offer combined and separate"
+  (2026-12-08, recorded by the lead), so RevisionDen offers GCSE Combined Science and the three
+  separate sciences. Not built: the proposal is `docs/design/combined-science.md` (the Combined
+  view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
+  no copied items). Combined Science grading and
+  tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
+  paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
+  9-9 (4-3 allowed as a near miss). Quotes and citations in `docs/design/combined-science.md`.
+  The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
+  by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
@@ -146,6 +155,13 @@ Tags: #product #rules #limits #defaults
   the row back to the owner. Spend is counted from the tokens each provider reports, against
   prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
   owner's cap for biology; `--budget` can only lower it). No paid run has been made.
+- Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
+  Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
+  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), and ECDC (text
+  only, CC BY 4.0). Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
+  official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
+  translations must agree and a doubtful row stays draft. Details and terms read:
+  `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
@@ -768,6 +784,12 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
+- Matrices (S7, 2026-12-01): opt-in per item with `verify.mode: "matrix"`. Matrices are written
+  by rows (`[[1, 2], [3, 4]]`); the engine checks sums, scalar multiples, products, whole-number
+  powers, inverses, transposes, determinants and single entries, and refuses sizes that do not
+  fit or a singular inverse. Lines of working and a typed matrix answer are checked through
+  `/check-working` with `mode: "matrix"`. Up to 6 by 6. The app has no matrix display or entry
+  box yet, so matrix items stay draft.
 - Complex mode (S7, 2026-12-01): opt-in per item with `verify.mode: "complex"`. `verify.mode` is
   the one switch for an engine mode; `verify.domain` means a set of values only (the interval an
   inverse or an integral is meant on), and a mode written there is refused (lead, 2026-12-01). Only then is `i`
