@@ -7,8 +7,9 @@
 
 - Target board: **AQA** for GCSE Biology, Chemistry, Physics and Combined Science
   (`project_memory/domain/product-facts.md`). All four are tiered (Foundation and Higher).
-- **Not yet known:** whether the family takes Combined Science (Trilogy) or the three separate
-  sciences. The lead is asking the owner. Until then the build serves both: the separate-science
+- **Combined and separate (owner, 2026-12-08, recorded by the lead):** "Offer combined and
+  separate." RevisionDen offers GCSE Combined Science and the three separate sciences. Proposal
+  for how: `docs/design/combined-science.md` (not built). The build serves both: the separate-science
   trees are the full set, and each learning point is flagged as in Combined, separate-only, and
   Higher-only where that applies.
 
@@ -123,7 +124,7 @@ How each tree is made (the same for all three sciences):
 - Draft. Tier flags provisional.
 
 The Combined Science subject (how it draws on the three
-trees) is not built yet either.
+trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
@@ -153,12 +154,14 @@ trees) is not built yet either.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 60 draft template items from 12 templates (4 equations, each asked three ways): force = mass
-  × acceleration, momentum = mass × velocity (Higher only), distance travelled = speed × time,
-  wave speed = frequency × wavelength. `docs/TEMPLATES.md`, preview
+- 135 draft template items from 27 templates (9 equations, each asked three ways). Batch 1:
+  force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
+  speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
+  charge flow = current × time, potential difference = current × resistance, power = potential
+  difference × current, energy transferred = power × time. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
-  exact on all 60. Engine check, recheck and units check pass on all 60.
+  exact on all 135. Engine check, recheck and units check pass on all 135.
 - Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
 - Still to do before any can be released: the standard results' sign-off, the tier flags'
   sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
@@ -197,7 +200,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Open
 
-1. **Combined (Trilogy) or separate sciences?** With the owner.
+1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
+   for Combined are settled from two Ofqual documents on gov.uk (Open Government Licence, read
+   2026-12-08; quotes and citations in `docs/design/combined-science.md`): one tier for the whole
+   qualification, paired grades from 9-9 to 1-1. The AQA course is "Combined Science: Trilogy",
+   specification code 8464, supplied by the owner by hand on 2026-12-08 (no AQA document read).
 2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
 3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
 4. The app does not read `separate_only` yet.
@@ -209,7 +216,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher (first 60 done, draft; more equations,
-   decimals, unit conversions and rounding to follow).
+   engine-checked template items, Foundation and Higher (135 done, draft; the equations with
+   division, squares or constants, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.
