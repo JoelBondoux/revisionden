@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  backing,
   reviewPrompt,
   runAdversarialReview,
+  runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
+import { isTwoRunReviewPass } from './record.mjs';
 
 const AT = () => new Date('2026-11-24T12:00:00Z');
 const fake = (output) => ({
@@ -628,4 +631,198 @@ test('the reviewer sees a program shown in code, with its language (S5 strand 4)
   const { prompt } = reviewPrompt(withCode);
   assert.match(prompt, /"code": "total = 0\\nfor i = 1 to 3/);
   assert.match(prompt, /"code_language": "pseudocode"/);
+});
+
+// Lead ruling 2026-12-01 (variance study: the same code flipped 10 of 40 verdicts between two
+// runs): a review passes only if two separate runs both pass; if they disagree it fails as
+// "reviewer unstable — individual review", and both runs' notes and response ids are kept.
+const draws = (...outputs) => ({
+  provider: 'openai',
+  model: 'openai-fixture-model',
+  calls: 0,
+  async complete() {
+    const output = outputs[this.calls];
+    this.calls += 1;
+    return { output, modelVersion: 'openai-fixture-model-001', responseId: `resp-${this.calls}` };
+  },
+});
+const clean = { problems: [], confidence: 'high' };
+const flagged = { problems: [claim('nothing', 0)], confidence: 'high' };
+
+test('the review runs twice, as two separate calls, and passes only when both runs pass', async () => {
+  const provider = draws(clean, clean);
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.equal(provider.calls, 2);
+  assert.equal(r.result, 'pass');
+  assert.equal(r.check.result, 'pass');
+  assert.equal(r.check.name, 'adversarial-review');
+  assert.match(r.check.notes, /^2 of 2 runs passed\./);
+  assert.match(r.check.notes, /run 1 \(resp-1\): no problems found/);
+  assert.match(r.check.notes, /run 2 \(resp-2\): no problems found/);
+});
+
+test('two failing runs fail, keeping both runs notes', async () => {
+  const r = await runReviewTwice(item, draws(flagged, flagged), { now: AT });
+  assert.equal(r.check.result, 'fail');
+  assert.match(r.check.notes, /^2 of 2 runs failed\./);
+  assert.match(
+    r.check.notes,
+    /run 1 \(resp-1\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+  assert.match(
+    r.check.notes,
+    /run 2 \(resp-2\): unsupported_claim \(explanation\): Fixture claim\./,
+  );
+});
+
+test('runs that disagree fail as reviewer unstable, whichever run passed', async () => {
+  for (const [first, second] of [
+    [clean, flagged],
+    [flagged, clean],
+  ]) {
+    const r = await runReviewTwice(item, draws(first, second), { now: AT });
+    assert.equal(r.result, 'fail');
+    assert.equal(r.check.result, 'fail');
+    assert.match(r.check.notes, /^reviewer unstable — individual review: 1 of 2 runs passed\./);
+    assert.match(r.check.notes, /run 1 \(resp-1\): /);
+    assert.match(r.check.notes, /run 2 \(resp-2\): /);
+    assert.match(r.check.notes, /unsupported_claim \(explanation\): Fixture claim\./);
+    assert.match(r.check.notes, /no problems found/);
+  }
+});
+
+test('a run without a response id is still told apart by its number', async () => {
+  const provider = {
+    provider: 'openai',
+    model: 'm',
+    async complete() {
+      return { output: clean, modelVersion: 'm-1' };
+    },
+  };
+  const r = await runReviewTwice(item, provider, { now: AT });
+  assert.match(r.check.notes, /run 1 \(no response id\): .*run 2 \(no response id\): /);
+});
+
+test('one run reports its response id', async () => {
+  const r = await runAdversarialReview(item, draws(clean), { now: AT });
+  assert.equal(r.responseId, 'resp-1');
+});
+
+test('only the two-run review records a pass that code reads as a two-run pass', async () => {
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, clean), { now: AT })).check),
+    true,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runReviewTwice(item, draws(clean, flagged), { now: AT })).check),
+    false,
+  );
+  assert.equal(
+    isTwoRunReviewPass((await runAdversarialReview(item, draws(clean), { now: AT })).check),
+    false,
+  );
+});
+
+// Lead ruling 2026-12-01, format agreed with S4 (#570): each verified standard result an item
+// relies on is folded into the numbered declared facts after the item's own facts, so a claim it
+// states resolves through the same declared_fact pointer check. Unverified, missing or unlisted
+// results are never shown, so a claim leaning on them stays unbacked.
+const RESULT_TEXT = 'Fixture rule: the fixture quantity is twice the fixture input.';
+const stdResult = (id, status = 'verified', route = 'engine') => ({
+  id,
+  statement: `${RESULT_TEXT} (${id})`,
+  ask: 'Fixture ask?',
+  route,
+  subject: 'fixture-subject',
+  verification: { status, version: 1, checks: [] },
+});
+const standardResults = new Map(
+  [
+    stdResult('fixture-result-a'),
+    stdResult('fixture-result-b', 'draft'),
+    stdResult('fixture-result-c', 'verified', 'quote'),
+  ].map((r) => [r.id, r]),
+);
+const relying = {
+  ...item,
+  facts: [{ statement: 'Fixture own fact.', ask: 'Fixture?' }],
+  relies_on: ['fixture-result-a', 'fixture-result-b', 'fixture-result-missing', 'fixture-result-c'],
+};
+
+test('verified relied-on standard results are numbered after the item own facts', () => {
+  const { prompt } = reviewPrompt(relying, { standardResults });
+  assert.match(prompt, /1\. Fixture own fact\./);
+  assert.match(
+    prompt,
+    /2\. Fixture rule: .*\(fixture-result-a\) \(standard result fixture-result-a; route: engine\)/,
+  );
+  assert.match(
+    prompt,
+    /3\. Fixture rule: .*\(fixture-result-c\) \(standard result fixture-result-c; route: quote\)/,
+  );
+  assert.doesNotMatch(prompt, /fixture-result-b|fixture-result-missing/);
+});
+
+test('a standard result the item does not rely on is never shown', () => {
+  const { prompt } = reviewPrompt({ ...item, relies_on: [] }, { standardResults });
+  assert.doesNotMatch(prompt, /standard result/);
+});
+
+test('standard results are shown even when the item declares no facts of its own', () => {
+  const { prompt } = reviewPrompt(
+    { ...item, relies_on: ['fixture-result-a'] },
+    { standardResults },
+  );
+  assert.match(prompt, /1\. Fixture rule: .*\(standard result fixture-result-a; route: engine\)/);
+});
+
+test('a pointer at a verified relied-on result resolves; one past the shown list does not', () => {
+  const at = (ref) => backing(relying, claim('declared_fact', ref), { standardResults });
+  assert.equal(at(1), 'declared_fact 1');
+  assert.equal(at(2), 'declared_fact 2 (standard result fixture-result-a)');
+  assert.equal(at(3), 'declared_fact 3 (standard result fixture-result-c)');
+  assert.equal(at(4), null);
+  assert.equal(backing(relying, claim('declared_fact', 2)), null, 'no results loaded');
+});
+
+test('a claim backed by a verified standard result is not counted; the notes name the result', async () => {
+  const r = await runAdversarialReview(
+    relying,
+    fake({ problems: [claim('declared_fact', 2)], confidence: 'high', facts_relied_on: [2] }),
+    { now: AT, standardResults },
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /backed by declared_fact 2 \(standard result fixture-result-a\)/);
+  assert.match(r.check.notes, /relied on standard result fixture-result-a \(declared fact 2\)/);
+});
+
+test('a claim pointing at an unverified result fails', async () => {
+  const draftOnly = { ...item, relies_on: ['fixture-result-b'] };
+  const r = await runAdversarialReview(
+    draftOnly,
+    fake({ problems: [claim('declared_fact', 1)], confidence: 'high', facts_relied_on: [] }),
+    { now: AT, standardResults },
+  );
+  assert.equal(r.result, 'fail');
+});
+
+test('the two-run review passes the standard results to both runs', async () => {
+  const r = await runReviewTwice(
+    relying,
+    draws(
+      { problems: [claim('declared_fact', 2)], confidence: 'high', facts_relied_on: [] },
+      { problems: [claim('declared_fact', 3)], confidence: 'high', facts_relied_on: [] },
+    ),
+    { now: AT, standardResults },
+  );
+  assert.equal(r.result, 'pass');
+});
+
+test('the prompt says a fact or result backs only the claim it states, and substitution is not a rule', () => {
+  const { system, prompt } = reviewPrompt(relying, { standardResults });
+  assert.match(prompt, /backs only the claim it states/);
+  assert.match(
+    system,
+    /Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule\./,
+  );
 });

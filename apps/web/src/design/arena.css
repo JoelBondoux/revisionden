@@ -62,6 +62,15 @@
   transform: translateY(3px);
 }
 
+/* J22: a disabled button (Check before an answer is picked) keeps a readable label. The shared
+   disabled fill is the page's line colour, which matched its own text in some looks. Here it is
+   the raised card with secondary text (a 4.5:1 pair in every look) and a dashed edge. */
+.arena .btn:disabled {
+  background: var(--arena-raised);
+  color: var(--arena-text-secondary);
+  border: 2px dashed var(--arena-text-secondary);
+}
+
 .arena .btn--secondary {
   background: var(--arena-raised);
   color: var(--arena-text);
@@ -134,8 +143,11 @@
   border-color: var(--arena-on-option);
 }
 
+/* Looks that give answers a shadow of their own (Doodle Diary, Sticker Book) must not hide where
+   the keyboard is, so the focus ring wins in every look (J21). Once an answer is marked its radio
+   is disabled, so this never meets the marked-answer rules. */
 .answer-option:has(input:focus-visible) {
-  box-shadow: var(--focus-ring);
+  box-shadow: var(--focus-ring) !important;
 }
 
 .answer-option--right {
