@@ -147,14 +147,16 @@ trees) is not built yet either.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 135 draft template items from 27 templates (9 equations, each asked three ways). Batch 1:
+- 195 draft template items from 39 templates (13 equations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
-  difference × current, energy transferred = power × time. `docs/TEMPLATES.md`, preview
+  difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
+  power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
+  pressure = force ÷ area (separate-only). `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
-  exact on all 135. Engine check, recheck and units check pass on all 135.
+  exact on all 195. Engine check, recheck and units check pass on all 195.
 - Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
 - Still to do before any can be released: the standard results' sign-off, the tier flags'
   sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
@@ -174,7 +176,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher (135 done, draft; the equations with
-   division, squares or constants, and decimals, unit conversions and rounding, to follow).
+   engine-checked template items, Foundation and Higher (195 done, draft; the equations with
+   squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.
