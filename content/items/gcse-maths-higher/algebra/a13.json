@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-a13-0101",
     "topic": "gcse-maths-h-a13",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-translations",
     "expected_seconds": 25,
     "prompt": "Which describes how the graph of y = f(x) + 3 is related to the graph of y = f(x)?",
@@ -108,7 +108,7 @@
     "id": "gcse-maths-h-a13-0102",
     "topic": "gcse-maths-h-a13",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-translations",
     "expected_seconds": 25,
     "prompt": "Which describes how the graph of y = f(x - 2) is related to the graph of y = f(x)?",
@@ -213,7 +213,7 @@
     "id": "gcse-maths-h-a13-0103",
     "topic": "gcse-maths-h-a13",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-translations",
     "expected_seconds": 25,
     "prompt": "Which describes how the graph of y = f(x + 4) is related to the graph of y = f(x)?",
@@ -318,7 +318,7 @@
     "id": "gcse-maths-h-a13-0104",
     "topic": "gcse-maths-h-a13",
     "type": "short_answer",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-translations",
     "expected_seconds": 40,
     "prompt": "The point (3, 5) is on the graph of y = f(x). Write down the coordinates of the point it moves to on the graph of y = f(x) - 4.",
@@ -417,7 +417,7 @@
     "id": "gcse-maths-h-a13-0105",
     "topic": "gcse-maths-h-a13",
     "type": "worked_maths",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a13-lp-translations",
     "expected_seconds": 90,
     "prompt": "The graph of y = x^2 + 1 is translated 10 units down. Find the x-coordinates where the new graph crosses the x-axis.",
@@ -532,7 +532,7 @@
     "id": "gcse-maths-h-a13-0106",
     "topic": "gcse-maths-h-a13",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-reflections",
     "expected_seconds": 25,
     "prompt": "Which describes how the graph of y = -f(x) is related to the graph of y = f(x)?",
@@ -637,7 +637,7 @@
     "id": "gcse-maths-h-a13-0107",
     "topic": "gcse-maths-h-a13",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-reflections",
     "expected_seconds": 25,
     "prompt": "Which describes how the graph of y = f(-x) is related to the graph of y = f(x)?",
@@ -742,7 +742,7 @@
     "id": "gcse-maths-h-a13-0108",
     "topic": "gcse-maths-h-a13",
     "type": "short_answer",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-reflections",
     "expected_seconds": 40,
     "prompt": "The point (2, -7) is on the graph of y = f(x). Write down the coordinates of the point it moves to on the graph of y = f(-x).",
@@ -843,7 +843,7 @@
     "id": "gcse-maths-h-a13-0109",
     "topic": "gcse-maths-h-a13",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-transformation-cards",
     "expected_seconds": 15,
     "front": "y = f(x) + a, with a > 0, moves the graph of y = f(x) which way? (one word: left, right, up or down)",
@@ -941,7 +941,7 @@
     "id": "gcse-maths-h-a13-0110",
     "topic": "gcse-maths-h-a13",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-transformation-cards",
     "expected_seconds": 15,
     "front": "y = f(x - a), with a > 0, moves the graph of y = f(x) which way? (one word: left, right, up or down)",
@@ -1039,7 +1039,7 @@
     "id": "gcse-maths-h-a13-0111",
     "topic": "gcse-maths-h-a13",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a13-lp-transformation-cards",
     "expected_seconds": 15,
     "front": "y = -f(x) is a reflection of y = f(x) in which axis? (x-axis or y-axis)",
@@ -1129,6 +1129,186 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:06Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a13-0201",
+    "topic": "gcse-maths-h-a13",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a13-lp-translations",
+    "expected_seconds": 240,
+    "prompt": "The graph of y = x^2 is translated so that its turning point is at (2, -3). The new graph is then reflected in the x-axis. Find the equation of the final graph in the form y = ax^2 + bx + c.",
+    "answer": { "expression": "-x^2 + 4x - 1", "subject": "y" },
+    "verify": { "method": "expression", "expression": "-((x - 2)^2 - 3)", "form": "expanded" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for y = (x - 2)^2 - 3",
+      "M1 for y = -((x - 2)^2 - 3)",
+      "A1 for y = -x^2 + 4x - 1"
+    ],
+    "explanation": "Moving the turning point from (0, 0) to (2, -3) gives y = (x - 2)^2 - 3. Reflecting in the x-axis changes the sign of every y-value: y = -((x - 2)^2 - 3) = -(x^2 - 4x + 1) = -x^2 + 4x - 1.",
+    "hint": "Write the translated graph in completed-square form first. What does a reflection in the x-axis do to y?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
+        "quote": "sketch translations and reflections of a given function",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A13; the question is original. Pitched with docs/DIFFICULTY.md at level 4: combines a translation and a reflection, then expands. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:52Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:10Z",
+          "notes": "model answered \"y = -x^2 + 4*x - 1\"; expected \"-x^2 + 4x - 1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:13Z",
+          "notes": "factual_error (explanation): The expansion is wrong: from y = -((x - 2)^2 - 3), we have (x - 2)^2 - 3 = x^2 - 4x + 4 - 3 = x^2 - 4x + 1, so the intermediate line should be y = -(x^2 - 4x + 1). As written, the explanation says y = -((x - 2)^2 - 3) = -(x^2 - 4x + 1), which omits the simplification of +4 - 3 to +1 inside the brackets and is algebraically inaccurate in that step."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression -((x - 2)^2 - 3)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a13-0202",
+    "topic": "gcse-maths-h-a13",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a13-lp-translations",
+    "expected_seconds": 180,
+    "prompt": "f(x) = x^2 - 6x + 5. The graph of y = f(x + a) has its turning point on the y-axis. Work out the value of a.",
+    "answer": { "value": "3" },
+    "verify": { "expression": "6/2" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for f(x) = (x - 3)^2 - 4",
+      "M1 for the turning point of y = f(x + a) at x = 3 - a",
+      "A1 for a = 3"
+    ],
+    "explanation": "f(x) = (x - 3)^2 - 4, so the turning point of y = f(x) is at (3, -4). y = f(x + a) is a translation by a units to the left, so its turning point is at x = 3 - a. On the y-axis, 3 - a = 0, so a = 3.",
+    "hint": "Find the turning point of y = f(x). Which way does f(x + a) move the graph?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 13 (page 7)",
+        "quote": "sketch translations and reflections of a given function",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A13; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects completing the square with the direction of a translation. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:48:53Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:16Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:19Z",
+          "notes": "unsupported_claim (explanation): The explanation states that y = f(x + a) is a translation by a units to the left. This is a factual claim about function transformations, but the only quoted source given is a specification statement that students should 'sketch translations and reflections of a given function'; it does not state this transformation rule explicitly. Since cited-by-location-only sources cannot support factual claims, this claim is unsupported by the quoted sources."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 6/2"
         }
       ]
     }

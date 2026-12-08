@@ -7,14 +7,8 @@
     "learning_point": "gcse-maths-h-r13-lp-direct-equation",
     "expected_seconds": 90,
     "prompt": "y is directly proportional to x, so y = kx. When x = 5, y = 35. Work out the value of k.",
-    "answer": {
-      "solutions": ["7"]
-    },
-    "verify": {
-      "method": "solve",
-      "equation": "35 = 5*k",
-      "variable": "k"
-    },
+    "answer": { "solutions": ["7"] },
+    "verify": { "method": "solve", "equation": "35 = 5*k", "variable": "k" },
     "steps": ["35 = 5*k", "k = 7"],
     "marks": 2,
     "mark_scheme": ["M1 for 35 = 5k", "A1 for k = 7"],
@@ -109,13 +103,8 @@
     "learning_point": "gcse-maths-h-r13-lp-direct-equation",
     "expected_seconds": 60,
     "prompt": "y is directly proportional to x². When x = 3, y = 36. Work out y when x = 5.",
-    "answer": {
-      "value": "100",
-      "subject": "y"
-    },
-    "verify": {
-      "expression": "36/3^2 * 5^2"
-    },
+    "answer": { "value": "100", "subject": "y" },
+    "verify": { "expression": "36/3^2 * 5^2" },
     "marks": 3,
     "mark_scheme": ["M1 for y = kx²", "M1 for k = 4", "A1 for 100"],
     "explanation": "y = kx². 36 = k × 9, so k = 4. When x = 5, y = 4 × 25 = 100.",
@@ -209,13 +198,8 @@
     "learning_point": "gcse-maths-h-r13-lp-direct-equation",
     "expected_seconds": 60,
     "prompt": "d is directly proportional to the square root of h. When h = 16, d = 10. Work out d when h = 64.",
-    "answer": {
-      "value": "20",
-      "subject": "d"
-    },
-    "verify": {
-      "expression": "10/sqrt(16) * sqrt(64)"
-    },
+    "answer": { "value": "20", "subject": "d" },
+    "verify": { "expression": "10/sqrt(16) * sqrt(64)" },
     "marks": 3,
     "mark_scheme": ["M1 for d = k√h", "M1 for k = 2.5", "A1 for 20"],
     "explanation": "d = k√h. 10 = k × 4, so k = 2.5. When h = 64, d = 2.5 × 8 = 20.",
@@ -308,13 +292,8 @@
     "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
     "expected_seconds": 50,
     "prompt": "y is inversely proportional to x. When x = 4, y = 9. Work out y when x = 6.",
-    "answer": {
-      "value": "6",
-      "subject": "y"
-    },
-    "verify": {
-      "expression": "4*9/6"
-    },
+    "answer": { "value": "6", "subject": "y" },
+    "verify": { "expression": "4*9/6" },
     "marks": 1,
     "explanation": "y = k/x. 9 = k/4, so k = 36. When x = 6, y = 36 ÷ 6 = 6.",
     "hint": "Write y = k/x and use the values given to find k.",
@@ -427,13 +406,8 @@
     "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
     "expected_seconds": 60,
     "prompt": "F is inversely proportional to d². When d = 2, F = 45. Work out F when d = 3.",
-    "answer": {
-      "value": "20",
-      "subject": "F"
-    },
-    "verify": {
-      "expression": "45*2^2/3^2"
-    },
+    "answer": { "value": "20", "subject": "F" },
+    "verify": { "expression": "45*2^2/3^2" },
     "marks": 3,
     "mark_scheme": ["M1 for F = k/d²", "M1 for k = 180", "A1 for 20"],
     "explanation": "F = k/d². 45 = k/4, so k = 180. When d = 3, F = 180 ÷ 9 = 20.",
@@ -547,14 +521,8 @@
     "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
     "expected_seconds": 100,
     "prompt": "y is inversely proportional to x. When x = 8, y = 1.5. Write a formula for y in terms of x.",
-    "answer": {
-      "expression": "12/x",
-      "subject": "y"
-    },
-    "verify": {
-      "method": "expression",
-      "expression": "12/x"
-    },
+    "answer": { "expression": "12/x", "subject": "y" },
+    "verify": { "method": "expression", "expression": "12/x" },
     "steps": ["(8*1.5)/x", "12/x"],
     "marks": 3,
     "mark_scheme": ["M1 for y = k/x", "M1 for k = 12", "A1 for y = 12/x"],
@@ -670,9 +638,7 @@
     "expected_seconds": 40,
     "prompt": "y = 20/x. What happens to y when x is doubled?",
     "options": ["y is doubled", "y is halved", "y is multiplied by 4", "y does not change"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Doubling x gives y = 20/(2x) = 10/x, which is half of 20/x. So y is halved.",
     "hint": "Replace x with 2x in the formula and compare.",
@@ -758,9 +724,7 @@
     "expected_seconds": 35,
     "prompt": "Which equation shows that P is inversely proportional to the square of r? (k is a constant.)",
     "options": ["P = kr²", "P = k/r²", "P = k/r", "P = k√r"],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Inversely proportional to r² means proportional to 1/r², so P = k × 1/r² = k/r².",
     "hint": "\"Inversely proportional to\" something means proportional to 1 over it.",
@@ -866,9 +830,7 @@
     "expected_seconds": 15,
     "front": "y is directly proportional to x. Write the equation, using k for the constant.",
     "back": "y = kx",
-    "back_formula": {
-      "formula": "y = k*x"
-    },
+    "back_formula": { "formula": "y = k*x" },
     "explanation": "Direct proportion means y is always the same multiple of x: y = kx.",
     "hint": "y is a constant times x.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
@@ -952,9 +914,7 @@
     "expected_seconds": 15,
     "front": "y is inversely proportional to x. Write the equation, using k for the constant.",
     "back": "y = k/x",
-    "back_formula": {
-      "formula": "y = k/x"
-    },
+    "back_formula": { "formula": "y = k/x" },
     "explanation": "For inverse proportion, x × y stays the same. Call that number k: then xy = k, so y = k/x.",
     "hint": "What happens to y when x doubles?",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
@@ -1060,9 +1020,7 @@
     "expected_seconds": 15,
     "front": "y is directly proportional to x². Write the equation, using k for the constant.",
     "back": "y = kx^2",
-    "back_formula": {
-      "formula": "y = k*x^2"
-    },
+    "back_formula": { "formula": "y = k*x^2" },
     "explanation": "y is always the same multiple of x²: y = kx².",
     "hint": "y is a constant times x squared.",
     "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
@@ -1151,9 +1109,7 @@
       "y does not change",
       "y goes down by 3"
     ],
-    "answer": {
-      "option": 1
-    },
+    "answer": { "option": 1 },
     "marks": 1,
     "explanation": "Replacing x with 3x gives y = 12/(3x) = (12/x) ÷ 3, so y is divided by 3.",
     "hint": "Replace x with 3x in the formula and compare.",
@@ -1225,6 +1181,443 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:02Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r13-0113",
+    "topic": "gcse-maths-h-r13",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-r13-lp-interpret",
+    "expected_seconds": 25,
+    "prompt": "y = 18/x. Work out y when x = 3.",
+    "answer": { "value": "6", "subject": "y" },
+    "marks": 1,
+    "verify": { "expression": "18/3" },
+    "explanation": "Substitute x = 3: y = 18 ÷ 3 = 6.",
+    "hint": "Put 3 in place of x.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 13 (page 9)",
+        "quote": "interpret equations that describe direct and inverse proportion",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement R13, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:27Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:02:52Z",
+          "notes": "model answered \"6\"; expected \"6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:02:53Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r13-0114",
+    "topic": "gcse-maths-h-r13",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-r13-lp-direct-equation",
+    "expected_seconds": 30,
+    "prompt": "y is directly proportional to x, so y = kx. When x = 6, y = 24. Work out the value of k.",
+    "answer": { "value": "4", "subject": "k" },
+    "marks": 1,
+    "verify": { "expression": "24/6" },
+    "explanation": "Substitute x = 6 and y = 24 into y = kx: 24 = 6k, so k = 24 ÷ 6 = 4.",
+    "hint": "Put the values of x and y into y = kx.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 13 (page 9)",
+        "quote": "interpret equations that describe direct and inverse proportion",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement R13, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T11:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:17:37Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:17:54Z",
+          "notes": "model answered \"4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:17:55Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r13-0115",
+    "topic": "gcse-maths-h-r13",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-r13-lp-direct-equation",
+    "expected_seconds": 25,
+    "prompt": "y is directly proportional to x, and y = 4x. Work out y when x = 7.",
+    "answer": { "value": "28", "subject": "y" },
+    "marks": 1,
+    "verify": { "expression": "4*7" },
+    "explanation": "Substitute x = 7: y = 4 × 7 = 28.",
+    "hint": "Put 7 in place of x.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 13 (page 9)",
+        "quote": "interpret equations that describe direct and inverse proportion",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement R13, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T11:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:17:38Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:17:57Z",
+          "notes": "model answered \"28\"; expected \"28\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:17:58Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r13-0202",
+    "topic": "gcse-maths-h-r13",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
+    "expected_seconds": 180,
+    "prompt": "y is inversely proportional to the square root of x. x is increased by 44%. Work out the percentage decrease in y. Give your answer correct to 1 decimal place.",
+    "answer": {
+      "no_subject": "The answer is a percentage decrease, not a value of x or y.",
+      "value": "16.7",
+      "decimal_places": 1,
+      "unit": "%"
+    },
+    "verify": { "expression": "(1 - 1/sqrt(144/100))*100" },
+    "marks": 3,
+    "mark_scheme": ["M1 for y = k/√x", "M1 for the multiplier 1/√1.44 = 1/1.2", "A1 for 16.7%"],
+    "explanation": "y = k/√x. Increasing x by 44% multiplies it by 1.44, so √x is multiplied by √1.44 = 1.2 and y is divided by 1.2. 1 ÷ 1.2 = 0.8333..., which is a decrease of 16.666...% = 16.7%.",
+    "hint": "Write the equation with k. What happens to √x when x is multiplied by 1.44?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 13 (page 9)",
+        "quote": "construct and interpret equations that describe direct and inverse proportion",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R13; the question is original. Pitched with docs/DIFFICULTY.md at level 4: constructs the proportion equation and connects it with percentage multipliers. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:39Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:51Z",
+          "notes": "model answered \"16.7%\"; expected \"16.7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:52Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (1 - 1/sqrt(144/100))*100"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r13-0201",
+    "topic": "gcse-maths-h-r13",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r13-lp-inverse-equation",
+    "expected_seconds": 300,
+    "prompt": "y is directly proportional to x^2, and x is inversely proportional to z. When z = 2, x = 6. When x = 6, y = 18. Work out the value of y when z = 3.",
+    "answer": { "subject": "y", "value": "8" },
+    "verify": { "expression": "(1/2)*(12/3)^2" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for x = 12/z",
+      "M1 for y = x^2/2",
+      "M1 for x = 4 when z = 3",
+      "A1 for y = 8"
+    ],
+    "explanation": "x = k/z and x = 6 when z = 2, so k = 12 and x = 12/z. y = cx^2 and y = 18 when x = 6, so c = 18/36 = 1/2. When z = 3, x = 12/3 = 4, and y = 4^2/2 = 8.",
+    "hint": "Write two proportion equations, each with its own constant.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R13",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R13",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 13 (page 9)",
+        "quote": "construct and interpret equations that describe direct and inverse proportion",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R13; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain: constructs two proportion equations and links them through x. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:38Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:46Z",
+          "notes": "model answered \"8\"; expected \"8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:48Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (1/2)*(12/3)^2"
         }
       ]
     }

@@ -220,7 +220,10 @@ Tags: #product #rules #limits #defaults
   so the family can try the drafts on dev.revisionden.com and staging.revisionden.com; quarantined and
   retired items never. Implemented in `packages/core/src/learning.ts` and `apps/api`.
 - Starting test per subject: about 5 minutes (300 s, up to 10 questions, one per topic first),
-  Test mode; its answers set first mastery. Lessons are Learn mode at feedback level 1.
+  Test mode; its answers set first mastery. When time runs out it takes no more answers at once,
+  waits for an answer still being saved (saved or not), then asks for the results, so an answer
+  given in time always counts (W32, `apps/web/src/features/learn/StartingTestPage.tsx`). Lessons
+  are Learn mode at feedback level 1.
 - Wrong lesson answers become flashcards. Flashcard buttons Again/Hard/Good/Easy = SM-2 quality
   1/3/4/5; each shows when the card comes back. Deck XP is per completed session, not per card: 20 XP for a
   session of 5+ cards (ends when the due queue is empty or at 20 cards), whatever the ratings; at
@@ -235,6 +238,12 @@ Tags: #product #rules #limits #defaults
   the API returns `unreadable` with the line, nothing is saved (no score, XP, streak, mastery or
   helped flag), and the student retypes it with a "how to type it" note. The engine reads `√`
   as a square root and one `±` in an equation as two solutions.
+- Answer forms in typed working (F33, lead 2026-12-01), judged on the final line as written, the
+  same for live marking and content checks (`services/maths/app/working.py`): "factorised" means
+  factorised fully over the integers (a number times factors, each with no common factor and not
+  splitting further), so `3x(2x - 5)` is right and `x(6x - 15)` or `1*(6x^2 - 15x)` are not;
+  "expanded" means no bracketed sum is left multiplied, raised to a power or divided, so
+  `2(x - 1) + 1`, `-(x + 1) + 3` and `(x + 1)/2` are not expanded.
 - Effort scores (e.g. CBI: Commitment, Behaviour and Inspiration, 1–4, 4 best) shape habits, never
   the predicted grade.
 
@@ -323,7 +332,8 @@ Tags: #product #rules #limits #defaults
   content data (D7/D8); without it nothing changes. The path breathes gently, still with reduced
   motion and under automation. A locked unit says "Questions for <unit> are on their way. It
   unlocks as soon as they're ready." Code: `apps/web/src/map/`, `apps/web/src/pages/MapPage.tsx`;
-  e2e `e2e/tests/map.spec.ts` (route readability and 3:1 node contrast in every style).
+  e2e `e2e/tests/map.spec.ts` (route readability, 3:1 node contrast, and a done topic's mark 3:1
+  on its node in every style, light and dark, standard and colour-blind: J22).
 - Topic map data (F2, `GET /v1/student/map`): units are the top-level topics of the subject's tree,
   leaf topics in specification order. Locked = a lesson would find no question (UX-3,
   `lessonReadyItem`: servable, typed working only with the maths engine, never pilot steps alone);
@@ -494,6 +504,17 @@ Tags: #product #rules #limits #defaults
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
   1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
+  Foundation (S4, lead ruling 2026-12-01): every learning point taught at Foundation has at least 3
+  items a Foundation pupil can see and at least 2 of them at difficulty 1 or 2
+  (`scripts/content/tiers.test.mjs`); 48 Foundation easy items were written for this.
+- Hard-item floor (b) (S4, lead ruling 2026-12-01): every GCSE Maths topic with Higher-only content (a
+  Higher-only learning point, or a DfE statement mixing bold and plain text: 37 topics) has at least
+  2 live items at difficulty 4 or 5 (`scripts/content/tiers.test.mjs`). 71 items were written for
+  this (`<topic>-02xx`): 61 at 4 and 10 that came out at 3 under the written rule. Blind ratings and
+  the 12 recorded differences are in `docs/DIFFICULTY_REPITCH.md`. Six of them (surd and inequality
+  answers, which the app compares as text) are held in their own draft PR until equivalence-aware
+  marking exists, so 65 are live and a19, a22, a24 and n8 sit below the floor, listed as held in
+  the test (lead ruling 2026-12-01).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -517,10 +538,10 @@ Tags: #product #rules #limits #defaults
   with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
   Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
   Higher because their only plain-type words are formula symbols). An item may narrow itself with
-  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
-  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  its own `tier: "higher"` (49 items on 25 learning points, with the hard items of 2026-12-01). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (579 items) has a row in
   `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
-  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (539 agreed; 40
   settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
   it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
   scope fails until it has a row;
@@ -537,12 +558,14 @@ Tags: #product #rules #limits #defaults
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
   prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
   at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
-  or two units converted. The 1 / 2 line is
+  or two units converted. Deciding a region, interval or case by reasoning (the sign of a
+  quadratic, which root is valid, a maximum or a minimum) is a step and puts an item at 3 or above
+  (lead ruling 2026-12-01). Rounding to an accuracy is a step. The 1 / 2 line is
   counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
   measures, area/volume/perimeter, Pythagoras and trig, gradient, compound interest, quadratic
-  formula); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
+  formula, arc length and sector area, sine and cosine rules, ½ab sin C); basic topic facts are not formulas. 4 and 5 need a method choice or a chain of ideas. Worked examples are in
   the guide.
 - What `difficulty` drives in the app (read from code on dev, 2026-12-01, S4): item order in
   lessons and the daily set (`apps/api` loads items ordered by difficulty, easiest first; a
@@ -607,7 +630,7 @@ Tags: #product #rules #limits #defaults
   the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
   `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
-  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
@@ -857,9 +880,12 @@ Tags: #product #rules #limits #defaults
   app, then checks `/health` shows the new version. Production content is not synced by deploys.
   A staging deploy first runs the painted contrast sweep (`contrast-painted.yml`) on that commit;
   the app deploy only starts if it passes (G11). The public website deploy is not gated.
-- Workstreams page (G14): `docs/WORKSTREAMS.md` has one row per workstream id; CI fails on a
-  duplicate (`pnpm workstreams:check`) and `pnpm workstreams:dedupe` keeps the newest row of each.
-  It is not union-merged, so two edits to one row conflict rather than silently duplicating.
+- Workstreams page (G14, G14b): each workstream's row lives in `docs/workstreams/<ID>.md`
+  (`section:`, `order:`, the row); `docs/WORKSTREAMS.md` is generated from those files and
+  `docs/workstreams/_page.md` by `pnpm workstreams:build`, which the merge train runs. PRs edit only
+  their row file; the **Workstreams page** check fails a PR into `dev` that edits the generated page,
+  and fails a `train/...` PR whose page differs from the build. `pnpm workstreams:check` (CI) fails
+  on a duplicate id. The page is not union-merged.
 - Changelog (G13): each pull request adds a fragment, `changes/unreleased/<branch>.md`, with
   `### What's new` / `Added` / `Changed` / `Fixed` bullets, instead of editing `CHANGELOG.md`. The
   release workflow on `main` folds them under `## [Unreleased]` (`pnpm changelog:assemble`) and
@@ -933,15 +959,17 @@ Tags: #product #rules #limits #defaults
   `content/standard-results/<subject>.json` (one schema for all subjects) with `id`
   (`<subject>-result-<name>`), `statement`, `ask`, `route` (`quote` from DfE or gov.uk only,
   `engine`, `fact-check` or `definition`, which needs `needs_human_approval`) and `verification`.
-  Items name results in `relies_on`. A result counts as verified only with a passing check for its
-  route; a verified item may only rely on verified results and stores each statement's SHA-256 in
+  Items name results in `relies_on`. A result counts as verified only with every check its route needs plus the owner's one-batch sign-off (`human-approval`) of the list in `docs/STANDARD_RESULTS_SIGNOFF.md`; a quote also needs a two-run `quote-states-result` pass (`pnpm content:results`), an engine proof replaces that; a verified item may only rely on verified results and stores each statement's SHA-256 in
   `verification.relies_on_hashes` (a changed statement makes it stale). The reviewer shows each
   verified relied-on result after the item's own declared facts ("N. <statement> (standard result
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
-  two-run review pass (S5). No results file exists yet; they are added by strand.
+  two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition awaiting individual approval; all are draft until the owner signs off `docs/STANDARD_RESULTS_SIGNOFF.md`; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
+- Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
+  after dropping the item's own unit in any spelling ("cm", "centimetres"); another unit or word
+  never matches (n8-0203).
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem it counts fails the item. The verdict comes
   from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
@@ -977,7 +1005,17 @@ Tags: #product #rules #limits #defaults
   hint, mark scheme, exemplars and checks.
 - Report a problem stores only item, version and a reason (no free text) and hides the item at
   once (status `quarantined` in `items`, kept through content syncs; restored on "no error";
-  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item. The
+  lifted after a confirmed error only when a newer version is synced). A confirmed error queues a score recalculation job and re-checks the item.
+  Limits (F34, lead 2026-12-01): one report per family per item version (unique index; a repeat
+  answers 200 with the first report), and `DAILY_HIDING_REPORTS` = 20 reports per family per UTC day hide an item
+  for everyone (claimed with one atomic upsert on `report_allowances`, so a burst can't pass it); past that the report is recorded (triage still sees it)
+  but hides the item only for that family (`hides_globally` false, so it never keeps the item
+  hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
+  later, so a newer item version lifts it). A report of a content id not in the database is
+  refused (404). When two of a family's reports of the same item race, every hide for everyone
+  stays backed by an open, counted report: a family-only winner takes over the loser's hide
+  (slot kept), otherwise the loser's slot is refunded, and a loser whose hide landed after the
+  winner was decided "no error" releases the item again (F35). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan

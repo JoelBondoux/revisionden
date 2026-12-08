@@ -388,3 +388,52 @@ test('an unverified standard result is not shown to the reviewer and gets no has
   const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
   assert.equal(saved.verification.relies_on_hashes, undefined);
 });
+
+// Train #594 review (P2): a fresh two-run pass replaces the stored hashes outright, so a hash for
+// a result the item no longer relies on (or one no longer verified) cannot linger and keep the
+// item invalid.
+const staleHashes = { 'fixture-result-gone': 'f'.repeat(64) };
+
+test('a two-run pass clears stored hashes when the item no longer relies on any result', async () => {
+  const stale = { ...item, verification: { ...item.verification, relies_on_hashes: staleHashes } };
+  const root = await contentWithResults([stale]);
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
+  });
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal('relies_on_hashes' in saved.verification, false);
+});
+
+test('a two-run pass clears a stored hash for a result that is no longer verified', async () => {
+  const stale = {
+    ...relyingItem,
+    verification: {
+      ...item.verification,
+      relies_on_hashes: { 'fixture-result-a': statementHash({ statement: RULE }) },
+    },
+  };
+  const root = await contentWithResults([stale], 'draft');
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
+  });
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.equal('relies_on_hashes' in saved.verification, false);
+});
+
+test('a two-run pass replaces stale hashes with exactly the current ones', async () => {
+  const stale = {
+    ...relyingItem,
+    verification: { ...item.verification, relies_on_hashes: staleHashes },
+  };
+  const root = await contentWithResults([stale]);
+  await run(['--content', root, '--review', 'gemini', '--write'], {
+    ...io(),
+    providerFor: () => fake('gemini', { problems: [], confidence: 'high', facts_relied_on: [] }),
+  });
+  const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+  assert.deepEqual(saved.verification.relies_on_hashes, {
+    'fixture-result-a': statementHash({ statement: RULE }),
+  });
+});
