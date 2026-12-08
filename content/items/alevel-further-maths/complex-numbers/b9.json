@@ -13,7 +13,7 @@
     "verify": {
       "method": "expression",
       "expression": "1 + i",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,
@@ -116,7 +116,7 @@
     "verify": {
       "method": "expression",
       "expression": "-4",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,
@@ -219,7 +219,7 @@
     "verify": {
       "method": "expression",
       "expression": "2e^(i pi/2)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -523,7 +523,7 @@
     "verify": {
       "method": "expression",
       "expression": "6e^(-i pi/6)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -626,7 +626,7 @@
     "verify": {
       "method": "expression",
       "expression": "3e^(i pi/4) * 2e^(i pi/2)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,
@@ -729,7 +729,7 @@
     "verify": {
       "method": "expression",
       "expression": "8e^(2i pi/3) / (4e^(i pi/6))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,
@@ -832,7 +832,7 @@
     "verify": {
       "method": "expression",
       "expression": "(2e^(i pi/6))^3",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,

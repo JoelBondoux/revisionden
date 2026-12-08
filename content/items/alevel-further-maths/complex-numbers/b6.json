@@ -101,7 +101,7 @@
     "verify": {
       "method": "expression",
       "expression": "2(cos(pi/6) + i sin(pi/6)) * 5(cos(pi/3) + i sin(pi/3))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "modulus_argument"
     },
     "marks": 1,
@@ -192,7 +192,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(e^(2i pi/3) * e^(i pi/2))",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "Arguments add when you multiply: 2π/3 + π/2 = 7π/6. That is more than π, so subtract 2π: 7π/6 - 2π = -5π/6.",
@@ -282,7 +282,7 @@
     "verify": {
       "method": "expression",
       "expression": "2(cos(pi/4) + i sin(pi/4)) * 3(cos(pi/4) + i sin(pi/4))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -461,7 +461,7 @@
     "verify": {
       "method": "expression",
       "expression": "8(cos(5pi/6) + i sin(5pi/6)) / (2(cos(pi/3) + i sin(pi/3)))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "modulus_argument"
     },
     "marks": 1,
@@ -552,7 +552,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(e^(i pi/4) / e^(5i pi/6))",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "Arguments subtract when you divide: π/4 - 5π/6 = 3π/12 - 10π/12 = -7π/12. This is already between -π and π.",
@@ -642,7 +642,7 @@
     "verify": {
       "method": "expression",
       "expression": "6(cos(pi) + i sin(pi)) / (2(cos(pi/2) + i sin(pi/2)))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,

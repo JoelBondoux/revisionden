@@ -15,7 +15,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[a, b], [c, d]]" },
       "options": [
         ["M * [[1], [1]] = [[1], [1]]"],
@@ -114,7 +114,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[2, 1], [0, 1]]" },
       "options": [
         ["det(M - identity(2)) != 0"],
@@ -218,7 +218,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[0, 1], [1, 0]]" },
       "options": [
         ["det(M - identity(2)) != 0"],
@@ -402,7 +402,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[2, 0], [0, 3]]" },
       "options": [
         ["parallel(M * [[1], [1]], [[1], [1]])"],
@@ -505,7 +505,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[1, 2], [2, 1]]" },
       "options": [
         ["parallel(M * [[1], [1]], [[1], [1]])", "not parallel(M * [[1], [-1]], [[1], [-1]])"],
@@ -610,7 +610,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "enlargement(2)" },
       "options": [
         [
@@ -713,7 +713,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[2, 0], [0, 1]]" },
       "options": [
         ["M * [[x], [0]] = [[x], [0]]"],

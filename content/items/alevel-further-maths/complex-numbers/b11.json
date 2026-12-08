@@ -266,7 +266,7 @@
     },
     "verify": {
       "expression": "(e^(2i pi/3))^2 + e^(2i pi/3)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The three cube roots of unity are 1, ω and ω^2, and they add up to zero: 1 + ω + ω^2 = 0. So ω^2 + ω = -1.",
@@ -355,7 +355,7 @@
     },
     "verify": {
       "expression": "(1 + e^(2i pi/3))^3",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "1 + ω + ω^2 = 0, so 1 + ω = -ω^2. Then (1 + ω)^3 = (-ω^2)^3 = -ω^6 = -(ω^3)^2 = -1.",
@@ -444,7 +444,7 @@
     },
     "verify": {
       "expression": "1 * i * (-1) * (-i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The solutions are 1, i, -1 and -i. 1 × (-1) = -1 and i × (-i) = -i^2 = 1. So the product is -1 × 1 = -1.",
@@ -534,7 +534,7 @@
     "verify": {
       "method": "expression",
       "expression": "2e^(2i pi/3)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -625,7 +625,7 @@
     "verify": {
       "method": "expression",
       "expression": "i(3 + i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -794,7 +794,7 @@
     "verify": {
       "method": "expression",
       "expression": "e^(2i pi/5)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,
@@ -885,7 +885,7 @@
     "verify": {
       "method": "expression",
       "expression": "-(2 - 5i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,

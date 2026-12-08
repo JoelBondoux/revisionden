@@ -53,9 +53,10 @@ const HOW_FORMULA =
   'multiplication, +- for ±, and brackets around every numerator and denominator. Then write ' +
   '"where" and any conditions that must hold (for example "where b != 0").';
 
-// Items that opt in to complex mode, matrices or roots of polynomials (S7, verify.domain): how to type the answer so the
+// Items that opt in to complex mode, matrices or roots of polynomials (S7, verify.mode): how to
+// type the answer so the
 // maths engine can read it. Only these items get this line.
-const HOW_DOMAIN = {
+const HOW_MODE = {
   complex:
     'Write it in plain calculator notation: i for the imaginary unit, pi, sqrt(), ^ for powers, ' +
     '* or a space between factors, for example 3 - 4i, 2(cos(pi/6) + i sin(pi/6)) or ' +
@@ -69,8 +70,8 @@ const HOW_DOMAIN = {
     'the question asks for an equation, write the equation with every term on the left, ending in = 0.',
 };
 const optedIn = (item) =>
-  item.type === 'worked_maths' && Object.hasOwn(HOW_DOMAIN, item.verify?.domain ?? '')
-    ? item.verify.domain
+  item.type === 'worked_maths' && Object.hasOwn(HOW_MODE, item.verify?.mode ?? '')
+    ? item.verify.mode
     : null;
 
 // A program-tracing item's program (S5, optional `code` and `code_language` fields), shown under
@@ -92,7 +93,7 @@ export function blindAnswerPrompt(item) {
     lines.push('Options:', ...item.options.map((o, i) => `${i}. ${o}`));
   }
   lines.push('', item.back_formula ? HOW_FORMULA : HOW[item.type]);
-  if (optedIn(item)) lines.push(HOW_DOMAIN[optedIn(item)]);
+  if (optedIn(item)) lines.push(HOW_MODE[optedIn(item)]);
   return { system: SYSTEM, prompt: lines.join('\n') };
 }
 
@@ -512,15 +513,15 @@ async function expressionVerdict(item, answer, maths) {
 /**
  * A worked answer on an item that opted in to complex mode or matrices (S7), compared by the maths
  * engine as live marking compares it: one line of working against the expected answer, in that
- * domain. Fail closed: an engine error, an unreadable answer or anything but a clear "correct" is
+ * mode. Fail closed: an engine error, an unreadable answer or anything but a clear "correct" is
  * a mismatch. { ok, notes }.
  */
-async function domainVerdict(item, answer, maths) {
-  const domain = optedIn(item);
+async function modeVerdict(item, answer, maths) {
+  const mode = optedIn(item);
   const { verify } = item;
   const text = withMinus(String(answer)).trim();
   let line = text;
-  const expected = { domain };
+  const expected = { mode };
   if (item.answer.solutions) {
     // "a, b", "z = a, z = b" or "z = a or z = b": one line stating each root for the unknown.
     const unknown = verify.variable ?? 'z';
@@ -549,7 +550,7 @@ async function domainVerdict(item, answer, maths) {
   return {
     ok,
     notes: [
-      `maths engine (${domain}): ${ok ? 'same answer' : 'not the same answer, or not in the asked form'}`,
+      `maths engine (${mode}): ${ok ? 'same answer' : 'not the same answer, or not in the asked form'}`,
     ],
   };
 }
@@ -663,7 +664,7 @@ export async function runBlindAnswer(
   // could not be read is a mismatch before the engine is asked. Every other item goes on exactly
   // as before.
   const optIn = Boolean(optedIn(item));
-  const domain = optIn && !unread ? await domainVerdict(item, answer, maths) : null;
+  const domain = optIn && !unread ? await modeVerdict(item, answer, maths) : null;
   const formula =
     !optIn && item.back_formula && !unread ? await formulaVerdict(item, answer, maths) : null;
   const latex = !optIn && converted && !formula ? await latexVerdict(item, answer, maths) : null;

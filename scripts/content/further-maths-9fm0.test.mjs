@@ -145,7 +145,7 @@ test('roots of polynomials (D1, D2) are all worked out by the engine from the co
   assert.ok(roots.length >= 28, `only ${roots.length} strand D items`);
   for (const data of roots) {
     assert.ok(['numeric', 'worked_maths'].includes(data.type), data.id);
-    assert.equal(data.verify.domain, 'roots', data.id);
+    assert.equal(data.verify.mode, 'roots', data.id);
     // The engine uses the relations between roots and coefficients; no answer is typed in.
     assert.match(data.verify.expression, /^(roots|transformed)\(/, data.id);
   }
@@ -170,10 +170,10 @@ test('answers are engine-worked, and typed complex, matrix or roots answers go t
     // A complex answer or root set, or a matrix, is worked maths in its own mode; a real value
     // stays numeric.
     if (data.type === 'worked_maths')
-      assert.equal(data.verify.domain, mode[strandOf(data.topic)], data.id);
+      assert.equal(data.verify.mode, mode[strandOf(data.topic)], data.id);
     if (data.type === 'multiple_choice' && data.verify) {
       // Every option carries its claims, so the engine proves the key and disproves the rest.
-      assert.equal(data.verify.domain, 'matrix', data.id);
+      assert.equal(data.verify.mode, 'matrix', data.id);
       assert.equal(data.verify.options.length, data.options.length, data.id);
     }
     if (engineWorked(data)) {

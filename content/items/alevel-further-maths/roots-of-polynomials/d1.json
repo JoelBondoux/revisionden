@@ -12,7 +12,7 @@
     },
     "verify": {
       "expression": "roots(x^2 - 7x + 3, x, alpha + beta)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 1,
     "explanation": "Here a = 1 and b = -7, so α + β = -b/a = 7.",
@@ -93,7 +93,7 @@
     },
     "verify": {
       "expression": "roots(2x^2 + 5x - 6, x, alpha beta)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 1,
     "explanation": "Here a = 2 and c = -6, so αβ = c/a = -6/2 = -3.",
@@ -174,7 +174,7 @@
     },
     "verify": {
       "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha + beta + gamma)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 1,
     "explanation": "Here a = 1 and b = -4, so α + β + γ = -b/a = 4.",
@@ -255,7 +255,7 @@
     },
     "verify": {
       "expression": "roots(x^3 - 4x^2 + 6x - 9, x, alpha beta + beta gamma + gamma alpha)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 1,
     "explanation": "Here a = 1 and c = 6, so αβ + βγ + γα = c/a = 6.",
@@ -336,7 +336,7 @@
     },
     "verify": {
       "expression": "roots(2x^3 + 3x^2 - x + 10, x, alpha beta gamma)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "Here a = 2 and d = 10, so αβγ = -d/a = -10/2 = -5.",
@@ -417,7 +417,7 @@
     },
     "verify": {
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha + beta + gamma + delta)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "Here a = 1 and b = -3, so α + β + γ + δ = -b/a = 3.",
@@ -498,7 +498,7 @@
     },
     "verify": {
       "expression": "roots(x^4 - 3x^3 + 2x^2 + 5x - 8, x, alpha beta gamma delta)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "Here a = 1 and e = -8, so αβγδ = e/a = -8.",
@@ -579,7 +579,7 @@
     },
     "verify": {
       "expression": "roots(x^2 - 5x + 3, x, alpha^2 + beta^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "α + β = 5 and αβ = 3. So α² + β² = (α + β)² - 2αβ = 25 - 6 = 19.",
@@ -660,7 +660,7 @@
     },
     "verify": {
       "expression": "roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "α + β + γ = 2 and αβ + βγ + γα = 5. So α² + β² + γ² = 2² - 2 × 5 = -6. A negative answer shows that the roots are not all real.",
@@ -741,7 +741,7 @@
     },
     "verify": {
       "expression": "roots(x^3 - 2x^2 + 5x - 7, x, 1/alpha + 1/beta + 1/gamma)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "1/α + 1/β + 1/γ = (βγ + γα + αβ)/(αβγ). Here αβ + βγ + γα = 5 and αβγ = 7, so the value is 5/7.",
@@ -822,7 +822,7 @@
     },
     "verify": {
       "expression": "roots(x^3 + 3x^2 - 4x + 2, x, (alpha + 1)(beta + 1)(gamma + 1))",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "(α + 1)(β + 1)(γ + 1) = αβγ + (αβ + βγ + γα) + (α + β + γ) + 1. Here αβγ = -2, αβ + βγ + γα = -4 and α + β + γ = -3, so the value is -2 - 4 - 3 + 1 = -8.",
@@ -903,7 +903,7 @@
     },
     "verify": {
       "expression": "roots(x^3 + 3x^2 - 4x + 2, x, alpha^2 + beta^2 + gamma^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "α + β + γ = -3 and αβ + βγ + γα = -4. So α² + β² + γ² = (-3)² - 2 × (-4) = 9 + 8 = 17.",
@@ -984,7 +984,7 @@
     },
     "verify": {
       "expression": "roots(x^3 - 3x^2 + x + 4, x, alpha^3 + beta^3 + gamma^3)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "Adding α³ = 3α² - α - 4 for the three roots gives Σα³ = 3Σα² - Σα - 12. Here Σα = 3 and Σα² = 3² - 2 × 1 = 7, so Σα³ = 21 - 3 - 12 = 6.",
@@ -1065,7 +1065,7 @@
     },
     "verify": {
       "expression": "roots(x^4 - 2x^3 - x^2 + 3x + 5, x, alpha^2 + beta^2 + gamma^2 + delta^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "For ax⁴ + bx³ + cx² + ... the sum of the roots is -b/a = 2 and the sum of the products of pairs is c/a = -1. So the sum of the squares is 2² - 2 × (-1) = 6.",
@@ -1146,7 +1146,7 @@
     },
     "verify": {
       "expression": "roots(2x^3 - 6x^2 + 3x - 8, x, 1/(alpha beta) + 1/(beta gamma) + 1/(gamma alpha))",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "1/(αβ) + 1/(βγ) + 1/(γα) = (γ + α + β)/(αβγ). Here α + β + γ = 6/2 = 3 and αβγ = 8/2 = 4, so the value is 3/4.",
@@ -1228,7 +1228,7 @@
     "verify": {
       "method": "expression",
       "expression": "roots(x^2 + p x + q, x, alpha^2 + beta^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "α + β = -p and αβ = q, so α² + β² = (α + β)² - 2αβ = p² - 2q.",
@@ -1310,7 +1310,7 @@
     "verify": {
       "method": "expression",
       "expression": "roots(x^2 + p x + q, x, 1/alpha + 1/beta)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "1/α + 1/β = (α + β)/(αβ). Here α + β = -p and αβ = q, so the value is -p/q.",
@@ -1392,7 +1392,7 @@
     "verify": {
       "method": "expression",
       "expression": "roots(x^3 + p x^2 + q x + r, x, alpha^2 + beta^2 + gamma^2)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "α + β + γ = -p and αβ + βγ + γα = q, so α² + β² + γ² = (-p)² - 2q = p² - 2q. The answer does not involve r.",
@@ -1474,7 +1474,7 @@
     "verify": {
       "method": "expression",
       "expression": "roots(x^3 + p x^2 + q x + r, x, 1/alpha + 1/beta + 1/gamma)",
-      "domain": "roots"
+      "mode": "roots"
     },
     "marks": 2,
     "explanation": "1/α + 1/β + 1/γ = (αβ + βγ + γα)/(αβγ). Here αβ + βγ + γα = q and αβγ = -r, so the value is -q/r.",

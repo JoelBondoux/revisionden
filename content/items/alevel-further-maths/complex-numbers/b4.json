@@ -174,7 +174,7 @@
     "verify": {
       "method": "expression",
       "expression": "0 - 6i",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -615,7 +615,7 @@
     "verify": {
       "method": "expression",
       "expression": "(2 + 3i) + (4 - i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -706,7 +706,7 @@
     "verify": {
       "method": "expression",
       "expression": "((1 + 4i) + (5 + 8i))/2",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -797,7 +797,7 @@
     "verify": {
       "method": "expression",
       "expression": "(7 + 4i) - (3 + i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,

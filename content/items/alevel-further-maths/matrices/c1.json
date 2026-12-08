@@ -12,7 +12,7 @@
     },
     "verify": {
       "expression": "entry([[2, -1], [4, 3]] + [[5, 0], [-2, 6]], 2, 1)",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Add matching entries. Row 2, column 1 of A is 4 and of B is -2, so the entry in A + B is 4 + (-2) = 2.",
@@ -102,7 +102,7 @@
     "verify": {
       "method": "expression",
       "expression": "[[2, -1], [4, 3]] - [[5, 0], [-2, 6]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Subtract matching entries: 2 - 5 = -3, -1 - 0 = -1, 4 - (-2) = 6 and 3 - 6 = -3. So A - B has rows (-3, -1) and (6, -3).",
@@ -192,7 +192,7 @@
     "verify": {
       "method": "expression",
       "expression": "2[[2, -1], [4, 3]] + [[5, 0], [-2, 6]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "2A has rows (4, -2) and (8, 6). Adding B entry by entry: 4 + 5 = 9, -2 + 0 = -2, 8 + (-2) = 6 and 6 + 6 = 12. So 2A + B has rows (9, -2) and (6, 12).",
@@ -281,7 +281,7 @@
       "option": 1
     },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "A": "zero(2, 3)",
         "B": "zero(2, 3)",
@@ -382,7 +382,7 @@
     "verify": {
       "method": "expression",
       "expression": "3[[1, -2], [0, 4]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Multiply every entry by 3: 3 × 1 = 3, 3 × (-2) = -6, 3 × 0 = 0 and 3 × 4 = 12. So 3A has rows (3, -6) and (0, 12).",
@@ -561,7 +561,7 @@
     "verify": {
       "method": "expression",
       "expression": "-2[[4, 0], [-1, 3]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Multiply every entry by -2: -2 × 4 = -8, -2 × 0 = 0, -2 × (-1) = 2 and -2 × 3 = -6. So -2A has rows (-8, 0) and (2, -6).",
@@ -651,7 +651,7 @@
     "verify": {
       "method": "expression",
       "expression": "[[1, 2], [3, 4]] * [[0, 1], [5, -1]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 2,
     "mark_scheme": ["M1 for a correct row-by-column method", "A1 for rows (10, -1) and (20, -1)"],
@@ -741,7 +741,7 @@
     },
     "verify": {
       "expression": "entry([[2, -1], [0, 3]] * [[4, 1], [2, 5]], 1, 2)",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Row 1 of A is (2, -1) and column 2 of B is (1, 5). The entry is 2 × 1 + (-1) × 5 = 2 - 5 = -3.",
@@ -831,7 +831,7 @@
     "verify": {
       "method": "expression",
       "expression": "[[1, 2], [3, 4]] * [[5], [6]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 1,
     "explanation": "Top entry: 1 × 5 + 2 × 6 = 17. Bottom entry: 3 × 5 + 4 × 6 = 39. So Av is the column vector with entries 17 and 39.",
@@ -920,7 +920,7 @@
       "option": 3
     },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "A": "zero(2, 3)",
         "B": "zero(3, 4)"
@@ -1019,7 +1019,7 @@
       "option": 3
     },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "A": "zero(2, 3)",
         "B": "zero(2, 2)"
@@ -1123,7 +1123,7 @@
       "option": 2
     },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "A": "[[1, 1], [0, 1]]",
         "B": "[[1, 0], [1, 1]]"
