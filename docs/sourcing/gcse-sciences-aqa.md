@@ -130,10 +130,10 @@ trees) is not built yet either.
 1. **Combined (Trilogy) or separate sciences?** With the owner.
 2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
 3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
-4. **Code not yet matching the rule** (routed to S5 by the lead): the content validator's
-   location-only rule covers Pearson and OCR but not AQA, and AQA is still on the quote checker's
-   list of official hosts.
-5. The app does not read `separate_only` yet.
+4. The app does not read `separate_only` yet.
+
+Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA citation and
+`aqa.org.uk` is no longer among the quote checker's hosts.
 
 ## Planned order
 

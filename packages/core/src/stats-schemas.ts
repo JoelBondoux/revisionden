@@ -23,6 +23,35 @@ const BucketValueSchema = z.object({ start: LocalDate, label: z.string(), value:
 const Compared = <T extends z.ZodTypeAny>(value: T) =>
   z.object({ value, previous: value }).strict();
 
+/** F36: a subject taken just for interest, shown under For fun: mastery only, never a grade. */
+const ForFunSubjectSchema = z
+  .object({ subjectId: z.string(), name: z.string(), mastery: Percent, change: z.number().int() })
+  .strict();
+
+/**
+ * F36: interest subjects never count in grading or study effort; they are shown apart. Missing in
+ * a response from an older API, which means no interest subjects.
+ */
+export const StudentForFunSchema = z
+  .object({
+    subjects: z.array(ForFunSubjectSchema),
+    /** Interest answers in the period, and the share right (null with none). */
+    answered: Count,
+    accuracy: Percent.nullable(),
+  })
+  .strict()
+  .optional();
+
+export const ParentForFunSchema = z
+  .object({
+    subjects: z.array(ForFunSubjectSchema),
+    /** Active minutes on interest subjects this week, and the share right (null with none). */
+    activeMinutes: Count,
+    accuracy: Percent.nullable(),
+  })
+  .strict()
+  .optional();
+
 export const StudentStatsSchema = z
   .object({
     period: StatsPeriodSchema,
@@ -53,6 +82,8 @@ export const StudentStatsSchema = z
     }),
     /** Both targets per enrolled subject (workstream K8): the parent's and the child's own. */
     targets: z.array(SubjectTargetSchema),
+    /** F36: interest subjects, apart from the study figures above. */
+    forFun: StudentForFunSchema,
     /** Level progress from the rewards progression (workstream R); null until it lands. */
     level: z
       .object({ level: z.number().int().min(1), xpIntoLevel: Count, xpForNextLevel: Count })
@@ -145,6 +176,8 @@ export const ParentDashboardSchema = z
       })
       .strict(),
     recentActivity: z.array(ActivityEntrySchema).max(10),
+    /** F36: interest subjects, apart from the study figures above. */
+    forFun: ParentForFunSchema,
   })
   .strict();
 export type ParentDashboard = z.infer<typeof ParentDashboardSchema>;

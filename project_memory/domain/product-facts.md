@@ -152,6 +152,11 @@ Tags: #product #rules #limits #defaults
   combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
   the single-science document; its content is covered by another leaf, so no leaf was added.
   Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+- AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
+  forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
+  by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
+  AQA citation (by publisher or `aqa.org.uk` address) and `aqa.org.uk` is not among the quote
+  checker's hosts. No content cited AQA when the rule was added.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -182,7 +187,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; spec stage, not built yet):
+  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -192,10 +197,10 @@ Tags: #product #rules #limits #defaults
   - An interest subject never counts in any grading. It has no target grades and no predicted
     grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
     separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
-    minutes, accuracy, study time, healthy habits) count study subjects only, and interest practice
-    is shown under For fun.
+    minutes, accuracy, study time, answered) count the subjects taken for study now (a subject no longer taken counts nowhere), and interest practice is
+    shown under For fun. Healthy habits (wellbeing) count all practice.
   - It earns XP, streaks, rewards and unlocks as normal.
-  - It may be any subject currently offered, whatever the school year.
+  - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
 
 ## Learning rules
@@ -1019,6 +1024,10 @@ Tags: #product #rules #limits #defaults
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
   two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition; the owner signed off all five on 2026-12-01 (`human-approval`, tool `human:owner`), so all five are verified; quote-check runs on result quotes. More are added by strand.
+  Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
+  review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
+  definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
+  regular polygons, the cube), draft until the owner signs them off; 127 items name them in `relies_on` (template items not yet).
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -1031,7 +1040,15 @@ Tags: #product #rules #limits #defaults
   definition, a passing engine record, or a quoted, not location-only, source by number) is not
   counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
   substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
-  definition or convention; standard rules are declared as facts on the item. A review
+  definition or convention; standard rules are declared as facts on the item. Lead ruling
+  2026-12-08 (#625): an `unsupported_claim` also gives `content` (`fact`, `computation` or
+  `strategy`) and `fact`; a bare computation (content `computation`, empty rule) is never counted,
+  a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
+  a resolving backing (normally a relied-on standard result); a missing or unknown content counts
+  as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
+  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
+  exists (a declared fact at that number, a passing engine record); nothing checks that it states
+  the fact needed. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g23-0101",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "numeric",
     "difficulty": 2,
@@ -100,6 +101,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0102",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "numeric",
     "difficulty": 2,
@@ -199,6 +201,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0103",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "numeric",
     "difficulty": 2,
@@ -298,6 +301,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0104",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "numeric",
     "difficulty": 4,
@@ -401,6 +405,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0105",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "worked_maths",
     "difficulty": 3,
@@ -507,6 +512,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0106",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -598,6 +604,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0107",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -689,6 +696,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0108",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "flashcard",
     "difficulty": 2,
@@ -778,6 +786,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0109",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "flashcard",
     "difficulty": 2,
@@ -867,6 +876,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0110",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "flashcard",
     "difficulty": 2,
@@ -956,6 +966,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0111",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -1047,6 +1058,7 @@
   },
   {
     "id": "gcse-maths-h-g23-0201",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g23",
     "type": "numeric",
     "difficulty": 4,
