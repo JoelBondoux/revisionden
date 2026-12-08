@@ -366,8 +366,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:25Z",
-          "notes": "factual_error (answer): The marked value for x_2 is incorrect. Using x_(n+1)=∛(x_n+5) with x_0=2 gives x_1=∛7≈1.912931 and then x_2=∛(1.912931+5)=∛6.912931≈1.905742, which rounds to 1.906 to 3 decimal places, not 1.905.; factual_error (mark_scheme): The final accuracy mark gives 1.905, but carrying out the iteration correctly gives x_2≈1.905742, so to 3 decimal places the correct answer is 1.906."
+          "at": "2026-12-08T02:50:32Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfZYdtQJDzArR8HT5qFlNtpwl6pq): factual_error (answer): The marked answer 1.905 is not equal to x_2 for the iteration x_(n+1)=∛(x_n+5) with x_0=2. Calculating gives x_1=∛7≈1.912931 and then x_2=∛(1.912931+5)=∛6.912931≈1.904788..., which rounds to 1.905 only to 3 decimal places; as an exact numeric answer field this should not state x_2 equals 1.905 unless the required rounding is explicit in the stored answer format.; factual_error (mark_scheme): The step 'x_1 = ∛7 = 1.91...' is numerically wrong/misleading: ∛7≈1.912931..., so written to 2 decimal places it is 1.91, but with ellipsis '1.91...' it suggests further digits continue after 1.91, which is not a correct decimal expansion notation here. | run 2 (chatcmpl-EsfZdX2pChGCLQimOj6A1gfvuPTxP): factual_error (answer): The marked answer 1.905 is not x_2 for the iteration x_(n+1)=∛(x_n+5) with x_0=2. Computing gives x_1=∛7≈1.912931 and then x_2=∛(1.912931+5)=∛6.912931≈1.905692, which rounds to 1.906 to 3 decimal places.; factual_error (mark_scheme): The final accuracy mark awards 1.905, but x_2≈1.905692, so to 3 decimal places the correct value is 1.906."
         }
       ]
     }
