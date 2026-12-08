@@ -14,6 +14,11 @@
 > misleading? Tick, correct, or strike out. Please note roughly how long the whole list took.
 > The first batch took about 15 minutes for 53 rows.
 
+> **Owner's review (2026-12-08, given to the lead).** "Fully correct as written: 54-94, 96-109."
+> Two rows were reworded to the owner's wording for precision: 95 and 110 (flag "Check,
+> reworded"). No time figure was given for this batch. Still a draft and not content: no approval
+> is recorded, and every row without a permitted source stays draft.
+
 Flags: **DfE** = the DfE document says this itself. **Check** = the writer is less than certain
 of the wording, or it goes beyond what the DfE bullet names. No flag = believed correct, but
 still needs a source. Rows are numbered on from the first batch (1 to 53). All of these topics
@@ -84,12 +89,12 @@ are in both Combined Science and separate Biology, and none is Higher only.
 
 ## DfE-B2.4.1 Xylem and phloem
 
-| #   | Fact                                                                                                                   | Flag  |
-| --- | ---------------------------------------------------------------------------------------------------------------------- | ----- |
-| 92  | Xylem carries water and mineral ions from the roots to the stem and leaves.                                            |       |
-| 93  | Phloem carries dissolved sugars from the leaves to the rest of the plant.                                              |       |
-| 94  | Xylem is made of dead cells joined end to end with no walls between them, forming hollow tubes strengthened by lignin. |       |
-| 95  | Phloem is made of living cells; cell sap moves from one cell to the next through pores in the end walls.               | Check |
+| #   | Fact                                                                                                                                      | Flag            |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| 92  | Xylem carries water and mineral ions from the roots to the stem and leaves.                                                               |                 |
+| 93  | Phloem carries dissolved sugars from the leaves to the rest of the plant.                                                                 |                 |
+| 94  | Xylem is made of dead cells joined end to end with no walls between them, forming hollow tubes strengthened by lignin.                    |                 |
+| 95  | Phloem is made of living cells; dissolved sugars are transported from one cell to the next through pores (sieve plates) in the end walls. | Check, reworded |
 
 ## DfE-B2.4.2 Uptake of water and mineral ions by root hair cells
 
@@ -112,14 +117,14 @@ are in both Combined Science and separate Biology, and none is Higher only.
 
 ## DfE-B2.4.4 Environmental factors and the rate of water uptake
 
-| #   | Fact                                                                                             | Flag  |
-| --- | ------------------------------------------------------------------------------------------------ | ----- |
-| 105 | Light intensity, air movement and temperature affect the rate at which a plant takes up water.   | DfE   |
-| 106 | Transpiration is faster in brighter light, because more stomata are open.                        |       |
-| 107 | Transpiration is faster at a higher temperature, because water evaporates and diffuses faster.   |       |
-| 108 | Transpiration is faster in moving air, because the water vapour around the leaf is carried away. |       |
-| 109 | Transpiration is slower in humid air.                                                            | Check |
-| 110 | A potometer is used to measure the rate at which a shoot takes up water.                         | Check |
+| #   | Fact                                                                                             | Flag            |
+| --- | ------------------------------------------------------------------------------------------------ | --------------- |
+| 105 | Light intensity, air movement and temperature affect the rate at which a plant takes up water.   | DfE             |
+| 106 | Transpiration is faster in brighter light, because more stomata are open.                        |                 |
+| 107 | Transpiration is faster at a higher temperature, because water evaporates and diffuses faster.   |                 |
+| 108 | Transpiration is faster in moving air, because the water vapour around the leaf is carried away. |                 |
+| 109 | Transpiration is slower in humid air.                                                            | Check           |
+| 110 | A potometer is used to estimate the rate of water uptake by a plant shoot.                       | Check, reworded |
 
 ## Notes for the reviewer
 
