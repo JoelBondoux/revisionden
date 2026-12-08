@@ -486,4 +486,3 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (0): none
-

@@ -16,9 +16,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "force = mass x acceleration",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -76,9 +74,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "kinetic energy = 0.5 x mass x (speed) 2",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -136,9 +132,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "momentum = mass x velocity",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -196,9 +190,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "work done = force x distance (along the line of action of the force)",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -256,9 +248,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "power = work done ÷ time",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -316,9 +306,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "efficiency = output energy transfer ÷ input energy transfer",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -376,9 +364,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "gravity force = mass x gravity constant (g)",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -436,9 +422,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "potential energy = mass x height x gravity constant (g)",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -496,9 +480,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "force exerted by a spring = extension x spring constant",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -556,9 +538,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "moment of a force = force x distance (normal to direction of the force)",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -616,9 +596,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "distance travelled = speed x time",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -676,9 +654,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "acceleration = change in velocity ÷ time",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -736,9 +712,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "wave speed = frequency x wavelength",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -796,9 +770,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "charge flow = current x time",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -856,9 +828,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "potential difference = current x resistance",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -916,9 +886,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "power = potential difference x current = (current) 2 x resistance",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -976,9 +944,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "energy transferred = power x time = charge flow x potential difference",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1036,9 +1002,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "density = mass ÷ volume",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1096,9 +1060,7 @@
           "location": "Appendix 1, Equations in physics, list (a) (page 46)",
           "quote": "pressure = force normal to a surface ÷ area of that surface",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1156,9 +1118,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1216,9 +1176,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "change in thermal energy = m x specific heat capacity x change in temperature",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1276,9 +1234,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "thermal energy for a change of state = m x specific latent heat",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1336,9 +1292,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "energy transferred in stretching = 0.5 x spring constant x (extension) 2",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1396,9 +1350,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1456,9 +1408,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "potential difference across primary coil x current in primary coil = potential difference across secondary coil x current in secondary coil",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1516,9 +1466,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1576,9 +1524,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
@@ -1636,9 +1582,7 @@
           "location": "Appendix 1, Equations in physics, list (b) (page 47)",
           "quote": "pressure due to a column of liquid = height of column x density of liquid x g",
           "retrieved_at": "2026-12-08",
-          "supports": [
-            "answer"
-          ],
+          "supports": ["answer"],
           "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
         }
       ],
