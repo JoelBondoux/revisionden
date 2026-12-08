@@ -1082,7 +1082,8 @@ Tags: #product #rules #limits #defaults
   valid on drafts but are checked again under the two-run rule before an item is verified. The
   two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
   about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
-  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). Real
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
+  the next unbacked claim, so more results alone do not shorten the queue. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
