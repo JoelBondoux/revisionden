@@ -1,14 +1,22 @@
 [
   {
     "id": "alevel-maths-e4-0101",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-60"
+    ],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
     "expected_seconds": 70,
     "prompt": "Without a calculator, find the exact value of sec(π/3).",
-    "answer": { "value": "2" },
-    "verify": { "expression": "sec(pi/3)" },
+    "answer": {
+      "value": "2"
+    },
+    "verify": {
+      "expression": "sec(pi/3)"
+    },
     "marks": 1,
     "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
     "explanation": "sec(π/3) = 1/cos(π/3) = 1 ÷ (1/2) = 2.",
@@ -18,7 +26,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [
@@ -76,14 +87,23 @@
   },
   {
     "id": "alevel-maths-e4-0102",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-exact-values-30"
+    ],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
     "expected_seconds": 80,
     "prompt": "Without a calculator, find the exact value of cosec(7π/6).",
-    "answer": { "value": "-2" },
-    "verify": { "expression": "cosec(7pi/6)" },
+    "answer": {
+      "value": "-2"
+    },
+    "verify": {
+      "expression": "cosec(7pi/6)"
+    },
     "marks": 1,
     "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
     "explanation": "7π/6 is π/6 past π, in the third quadrant, where sine is negative: sin(7π/6) = -sin(π/6) = -1/2. So cosec(7π/6) = 1 ÷ (-1/2) = -2.",
@@ -93,7 +113,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [
@@ -151,14 +174,23 @@
   },
   {
     "id": "alevel-maths-e4-0103",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-45"
+    ],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e4-lp-reciprocal-functions",
     "expected_seconds": 80,
     "prompt": "Without a calculator, find the exact value of cot(3π/4).",
-    "answer": { "value": "-1" },
-    "verify": { "expression": "cot(3pi/4)" },
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "cot(3pi/4)"
+    },
     "marks": 1,
     "hint": "sec is 1 over cos, cosec is 1 over sin and cot is 1 over tan. Find the sin, cos or tan first, then turn it upside down.",
     "explanation": "tan(3π/4) = -tan(π/4) = -1, because 3π/4 is in the second quadrant where tangent is negative. So cot(3π/4) = 1 ÷ (-1) = -1.",
@@ -168,7 +200,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [
@@ -226,14 +261,20 @@
   },
   {
     "id": "alevel-maths-e4-0104",
+    "relies_on": ["alevel-maths-result-inverse-trig-ranges", "alevel-maths-result-exact-values-30"],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e4-lp-inverse-functions",
     "expected_seconds": 80,
     "prompt": "Without a calculator, find the exact value of arcsin(1/2)/π. Give your answer as a fraction.",
-    "answer": { "value": "1/6", "form": "fraction" },
-    "verify": { "expression": "arcsin(1/2)/pi" },
+    "answer": {
+      "value": "1/6",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arcsin(1/2)/pi"
+    },
     "marks": 1,
     "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
     "explanation": "sin(π/6) = 1/2 and π/6 is between -π/2 and π/2, so arcsin(1/2) = π/6. Dividing by π gives 1/6.",
@@ -305,14 +346,24 @@
   },
   {
     "id": "alevel-maths-e4-0105",
+    "relies_on": [
+      "alevel-maths-result-inverse-trig-ranges",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-60"
+    ],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e4-lp-inverse-functions",
     "expected_seconds": 90,
     "prompt": "Without a calculator, find the exact value of arccos(-1/2)/π. Give your answer as a fraction.",
-    "answer": { "value": "2/3", "form": "fraction" },
-    "verify": { "expression": "arccos(-1/2)/pi" },
+    "answer": {
+      "value": "2/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arccos(-1/2)/pi"
+    },
     "marks": 1,
     "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
     "explanation": "cos(2π/3) = -1/2 and 2π/3 is between 0 and π, so arccos(-1/2) = 2π/3. Dividing by π gives 2/3.",
@@ -384,14 +435,24 @@
   },
   {
     "id": "alevel-maths-e4-0106",
+    "relies_on": [
+      "alevel-maths-result-inverse-trig-ranges",
+      "alevel-maths-result-negative-angles",
+      "alevel-maths-result-exact-values-45"
+    ],
     "topic": "alevel-maths-e4",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e4-lp-inverse-functions",
     "expected_seconds": 90,
     "prompt": "Without a calculator, find the exact value of arctan(-1)/π. Give your answer as a fraction.",
-    "answer": { "value": "-1/4", "form": "fraction" },
-    "verify": { "expression": "arctan(-1)/pi" },
+    "answer": {
+      "value": "-1/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "arctan(-1)/pi"
+    },
     "marks": 1,
     "hint": "arcsin and arctan give an angle from -π/2 to π/2, and arccos gives an angle from 0 to π. Find the angle in that range whose sin, cos or tan is the number given.",
     "explanation": "tan(-π/4) = -1 and -π/4 is between -π/2 and π/2, so arctan(-1) = -π/4. Dividing by π gives -1/4.",
@@ -463,13 +524,21 @@
   },
   {
     "id": "alevel-maths-e4-0107",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
     "topic": "alevel-maths-e4",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
     "expected_seconds": 120,
     "prompt": "Solve sec x = -2 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["120", "240"] },
+    "answer": {
+      "solutions": ["120", "240"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sec(x) = -2",
@@ -485,7 +554,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [
@@ -543,13 +615,20 @@
   },
   {
     "id": "alevel-maths-e4-0108",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x"
+    ],
     "topic": "alevel-maths-e4",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
     "expected_seconds": 120,
     "prompt": "Solve cosec x = 2 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["30", "150"] },
+    "answer": {
+      "solutions": ["30", "150"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cosec(x) = 2",
@@ -565,7 +644,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [
@@ -623,13 +705,21 @@
   },
   {
     "id": "alevel-maths-e4-0109",
+    "relies_on": [
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-45",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e4",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e4-lp-equations-with-reciprocal-functions",
     "expected_seconds": 130,
     "prompt": "Solve cot x = -1 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["135", "315"] },
+    "answer": {
+      "solutions": ["135", "315"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cot(x) = -1",
@@ -645,7 +735,10 @@
       {
         "statement": "sec x = 1/cos x, cosec x = 1/sin x and cot x = cos x/sin x.",
         "ask": "How are sec x, cosec x and cot x defined in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)cosec(x)cot(x) = 1/sin(x)^2"
+        }
       }
     ],
     "citations": [

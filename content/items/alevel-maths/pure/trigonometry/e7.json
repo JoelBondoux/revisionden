@@ -1,13 +1,16 @@
 [
   {
     "id": "alevel-maths-e7-0101",
+    "relies_on": ["alevel-maths-result-angles-360-minus-x"],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
     "expected_seconds": 130,
     "prompt": "Solve cos x = -0.3 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["107.5", "252.5"] },
+    "answer": {
+      "solutions": ["107.5", "252.5"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cos(x) = -0.3",
@@ -75,13 +78,16 @@
   },
   {
     "id": "alevel-maths-e7-0102",
+    "relies_on": ["alevel-maths-result-angles-180-plus-x"],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
     "expected_seconds": 130,
     "prompt": "Solve tan x = -1.5 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["123.7", "303.7"] },
+    "answer": {
+      "solutions": ["123.7", "303.7"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "tan(x) = -1.5",
@@ -149,13 +155,16 @@
   },
   {
     "id": "alevel-maths-e7-0103",
+    "relies_on": ["alevel-maths-result-exact-values-30", "alevel-maths-result-angles-180-minus-x"],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
     "expected_seconds": 120,
     "prompt": "x is measured in radians. Solve 2sin x = 1 for 0 ≤ x ≤ 2π. Give your answers in terms of π, writing π as pi.",
-    "answer": { "solutions": ["pi/6", "5pi/6"] },
+    "answer": {
+      "solutions": ["pi/6", "5pi/6"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "2sin(x) = 1",
@@ -222,13 +231,21 @@
   },
   {
     "id": "alevel-maths-e7-0104",
+    "relies_on": [
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-quadratic-equations",
     "expected_seconds": 200,
     "prompt": "Solve 2sin^2 x - sin x - 1 = 0 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["90", "210", "330"] },
+    "answer": {
+      "solutions": ["90", "210", "330"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "2sin(x)^2 - sin(x) - 1 = 0",
@@ -295,13 +312,20 @@
   },
   {
     "id": "alevel-maths-e7-0105",
+    "relies_on": [
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-360-minus-x",
+      "alevel-maths-result-exact-values-quarter-turns"
+    ],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-quadratic-equations",
     "expected_seconds": 200,
     "prompt": "Solve 2cos^2 x + cos x - 1 = 0 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["60", "180", "300"] },
+    "answer": {
+      "solutions": ["60", "180", "300"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "2cos(x)^2 + cos(x) - 1 = 0",
@@ -368,13 +392,21 @@
   },
   {
     "id": "alevel-maths-e7-0106",
+    "relies_on": [
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-quadratic-equations",
     "expected_seconds": 180,
     "prompt": "Solve 4sin^2 x = 1 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["30", "150", "210", "330"] },
+    "answer": {
+      "solutions": ["30", "150", "210", "330"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "4sin(x)^2 = 1",
@@ -441,13 +473,20 @@
   },
   {
     "id": "alevel-maths-e7-0107",
+    "relies_on": [
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-sin-and-cos-repeat-every-360"
+    ],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
     "expected_seconds": 180,
     "prompt": "Solve sin 3x = 1/2 for 0° ≤ x ≤ 180°.",
-    "answer": { "solutions": ["10", "50", "130", "170"] },
+    "answer": {
+      "solutions": ["10", "50", "130", "170"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sin(3x) = 1/2",
@@ -514,13 +553,21 @@
   },
   {
     "id": "alevel-maths-e7-0108",
+    "relies_on": [
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-sin-and-cos-repeat-every-360"
+    ],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
     "expected_seconds": 180,
     "prompt": "Solve cos 2x = -1/2 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["60", "120", "240", "300"] },
+    "answer": {
+      "solutions": ["60", "120", "240", "300"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cos(2x) = -1/2",
@@ -587,13 +634,16 @@
   },
   {
     "id": "alevel-maths-e7-0109",
+    "relies_on": ["alevel-maths-result-exact-values-45", "alevel-maths-result-angles-180-plus-x"],
     "topic": "alevel-maths-e7",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
     "expected_seconds": 160,
     "prompt": "Solve tan 2x = 1 for 0° ≤ x ≤ 180°.",
-    "answer": { "solutions": ["22.5", "112.5"] },
+    "answer": {
+      "solutions": ["22.5", "112.5"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "tan(2x) = 1",

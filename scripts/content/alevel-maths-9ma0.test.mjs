@@ -340,3 +340,28 @@ test('a trigonometric equation item states its interval and the unit of the angl
     assert.match(d.prompt, d.verify.unit === 'degrees' ? /°/ : /π|radians/, d.id);
   }
 });
+
+test('A-Level Maths standard results are engine proofs or definitions, and trigonometry items name them', () => {
+  const file = content.standardResults.find(({ data }) => data.subject === 'alevel-maths');
+  assert.ok(file, 'no content/standard-results/alevel-maths.json');
+  const results = new Map(file.data.results.map((r) => [r.id, r]));
+  assert.ok(results.size >= 20, `only ${results.size} results`);
+  for (const r of results.values()) {
+    assert.match(r.id, /^alevel-maths-result-/, r.id);
+    // No paid check stands behind any of them: an engine proof, or a definition a person approves.
+    assert.ok(['engine', 'definition'].includes(r.route), `${r.id} uses route ${r.route}`);
+    if (r.route === 'engine') assert.ok(r.engine?.kind, `${r.id} has no engine proof`);
+    else assert.equal(r.needs_human_approval, true, r.id);
+    const shown = [r.statement, r.ask, r.engine, r.citations];
+    assert.doesNotMatch(JSON.stringify(shown), /pearson|edexcel/i, `${r.id} names the board`);
+  }
+  const strand = items.filter((d) => /^alevel-maths-e\d$/.test(d.topic));
+  const relying = strand.filter((d) => d.relies_on?.length);
+  assert.ok(relying.length >= 45, `only ${relying.length} items rely on a standard result`);
+  for (const d of relying) {
+    for (const id of d.relies_on) assert.ok(results.has(id), `${d.id} relies on unknown ${id}`);
+  }
+  // Every result is used: none is declared for its own sake.
+  const used = new Set(relying.flatMap((d) => d.relies_on));
+  for (const id of results.keys()) assert.ok(used.has(id), `${id} backs no item`);
+});

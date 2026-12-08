@@ -7,7 +7,9 @@
     "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
     "expected_seconds": 60,
     "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = sin 4x.",
-    "answer": { "value": "90" },
+    "answer": {
+      "value": "90"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "sin(4x)",
@@ -93,7 +95,9 @@
     "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
     "expected_seconds": 70,
     "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = 3cos(x/2).",
-    "answer": { "value": "720" },
+    "answer": {
+      "value": "720"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "3cos(x/2)",
@@ -179,7 +183,9 @@
     "learning_point": "alevel-maths-e3-lp-the-period-of-a-graph",
     "expected_seconds": 60,
     "prompt": "x is measured in degrees. Find the period, in degrees, of the graph of y = tan 3x.",
-    "answer": { "value": "60" },
+    "answer": {
+      "value": "60"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "tan(3x)",
@@ -265,7 +271,9 @@
     "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
     "expected_seconds": 60,
     "prompt": "x is measured in degrees. Find the greatest value of y = 5 + 2sin x.",
-    "answer": { "value": "7" },
+    "answer": {
+      "value": "7"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "5 + 2sin(x)",
@@ -351,7 +359,9 @@
     "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
     "expected_seconds": 80,
     "prompt": "x is measured in degrees. Find the least value of y = 3 - 5cos 2x.",
-    "answer": { "value": "-2" },
+    "answer": {
+      "value": "-2"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "3 - 5cos(2x)",
@@ -437,7 +447,9 @@
     "learning_point": "alevel-maths-e3-lp-greatest-and-least-values",
     "expected_seconds": 80,
     "prompt": "x is measured in degrees. Find the greatest value of y = 2sin(x + 30) - 5.",
-    "answer": { "value": "-3" },
+    "answer": {
+      "value": "-3"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "2sin(x + 30) - 5",
@@ -517,14 +529,19 @@
   },
   {
     "id": "alevel-maths-e3-0107",
+    "relies_on": ["alevel-maths-result-angles-180-minus-x", "alevel-maths-result-exact-values-60"],
     "topic": "alevel-maths-e3",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e3-lp-exact-values",
     "expected_seconds": 70,
     "prompt": "Without a calculator, find the exact value of cos(2π/3).",
-    "answer": { "value": "-1/2" },
-    "verify": { "expression": "cos(2pi/3)" },
+    "answer": {
+      "value": "-1/2"
+    },
+    "verify": {
+      "expression": "cos(2pi/3)"
+    },
     "marks": 1,
     "hint": "Use the exact values for π/6, π/4 and π/3, then decide the sign from the quadrant the angle is in.",
     "explanation": "2π/3 is in the second quadrant, where cosine is negative, and it is π/3 short of π. So cos(2π/3) = -cos(π/3) = -1/2.",
@@ -534,7 +551,11 @@
       {
         "statement": "cos(π/3) = 1/2.",
         "ask": "What is the exact value of cos(π/3)?",
-        "engine": { "kind": "expression", "expression": "cos(pi/3)", "answer": "1/2" }
+        "engine": {
+          "kind": "expression",
+          "expression": "cos(pi/3)",
+          "answer": "1/2"
+        }
       }
     ],
     "citations": [
@@ -592,14 +613,19 @@
   },
   {
     "id": "alevel-maths-e3-0108",
+    "relies_on": ["alevel-maths-result-angles-180-minus-x", "alevel-maths-result-exact-values-45"],
     "topic": "alevel-maths-e3",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e3-lp-exact-values",
     "expected_seconds": 70,
     "prompt": "Without a calculator, find the exact value of tan(3π/4).",
-    "answer": { "value": "-1" },
-    "verify": { "expression": "tan(3pi/4)" },
+    "answer": {
+      "value": "-1"
+    },
+    "verify": {
+      "expression": "tan(3pi/4)"
+    },
     "marks": 1,
     "hint": "Use the exact values for π/6, π/4 and π/3, then decide the sign from the quadrant the angle is in.",
     "explanation": "3π/4 is in the second quadrant, where tangent is negative, and it is π/4 short of π. So tan(3π/4) = -tan(π/4) = -1.",
@@ -609,7 +635,11 @@
       {
         "statement": "tan(π/4) = 1.",
         "ask": "What is the exact value of tan(π/4)?",
-        "engine": { "kind": "expression", "expression": "tan(pi/4)", "answer": "1" }
+        "engine": {
+          "kind": "expression",
+          "expression": "tan(pi/4)",
+          "answer": "1"
+        }
       }
     ],
     "citations": [
@@ -667,14 +697,20 @@
   },
   {
     "id": "alevel-maths-e3-0109",
+    "relies_on": ["alevel-maths-result-exact-values-60", "alevel-maths-result-exact-values-30"],
     "topic": "alevel-maths-e3",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e3-lp-exact-values",
     "expected_seconds": 90,
     "prompt": "Without a calculator, find the exact value of sin(π/3)cos(π/6). Give your answer as a fraction.",
-    "answer": { "value": "3/4", "form": "fraction" },
-    "verify": { "expression": "sin(pi/3)cos(pi/6)" },
+    "answer": {
+      "value": "3/4",
+      "form": "fraction"
+    },
+    "verify": {
+      "expression": "sin(pi/3)cos(pi/6)"
+    },
     "marks": 1,
     "hint": "Write down the exact values of sin(π/3) and cos(π/6), then multiply them.",
     "explanation": "sin(π/3) = √3/2 and cos(π/6) = √3/2. Their product is (√3 × √3)/(2 × 2) = 3/4.",

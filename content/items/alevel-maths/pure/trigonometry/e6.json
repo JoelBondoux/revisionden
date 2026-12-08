@@ -1,13 +1,21 @@
 [
   {
     "id": "alevel-maths-e6-0101",
+    "relies_on": [
+      "alevel-maths-result-sin-double-angle",
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x"
+    ],
     "topic": "alevel-maths-e6",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e6-lp-double-angle-equations",
     "expected_seconds": 200,
     "prompt": "Solve sin 2x = cos x for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["30", "90", "150", "270"] },
+    "answer": {
+      "solutions": ["30", "90", "150", "270"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sin(2x) = cos(x)",
@@ -23,7 +31,10 @@
       {
         "statement": "sin 2x = 2 sin x cos x for every x.",
         "ask": "What is the double angle formula for sin 2x?",
-        "engine": { "kind": "identity", "equation": "sin(2x) = 2sin(x)cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(2x) = 2sin(x)cos(x)"
+        }
       }
     ],
     "citations": [
@@ -81,13 +92,21 @@
   },
   {
     "id": "alevel-maths-e6-0102",
+    "relies_on": [
+      "alevel-maths-result-cos-double-angle",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-quarter-turns"
+    ],
     "topic": "alevel-maths-e6",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e6-lp-double-angle-equations",
     "expected_seconds": 220,
     "prompt": "Solve cos 2x + 3sin x = 2 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["30", "90", "150"] },
+    "answer": {
+      "solutions": ["30", "90", "150"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cos(2x) + 3sin(x) = 2",
@@ -164,13 +183,23 @@
   },
   {
     "id": "alevel-maths-e6-0103",
+    "relies_on": [
+      "alevel-maths-result-cos-double-angle",
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-sin-and-cos-repeat-every-360",
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
     "topic": "alevel-maths-e6",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e6-lp-double-angle-equations",
     "expected_seconds": 220,
     "prompt": "Solve cos 2x = cos x for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["0", "120", "240", "360"] },
+    "answer": {
+      "solutions": ["0", "120", "240", "360"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cos(2x) = cos(x)",
@@ -247,13 +276,16 @@
   },
   {
     "id": "alevel-maths-e6-0104",
+    "relies_on": ["alevel-maths-result-cos-addition"],
     "topic": "alevel-maths-e6",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e6-lp-r-alpha-form",
     "expected_seconds": 120,
     "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of R.",
-    "answer": { "value": "5" },
+    "answer": {
+      "value": "5"
+    },
     "verify": {
       "method": "harmonic_form",
       "expression": "3cos(x) + 4sin(x)",
@@ -335,13 +367,17 @@
   },
   {
     "id": "alevel-maths-e6-0105",
+    "relies_on": ["alevel-maths-result-cos-addition"],
     "topic": "alevel-maths-e6",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e6-lp-r-alpha-form",
     "expected_seconds": 140,
     "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "53.1", "decimal_places": 1 },
+    "answer": {
+      "value": "53.1",
+      "decimal_places": 1
+    },
     "verify": {
       "method": "harmonic_form",
       "expression": "3cos(x) + 4sin(x)",
@@ -423,13 +459,17 @@
   },
   {
     "id": "alevel-maths-e6-0106",
+    "relies_on": ["alevel-maths-result-sin-addition"],
     "topic": "alevel-maths-e6",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e6-lp-r-alpha-form",
     "expected_seconds": 140,
     "prompt": "5sin x + 12cos x can be written as R sin(x + α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "67.4", "decimal_places": 1 },
+    "answer": {
+      "value": "67.4",
+      "decimal_places": 1
+    },
     "verify": {
       "method": "harmonic_form",
       "expression": "5sin(x) + 12cos(x)",
@@ -511,6 +551,7 @@
   },
   {
     "id": "alevel-maths-e6-0107",
+    "relies_on": ["alevel-maths-result-sin-addition", "alevel-maths-result-exact-values-30"],
     "topic": "alevel-maths-e6",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -523,7 +564,9 @@
       "(√3/2)sin x - (1/2)cos x",
       "(√3/2)sin x + (1/2)cos x"
     ],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
     "explanation": "sin(x + π/6) = sin x cos(π/6) + cos x sin(π/6). cos(π/6) = √3/2 and sin(π/6) = 1/2, so this is (√3/2)sin x + (1/2)cos x.",
@@ -533,12 +576,18 @@
       {
         "statement": "sin(A + B) = sin A cos B + cos A sin B for all A and B.",
         "ask": "What is the addition formula for sin(A + B)?",
-        "engine": { "kind": "identity", "equation": "sin(x + y) = sin(x)cos(y) + cos(x)sin(y)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x + y) = sin(x)cos(y) + cos(x)sin(y)"
+        }
       },
       {
         "statement": "sin(x + π/6) = (√3/2)sin x + (1/2)cos x for every x.",
         "ask": "How does sin(x + π/6) expand in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "sin(x + pi/6) = sqrt(3)sin(x)/2 + cos(x)/2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x + pi/6) = sqrt(3)sin(x)/2 + cos(x)/2"
+        }
       }
     ],
     "citations": [
@@ -596,6 +645,7 @@
   },
   {
     "id": "alevel-maths-e6-0108",
+    "relies_on": ["alevel-maths-result-cos-addition", "alevel-maths-result-exact-values-60"],
     "topic": "alevel-maths-e6",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -608,7 +658,9 @@
       "(√3/2)cos x + (1/2)sin x",
       "cos x - 1/2"
     ],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
     "explanation": "cos(x - π/3) = cos x cos(π/3) + sin x sin(π/3). cos(π/3) = 1/2 and sin(π/3) = √3/2, so this is (1/2)cos x + (√3/2)sin x.",
@@ -618,12 +670,18 @@
       {
         "statement": "cos(A - B) = cos A cos B + sin A sin B for all A and B.",
         "ask": "What is the formula for cos(A - B)?",
-        "engine": { "kind": "identity", "equation": "cos(x - y) = cos(x)cos(y) + sin(x)sin(y)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "cos(x - y) = cos(x)cos(y) + sin(x)sin(y)"
+        }
       },
       {
         "statement": "cos(x - π/3) = (1/2)cos x + (√3/2)sin x for every x.",
         "ask": "How does cos(x - π/3) expand in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "cos(x - pi/3) = cos(x)/2 + sqrt(3)sin(x)/2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "cos(x - pi/3) = cos(x)/2 + sqrt(3)sin(x)/2"
+        }
       }
     ],
     "citations": [
@@ -681,6 +739,7 @@
   },
   {
     "id": "alevel-maths-e6-0109",
+    "relies_on": ["alevel-maths-result-tan-addition", "alevel-maths-result-exact-values-45"],
     "topic": "alevel-maths-e6",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -693,7 +752,9 @@
       "1 + tan x",
       "(tan x - 1)/(tan x + 1)"
     ],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
     "explanation": "tan(x + π/4) = (tan x + tan(π/4))/(1 - tan x tan(π/4)). tan(π/4) = 1, so this is (1 + tan x)/(1 - tan x).",
@@ -703,7 +764,10 @@
       {
         "statement": "tan(A + B) = (tan A + tan B)/(1 - tan A tan B) wherever both sides are defined.",
         "ask": "What is the addition formula for tan(A + B)?",
-        "engine": { "kind": "identity", "equation": "tan(x + pi/4) = (tan(x) + 1)/(1 - tan(x))" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x + pi/4) = (tan(x) + 1)/(1 - tan(x))"
+        }
       }
     ],
     "citations": [

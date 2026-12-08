@@ -584,6 +584,33 @@ has a hint and an explanation. Written engine-first: the trigonometry methods (`
   about quadrants, which this item does not need); E1 0106 names the inverse cosine. All four
   still fail on "unsupported claim" only.
 
+### Standard results for trigonometry (2026-12-08)
+
+The 50 adversarial review failures above are all steps the short DfE quotes do not carry. On the
+lead's ruling they are answered with shared standard results, not rewording and not another
+review run: `content/standard-results/alevel-maths.json` declares 22, and 51 of the 73 items name
+the ones their working leans on in `relies_on`.
+
+- **20 by the engine route** (an `identity` proof each, recorded with
+  `pnpm content:results --engine --write`): exact values at 30°, 45° and 60° and at the quarter
+  turns; sin and cos of 180° - x, 180° + x, 360° - x and -x (which give the sign in each
+  quadrant and the period of tan); sin and cos repeating every 360°; sin² + cos² = 1; tan as sin
+  over cos; the sec² and cosec² identities; the double angle formulae; the addition formulae for
+  sin, cos and tan; the cosine rule (by coordinates); and the difference of two squares. Where a
+  result states several facts, the proof adds the squares of every difference, which is zero only
+  if each one is; the build confirmed a wrong value makes that proof fail.
+- **2 by the definition route** (individual approval): what sec, cosec and cot mean, and the
+  ranges of arcsin, arccos and arctan.
+- **All 22 are draft** until the owner signs off the list (`docs/STANDARD_RESULTS_SIGNOFF.md`).
+  No paid model check was run for them, and the item reviews were not run again, so the review
+  records above still describe the items as reviewed without these results.
+- **Not declared**, because neither the engine nor a DfE quote can back them yet: the sine rule
+  and the triangle area formula (the DfE text names them without stating them), arc length and
+  sector area, the small angle approximations (the DfE text states them, but in typeset maths
+  that does not extract cleanly, and the quote route needs a paid check), the greatest and least
+  values of sin and cos, and "a product is zero only when a factor is zero". The items keep
+  their own `facts` for these, each with an engine proof by example.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation

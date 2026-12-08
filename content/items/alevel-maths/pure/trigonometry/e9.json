@@ -7,7 +7,9 @@
     "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
     "expected_seconds": 100,
     "prompt": "In a model, the depth of water in a harbour is d = 6 + 2.5sin(30x) metres, where x is the time in hours after midnight and the angle is in degrees. Find the greatest depth of water, in metres.",
-    "answer": { "value": "8.5" },
+    "answer": {
+      "value": "8.5"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "6 + 2.5sin(30x)",
@@ -93,7 +95,9 @@
     "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
     "expected_seconds": 110,
     "prompt": "In a model, the depth of water in a harbour is d = 6 + 2.5sin(30x) metres, where x is the time in hours after midnight and the angle is in degrees. Find the time, in hours, between one high tide and the next.",
-    "answer": { "value": "12" },
+    "answer": {
+      "value": "12"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "6 + 2.5sin(30x)",
@@ -179,7 +183,9 @@
     "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
     "expected_seconds": 110,
     "prompt": "In a model, the height of a seat on a big wheel is h = 12 - 10cos(6x) metres, where x is the time in seconds after the ride starts and the angle is in degrees. Find the least height of the seat, in metres.",
-    "answer": { "value": "2" },
+    "answer": {
+      "value": "2"
+    },
     "verify": {
       "method": "trig_graph",
       "function": "12 - 10cos(6x)",
@@ -259,13 +265,16 @@
   },
   {
     "id": "alevel-maths-e9-0104",
+    "relies_on": ["alevel-maths-result-cos-addition"],
     "topic": "alevel-maths-e9",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e9-lp-models-with-sine-and-cosine",
     "expected_seconds": 150,
     "prompt": "A particle moves along a line with velocity v = 3cos t + 4sin t metres per second, where t is the time in seconds and the angle is in radians. By writing v in the form R cos(t - α), find the greatest velocity of the particle, in metres per second.",
-    "answer": { "value": "5" },
+    "answer": {
+      "value": "5"
+    },
     "verify": {
       "method": "harmonic_form",
       "expression": "3cos(t) + 4sin(t)",
@@ -348,13 +357,21 @@
   },
   {
     "id": "alevel-maths-e9-0105",
+    "relies_on": [
+      "alevel-maths-result-cosine-rule",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-exact-values-60"
+    ],
     "topic": "alevel-maths-e9",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
     "expected_seconds": 170,
     "prompt": "Two forces of 5 N and 8 N act on a particle, and the angle between them is 60°. Drawn nose to tail, the forces and their resultant make a triangle in which the angle between the 5 N and 8 N sides is 120°. Find the size of the resultant, in newtons. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "11.4", "significant_figures": 3 },
+    "answer": {
+      "value": "11.4",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "a": "5",
@@ -438,13 +455,20 @@
   },
   {
     "id": "alevel-maths-e9-0106",
+    "relies_on": [
+      "alevel-maths-result-cosine-rule",
+      "alevel-maths-result-exact-values-quarter-turns"
+    ],
     "topic": "alevel-maths-e9",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
     "expected_seconds": 170,
     "prompt": "Two forces of 6 N and 10 N act on a particle, and the angle between them is 90°. Drawn nose to tail, the forces and their resultant make a triangle in which the angle between the 6 N and 10 N sides is 90°. Find the size of the resultant, in newtons. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "11.7", "significant_figures": 3 },
+    "answer": {
+      "value": "11.7",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "a": "6",
@@ -528,13 +552,17 @@
   },
   {
     "id": "alevel-maths-e9-0107",
+    "relies_on": ["alevel-maths-result-cosine-rule"],
     "topic": "alevel-maths-e9",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e9-lp-forces-and-displacements",
     "expected_seconds": 170,
     "prompt": "A boat sails 7 km in a straight line, turns, and sails 10 km in a straight line. The angle between the two legs of the journey, measured inside the triangle they make with the line back to the start, is 100°. Find the distance of the boat from its starting point, in km. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "13.2", "significant_figures": 3 },
+    "answer": {
+      "value": "13.2",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "a": "7",

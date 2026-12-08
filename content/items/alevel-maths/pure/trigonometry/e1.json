@@ -7,7 +7,10 @@
     "learning_point": "alevel-maths-e1-lp-the-sine-rule",
     "expected_seconds": 120,
     "prompt": "In triangle ABC, angle A = 40°, angle B = 75° and the side BC, opposite A, is 8 cm. Find the length of the side AC, opposite B, in cm. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "12.0", "significant_figures": 3 },
+    "answer": {
+      "value": "12.0",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "A": "40",
@@ -97,7 +100,10 @@
     "learning_point": "alevel-maths-e1-lp-the-sine-rule",
     "expected_seconds": 120,
     "prompt": "In triangle ABC, angle A = 50°, angle C = 60° and the side AB, opposite C, is 10 cm. Find the length of the side BC, opposite A, in cm. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "8.85", "significant_figures": 3 },
+    "answer": {
+      "value": "8.85",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "A": "50",
@@ -187,7 +193,10 @@
     "learning_point": "alevel-maths-e1-lp-the-sine-rule",
     "expected_seconds": 150,
     "prompt": "In triangle ABC, the side opposite A is 7 cm, the side opposite B is 10 cm and angle B = 65°. Find angle A in degrees. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "39.4", "decimal_places": 1 },
+    "answer": {
+      "value": "39.4",
+      "decimal_places": 1
+    },
     "verify": {
       "method": "triangle",
       "a": "7",
@@ -271,13 +280,16 @@
   },
   {
     "id": "alevel-maths-e1-0104",
+    "relies_on": ["alevel-maths-result-cosine-rule", "alevel-maths-result-exact-values-60"],
     "topic": "alevel-maths-e1",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
     "expected_seconds": 120,
     "prompt": "Two sides of a triangle are 5 cm and 8 cm, and the angle between them is 60°. Find the length of the third side, in cm.",
-    "answer": { "value": "7" },
+    "answer": {
+      "value": "7"
+    },
     "verify": {
       "method": "triangle",
       "b": "5",
@@ -361,13 +373,17 @@
   },
   {
     "id": "alevel-maths-e1-0105",
+    "relies_on": ["alevel-maths-result-cosine-rule"],
     "topic": "alevel-maths-e1",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
     "expected_seconds": 140,
     "prompt": "Two sides of a triangle are 6 cm and 9 cm, and the angle between them is 110°. Find the length of the third side, in cm. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "12.4", "significant_figures": 3 },
+    "answer": {
+      "value": "12.4",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "a": "6",
@@ -451,13 +467,17 @@
   },
   {
     "id": "alevel-maths-e1-0106",
+    "relies_on": ["alevel-maths-result-cosine-rule"],
     "topic": "alevel-maths-e1",
     "type": "numeric",
     "difficulty": 3,
     "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
     "expected_seconds": 150,
     "prompt": "The sides of a triangle are 5 cm, 6 cm and 7 cm. Find the largest angle of the triangle, in degrees. Give your answer correct to 1 decimal place.",
-    "answer": { "value": "78.5", "decimal_places": 1 },
+    "answer": {
+      "value": "78.5",
+      "decimal_places": 1
+    },
     "verify": {
       "method": "triangle",
       "a": "5",
@@ -541,13 +561,16 @@
   },
   {
     "id": "alevel-maths-e1-0107",
+    "relies_on": ["alevel-maths-result-exact-values-30"],
     "topic": "alevel-maths-e1",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
     "expected_seconds": 90,
     "prompt": "Two sides of a triangle are 8 cm and 11 cm, and the angle between them is 30°. Find the area of the triangle, in cm^2.",
-    "answer": { "value": "22" },
+    "answer": {
+      "value": "22"
+    },
     "verify": {
       "method": "triangle",
       "a": "8",
@@ -637,7 +660,10 @@
     "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
     "expected_seconds": 100,
     "prompt": "Two sides of a triangle are 7 cm and 9 cm, and the angle between them is 52°. Find the area of the triangle, in cm^2. Give your answer correct to 3 significant figures.",
-    "answer": { "value": "24.8", "significant_figures": 3 },
+    "answer": {
+      "value": "24.8",
+      "significant_figures": 3
+    },
     "verify": {
       "method": "triangle",
       "a": "7",
@@ -721,13 +747,16 @@
   },
   {
     "id": "alevel-maths-e1-0109",
+    "relies_on": ["alevel-maths-result-angles-180-minus-x", "alevel-maths-result-exact-values-30"],
     "topic": "alevel-maths-e1",
     "type": "numeric",
     "difficulty": 2,
     "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
     "expected_seconds": 90,
     "prompt": "Two sides of a triangle are 10 cm and 12 cm, and the angle between them is 150°. Find the area of the triangle, in cm^2.",
-    "answer": { "value": "30" },
+    "answer": {
+      "value": "30"
+    },
     "verify": {
       "method": "triangle",
       "a": "10",
@@ -817,7 +846,9 @@
     "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
     "expected_seconds": 60,
     "prompt": "A sector of a circle has radius 6 cm and angle 1.5 radians. Find the length of its arc, in cm.",
-    "answer": { "value": "9" },
+    "answer": {
+      "value": "9"
+    },
     "verify": {
       "method": "sector",
       "radius": "6",
@@ -905,7 +936,9 @@
     "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
     "expected_seconds": 70,
     "prompt": "A sector of a circle has radius 4 cm and angle 2.5 radians. Find the area of the sector, in cm^2.",
-    "answer": { "value": "20" },
+    "answer": {
+      "value": "20"
+    },
     "verify": {
       "method": "sector",
       "radius": "4",
@@ -993,7 +1026,9 @@
     "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
     "expected_seconds": 80,
     "prompt": "A sector of a circle has radius 6 cm and an arc of length 15 cm. Find the angle of the sector, in radians.",
-    "answer": { "value": "2.5" },
+    "answer": {
+      "value": "2.5"
+    },
     "verify": {
       "method": "sector",
       "radius": "6",

@@ -1,13 +1,22 @@
 [
   {
     "id": "alevel-maths-e5-0101",
+    "relies_on": [
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-360-minus-x",
+      "alevel-maths-result-sin-and-cos-repeat-every-360"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
     "expected_seconds": 200,
     "prompt": "Solve 2sin^2 x + 3cos x = 3 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["0", "60", "300", "360"] },
+    "answer": {
+      "solutions": ["0", "60", "300", "360"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "2sin(x)^2 + 3cos(x) = 3",
@@ -23,7 +32,10 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       }
     ],
     "citations": [
@@ -81,13 +93,20 @@
   },
   {
     "id": "alevel-maths-e5-0102",
+    "relies_on": [
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-exact-values-30",
+      "alevel-maths-result-angles-180-minus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
     "expected_seconds": 200,
     "prompt": "Solve 2cos^2 x = 3sin x for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["30", "150"] },
+    "answer": {
+      "solutions": ["30", "150"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "2cos(x)^2 = 3sin(x)",
@@ -103,7 +122,10 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       }
     ],
     "citations": [
@@ -161,13 +183,20 @@
   },
   {
     "id": "alevel-maths-e5-0103",
+    "relies_on": [
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-sin-and-cos-repeat-every-360"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
     "expected_seconds": 200,
     "prompt": "Solve cos^2 x - sin x = 1 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["0", "180", "270", "360"] },
+    "answer": {
+      "solutions": ["0", "180", "270", "360"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cos(x)^2 - sin(x) = 1",
@@ -183,7 +212,10 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       }
     ],
     "citations": [
@@ -241,13 +273,19 @@
   },
   {
     "id": "alevel-maths-e5-0104",
+    "relies_on": [
+      "alevel-maths-result-tan-is-sin-over-cos",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
     "expected_seconds": 150,
     "prompt": "Solve sin x = 2cos x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["63.4", "243.4"] },
+    "answer": {
+      "solutions": ["63.4", "243.4"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sin(x) = 2cos(x)",
@@ -264,7 +302,10 @@
       {
         "statement": "tan x = sin x / cos x wherever cos x is not zero.",
         "ask": "How is tan x written in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) = sin(x)/cos(x)"
+        }
       }
     ],
     "citations": [
@@ -322,13 +363,19 @@
   },
   {
     "id": "alevel-maths-e5-0105",
+    "relies_on": [
+      "alevel-maths-result-tan-is-sin-over-cos",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
     "expected_seconds": 150,
     "prompt": "Solve 3sin x = cos x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["18.4", "198.4"] },
+    "answer": {
+      "solutions": ["18.4", "198.4"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "3sin(x) = cos(x)",
@@ -345,7 +392,10 @@
       {
         "statement": "tan x = sin x / cos x wherever cos x is not zero.",
         "ask": "How is tan x written in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) = sin(x)/cos(x)"
+        }
       }
     ],
     "citations": [
@@ -403,13 +453,22 @@
   },
   {
     "id": "alevel-maths-e5-0106",
+    "relies_on": [
+      "alevel-maths-result-tan-is-sin-over-cos",
+      "alevel-maths-result-exact-values-quarter-turns",
+      "alevel-maths-result-sin-and-cos-repeat-every-360",
+      "alevel-maths-result-exact-values-60",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
     "expected_seconds": 200,
     "prompt": "Solve tan x = 2sin x for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["0", "60", "180", "300", "360"] },
+    "answer": {
+      "solutions": ["0", "60", "180", "300", "360"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "tan(x) = 2sin(x)",
@@ -425,7 +484,10 @@
       {
         "statement": "tan x = sin x / cos x wherever cos x is not zero.",
         "ask": "How is tan x written in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) = sin(x)/cos(x)"
+        }
       }
     ],
     "citations": [
@@ -483,13 +545,23 @@
   },
   {
     "id": "alevel-maths-e5-0107",
+    "relies_on": [
+      "alevel-maths-result-sec-squared",
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-45",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 2,
     "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
     "expected_seconds": 150,
     "prompt": "Solve sec^2 x = 2 for 0° ≤ x ≤ 360°.",
-    "answer": { "solutions": ["45", "135", "225", "315"] },
+    "answer": {
+      "solutions": ["45", "135", "225", "315"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sec(x)^2 = 2",
@@ -505,7 +577,10 @@
       {
         "statement": "sec^2 x = 1 + tan^2 x wherever cos x is not zero.",
         "ask": "How is sec^2 x related to tan^2 x?",
-        "engine": { "kind": "identity", "equation": "sec(x)^2 = 1 + tan(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)^2 = 1 + tan(x)^2"
+        }
       }
     ],
     "citations": [
@@ -563,13 +638,23 @@
   },
   {
     "id": "alevel-maths-e5-0108",
+    "relies_on": [
+      "alevel-maths-result-sec-squared",
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-45",
+      "alevel-maths-result-angles-180-minus-x",
+      "alevel-maths-result-angles-180-plus-x",
+      "alevel-maths-result-angles-360-minus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
     "expected_seconds": 220,
     "prompt": "Solve sec^2 x = 3 + tan x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["63.4", "135", "243.4", "315"] },
+    "answer": {
+      "solutions": ["63.4", "135", "243.4", "315"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "sec(x)^2 = 3 + tan(x)",
@@ -586,7 +671,10 @@
       {
         "statement": "sec^2 x = 1 + tan^2 x wherever cos x is not zero.",
         "ask": "How is sec^2 x related to tan^2 x?",
-        "engine": { "kind": "identity", "equation": "sec(x)^2 = 1 + tan(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sec(x)^2 = 1 + tan(x)^2"
+        }
       }
     ],
     "citations": [
@@ -644,13 +732,21 @@
   },
   {
     "id": "alevel-maths-e5-0109",
+    "relies_on": [
+      "alevel-maths-result-cosec-squared",
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-exact-values-45",
+      "alevel-maths-result-angles-180-plus-x"
+    ],
     "topic": "alevel-maths-e5",
     "type": "worked_maths",
     "difficulty": 3,
     "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
     "expected_seconds": 220,
     "prompt": "Solve cosec^2 x = 3cot x - 1 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
-    "answer": { "solutions": ["26.6", "45", "206.6", "225"] },
+    "answer": {
+      "solutions": ["26.6", "45", "206.6", "225"]
+    },
     "verify": {
       "method": "trig_solve",
       "equation": "cosec(x)^2 = 3cot(x) - 1",
@@ -667,7 +763,10 @@
       {
         "statement": "cosec^2 x = 1 + cot^2 x wherever sin x is not zero.",
         "ask": "How is cosec^2 x related to cot^2 x?",
-        "engine": { "kind": "identity", "equation": "cosec(x)^2 = 1 + cot(x)^2" }
+        "engine": {
+          "kind": "identity",
+          "equation": "cosec(x)^2 = 1 + cot(x)^2"
+        }
       }
     ],
     "citations": [

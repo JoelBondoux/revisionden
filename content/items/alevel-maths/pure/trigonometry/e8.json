@@ -1,6 +1,10 @@
 [
   {
     "id": "alevel-maths-e8-0101",
+    "relies_on": [
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-sin-double-angle"
+    ],
     "topic": "alevel-maths-e8",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -8,7 +12,9 @@
     "expected_seconds": 130,
     "prompt": "A proof starts from (sin x + cos x)^2 and uses sin^2 x + cos^2 x = 1 and a double angle formula. Which expression does it show (sin x + cos x)^2 is equal to for every x?",
     "options": ["1 + cos 2x", "1 + sin 2x", "1", "sin 2x"],
-    "answer": { "option": 1 },
+    "answer": {
+      "option": 1
+    },
     "marks": 1,
     "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
     "explanation": "(sin x + cos x)^2 = sin^2 x + 2sin x cos x + cos^2 x. sin^2 x + cos^2 x = 1 and 2sin x cos x = sin 2x, so this is 1 + sin 2x.",
@@ -18,17 +24,26 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       },
       {
         "statement": "sin 2x = 2 sin x cos x for every x.",
         "ask": "What is the double angle formula for sin 2x?",
-        "engine": { "kind": "identity", "equation": "sin(2x) = 2sin(x)cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(2x) = 2sin(x)cos(x)"
+        }
       },
       {
         "statement": "(sin x + cos x)^2 = 1 + sin 2x for every x.",
         "ask": "What does (sin x + cos x)^2 simplify to, using a double angle?",
-        "engine": { "kind": "identity", "equation": "(sin(x) + cos(x))^2 = 1 + sin(2x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "(sin(x) + cos(x))^2 = 1 + sin(2x)"
+        }
       }
     ],
     "citations": [
@@ -86,6 +101,11 @@
   },
   {
     "id": "alevel-maths-e8-0102",
+    "relies_on": [
+      "alevel-maths-result-difference-of-two-squares",
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-cos-double-angle"
+    ],
     "topic": "alevel-maths-e8",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -93,7 +113,9 @@
     "expected_seconds": 130,
     "prompt": "A proof starts from cos^4 x - sin^4 x and factorises it as a difference of two squares. Which expression does it show cos^4 x - sin^4 x is equal to for every x?",
     "options": ["sin 2x", "1", "cos 2x", "cos^2 2x"],
-    "answer": { "option": 2 },
+    "answer": {
+      "option": 2
+    },
     "marks": 1,
     "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
     "explanation": "cos^4 x - sin^4 x = (cos^2 x - sin^2 x)(cos^2 x + sin^2 x). The second bracket is 1 and the first is cos 2x, so this is cos 2x.",
@@ -103,7 +125,10 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       },
       {
         "statement": "cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.",
@@ -116,7 +141,10 @@
       {
         "statement": "cos^4 x - sin^4 x = cos 2x for every x.",
         "ask": "What does cos^4 x - sin^4 x simplify to?",
-        "engine": { "kind": "identity", "equation": "cos(x)^4 - sin(x)^4 = cos(2x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "cos(x)^4 - sin(x)^4 = cos(2x)"
+        }
       }
     ],
     "citations": [
@@ -174,6 +202,12 @@
   },
   {
     "id": "alevel-maths-e8-0103",
+    "relies_on": [
+      "alevel-maths-result-tan-is-sin-over-cos",
+      "alevel-maths-result-reciprocal-trig-functions",
+      "alevel-maths-result-sin-squared-plus-cos-squared",
+      "alevel-maths-result-sin-double-angle"
+    ],
     "topic": "alevel-maths-e8",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -181,7 +215,9 @@
     "expected_seconds": 140,
     "prompt": "A proof starts from tan x + cot x, writes both terms with sin x and cos x, and adds the fractions. Which expression does it show tan x + cot x is equal to, wherever both are defined?",
     "options": ["2sec 2x", "cosec 2x", "1", "2cosec 2x"],
-    "answer": { "option": 3 },
+    "answer": {
+      "option": 3
+    },
     "marks": 1,
     "hint": "Start from the more complicated side. Use an identity you know to rewrite it one step at a time until it is the other side.",
     "explanation": "tan x + cot x = sin x/cos x + cos x/sin x = (sin^2 x + cos^2 x)/(sin x cos x) = 1/(sin x cos x). Since sin 2x = 2sin x cos x, this is 2/sin 2x = 2cosec 2x.",
@@ -191,22 +227,34 @@
       {
         "statement": "sin^2 x + cos^2 x = 1 for every x.",
         "ask": "What is sin^2 x + cos^2 x equal to for every x?",
-        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(x)^2 + cos(x)^2 = 1"
+        }
       },
       {
         "statement": "sin 2x = 2 sin x cos x for every x.",
         "ask": "What is the double angle formula for sin 2x?",
-        "engine": { "kind": "identity", "equation": "sin(2x) = 2sin(x)cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "sin(2x) = 2sin(x)cos(x)"
+        }
       },
       {
         "statement": "tan x = sin x / cos x wherever cos x is not zero.",
         "ask": "How is tan x written in terms of sin x and cos x?",
-        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) = sin(x)/cos(x)"
+        }
       },
       {
         "statement": "tan x + cot x = 2cosec 2x wherever both sides are defined.",
         "ask": "What does tan x + cot x simplify to, in terms of the angle 2x?",
-        "engine": { "kind": "identity", "equation": "tan(x) + cot(x) = 2cosec(2x)" }
+        "engine": {
+          "kind": "identity",
+          "equation": "tan(x) + cot(x) = 2cosec(2x)"
+        }
       }
     ],
     "citations": [

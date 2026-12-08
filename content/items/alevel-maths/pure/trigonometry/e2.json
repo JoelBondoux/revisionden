@@ -7,8 +7,13 @@
     "learning_point": "alevel-maths-e2-lp-approximating-an-expression",
     "expected_seconds": 120,
     "prompt": "x is small and measured in radians. Use the small angle approximations to write sin 3x + cos 2x as a quadratic in x.",
-    "answer": { "expression": "1 + 3x - 2x^2" },
-    "verify": { "method": "small_angle", "expression": "sin(3x) + cos(2x)" },
+    "answer": {
+      "expression": "1 + 3x - 2x^2"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "sin(3x) + cos(2x)"
+    },
     "marks": 2,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify.",
     "explanation": "sin 3x ≈ 3x and cos 2x ≈ 1 - (2x)^2/2 = 1 - 2x^2. So sin 3x + cos 2x ≈ 1 + 3x - 2x^2.",
@@ -86,8 +91,13 @@
     "learning_point": "alevel-maths-e2-lp-approximating-an-expression",
     "expected_seconds": 130,
     "prompt": "x is small and measured in radians. Use the small angle approximations to write 4cos x - 3 + tan 2x as a quadratic in x.",
-    "answer": { "expression": "1 + 2x - 2x^2" },
-    "verify": { "method": "small_angle", "expression": "4cos(x) - 3 + tan(2x)" },
+    "answer": {
+      "expression": "1 + 2x - 2x^2"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "4cos(x) - 3 + tan(2x)"
+    },
     "marks": 2,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify.",
     "explanation": "cos x ≈ 1 - x^2/2, so 4cos x ≈ 4 - 2x^2, and tan 2x ≈ 2x. So 4cos x - 3 + tan 2x ≈ 4 - 2x^2 - 3 + 2x = 1 + 2x - 2x^2.",
@@ -165,8 +175,13 @@
     "learning_point": "alevel-maths-e2-lp-approximating-an-expression",
     "expected_seconds": 130,
     "prompt": "x is small and measured in radians. Use the small angle approximations to write cos 4x + 2sin x as a quadratic in x.",
-    "answer": { "expression": "1 + 2x - 8x^2" },
-    "verify": { "method": "small_angle", "expression": "cos(4x) + 2sin(x)" },
+    "answer": {
+      "expression": "1 + 2x - 8x^2"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "cos(4x) + 2sin(x)"
+    },
     "marks": 2,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify.",
     "explanation": "cos 4x ≈ 1 - (4x)^2/2 = 1 - 8x^2 and 2sin x ≈ 2x. So cos 4x + 2sin x ≈ 1 + 2x - 8x^2.",
@@ -244,8 +259,14 @@
     "learning_point": "alevel-maths-e2-lp-approximate-values-of-a-fraction",
     "expected_seconds": 150,
     "prompt": "x is small and measured in radians. Use the small angle approximations to find the number that (1 - cos 2x)/(x sin 3x) is approximately equal to. Give your answer as a fraction.",
-    "answer": { "value": "2/3", "form": "fraction" },
-    "verify": { "method": "small_angle", "expression": "(1 - cos(2x))/(x sin(3x))" },
+    "answer": {
+      "value": "2/3",
+      "form": "fraction"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "(1 - cos(2x))/(x sin(3x))"
+    },
     "marks": 3,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify. The powers of x cancel and leave a number.",
     "explanation": "1 - cos 2x ≈ 1 - (1 - 2x^2) = 2x^2, and x sin 3x ≈ x × 3x = 3x^2. So the fraction is approximately 2x^2 ÷ 3x^2 = 2/3.",
@@ -323,8 +344,13 @@
     "learning_point": "alevel-maths-e2-lp-approximate-values-of-a-fraction",
     "expected_seconds": 110,
     "prompt": "x is small and measured in radians. Use the small angle approximations to find the number that sin 6x/tan 2x is approximately equal to.",
-    "answer": { "value": "3" },
-    "verify": { "method": "small_angle", "expression": "sin(6x)/tan(2x)" },
+    "answer": {
+      "value": "3"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "sin(6x)/tan(2x)"
+    },
     "marks": 2,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify. The powers of x cancel and leave a number.",
     "explanation": "sin 6x ≈ 6x and tan 2x ≈ 2x. So the fraction is approximately 6x ÷ 2x = 3.",
@@ -402,8 +428,13 @@
     "learning_point": "alevel-maths-e2-lp-approximate-values-of-a-fraction",
     "expected_seconds": 150,
     "prompt": "x is small and measured in radians. Use the small angle approximations to find the number that (1 - cos 4x)/(x tan x) is approximately equal to.",
-    "answer": { "value": "8" },
-    "verify": { "method": "small_angle", "expression": "(1 - cos(4x))/(x tan(x))" },
+    "answer": {
+      "value": "8"
+    },
+    "verify": {
+      "method": "small_angle",
+      "expression": "(1 - cos(4x))/(x tan(x))"
+    },
     "marks": 3,
     "hint": "For a small angle in radians, replace sin kx and tan kx by kx, and cos kx by 1 - (kx)^2/2. Then simplify. The powers of x cancel and leave a number.",
     "explanation": "1 - cos 4x ≈ 1 - (1 - 8x^2) = 8x^2, and x tan x ≈ x × x = x^2. So the fraction is approximately 8x^2 ÷ x^2 = 8.",
