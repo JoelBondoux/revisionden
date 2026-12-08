@@ -1026,7 +1026,7 @@ Tags: #product #rules #limits #defaults
   a resolving backing (normally a relied-on standard result); a missing or unknown content counts
   as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
   possible in the hint or explanation. A backing resolves only when the reviewer's
-  `backing_quote` (at least three words, compared with the quote checker's normaliser) is really in it, and a
+  `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
   strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
   limit: the words are proved present, not proved to mean the claim. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review

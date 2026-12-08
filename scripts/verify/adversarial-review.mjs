@@ -328,13 +328,34 @@ function relied(item, numbers, standardResults) {
 // quote checker's (normaliseText: spacing, curly quotes, dashes and minus signs, ligatures); case
 // and words stay exact. At least MIN_BACKING_WORDS words, so a short common phrase cannot match.
 export const MIN_BACKING_WORDS = 3;
+const WORD_CHAR = /[\p{L}\p{N}_]/u;
+const DIGIT = /\p{N}/u;
+
+/** True if the copy of `wanted` at `at` in `source` starts and ends on whole words and numbers. */
+function wholeAt(source, wanted, at) {
+  const before = source[at - 1] ?? '';
+  const after = source[at + wanted.length] ?? '';
+  const afterNext = source[at + wanted.length + 1] ?? '';
+  const first = wanted[0];
+  const last = wanted[wanted.length - 1];
+  if (WORD_CHAR.test(first) && WORD_CHAR.test(before)) return false;
+  // A number starts at its sign, decimal point or thousands separator: "3" is not "-3" or "1.3".
+  if (DIGIT.test(first) && /[-.,]/.test(before)) return false;
+  if (WORD_CHAR.test(last) && WORD_CHAR.test(after)) return false;
+  // "1" does not end "1.5" or "1,500"; a full stop after a number still ends the sentence.
+  if (DIGIT.test(last) && /[.,]/.test(after) && DIGIT.test(afterNext)) return false;
+  return true;
+}
+
 function quotedIn(text, words) {
   if (typeof text !== 'string' || typeof words !== 'string') return false;
   const wanted = normaliseText(words).replace(/\.$/, '');
-  return (
-    wanted.split(' ').filter(Boolean).length >= MIN_BACKING_WORDS &&
-    normaliseText(text).includes(wanted)
-  );
+  if (wanted.split(' ').filter(Boolean).length < MIN_BACKING_WORDS) return false;
+  const source = normaliseText(text);
+  for (let at = source.indexOf(wanted); at !== -1; at = source.indexOf(wanted, at + 1)) {
+    if (wholeAt(source, wanted, at)) return true;
+  }
+  return false;
 }
 
 /**

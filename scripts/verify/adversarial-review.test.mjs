@@ -1146,6 +1146,30 @@ test('the backing quote is compared with the quote checker normaliser', async ()
   assert.equal(await pass(signed, 1, 'and 3 means downhill'), 'fail', 'a dropped sign is a change');
 });
 
+// Lead, 2026-12-08 (stand-in review of #645): words must be whole, so a quote that starts or
+// ends part-way through a word, or part-way through a number, does not resolve.
+test('a backing quote must start and end on whole words and whole numbers', async () => {
+  const target = (statement) => ({ ...item, facts: [{ statement, ask: 'Fixture?' }] });
+  const pass = async (statement, q) =>
+    (await verdict(target(statement), quoting('declared_fact', 1, q))).result;
+  assert.equal(await pass('The triangle is isosceles.', 'angle is isosceles'), 'fail', 'start');
+  assert.equal(await pass('Each side is shorter.', 'Each side is short'), 'fail', 'end');
+  assert.equal(await pass('The triangle is isosceles.', 'triangle is isosceles'), 'pass');
+  assert.equal(await pass('The triangle is isosceles.', 'The triangle is'), 'pass');
+  assert.equal(await pass('The gradient -3 means downhill.', '3 means downhill'), 'fail', 'sign');
+  assert.equal(await pass('Each side is 1.5 cm long.', '5 cm long'), 'fail', 'decimal start');
+  assert.equal(await pass('It holds 1,500 people.', '500 people'), 'fail', 'thousands start');
+  assert.equal(await pass('The total is 1.5 cm.', 'The total is 1'), 'fail', 'decimal end');
+  assert.equal(await pass('The total is 15 cm.', 'The total is 1'), 'fail', 'digit end');
+  assert.equal(await pass('The total is 15. Then stop.', 'The total is 15'), 'pass', 'full stop');
+  assert.equal(await pass('Angle (x) is 30°, so y is 60°.', 'is 30°, so'), 'pass', 'symbols');
+  // A later whole-word copy still counts when an earlier one is part of a longer word.
+  assert.equal(
+    await pass('A triangle is isosceles; an angle is isosceles too.', 'angle is isosceles'),
+    'pass',
+  );
+});
+
 test('a backing quote shorter than the minimum never resolves', async () => {
   const statement = withFacts.facts[1].statement;
   const words = statement.replace(/\.$/, '').split(' ');
