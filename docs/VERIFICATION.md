@@ -128,6 +128,10 @@ expression is computation with an empty rule, not a rule.
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -431,6 +435,13 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 
 `--write` only changes draft content: verified versions are immutable.
 
+**Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
+symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
+`packages/core`): "minutes", "hours", "seconds", "days", "metres", "litres", "grams", "degrees",
+"percent", "pounds", "pence" and their listed variants, and "per" between units ("litres per
+minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
+guessed. `pnpm content:exact-check` does not yet run in CI.
+
 **Quote check (step 2).** Sources are fetched only from the official hosts in
 `scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
 lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
@@ -674,6 +685,12 @@ behave exactly as those do on every path and are not defined where the reciproca
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.mode: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge
