@@ -306,3 +306,66 @@ def test_there_is_one_numeric_scan_and_one_root_finder():
     source = (Path(__file__).resolve().parents[1] / "app" / "trigonometry.py").read_text()
     assert "lambdify" not in source and "solveset(" not in source
     assert "roots_in(" in source and "scanned_roots(" in source
+
+
+# --- completeness is proved or it is not claimed (lead ruling, 2026-12-08) ----------------------
+
+def _outcome(kind: str, **check) -> dict:
+    return run_check({"id": "t", "kind": kind, **check})
+
+
+def test_all_the_roots_is_certified_only_when_it_is_proved():
+    degrees = {"unit": "degrees", "interval": ["0", "360"]}
+    # One wave, or a polynomial in one wave: every root follows from the wave's own period.
+    assert _outcome("trig_solve", equation="sin(x) = 1/2", solutions=["30", "150"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="2cos(x)^2 - cos(x) - 1 = 0",
+                    solutions=["0", "120", "240", "360"], **degrees)["ok"]
+    # Reduced to one wave by an identity: sin 2x = cos x is cos x (2 sin x - 1) = 0.
+    assert _outcome("trig_solve", equation="sin(2x) = cos(x)",
+                    solutions=["30", "90", "150", "270"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="3sin(x)^2 - 2cos(x) = 2", decimal_places=1,
+                    solutions=["70.5", "289.5", "180"], **degrees)["ok"]
+
+
+def test_a_mixed_equation_is_checked_but_not_certified_complete():
+    degrees = {"unit": "degrees", "interval": ["0", "360"]}
+    # sin x + sin 3x = cos x does not reduce to one wave by the identities the engine tries.
+    mixed = "sin(x) + sin(3x) = cos(x)"
+    every = ["15", "75", "90", "195", "255", "270"]
+    # The right set: each root is verified and the scan finds no other, but that is not a proof.
+    result = _outcome("trig_solve", equation=mixed, solutions=every, **degrees)
+    assert not result["ok"] and result["error"].startswith("completeness not proved")
+    assert result.get("outcome") == "completeness_not_proved"
+    # A wrong or short set is still plainly wrong: sampling may disprove.
+    for wrong in (every[:-1], every + ["300"], ["16"] + every[1:]):
+        result = _outcome("trig_solve", equation=mixed, solutions=wrong, **degrees)
+        assert not result["ok"] and "are not the solutions" in result["error"], result
+        assert "outcome" not in result
+    # The R sin(x + alpha) form and products of waves ARE reduced to one wave, so are proved.
+    assert _outcome("trig_solve", equation="sin(x) + cos(x) = 1", solutions=["0", "90", "360"],
+                    **degrees)["ok"]
+    assert _outcome("trig_solve", equation="2sin(x)cos(x) = 1/2",
+                    solutions=["15", "75", "195", "255"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="tan(x) = 2sin(x)",
+                    solutions=["0", "60", "180", "300", "360"], **degrees)["ok"]
+
+
+def test_stationary_points_are_certified_only_when_proved_complete():
+    # A polynomial gradient, a single wave, and e^x times a polynomial are all proved.
+    assert _outcome("derivative_roots", function="x^3 - 3x", solutions=["1", "-1"])["ok"]
+    assert _outcome("derivative_roots", function="sin(x)", interval=["0", "2pi"],
+                    solutions=["pi/2", "3pi/2"])["ok"]
+    assert _outcome("derivative_roots", function="x*e^x", solutions=["-1"])["ok"]
+    # e^x - 2 is zero at ln 2 and nowhere else, but the engine has no proof of "nowhere else".
+    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+                      solutions=["ln(2)"])
+    assert not result["ok"] and result.get("outcome") == "completeness_not_proved"
+    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+                      solutions=["1"])
+    assert not result["ok"] and "outcome" not in result
+
+
+def test_an_inverse_needs_its_turning_points_proved_complete():
+    # One to one on the branch cannot rest on an unproved set of turning points.
+    result = _outcome("inverse", function="e^x - 2x", domain=["1", "3"], answer="x")
+    assert not result["ok"] and "completeness not proved" in result["error"]

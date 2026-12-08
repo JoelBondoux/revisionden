@@ -653,7 +653,11 @@ Tags: #product #rules #limits #defaults
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Details: `docs/VERIFICATION.md`.
+  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
+  (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
+  returns the outcome `completeness_not_proved`, never a pass, and the item needs a person's
+  approval for completeness. Details: `docs/VERIFICATION.md`.
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the

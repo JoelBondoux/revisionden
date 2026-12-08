@@ -37,7 +37,7 @@ from sympy import (
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    SCAN, highest_power, letter, read, real_here, restricted_parts, roots_in, scanned_roots, written_here,
+    SCAN, CompletenessNotProved, highest_power, letter, read, real_here, restricted_parts, roots_in, scanned_roots, written_here,
 )
 from app.equivalence import same_value
 
@@ -303,6 +303,14 @@ def _in_radians(expr: Expr, unit: str) -> Expr:
 
 def trig_solutions(check: dict) -> list[Expr]:
     """Exactly the solutions of the equation in the interval, proved complete or an error."""
+    solutions, gap = _solutions(check)
+    if gap is not None:
+        raise gap
+    return solutions
+
+
+def _solutions(check: dict):
+    """(the solutions found, None when they are proved to be all of them, else why not)."""
     unit, x = _unit(check), _letter(check)
     text = check["equation"]
     if not isinstance(text, str) or text.count("=") != 1:
@@ -345,8 +353,11 @@ def trig_solutions(check: dict) -> list[Expr]:
         raise ValueError(f"the equation is too large to solve: powers above {MAX_WAVE_POWER}")
     # Every root on the interval, by the one root finder (calculus.roots_in): factor by factor,
     # (2 sin x + 1)(sin x - 1) = 0 is two plain equations, each checked against the scan.
+    gap = None
     try:
         found = roots_in(in_radians, x, span)
+    except CompletenessNotProved as not_proved:
+        gap, found = not_proved, not_proved.roots
     except ValueError as err:
         raise ValueError("the engine could not solve this equation completely on the "
                          f"interval: {err}") from err
@@ -368,7 +379,7 @@ def trig_solutions(check: dict) -> list[Expr]:
     if len(scanned) != len(exact) or any(
             min((abs(root - value) for value in exact), default=1) > tolerance for root in scanned):
         raise ValueError("could not prove that the set of solutions is complete on the interval")
-    return sorted(kept, key=float)
+    return sorted(kept, key=float), gap
 
 
 def _near_an_end(check: dict, solutions: list[Expr], steps: list) -> bool:
@@ -378,7 +389,7 @@ def _near_an_end(check: dict, solutions: list[Expr], steps: list) -> bool:
 
 
 def trig_solve(check: dict) -> str | None:
-    solutions = trig_solutions(check)
+    solutions, gap = _solutions(check)
     given = [read(text) for text in check["solutions"]]
     wrong = f"{check['solutions']} are not the solutions of {check['equation']} in the interval"
     rounding = [key for key in ("decimal_places", "significant_figures") if key in check]
@@ -388,7 +399,7 @@ def trig_solve(check: dict) -> str | None:
         if len(given) == len(solutions) and all(
                 any(same_value(g, s) for s in solutions) for g in given) and all(
                 any(same_value(s, g) for g in given) for s in solutions):
-            return None
+            return _certified(gap)
         return wrong
     from app.content_check import _exact_decimal, _rounded     # the one rounding rule
 
@@ -398,8 +409,15 @@ def trig_solve(check: dict) -> str | None:
         raise ValueError("a solution is within rounding of an end of the interval: say with "
                          "ends whether the ends are included")
     if sorted(rounded) == sorted(_exact_decimal(g) for g in given):
-        return None
+        return _certified(gap)
     return wrong
+
+
+def _certified(gap) -> None:
+    """The answers match every solution found: a pass only when that set is proved complete."""
+    if gap is not None:
+        raise gap
+    return None
 
 
 # --- a cos x + b sin x as R cos(x - alpha) ----------------------------------------------------

@@ -5,3 +5,4 @@
 ### Fixed
 
 - S6 (maths engine, trigonometric equations): an equation too large to solve (a wave making more than 12 turns across the interval, powers above 6, an angle that is not a multiple of the unknown) is refused at once instead of running for minutes; the numeric cross-check and the root finder are now the same ones the calculus checks use.
+- S6 (maths engine, `trig_solve`, `derivative_roots`): "these are all the roots" is certified only where it is proved (a polynomial, a polynomial in one wave, and equations that identities reduce to those, now solved from the wave's own period with no solver). Anything else returns the new outcome `completeness_not_proved`, never a pass: each root given is still verified and a numeric scan may still disprove the set, but the item needs a person's approval for completeness.

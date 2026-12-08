@@ -226,9 +226,17 @@ cross-checked against the one numeric scan (`calculus.scanned_roots`, which sees
 places where the curve only touches zero); a mismatch is an error, and the scan can only refuse.
 Each solution must satisfy the equation as written. What bounds that work, refused before any
 solving: every angle is a multiple of the unknown plus a constant, no wave makes more than 12 turns
-across the interval, and powers stay at 6 or below. Recorded limit: for a factor that mixes
-different waves, completeness rests on the solver's exact set agreeing with the scan; a root both
-missed would not be seen.
+across the interval, and powers stay at 6 or below. **Complete, or not claimed** (lead ruling,
+2026-12-08). The engine certifies "these are ALL the roots in the interval" only where that is
+proved: a polynomial (algebra); a polynomial in one sin, cos or tan of a multiple of the unknown,
+where the wave's own period lists every root with no solver; and equations that identities reduce
+to those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x with
+the unknown beside it) each root given is still verified exactly and a numeric scan may still show
+the set is wrong, but the check returns the distinct outcome `completeness_not_proved`
+("completeness not proved: ..."), which is never a pass: the item cannot be verified by the engine
+alone and needs a person's approval that the set is complete. The same holds for
+`derivative_roots`; an `inverse` whose turning points are not proved complete is an error.
 
 **The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
 optional `euler`). Two equations are the same relation when one side minus the other, for one, is
