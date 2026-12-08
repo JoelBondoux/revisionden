@@ -57,6 +57,11 @@ export const REVIEW_SCHEMA = {
             description:
               'For a strategy: the mathematical fact it relies on, in words; empty if it relies on none. Empty otherwise.',
           },
+          backing_quote: {
+            type: 'string',
+            description:
+              'The words of the backing (the declared fact, definition, engine record or quoted source) that state the claim, copied word for word; empty when backed_by is nothing.',
+          },
           backed_ref: {
             type: 'integer',
             description:
@@ -69,6 +74,7 @@ export const REVIEW_SCHEMA = {
           'description',
           'backed_by',
           'backed_ref',
+          'backing_quote',
           'rule',
           'content',
           'fact',
@@ -100,7 +106,7 @@ const SYSTEM = [
   '- wording: unclear, misleading or unsuitable wording for the age group;',
   "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule. Leave rule empty for every other kind.",
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only. When a declared fact is a standard result the item relies on, point at that standard result\'s number.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only. When a declared fact is a standard result the item relies on, point at that standard result\'s number. In backing_quote, copy, word for word, the words of that backing that state the claim (at least three words); the pipeline checks they are really there, and a backing that does not state the claim does not count. A strategy\'s fact counts as backed only by a standard result the item relies on.',
   'For every unsupported_claim, set content to what the text is. A step that only computes with this item\'s own numbers (such as 3 × 50 = 150) is "computation", never a fact: name any rule it uses in rule. A method, picture or mnemonic in the hint or the explanation is not itself a claim: set content to "strategy". Most strategies rely on a fact (a "C shape" relies on co-interior angles adding up to 180°; "look at the first number" relies on what the top number of a column vector means): put that fact in fact and give its backing in backed_by and backed_ref (normally the declared standard result). Leave fact empty only if the strategy relies on no mathematical fact at all. Leave rule empty for a strategy. Anything that states a fact, rule or definition, and anything in the question or answer, is "fact".',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
@@ -316,28 +322,53 @@ function relied(item, numbers, standardResults) {
     });
 }
 
+// Lead, 2026-12-08 (limit 4): the reviewer copies the words of the backing that state the claim
+// (backing_quote); the pointer resolves only if those words are really in it. Compared ignoring
+// case, spacing and a final full stop; at least MIN_BACKING_WORDS words, so one common word
+// cannot match anything.
+export const MIN_BACKING_WORDS = 3;
+const flat = (text) =>
+  text
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.\s]+$/, '');
+function quotedIn(text, words) {
+  if (typeof text !== 'string' || typeof words !== 'string') return false;
+  const wanted = flat(words);
+  return (
+    wanted.split(' ').filter(Boolean).length >= MIN_BACKING_WORDS && flat(text).includes(wanted)
+  );
+}
+
 /**
  * What a problem's backed_by points at on this item, as an audit label ("declared_fact 2"), or
- * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
- * citation by location only never backs a claim.
+ * null if the pointer is missing, does not resolve, or does not contain the problem's
+ * backing_quote. A quoted source needs quoted text: a citation by location only never backs a
+ * claim. With `strategy`, only a verified standard result the item relies on can back it.
  */
-export function backing(item, problem, { standardResults } = {}) {
+export function backing(item, problem, { standardResults, strategy = false } = {}) {
   const ref = problem.backed_ref;
+  const words = problem.backing_quote;
   const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
+  if (strategy && problem.backed_by !== 'declared_fact') return null;
   switch (problem.backed_by) {
     case 'declared_fact': {
       const facts = declaredFacts(item, standardResults);
       if (!inRange(facts)) return null;
       const f = facts[ref - 1];
+      if ((strategy && !f.resultId) || !quotedIn(f.statement, words)) return null;
       return f.resultId
         ? `declared_fact ${ref} (standard result ${f.resultId})`
         : `declared_fact ${ref}`;
     }
-    case 'definition':
-      return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
+    case 'definition': {
+      const definition = item.needs_human_approval ? definitionOf(item) : null;
+      return definition && quotedIn(definition, words) ? 'definition' : null;
+    }
     case 'engine_record':
       return (item.verification?.checks ?? []).some(
-        (c) => c.name === 'maths-engine' && c.result === 'pass',
+        (c) => c.name === 'maths-engine' && c.result === 'pass' && quotedIn(c.notes, words),
       )
         ? 'engine_record'
         : null;
@@ -345,8 +376,8 @@ export function backing(item, problem, { standardResults } = {}) {
       const citations = item.citations ?? [];
       if (!inRange(citations)) return null;
       const c = citations[ref - 1];
-      const quote = typeof c.quote === 'string' ? c.quote.trim() : '';
-      return c.source_type !== 'location' && quote !== '' ? `quoted_source ${ref}` : null;
+      if (c.source_type === 'location') return null;
+      return quotedIn(c.quote, words) ? `quoted_source ${ref}` : null;
     }
     default:
       return null;
@@ -397,7 +428,8 @@ export async function runAdversarialReview(
   const needsSource = (p) =>
     (p.kind === 'unsupported_claim' && !pureComputation(p) && !bareStrategy(p)) ||
     (p.kind === 'computation' && !pureComputation(p));
-  const backed = (p) => needsSource(p) && backing(item, p, { standardResults }) !== null;
+  const backs = (p) => backing(item, p, { standardResults, strategy: content(p) === 'strategy' });
+  const backed = (p) => needsSource(p) && backs(p) !== null;
   const exempt = (p) => pureComputation(p) || bareStrategy(p) || backed(p);
   const problems = listed.filter((p) => !exempt(p));
   const label = (p) => (content(p) === 'fact' ? p.kind : content(p));
@@ -407,7 +439,7 @@ export async function runAdversarialReview(
     if (pureComputation(p))
       return `not counted: ${p.kind} (${p.part}) computation: ${p.description}`;
     if (bareStrategy(p)) return `not counted: strategy (${p.part}): ${p.description}`;
-    return `not counted: ${label(p)} (${p.part})${encodes(p)} backed by ${backing(item, p, { standardResults })}: ${p.description}`;
+    return `not counted: ${label(p)} (${p.part})${encodes(p)} backed by ${backs(p)} ("${p.backing_quote.replace(/\s+/g, ' ').trim()}"): ${p.description}`;
   });
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.

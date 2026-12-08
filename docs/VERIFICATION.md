@@ -487,9 +487,15 @@ fact, and a strategy with no `fact` field counts as encoding one, so the model c
 Lead review of #629: a bare computation names no rule and no fact, and a bare strategy names
 neither; a strategy is only possible in the hint or the explanation (in the question, answer or
 anywhere else it counts as a fact). Blank means a string of whitespace at most: a missing, null or
-non-string `rule` or `fact` is not blank. **Known limit** (already on dev, follow-up proposed):
-"the backing resolves" checks only that the pointer exists (a declared fact at that number, a
-passing engine record), not that it states the fact the claim or strategy needs.
+non-string `rule` or `fact` is not blank. **The backing must state the claim** (lead, 2026-12-08, closing the earlier limit that only the
+pointer was checked): every problem copies into `backing_quote`, word for word, the words of its
+backing that state the claim, and the pointer resolves only if at least three of those words, as a
+run, are really in that declared fact, definition, passing engine record or quoted source
+(compared ignoring case, spacing and a final full stop). A strategy's fact is backed only by a
+verified standard result the item relies on: not the item's own declared fact, a definition, the
+engine record or a quoted source. The notes record the quote ("backed by declared_fact 2 (…)
+("…")") for audit. Remaining limit: the code proves the words are in the backing, not that they
+mean the same as the claim; the two runs and the person who approves the item cover that.
 Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
 call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
