@@ -1,5 +1,5 @@
 import { failureRef, reportClientError } from '../../api/client';
-import { z, type ZodType } from 'zod';
+import { z, type ZodType, type ZodTypeDef } from 'zod';
 import {
   AvatarCodeSchema,
   makeErrorRef,
@@ -16,8 +16,8 @@ import {
   type LinkKind,
   type LinkStatus,
   StudentSubjectsSchema,
+  type AddSubjectRequestSchema,
   ParentSubjectsSchema,
-  type AddSubjectRequest,
   type ParentSubject,
   type Enrolment,
   type LinkToken,
@@ -31,6 +31,9 @@ import {
 } from '@revisionden/core';
 
 /** A failed onboarding request, with the server's own message when it sent one. */
+/** The parent's add request as sent: `kind` may be left out (it means study). */
+type AddSubjectRequestInput = z.input<typeof AddSubjectRequestSchema>;
+
 export class OnboardingApiError extends Error {
   constructor(
     readonly code: string,
@@ -105,7 +108,7 @@ export interface OnboardingApi {
   /** Parent: a child's subjects, each saying whether questions are ready yet (E5). */
   getChildSubjects(studentId: string): Promise<ParentSubject[]>;
   /** Parent: add a subject from the catalogue (same choices as onboarding). */
-  addChildSubject(studentId: string, choice: AddSubjectRequest): Promise<Enrolment>;
+  addChildSubject(studentId: string, choice: AddSubjectRequestInput): Promise<Enrolment>;
   /** Parent: remove a subject. The child's progress is kept and comes back if re-added. */
   removeChildSubject(studentId: string, subjectId: string): Promise<void>;
   getMySubjects(): Promise<StudentSubjects>;
@@ -136,7 +139,7 @@ export function createOnboardingApi({
 
   async function request<T>(
     path: string,
-    schema: ZodType<T>,
+    schema: ZodType<T, ZodTypeDef, unknown>,
     body?: unknown,
     method?: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
   ): Promise<T> {

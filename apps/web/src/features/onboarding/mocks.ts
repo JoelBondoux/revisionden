@@ -63,7 +63,7 @@ export const onboardingHandlers: RequestHandler[] = [
     const id = crypto.randomUUID();
     const child: OnboardedChild = {
       student: { id, ...student },
-      enrolments: subjects.map((s) => ({ ...s, studentId: id })),
+      enrolments: subjects.map((s) => ({ ...s, studentId: id, kind: 'study' as const })),
       level: levelForYear(student.yearGroup)!,
       examSeason: examSeasonFor(student.yearGroup, new Date())!,
       toCheckLater: toCheckLaterCount(subjects),

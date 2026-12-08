@@ -65,6 +65,11 @@ export function demoStats(period: StatsPeriod): StudentStats {
       bestWeek: { weekStart: '2026-11-16', xp: 260 },
     },
     targets: demoTargets().subjects,
+    forFun: {
+      subjects: [{ subjectId: 'gcse-drama', name: 'Drama', mastery: 22, change: 5 }],
+      answered: 6,
+      accuracy: 67,
+    },
     level: null,
   };
 }
@@ -126,6 +131,11 @@ export function demoDashboard(childId = DEMO_CHILDREN[0]!.id): ParentDashboard {
     effortScores: null,
     rewards: [],
     healthyHabits: { quietHourSessions: 1, daysOverCap: 0, restDays: 1, dailyCapMinutes: 120 },
+    forFun: {
+      subjects: [{ subjectId: 'gcse-drama', name: 'Drama', mastery: 22, change: 5 }],
+      activeMinutes: 15,
+      accuracy: 67,
+    },
     aiAllowance: { percentUsed: 16, usedUp: false, resetsOn: '2026-12-01' },
     recentActivity: [
       { kind: 'flashcards', at: '2026-11-24T17:10:00.000Z', count: 6, subjectId: null },

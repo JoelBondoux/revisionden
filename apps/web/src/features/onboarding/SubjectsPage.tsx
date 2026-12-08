@@ -6,7 +6,7 @@ import {
   boardsFor,
   findSubject,
   subjectsForLevel,
-  type AddSubjectRequest,
+  type StudentAddSubjectRequest,
   type BoardChoice,
   type OnboardedChild,
   type ParentSubject,
@@ -26,7 +26,7 @@ const errorText = (err: unknown, fallback: string) =>
   err instanceof Error ? err.message : fallback;
 
 /** A new subject starts like onboarding: its only board if it has one, otherwise Not sure. */
-function newChoice(subjectId: string): AddSubjectRequest {
+function newChoice(subjectId: string): StudentAddSubjectRequest {
   const boards = boardsFor(subjectId);
   return {
     subjectId,
@@ -136,9 +136,9 @@ function AddSubject({
   child: OnboardedChild;
   taken: string[];
   /** Resolves true once the subject is added; false when it failed (the error is shown). */
-  onAdd: (choice: AddSubjectRequest) => Promise<boolean>;
+  onAdd: (choice: StudentAddSubjectRequest) => Promise<boolean>;
 }) {
-  const [choice, setChoice] = useState<AddSubjectRequest>();
+  const [choice, setChoice] = useState<StudentAddSubjectRequest>();
   const [saving, setSaving] = useState(false);
   const offered = useMemo(
     () => subjectsForLevel(child.level).filter((s) => !taken.includes(s.id)),
@@ -177,7 +177,7 @@ function AddSubject({
             subjectId={choice.subjectId}
             board={choice.board}
             tier={choice.tier}
-            onChange={(change) => setChoice({ ...choice, ...change } as AddSubjectRequest)}
+            onChange={(change) => setChoice({ ...choice, ...change } as StudentAddSubjectRequest)}
           />
           <Button onClick={add} disabled={saving}>
             Add {picked.name}
