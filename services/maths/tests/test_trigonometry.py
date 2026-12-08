@@ -225,3 +225,55 @@ def test_property_the_period_is_the_least_shift_that_repeats_the_graph():
             assert value("trig_graph", function=function, unit="degrees",
                          find="amplitude") == pytest.approx((max(samples) - min(samples)) / 2,
                                                              abs=1e-3)
+
+
+# --- assumptions audit (2026-12-08): non-numbers; what bounds the work --------------------------
+
+def _refused(kind: str, **check) -> str:
+    from app.content_check import run_check
+    result = run_check({"id": "t", "kind": kind, **check})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("triangle", {"a": "1/0", "b": "4", "c": "5", "find": "A", "unit": "degrees", "answer": "1"}),
+    ("triangle", {"a": "3", "b": "4", "C": "1/0", "find": "c", "unit": "degrees", "answer": "1"}),
+    ("triangle", {"a": "3", "b": "4", "c": "5", "find": "C", "unit": "degrees",
+                  "answer": "90 + 0/0"}),
+    ("sector", {"radius": "1/0", "angle": "2", "unit": "radians", "find": "area", "answer": "1"}),
+    ("sector", {"radius": "2", "angle": "1/0", "unit": "radians", "find": "area", "answer": "1"}),
+    ("sector", {"radius": "2", "angle": "1", "unit": "radians", "find": "area", "answer": "1/0"}),
+    ("trig_graph", {"function": "3sin(2x) + 1/0", "unit": "degrees", "find": "period",
+                    "answer": "180"}),
+    ("trig_graph", {"function": "3sin(2x/0)", "unit": "degrees", "find": "period",
+                    "answer": "180"}),
+    ("trig_graph", {"function": "3sin(2x)", "unit": "degrees", "find": "period", "answer": "1/0"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_trigonometry_input(kind, check):
+    assert "not a number" in _refused(kind, **check)
+
+
+def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
+    """Nothing here is solved, searched or expanded: each answer is one formula from the sine or
+    cosine rule or the sector formulas, on input the reader has already bounded."""
+    import time
+    from app.content_check import run_check
+    start = time.monotonic()
+    awkward = [
+        ("triangle", {"a": "sqrt(2)+sqrt(3)+sqrt(5)", "b": "sqrt(7)+sqrt(11)",
+                      "c": "sqrt(13)+sqrt(17)", "find": "A", "unit": "degrees"}),
+        ("triangle", {"a": "2^(1/3)+3^(1/5)", "b": "5^(1/7)+7^(1/9)", "c": "2", "find": "area",
+                      "unit": "degrees"}),
+        ("triangle", {"a": "7.123", "A": "33.71", "b": "9.87", "case": "acute", "find": "c",
+                      "unit": "degrees"}),
+        ("sector", {"radius": "sqrt(2)+pi^3", "angle": "1/7", "unit": "radians",
+                    "find": "segment_area"}),
+        ("trig_graph", {"function": "(sqrt(2)+pi)*cos((3^(1/7))*x + 5^(1/3)) - e^3",
+                        "unit": "radians", "find": "maximum"}),
+    ]
+    for kind, check in awkward:
+        result = run_check({"id": "t", "kind": kind, **check, "answer": "1",
+                            "significant_figures": 3})
+        assert not result["ok"] and not result["error"].startswith("could not check"), result
+    assert time.monotonic() - start < 5

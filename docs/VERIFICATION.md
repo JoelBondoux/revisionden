@@ -211,6 +211,14 @@ the least n 10 000 terms, a period 60; and exact values are followed only while 
 2000 digits (or, for surds, 200 operations), so a rule that squares a fraction, or a sum of
 thousands of roots, is refused at once.
 
+**Trigonometry methods** (`services/maths/app/trigonometry.py`: `triangle`, `sector`, `trig_graph`).
+The engine solves the triangle or sector itself from what the question gives. Every comparison the
+working depends on (three lengths make a triangle, an angle is under 180 degrees, the ambiguous
+case of the sine rule) must be known to hold, or the check is an error; the ambiguous case must
+say which triangle. A value that is not a number (1/0) in any input is an error. What bounds the
+work: nothing is solved, searched or expanded; each answer is one formula on input the reader has
+already bounded.
+
 **The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
 optional `euler`). Two equations are the same relation when one side minus the other, for one, is
 a non-zero constant multiple of the same for the other, exactly, and both are restricted as
