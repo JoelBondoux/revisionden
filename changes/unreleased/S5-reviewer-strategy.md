@@ -4,4 +4,4 @@
 
 ### Changed
 
-- Verification (S5, lead ruling 2026-12-08): a strategy or mnemonic in a hint or explanation ("walk round the shape", "look at the first number", "a C shape") is not counted as a claim. Any fact it encodes goes in the new `fact` field and still needs a backing, normally a relied-on standard result. A missing or unknown `content` counts as a fact. Named rules still need a backing and the two-run rule is unchanged. Docs: `docs/VERIFICATION.md`, product facts. Tests: `adversarial-review.test.mjs`.
+- Verification (S5, lead ruling 2026-12-08): a strategy or mnemonic in a hint or explanation ("walk round the shape", "look at the first number", "a C shape") is not counted as a claim. Any fact it encodes goes in the new `fact` field and still needs a backing, normally a relied-on standard result. A missing or unknown `content` counts as a fact. A bare computation or strategy must name no rule and no fact, and a strategy is only possible in a hint or explanation (lead review). Named rules still need a backing and the two-run rule is unchanged. Docs: `docs/VERIFICATION.md`, product facts. Tests: `adversarial-review.test.mjs`.

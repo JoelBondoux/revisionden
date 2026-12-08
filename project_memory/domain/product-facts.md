@@ -980,7 +980,10 @@ Tags: #product #rules #limits #defaults
   `strategy`) and `fact`; a bare computation (content `computation`, empty rule) is never counted,
   a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
   a resolving backing (normally a relied-on standard result); a missing or unknown content counts
-  as a fact. A review
+  as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
+  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
+  exists (a declared fact at that number, a passing engine record); nothing checks that it states
+  the fact needed. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

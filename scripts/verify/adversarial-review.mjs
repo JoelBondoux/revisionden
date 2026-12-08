@@ -101,7 +101,7 @@ const SYSTEM = [
   "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule. Leave rule empty for every other kind.",
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
   'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only. When a declared fact is a standard result the item relies on, point at that standard result\'s number.',
-  'For every unsupported_claim, set content to what the text is. A step that only computes with this item\'s own numbers (such as 3 × 50 = 150) is "computation", never a fact: name any rule it uses in rule. A method, picture or mnemonic (such as "walk round the shape", "look at the first number", "a C shape") is not itself a claim: set content to "strategy", and if it relies on a mathematical fact, put that fact in fact and give its backing in backed_by and backed_ref (normally the declared standard result); leave fact empty if it relies on none. Anything that states a fact, rule or definition is "fact".',
+  'For every unsupported_claim, set content to what the text is. A step that only computes with this item\'s own numbers (such as 3 × 50 = 150) is "computation", never a fact: name any rule it uses in rule. A method, picture or mnemonic in the hint or the explanation is not itself a claim: set content to "strategy". Most strategies rely on a fact (a "C shape" relies on co-interior angles adding up to 180°; "look at the first number" relies on what the top number of a column vector means): put that fact in fact and give its backing in backed_by and backed_ref (normally the declared standard result). Leave fact empty only if the strategy relies on no mathematical fact at all. Leave rule empty for a strategy. Anything that states a fact, rule or definition, and anything in the question or answer, is "fact".',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
 ].join('\n');
 
@@ -210,7 +210,7 @@ export function reviewPrompt(item, { standardResults } = {}) {
     typeof item.hint === 'string' && item.hint.trim() !== ''
       ? [
           '',
-          `The hint is a method nudge, not a statement of the specification. ${engine} Judge the hint against ${checked ?? 'the quoted sources'}${checked ? ' and the quoted sources' : ''}. Report a problem only if the hint reveals the answer (wording), is not consistent with ${checked ?? 'the item'} (factual_error), is not mathematically correct and suitable for the age group (factual_error or wording), or makes a new factual claim that ${checked ? 'the checked work does not show' : 'the quoted sources do not support'}; a new factual claim needs a quoted source like any other (unsupported_claim), even if the explanation repeats it. Do not report a hint as outside_specification or unsupported_claim only because its method is not described in the quoted sources. A method, picture or mnemonic in it is a strategy, not a claim: if you list it, set content to "strategy" and put any fact it relies on in fact.`,
+          `The hint is a method nudge, not a statement of the specification. ${engine} Judge the hint against ${checked ?? 'the quoted sources'}${checked ? ' and the quoted sources' : ''}. Report a problem only if the hint reveals the answer (wording), is not consistent with ${checked ?? 'the item'} (factual_error), is not mathematically correct and suitable for the age group (factual_error or wording), or makes a new factual claim that ${checked ? 'the checked work does not show' : 'the quoted sources do not support'}; a new factual claim needs a quoted source like any other (unsupported_claim), even if the explanation repeats it. Do not report a hint as outside_specification or unsupported_claim only because its method is not described in the quoted sources. A method, picture or mnemonic in it is a strategy, not a claim, but most rely on a fact: if you list it, set content to "strategy" and put the fact it relies on in fact, leaving fact empty only if it relies on none.`,
         ]
       : [];
   // The explanation is never engine-checked: the reviewer checks it independently (Codex on #262).
@@ -379,11 +379,17 @@ export async function runAdversarialReview(
   // that encodes a fact needs that fact backed. A missing or unknown content counts as a fact, and
   // a strategy with no fact field counts as encoding one, so the model cannot skip either.
   const blank = (v) => typeof v === 'string' && v.trim() === '';
-  const content = (p) =>
-    p.kind === 'unsupported_claim' && CONTENT.includes(p.content) ? p.content : 'fact';
+  // Lead review of #629: a bare computation names no rule and no fact; a bare strategy names
+  // neither either, and only a hint or an explanation can hold one (elsewhere it is a fact).
+  const strategyPart = (p) =>
+    typeof p.part === 'string' && /^(hint|explanation)\b/i.test(p.part.trim());
+  const content = (p) => {
+    if (p.kind !== 'unsupported_claim' || !CONTENT.includes(p.content)) return 'fact';
+    return p.content === 'strategy' && !strategyPart(p) ? 'fact' : p.content;
+  };
   const pureComputation = (p) =>
-    (p.kind === 'computation' || content(p) === 'computation') && blank(p.rule);
-  const bareStrategy = (p) => content(p) === 'strategy' && blank(p.fact);
+    (p.kind === 'computation' || content(p) === 'computation') && blank(p.rule) && blank(p.fact);
+  const bareStrategy = (p) => content(p) === 'strategy' && blank(p.fact) && blank(p.rule);
   const encodes = (p) =>
     content(p) === 'strategy' && typeof p.fact === 'string' && !blank(p.fact)
       ? ` encoding "${p.fact.trim()}"`

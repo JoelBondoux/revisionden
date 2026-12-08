@@ -566,6 +566,7 @@ const computation = (rule, extra = {}) => ({
   backed_by: 'nothing',
   backed_ref: 0,
   rule,
+  fact: '',
   ...extra,
 });
 
@@ -968,4 +969,89 @@ test('a claim with no or an unknown content counts as a fact, so the model canno
 test('a strategy that is wrong is still a factual error', async () => {
   const r = await verdict(item, { ...said('strategy'), kind: 'factual_error' });
   assert.equal(r.result, 'fail');
+});
+
+// Lead review of #629, 2026-12-08: two fail-open gaps (a strategy naming a rule, a computation
+// naming a fact) and the strategy route limited to the hint and the explanation.
+test('a strategy that names a rule is not a bare strategy, so it needs a backing', async () => {
+  const r = await verdict(item, said('strategy', { rule: 'co-interior angles sum to 180' }));
+  assert.equal(r.result, 'fail');
+  assert.doesNotMatch(r.check.notes, /not counted/);
+});
+
+test('a computation that names a fact is not a bare computation, so it needs a backing', async () => {
+  for (const kind of ['unsupported_claim', 'computation']) {
+    const r = await verdict(item, {
+      ...said('computation', { part: 'explanation' }),
+      kind,
+      fact: 'angles in a triangle sum to 180',
+    });
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('a computation with a blank, missing or null rule or fact field is handled strictly', async () => {
+  const exempt = await verdict(item, said('computation', { rule: '   ', fact: ' ' }));
+  assert.equal(exempt.result, 'pass', 'whitespace only is blank');
+  for (const change of [
+    (p) => delete p.rule,
+    (p) => (p.rule = null),
+    (p) => delete p.fact,
+    (p) => (p.fact = null),
+    (p) => (p.fact = ['x']),
+  ]) {
+    for (const kind of ['unsupported_claim', 'computation']) {
+      const p = { ...said('computation'), kind };
+      change(p);
+      const r = await verdict(item, p);
+      assert.equal(r.result, 'fail', `${kind} ${change}`);
+    }
+  }
+});
+
+test('a strategy fact that is not a string counts', async () => {
+  for (const fact of [null, 7, ['x'], { a: 1 }]) {
+    const r = await verdict(item, said('strategy', { fact }));
+    assert.equal(r.result, 'fail', JSON.stringify(fact));
+  }
+});
+
+test('content in odd casing or not a string counts as a fact', async () => {
+  for (const content of ['Strategy', 'STRATEGY', ' strategy', ['strategy'], 'Computation']) {
+    const r = await verdict(item, said(content));
+    assert.equal(r.result, 'fail', JSON.stringify(content));
+  }
+});
+
+test('the strategy route is only for the hint and the explanation', async () => {
+  for (const part of ['hint', 'explanation', 'Hint', 'explanation, step 2']) {
+    const r = await verdict(item, said('strategy', { part }));
+    assert.equal(r.result, 'pass', part);
+  }
+  for (const part of ['question', 'answer', 'option 2', 'mark_scheme', '', undefined]) {
+    const r = await verdict(item, said('strategy', { part }));
+    assert.equal(r.result, 'fail', String(part));
+  }
+});
+
+test('a strategy in one run and a counted fact in the other is unstable, so it fails', async () => {
+  const strategy = { problems: [said('strategy')], confidence: 'high' };
+  const fact = { problems: [said('fact')], confidence: 'high' };
+  for (const [first, second] of [
+    [strategy, fact],
+    [fact, strategy],
+  ]) {
+    const r = await runReviewTwice(item, draws(first, second), { now: AT });
+    assert.equal(r.result, 'fail');
+    assert.match(r.check.notes, /1 of 2 runs passed/);
+  }
+});
+
+test('the reviewer is told most strategies carry a fact and to put it in fact', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /Most strategies rely on a fact/);
+  assert.match(system, /Leave fact empty only if/);
+  assert.doesNotMatch(system, /"look at the first number", "a C shape"\) is not itself a claim/);
+  const { prompt } = reviewPrompt({ ...item, hint: 'Look at the first number.' });
+  assert.match(prompt, /most rely on a fact/);
 });

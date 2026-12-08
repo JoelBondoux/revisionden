@@ -484,6 +484,12 @@ not counted when its `fact` field is empty. Any mathematical fact a strategy enc
 standard result the item relies on; the notes record it ("not counted: strategy (hint) encoding
 "…" backed by declared_fact 2 (standard result …)"). A missing or unknown `content` counts as a
 fact, and a strategy with no `fact` field counts as encoding one, so the model cannot skip either.
+Lead review of #629: a bare computation names no rule and no fact, and a bare strategy names
+neither; a strategy is only possible in the hint or the explanation (in the question, answer or
+anywhere else it counts as a fact). Blank means a string of whitespace at most: a missing, null or
+non-string `rule` or `fact` is not blank. **Known limit** (already on dev, follow-up proposed):
+"the backing resolves" checks only that the pointer exists (a declared fact at that number, a
+passing engine record), not that it states the fact the claim or strategy needs.
 Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
 call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
