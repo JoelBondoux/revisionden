@@ -465,7 +465,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-gravity-force
 
-- Statement: Gravity force equals mass multiplied by the gravity constant, g.
+- Statement: Weight equals mass multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "gravity force = mass x gravity constant (g)"
@@ -476,7 +476,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-gravitational-potential-energy
 
-- Statement: In a gravity field, potential energy equals mass multiplied by height multiplied by the gravity constant, g.
+- Statement: Gravitational potential energy equals mass multiplied by height multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "potential energy = mass x height x gravity constant (g)"
@@ -696,7 +696,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-liquid-column-pressure
 
-- Statement: The pressure due to a column of liquid equals the height of the column multiplied by the density of the liquid multiplied by g.
+- Statement: The pressure due to a column of liquid equals the height of the column multiplied by the density of the liquid multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "pressure due to a column of liquid = height of column x density of liquid x g"
