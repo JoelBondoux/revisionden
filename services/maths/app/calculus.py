@@ -424,7 +424,17 @@ def roots_in(expr: Expr, x: Symbol, domain):
         if found is not None:
             break
     if found is None:
-        found, unproved = _factor_roots(top, x, domain, solver=True)
+        failure = None
+        for form in _reduced(top, x):          # the solver settles some forms and not others
+            try:
+                found, unproved = _factor_roots(form, x, domain, solver=True)
+                break
+            except CompletenessNotProved:
+                raise
+            except ValueError as err:
+                failure = failure or err
+        if found is None:
+            raise failure
     undefined = breaks_in(expr, x, domain)
     roots = FiniteSet(*[root for root in found if root not in undefined])
     if unproved is not None:
