@@ -155,8 +155,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   g/dm³, gas volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass,
   concentration in mol/dm³, and the Avogadro constant's value.
 - **One quote:** the molar gas volume at room temperature and pressure, "assumed to be 24dm 3"
-  in the DfE bullet DfE-C7.4.1 (quote check exact; the "quote states the result" check has not
-  been run).
+  in the DfE bullet DfE-C7.4.1 (quote check exact; the two-run "quote states the result" check
+  passed both runs, 2026-12-08, under a cent).
 - **Twelve "taken as" relative atomic masses** (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27,
   S 32, Cl 35.5, K 39, Ca 40, Cu 63.5). Each cites CIAAW's "Abridged Standard Atomic Weights
   2024" by page and row only; the table is not copied and nothing fetches it automatically.

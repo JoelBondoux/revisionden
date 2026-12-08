@@ -168,6 +168,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T07:59:04Z",
             "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T08:02:44Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EskRlteUETb2FbxRAcKI1Jv8D6Vn8): The quote explicitly states 'molar gas volume at room temperature and pressure (assumed to be 24dm 3 )', which is the same result as 'The molar gas volume at room temperature and pressure is assumed to be 24 dm³.' | run 2 (chatcmpl-EskRnsCtno8jdcYwmFpsEVHF97Dmn): The quote explicitly says 'molar gas volume at room temperature and pressure (assumed to be 24dm 3 )', which is the same statement as the result, with only standard formatting differences (dm³ vs dm 3)."
           }
         ]
       }

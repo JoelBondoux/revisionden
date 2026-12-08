@@ -43,8 +43,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Chemistry: Chemical analysis (page 28)
 - Quote: "molar gas volume at room temperature and pressure (assumed to be 24dm 3 )"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-chemistry-result-gas-volume
