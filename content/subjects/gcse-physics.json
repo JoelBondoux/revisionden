@@ -1,0 +1,12 @@
+{
+  "id": "gcse-physics",
+  "name": "Physics",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "8463",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}

@@ -74,9 +74,17 @@ export type UpdateStudentRequest = z.infer<typeof UpdateStudentRequestSchema>;
 export const StudentListResponseSchema = z.object({ students: z.array(StudentSchema) });
 
 // Enrolments
+//
+// Response schemas keep their parsed type the same as their input type: no .default(),
+// .transform() or .preprocess() on a field the API sends. The web client's apiRequest<T> takes a
+// ZodType<T>, which needs the two to match (F36: a new field is .optional() instead, and readers
+// default it, as `enrolmentKind` does).
 
 export const BoardSchema = z.enum(['AQA', 'Edexcel', 'OCR', 'WJEC', 'Eduqas', 'CCEA', 'not_sure']);
 export const TierSchema = z.enum(['foundation', 'higher', 'none', 'not_sure']);
+/** F36: a study subject counts in grading; an interest subject never does (rewards as normal). */
+export const EnrolmentKindSchema = z.enum(['study', 'interest']);
+export type EnrolmentKind = z.infer<typeof EnrolmentKindSchema>;
 
 const enrolmentFields = {
   subjectId: z.string().min(1),
@@ -85,7 +93,12 @@ const enrolmentFields = {
   specVersion: z.string().min(1).optional(),
 };
 
-export const EnrolmentSchema = z.object({ studentId: IdSchema, ...enrolmentFields });
+export const EnrolmentSchema = z.object({
+  studentId: IdSchema,
+  ...enrolmentFields,
+  /** F36: missing (from an older API) means study; see `enrolmentKind`. */
+  kind: EnrolmentKindSchema.optional(),
+});
 export type Enrolment = z.infer<typeof EnrolmentSchema>;
 
 export const CreateEnrolmentRequestSchema = z.object(enrolmentFields).strict();

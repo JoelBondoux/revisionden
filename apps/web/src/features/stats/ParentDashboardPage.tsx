@@ -233,6 +233,8 @@ function DashboardView({
         )}
       </Card>
 
+      {data.forFun && data.forFun.subjects.length > 0 && <ForFunCard forFun={data.forFun} />}
+
       <Card title="Weak spots">
         {data.weakSpots.length === 0 ? (
           <NotSetUp text="No weak spots yet." />
@@ -322,6 +324,43 @@ function AiAllowanceCard({ allowance }: { allowance: ParentDashboard['aiAllowanc
           ? `This month’s AI marking allowance is used up. It resets on ${resetDay}.`
           : `${percentUsed}% used this month. Resets on ${resetDay}.`}
       </p>
+    </Card>
+  );
+}
+
+/** F36: subjects for fun, apart from the Subjects table, with no grade columns. */
+function ForFunCard({ forFun }: { forFun: NonNullable<ParentDashboard['forFun']> }) {
+  const practice = [
+    `${formatMinutes(forFun.activeMinutes)} this week`,
+    forFun.accuracy !== null && `${forFun.accuracy}% accuracy`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  return (
+    <Card title="For fun">
+      <p className="secondary-text">{practice}</p>
+      <div className="stats-table-scroll" role="region" aria-label="For fun table" tabIndex={0}>
+        <table className="stats-table">
+          <caption className="visually-hidden">Subjects for fun</caption>
+          <thead>
+            <tr>
+              <th scope="col">Subject</th>
+              <th scope="col">Mastery</th>
+              <th scope="col">Last 4 weeks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {forFun.subjects.map((s) => (
+              <tr key={s.subjectId}>
+                <th scope="row">{s.name}</th>
+                <td>{s.mastery}%</td>
+                <td>{s.change > 0 ? `+${s.change}` : String(s.change)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="secondary-text">Not counted in grades or in the study figures above.</p>
     </Card>
   );
 }
