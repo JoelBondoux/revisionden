@@ -160,14 +160,15 @@ Tags: #product #rules #limits #defaults
   pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
   "quote states the result" check passed for all 28 (2026-12-08, about $0.09). All draft until
   the owner's sign-off, which only the lead records.
-- GCSE Physics calculation items (S8, 2026-12-08): 60 draft template items in
-  `content/items/gcse-physics/templated/` from 12 templates (`services/maths/app/templates/gcse_physics.py`,
-  course `gcse-physics`, 5 per template): four DfE equations of the form y = a × b (force,
-  momentum (Higher only), distance travelled, wave speed), each asked three ways (substitute,
-  and rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
+- GCSE Physics calculation items (S8, 2026-12-08): 135 draft template items in
+  `content/items/gcse-physics/templated/` from 27 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): nine DfE equations of the form y = a × b (force,
+  momentum (Higher only), distance travelled, wave speed, work done, charge flow, potential
+  difference, electrical power, energy transferred), each asked three ways (substitute, and
+  rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 60. Template items can now carry
+  independent recheck, units check and quote check pass on all 135. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
