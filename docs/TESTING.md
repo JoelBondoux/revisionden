@@ -114,7 +114,11 @@ instead of security.ubuntu.com and sets `Acquire::Retries "5"` and `Acquire::htt
 because security.ubuntu.com sometimes refuses a runner for minutes (G15) and a stalled download
 otherwise hangs until the 15-minute job limit cancels the shard instead of failing and retrying (G17).
 The same step sets `DPkg::Lock::Timeout "120"`, so a retry waits for the dpkg lock if a stopped
-attempt's root `apt-get` is still finishing.
+attempt's root `apt-get` is still finishing. Before each retry, `--before-retry 'bash scripts/apt-unstick.sh'` kills a
+stopped attempt's leftover root `apt-get` (it survives the stop and holds the dpkg lock), runs
+`dpkg --configure -a`, and moves apt (its sources and `/etc/apt/apt-mirrors.txt`) to another
+Ubuntu mirror, so the retry does not wait on the same slow host. The mirror step also replaces the
+regional EC2 mirror that AWS-hosted runners list (24 kB/s on #691) with the Azure mirror up front (G18).
 Every axe check goes through `axeWhenSettled(page)` (`e2e/tests/support/axe.ts`): it waits for
 finite animations to finish first, because axe measures colours as drawn and a button still fading
 in reads as low contrast. The rules stay WCAG 2.2 A/AA (or what the check passes in `configure`).

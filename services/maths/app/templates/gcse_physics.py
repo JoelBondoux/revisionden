@@ -39,7 +39,10 @@ class Quantity:
 
 @dataclass(frozen=True)
 class Relation:
-    """y = a x b, with one question sentence for each unknown ({y}, {a}, {b} are the numbers)."""
+    """y = a x b, with one question sentence for each unknown ({y}, {a}, {b} are the numbers).
+
+    The numbers are always a, b and their product y; ``quotient`` only changes which form of
+    the relation the explanation starts from."""
 
     slug: str
     topic: str
@@ -50,6 +53,9 @@ class Relation:
     ask_y: str
     ask_a: str
     ask_b: str
+    # True where the DfE writes the relation as a = y ÷ b (power = work done ÷ time): then
+    # finding a is the substitution, and y and b are the rearrangements.
+    quotient: bool = False
 
 
 def _leaf(topic: str) -> dict:
@@ -85,8 +91,14 @@ def _template(rel: Relation, unknown: str) -> Template:
     target: Quantity = getattr(rel, unknown)
     sentence: str = getattr(rel, f"ask_{unknown}")
     ending = f" Give your answer in {target.unit_words}."
-    equation = f"{rel.y.name} = {rel.a.name} × {rel.b.name}"
-    other = rel.b if unknown == "a" else rel.a
+    forms = {
+        "y": f"{rel.y.name} = {rel.a.name} × {rel.b.name}",
+        "a": f"{rel.a.name} = {rel.y.name} ÷ {rel.b.name}",
+        "b": f"{rel.b.name} = {rel.y.name} ÷ {rel.a.name}",
+    }
+    stated = "a" if rel.quotient else "y"  # the form the DfE gives
+    equation = forms[stated]
+    substitutes = unknown == stated
 
     def values(p: dict) -> dict:
         return {"a": p["a"], "b": p["b"], "y": p["a"] * p["b"]}
@@ -95,23 +107,21 @@ def _template(rel: Relation, unknown: str) -> Template:
         v = values(p)
         answer = v[unknown]
         if unknown == "y":
-            expression = f"{v['a']} * {v['b']}"
-            working = f"{equation} = {v['a']} × {v['b']} = {answer} {target.unit}"
-            hint = f"Use the equation {equation}."
-            marks = [f"M1 for {v['a']} × {v['b']}", f"A1 for {answer}"]
+            expression, sum_ = f"{v['a']} * {v['b']}", f"{v['a']} × {v['b']}"
         else:
             divisor = v["b"] if unknown == "a" else v["a"]
-            expression = f"{v['y']} / {divisor}"
-            rearranged = f"{target.name} = {rel.y.name} ÷ {other.name}"
-            working = (f"{equation}, so {rearranged} = {v['y']} ÷ {divisor} = "
-                       f"{answer} {target.unit}")
+            expression, sum_ = f"{v['y']} / {divisor}", f"{v['y']} ÷ {divisor}"
+        if substitutes:
+            working = f"{equation} = {sum_} = {answer} {target.unit}"
+            hint = f"Use the equation {equation}."
+        else:
+            working = f"{equation}, so {forms[unknown]} = {sum_} = {answer} {target.unit}"
             hint = f"Use the equation {equation}, then rearrange it to make {target.name} the subject."
-            marks = [f"M1 for {v['y']} ÷ {divisor}", f"A1 for {answer}"]
         return {
             "prompt": sentence.format(**v) + ending,
             "answer": {"value": str(answer), "unit": target.unit},
             "verify": {"expression": expression},
-            "mark_scheme": marks,
+            "mark_scheme": [f"M1 for {sum_}", f"A1 for {answer}"],
             "hint": hint,
             "explanation": working[0].upper() + working[1:] + ".",
             "exact": {"quantity": target.kind},
@@ -145,15 +155,15 @@ def _template(rel: Relation, unknown: str) -> Template:
 
     leaf = _leaf(rel.topic)
     result = _result(rel.result)
-    kind = "substitute" if unknown == "y" else "rearrange"
+    kind = "substitute" if substitutes else "rearrange"
     return Template(
         id=f"{rel.topic}-{rel.slug}-find-{target.name.replace(' ', '-')}",
         version=1,
         topic=rel.topic,
         learning_point=f"{rel.topic}-lp-{rel.slug}-{kind}",
         type="numeric",
-        difficulty=1 if unknown == "y" else 2,
-        expected_seconds=60 if unknown == "y" else 90,
+        difficulty=1 if substitutes else 2,
+        expected_seconds=60 if substitutes else 90,
         marks=2,
         source_ref=f"DfE GCSE physics subject content {leaf['spec_ref'][0]}",
         citations=({**leaf["citations"][0], "supports": ["question"]}, result["citations"][0]),
@@ -169,6 +179,8 @@ def _template(rel: Relation, unknown: str) -> Template:
 _KG = dict(unit="kg", unit_words="kilograms (kg)", kind="mass")
 _M_PER_S = dict(unit="m/s", unit_words="metres per second (m/s)")
 _METRES = dict(unit="m", unit_words="metres (m)", kind="length")
+_AMPS = dict(unit="A", unit_words="amperes (A)", kind="current")
+_VOLTS = dict(unit="V", unit_words="volts (V)", kind="potential_difference")
 
 RELATIONS = (
     Relation(
@@ -222,6 +234,120 @@ RELATIONS = (
                "Calculate the frequency of the wave."),
         ask_b=("A wave travels at {y} m/s and has a frequency of {a} Hz. "
                "Calculate the wavelength of the wave."),
+    ),
+    Relation(
+        slug="work", topic="gcse-physics-2-2-1",
+        result="gcse-physics-result-work-done",
+        y=Quantity("work done", "J", "joules (J)", "work"),
+        a=Quantity("force", "N", "newtons (N)", "force", 2, 50),
+        b=Quantity("distance", low=2, high=20, **_METRES),
+        ask_y=("A force of {a} N moves a box {b} m along the line of action of the force. "
+               "Calculate the work done."),
+        ask_a=("A force moves a box {b} m along the line of action of the force. "
+               "The work done is {y} J. Calculate the force."),
+        ask_b=("A force of {a} N moves a box along the line of action of the force. "
+               "The work done is {y} J. Calculate the distance moved."),
+    ),
+    Relation(
+        slug="charge", topic="gcse-physics-6-1-1",
+        result="gcse-physics-result-charge-flow",
+        y=Quantity("charge flow", "C", "coulombs (C)", "charge"),
+        a=Quantity("current", low=2, high=12, **_AMPS),
+        b=Quantity("time", "s", "seconds (s)", "time", 5, 120, 5),
+        ask_y=("A current of {a} A flows in a circuit for {b} s. Calculate the charge flow."),
+        ask_a=("A charge of {y} C flows in a circuit in {b} s. Calculate the current."),
+        ask_b=("A current of {a} A flows in a circuit until the charge flow is {y} C. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="pd", topic="gcse-physics-6-1-2",
+        result="gcse-physics-result-potential-difference",
+        y=Quantity("potential difference", **_VOLTS),
+        a=Quantity("current", low=2, high=12, **_AMPS),
+        b=Quantity("resistance", "Ω", "ohms (Ω)", "resistance", 2, 50),
+        ask_y=("A current of {a} A flows through a resistor of resistance {b} Ω. "
+               "Calculate the potential difference across the resistor."),
+        ask_a=("The potential difference across a resistor of resistance {b} Ω is {y} V. "
+               "Calculate the current through the resistor."),
+        ask_b=("A current of {a} A flows through a resistor. The potential difference across "
+               "the resistor is {y} V. Calculate the resistance of the resistor."),
+    ),
+    Relation(
+        slug="electrical-power", topic="gcse-physics-6-4-1",
+        result="gcse-physics-result-electrical-power",
+        y=Quantity("power", "W", "watts (W)", "power"),
+        a=Quantity("potential difference", low=2, high=24, **_VOLTS),
+        b=Quantity("current", low=2, high=12, **_AMPS),
+        ask_y=("The potential difference across a lamp is {a} V and the current through it "
+               "is {b} A. Calculate the power of the lamp."),
+        ask_a=("A lamp has a power of {y} W. The current through the lamp is {b} A. "
+               "Calculate the potential difference across the lamp."),
+        ask_b=("A lamp has a power of {y} W. The potential difference across the lamp is "
+               "{a} V. Calculate the current through the lamp."),
+    ),
+    Relation(
+        slug="energy-power-time", topic="gcse-physics-6-4-1",
+        result="gcse-physics-result-energy-transferred",
+        y=Quantity("energy transferred", "J", "joules (J)", "energy"),
+        a=Quantity("power", "W", "watts (W)", "power", 5, 100, 5),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 30),
+        ask_y=("A heater has a power of {a} W. It is switched on for {b} s. "
+               "Calculate the energy transferred."),
+        ask_a=("A heater transfers {y} J of energy in {b} s. "
+               "Calculate the power of the heater."),
+        ask_b=("A heater with a power of {a} W transfers {y} J of energy. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="power", topic="gcse-physics-1-1-3", quotient=True,
+        result="gcse-physics-result-power-work-time",
+        y=Quantity("work done", "J", "joules (J)", "work"),
+        a=Quantity("power", "W", "watts (W)", "power", 5, 100, 5),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 30),
+        ask_a="A motor does {y} J of work in {b} s. Calculate the power of the motor.",
+        ask_y=("A motor has a power of {a} W. Calculate the work done by the motor in "
+               "{b} s."),
+        ask_b=("A motor with a power of {a} W does {y} J of work. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="acceleration", topic="gcse-physics-3-4-4", quotient=True,
+        result="gcse-physics-result-acceleration",
+        y=Quantity("change in velocity", kind="velocity", **_M_PER_S),
+        a=Quantity("acceleration", "m/s²", "metres per second squared (m/s²)", "acceleration", 2, 9),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 20),
+        ask_a=("The velocity of a car changes by {y} m/s in {b} s. "
+               "Calculate the acceleration of the car."),
+        ask_y=("A car accelerates at {a} m/s² for {b} s. "
+               "Calculate the change in velocity of the car."),
+        ask_b=("A car accelerates at {a} m/s². Its velocity changes by {y} m/s. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="density", topic="gcse-physics-8-4-1", quotient=True,
+        result="gcse-physics-result-density",
+        y=Quantity("mass", **_KG),
+        a=Quantity("density", "kg/m³", "kilograms per cubic metre (kg/m³)", "density", 500, 1200, 50),
+        b=Quantity("volume", "m³", "cubic metres (m³)", "volume", 2, 4),
+        ask_a=("A block has a mass of {y} kg and a volume of {b} m³. "
+               "Calculate the density of the block."),
+        ask_y=("A block has a density of {a} kg/m³ and a volume of {b} m³. "
+               "Calculate the mass of the block."),
+        ask_b=("A block has a density of {a} kg/m³ and a mass of {y} kg. "
+               "Calculate the volume of the block."),
+    ),
+    Relation(
+        slug="pressure", topic="gcse-physics-2-3-1", quotient=True,
+        result="gcse-physics-result-pressure",
+        y=Quantity("force", "N", "newtons (N)", "force"),
+        a=Quantity("pressure", "Pa", "pascals (Pa)", "pressure", 5, 200, 5),
+        b=Quantity("area", "m²", "square metres (m²)", "area", 2, 20),
+        ask_a=("A force of {y} N acts at right angles to a surface of area {b} m². "
+               "Calculate the pressure on the surface."),
+        ask_y=("The pressure on a surface of area {b} m² is {a} Pa. "
+               "Calculate the force acting at right angles to the surface."),
+        ask_b=("A force of {y} N acts at right angles to a surface. The pressure on the "
+               "surface is {a} Pa. Calculate the area of the surface."),
     ),
 )
 

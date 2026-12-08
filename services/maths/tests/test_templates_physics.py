@@ -24,7 +24,8 @@ RESULTS = {r["id"]: r for r in json.loads(
 COURSE = build.COURSES["gcse-physics"]
 # Quantity names the units checker knows (QUANTITY_DIMS in scripts/verify/exact/units.mjs).
 QUANTITY_KINDS = {"force", "mass", "acceleration", "momentum", "velocity", "length", "speed",
-                  "time", "frequency"}
+                  "time", "frequency", "work", "charge", "current", "potential_difference",
+                  "resistance", "power", "energy", "density", "volume", "pressure", "area"}
 
 
 def _leaves(nodes, higher=False):
@@ -37,6 +38,37 @@ def _leaves(nodes, higher=False):
 
 LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+
+
+def test_the_relations_built_so_far():
+    # Batch 1: mechanics and waves. Batch 2: work done and the electricity equations.
+    assert [r.slug for r in RELATIONS] == [
+        "newton2", "momentum", "speed", "wave",
+        "work", "charge", "pd", "electrical-power", "energy-power-time",
+        "power", "acceleration", "density", "pressure"]
+
+
+QUOTIENTS = {"power", "acceleration", "density", "pressure"}
+
+
+@ALL
+def test_a_quotient_relation_is_written_the_way_the_dfe_writes_it(template):
+    """Batch 3: where the DfE line is q = n ÷ d, finding q is the substitution and the
+    explanation starts from that line; the other two unknowns are rearrangements."""
+    rel = next(r for r in RELATIONS if template.id.startswith(f"{r.topic}-{r.slug}-find-"))
+    item = make_item(template, 1, NOW)
+    equation = RESULTS[rel.result]["citations"][0]["quote"]
+    if rel.slug in QUOTIENTS:
+        assert rel.quotient and "÷" in equation
+        assert item["explanation"].startswith(
+            f"{rel.a.name} = {rel.y.name} ÷ {rel.b.name}".capitalize())
+        substitutes = template.id.endswith("find-" + rel.a.name.replace(" ", "-"))
+    else:
+        assert not rel.quotient and "÷" not in equation
+        substitutes = template.id.endswith("find-" + rel.y.name.replace(" ", "-"))
+    assert ("substitute" in template.tags) == substitutes
+    assert template.difficulty == (1 if substitutes else 2)
+    assert (", so " in item["explanation"]) == (not substitutes)
 
 
 def test_each_relation_gives_three_templates_with_their_own_ids():

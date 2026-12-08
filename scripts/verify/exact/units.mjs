@@ -39,6 +39,10 @@ const QUANTITY_DIMS = {
   temperature: D(0, 0, 0, 0, 1),
   amount: D(0, 0, 0, 0, 0, 1),
   concentration: D(-3, 0, 0, 0, 0, 1),
+  // S8: a moment has the dimension of energy, so it comes after energy and work here: an
+  // error message names a unit by the first quantity of its dimension.
+  moment: D(2, 1, -2),
+  spring_constant: D(0, 1, -2),
   money: D(0, 0, 0, 0, 0, 0, 0, 1),
   ratio: NONE,
   angle: NONE,

@@ -265,15 +265,32 @@ into `content/items/gcse-physics/templated/`, 5 items per template; preview for 
 
 - **Relations of the form y = a × b.** One `Relation` (two quantities with their units and
   whole-number ranges, and one question sentence per unknown) gives three templates: find y
-  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 4 relations, 12
-  templates, 60 items:
+  (substitute, difficulty 1) and find a or b (rearrange, difficulty 2). 13 relations, 39
+  templates, 195 items:
 
-  | Relation                            | Topic leaf                        | Tier        |
-  | ----------------------------------- | --------------------------------- | ----------- |
-  | force = mass × acceleration         | `gcse-physics-3-2-2` (DfE-P3.2.2) | both        |
-  | momentum = mass × velocity          | `gcse-physics-3-2-5` (DfE-P3.2.5) | Higher only |
-  | distance travelled = speed × time   | `gcse-physics-3-4-4` (DfE-P3.4.4) | both        |
-  | wave speed = frequency × wavelength | `gcse-physics-4-3-1` (DfE-P4.3.1) | both        |
+  | Relation                                    | Topic leaf           | Tier        |
+  | ------------------------------------------- | -------------------- | ----------- |
+  | force = mass × acceleration                 | `gcse-physics-3-2-2` | both        |
+  | momentum = mass × velocity                  | `gcse-physics-3-2-5` | Higher only |
+  | distance travelled = speed × time           | `gcse-physics-3-4-4` | both        |
+  | wave speed = frequency × wavelength         | `gcse-physics-4-3-1` | both        |
+  | work done = force × distance                | `gcse-physics-2-2-1` | both        |
+  | charge flow = current × time                | `gcse-physics-6-1-1` | both        |
+  | potential difference = current × resistance | `gcse-physics-6-1-2` | both        |
+  | power = potential difference × current      | `gcse-physics-6-4-1` | both        |
+  | energy transferred = power × time           | `gcse-physics-6-4-1` | both        |
+
+  | power = work done ÷ time | `gcse-physics-1-1-3` | both |
+  | acceleration = change in velocity ÷ time | `gcse-physics-3-4-4` | both |
+  | density = mass ÷ volume | `gcse-physics-8-4-1` | both |
+  | pressure = force ÷ area | `gcse-physics-2-3-1` | both; separate-only |
+
+  Batches 1 to 3, all 2026-12-08: four, five and four relations.
+
+- **Division form (batch 3).** Where the DfE writes the relation as a = y ÷ b, the `Relation`
+  is marked `quotient`: the numbers are still a, b and their product y, but the explanation
+  starts from the DfE's line, finding a is the substitution, and y and b are the
+  rearrangements.
 
 - **Whole numbers, SI units, no rounding.** Every parameter is a whole number of at least 1, and
   y is their product, so every answer is an exact whole number and nothing divides by zero.

@@ -115,7 +115,7 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
 
 - A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
   methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
-  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  `parametric_derivative`, `differential_equation`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
   and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
   the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
@@ -230,10 +230,12 @@ own titles, the DfE bullet quoted, `separate_only` for content
 that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
 are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
 and until then no item in the tree can be released. AQA's own section numbers are left empty.
-The Combined Science subject is not built yet.
+The owner wants both Combined Science and the separate sciences offered (2026-12-08). The
+Combined Science subject is not built yet; the proposal is
+[`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 60 draft physics calculation items (12
+`content/items/gcse-physics/templated/` holds the first 195 draft physics calculation items (39
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
