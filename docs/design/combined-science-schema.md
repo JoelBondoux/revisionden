@@ -1,6 +1,6 @@
 # Design note: content schema for Combined Science
 
-Status: **proposal, docs only** (S5, 2026-12-08). Nothing here is built. It answers the S5 row of
+Status: **agreed design, docs only** (S5, 2026-12-08; lead rulings 2026-12-08 in section 6). Nothing here is built yet; the schema and validator change is S5's next piece. It answers the S5 row of
 "What others would need to change" in `docs/design/combined-science.md` (S8, #678 and #681), which
 this note assumes: one Combined view drawn from the three science trees, Trilogy 8464 shown as
 "Combined Science", one tier for the whole qualification, paired grades 1-1 to 9-9, and Combined
@@ -49,7 +49,7 @@ Validator rules (`scripts/content/validate.mjs`, link checks):
 
 `award: "double"` is optional and only says which grade scale applies; the scale itself stays
 with the owner of `packages/core/src/target-grades.ts`, cited to Ofqual as the design note says.
-If the lead prefers grading code to key off the subject id instead, drop this field.
+Lead ruling: keep `award` as an explicit field, and never key behaviour off a subject id.
 
 The AQA course title ("Combined Science: Trilogy") is not a field. It is recorded in the design note and
 the subject's `name` stays "Combined Science". If the product ever needs to show it, a
@@ -128,13 +128,12 @@ survive a switch.
   this change.
 - Target grades: use the paired scale when `award` is `"double"`.
 
-## 6. Open questions for the lead
+## 6. Lead rulings (2026-12-08)
 
-1. Keep `award`, or key grading off the subject id?
-2. Should `combined_only` also be allowed on learning points now, for symmetry, or only when a
-   case appears? (Proposal: only when a case appears.)
-3. Should the validator require a subject with `draws_on` to have at least one board, as every
-   subject does today? (Proposal: yes, unchanged.)
+1. Keep the explicit, optional `award: "double"`. Code never keys behaviour off a subject id.
+2. `combined_only` stays on topic nodes only; it is added to learning points later, when a case
+   needs it.
+3. Keep the rule that every subject, one with `draws_on` included, lists at least one board.
 
 Nothing in #678 or #681 blocks this. One thing I could not check from here: the design note
 places the Combined-only biology bullet under Ecosystems. That is S8's to confirm against the
