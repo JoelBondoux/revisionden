@@ -124,7 +124,7 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   and the engine expands, steps through or adds up itself. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
-Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
 `modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex

@@ -811,8 +811,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:31Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T02:52:54Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esfbw2He0o5KUY4JBKQ0bdtahhaM1): no problems found | run 2 (chatcmpl-EsfbxXV5wV2DmTod5k0qTcTXZdWgR): no problems found"
         }
       ]
     }
@@ -892,11 +892,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:33Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T02:52:57Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsfbybILjDNIN6nbjQIRKTacYsYwr): unsupported_claim (explanation): The explanation states that '3 × 50 = 150 cm.' The numerical result is correct, but the claim is not backed by a quoted source or declared definition; it is just a computation presented in the explanation, and the explanation is to be checked independently for sourced factual claims.; confidence low | run 2 (chatcmpl-Esfc0YRlly4yX9f8KvZzEddqvMX5S): no problems found"
         }
       ]
     }
