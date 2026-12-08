@@ -169,6 +169,8 @@ def _template(rel: Relation, unknown: str) -> Template:
 _KG = dict(unit="kg", unit_words="kilograms (kg)", kind="mass")
 _M_PER_S = dict(unit="m/s", unit_words="metres per second (m/s)")
 _METRES = dict(unit="m", unit_words="metres (m)", kind="length")
+_AMPS = dict(unit="A", unit_words="amperes (A)", kind="current")
+_VOLTS = dict(unit="V", unit_words="volts (V)", kind="potential_difference")
 
 RELATIONS = (
     Relation(
@@ -222,6 +224,69 @@ RELATIONS = (
                "Calculate the frequency of the wave."),
         ask_b=("A wave travels at {y} m/s and has a frequency of {a} Hz. "
                "Calculate the wavelength of the wave."),
+    ),
+    Relation(
+        slug="work", topic="gcse-physics-2-2-1",
+        result="gcse-physics-result-work-done",
+        y=Quantity("work done", "J", "joules (J)", "work"),
+        a=Quantity("force", "N", "newtons (N)", "force", 2, 50),
+        b=Quantity("distance", low=2, high=20, **_METRES),
+        ask_y=("A force of {a} N moves a box {b} m along the line of action of the force. "
+               "Calculate the work done."),
+        ask_a=("A force moves a box {b} m along the line of action of the force. "
+               "The work done is {y} J. Calculate the force."),
+        ask_b=("A force of {a} N moves a box along the line of action of the force. "
+               "The work done is {y} J. Calculate the distance moved."),
+    ),
+    Relation(
+        slug="charge", topic="gcse-physics-6-1-1",
+        result="gcse-physics-result-charge-flow",
+        y=Quantity("charge flow", "C", "coulombs (C)", "charge"),
+        a=Quantity("current", low=2, high=12, **_AMPS),
+        b=Quantity("time", "s", "seconds (s)", "time", 5, 120, 5),
+        ask_y=("A current of {a} A flows in a circuit for {b} s. Calculate the charge flow."),
+        ask_a=("A charge of {y} C flows in a circuit in {b} s. Calculate the current."),
+        ask_b=("A current of {a} A flows in a circuit until the charge flow is {y} C. "
+               "Calculate the time taken."),
+    ),
+    Relation(
+        slug="pd", topic="gcse-physics-6-1-2",
+        result="gcse-physics-result-potential-difference",
+        y=Quantity("potential difference", **_VOLTS),
+        a=Quantity("current", low=2, high=12, **_AMPS),
+        b=Quantity("resistance", "Ω", "ohms (Ω)", "resistance", 2, 50),
+        ask_y=("A current of {a} A flows through a resistor of resistance {b} Ω. "
+               "Calculate the potential difference across the resistor."),
+        ask_a=("The potential difference across a resistor of resistance {b} Ω is {y} V. "
+               "Calculate the current through the resistor."),
+        ask_b=("A current of {a} A flows through a resistor. The potential difference across "
+               "the resistor is {y} V. Calculate the resistance of the resistor."),
+    ),
+    Relation(
+        slug="electrical-power", topic="gcse-physics-6-4-1",
+        result="gcse-physics-result-electrical-power",
+        y=Quantity("power", "W", "watts (W)", "power"),
+        a=Quantity("potential difference", low=2, high=24, **_VOLTS),
+        b=Quantity("current", low=2, high=12, **_AMPS),
+        ask_y=("The potential difference across a lamp is {a} V and the current through it "
+               "is {b} A. Calculate the power of the lamp."),
+        ask_a=("A lamp has a power of {y} W. The current through the lamp is {b} A. "
+               "Calculate the potential difference across the lamp."),
+        ask_b=("A lamp has a power of {y} W. The potential difference across the lamp is "
+               "{a} V. Calculate the current through the lamp."),
+    ),
+    Relation(
+        slug="energy-power-time", topic="gcse-physics-6-4-1",
+        result="gcse-physics-result-energy-transferred",
+        y=Quantity("energy transferred", "J", "joules (J)", "energy"),
+        a=Quantity("power", "W", "watts (W)", "power", 5, 100, 5),
+        b=Quantity("time", "s", "seconds (s)", "time", 2, 30),
+        ask_y=("A heater has a power of {a} W. It is switched on for {b} s. "
+               "Calculate the energy transferred."),
+        ask_a=("A heater transfers {y} J of energy in {b} s. "
+               "Calculate the power of the heater."),
+        ask_b=("A heater with a power of {a} W transfers {y} J of energy. "
+               "Calculate the time taken."),
     ),
 )
 

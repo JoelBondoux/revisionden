@@ -38,6 +38,17 @@ legal question that is still open (`project_memory/operations/contradictions.md`
 - `scripts/content/gcse-sciences.test.mjs` fails if a science tree cites anything but the DfE
   document, fills `board_spec_ref`, or mentions an AQA web address.
 - The app does not yet read `separate_only`; a Combined Science subject that draws on the three
-  trees still needs designing (not built).
+  trees is proposed in `docs/design/combined-science.md` (not built).
 - Done by S5 the same day (#636): the validator rejects a quoted AQA citation and `aqa.org.uk`
   is not among the quote checker's hosts.
+
+## Update, 2026-12-08: the owner offers both courses
+
+Owner decision, given in the lead session and relayed to S8: **"Offer combined and separate."**
+RevisionDen offers GCSE Combined Science and GCSE Biology, Chemistry and Physics. This replaces
+"build for both until the owner says which the family takes": both are products. The rest of
+this decision stands (DfE first, no AQA document read, section numbers empty, Higher-only flags
+provisional). How the Combined view is derived, how Combined is graded and tiered (from Ofqual's documents),
+and the course name and code, are in `docs/design/combined-science.md`. The AQA course is
+"Combined Science: Trilogy", specification code 8464: the owner supplied both by hand on
+2026-12-08, and no session read an AQA document to get them.
