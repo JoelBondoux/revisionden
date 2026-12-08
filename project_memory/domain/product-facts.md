@@ -144,6 +144,23 @@ Tags: #product #rules #limits #defaults
   Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
   Year 9 two years later.
 
+- Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
+  "Interest subjects"; spec stage, not built yet):
+  - Each enrolment is `study` (the default) or `interest`.
+  - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
+    never study ones; today only parents add subjects. Parents are told of a pupil's change
+    (activity log and the "new since last visit" notice). Study to interest clears both targets,
+    after the parent confirms.
+  - Boards and tiers still apply. A tiered GCSE on Not sure is treated as Foundation (F30).
+  - An interest subject never counts in any grading. It has no target grades and no predicted
+    grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
+    separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
+    minutes, accuracy, study time, healthy habits) count study subjects only, and interest practice
+    is shown under For fun.
+  - It earns XP, streaks, rewards and unlocks as normal.
+  - It may be any subject currently offered, whatever the school year.
+  - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+
 ## Learning rules
 
 - Feedback levels 1–4 (every question, every 5, end of topic, full paper), per topic.
@@ -654,7 +671,9 @@ Tags: #product #rules #limits #defaults
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
   so `|x|^2` is not treated as `x^2`. `services/maths/README.md`.
-- Complex mode (S7, 2026-12-01): opt-in per item with `verify.domain: "complex"`. Only then is `i`
+- Complex mode (S7, 2026-12-01): opt-in per item with `verify.mode: "complex"`. `verify.mode` is
+  the one switch for an engine mode; `verify.domain` means a set of values only (the interval an
+  inverse or an integral is meant on), and a mode written there is refused (lead, 2026-12-01). Only then is `i`
   the imaginary unit; everywhere else it stays an ordinary letter (tested). Checks: a + bi
   equivalence, modulus, principal argument (-π < θ ≤ π), real and imaginary parts, conjugate,
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
@@ -987,7 +1006,10 @@ Tags: #product #rules #limits #defaults
   two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
   `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
   `--single-run` is exploration only and is never recorded. Single-run passes from before stay
-  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  valid on drafts but are checked again under the two-run rule before an item is verified. The
+  two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
+  about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;

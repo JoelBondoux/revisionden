@@ -78,8 +78,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:52Z",
-          "notes": "unsupported_claim (hint): The hint states the factual convention 'Right and up are positive; left and down are negative.' This is a mathematical claim used to solve the item, but the quoted sources only support 'describe translations as 2D vectors' and do not explicitly support this sign-convention statement.; unsupported_claim (explanation): The explanation states 'Right is positive x and down is negative y'. These are factual claims about coordinate sign conventions, but the quoted sources provided do not explicitly support them."
+          "at": "2026-12-08T02:52:12Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfbEYzCuWLUKIKhk5FPXNMVNP4fR): unsupported_claim (hint): The hint states the sign convention 'Right and up are positive; left and down are negative.' This is a factual claim about coordinate/vector directions, but no quoted source states this.; unsupported_claim (explanation): The explanation states 'Right is positive x and down is negative y', which is a factual claim about coordinate/vector directions not supported by any quoted source. | run 2 (chatcmpl-EsfbGI1vuwWuHlLrey2xTasIPEHJi): unsupported_claim (hint): The hint states that right and up are positive and left and down are negative. This is a factual claim about the coordinate convention, but no quoted source provided states this.; unsupported_claim (explanation): The explanation states that right is positive x and down is negative y. This factual claim about coordinate directions is not stated by the quoted sources."
         }
       ]
     }
@@ -842,8 +842,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:07Z",
-          "notes": "unsupported_claim (explanation): The explanation states \"The x part is 5, so it moves 5 units right.\" The quoted sources support describing translations as 2D vectors, but they do not provide the factual rule that the first component of a vector gives the horizontal movement or that a positive value means movement to the right. Since the explanation has not been engine-checked, this factual claim needs quoted support and none is provided."
+          "at": "2026-12-08T02:52:18Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfbJqWEnh0Ftwr3pigmpZJjNfbwj): unsupported_claim (explanation): The explanation states 'The x part is 5, so it moves 5 units right.' This makes a factual claim about how to interpret the first component of the vector, but no quoted source states that the x component gives the horizontal movement or that positive 5 means right.; unsupported_claim (hint): The hint 'Look at the first number.' relies on the factual idea that the first component of the vector determines the required movement here, but no quoted source supports that interpretation rule. | run 2 (chatcmpl-EsfbMZM4jUNLiC3v3jS5oeMqe8HPC): unsupported_claim (explanation): The explanation claims that the x part of the vector determines a movement of 5 units right ('The x part is 5, so it moves 5 units right.'), but no quoted source states this interpretation rule for vector components.; unsupported_claim (hint): The hint 'Look at the first number.' relies on the unstated factual idea that the first number in the vector gives the horizontal movement, but no quoted source supports that claim."
         }
       ]
     }
