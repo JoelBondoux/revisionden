@@ -26,14 +26,13 @@ function fakeFetch(responses) {
 const URL_A = 'https://assets.publishing.service.gov.uk/spec.pdf';
 
 test('allows only the official exam board and government hosts over https', () => {
-  assert.ok(ALLOWED_HOSTS.includes('www.aqa.org.uk'));
-  assert.equal(isAllowedSource('https://www.aqa.org.uk/a.pdf'), true);
+  assert.equal(isAllowedSource('https://www.eduqas.co.uk/a.pdf'), true);
   assert.equal(isAllowedSource('https://assets.publishing.service.gov.uk/x.pdf'), true);
   assert.equal(isAllowedSource('https://www.legislation.gov.uk/ukpga/1985/72/schedule/1'), true);
   assert.equal(isAllowedSource('https://legislation.gov.uk.example.com/x'), false);
-  assert.equal(isAllowedSource('http://www.aqa.org.uk/a.pdf'), false);
+  assert.equal(isAllowedSource('http://www.eduqas.co.uk/a.pdf'), false);
   assert.equal(isAllowedSource('https://www.revision-site.example/a'), false);
-  assert.equal(isAllowedSource('https://aqa.org.uk.evil.example/a'), false);
+  assert.equal(isAllowedSource('https://eduqas.co.uk.evil.example/a'), false);
   assert.equal(isAllowedSource('not a url'), false);
 });
 
@@ -116,4 +115,13 @@ test('never keeps the cache inside the repository, which is public', () => {
     () => createSourceStore({ cacheDir: '/repo/cache', repoRoot: '/repo', fetch: async () => {} }),
     /must be outside the repository/,
   );
+});
+
+// Lead ruling 2026-12-08 (S8, docs/research/aqa-terms-2026-12.md): AQA's terms forbid download or
+// storage beyond personal use and any AI-related use, so no tool fetches AQA documents.
+test('never fetches AQA documents, because its terms forbid download and AI-related use', () => {
+  for (const host of ['www.aqa.org.uk', 'filestore.aqa.org.uk', 'aqa.org.uk']) {
+    assert.equal(ALLOWED_HOSTS.includes(host), false, host);
+    assert.equal(isAllowedSource(`https://${host}/spec.pdf`), false, host);
+  }
 });

@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g1-0101",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -87,6 +88,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0102",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -173,6 +175,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0103",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "numeric",
     "difficulty": 1,
@@ -267,6 +270,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0104",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -345,8 +349,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:28Z",
-          "notes": "unsupported_claim (explanation): The explanation makes specific factual claims about each distractor: 'A rectangle and a rhombus have only 2 lines and order 2; a kite has 1 line.' These shape-specific symmetry facts are not supported by the quoted sources, and only the general definitions are declared. They therefore need quoted support or should be removed."
+          "at": "2026-12-08T06:31:03Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj10bFwE7B4DmlyvSFlkaMxQkIps): unsupported_claim (explanation): The explanation states that a rectangle has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a rhombus has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a kite has 1 line of symmetry, but no quoted source or declared fact provided states this.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj13bWCrBU6NcVkRHtRYg5ctFAmI): unsupported_claim (explanation): The claim that a rectangle has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a rhombus has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a kite has 1 line of symmetry is not backed by any quoted source or declared fact.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
       ]
     }
@@ -460,6 +464,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0106",
+    "relies_on": ["gcse-maths-result-triangle-side-labels"],
     "topic": "gcse-maths-h-g1",
     "type": "short_answer",
     "difficulty": 1,
@@ -519,6 +524,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-triangle-side-labels": "76338afc3fdc3e2cac109abecb747b1463bb2179a487d5845a38199c97d48c3f"
+      },
       "version": 1,
       "checks": [
         {
@@ -558,8 +566,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:32Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:31:06Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj16FrcWTKRrxM0LvRWPadOsXZaX): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1) | run 2 (chatcmpl-Esj17VzUIxyRJ4NP75VyNgccdyfSY): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1)"
         }
       ]
     }
@@ -652,6 +660,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0108",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -736,6 +745,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0109",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -820,6 +830,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0110",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -857,6 +868,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-regular-polygon": "411b45adb80a1a8a0eb55e4d1a595c024da01faecc353de67755d357b292a768"
+      },
       "version": 1,
       "checks": [
         {
@@ -893,11 +907,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:39Z",
-          "notes": "unsupported_claim (hint): The hint gives examples ('a square or an equilateral triangle') and implies they share the target property/term, but those example claims are not supported by the quoted sources or declared facts.; unsupported_claim (explanation): The explanation's example claim 'for example a square or an equilateral triangle' is not supported by the quoted sources or declared facts, even though the main definition of a regular polygon is declared."
+          "at": "2026-12-08T06:31:09Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj190djgzClLpgXC79zZWdDhWKNe): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj1AhrUB6cm7WqrVqdny29her3WZ): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
       ]
     }
@@ -1172,11 +1186,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:42Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T06:31:17Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1Cw9C5qGV9qT9vojDTWirJLUu9): unsupported_claim (hint): The hint makes a new factual claim by implying that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim. (encodes \"A honeycomb cell is hexagonal (has 6 sides).\"); unsupported_claim (explanation): The explanation states that a 6-sided polygon is a hexagon, but no quoted source gives the names of polygons by number of sides; this is only covered by the declared standard definition, not by a quoted source. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that a pentagon has 5 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that a heptagon has 7 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that an octagon has 8 sides, but no quoted source or declared definition here explicitly supports that claim. | run 2 (chatcmpl-Esj1GAEfr6uLLxjPEhvH4qJ8ejaUX): unsupported_claim (hint): The hint refers to 'the shape of a honeycomb cell', which adds the factual claim that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim.; unsupported_claim (explanation): The explanation states that 'A 6-sided polygon is a hexagon', but no quoted source states the names of polygons by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that 'A pentagon has 5 sides, a heptagon 7 and an octagon 8', but no quoted source states these polygon names by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve)"
         }
       ]
     }

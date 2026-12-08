@@ -4,10 +4,10 @@
 
 ## Initial subject set
 
-| Level   | Subjects                                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| GCSE    | English Language, English Literature, Maths, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
-| A-Level | Maths, Further Maths, Computer Science, Physics                                                                |
+| Level   | Subjects                                                                                                                         |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
+| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                  |
 
 Exam boards and tiers are chosen in the app. Content is built only for the board and tier
 combinations actually selected, starting with the subjects that need most help.
@@ -226,6 +226,26 @@ GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel
 (quote, page, `retrieved_at`, `sha256`); the record of what was read, what each citation backs
 and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
 All pilot content is still `draft` until it passes the rest of the pipeline.
+
+## GCSE sciences (AQA; built from the DfE subject content)
+
+Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves),
+`content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) and
+`content/topic-trees/gcse-biology-aqa.json` (143 leaves) have one leaf per bullet of the
+DfE "Biology, Chemistry and Physics: GCSE subject content" (Open Government Licence v3.0): our
+own titles, the DfE bullet quoted, `separate_only` for content
+that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
+are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
+and until then no item in the tree can be released. AQA's own section numbers are left empty.
+The Combined Science subject is not built yet.
+`content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off). Record:
+[`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
+chemistry items yet.
 
 ## A-Level Computer Science (OCR H446)
 

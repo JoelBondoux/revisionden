@@ -29,6 +29,7 @@ const toEnrolment = (e: EnrolmentRow): Enrolment => ({
   board: e.board as Enrolment['board'],
   tier: e.tier as Enrolment['tier'],
   ...(e.specVersion ? { specVersion: e.specVersion } : {}),
+  kind: e.kind,
 });
 
 const nicknameTaken = () =>

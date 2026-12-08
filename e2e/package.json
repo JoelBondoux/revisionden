@@ -2,6 +2,7 @@
   "name": "@revisionden/e2e",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "End-to-end and accessibility checks (Playwright + axe) at phone, tablet and desktop sizes.",
   "scripts": {
