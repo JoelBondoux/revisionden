@@ -121,11 +121,10 @@ describe('a pupil adds a subject just for interest', () => {
       ['subject_added_by_student', true, null],
       ['subject_removed_by_student', true, null],
     ]);
-    let pushes = 0;
     await runFamilyEventNotifications({
       db: t.db,
       now: t.clock.now(),
-      sender: { send: async () => ((pushes += 1), 'sent') },
+      sender: { send: async () => 'sent' as const },
     });
     const after = await t.db
       .select()

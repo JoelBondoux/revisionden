@@ -63,11 +63,18 @@ const sampleDashboard: ParentDashboard = {
 
 describe('stats schemas', () => {
   it('accepts a full student stats response', () => {
-    expect(StudentStatsSchema.parse(sampleStudentStats)).toEqual(sampleStudentStats);
+    // An older response without For fun reads as an empty group (F36).
+    expect(StudentStatsSchema.parse(sampleStudentStats)).toEqual({
+      ...sampleStudentStats,
+      forFun: { subjects: [], answered: 0, accuracy: null },
+    });
   });
 
   it('accepts a parent dashboard with panels that are not set up yet', () => {
-    expect(ParentDashboardSchema.parse(sampleDashboard)).toEqual(sampleDashboard);
+    expect(ParentDashboardSchema.parse(sampleDashboard)).toEqual({
+      ...sampleDashboard,
+      forFun: { subjects: [], activeMinutes: 0, accuracy: null },
+    });
   });
 
   it('takes parent-set rewards with their progress', () => {

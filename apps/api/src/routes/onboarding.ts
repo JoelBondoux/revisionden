@@ -21,7 +21,6 @@ import {
   type SubjectChoice,
   type OnboardedChild,
   type SubjectProblem,
-  type UpdateSubjectChoiceRequest,
 } from '@revisionden/core';
 import {
   devices,
