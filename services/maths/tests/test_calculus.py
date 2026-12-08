@@ -62,7 +62,7 @@ def test_a_derivative_variable_must_be_one_letter():
 def test_a_correct_indefinite_integral_passes_with_its_constant():
     assert integral({"function": "6x^2 - 4x", "answer": "2x^3 - 2x^2 + c"}) is None
     assert integral({"function": "e^(2x)", "answer": "e^(2x)/2 + C"}) is None
-    assert integral({"function": "1/x", "answer": "ln(x) + c"}) is None
+    assert integral({"function": "1/x", "answer": "ln(x) + c", "domain": ["0", None]}) is None
 
 
 def test_an_indefinite_integral_is_right_up_to_a_constant():

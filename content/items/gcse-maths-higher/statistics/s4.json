@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-s4-0101",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-s4-lp-averages",
     "expected_seconds": 30,
     "prompt": "Work out the mean of 4, 7, 9, 10 and 15.",
@@ -473,7 +473,7 @@
     "id": "gcse-maths-h-s4-0106",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-s4-lp-grouped",
     "expected_seconds": 60,
     "prompt": "A grouped table shows 4 values in the class 0 < x ≤ 10 and 6 values in the class 10 < x ≤ 20. Use the midpoints of the classes to estimate the mean.",
@@ -570,7 +570,7 @@
     "id": "gcse-maths-h-s4-0107",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-spread",
     "expected_seconds": 30,
     "prompt": "A box plot has minimum 5, lower quartile 12, median 18, upper quartile 25 and maximum 40. Work out the interquartile range.",
@@ -690,7 +690,7 @@
     "id": "gcse-maths-h-s4-0108",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-spread",
     "expected_seconds": 40,
     "prompt": "For the data 1, 3, 5, 7, 9, 11, 13, the lower quartile is 3 and the upper quartile is 11. Work out the interquartile range.",
@@ -789,7 +789,7 @@
     "id": "gcse-maths-h-s4-0109",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-choose",
     "expected_seconds": 35,
     "prompt": "A data set has one very large value that is much bigger than all the others. Which average is least affected by it?",
@@ -874,7 +874,8 @@
     "id": "gcse-maths-h-s4-0110",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 2,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-s4-lp-compare",
     "expected_seconds": 45,
     "prompt": "Class A has a median mark of 62 and an interquartile range of 10. Class B has a median of 58 and an interquartile range of 20. Which statement is correct?",
@@ -985,7 +986,7 @@
     "id": "gcse-maths-h-s4-0111",
     "topic": "gcse-maths-h-s4",
     "type": "flashcard",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-s4-lp-average-recall",
     "expected_seconds": 15,
     "front": "What is the mean of 2, 4 and 6?",
@@ -1140,11 +1141,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:38Z",
-          "notes": "unsupported_claim (explanation): The explanation states 'The middle value is 3.' The claim that the median is the middle value relies on the standard definition of median, which is declared in Decision 0008 rather than quoted in the sources. This is acceptable only because of the declared standard definition; no additional unsupported claim is present if that definition is relied on."
+          "at": "2026-12-08T02:53:05Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esfc8RUgWSVwt0MiaqOk9iuHyBtnN): no problems found | run 2 (chatcmpl-Esfc9nJZCfw3QAe6oiSB5vml4nppS): no problems found"
         }
       ]
     }
@@ -1237,7 +1238,7 @@
     "id": "gcse-maths-h-s4-0114",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-choose",
     "expected_seconds": 30,
     "prompt": "Which average can be used for data that is not numbers, such as favourite colours?",
@@ -1323,7 +1324,7 @@
     "id": "gcse-maths-h-s4-0115",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-choose",
     "expected_seconds": 35,
     "prompt": "A small data set is 2, 3, 3, 4, 50. Which average best represents a typical value?",
@@ -1409,7 +1410,7 @@
     "id": "gcse-maths-h-s4-0116",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-s4-lp-compare",
     "expected_seconds": 40,
     "prompt": "Team A has a mean score of 15 points and a range of 4. Team B has a mean score of 15 points and a range of 12. Which statement is correct?",
@@ -1499,7 +1500,8 @@
     "id": "gcse-maths-h-s4-0117",
     "topic": "gcse-maths-h-s4",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 2,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-s4-lp-compare",
     "expected_seconds": 40,
     "prompt": "Group X has a median of 30 and an interquartile range of 8. Group Y has a median of 36 and an interquartile range of 8. Which statement is correct?",
@@ -1610,7 +1612,7 @@
     "id": "gcse-maths-h-s4-0118",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-s4-lp-grouped",
     "expected_seconds": 60,
     "prompt": "A grouped table shows 5 values in the class 0 < x ≤ 4 and 15 values in the class 4 < x ≤ 8. Use the midpoints of the classes to estimate the mean.",
@@ -1707,7 +1709,7 @@
     "id": "gcse-maths-h-s4-0119",
     "topic": "gcse-maths-h-s4",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-s4-lp-spread",
     "expected_seconds": 30,
     "prompt": "A box plot has lower quartile 41 and upper quartile 58. Work out the interquartile range.",
@@ -1819,6 +1821,728 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T03:35:36Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6); citation 3: location only, not fetched; citation 4: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0120",
+    "topic": "gcse-maths-h-s4",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-s4-lp-compare",
+    "expected_seconds": 30,
+    "prompt": "Group A has a median of 20 and a range of 5. Group B has a median of 24 and a range of 5. Which statement is correct?",
+    "options": [
+      "Group A had higher values on average",
+      "Group B was more spread out",
+      "Group A was more spread out",
+      "Group B had higher values on average"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "explanation": "The ranges are the same, so neither is more spread out. Group B has the larger median (24 > 20), so it had higher values on average.",
+    "hint": "Compare the medians for the average and the ranges for the spread.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "facts": [
+      {
+        "statement": "The median is an average and the range is a measure of spread.",
+        "ask": "Which of median and range is an average and which is a measure of spread?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "interpret, analyse and compare the distributions of data sets from univariate empirical distributions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S4, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:30Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:04Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:08Z",
+          "notes": "unsupported_claim (question): The prompt asks students to choose a correct statement about which group had 'higher values on average' from median and range alone. The only declared fact is that the median is an average and the range is a measure of spread, but there is no quoted source supporting the stronger claim that a larger median means the group 'had higher values on average' in this wording.; unsupported_claim (option 3): The marked option 'Group B had higher values on average' is treated as correct based on the larger median, but no quoted source supports equating this statement with comparison of medians in this item.; unsupported_claim (explanation): The claim 'Group B has the larger median (24 > 20), so it had higher values on average' is not backed by a quoted source. The declared fact only says the median is an average, not that this wording justifies the conclusion as stated.; relied on declared fact 1 (The median is an average and the range is a measure of spread.); confidence medium"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0121",
+    "topic": "gcse-maths-h-s4",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-s4-lp-compare",
+    "expected_seconds": 30,
+    "prompt": "Class A's test marks have a range of 30. Class B's marks have a range of 12. The two classes have the same mean. Which statement is correct?",
+    "options": [
+      "Class A's marks were more consistent",
+      "Class B's marks were more consistent",
+      "Class A did better on average",
+      "Class B did better on average"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "explanation": "The means are the same, so neither did better on average. Class B has the smaller range (12 < 30), so its marks were more consistent.",
+    "hint": "A smaller range means the values are closer together.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "facts": [
+      {
+        "statement": "A smaller range means the data are less spread out, so more consistent.",
+        "ask": "What does a smaller range tell you about a set of data?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "interpret, analyse and compare the distributions of data sets from univariate empirical distributions",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S4, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:31Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:11Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:12Z",
+          "notes": "no problems found; relied on declared fact 1 (A smaller range means the data are less spread out, so more consistent.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0122",
+    "topic": "gcse-maths-h-s4",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-s4-lp-grouped",
+    "expected_seconds": 25,
+    "prompt": "A grouped frequency table has these classes: 0 < x ≤ 10 with frequency 4, 10 < x ≤ 20 with frequency 9, and 20 < x ≤ 30 with frequency 6. Write down the modal class.",
+    "answer": { "accepted": ["10 < x ≤ 20", "10<x≤20", "10 < x <= 20", "10<x<=20"] },
+    "marks": 1,
+    "explanation": "The modal class is the class with the highest frequency. 9 is the highest frequency, so the modal class is 10 < x ≤ 20.",
+    "hint": "Look for the class with the biggest frequency.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "facts": [
+      {
+        "statement": "The modal class is the class with the highest frequency.",
+        "ask": "What is the modal class of a grouped frequency table?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S4, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:32Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:14Z",
+          "notes": "model answered \"10 < x ≤ 20\"; expected \"10 < x ≤ 20 | 10<x≤20 | 10 < x <= 20 | 10<x<=20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:15Z",
+          "notes": "no problems found; relied on declared fact 1 (The modal class is the class with the highest frequency.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0123",
+    "topic": "gcse-maths-h-s4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-s4-lp-grouped",
+    "expected_seconds": 25,
+    "prompt": "Write down the midpoint of the class 10 < x ≤ 20.",
+    "answer": {
+      "value": "15",
+      "no_subject": "The answer is a midpoint; x names the class interval, not the answer."
+    },
+    "marks": 1,
+    "verify": { "expression": "(10+20)/2" },
+    "explanation": "The midpoint is halfway between 10 and 20: (10 + 20) ÷ 2 = 15.",
+    "hint": "Find the number halfway between the two ends of the class.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement S4, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:32Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:17Z",
+          "notes": "model answered \"15\"; expected \"15\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:03:20Z",
+          "notes": "unsupported_claim (explanation): The explanation states that the midpoint is halfway between 10 and 20 and computes it as (10 + 20) ÷ 2 = 15. Although the arithmetic is correct, this is a factual/method claim not supported by any quoted source, declared fact, definition, or the engine check. The cited specification location cannot support factual claims, and the quoted DfE source mentions measures of central tendency but does not define class midpoint or this calculation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0201",
+    "topic": "gcse-maths-h-s4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-s4-lp-spread",
+    "expected_seconds": 300,
+    "prompt": "Eleven values in order are 18, 21, 23, 24, 26, 29, 31, 33, 35, 38, x, where x is the largest. A value is an outlier if it is more than 1.5 × IQR above the upper quartile. Use the 3rd and 9th values as the lower and upper quartiles. What is the smallest whole number x can be for x to be an outlier?",
+    "answer": { "subject": "x", "value": "54" },
+    "verify": { "expression": "35 + 3/2*(35 - 23) + 1" },
+    "marks": 3,
+    "mark_scheme": ["M1 for LQ = 23 and UQ = 35", "M1 for 35 + 1.5 × 12 = 53", "A1 for 54"],
+    "explanation": "The lower quartile is the 3rd value, 23, and the upper quartile is the 9th value, 35 (x is last, so it does not move them). IQR = 12, so an outlier is more than 35 + 18 = 53. The smallest whole number above 53 is 54.",
+    "hint": "x does not change the quartiles here. Find the boundary for an outlier, then the first whole number past it.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S4; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects quartiles and the outlier rule, and interprets 'more than' for a whole number; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:29Z",
+          "notes": "model answered \"53\"; expected \"54\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:31Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 35 + 3/2*(35 - 23) + 1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0202",
+    "topic": "gcse-maths-h-s4",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "gcse-maths-h-s4-lp-averages",
+    "expected_seconds": 240,
+    "prompt": "The mean of 8 numbers is 15. Two of the numbers, which differ by 6, are removed. The mean of the other 6 numbers is 14. Work out the larger of the two numbers removed.",
+    "answer": { "value": "21" },
+    "verify": { "expression": "(8*15 - 6*14 + 6)/2" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 120 - 84 = 36", "M1 for a + b = 36 and a - b = 6", "A1 for 21"],
+    "explanation": "The total of the 8 numbers is 8 × 15 = 120 and the total of the 6 is 6 × 14 = 84, so the two removed add to 36. They differ by 6, so the larger is (36 + 6) ÷ 2 = 21 (and the smaller is 15).",
+    "hint": "Work with totals rather than means.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S4; the question is original. Pitched with docs/DIFFICULTY.md at level 3: level 3 under the written guide: connects means with totals, then solves a pair of simultaneous conditions; the steps follow one idea with the method clear, so it does not reach 4 (blind rating agreed). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:47Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:34Z",
+          "notes": "model answered \"24\"; expected \"21\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:35Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (8*15 - 6*14 + 6)/2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0203",
+    "topic": "gcse-maths-h-s4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-s4-lp-averages",
+    "expected_seconds": 300,
+    "prompt": "Group A has 10 students with a mean score of 65. Group B has 15 students with a mean score of 60. One student moves from group A to group B, and then the two groups have the same mean. Work out the score of the student who moved.",
+    "answer": { "value": "92" },
+    "verify": { "expression": "(32*65 - 27*60)/5" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for totals 650 and 900",
+      "M1 for (650 - s)/9 = (900 + s)/16",
+      "M1 for 25s = 2300",
+      "A1 for 92"
+    ],
+    "explanation": "Totals: 10 × 65 = 650 and 15 × 60 = 900. After the move, (650 - s)/9 = (900 + s)/16, so 16(650 - s) = 9(900 + s), 10 400 - 16s = 8100 + 9s, 2300 = 25s and s = 92. Check: 558/9 = 62 and 992/16 = 62.",
+    "hint": "Work with the totals. After the move, how many students are in each group?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S4; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects means with totals and sets up an equation for an unknown value. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:47Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:38Z",
+          "notes": "model answered \"25\"; expected \"92\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:39Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (32*65 - 27*60)/5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s4-0204",
+    "topic": "gcse-maths-h-s4",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-s4-lp-averages",
+    "expected_seconds": 240,
+    "prompt": "The values 3, 5, 6, x, 9, 12, 14 are in order of size. The mean of the values is equal to their median. Work out x.",
+    "answer": { "subject": "x", "value": "49/6" },
+    "verify": { "expression": "49/(7 - 1)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for the median = x", "M1 for (49 + x)/7 = x", "A1 for 49/6"],
+    "explanation": "There are 7 values in order, so the median is the 4th, x. The mean is (3 + 5 + 6 + x + 9 + 12 + 14)/7 = (49 + x)/7. Setting (49 + x)/7 = x gives 49 + x = 7x, so x = 49/6 = 8 1/6, which is between 6 and 9 as needed.",
+    "hint": "Which value is the median? Write the mean in terms of x too.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S4",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 4 (page 12)",
+        "quote": "appropriate measures of central tendency (median, mean, mode and modal class) and spread (range, including consideration of outliers, quartiles and inter-quartile range)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S4; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the median and the mean through an equation, then checks the answer fits the order. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:48Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 12 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:46Z",
+          "notes": "model answered \"7\"; expected \"49/6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:47Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 49/(7 - 1)"
         }
       ]
     }

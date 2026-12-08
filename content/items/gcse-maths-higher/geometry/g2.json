@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-g2-0101",
     "topic": "gcse-maths-h-g2",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-loci",
     "expected_seconds": 30,
     "prompt": "Which construction gives all the points that are the same distance from two points A and B?",
@@ -115,7 +115,7 @@
     "id": "gcse-maths-h-g2-0102",
     "topic": "gcse-maths-h-g2",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-loci",
     "expected_seconds": 30,
     "prompt": "What is the locus of points that are 3 cm from a fixed point P?",
@@ -214,11 +214,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:42Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T02:51:43Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsfakWYKddXJy6PBRLlyy3mrbMhbw): unsupported_claim (hint): The hint says to imagine a compass set to 3 cm with its point on P. This introduces the factual idea that such a compass construction traces the required locus, but no quoted source states that points a fixed distance from a point are drawn this way or that this gives the locus.; not counted: unsupported_claim (explanation) backed by definition: The explanation claims that all the points exactly 3 cm from P form a circle with centre P and radius 3 cm. This is the key mathematical fact needed here, but it is not stated in any quoted source; the location-only specification citations do not support factual claims, and the quoted DfE text mentions constructions and loci problems without stating this locus fact. | run 2 (chatcmpl-EsfaooNi9VmJuFe2nPuVANrxDKgSB): no problems found"
         }
       ]
     }
@@ -227,7 +227,7 @@
     "id": "gcse-maths-h-g2-0103",
     "topic": "gcse-maths-h-g2",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-loci",
     "expected_seconds": 35,
     "prompt": "Two straight lines meet at a point, making an acute angle. Which construction gives the points inside that angle that are the same distance from both lines?",
@@ -326,11 +326,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:46Z",
-          "notes": "unsupported_claim (explanation): The explanation states that points on the angle bisector are the same distance from each line. This is the key locus fact needed here, but it is not stated in the quoted official sources. It is only covered by the declared standard definition/approval note, so if that declaration is intended to cover this claim explicitly it should be treated via the declared fact rather than the sources. As written, the quoted sources themselves do not back this factual claim.; confidence medium"
+          "at": "2026-12-08T02:51:47Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfapVJEpQPNYIvWSsPSGP0iqYh6t): no problems found; not counted: unsupported_claim (explanation) backed by definition: The explanation states that points on the bisector of the angle between two lines are the same distance from each line, but no quoted source states this locus property. It is backed only by the declared standard definition/result mentioned in the item notes, not by a quoted official source. | run 2 (chatcmpl-EsfarVPV8wSnl1Tl0Fs8WuoYOBmh8): no problems found; not counted: unsupported_claim (explanation) backed by definition: The explanation states that points on the bisector of the angle between two lines are the same distance from each line, but no quoted source states this property. It is only covered by the declared standard definition/standard loci note, not by a quoted source.; not counted: unsupported_claim (question) backed by definition: The question relies on the claim that the points inside an angle that are the same distance from both lines form the angle bisector, but no quoted source states this locus property. It is only backed by the declared standard definition/standard loci note, not by a quoted source."
         }
       ]
     }
@@ -339,7 +339,7 @@
     "id": "gcse-maths-h-g2-0104",
     "topic": "gcse-maths-h-g2",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-loci",
     "expected_seconds": 30,
     "prompt": "A goat is tied to a post by a 4 m rope in a large field. Which region can the goat reach?",
@@ -451,7 +451,7 @@
     "id": "gcse-maths-h-g2-0105",
     "topic": "gcse-maths-h-g2",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-shortest-distance",
     "expected_seconds": 30,
     "prompt": "The point P is (3, 7). Work out the shortest distance from P to the x-axis.",
@@ -544,7 +544,7 @@
     "id": "gcse-maths-h-g2-0106",
     "topic": "gcse-maths-h-g2",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-shortest-distance",
     "expected_seconds": 35,
     "prompt": "The point Q is (5, 2). Work out the shortest distance from Q to the line x = 1.",
@@ -640,7 +640,7 @@
     "id": "gcse-maths-h-g2-0107",
     "topic": "gcse-maths-h-g2",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-shortest-distance",
     "expected_seconds": 40,
     "prompt": "Work out the shortest distance from the point (6, 8) to the line y = -2.",
@@ -736,7 +736,7 @@
     "id": "gcse-maths-h-g2-0108",
     "topic": "gcse-maths-h-g2",
     "type": "short_answer",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-construction-names",
     "expected_seconds": 30,
     "prompt": "What is the name of the construction that cuts a line segment in half at right angles?",
@@ -820,7 +820,7 @@
     "id": "gcse-maths-h-g2-0109",
     "topic": "gcse-maths-h-g2",
     "type": "short_answer",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-construction-names",
     "expected_seconds": 30,
     "prompt": "What is the name of the construction that splits an angle into two equal angles?",
@@ -904,7 +904,7 @@
     "id": "gcse-maths-h-g2-0110",
     "topic": "gcse-maths-h-g2",
     "type": "short_answer",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g2-lp-construction-names",
     "expected_seconds": 35,
     "prompt": "A perpendicular is drawn from a point P to a line. Is this the longest or the shortest distance from P to the line?",

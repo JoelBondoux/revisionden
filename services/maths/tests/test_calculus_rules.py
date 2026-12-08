@@ -68,10 +68,11 @@ def test_every_a_level_module_reads_expressions_through_the_one_exact_reader():
             continue
         source = path.read_text()
         calls = re.findall(r"(?<![\w.])parse\((.*)", source)
+        # calculus.read is equivalence.reader(euler=True, real=True): the reader live marking
+        # is given too, so no A-Level module calls the parser itself.
+        assert calls == [], f"{name} calls parse directly: {calls}"
         if name == "calculus.py":
-            assert len(calls) == 1 and "exact=True" in calls[0], calls
-        else:
-            assert calls == [], f"{name} calls parse directly: {calls}"
+            assert "_READ = reader(euler=True, real=True)" in source
         assert not re.search(r"parse_expr\(|sympify\(|Float\(", source), name
 
 
@@ -260,15 +261,15 @@ def test_the_same_cases_still_work_away_from_the_removed_point():
 
 
 def test_there_is_one_domain_routine():
-    """Only calculus.py asks SymPy for a domain: written_domain, and value_at for an expression
-    the engine derived itself (a derivative has no written form)."""
+    """Only calculus.piece_domain asks SymPy for a domain. written_domain uses it on each written
+    part; value_at and breaks_in use it for an expression the engine derived itself."""
     for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
                  "sequences.py"):
         path = APP / name
         if not path.exists():
             continue
         calls = len(re.findall(r"continuous_domain\(", path.read_text()))
-        assert calls == (2 if name == "calculus.py" else 0), (name, calls)
+        assert calls == (1 if name == "calculus.py" else 0), (name, calls)
 
 
 def test_a_differential_equation_respects_the_written_domain():
@@ -294,7 +295,6 @@ def test_the_reader_and_the_variable_agree_that_letters_are_real():
 
 @pytest.mark.parametrize("function, answer", [
     ("1/x", "ln(abs(x)) + c"),
-    ("1/x", "ln(x) + c"),                        # as the items state it, for x > 0
     ("1/(2x + 1)", "ln(abs(2x + 1))/2 + c"),
     ("tan(x)", "ln(abs(1/cos(x))) + c"),
     ("tan(x)", "-ln(abs(cos(x))) + c"),
@@ -329,7 +329,9 @@ FORMS = [
     ("compose", {"functions": {"f": "x - 1", "g": "x^2"}, "composite": "fg"}, "factorised",
      "(x - 1)(x + 1)", "x^2 - 1"),
     ("inverse", {"function": "2x + 0.2", "at": "1"}, "fraction", "2/5", "0.4"),
-    ("tangent", {"function": "x^2", "at": "1"}, "factorised", "2(x - 1/2)", "2x - 1"),
+    # F33: "factorised" means fully over the integers, so 2(x - 1/2) no longer counts; the
+    # tangent to 2x^2 at x = 1, y = 4x - 2, factorises as 2(2x - 1).
+    ("tangent", {"function": "2x^2", "at": "1"}, "factorised", "2(2x - 1)", "4x - 2"),
     ("implicit_derivative", {"equation": "x^2 + y^2 = 25", "point": ["3", "4"]}, "fraction",
      "-3/4", "-0.75"),
     ("parametric_derivative", {"x": "t^2", "y": "2t", "at": "4"}, "fraction", "1/4", "0.25"),

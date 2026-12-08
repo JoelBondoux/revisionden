@@ -582,10 +582,73 @@ def test_line_and_circle_answers_are_compared_by_the_one_same_equation_rule():
     from pathlib import Path
 
     source = (Path(__file__).resolve().parents[1] / "app" / "coordinate.py").read_text()
-    assert "same_equation(" in source
+    # The equation check itself (not its true/false wrapper), so its errors stay errors.
+    assert "from app.equation import equation" in source and "equation({" in source
     assert "p * b - q * a" not in source and "answer.as_expr() - k *" not in source
     # The rule's own behaviour shows through: a restricted form is not the same line.
     assert not ok("line", through=[1, 3], gradient=2, answer="(y - 3)/(x - 1) = 2")
     assert not ok("line", through=[0, 0], gradient=1, answer="y = x^2/x")
     assert ok("line", through=[0, "e"], gradient=1, answer="y = x + e")
     assert ok("circle", centre=[0, 0], radius="sqrt(7)", answer="7 = x^2 + y^2")
+
+
+# --- assumptions audit (2026-12-08): proved or refused; what bounds the work; non-numbers --------
+
+def test_the_meeting_points_are_proved_complete_not_taken_from_the_solver(monkeypatch):
+    import app.coordinate as coordinate
+    meet = {"equations": ["x^2 + y^2 = 25", "y = x + 1"], "find": "x"}
+    assert ok("intersection", **meet, solutions=["3", "-4"])
+    # A solver that loses a point must not turn a wrong answer into a right one.
+    real_solve = coordinate.solve
+    monkeypatch.setattr(coordinate, "solve", lambda *a, **k: real_solve(*a, **k)[:1])
+    found = real_solve([x**2 + y**2 - 25, y - x - 1], [x, y], dict=True)[0][x]
+    result = run_check({"id": "c", "kind": "intersection", **meet, "solutions": [str(found)]})
+    assert not result["ok"] and "could not prove" in result["error"], result
+
+
+def test_a_root_of_the_eliminant_with_no_real_point_is_not_a_meeting_point():
+    # y^2 = x - 2 and y^2 = 2x - 3 agree only at x = 1, where y^2 = -1: they never meet.
+    never = {"equations": ["y^2 = x - 2", "y^2 = 2x - 3"], "find": "x"}
+    assert error("intersection", **never, solutions=["1"]).endswith("where the curves meet")
+    # A tangent line touches once: the repeated root is one meeting point.
+    assert ok("intersection", equations=["x^2 + y^2 = 25", "3x + 4y = 25"], find="x",
+              solutions=["3"])
+    assert ok("intersection", equations=["y = x^3 - x", "y = 3x"], find="y",
+              solutions=["0", "6", "-6"])
+
+
+def test_oversized_coordinate_work_is_refused_before_it_starts():
+    import time
+    start = time.monotonic()
+    assert "too large" in error("intersection", equations=["(x + y)^20 = 1", "(x - y)^20 = 1"],
+                                find="x", solutions=["0"])
+    assert "too large" in error("cartesian", x="(t^9 + 1)/(t^8 + t)", y="(t^9 - 1)/(t^7 + 1)",
+                                answer="y = x")
+    assert "too large" in error("cartesian", x="cos(t)^9", y="sin(t)^9", answer="y = x")
+    assert "too large" in error("line", through=["0", "1"], gradient="2",
+                                answer="(x + 1)^50*(y + 2)^50*(x - y)^40 = 1")
+    assert time.monotonic() - start < 5
+    assert ok("cartesian", x="3cos(t)", y="2sin(t)", answer="x^2/9 + y^2/4 = 1")
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("line", {"through": ["1/0", "1"], "gradient": "2", "answer": "y = 2x"}),
+    ("line", {"through": ["0", "1"], "gradient": "1/0", "answer": "y = 2x"}),
+    ("line", {"through": ["0", "1"], "gradient": "2", "answer": "y = 2x + 1 + 1/0"}),
+    ("line", {"equation": "y = 2x + 1/0", "find": "gradient", "answer": "2"}),
+    ("circle", {"centre": ["0", "0"], "radius": "1/0", "answer": "x^2 + y^2 = 4"}),
+    ("circle", {"centre": ["0", "0"], "radius": "2", "answer": "x^2 + y^2 = 4 + 0/0"}),
+    ("circle_tangent", {"centre": ["0", "0"], "radius": "5", "at": ["3", "1/0"],
+                        "answer": "3x + 4y = 25"}),
+    ("intersection", {"equations": ["y = x^2 + 1/0", "y = x"], "find": "x",
+                      "solutions": ["0", "1"]}),
+    ("intersection", {"equations": ["y = x^2", "y = x"], "find": "x", "solutions": ["0", "1/0"]}),
+    ("cartesian", {"x": "t + 1/0", "y": "t^2", "answer": "y = x^2"}),
+    ("cartesian", {"x": "t", "y": "t^2", "answer": "y = x^2 + 1/0"}),
+    ("cartesian", {"x": "t", "y": "t^2", "parameter_range": ["1/0", "2"], "answer": "y = x^2"}),
+    ("cartesian", {"x": "t^2", "y": "t^4", "x_range": [["1/0", None]], "answer": "y = x^2"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_coordinate_input(kind, check):
+    message = error(kind, **check)
+    assert message.startswith("could not check") and (
+        "not a number" in message or "not defined in the real numbers" in message), message

@@ -96,11 +96,20 @@ describe('environment validation', () => {
     expect(parseEnv({ ...complete, SERVE_DRAFT_CONTENT: 'true' }).serveDraftContent).toBe(true);
   });
 
-  it('never serves draft content in staging or production, even with the flag on', () => {
-    for (const ENVIRONMENT of ['staging', 'production']) {
-      const config = parseEnv({ ...complete, ENVIRONMENT, SERVE_DRAFT_CONTENT: 'true' });
-      expect(config.serveDraftContent).toBe(false);
-    }
+  it('serves draft content on staging when its flag is on, so the family can test there', () => {
+    const on = parseEnv({ ...complete, ENVIRONMENT: 'staging', SERVE_DRAFT_CONTENT: 'true' });
+    expect(on.serveDraftContent).toBe(true);
+    const off = parseEnv({ ...complete, ENVIRONMENT: 'staging' });
+    expect(off.serveDraftContent).toBe(false);
+  });
+
+  it('never serves draft content in production, even with the flag on', () => {
+    const config = parseEnv({
+      ...complete,
+      ENVIRONMENT: 'production',
+      SERVE_DRAFT_CONTENT: 'true',
+    });
+    expect(config.serveDraftContent).toBe(false);
   });
 
   it('turns on the style tester only when the development flag is on in development (J12c)', () => {
