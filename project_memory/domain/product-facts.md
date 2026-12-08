@@ -137,6 +137,15 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
+<file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
+  rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
+  provider that drafted the rows) whether each statement is correct at GCSE level and falls under
+  its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
+  check per provider on the row; anything other than "correct" and "in scope" from either sends
+  the row back to the owner. Spend is counted from the tokens each provider reports, against
+  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
+  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
