@@ -86,23 +86,21 @@ citations?, needs_human_approval?, verification }`, and items name it in `relies
 records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
 never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
-(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). The
-validator (`pnpm content:validate`) refuses a result marked verified without a passing check for
-its route (`quote-check`, `maths-engine`, `fact-check` or `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
 A `declared_fact` pointer at that number resolves (noted as "backed by declared_fact N (standard
 result <id>)"); an unverified, missing or unlisted result is not shown, so a claim leaning on it
 stays unbacked. The hashes are written only on a two-run review pass, and only for the results the reviewer saw
-(verified at review time), never on a fail or a `--single-run`. The prompt also says that substituting the item's own numbers into its own
+(verified at review time), never on a fail or a `--single-run`. A pass replaces any hashes already stored, so a hash for a result the item no longer relies on, or that is no longer verified, is dropped. The prompt also says that substituting the item's own numbers into its own
 expression is computation with an empty rule, not a rule.
 
 **Fact proofs (maths engine, `services/maths/app/facts.py`).** Besides `identity`, a fact's
@@ -227,10 +225,10 @@ Two rules hold for every one of these methods:
   as f(g(x)) with f = sqrt(x)^2 and g = -1 is an error, not -1 (`calculus.parts_domain`, the
   one place parts become a domain). Not covered: `implicit_derivative` as an expression, which
   has two letters; it is compared on the curve by algebra only (recorded limit).
-  Known limit (recorded, 2026-12-01): `expanded` means "expanding changes nothing in the value
-  as read", which is the live-marking rule; an answer such as 2(x - 1) + 1 is read as 2x - 1 and
-  so counts as expanded. Content validation matches live marking on this rather than being
-  stricter than what the learner is held to.
+  `expanded` follows the live-marking rule (F33): no bracketed sum is left in the answer as
+  written, so 2(x - 1) + 1 is not expanded and 2x - 1 is. Content validation and live marking
+  share this one rule. (This replaces the limit recorded earlier on 2026-12-01, when such an
+  answer still counted as expanded.)
 
 A fact's `engine` proof (decision 0009) can use any of these methods as its kind, for example
 `{"kind": "derivative", "function": "e^(k x)", "answer": "k e^(k x)"}` for the rule that e^(kx)
@@ -344,7 +342,12 @@ approved individually may be batch-sampled; every item still passes steps 1 to 6
 ## 6. Reporting and correction
 
 - Every item has "Report a problem". A report hides the item from all students at once
-  (status `quarantined`) until it is reviewed.
+  (status `quarantined`) until it is reviewed. Limits (F34, lead 2026-12-01, so one account
+  cannot hide everything): one report per family per item version (a repeat is accepted and adds
+  nothing), and at most 20 reports per family per day (UTC, claimed atomically) hide an item for everyone; past that a report
+  is still recorded for triage and hides the item only for the reporting family (and never keeps it hidden for anyone
+  else), until triage decides or a newer version of the item arrives. A report must name an item in the database
+  (otherwise 404), so made-up ids cannot be hidden.
 - A confirmed error: the item is fixed or retired; affected students' scores and mastery are
   recalculated; the cause is recorded in `project_memory/misadventures/`; every item from the same
   batch, writer prompt or source is re-checked.

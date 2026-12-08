@@ -26,6 +26,15 @@ export function* entriesOf(content, { only } = {}) {
       yield { kind, file, data, citations: citationsOf(kind, data) };
     }
   }
+  // Shared standard results (S4): each result in a results file is its own entry.
+  for (const { file, data } of content.standardResults ?? []) {
+    for (const result of data.results ?? []) {
+      if (only && result.id !== only) continue;
+      // A result on another route with no citations has nothing to quote-check (a definition).
+      if (result.route !== 'quote' && !result.citations?.length) continue;
+      yield { kind: 'standardResults', file, data: result, citations: result.citations ?? [] };
+    }
+  }
 }
 
 /** Timestamp in the record format (seconds, UTC). */
@@ -83,15 +92,42 @@ const cleanCheck = (check) =>
  */
 export const TWO_RUN_PASS = '2 of 2 runs passed.';
 
-/** True only for an adversarial-review check that passed under the two-run rule. */
-export function isTwoRunReviewPass(check) {
+/**
+ * The one rule for combining separate runs of a model check (lead ruling 2026-12-01): pass only if
+ * every run passes. The notes start with the fixed prefix code reads (TWO_RUN_PASS on a pass) and
+ * keep each run's notes with its response id, so a reader can see they were separate draws.
+ * runs: [{ passed, notes, responseId?, version }]; unstable: the caller's wording for a split.
+ */
+export function combineRuns(runs, { unstable }) {
+  const n = runs.length;
+  if (n < 2) throw new Error(`a model check needs at least two runs, got ${n}`);
+  const passed = runs.filter((r) => r.passed).length;
+  const head =
+    passed === n
+      ? TWO_RUN_PASS
+      : passed === 0
+        ? `${n} of ${n} runs failed.`
+        : `${unstable}: ${passed} of ${n} runs passed.`;
+  const each = runs.map((r, i) => `run ${i + 1} (${r.responseId ?? 'no response id'}): ${r.notes}`);
+  return {
+    result: passed === n ? 'pass' : 'fail',
+    notes: [head, ...each].join(' | '),
+    tool_version: [...new Set(runs.map((r) => r.version))].join(' / '),
+  };
+}
+
+/** True only for a check of this name that passed under the two-run rule. */
+export function isTwoRunPass(check, name) {
   return (
-    check?.name === 'adversarial-review' &&
+    check?.name === name &&
     check.result === 'pass' &&
     typeof check.notes === 'string' &&
     check.notes.startsWith(TWO_RUN_PASS)
   );
 }
+
+/** True only for an adversarial-review check that passed under the two-run rule. */
+export const isTwoRunReviewPass = (check) => isTwoRunPass(check, 'adversarial-review');
 
 export function withCheck(data, check) {
   assertWritable(data);

@@ -1209,5 +1209,189 @@
         }
       ]
     }
+  },
+  {
+    "id": "gcse-maths-h-s3-0201",
+    "topic": "gcse-maths-h-s3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-s3-lp-histogram",
+    "expected_seconds": 180,
+    "prompt": "A histogram shows these classes and frequency densities: 0 < t ≤ 10, frequency density 1.2; 10 < t ≤ 15, frequency density 3.6; 15 < t ≤ 30, frequency density 0.8. Estimate how many values are between 12 and 20.",
+    "answer": {
+      "no_subject": "The answer is a number of values (a frequency), not a value of t.",
+      "value": "14.8"
+    },
+    "verify": { "expression": "3.6*(15 - 12) + 0.8*(20 - 15)" },
+    "marks": 3,
+    "mark_scheme": ["M1 for 3.6 × 3 = 10.8", "M1 for 0.8 × 5 = 4", "A1 for 14.8"],
+    "explanation": "Frequency = frequency density × class width. From 12 to 15 the density is 3.6, so 3.6 × 3 = 10.8. From 15 to 20 the density is 0.8, so 0.8 × 5 = 4. Estimate: 10.8 + 4 = 14.8.",
+    "hint": "Frequency is the area of a bar. Split the interval from 12 to 20 at the class boundary.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
+        "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S3; the question is original. Pitched with docs/DIFFICULTY.md at level 4: uses frequency density across parts of two classes. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:44Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:14Z",
+          "notes": "model answered \"17\"; expected \"14.8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:15Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3.6*(15 - 12) + 0.8*(20 - 15)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-s3-0202",
+    "topic": "gcse-maths-h-s3",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-s3-lp-histogram",
+    "expected_seconds": 300,
+    "prompt": "A histogram has these classes and frequency densities: 0 < t ≤ 10, 2; 10 < t ≤ 20, 3.5; 20 < t ≤ 40, 1; 40 < t ≤ 60, 0.25. Estimate the median. Give your answer correct to 1 decimal place.",
+    "answer": {
+      "no_subject": "The answer is the median of the data.",
+      "value": "15.7",
+      "decimal_places": 1
+    },
+    "verify": { "expression": "10 + (40 - 20)/35*10" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for frequencies 20, 35, 20, 5",
+      "M1 for the median as the 40th value",
+      "M1 for 10 + 20/35 × 10",
+      "A1 for 15.7"
+    ],
+    "explanation": "Frequency = density × width: 20, 35, 20 and 5, a total of 80. The median is about the 40th value. The first class has 20 values, so the median is 20 values into the 10 < t ≤ 20 class, which has 35. Estimate: 10 + (20/35) × 10 = 15.7.",
+    "hint": "Turn the frequency densities back into frequencies first.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference S3",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 S3",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Statistics, statement 3 (page 11)",
+        "quote": "construct and interpret diagrams for grouped discrete data and continuous data, i.e. histograms with equal and unequal class intervals and cumulative frequency graphs, and know their appropriate use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement S3; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects frequency density with frequencies, then estimates the median within a class. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:45Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 11 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:22Z",
+          "notes": "model answered \"17.1\"; expected \"15.7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:55:27Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific frequencies 20, 35, 20 and 5 and a total of 80. These are mathematical claims not backed by any quoted source. The maths engine checked only the final answer, not these intermediate statements.; unsupported_claim (explanation): The explanation states 'The median is about the 40th value.' This is a factual claim about the method and intermediate result, but no quoted source is provided to support it, and the engine did not check the explanation.; unsupported_claim (explanation): The explanation states that the median is '20 values into the 10 < t ≤ 20 class, which has 35' and then uses 10 + (20/35) × 10. These are intermediate factual/mathematical claims not supported by the quoted sources; only the final answer was engine-checked."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 10 + (40 - 20)/35*10"
+        }
+      ]
+    }
   }
 ]

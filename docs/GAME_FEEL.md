@@ -370,6 +370,8 @@ The lesson and question player (topic lessons, practice, command words, the 5-a-
 follows the single-screen rule (`docs/PRODUCT_RULES.md`, Screen layout): at 390 × 844 with
 default text the question, the answer input and the primary button (Check, then Continue) are all
 in view without scrolling. At 320 px or 200% text the page may scroll up and down, never sideways.
+Before an answer is picked, Check is disabled but its label still reads 4.5:1 in every look: the
+raised card with secondary text and a dashed edge (J22, `e2e/tests/lesson.spec.ts`).
 
 - **Order, top to bottom:** the lesson header (Pip as the Home button, the progress bar, the
   combo and XP), the question card, the answers (2 × 2 chunky buttons for multiple choice; a
@@ -458,7 +460,10 @@ in view without scrolling. At 320 px or 200% text the page may scroll up and dow
 - **Nodes** are each style's own solid tiles (generated from the mockup): done, current, open
   (its %), weak (wrench and %), locked, and the challenge. The next mission's topic is the current
   node, with a **You are here** tag beside it. Labels are clamped to three lines (the full name is
-  in the link's name) and use the app's text colour with a page-coloured halo.
+  in the link's name) and use the app's text colour with a page-coloured halo. A done topic
+  shows a mark (a tick, star or flower) instead of its %, so done and not done never rest on
+  colour alone, and the mark stands out 3:1 from its node in every style, light and dark, standard
+  and colour-blind (J22, `e2e/tests/map.spec.ts`).
 - **Higher side branch**: for a Foundation student, topics marked `tier: 'higher'` sit on an
   optional dotted branch that forks off the route and rejoins it (smaller "H" nodes, "Higher ·
   optional"). **Either order**: topics sharing an `orderGroup` sit side by side and the route splits

@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g20-0101",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 2,
@@ -231,7 +232,7 @@
     "id": "gcse-maths-h-g20-0103",
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-g20-lp-pythagoras",
     "expected_seconds": 40,
     "prompt": "A right-angled triangle has shorter sides of 5 cm and 7 cm. Work out the length of the hypotenuse. Give your answer correct to 1 decimal place.",
@@ -343,9 +344,10 @@
   },
   {
     "id": "gcse-maths-h-g20-0104",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "tier": "higher",
     "learning_point": "gcse-maths-h-g20-lp-pythagoras",
     "expected_seconds": 60,
@@ -665,7 +667,7 @@
     "id": "gcse-maths-h-g20-0107",
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-g20-lp-trig",
     "expected_seconds": 50,
     "prompt": "In a right-angled triangle the side opposite angle x is 5 cm and the hypotenuse is 9 cm. Work out x.",
@@ -759,7 +761,7 @@
     "id": "gcse-maths-h-g20-0108",
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-g20-lp-trig",
     "expected_seconds": 50,
     "prompt": "In a right-angled triangle the side adjacent to angle y is 7 cm and the hypotenuse is 10 cm. Work out y.",
@@ -946,6 +948,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0110",
+    "relies_on": ["gcse-maths-result-pythagoras"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,
@@ -1230,6 +1233,280 @@
           "tool_version": "gpt-5.4-2026-03-05",
           "at": "2026-12-01T07:44:55Z",
           "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g20-0113",
+    "topic": "gcse-maths-h-g20",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-g20-lp-trig",
+    "expected_seconds": 20,
+    "prompt": "In a right-angled triangle, what is the name of the longest side, opposite the right angle?",
+    "options": ["Adjacent", "Opposite", "Diagonal", "Hypotenuse"],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "explanation": "The side opposite the right angle is always the longest side of a right-angled triangle. It is called the hypotenuse.",
+    "hint": "It is the side used in both sin and cos.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G20",
+    "checked_by": ["author"],
+    "needs_human_approval": true,
+    "facts": [
+      {
+        "statement": "In a right-angled triangle the hypotenuse is the side opposite the right angle, and it is the longest side.",
+        "ask": "Which side of a right-angled triangle is the hypotenuse?"
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G20",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+        "quote": "angles and lengths in right-angled triangles",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement G20, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer. Decision 0009: the standard fact it uses is listed in facts for the fact-check stage.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:13Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:49Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:51Z",
+          "notes": "unsupported_claim (hint): The hint says, \"It is the side used in both sin and cos.\" This is a new factual claim about trigonometric ratios, and it is not supported by the quoted sources or the declared facts.; relied on declared fact 1 (In a right-angled triangle the hypotenuse is the side opposite the right angle, and it is the longest side.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g20-0201",
+    "topic": "gcse-maths-h-g20",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g20-lp-trig",
+    "expected_seconds": 240,
+    "tier": "higher",
+    "prompt": "A cuboid measures 6 cm by 8 cm by 5 cm high. Work out the angle between a diagonal through the inside of the cuboid (corner to opposite corner) and its base. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "26.6", "decimal_places": 1, "unit": "°" },
+    "verify": { "expression": "arctan(5/10)*180/pi" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the base diagonal √(6^2 + 8^2) = 10",
+      "M1 for tan θ = 5/10",
+      "A1 for 26.6°"
+    ],
+    "explanation": "The diagonal of the base is √(6^2 + 8^2) = 10 cm. The space diagonal, the base diagonal and a vertical edge of 5 cm form a right-angled triangle. tan θ = 5/10, so θ = 26.6°.",
+    "hint": "Find the diagonal of the base first. Then find a right-angled triangle that contains the angle.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G20",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G20",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+        "quote": "angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G20; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects Pythagoras and trigonometry in a 3D figure. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:15Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:29Z",
+          "notes": "model answered \"27.0°\"; expected \"26.6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:30Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression arctan(5/10)*180/pi"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g20-0202",
+    "topic": "gcse-maths-h-g20",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g20-lp-trig",
+    "expected_seconds": 240,
+    "tier": "higher",
+    "prompt": "A flagpole stands at one corner of a flat rectangular field that measures 30 m by 40 m. From the opposite corner of the field, the angle of elevation of the top of the flagpole is 12°. Work out the height of the flagpole. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "10.6", "decimal_places": 1, "unit": "m" },
+    "verify": { "expression": "50*tan(12*pi/180)" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the diagonal √(30^2 + 40^2) = 50",
+      "M1 for h = 50 tan 12°",
+      "A1 for 10.6 m"
+    ],
+    "explanation": "The distance across the field from corner to opposite corner is √(30^2 + 40^2) = 50 m. The flagpole, this diagonal and the line of sight form a right-angled triangle, so h = 50 × tan 12° = 10.63 m = 10.6 m.",
+    "hint": "First find the horizontal distance from the flagpole to the opposite corner.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G20",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G20",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+        "quote": "angles and lengths in right-angled triangles and, where possible, general triangles in two and three dimensional figures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G20; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects Pythagoras in the plane with trigonometry in a vertical triangle (a 3D problem). Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:16Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:32Z",
+          "notes": "model answered \"10.6 m\"; expected \"10.6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:34Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 50*tan(12*pi/180)"
         }
       ]
     }

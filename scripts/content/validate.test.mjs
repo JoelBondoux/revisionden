@@ -1290,3 +1290,27 @@ test('a question with code keeps the program out of the prompt', async () => {
     /the prompt has a line break; the program belongs in code/,
   );
 });
+
+test('an item that still gives the engine mode in verify.domain is told where it goes, through content validation', async () => {
+  // The schema refuses verify.domain here, and validation stops at schema errors, so the message
+  // that says what to write has to be among them (Codex on #602).
+  const old = {
+    ...numericItem,
+    id: 'old-mode',
+    verify: { ...numericItem.verify, domain: 'complex' },
+  };
+  const errors = await validateContent(content({ items: [at('items/b.json', old)] }), {
+    checkMaths: fakeEngine(),
+  });
+  const mine = errors.filter((e) => e.id === 'old-mode');
+  assert.ok(
+    mine.some(
+      (e) =>
+        e.file === 'items/b.json' &&
+        e.message === 'verify.domain is a set of values, not a mode: write verify.mode: "complex"',
+    ),
+    messages(errors),
+  );
+  // Said once, not twice.
+  assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
+});
