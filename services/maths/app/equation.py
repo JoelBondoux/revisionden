@@ -66,17 +66,19 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
     if not isinstance(text, str) or text.count("=") != 1:
         raise ValueError("an equation needs exactly one = sign")
     left, _, right = text.partition("=")
-    restrictions = _restrictions(parse(left, evaluate=False, euler=euler)) | _restrictions(
-        parse(right, evaluate=False, euler=euler))
+    written = parse(left, evaluate=False, euler=euler), parse(right, evaluate=False, euler=euler)
+    # What bounds the work, checked FIRST and on the sides as written: comparing multiplies both
+    # sides out, and collecting the restrictions expands what is inside every function, root and
+    # denominator. The terms all of that would give are counted from the written trees (nothing
+    # is expanded, factored or simplified to count them) and capped before any other step.
+    if max(_terms(side) for side in written) > MAX_TERMS:
+        raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
+                         "when multiplied out")
+    restrictions = _restrictions(written[0]) | _restrictions(written[1])
     sides = parse(left, euler=euler), parse(right, euler=euler)
     difference = sides[0] - sides[1]
     if difference.is_real is False or difference.is_finite is False:
         raise ValueError("the equation is not defined in the real numbers")
-    # What bounds the work: comparing multiplies both sides out. The number of terms that would
-    # give is counted from how each side is written and capped before anything is expanded.
-    if max(_terms(side) for side in sides) > MAX_TERMS:
-        raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
-                         "when multiplied out")
     return difference, restrictions
 
 
@@ -86,7 +88,8 @@ MAX_TERMS = 500
 def _terms(expr: Expr) -> int:
     """An upper bound on the terms the expression has when multiplied out, read from how it is
     written (nothing is expanded): sums add, products multiply, a sum of t terms to the power n
-    gives at most C(n + t - 1, t - 1)."""
+    gives at most C(n + t - 1, t - 1). What is inside a function, a root or any other power
+    counts in full, since it is expanded too when restrictions are compared."""
     if not expr.args:
         return 1
     inside = [_terms(arg) for arg in expr.args]
