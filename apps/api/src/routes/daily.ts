@@ -32,6 +32,7 @@ import type { AppEnv } from '../context';
 import { selectableItem, toLearnItem } from '../learning/items';
 import { dueLearningPoints, warmUps } from '../learning/mistakes';
 import type { LearnDeps } from './learn';
+import { pickableFor } from '../learning/tier-filter';
 
 export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps) {
   const app = new Hono<AppEnv>();
@@ -46,6 +47,8 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
       .where(eq(enrolments.studentId, studentId));
     const subjectIds = enrolled.map((e) => e.subjectId);
     if (subjectIds.length === 0) return [];
+    // Tier filter first (F30): a Foundation pupil's set never holds a Higher-only item.
+    const pickable = await pickableFor(db, studentId, servable);
 
     const practised = await db
       .select({
@@ -68,7 +71,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
       .from(items)
       .where(
         and(
-          servable,
+          pickable,
           ne(items.type, 'extended_answer'),
           inArray(
             items.topicId,
@@ -84,7 +87,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
     const dueAt = new Map(cards.map((c) => [c.itemId, c.dueAt.getTime()]));
     const nowMs = now.getTime();
     // Learning points due on the review ladder come first (F5), then the usual picks.
-    const warm = (await warmUps(db, servable, studentId, subjectIds, now)).map((i) => i.id);
+    const warm = (await warmUps(db, pickable, studentId, subjectIds, now)).map((i) => i.id);
     const candidates: Candidate[] = rows.map((r) =>
       r.type === 'flashcard'
         ? {
@@ -156,7 +159,7 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
             .select({ item: items, topicTitle: topics.title })
             .from(items)
             .innerJoin(topics, eq(topics.id, items.topicId))
-            .where(and(servable, inArray(items.id, set.itemIds)));
+            .where(and(await pickableFor(db, studentId, servable), inArray(items.id, set.itemIds)));
     const byId = new Map(rows.map((r) => [r.item.id, r]));
     // Items withdrawn since the set was made (quarantined, say) drop out of it.
     const live = set.itemIds.filter((id) => byId.has(id));

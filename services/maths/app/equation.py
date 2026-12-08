@@ -16,6 +16,8 @@ The same relation means two things, both exact:
 ``same_equation(expected, given, euler=False)`` is the same decision as a true or false value.
 """
 
+from math import comb, prod
+
 from sympy import Expr, Function, Poly, cancel, expand, factor_list, preorder_traversal
 from sympy.polys.polyerrors import BasePolynomialError
 
@@ -66,10 +68,36 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
     left, _, right = text.partition("=")
     restrictions = _restrictions(parse(left, evaluate=False, euler=euler)) | _restrictions(
         parse(right, evaluate=False, euler=euler))
-    difference = parse(left, euler=euler) - parse(right, euler=euler)
+    sides = parse(left, euler=euler), parse(right, euler=euler)
+    difference = sides[0] - sides[1]
     if difference.is_real is False or difference.is_finite is False:
         raise ValueError("the equation is not defined in the real numbers")
+    # What bounds the work: comparing multiplies both sides out. The number of terms that would
+    # give is counted from how each side is written and capped before anything is expanded.
+    if max(_terms(side) for side in sides) > MAX_TERMS:
+        raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
+                         "when multiplied out")
     return difference, restrictions
+
+
+MAX_TERMS = 500
+
+
+def _terms(expr: Expr) -> int:
+    """An upper bound on the terms the expression has when multiplied out, read from how it is
+    written (nothing is expanded): sums add, products multiply, a sum of t terms to the power n
+    gives at most C(n + t - 1, t - 1)."""
+    if not expr.args:
+        return 1
+    inside = [_terms(arg) for arg in expr.args]
+    if expr.is_Add:
+        return sum(inside)
+    if expr.is_Mul:
+        return prod(inside)
+    if expr.is_Pow and expr.exp.is_Integer and inside[0] > 1:
+        power = abs(int(expr.exp))
+        return comb(power + inside[0] - 1, inside[0] - 1)
+    return max(inside)
 
 
 def equation(check: dict) -> str | None:

@@ -238,6 +238,15 @@
         }
       }
     },
+    "relies_on": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Ids of shared standard results (content/standard-results/) that the item relies on. A verified item may only rely on verified results, and stores each result's statement hash in verification.relies_on_hashes."
+    },
     "code": {
       "type": "string",
       "minLength": 1,

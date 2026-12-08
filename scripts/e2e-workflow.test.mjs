@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const workflow = readFileSync(new URL('../.github/workflows/e2e.yml', import.meta.url), 'utf8');
 
@@ -144,4 +147,62 @@ test('every Playwright system install first drops the runner image Microsoft apt
     assert.match(steps[i - 1], /packages\.microsoft\.com/);
     assert.match(steps[i - 1], /\/etc\/apt\/sources\.list\.d/);
   });
+});
+
+const allWorkflows = () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yml'))
+    .map((f) => ({ name: f, text: readFileSync(new URL(f, dir), 'utf8') }));
+};
+
+test('every Playwright system install in every workflow is retried, so a flaky apt mirror does not fail the run (G15)', () => {
+  // security.ubuntu.com sometimes drops the connection mid-download ("Could not wait for server
+  // fd", apt exit 100), failing `playwright install --with-deps` (staging release #588, train #601).
+  let installs = 0;
+  for (const { name, text } of allWorkflows()) {
+    for (const line of text.split('\n').filter((l) => l.includes('playwright install'))) {
+      installs += 1;
+      assert.match(
+        line,
+        /run: bash scripts\/retry\.sh 3 20 pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
+        `${name}: ${line.trim()}`,
+      );
+    }
+  }
+  assert.ok(installs >= 3, `found ${installs} Playwright installs`);
+});
+
+test('the retry helper reruns a failing command until it passes, and gives up after the last attempt (G15)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'retry-'));
+  const script = new URL('./retry.sh', import.meta.url).pathname;
+  const counter = join(dir, 'n');
+  // Fails on the first two runs, passes on the third.
+  const flaky = `n=$(cat ${counter} 2>/dev/null || echo 0); n=$((n+1)); echo $n > ${counter}; [ $n -ge 3 ]`;
+  execFileSync('bash', [script, '3', '0', 'bash', '-c', flaky], { stdio: 'pipe' });
+  assert.equal(readFileSync(counter, 'utf8').trim(), '3');
+
+  writeFileSync(counter, '0');
+  const always = `n=$(cat ${counter}); echo $((n+1)) > ${counter}; exit 7`;
+  assert.throws(
+    () => execFileSync('bash', [script, '2', '0', 'bash', '-c', always], { stdio: 'pipe' }),
+    (error) => error.status === 7,
+  );
+  assert.equal(readFileSync(counter, 'utf8').trim(), '2');
+});
+
+test('before every Playwright system install, apt fetches from the runner Azure mirror and retries each file (G15)', () => {
+  // On a bad day security.ubuntu.com refuses one runner for minutes (shard 1/4 on #603: three
+  // whole-install retries all failed on the same font packages), so retrying the install is not
+  // enough. The runner's own mirror, azure.archive.ubuntu.com, carries the same pockets.
+  for (const { name, text } of allWorkflows()) {
+    const steps = text.split(/\n(?= {6}- )/);
+    steps.forEach((s, i) => {
+      if (!s.includes('playwright install --with-deps')) return;
+      const before = steps.slice(Math.max(0, i - 3), i).join('\n');
+      assert.match(before, /- name: Fetch Ubuntu packages from the runner mirror/, name);
+      assert.match(before, /security\\?\.ubuntu\\?\.com.*azure\.archive\.ubuntu\.com/, name);
+      assert.match(before, /Acquire::Retries "5"/, name);
+    });
+  }
 });

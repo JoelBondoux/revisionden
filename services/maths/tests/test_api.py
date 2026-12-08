@@ -104,3 +104,10 @@ def test_check_working_takes_an_equation_or_another_kind_of_answer_never_both():
                      {"equation": "y = x", "solutions": ["1"]}):
         res = client.post("/check-working", json={"lines": ["y = x"], "expected": expected})
         assert res.status_code == 422
+
+
+def test_check_working_can_be_told_how_the_item_reads_e_and_letters():
+    body = {"lines": ["exp(x)"], "expected": {"expression": "e^x", "euler": True, "real": True}}
+    assert client.post("/check-working", json=body).json()["final_answer_correct"] is True
+    body["expected"] = {"expression": "e^x"}
+    assert client.post("/check-working", json=body).json()["final_answer_correct"] is False

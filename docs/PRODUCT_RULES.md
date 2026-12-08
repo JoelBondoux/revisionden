@@ -87,6 +87,9 @@
   - No more than 3 items in a row from one topic, counting the items served just before. If that
     cannot be kept (for example only one topic has items left), the batch is cut short.
   - Within a topic, due flashcards come before questions.
+  - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
+    or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
+    is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).
 - Implemented: `packages/core/src/next-item.ts` (seeded randomness from `rng.ts`).
 
 ## Effort scores (for example CBI)
@@ -315,13 +318,16 @@ Product owner decision, 2026-11-25: **parent view only**.
 ## Learning loop (workstream F)
 
 - **Content gate.** Students only ever see items whose verification status is `verified`.
-  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development (never in staging or
-  production), and the app then shows a "DRAFT CONTENT" banner. Quarantined and retired items
+  Drafts are served only when `SERVE_DRAFT_CONTENT=true` in development or staging (never in
+  production; staging since the owner's decision of 2026-12-01), and each draft screen then shows
+  the slim note "Draft content: not checked yet. For testing only." Quarantined and retired items
   are never served. Answers to items that may not be served are refused (404).
 - **Starting test** per subject: about 5 minutes (300 seconds, up to 10 questions), Test mode
   (no feedback until the end). One question per topic before a second from any topic, middle
   difficulty (3) preferred; no flashcards or long answers. Its answers set the first mastery for
-  each topic it covers.
+  each topic it covers. When time runs out it takes no more answers at once, waits for an answer
+  still being saved (saved or not), then marks what was answered: an answer given in time always
+  counts.
 - **Lessons** run in Learn mode at feedback level 1: every answer is marked at once with the right
   answer, the explanation and, for maths working, the first line that goes wrong (maths engine,
   no AI). Long answers are shown with a "marked by AI soon" note and are not marked yet.
@@ -466,7 +472,7 @@ positive whole numbers; negatives later).
   limit. Parents and the
   operator see it with the family's feedback.
 - **Hidden until verified:** the pilot items are draft content, so production does not serve
-  them until they pass `docs/VERIFICATION.md`; development serves drafts with the DRAFT banner.
+  them until they pass `docs/VERIFICATION.md`; development and staging serve drafts with the draft note.
   The specification citation (1MA1 Higher, A4, page 14 / PDF page 26: "factorising quadratic
   expressions of the form") is quote-checked.
 
@@ -884,7 +890,9 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
   tags their reports "Tester".
 
 - Kinds: **bug**, **idea**, **something confusing**, **other**. (Mistakes in a question keep
-  using "Report a problem" on the item, which quarantines it.) Also, from the interactive lesson
+  using "Report a problem" on the item, which quarantines it: one report per family per item
+  version, and at most 20 a day per family hide an item for everyone; past that a report is kept
+  for triage and hides the item for that family only (F34).) Also, from the interactive lesson
   pilot only, the one-tap **lesson_helped** / **lesson_not_helped** ("Did this help?"), which
   carry the item and no text and do not count towards the 5 a day (W8).
 - Optional text up to 500 characters. Before saving, the same checks as the AI privacy filter

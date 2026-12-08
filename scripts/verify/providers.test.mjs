@@ -206,3 +206,28 @@ test('providerFromEnv passes AI_GATEWAY_TOKEN only to a provider routed through 
   );
   assert.equal(viaGateway.calls[0].init.headers['cf-aig-authorization'], 'Bearer gw');
 });
+
+// Lead ruling 2026-12-01 (variance study): each run records the provider's own response id, so a
+// later reader can see two runs were separate draws, and no call pins its sampling.
+test('each provider returns its response id and never pins temperature or seed', async () => {
+  const cases = [
+    [createAnthropicProvider, 'anthropic-tool-use', 'msg_fixture_0001'],
+    [createOpenAIProvider, 'openai-chat', 'chatcmpl-fixture-0001'],
+    [createGeminiProvider, 'gemini-generate', 'gemini-response-fixture-0001'],
+  ];
+  for (const [create, name, id] of cases) {
+    const { fetch, calls } = recorder(fixture(name));
+    const r = await create({ apiKey: 'test-key', model: 'fixture-model', fetch }).complete(REQUEST);
+    assert.equal(r.responseId, id, name);
+    const sent = JSON.stringify(calls[0].body);
+    assert.doesNotMatch(sent, /"temperature"|"seed"/, name);
+  }
+});
+
+test('a response without an id gives a null response id', async () => {
+  const body = fixture('openai-chat');
+  delete body.id;
+  const { fetch } = recorder(body);
+  const r = await createOpenAIProvider({ apiKey: 'k', model: 'm', fetch }).complete(REQUEST);
+  assert.equal(r.responseId, null);
+});

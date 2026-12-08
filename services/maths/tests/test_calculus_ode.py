@@ -2,7 +2,7 @@
 import pytest
 
 from app.calculus import differential_equation
-from app.content_check import run_checks
+from app.content_check import run_check, run_checks
 
 
 def test_a_particular_solution_satisfies_the_equation_and_passes_through_the_point():
@@ -63,3 +63,69 @@ def test_it_is_registered_with_the_content_checker():
     [result] = run_checks([{"id": "q", "kind": "differential_equation", "rhs": "2y",
                             "through": ["0", "3"], "answer": "3e^(2x)"}])
     assert result == {"id": "q", "ok": True}
+
+
+# --- assumptions audit (2026-12-01): a sample can show a failure, never prove a pass ------------
+
+def ok(kind: str, **check) -> bool:
+    return run_check({"id": "a", "kind": kind, **check})["ok"]
+
+
+def error(kind: str, **check) -> str:
+    result = run_check({"id": "a", "kind": kind, **check})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+# --- differential_equation: is the "general solution" a real, general one? ---------------------
+
+def test_a_general_solution_must_be_real_somewhere():
+    # d/dx ln(-x^2 - 1) is 2x/(x^2 + 1) by algebra, but ln(-x^2 - 1) is real nowhere.
+    assert "could not check" in error("differential_equation", rhs="2x/(x^2 + 1)",
+                                      answer="ln(-x^2 - 1) + c")
+    assert ok("differential_equation", rhs="2x/(x^2 + 1)", answer="ln(x^2 + 1) + c")
+
+
+def test_a_constant_that_cannot_reach_every_solution_is_not_a_general_solution():
+    # c^2 is never negative and e^(x + c) is never negative or zero: half the solutions are lost.
+    wrong = run_check({"id": "a", "kind": "differential_equation", "rhs": "2x",
+                       "answer": "x^2 + c^2"})
+    assert not wrong["ok"] and "general solution" in wrong["error"]
+    wrong = run_check({"id": "a", "kind": "differential_equation", "rhs": "y",
+                       "answer": "e^(x + c)"})
+    assert not wrong["ok"] and "general solution" in wrong["error"]
+    assert ok("differential_equation", rhs="y", answer="c*e^x")
+    assert ok("differential_equation", rhs="2x", answer="x^2 + c")
+    # One missing value (y = 0, a solution the family does not hold) is the usual convention.
+    assert ok("differential_equation", rhs="y^2", answer="-1/(x + c)")
+
+
+def test_one_branch_of_a_square_root_is_not_the_general_solution_but_passes_through_a_point():
+    wrong = run_check({"id": "a", "kind": "differential_equation", "rhs": "x/y",
+                       "answer": "sqrt(x^2 + c)"})
+    assert not wrong["ok"] and "general solution" in wrong["error"]
+    assert ok("differential_equation", rhs="x/y", answer="sqrt(x^2 + 9)", through=["4", "5"])
+
+
+# --- standing rows: what bounds the work, and non-numbers (2026-12-01) --------------------------
+
+def test_a_solution_too_large_to_substitute_is_refused_before_any_work():
+    import time
+    start = time.monotonic()
+    for rhs, answer in [("y^9 + x", "(x^9 + x^3 + 1)^5 + c"), ("(y + x)^50", "(x^7 + x + 1)^7 + c"),
+                        ("y^50", "(x + 1)^50 + c")]:
+        assert "too large" in error("differential_equation", rhs=rhs, answer=answer)
+    assert time.monotonic() - start < 2
+    assert ok("differential_equation", rhs="y^2", answer="-1/(x + c)")
+    assert ok("differential_equation", rhs="2y", answer="c*e^(2x)")
+
+
+@pytest.mark.parametrize("check", [
+    {"rhs": "2x + 1/0", "answer": "x^2 + c"},
+    {"rhs": "2x", "answer": "x^2 + c + 1/0"},
+    {"rhs": "2x", "answer": "x^2", "through": ["1/0", "0"]},
+    {"rhs": "2x", "answer": "x^2", "through": ["0", "1/0"]},
+    {"rhs": "2x", "answer": "x^2", "through": ["0", "0/0"]},
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_input_of_a_differential_equation(check):
+    assert "not a number" in error("differential_equation", **check)

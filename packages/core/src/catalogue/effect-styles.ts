@@ -8,8 +8,7 @@ import type { Reward } from './types';
 
 /**
  * The owner's ladder (2026-11-26), spread across the five years so there is always a next one.
- * Sticker Book is listed for when Doodle Diary becomes the free default; until then the web app
- * treats Sticker Book as everyone's default.
+ * Doodle Diary is everyone's free default and is not listed; Sticker Book is the first to earn.
  */
 export const EFFECT_STYLE_UNLOCKS: readonly { style: string; rewardId: string }[] = [
   { style: 'sticker-book', rewardId: 'level-3' },
