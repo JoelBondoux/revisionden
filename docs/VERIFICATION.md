@@ -220,7 +220,15 @@ working depends on (three lengths make a triangle, an angle is under 180 degrees
 case of the sine rule) must be known to hold, or the check is an error; the ambiguous case must
 say which triangle. A value that is not a number (1/0) in any input is an error. What bounds the
 work: nothing is solved, searched or expanded; each answer is one formula on input the reader has
-already bounded.
+already bounded. Part B (`trig_solve`, `harmonic_form`, `small_angle`): an equation is solved on
+its interval by the one root finder (`calculus.roots_in`), factor by factor, and the exact set is
+cross-checked against the one numeric scan (`calculus.scanned_roots`, which sees crossings and
+places where the curve only touches zero); a mismatch is an error, and the scan can only refuse.
+Each solution must satisfy the equation as written. What bounds that work, refused before any
+solving: every angle is a multiple of the unknown plus a constant, no wave makes more than 12 turns
+across the interval, and powers stay at 6 or below. Recorded limit: for a factor that mixes
+different waves, completeness rests on the solver's exact set agreeing with the scan; a root both
+missed would not be seen.
 
 **The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
 optional `euler`). Two equations are the same relation when one side minus the other, for one, is

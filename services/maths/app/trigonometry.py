@@ -30,15 +30,15 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   must be more than zero and at most a full turn.
 """
 
-import math
-
 from sympy import (
-    Abs, Expr, Interval, Poly, S, Symbol, acos, asin, atan, cancel, cos, diff, lambdify, nan, oo, pi,
-    factor_list, fraction, simplify, sin, solveset, sqrt, tan, together, zoo,
+    Abs, Expr, Interval, Poly, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi, simplify, sin,
+    sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
-from app.calculus import letter, read, real_here, restricted_parts, written_here
+from app.calculus import (
+    SCAN, highest_power, letter, read, real_here, restricted_parts, roots_in, scanned_roots, written_here,
+)
 from app.equivalence import same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
@@ -280,9 +280,10 @@ def trig_graph(check: dict) -> str | None:
 # --- trigonometric equations in an interval ---------------------------------------------------
 
 TRIG = (sin, cos, tan)
+MAX_TURNS = 12          # of any one wave across the interval
+MAX_WAVE_POWER = 6
 ENDS = {"closed": (False, False), "open": (True, True), "left_open": (True, False),
         "right_open": (False, True)}
-GRID = 3600
 
 
 def _letter(check: dict) -> Symbol:
@@ -298,57 +299,6 @@ def _in_radians(expr: Expr, unit: str) -> Expr:
         return expr
     return expr.replace(lambda part: isinstance(part, TRIG),
                         lambda part: part.func(part.args[0] * pi / 180))
-
-
-def _safe(function, at: float):
-    try:
-        value = function(at)
-    except (ValueError, ZeroDivisionError, OverflowError, TypeError):
-        return None
-    return value if isinstance(value, (int, float)) and math.isfinite(value) else None
-
-
-def _bisect(function, low: float, high: float):
-    f_low = _safe(function, low)
-    for _ in range(80):
-        middle = (low + high) / 2
-        f_middle = _safe(function, middle)
-        if f_low is None or f_middle is None:
-            return None
-        if (f_low < 0) == (f_middle < 0):
-            low, f_low = middle, f_middle
-        else:
-            high = middle
-    return (low + high) / 2
-
-
-def _numeric_roots(equation: Expr, x: Symbol, low: float, high: float) -> list[float]:
-    """Roots found by scanning: crossings, and places where the curve only touches zero."""
-    function = lambdify(x, equation, "math")
-    slope = lambdify(x, diff(equation, x), "math")
-    step = (high - low) / GRID
-    roots: list[float] = []
-
-    def add(root):
-        if root is None:
-            return
-        value = _safe(function, root)
-        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in roots):
-            roots.append(root)
-    for k in range(GRID + 1):
-        a = low + k * step
-        f_a = _safe(function, a)
-        if f_a is not None and abs(f_a) < 1e-12:
-            add(a)
-        if k == GRID:
-            break
-        b = a + step
-        f_b, g_a, g_b = _safe(function, b), _safe(slope, a), _safe(slope, b)
-        if f_a is not None and f_b is not None and (f_a < 0) != (f_b < 0):
-            add(_bisect(function, a, b))
-        if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
-            add(_bisect(slope, a, b))
-    return sorted(roots)
 
 
 def trig_solutions(check: dict) -> list[Expr]:
@@ -377,18 +327,29 @@ def trig_solutions(check: dict) -> list[Expr]:
     left_open, right_open = ENDS[check.get("ends", "closed")]
     span = Interval(low, high, left_open, right_open)
     in_radians = _in_radians(equation, unit)
-    # Solve factor by factor: (2 sin x + 1)(sin x - 1) = 0 is two plain equations, each of which
-    # the solver settles completely. The scan below proves the union is the whole set.
-    top = fraction(together(in_radians))[0]
-    found = S.EmptySet
-    for factor, _power in factor_list(top)[1]:
-        if x not in factor.free_symbols:
-            continue
-        part = solveset(factor, x, span)
-        if part is not S.EmptySet and not part.is_FiniteSet:
-            raise ValueError("the engine could not solve this equation completely on the "
-                             "interval")
-        found = found | part
+    # What bounds the work, refused before any solving: every angle is a multiple of the unknown
+    # plus a constant; the interval holds only so many turns of any wave (each turn is a few
+    # solutions, and the scan must be fine enough to see them all); and powers stay small.
+    for wave in in_radians.atoms(*TRIG):
+        try:
+            inside = Poly(wave.args[0], x)
+        except BasePolynomialError as err:
+            raise ValueError(f"each angle must be a multiple of {x} plus a constant") from err
+        if inside.degree() != 1:
+            raise ValueError(f"each angle must be a multiple of {x} plus a constant")
+        turns = Abs(inside.all_coeffs()[0]) * (high - low) / (2 * pi)
+        if not _is(turns <= MAX_TURNS):
+            raise ValueError(f"too many turns of {wave.func.__name__} in the interval to solve: "
+                             f"more than {MAX_TURNS}")
+    if highest_power(in_radians) > MAX_WAVE_POWER:
+        raise ValueError(f"the equation is too large to solve: powers above {MAX_WAVE_POWER}")
+    # Every root on the interval, by the one root finder (calculus.roots_in): factor by factor,
+    # (2 sin x + 1)(sin x - 1) = 0 is two plain equations, each checked against the scan.
+    try:
+        found = roots_in(in_radians, x, span)
+    except ValueError as err:
+        raise ValueError("the engine could not solve this equation completely on the "
+                         f"interval: {err}") from err
     # A solution must satisfy the equation as written: every part real and finite there.
     parts = [_in_radians(piece, unit) for side in (left, right)
              for piece in restricted_parts(read(side, evaluate=False))]
@@ -399,8 +360,8 @@ def trig_solutions(check: dict) -> list[Expr]:
             kept.append(simplify(solution))
     # Cross-check by scanning: the exact set must be the whole set, or it is an error.
     low_f, high_f = float(low), float(high)
-    tolerance = (high_f - low_f) / GRID
-    scanned = [root for root in _numeric_roots(in_radians, x, low_f, high_f)
+    tolerance = (high_f - low_f) / SCAN
+    scanned = [root for root in scanned_roots(in_radians, x, low_f, high_f)
                if not (left_open and abs(root - low_f) < tolerance / 10)
                and not (right_open and abs(root - high_f) < tolerance / 10)]
     exact = [float(solution) for solution in kept]

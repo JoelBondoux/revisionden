@@ -251,3 +251,58 @@ def test_property_the_approximation_is_close_for_a_small_angle():
         approximation = small_angle_approximation({"expression": expression})
         for angle in (0.01, -0.02):
             assert float(approximation.subs(x, angle)) == pytest.approx(true(angle), abs=1e-3)
+
+
+# --- assumptions audit (2026-12-08): what bounds the work; non-numbers; one scan ----------------
+
+def _refused(kind: str, **check) -> str:
+    result = run_check({"id": "t", "kind": kind, **check})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+def test_an_equation_too_large_to_solve_is_refused_before_any_solving():
+    import time
+    degrees = {"unit": "degrees", "interval": ["0", "360"], "solutions": ["30"]}
+    start = time.monotonic()
+    # 1000 turns of the wave in the interval: thousands of solutions, far too fine for the scan.
+    assert "too many turns" in _refused("trig_solve", equation="sin(1000x) = 1/2", **degrees)
+    assert "too many turns" in _refused("trig_solve", equation="sin(x) = 1/2", unit="degrees",
+                                        interval=["0", "360000"], solutions=["30"])
+    assert "powers above" in _refused("trig_solve", equation="sin(x)^20 + cos(3x)^15 = 1/2",
+                                      **degrees)
+    assert "multiple of" in _refused("trig_solve", equation="sin(x^2) = 1/2", unit="radians",
+                                     interval=["0", "3"], solutions=["1"])
+    assert time.monotonic() - start < 5
+    # Ordinary equations are far inside the limits.
+    assert run_check({"id": "t", "kind": "trig_solve", "equation": "3sin(x)^2 - 2cos(x) = 2",
+                      "unit": "degrees", "interval": ["0", "360"], "decimal_places": 1,
+                      "solutions": ["70.5", "289.5", "180"]})["ok"]
+    assert run_check({"id": "t", "kind": "trig_solve", "equation": "sin(3x) = 1/2",
+                      "unit": "degrees", "interval": ["0", "180"],
+                      "solutions": ["10", "50", "130", "170"]})["ok"]
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("trig_solve", {"equation": "sin(x) = 1/2 + 1/0", "interval": ["0", "360"],
+                    "solutions": ["30", "150"], "unit": "degrees"}),
+    ("trig_solve", {"equation": "sin(x) = 1/2", "interval": ["1/0", "360"],
+                    "solutions": ["30", "150"], "unit": "degrees"}),
+    ("trig_solve", {"equation": "sin(x) = 1/2", "interval": ["0", "360"],
+                    "solutions": ["30", "1/0"], "unit": "degrees"}),
+    ("harmonic_form", {"expression": "3cos(x) + 4sin(x) + 1/0", "target": "cos_minus",
+                       "find": "R", "answer": "5", "unit": "degrees"}),
+    ("harmonic_form", {"expression": "3cos(x) + 4sin(x)", "target": "cos_minus", "find": "R",
+                       "answer": "1/0", "unit": "degrees"}),
+    ("small_angle", {"expression": "sin(2x)/x + 1/0", "answer": "2"}),
+    ("small_angle", {"expression": "sin(2x)/x", "answer": "2 + 0/0"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_trig_b_input(kind, check):
+    assert "not a number" in _refused(kind, **check)
+
+
+def test_there_is_one_numeric_scan_and_one_root_finder():
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "app" / "trigonometry.py").read_text()
+    assert "lambdify" not in source and "solveset(" not in source
+    assert "roots_in(" in source and "scanned_roots(" in source

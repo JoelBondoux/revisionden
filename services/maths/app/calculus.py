@@ -212,37 +212,53 @@ def _scan_value(function, at: float):
     return value if isinstance(value, (int, float)) and math.isfinite(value) else None
 
 
-def _scanned_sign_changes(expr: Expr, x: Symbol, low: float, high: float) -> list[float]:
-    """Places on [low, high] where a fine numeric scan sees the expression cross zero.
+def _bisect(function, low: float, high: float):
+    f_low = _scan_value(function, low)
+    for _ in range(80):
+        middle = (low + high) / 2
+        f_middle = _scan_value(function, middle)
+        if f_low is None or f_middle is None:
+            return None
+        if (f_low < 0) == (f_middle < 0):
+            low, f_low = middle, f_middle
+        else:
+            high = middle
+    return (low + high) / 2
 
-    Used only to REFUSE: a crossing the exact solver did not report means its set is incomplete.
-    A scan can show a failure; it never proves a pass.
+
+def scanned_roots(expr: Expr, x: Symbol, low: float, high: float) -> list[float]:
+    """Roots on [low, high] seen by a fine numeric scan: crossings, and places where the curve
+    only touches zero (its slope changes sign there).
+
+    The one scan, for every method. It is used only to REFUSE: a root the exact solver did not
+    report means its set is incomplete. A scan can show a failure; it never proves a pass.
     """
     function = lambdify(x, expr, "math")
+    slope = lambdify(x, diff(expr, x), "math")
     step = (high - low) / SCAN
-    crossings = []
-    previous = _scan_value(function, low)
-    for k in range(1, SCAN + 1):
-        at = low + k * step
-        value = _scan_value(function, at)
-        if previous is not None and value is not None and (previous < 0) != (value < 0) and (
-                abs(previous) < 1e6 and abs(value) < 1e6):
-            a, b, f_a = at - step, at, previous
-            for _ in range(60):
-                middle = (a + b) / 2
-                f_middle = _scan_value(function, middle)
-                if f_middle is None:
-                    break
-                if (f_a < 0) == (f_middle < 0):
-                    a, f_a = middle, f_middle
-                else:
-                    b = middle
-            root = (a + b) / 2
-            settled = _scan_value(function, root)
-            if settled is not None and abs(settled) < 1e-6:      # a crossing, not a jump
-                crossings.append(root)
-        previous = value
-    return crossings
+    roots: list[float] = []
+
+    def add(root):
+        if root is None:
+            return
+        value = _scan_value(function, root)
+        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in roots):
+            roots.append(root)
+    for k in range(SCAN + 1):
+        a = low + k * step
+        f_a = _scan_value(function, a)
+        if f_a is not None and abs(f_a) < 1e-12:
+            add(a)
+        if k == SCAN:
+            break
+        b = a + step
+        f_b = _scan_value(function, b)
+        g_a, g_b = _scan_value(slope, a), _scan_value(slope, b)
+        if f_a is not None and f_b is not None and (f_a < 0) != (f_b < 0):
+            add(_bisect(function, a, b))
+        if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
+            add(_bisect(slope, a, b))
+    return sorted(roots)
 
 
 def breaks_in(expr: Expr, x: Symbol, domain):
@@ -286,7 +302,7 @@ def roots_in(expr: Expr, x: Symbol, domain):
             high = float(domain.sup) if domain.sup.is_finite else 1000.0
             exact = [float(root) for root in part]
             tolerance = (high - low) / SCAN
-            for crossing in _scanned_sign_changes(inside, x, low, high):
+            for crossing in scanned_roots(inside, x, low, high):
                 if domain.contains(nsimplify(crossing)) is S.false:
                     continue
                 if all(abs(crossing - root) > tolerance for root in exact):
