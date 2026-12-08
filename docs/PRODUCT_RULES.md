@@ -408,7 +408,7 @@ with a check constraint). It appears in the family data download. Existing enrol
 - `PATCH /v1/students/:id/enrolments/:subjectId` takes `kind`.
 - Every enrolment the API returns carries `kind`.
 
-**Web (W).**
+**Web (built in W34).**
 
 - Add an interest subject in My subjects (interest only), and Remove for an interest subject.
 - The Study or Interest choice on the parent's Add a subject form.

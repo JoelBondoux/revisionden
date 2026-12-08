@@ -145,7 +145,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
+  "Interest subjects"; core, API and migration 0038 built; web built in W34):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -160,6 +160,11 @@ Tags: #product #rules #limits #defaults
   - It earns XP, streaks, rewards and unlocks as normal.
   - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+  - Web (W34): the pupil adds one from the "Add a subject for fun" card in Settings > My
+    subjects (any subject at either level) and removes it there; the tag reads "Interest" (My
+    subjects, the parent Subjects page, the map's Subject selection). The parent's Add a subject
+    form has a Study or Interest choice (Study by default), and each subject a Study or interest
+    control. The stats group is titled "For fun".
 
 ## Learning rules
 
