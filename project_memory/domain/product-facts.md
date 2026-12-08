@@ -162,6 +162,12 @@ Tags: #product #rules #limits #defaults
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- GCSE Chemistry calculation items (S8, 2026-12-08): 15 draft percentage-yield items in
+  `content/items/gcse-chemistry/templated/` from 3 templates
+  (`services/maths/app/templates/gcse_chemistry.py`, course `gcse-chemistry`), on the
+  separate-science leaf DfE-C8.7.1. They rely on the percentage-yield definition, which awaits
+  the owner's sign-off, and cite only their DfE leaf. Exact values, no rounding; a yield is
+  never above 100%. Preview: `docs/TEMPLATE_PREVIEW_CHEMISTRY.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE

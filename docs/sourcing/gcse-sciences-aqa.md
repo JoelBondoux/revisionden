@@ -190,8 +190,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 - Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
   from iupac.org is used.
 - Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
-  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
-  exist yet.
+  (workstreams L and W); the commercial-use question before any paid tier.
+- First chemistry items (2026-12-08): 15 draft percentage-yield items from 3 templates in
+  `content/items/gcse-chemistry/templated/` (`docs/TEMPLATES.md`). They rely on the
+  percentage-yield definition and cite only their DfE leaf (DfE-C8.7.1); engine check, recheck,
+  units check and quote check pass on all 15.
 
 ## Open
 
