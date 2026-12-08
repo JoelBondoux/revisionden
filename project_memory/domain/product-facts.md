@@ -160,8 +160,8 @@ Tags: #product #rules #limits #defaults
   pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
   "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
   asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
-  potential energy, liquid column pressure); re-checked once, two passed and potential energy
-  passed only one run of two, so it is not ready. All draft until the owner's sign-off, which
+  gravitational potential energy, liquid column pressure); each was re-checked against its
+  unchanged DfE quote and passed both runs. All draft until the owner's sign-off, which
   only the lead records.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited

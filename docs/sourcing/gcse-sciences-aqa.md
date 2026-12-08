@@ -141,12 +141,12 @@ trees) is not built yet either.
   runs (56 calls, 16,038 input and 3,467 output tokens, about $0.09 at the list prices used in
   `docs/VERIFICATION.md`). Each run is recorded on its result; none was re-run.
 - Owner's wording (relayed by the lead, 2026-12-08): three statements now say "gravitational
-  field strength (g)", and the first says "Weight" (gravity force; potential energy in a gravity
-  field; pressure due to a column of liquid). The DfE quotes are unchanged. The check was run
-  again once for those three: gravity force and liquid column pressure passed both runs;
-  **potential energy passed one run of two** (the other run said the quote does not state "in a
-  gravity field" or "gravitational field strength"), so that result is not ready for sign-off.
-  Not re-run. 6 calls, about $0.01.
+  field strength (g)": "Weight equals mass multiplied by ..." (gravity force), "Gravitational
+  potential energy equals ..." and the pressure due to a column of liquid. The DfE quotes are
+  unchanged. Each was checked again against its quote and passed both runs. On the way,
+  potential energy passed only one run of two while its statement still began "In a gravity
+  field," (words the short quote does not contain); the lead ruled to drop them, and the
+  earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
 - All draft. Still needed: the owner's sign-off, which only the lead records.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.

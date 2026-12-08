@@ -258,13 +258,13 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-gravitational-potential-energy
 
-- Statement: In a gravity field, potential energy equals mass multiplied by height multiplied by gravitational field strength (g).
+- Statement: Gravitational potential energy equals mass multiplied by height multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "potential energy = mass x height x gravity constant (g)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (quote-states-result failed)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-spring-force

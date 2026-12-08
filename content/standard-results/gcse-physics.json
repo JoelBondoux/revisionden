@@ -353,7 +353,7 @@
     },
     {
       "id": "gcse-physics-result-gravitational-potential-energy",
-      "statement": "In a gravity field, potential energy equals mass multiplied by height multiplied by gravitational field strength (g).",
+      "statement": "Gravitational potential energy equals mass multiplied by height multiplied by gravitational field strength (g).",
       "ask": "What is the equation for potential energy in a gravity field?",
       "route": "quote",
       "citations": [
@@ -392,11 +392,11 @@
           },
           {
             "name": "quote-states-result",
-            "result": "fail",
+            "result": "pass",
             "tool": "openai:gpt-5.4-2026-03-05",
             "tool_version": "gpt-5.4-2026-03-05",
-            "at": "2026-12-08T07:37:21Z",
-            "notes": "model unstable — not verified: 1 of 2 runs passed. | run 1 (chatcmpl-Esk3B2YECBRunOTsCSSGK12cD1Dfk): The quote states the same formula: potential energy = mass × height × gravity constant (g). The result’s 'gravitational field strength (g)' is the same quantity intended here, and no extra condition or formula is added. | run 2 (chatcmpl-Esk3D7c9TRkeneXc9q6bzMlfSLlJd): the quote does not state it; adds: that the formula is specifically 'in a gravity field'; that g is the 'gravitational field strength' rather than the quote's wording 'gravity constant' (The quote gives the formula 'potential energy = mass x height x gravity constant (g)'. The result adds the condition/context 'in a gravity field' and replaces the quoted term 'gravity constant' with 'gravitational field strength'. Since the quote does not itself state those added parts, the quoted text does not state the result with nothing added.)"
+            "at": "2026-12-08T07:53:03Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EskIO37iGeYccCPiECaKQFhA3A1W0): The quote states the same formula: potential energy = mass × height × gravity constant (g), which matches gravitational potential energy = mass × height × gravitational field strength (g) in school notation. | run 2 (chatcmpl-EskIQRZ6wrfWi3orLVWY8Y6IF4bUp): The quote states the same formula in words: potential energy = mass × height × gravity constant (g), which matches gravitational potential energy = mass × height × gravitational field strength (g). No extra conditions or formulas are introduced in the result."
           }
         ]
       }
