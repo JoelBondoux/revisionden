@@ -165,7 +165,7 @@ test('every Playwright system install in every workflow is retried with a time l
       installs += 1;
       assert.match(
         line,
-        /run: bash scripts\/retry\.sh 3 20 --timeout 240 pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
+        /run: bash scripts\/retry\.sh 3 20 --timeout 240 --before-retry 'bash scripts\/apt-unstick\.sh' pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
         `${name}: ${line.trim()}`,
       );
     }
@@ -237,4 +237,64 @@ test('the retry helper ends an attempt that runs past --timeout and retries it, 
     (error) => error.status === 124,
   );
   assert.equal(readFileSync(counter, 'utf8').trim(), '2');
+});
+
+test('the retry helper runs --before-retry between attempts only, so a stopped attempt can be cleared up first (G18)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'retry-before-'));
+  const script = new URL('./retry.sh', import.meta.url).pathname;
+  const counter = join(dir, 'n');
+  const log = join(dir, 'log');
+  const failsTwice = `n=$(cat ${counter} 2>/dev/null || echo 0); n=$((n+1)); echo $n > ${counter}; echo try$n >> ${log}; [ $n -ge 3 ]`;
+  execFileSync(
+    'bash',
+    [
+      script,
+      '3',
+      '0',
+      '--timeout',
+      '5',
+      '--before-retry',
+      `echo clean >> ${log}`,
+      'bash',
+      '-c',
+      failsTwice,
+    ],
+    { stdio: 'pipe' },
+  );
+  assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), [
+    'try1',
+    'clean',
+    'try2',
+    'clean',
+    'try3',
+  ]);
+});
+
+test('apt-unstick kills a leftover apt, repairs dpkg and moves apt to another Ubuntu mirror (G18)', () => {
+  // Merge batch #690: a stopped attempt left root's apt-get (pid 2656) stuck on a stalled
+  // us-east-1.ec2.archive.ubuntu.com download, holding the dpkg lock, so both retries failed.
+  const dir = mkdtempSync(join(tmpdir(), 'unstick-'));
+  const script = new URL('./apt-unstick.sh', import.meta.url).pathname;
+  const sources = join(dir, 'ubuntu.sources');
+  writeFileSync(
+    sources,
+    'URIs: http://us-east-1.ec2.archive.ubuntu.com/ubuntu/\nURIs: http://azure.archive.ubuntu.com/ubuntu/\n',
+  );
+  const calls = join(dir, 'calls');
+  const fake = join(dir, 'fake-sudo');
+  // Logs every command; runs sed for real so the mirror rewrite can be checked.
+  writeFileSync(
+    fake,
+    `#!/usr/bin/env bash\necho "$*" >> ${calls}\n[ "$1" = sed ] && "$@"\nexit 0\n`,
+  );
+  execFileSync('chmod', ['+x', fake]);
+  execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
+  const ran = readFileSync(calls, 'utf8');
+  assert.match(ran, /pkill -9 -x apt-get/);
+  assert.match(ran, /pkill -9 -f \/usr\/lib\/apt\/methods\//);
+  assert.match(ran, /dpkg --configure -a/);
+  assert.match(ran, new RegExp(`sed -i -E .* ${sources.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  const after = readFileSync(sources, 'utf8');
+  assert.doesNotMatch(after, /ec2\.archive|azure\.archive/);
+  assert.match(after, /http:\/\/archive\.ubuntu\.com\/ubuntu\//);
 });
