@@ -208,6 +208,14 @@ test('before every Playwright system install, apt fetches from the runner Azure 
       // A stopped attempt can leave root's apt-get running (timeout's signal may not reach it
       // through sudo); the retry waits up to 120s for the dpkg lock instead of failing on it (G17).
       assert.match(before, /DPkg::Lock::Timeout "120"/, name);
+      // AWS-hosted runners list a per-region EC2 mirror in /etc/apt/apt-mirrors.txt that ran at
+      // 24 kB/s on #691 (contrast shard 3/4); the Azure mirror ran at 1.6 MB/s there (G18).
+      assert.match(
+        before,
+        /ec2\\?\.archive\\?\.ubuntu\\?\.com#http:\/\/azure\.archive\.ubuntu\.com/,
+        name,
+      );
+      assert.match(before, /\/etc\/apt\/apt-mirrors\.txt/, name);
     });
   }
 });
@@ -270,16 +278,14 @@ test('the retry helper runs --before-retry between attempts only, so a stopped a
   ]);
 });
 
-test('apt-unstick kills a leftover apt, repairs dpkg and moves apt to another Ubuntu mirror (G18)', () => {
+test('apt-unstick kills a leftover apt, repairs dpkg and moves apt (sources and mirror list) to another Ubuntu mirror (G18)', () => {
   // Merge batch #690: a stopped attempt left root's apt-get (pid 2656) stuck on a stalled
   // us-east-1.ec2.archive.ubuntu.com download, holding the dpkg lock, so both retries failed.
   const dir = mkdtempSync(join(tmpdir(), 'unstick-'));
   const script = new URL('./apt-unstick.sh', import.meta.url).pathname;
-  const sources = join(dir, 'ubuntu.sources');
-  writeFileSync(
-    sources,
-    'URIs: http://us-east-1.ec2.archive.ubuntu.com/ubuntu/\nURIs: http://azure.archive.ubuntu.com/ubuntu/\n',
-  );
+  writeFileSync(join(dir, 'ubuntu.sources'), 'URIs: mirror+file:/etc/apt/apt-mirrors.txt\n');
+  const mirrors = join(dir, 'apt-mirrors.txt');
+  writeFileSync(mirrors, 'http://us-east-1.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\n');
   const calls = join(dir, 'calls');
   const fake = join(dir, 'fake-sudo');
   // Logs every command; runs sed for real so the mirror rewrite can be checked.
@@ -291,10 +297,13 @@ test('apt-unstick kills a leftover apt, repairs dpkg and moves apt to another Ub
   execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
   const ran = readFileSync(calls, 'utf8');
   assert.match(ran, /pkill -9 -x apt-get/);
-  assert.match(ran, /pkill -9 -f \/usr\/lib\/apt\/methods\//);
+  // The pattern must not match pkill's own command line, or pkill kills itself (#691 log).
+  assert.match(ran, /pkill -9 -f \/usr\/lib\/apt\/method\[s\]\//);
   assert.match(ran, /dpkg --configure -a/);
-  assert.match(ran, new RegExp(`sed -i -E .* ${sources.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
-  const after = readFileSync(sources, 'utf8');
-  assert.doesNotMatch(after, /ec2\.archive|azure\.archive/);
-  assert.match(after, /http:\/\/archive\.ubuntu\.com\/ubuntu\//);
+  const after = readFileSync(mirrors, 'utf8');
+  assert.doesNotMatch(after, /ec2\.archive/);
+  assert.match(after, /http:\/\/azure\.archive\.ubuntu\.com\/ubuntu\//);
+  // A second stall, now on the Azure mirror, moves on to the main archive.
+  execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
+  assert.match(readFileSync(mirrors, 'utf8'), /http:\/\/archive\.ubuntu\.com\/ubuntu\//);
 });
