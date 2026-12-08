@@ -211,16 +211,17 @@ def _rule(check: dict):
     if not step.free_symbols <= {X}:
         raise ValueError("next must be written in x only, for the term before")
 
+    reached = [first]           # each term is worked out once, however often it is asked for
+
     def term(n: int) -> Expr:
         if n > MAX_STEPS:
             raise ValueError(f"a recurrence is followed for at most {MAX_STEPS} terms")
-        value = first
-        for _ in range(n - 1):
-            value = value_at(step, X, value, "the next term", written=check["next"])
+        while len(reached) < n:
+            value = value_at(step, X, reached[-1], "the next term", written=check["next"])
             if value.is_real is not True:
                 raise ValueError("the next term is not defined as a real number")
-            _bounded(value)
-        return value
+            reached.append(_bounded(value))
+        return reached[n - 1]
     return None, term
 
 
