@@ -52,8 +52,16 @@ statements share the board's numbering. Its attribution, used on the About page,
 default: "Contains public sector information licensed under the Open Government Licence v3.0."
 An item with no DfE match keeps the location only and is reviewed individually
 (`needs_human_approval: true`); its quote check then passes with the note "location only:
-individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
-quote from a Pearson source.
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/board-sources.test.mjs`) refuses any
+quote from a Pearson, OCR or AQA source.
+
+**AQA documents: location only too** (lead ruling 2026-12-08, S8,
+`docs/research/aqa-terms-2026-12.md`). AQA's terms forbid download or storage beyond personal use
+and any AI-related use, so AQA documents are cited exactly as Pearson and OCR documents are: by
+location only, never quoted, and never fetched. The content validator rejects an AQA citation (by
+publisher or by an `aqa.org.uk` address) that is not a location citation or carries a quote, and
+`aqa.org.uk` is not among the quote checker's hosts. Quoted support comes from the DfE subject
+content where it covers the point.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
@@ -86,7 +94,7 @@ citations?, needs_human_approval?, verification }`, and items name it in `relies
 records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
 never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
-(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson, OCR and AQA by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
@@ -395,8 +403,8 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
-lead ruling 2026-12-01: both are cited by location only) over https, and cached
+`scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
+lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
