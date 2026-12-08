@@ -19,10 +19,13 @@ Each check has an ``id`` and a ``kind``:
   ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
   ``complex_solve``. Only these read ``i`` as the imaginary unit.
+- Matrices (``app/matrices.py``, opt-in): ``matrix_value``. Only this reads square brackets.
 - Fact proofs (``app/facts.py``): ``transformation``, ``implication``, ``sign_change``,
   ``parallel``, ``trig_value`` and ``graph_measure``.
 - CS fact proofs (``app/cs/facts.py``): ``cs_arithmetic``, ``cs_base``, ``cs_signed`` and
@@ -39,7 +42,9 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational, sstr
 
-from app import calculus, complex_numbers, facts, functions, partial_fractions
+from app import (
+    calculus, complex_numbers, equation, facts, functions, matrices, partial_fractions,
+)
 from app.cs import facts as cs_facts
 from app.equivalence import (
     are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
@@ -132,16 +137,34 @@ def _marked_like_a_learner(expected: dict, reading: dict) -> str | None:
     An answer held to a written form is only checked against the near miss: another way of
     writing it would not be in that form.
     """
+    if "equation" in expected:
+        # The same relation written another way (doubled) passes; one side moved by 1 fails.
+        left, _, right = expected["equation"].partition("=")
+        if not check_working([f"2({left}) = 2({right})"], expected).final_answer_correct:
+            return "live marking refuses the equation written another way (both sides doubled)"
+        if check_working([f"{left} = ({right}) + 1"], expected).final_answer_correct:
+            return f"live marking accepts a wrong equation: {left} = ({right}) + 1"
+        return None
     if "expression" not in expected:
         return None
-    # Printed with the reading content checking used; marked with what live marking is sent.
-    read = reader(euler=reading.get("euler", False), real=reading.get("real", False))
+    def accepted(text: str) -> bool:
+        # A line live marking cannot read is not accepted: in matrix mode a matrix plus 1 is an error.
+        try:
+            return bool(check_working([text], expected).final_answer_correct)
+        except ValueError:
+            return False
+
     model = expected["expression"]
+    if expected.get("mode") is None:
+        # Printed with the reading content checking used; marked with what live marking is sent.
+        printed = _printed(model, reader(euler=reading.get("euler", False), real=reading.get("real", False)))
+    else:
+        printed = None  # an opt-in mode (S7) has its own names: the ordinary reader cannot print it
     if expected.get("form") is None:
-        for other in (_printed(model, read), f"2({model})/2"):
-            if other is not None and not check_working([other], expected).final_answer_correct:
+        for other in (printed, f"2({model})/2"):
+            if other is not None and not accepted(other):
                 return f"live marking refuses the answer written another way: {other}"
-    if check_working([f"({model}) + 1"], expected).final_answer_correct:
+    if accepted(f"({model}) + 1"):
         return f"live marking accepts a wrong answer: ({model}) + 1"
     return None
 
@@ -243,7 +266,9 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **facts.KINDS,
     **cs_facts.KINDS,
     **A_LEVEL,
+    **equation.KINDS,
     **complex_numbers.KINDS,
+    **matrices.KINDS,
 }
 
 
@@ -253,6 +278,11 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
+    except calculus.CompletenessNotProved as err:
+        # A distinct outcome, never a pass: each root given was verified and no other was seen,
+        # but the engine has no proof that these are all of them. It needs a person's approval.
+        return {"id": check.get("id"), "ok": False, "error": str(err),
+                "outcome": "completeness_not_proved"}
     except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
