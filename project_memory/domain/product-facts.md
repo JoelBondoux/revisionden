@@ -148,8 +148,10 @@ Tags: #product #rules #limits #defaults
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
-  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), and ECDC (text
-  only, CC BY 4.0). Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
+  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
+  only, CC BY 4.0), and four more US federal sites, text only with credit: nhlbi.nih.gov,
+  training.seer.cancer.gov (under the National Cancer Institute's reuse policy), usgs.gov and
+  niddk.nih.gov. Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
   official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
   translations must agree and a doubtful row stays draft. Details and terms read:
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
