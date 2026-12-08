@@ -207,8 +207,10 @@ Two rules hold for every one of these methods:
   with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
   still show the set is wrong, but `derivative_roots` returns the distinct outcome
   `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
-  cannot be verified by the engine alone and needs a person's approval that the set is
-  complete. An `inverse` whose turning points are not proved complete is an error. The numeric
+  cannot be verified by the engine alone. Such items are not supported yet: nothing records a
+  person's approval of completeness, so the item fails content validation. If a real item needs
+  one, the approval will be a named check in the item's verification record (S5's reviewer
+  tools), not an item field (lead decision, 2026-12-08). An `inverse` whose turning points are not proved complete is an error. The numeric
   scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
