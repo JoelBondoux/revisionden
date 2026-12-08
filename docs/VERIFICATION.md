@@ -198,6 +198,18 @@ Two rules hold for every one of these methods:
   inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
   curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
   be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **Complete, or not claimed** (lead ruling, 2026-12-08). The engine certifies "these are ALL the
+  roots" only where that is proved: a polynomial (algebra); a factor that is never zero (e^x);
+  a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
+  own period lists every root with an exact count and no solver; and what identities reduce to
+  those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
+  still show the set is wrong, but `derivative_roots` returns the distinct outcome
+  `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
+  cannot be verified by the engine alone and needs a person's approval that the set is
+  complete. An `inverse` whose turning points are not proved complete is an error. The numeric
+  scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
