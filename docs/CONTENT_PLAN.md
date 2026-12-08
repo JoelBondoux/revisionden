@@ -222,7 +222,9 @@ own titles, the DfE bullet quoted, `separate_only` for content
 that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
 are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
 and until then no item in the tree can be released. AQA's own section numbers are left empty.
-The Combined Science subject is not built yet.
+The owner wants both Combined Science and the separate sciences offered (2026-12-08). The
+Combined Science subject is not built yet; the proposal is
+[`design/combined-science.md`](design/combined-science.md).
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
 `content/items/gcse-physics/templated/` holds the first 60 draft physics calculation items (12

@@ -127,7 +127,11 @@ Tags: #product #rules #limits #defaults
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
   shown only by underlining, which text extraction loses, so Higher-only flags need a person's
-  check. Combined (Trilogy) or separate sciences: not yet known, so the build serves both.
+  check. Combined or separate sciences: the owner said "Offer combined and separate"
+  (2026-12-08, recorded by the lead), so RevisionDen offers GCSE Combined Science and the three
+  separate sciences. Not built: the proposal is `docs/design/combined-science.md` (the Combined
+  view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
+  no copied items). Not yet known for Combined: specification code, grading, tier rule.
   `docs/sourcing/gcse-sciences-aqa.md`.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
