@@ -20,6 +20,7 @@ from app.cs import bases, floating
 from app.templates import alevel_cs_boolean
 from app.templates import alevel_cs_tracing
 from app.templates import alevel_cs_programs
+from app.templates import alevel_cs_systems
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -799,3 +800,6 @@ TEMPLATES += alevel_cs_boolean.TEMPLATES
 TEMPLATES += alevel_cs_tracing.TEMPLATES
 # Strand 4: program tracing (2.2.1 (a) to (d), 1.2.4 (c)), in alevel_cs_programs.
 TEMPLATES += alevel_cs_programs.TEMPLATES
+
+# Strand 5: scheduling (1.2.1 d) and SQL (1.3.2 d).
+TEMPLATES += alevel_cs_systems.TEMPLATES

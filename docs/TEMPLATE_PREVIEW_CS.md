@@ -2551,3 +2551,309 @@ Made by `pnpm content:templates` from the files in `content/items/alevel-compute
 - **Explanation:** After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.
 - **Hint:** After SUB first, the accumulator holds the second input minus the first.
 - Seed 7, difficulty 3, `alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07`. Checks: grounded-writing pass, maths-engine pass, quote-check pass, blind-answer pass, adversarial-review pass.
+
+## alevel-cs-ocr-1-2-1-d-fcfs-waiting (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 1 unit, B needs 1 unit, C needs 6 units, D needs 9 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?
+
+- **Answer:** 2
+- **Explanation:** A runs from 0 to 1; B runs from 1 to 2; C runs from 2 to 8; D runs from 8 to 17. Job C waits from time 0 until it starts at 2, so its waiting time is 2 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 8 units, C needs 8 units, D needs 6 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?
+
+- **Answer:** 25
+- **Explanation:** A runs from 0 to 9; B runs from 9 to 17; C runs from 17 to 25; D runs from 25 to 31. Job D waits from time 0 until it starts at 25, so its waiting time is 25 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 4 units, B needs 4 units, C needs 7 units, D needs 4 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?
+
+- **Answer:** 15
+- **Explanation:** A runs from 0 to 4; B runs from 4 to 8; C runs from 8 to 15; D runs from 15 to 19. Job D waits from time 0 until it starts at 15, so its waiting time is 15 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 2 units, C needs 8 units, D needs 4 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?
+
+- **Answer:** 11
+- **Explanation:** A runs from 0 to 9; B runs from 9 to 11; C runs from 11 to 19; D runs from 19 to 23. Job C waits from time 0 until it starts at 11, so its waiting time is 11 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 1 unit, C needs 8 units, D needs 3 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?
+
+- **Answer:** 10
+- **Explanation:** A runs from 0 to 9; B runs from 9 to 10; C runs from 10 to 18; D runs from 18 to 21. Job C waits from time 0 until it starts at 10, so its waiting time is 10 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 6 units, B needs 4 units, C needs 7 units, D needs 6 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?
+
+- **Answer:** 17
+- **Explanation:** A runs from 0 to 6; B runs from 6 to 10; C runs from 10 to 17; D runs from 17 to 23. Job D waits from time 0 until it starts at 17, so its waiting time is 17 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 3 units, B needs 1 unit, C needs 2 units, D needs 7 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?
+
+- **Answer:** 6
+- **Explanation:** A runs from 0 to 3; B runs from 3 to 4; C runs from 4 to 6; D runs from 6 to 13. Job D waits from time 0 until it starts at 6, so its waiting time is 6 units.
+- **Hint:** Draw a timeline and mark when each job starts and ends.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-sjf-order (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 7 units, B needs 3 units, C needs 9 units, D needs 4 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** B, D, A, C
+- **Explanation:** Shortest first: B runs from 0 to 3; D runs from 3 to 7; A runs from 7 to 14; C runs from 14 to 23. The order is B, D, A, C.
+- **Hint:** Compare the processor time each job needs.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 4 units, C needs 3 units, D needs 8 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** C, B, D, A
+- **Explanation:** Shortest first: C runs from 0 to 3; B runs from 3 to 7; D runs from 7 to 15; A runs from 15 to 24. The order is C, B, D, A.
+- **Hint:** Compare the processor time each job needs.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 6 units, B needs 5 units, C needs 7 units, D needs 4 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** D, B, A, C
+- **Explanation:** Shortest first: D runs from 0 to 4; B runs from 4 to 9; A runs from 9 to 15; C runs from 15 to 22. The order is D, B, A, C.
+- **Hint:** Compare the processor time each job needs.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 1 unit, C needs 3 units, D needs 6 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** B, C, D, A
+- **Explanation:** Shortest first: B runs from 0 to 1; C runs from 1 to 4; D runs from 4 to 10; A runs from 10 to 19. The order is B, C, D, A.
+- **Hint:** Compare the processor time each job needs.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 8 units, B needs 7 units, C needs 3 units, D needs 2 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** D, C, B, A
+- **Explanation:** Shortest first: D runs from 0 to 2; C runs from 2 to 5; B runs from 5 to 12; A runs from 12 to 20. The order is D, C, B, A.
+- **Hint:** Compare the processor time each job needs.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 7 units, B needs 4 units, C needs 2 units, D needs 6 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** C, B, D, A
+- **Explanation:** Shortest first: C runs from 0 to 2; B runs from 2 to 6; D runs from 6 to 12; A runs from 12 to 19. The order is C, B, D, A.
+- **Hint:** Compare the processor time each job needs.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 4 units, C needs 2 units, D needs 3 units. A shortest job first scheduler always runs the waiting job that needs the least processor time next, to the end. In what order do the jobs run? Give the job letters separated by commas.
+
+- **Answer:** C, D, B, A
+- **Explanation:** Shortest first: C runs from 0 to 2; D runs from 2 to 5; B runs from 5 to 9; A runs from 9 to 18. The order is C, D, B, A.
+- **Hint:** Compare the processor time each job needs.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-2-1-d-t-sjf-order-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-2-1-d-rr-finish (alevel-cs-ocr-1-2-1-d, 7 questions)
+
+### 1. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 7 units, B needs 1 unit, C needs 6 units. A round robin scheduler uses a time slice of 3 units: the job at the front of the queue runs for up to 3 units, and if it has not finished it goes to the back of the queue. At what time does job C finish?
+
+- **Answer:** 13
+- **Explanation:** Slice by slice: A runs from 0 to 3; B runs from 3 to 4; C runs from 4 to 7; A runs from 7 to 10; C runs from 10 to 13; A runs from 13 to 14. Job C finishes at time 13.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 1, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 4 units, B needs 3 units, C needs 3 units. A round robin scheduler uses a time slice of 2 units: the job at the front of the queue runs for up to 2 units, and if it has not finished it goes to the back of the queue. At what time does job B finish?
+
+- **Answer:** 9
+- **Explanation:** Slice by slice: A runs from 0 to 2; B runs from 2 to 4; C runs from 4 to 6; A runs from 6 to 8; B runs from 8 to 9; C runs from 9 to 10. Job B finishes at time 9.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 2, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 6 units, B needs 3 units, C needs 3 units. A round robin scheduler uses a time slice of 2 units: the job at the front of the queue runs for up to 2 units, and if it has not finished it goes to the back of the queue. At what time does job C finish?
+
+- **Answer:** 10
+- **Explanation:** Slice by slice: A runs from 0 to 2; B runs from 2 to 4; C runs from 4 to 6; A runs from 6 to 8; B runs from 8 to 9; C runs from 9 to 10; A runs from 10 to 12. Job C finishes at time 10.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 3, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 3 units, B needs 7 units, C needs 3 units. A round robin scheduler uses a time slice of 2 units: the job at the front of the queue runs for up to 2 units, and if it has not finished it goes to the back of the queue. At what time does job B finish?
+
+- **Answer:** 13
+- **Explanation:** Slice by slice: A runs from 0 to 2; B runs from 2 to 4; C runs from 4 to 6; A runs from 6 to 7; B runs from 7 to 9; C runs from 9 to 10; B runs from 10 to 12; B runs from 12 to 13. Job B finishes at time 13.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 4, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 1 unit, B needs 6 units, C needs 7 units. A round robin scheduler uses a time slice of 3 units: the job at the front of the queue runs for up to 3 units, and if it has not finished it goes to the back of the queue. At what time does job B finish?
+
+- **Answer:** 10
+- **Explanation:** Slice by slice: A runs from 0 to 1; B runs from 1 to 4; C runs from 4 to 7; B runs from 7 to 10; C runs from 10 to 13; C runs from 13 to 14. Job B finishes at time 10.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 5, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 5 units, B needs 4 units, C needs 6 units. A round robin scheduler uses a time slice of 3 units: the job at the front of the queue runs for up to 3 units, and if it has not finished it goes to the back of the queue. At what time does job B finish?
+
+- **Answer:** 12
+- **Explanation:** Slice by slice: A runs from 0 to 3; B runs from 3 to 6; C runs from 6 to 9; A runs from 9 to 11; B runs from 11 to 12; C runs from 12 to 15. Job B finishes at time 12.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 6, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Jobs A, B and C all arrive together at the start and join the queue in that order. Processor time needed: A needs 4 units, B needs 1 unit, C needs 1 unit. A round robin scheduler uses a time slice of 3 units: the job at the front of the queue runs for up to 3 units, and if it has not finished it goes to the back of the queue. At what time does job A finish?
+
+- **Answer:** 6
+- **Explanation:** Slice by slice: A runs from 0 to 3; B runs from 3 to 4; C runs from 4 to 5; A runs from 5 to 6. Job A finishes at time 6.
+- **Hint:** Write down each time slice in turn, with the time it starts and ends.
+- Seed 7, difficulty 3, `alevel-cs-ocr-1-2-1-d-t-rr-finish-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-and-count (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 80, 3), (2, Ruler, 40, 2), (3, Glue, 240, 2), (4, Card, 60, 2), (5, Tape, 280, 1). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 50 AND SupplierID = 2
+
+- **Answer:** 2
+- **Explanation:** The records with a price over 50 and supplier 2 are: Card, Glue. That is 2 records.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 70, 3), (2, Ruler, 300, 1), (3, Glue, 150, 3), (4, Card, 80, 1), (5, Tape, 250, 1). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 90 AND SupplierID = 3
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 90 and supplier 3 are: Glue. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 140, 1), (2, Ruler, 270, 2), (3, Glue, 280, 2), (4, Card, 210, 1), (5, Tape, 70, 1). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 150 AND SupplierID = 1
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 150 and supplier 1 are: Card. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 180, 3), (2, Ruler, 120, 3), (3, Glue, 100, 2), (4, Card, 130, 3), (5, Tape, 230, 2). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 100 AND SupplierID = 2
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 100 and supplier 2 are: Tape. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 50, 2), (2, Ruler, 70, 1), (3, Glue, 150, 2), (4, Card, 280, 2), (5, Tape, 290, 3). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 160 AND SupplierID = 2
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 160 and supplier 2 are: Card. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 250, 1), (2, Ruler, 220, 1), (3, Glue, 270, 2), (4, Card, 140, 1), (5, Tape, 130, 2). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 240 AND SupplierID = 1
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 240 and supplier 1 are: Pen. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 60, 3), (2, Ruler, 180, 2), (3, Glue, 230, 1), (4, Card, 260, 2), (5, Tape, 280, 1). Prices are in pence. How many records does this SQL query return? SELECT Name FROM Product WHERE Price > 240 AND SupplierID = 1
+
+- **Answer:** 1
+- **Explanation:** The records with a price over 240 and supplier 1 are: Tape. That is 1 record.
+- **Hint:** Check each record against both conditions; AND needs both to be true.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-and-count-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-delete-remaining (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 50, 2), (2, Ruler, 240, 2), (3, Glue, 280, 1), (4, Card, 40, 3), (5, Tape, 210, 3). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 120. How many records are left in the Product table?
+
+- **Answer:** 3
+- **Explanation:** The statement removes every record with a price under 120: Pen, Card. 5 - 2 = 3 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 150, 1), (2, Ruler, 130, 3), (3, Glue, 280, 3), (4, Card, 270, 3), (5, Tape, 260, 3). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 170. How many records are left in the Product table?
+
+- **Answer:** 3
+- **Explanation:** The statement removes every record with a price under 170: Pen, Ruler. 5 - 2 = 3 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 130, 1), (2, Ruler, 50, 2), (3, Glue, 270, 3), (4, Card, 290, 1), (5, Tape, 110, 1). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 70. How many records are left in the Product table?
+
+- **Answer:** 4
+- **Explanation:** The statement removes every record with a price under 70: Ruler. 5 - 1 = 4 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 60, 1), (2, Ruler, 70, 3), (3, Glue, 270, 2), (4, Card, 260, 1), (5, Tape, 40, 1). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 240. How many records are left in the Product table?
+
+- **Answer:** 2
+- **Explanation:** The statement removes every record with a price under 240: Pen, Ruler, Tape. 5 - 3 = 2 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 80, 2), (2, Ruler, 290, 3), (3, Glue, 170, 2), (4, Card, 240, 1), (5, Tape, 200, 3). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 220. How many records are left in the Product table?
+
+- **Answer:** 2
+- **Explanation:** The statement removes every record with a price under 220: Pen, Glue, Tape. 5 - 3 = 2 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 140, 3), (2, Ruler, 70, 2), (3, Glue, 80, 3), (4, Card, 40, 2), (5, Tape, 290, 2). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 60. How many records are left in the Product table?
+
+- **Answer:** 4
+- **Explanation:** The statement removes every record with a price under 60: Card. 5 - 1 = 4 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 280, 2), (2, Ruler, 110, 2), (3, Glue, 150, 3), (4, Card, 90, 3), (5, Tape, 50, 1). Prices are in pence. This SQL statement is run: DELETE FROM Product WHERE Price < 120. How many records are left in the Product table?
+
+- **Answer:** 2
+- **Explanation:** The statement removes every record with a price under 120: Ruler, Card, Tape. 5 - 3 = 2 records are left.
+- **Hint:** Find the records that meet the condition: those are the ones removed.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-delete-remaining-07`. Checks: grounded-writing pass, maths-engine pass.
+
+## alevel-cs-ocr-1-3-2-d-sql-join-lookup (alevel-cs-ocr-1-3-2-d, 7 questions)
+
+### 1. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 210, 1), (2, Ruler, 260, 3), (3, Glue, 270, 1), (4, Card, 140, 2), (5, Tape, 290, 3). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Card'
+
+- **Answer:** Eastholm
+- **Explanation:** Card has SupplierID 2, and the supplier with SupplierID 2 is in Eastholm, so the query returns Eastholm.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 1, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 250, 2), (2, Ruler, 120, 2), (3, Glue, 70, 1), (4, Card, 250, 3), (5, Tape, 260, 3). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Card'
+
+- **Answer:** Westmere
+- **Explanation:** Card has SupplierID 3, and the supplier with SupplierID 3 is in Westmere, so the query returns Westmere.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 2, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 90, 1), (2, Ruler, 300, 2), (3, Glue, 200, 2), (4, Card, 290, 2), (5, Tape, 230, 1). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Glue'
+
+- **Answer:** Eastholm
+- **Explanation:** Glue has SupplierID 2, and the supplier with SupplierID 2 is in Eastholm, so the query returns Eastholm.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 3, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 90, 2), (2, Ruler, 40, 2), (3, Glue, 200, 2), (4, Card, 110, 1), (5, Tape, 210, 3). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Pen'
+
+- **Answer:** Eastholm
+- **Explanation:** Pen has SupplierID 2, and the supplier with SupplierID 2 is in Eastholm, so the query returns Eastholm.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 4, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 170, 3), (2, Ruler, 50, 2), (3, Glue, 270, 2), (4, Card, 40, 2), (5, Tape, 110, 3). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Glue'
+
+- **Answer:** Eastholm
+- **Explanation:** Glue has SupplierID 2, and the supplier with SupplierID 2 is in Eastholm, so the query returns Eastholm.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 5, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 6. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 300, 2), (2, Ruler, 290, 1), (3, Glue, 280, 1), (4, Card, 100, 2), (5, Tape, 150, 2). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Card'
+
+- **Answer:** Eastholm
+- **Explanation:** Card has SupplierID 2, and the supplier with SupplierID 2 is in Eastholm, so the query returns Eastholm.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 6, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-06`. Checks: grounded-writing pass, maths-engine pass.
+
+### 7. Product table (ProductID, Name, Price, SupplierID): (1, Pen, 130, 2), (2, Ruler, 100, 3), (3, Glue, 70, 3), (4, Card, 240, 3), (5, Tape, 110, 3). Supplier table (SupplierID, Town): (1, Northby), (2, Eastholm), (3, Westmere). What does this SQL query return? SELECT Supplier.Town FROM Product INNER JOIN Supplier ON Product.SupplierID = Supplier.SupplierID WHERE Product.Name = 'Ruler'
+
+- **Answer:** Westmere
+- **Explanation:** Ruler has SupplierID 3, and the supplier with SupplierID 3 is in Westmere, so the query returns Westmere.
+- **Hint:** Find the product's SupplierID first, then look it up in the other table.
+- Seed 7, difficulty 2, `alevel-cs-ocr-1-3-2-d-t-sql-join-lookup-07`. Checks: grounded-writing pass, maths-engine pass.

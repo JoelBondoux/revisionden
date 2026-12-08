@@ -1,0 +1,534 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-01",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 1 unit, B needs 1 unit, C needs 6 units, D needs 9 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?",
+    "answer": { "accepted": ["2", "2 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 1; B runs from 1 to 2; C runs from 2 to 8; D runs from 8 to 17. Job C waits from time 0 until it starts at 2, so its waiting time is 2 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:43Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-02",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 8 units, C needs 8 units, D needs 6 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?",
+    "answer": { "accepted": ["25", "25 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 9; B runs from 9 to 17; C runs from 17 to 25; D runs from 25 to 31. Job D waits from time 0 until it starts at 25, so its waiting time is 25 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:44Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-03",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 4 units, B needs 4 units, C needs 7 units, D needs 4 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?",
+    "answer": { "accepted": ["15", "15 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 4; B runs from 4 to 8; C runs from 8 to 15; D runs from 15 to 19. Job D waits from time 0 until it starts at 15, so its waiting time is 15 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:45Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-04",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 2 units, C needs 8 units, D needs 4 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?",
+    "answer": { "accepted": ["11", "11 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 9; B runs from 9 to 11; C runs from 11 to 19; D runs from 19 to 23. Job C waits from time 0 until it starts at 11, so its waiting time is 11 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:45Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-05",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 9 units, B needs 1 unit, C needs 8 units, D needs 3 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job C's waiting time, in units?",
+    "answer": { "accepted": ["10", "10 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 9; B runs from 9 to 10; C runs from 10 to 18; D runs from 18 to 21. Job C waits from time 0 until it starts at 10, so its waiting time is 10 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:46Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-06",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 6 units, B needs 4 units, C needs 7 units, D needs 6 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?",
+    "answer": { "accepted": ["17", "17 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 6; B runs from 6 to 10; C runs from 10 to 17; D runs from 17 to 23. Job D waits from time 0 until it starts at 17, so its waiting time is 17 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:47Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-1-d-t-fcfs-waiting-07",
+    "topic": "alevel-cs-ocr-1-2-1-d",
+    "type": "short_answer",
+    "difficulty": 2,
+    "learning_point": "alevel-cs-ocr-1-2-1-d-lp-fcfs-waiting",
+    "expected_seconds": 120,
+    "prompt": "Jobs A, B, C and D all arrive together at the start and join the queue in that order. Processor time needed: A needs 3 units, B needs 1 unit, C needs 2 units, D needs 7 units. A first come first served scheduler runs each job to the end, in the order they joined the queue. A job's waiting time is the time it spends in the queue before it finishes, not counting the time it is running. What is job D's waiting time, in units?",
+    "answer": { "accepted": ["6", "6 units"] },
+    "marks": 1,
+    "hint": "Draw a timeline and mark when each job starts and ends.",
+    "explanation": "A runs from 0 to 3; B runs from 3 to 4; C runs from 4 to 6; D runs from 6 to 13. Job D waits from time 0 until it starts at 6, so its waiting time is 6 units.",
+    "facts": [
+      {
+        "statement": "A first come first served scheduler runs each job to completion in the order the jobs arrive.",
+        "ask": "How does a first come first served scheduler decide which job runs next?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.1(d)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.1(d) (page 7; PDF page 13)",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "GCE AS and A level subject content for computer science",
+        "document_ref": "DFE-00359-2014 (April 2014)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7dbefb40f0b65d88634282/A_level_computer_science_subject_content.pdf",
+        "location": "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)",
+        "quote": "the need for and functions of systems software",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9"
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-1-d-fcfs-waiting", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-1-d-fcfs-waiting v1",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-1-d-fcfs-waiting (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T00:00:00Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/systems; SQL run in SQLite) wrote the answer, and the template's recheck read the question text back and recomputed it by a second method (its own short implementation in plain Python); the two agreed."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T03:25:47Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 2 (sha256 c9350aaa3f7eb4df070caa7e153f7df27cb4d5d2aeb44b83e6ebbbac64c8eee9)"
+        }
+      ]
+    }
+  }
+]

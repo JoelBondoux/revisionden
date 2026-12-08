@@ -601,6 +601,12 @@ Tags: #product #rules #limits #defaults
   the DfE subject content line that covers their topic, 32 stay location only. Items cite their leaf
   by location and quote the DfE subject content for computer science. Draft. Sourcing record:
   `docs/sourcing/alevel-cs-ocr-h446.md`.
+- A-Level Computer Science items, strand 5 (S5, 2026-12-08): 42 draft template items for
+  process scheduling (1.2.1 (d): first come first served, shortest job first, round robin) and SQL
+  (1.3.2 (d): SELECT with AND, DELETE, INNER JOIN), from `app/templates/alevel_cs_systems.py`.
+  The SQL is in the question text, not `code`. Every scheduling question states that all jobs
+  arrive together in the stated order, what a time slice does and what waiting time means. All 42
+  list `facts` and need individual human approval.
 - A-Level Computer Science items, strand 4 (S5, 2026-12-01): 105 draft template items tracing
   OCR reference pseudocode (2.2.1 (a) to (d)) and Little Man Computer (1.2.4 (c)) programs, from
   `app/templates/alevel_cs_programs.py`. The program is in the item's `code` field;
