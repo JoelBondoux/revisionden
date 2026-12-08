@@ -33,8 +33,8 @@ class ExpectedAnswer(BaseModel):
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
     # Opt in to a mode of the engine (S7). complex: i is the imaginary unit and the three complex
-    # forms apply.
-    mode: Literal["complex"] | None = None
+    # forms apply. matrix: square brackets are matrices written by rows; the answer is an expression.
+    mode: Literal["complex", "matrix"] | None = None
     # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
     euler: bool = False
     real: bool = False
@@ -60,8 +60,10 @@ class ExpectedAnswer(BaseModel):
         complex_form = self.form in ("cartesian", "modulus_argument", "exponential")
         if self.mode == "complex" and self.form is not None and not complex_form:
             raise ValueError("In complex mode the form is cartesian, modulus_argument or exponential")
-        if self.mode is None and complex_form:
+        if self.mode != "complex" and complex_form:
             raise ValueError("A complex form needs mode: complex")
+        if self.mode == "matrix" and (self.form is not None or self.expression is None):
+            raise ValueError("A matrix answer is an expression, with no form")
         return self
 
 

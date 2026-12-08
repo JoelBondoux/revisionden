@@ -24,7 +24,8 @@ RESULTS = {r["id"]: r for r in json.loads(
 COURSE = build.COURSES["gcse-physics"]
 # Quantity names the units checker knows (QUANTITY_DIMS in scripts/verify/exact/units.mjs).
 QUANTITY_KINDS = {"force", "mass", "acceleration", "momentum", "velocity", "length", "speed",
-                  "time", "frequency"}
+                  "time", "frequency", "work", "charge", "current", "potential_difference",
+                  "resistance", "power", "energy"}
 
 
 def _leaves(nodes, higher=False):
@@ -37,6 +38,13 @@ def _leaves(nodes, higher=False):
 
 LEAVES = {leaf["id"]: leaf for leaf in _leaves(TREE["topics"])}
 ALL = pytest.mark.parametrize("template", TEMPLATES, ids=lambda t: t.id)
+
+
+def test_the_relations_built_so_far():
+    # Batch 1: mechanics and waves. Batch 2: work done and the electricity equations.
+    assert [r.slug for r in RELATIONS] == [
+        "newton2", "momentum", "speed", "wave",
+        "work", "charge", "pd", "electrical-power", "energy-power-time"]
 
 
 def test_each_relation_gives_three_templates_with_their_own_ids():
