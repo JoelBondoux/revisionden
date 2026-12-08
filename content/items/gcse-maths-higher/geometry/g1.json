@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g1-0101",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -87,6 +88,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0102",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -173,6 +175,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0103",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "numeric",
     "difficulty": 1,
@@ -267,6 +270,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0104",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -345,8 +349,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:50:54Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfZwQTKj3pCAuwcq2jT5oFyoSOsy): unsupported_claim (explanation): The explanation states specific symmetry properties of the listed shapes: 'A square has 4 lines of symmetry and looks the same after each quarter turn. A rectangle and a rhombus have only 2 lines and order 2; a kite has 1 line.' The quoted sources only mention using conventional terms about polygons with reflection and/or rotation symmetries; they do not state these specific facts about square, rectangle, rhombus, or kite.; unsupported_claim (hint): The hint says 'Think about which shape looks the same after every quarter turn.' This introduces the factual claim that the relevant shape has quarter-turn rotational symmetry, but no quoted source states this property for any shape. | run 2 (chatcmpl-EsfZz3rTu1Yqxru59r5TKEdpS3JDR): unsupported_claim (explanation): The explanation states specific symmetry properties of named shapes: 'A square has 4 lines of symmetry and looks the same after each quarter turn. A rectangle and a rhombus have only 2 lines and order 2; a kite has 1 line.' These are factual claims not stated in any quoted source, and the declared definition only covers the concepts, not these shape facts.; unsupported_claim (hint): The hint says 'Think about which shape looks the same after every quarter turn.' This introduces the factual criterion that the required shape should be unchanged by a quarter turn, which is not stated in any quoted source. The hint is mathematically sensible, but the claim itself is unsupported by a quoted source or declared fact."
+          "at": "2026-12-08T06:31:03Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj10bFwE7B4DmlyvSFlkaMxQkIps): unsupported_claim (explanation): The explanation states that a rectangle has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a rhombus has 2 lines of symmetry and rotational symmetry of order 2, but no quoted source or declared fact provided states this.; unsupported_claim (explanation): The explanation states that a kite has 1 line of symmetry, but no quoted source or declared fact provided states this.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj13bWCrBU6NcVkRHtRYg5ctFAmI): unsupported_claim (explanation): The claim that a rectangle has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a rhombus has only 2 lines of symmetry and rotational symmetry of order 2 is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim that a kite has 1 line of symmetry is not backed by any quoted source or declared fact.; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
       ]
     }
@@ -460,6 +464,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0106",
+    "relies_on": ["gcse-maths-result-triangle-side-labels"],
     "topic": "gcse-maths-h-g1",
     "type": "short_answer",
     "difficulty": 1,
@@ -519,6 +524,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-triangle-side-labels": "76338afc3fdc3e2cac109abecb747b1463bb2179a487d5845a38199c97d48c3f"
+      },
       "version": 1,
       "checks": [
         {
@@ -555,11 +563,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:51:02Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esfa3fFNxFQqtzHgIlvDbOVI7meVr): unsupported_claim (hint): The hint states a factual convention: 'The side and the angle opposite it share a letter.' No quoted source provided states this specific convention; the quoted sources only mention using standard conventions/notations in general.; unsupported_claim (explanation): The explanation claims 'By convention the side opposite angle Q is labelled with the same letter in lower case: q.' No quoted source provided states this specific convention; the quoted sources only mention standard conventions generally. The declared definition only states the A/ABC case, not this general Q/PQR case.; unsupported_claim (explanation): The explanation claims 'It is the side PR.' This follows from the geometry of triangle PQR, but no quoted source states this claim, and no declared definition covers this specific triangle. | run 2 (chatcmpl-Esfa7mU0TxM10N3tlJeVwgMb9cyBp): unsupported_claim (hint): The hint states a factual rule: 'The side and the angle opposite it share a letter.' No quoted source states this exact convention; source 4 is cited only by location in effect through the specification point, and source 2 is too general to support this specific claim.; unsupported_claim (explanation): The explanation claims 'By convention the side opposite angle Q is labelled with the same letter in lower case'. This specific convention is not stated in any quoted source. The declared definition only states the A/ABC case, not the general Q case. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation adds 'It is the side PR.' This follows from the triangle naming convention, but no quoted source states this, and the declared definition only gives the example that in triangle ABC the side opposite angle A is BC. (claimed backing declared_fact 8 does not resolve)"
+          "at": "2026-12-08T06:31:06Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj16FrcWTKRrxM0LvRWPadOsXZaX): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1) | run 2 (chatcmpl-Esj17VzUIxyRJ4NP75VyNgccdyfSY): no problems found; relied on standard result gcse-maths-result-triangle-side-labels (declared fact 1)"
         }
       ]
     }
@@ -652,6 +660,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0108",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -736,6 +745,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0109",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -820,6 +830,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0110",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -857,6 +868,9 @@
     "needs_human_approval": true,
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-regular-polygon": "411b45adb80a1a8a0eb55e4d1a595c024da01faecc353de67755d357b292a768"
+      },
       "version": 1,
       "checks": [
         {
@@ -893,11 +907,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:51:08Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfaBtqMZu7bV80UVJkdkTn6IIO18): unsupported_claim (hint): The hint gives examples by implying that a square and an equilateral triangle are described by the target word. This is a new factual claim not supported by any quoted source. The location-only specification citation does not support factual claims, and no quoted source states these examples are regular polygons.; unsupported_claim (explanation): The explanation's example claim \"for example a square or an equilateral triangle\" is a factual claim not supported by any quoted source or declared definition. No quoted source states these examples are regular polygons. | run 2 (chatcmpl-EsfaEs9pdNY9w6xKxQZsfoxABMfQP): unsupported_claim (hint): The hint gives examples ('a square or an equilateral triangle') as shapes described by the target word. These are factual claims not supported by any quoted source or declared definition.; unsupported_claim (explanation): The explanation adds the factual claim that a square and an equilateral triangle are examples of regular polygons. This claim is not supported by any quoted source or declared definition."
+          "at": "2026-12-08T06:31:09Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj190djgzClLpgXC79zZWdDhWKNe): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1) | run 2 (chatcmpl-Esj1AhrUB6cm7WqrVqdny29her3WZ): no problems found; relied on standard result gcse-maths-result-regular-polygon (declared fact 1)"
         }
       ]
     }
@@ -1175,8 +1189,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:51:13Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfaGyHslESngZ5eeSAfz8ZG5TYAf): unsupported_claim (hint): The hint makes a new factual claim that a honeycomb cell has the relevant shape/number of sides. No quoted source provided states this.; not counted: unsupported_claim (explanation) backed by definition: The explanation states that a 6-sided polygon is a hexagon, but no quoted source states this definition. It is only covered by the declared standard definition.; not counted: unsupported_claim (explanation) backed by definition: The explanation states that a pentagon has 5 sides, but no quoted source states this definition. It is only covered by the declared standard definition.; not counted: unsupported_claim (explanation) backed by definition: The explanation states that a heptagon has 7 sides, but no quoted source states this definition. It is only covered by the declared standard definition.; not counted: unsupported_claim (explanation) backed by definition: The explanation states that an octagon has 8 sides, but no quoted source states this definition. It is only covered by the declared standard definition. | run 2 (chatcmpl-EsfaK0Gh4B3gZBjKWY3lHbb93shix): unsupported_claim (hint): The hint makes a new factual claim that a honeycomb cell is the relevant shape to think of for a 6-sided polygon. No quoted source supports this claim, and the hint must be judged against quoted sources for new factual claims."
+          "at": "2026-12-08T06:31:17Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1Cw9C5qGV9qT9vojDTWirJLUu9): unsupported_claim (hint): The hint makes a new factual claim by implying that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim. (encodes \"A honeycomb cell is hexagonal (has 6 sides).\"); unsupported_claim (explanation): The explanation states that a 6-sided polygon is a hexagon, but no quoted source gives the names of polygons by number of sides; this is only covered by the declared standard definition, not by a quoted source. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that a pentagon has 5 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that a heptagon has 7 sides, but no quoted source or declared definition here explicitly supports that claim.; unsupported_claim (explanation): The explanation states that an octagon has 8 sides, but no quoted source or declared definition here explicitly supports that claim. | run 2 (chatcmpl-Esj1GAEfr6uLLxjPEhvH4qJ8ejaUX): unsupported_claim (hint): The hint refers to 'the shape of a honeycomb cell', which adds the factual claim that a honeycomb cell is a 6-sided shape relevant to identifying a hexagon, but no quoted source supports that claim.; unsupported_claim (explanation): The explanation states that 'A 6-sided polygon is a hexagon', but no quoted source states the names of polygons by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve); unsupported_claim (explanation): The explanation states that 'A pentagon has 5 sides, a heptagon 7 and an octagon 8', but no quoted source states these polygon names by number of sides; this is only covered by the declared standard definition. (claimed backing declared_fact 8 does not resolve)"
         }
       ]
     }

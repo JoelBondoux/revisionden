@@ -35,6 +35,8 @@ const host = (c) => (URL.canParse(c.url) ? new URL(c.url).hostname : '');
 const isPearson = (c) =>
   /pearson|edexcel/i.test(c.publisher ?? '') || /(^|\.)pearson\.com$/i.test(host(c));
 const isOcr = (c) => /\bocr\b/i.test(c.publisher ?? '') || /(^|\.)ocr\.org\.uk$/i.test(host(c));
+// Lead ruling 2026-12-08 (S8): AQA's terms forbid download and AI-related use.
+const isAqa = (c) => /\baqa\b/i.test(c.publisher ?? '') || /(^|\.)aqa\.org\.uk$/i.test(host(c));
 
 const allCitations = jsonFiles(CONTENT).flatMap((file) =>
   [...citationsIn(JSON.parse(readFileSync(file, 'utf8')))].map((c) => ({
@@ -42,7 +44,7 @@ const allCitations = jsonFiles(CONTENT).flatMap((file) =>
     c,
   })),
 );
-const pearsonCitations = allCitations.filter(({ c }) => isPearson(c) || isOcr(c));
+const pearsonCitations = allCitations.filter(({ c }) => isPearson(c) || isOcr(c) || isAqa(c));
 
 test('the content cites Pearson documents somewhere, so the guards below are live', () => {
   assert.ok(allCitations.some(({ c }) => isPearson(c)));
@@ -52,7 +54,7 @@ test('the content cites OCR documents somewhere, so the guards below cover OCR t
   assert.ok(allCitations.some(({ c }) => isOcr(c)));
 });
 
-test('no content carries a quote from a Pearson or OCR source', () => {
+test('no content carries a quote from a Pearson, OCR or AQA source', () => {
   const quoted = pearsonCitations.filter(({ c }) => c.quote || c.retrieved_at || c.sha256);
   assert.deepEqual(
     quoted.map(({ file, c }) => `${file}: ${c.location}`).slice(0, 20),

@@ -1,0 +1,12 @@
+{
+  "id": "gcse-chemistry",
+  "name": "Chemistry",
+  "level": "GCSE",
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "8462",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}
