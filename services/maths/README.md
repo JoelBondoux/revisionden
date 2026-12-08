@@ -109,7 +109,7 @@ a right answer. When a `form` is asked, the reply also carries
 `final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
 marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
 means both are right. The field is left out when no complex form was asked, so replies for real
-working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+working are unchanged. The API and app side of live marking (sending `mode` and `form`) is a
 separate piece of work.
 
 ## sec, cosec and cot
@@ -134,6 +134,31 @@ recognised. A number such as `artanh(1/2)` equals its logarithm `ln(3)/2`, on ev
 function (`same_value` in `app/equivalence.py`) decides "the same value" for expression checks,
 lines of working, final answers, solution sets and formulas, so they cannot disagree. The logarithmic form
 in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: check it at numbers.
+
+## Matrices (opt-in)
+
+`app/matrices.py`. The ordinary parser refuses square brackets, and that does not change. An item
+opts in with `verify.mode: "matrix"`; the check kind is `matrix_value` (numeric items and
+worked maths with `method: "expression"`).
+
+- A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
+  ordinary expressions, read by the ordinary parser.
+- A leading `+` or `-` sign is read. An entry may use every character the ordinary reader takes
+  (so `|x|` is allowed inside an entry); bars outside an entry are refused: write `det(A)`.
+- `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
+  side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
+  `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).
+- Two matrices are equal when they are the same size and every entry is equal. A 1 by 1 matrix is
+  not a number.
+- Sizes that do not fit, a singular inverse, a determinant of a non-square matrix, and anything
+  else that is not defined are errors, not guesses. Matrices up to 6 by 6, powers up to 20. The work is bounded by the value, however it is written: a
+  product or power whose entries would be too large (a matrix of letters to a high power) is
+  refused before it is worked out, and a determinant or inverse of a matrix with letters is at
+  most 4 by 4. With letters, an inverse is refused when the determinant is proved to be 0; the
+  letters otherwise stand for values where it is not 0, which the question must state.
+- Lines of working and a typed final answer are checked with `mode: "matrix"` on the expected
+  answer (`check_working`, `POST /check-working`): each line must have the same value as the one
+  before. A matrix answer has no `form` and no `solutions`.
 
 ## Content checks
 
