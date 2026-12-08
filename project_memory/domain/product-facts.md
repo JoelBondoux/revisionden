@@ -562,6 +562,8 @@ Tags: #product #rules #limits #defaults
 - Content is JSON in `content/`, checked by `pnpm content:validate` (schemas in
   `content/schemas/`). Every item has `source_ref` and `checked_by`; every topic-tree leaf has a
   specification reference; trees are at most 3 levels deep. Detail: `docs/CONTENT_PLAN.md`.
+- CI's content-validation job also runs `pnpm content:exact-check` on the whole bank (units,
+  chemical equations, equation sheets), so an item whose exact check fails cannot reach `dev` (G16).
 - No content string may hold a control character (U+0000 to U+001F except tab and newline):
   `pnpm content:validate` refuses them with the field path, because Postgres refuses `\u0000` in
   jsonb (22P05) and the content sync fails. Check records written by the pipeline
