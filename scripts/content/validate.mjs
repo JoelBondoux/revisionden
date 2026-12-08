@@ -223,6 +223,11 @@ function schemaErrors(content, validators) {
           errors.push({ file, id: data?.id, message: `${where} ${e.message} ${extra}`.trim() });
         }
       }
+      // Said here, with the schema errors, because validation stops at them: the schema refuses a
+      // mode in verify.domain, and this is the message that says what to write instead.
+      if (kind === 'items') {
+        for (const message of modeErrors(data ?? {})) errors.push({ file, id: data?.id, message });
+      }
     }
   }
   return errors;
@@ -327,7 +332,6 @@ function linkErrors(content) {
     codeErrors(item).forEach(fail);
     hintErrors(item).forEach(fail);
     if (item.type === 'numeric') [...roundingErrors(item), ...formErrors(item)].forEach(fail);
-    modeErrors(item).forEach(fail);
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
