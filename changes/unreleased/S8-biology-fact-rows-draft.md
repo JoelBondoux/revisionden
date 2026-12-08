@@ -11,3 +11,5 @@
   Not content; 5 restate a DfE line and 34 are marked as likely NHS or gov.uk candidates, unchecked.
 - A check of the 34 NHS-candidate rows of that batch against NHS pages
   (`docs/drafts/biology-health-nhs-check.md`): 14 stated, 14 half, 6 not stated. Checking work only.
+- A coverage check of batches 1 and 2 against the permitted sources
+  (`docs/drafts/biology-coverage-check.md`): 22 of 110 rows have a source, 9 half, 79 none.
