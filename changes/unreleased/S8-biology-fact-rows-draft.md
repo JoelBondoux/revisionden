@@ -9,3 +9,5 @@
   for the owner to read. Not content; 54 of the 57 still need a source.
 - A third draft batch of 66 fact rows, health and disease (`docs/drafts/biology-health-fact-rows.md`).
   Not content; 5 restate a DfE line and 34 are marked as likely NHS or gov.uk candidates, unchecked.
+- A check of the 34 NHS-candidate rows of that batch against NHS pages
+  (`docs/drafts/biology-health-nhs-check.md`): 14 stated, 14 half, 6 not stated. Checking work only.
