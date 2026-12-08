@@ -144,6 +144,18 @@ Tags: #product #rules #limits #defaults
   Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
   Year 9 two years later.
 
+- Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
+  "Interest subjects"; spec stage, not built yet):
+  - Each enrolment is `study` (the default) or `interest`.
+  - The pupil chooses which when adding a subject, which is new: today only parents add subjects.
+    A parent can change it later.
+  - An interest subject never counts in any grading. It has no target grades and no predicted
+    grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
+    separate "For fun" group, with no grade columns and no weak spots.
+  - It earns XP, streaks, rewards and unlocks as normal.
+  - It may be any subject currently offered, whatever the school year.
+  - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+
 ## Learning rules
 
 - Feedback levels 1–4 (every question, every 5, end of topic, full paper), per topic.

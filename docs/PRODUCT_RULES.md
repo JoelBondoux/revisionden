@@ -315,6 +315,82 @@ Product owner decision, 2026-11-25: **parent view only**.
 /v1/students/:id/link-tokens/:tokenId`, `POST /v1/device/link` with `{ code }`,
   `GET /v1/students/:id/devices` (with `deviceType`).
 
+## Interest subjects (F36, owner approved 2026-12-08)
+
+A pupil may take any GCSE or A-Level subject just for interest, outside their normal study. This
+is allowed and encouraged. An interest subject never counts in any grading. It is a game mechanic
+only: it earns XP, streaks, rewards and unlocks exactly like a study subject.
+
+**Kind of subject.** Each enrolment is either `study` (the default, and every subject that exists
+today) or `interest`. It is a property of the enrolment, not of the pupil, so it adds no personal
+data.
+
+- **Adding.** The pupil can add a subject in Settings > My subjects and chooses Study or Interest
+  as they add it. Today only a parent can add subjects. The parent's Add a subject form (Parent
+  home) gets the same choice, with Study selected by default.
+- **Changing.** A parent can change the kind either way at any time (logged as an important
+  change, "changed {nickname}'s subjects"). The pupil cannot change it once added.
+- **Removing.** A parent can remove any subject, as today. The pupil can remove an interest
+  subject but not a study subject.
+- **School year.** A study subject must fit the school year, as today (Years 9–11 GCSE, 12–13
+  A-Level). An interest subject can be any subject currently offered, at either level. Subjects
+  the owner has paused are not offered.
+- **Boards and tiers.** These still apply, so the tier filter (F30) and content picking work as
+  normal. Not sure is allowed and counts as a thing to check, as today.
+- **Switching back and forth.** Switching kind keeps all answers, mastery and rewards. Switching
+  from study to interest clears both target grades. Switching back starts with no targets.
+
+**Every place a grade is worked out or shown, and what an interest subject does there:**
+
+| Where                                                                                        | Today                              | Interest subject                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target grades (K8): `stats/target-grades.ts` routes, the Target grades panel, My stats       | Two targets per enrolled subject   | Not listed and cannot be set: `PUT` returns 422 `interest_subject`. Switching to interest clears both targets.                                                                                                    |
+| "On target" and "how far below" in the parent subjects table                                 | From the parent's target           | Never shown                                                                                                                                                                                                       |
+| Predicted grade: `stats/adapters.ts` `grades()`, both stats pages                            | Always null ("Not set up yet")     | Always null. When predicted grades are built, an interest subject never gets one.                                                                                                                                 |
+| Feedback levels: `core/feedback-level.ts`, moved by grade boundaries (not wired up yet)      | By target or predicted grade       | No grade boundary applies. The topic stays on the starting level (results after every question).                                                                                                                  |
+| Subjects table: mastery, change and grades on My stats, the parent dashboard and Save as PDF | One table                          | Moved to a separate **For fun** group under the table: mastery % and change only, no grade columns. Empty groups are hidden.                                                                                      |
+| Weak spots (stats)                                                                           | Every enrolled subject             | Leaves out interest subjects, which are shown only in the For fun group.                                                                                                                                          |
+| Mock and assessment results (`exams`), school report grades and effort scores                | Not entered yet                    | Never count towards a predicted grade, and are never compared with a target. The milestones "Target grade in a mock" and "Beat a target grade" cannot be earned from an interest subject, since it has no target. |
+| Starting test                                                                                | Sets first mastery. Gives no grade | Unchanged. The pupil may take one.                                                                                                                                                                                |
+| Answer standard levels (S4, levels 2 and 3)                                                  | Never shown as a grade             | Unchanged                                                                                                                                                                                                         |
+
+**Things that work exactly as for study subjects:** XP, double XP, streaks, gift and skip days,
+rewards, styles, badges, milestones (other than the two target ones), the map, lessons, recall
+checks, the friends league, and the tiles on the stats pages (active minutes, accuracy and
+streak), which measure practice, not grades.
+
+**Study subjects come first.** Interest subjects never crowd study subjects out:
+
+- **Daily 5-a-day (`routes/daily.ts`).** Picks from study subjects first. Interest topics only
+  fill slots that study subjects cannot.
+- **Flashcards (`learning/flashcard-store.ts`, 20 a day).** Due study cards come before due
+  interest cards. New deck cards from interest subjects are added after study ones.
+- **Reminders.** Only ever name a study subject. A pupil with only interest subjects still gets
+  their normal reminder.
+- **Parent focus.** A parent may still choose an interest subject as the focus, since that is
+  their explicit choice.
+- **Mixed-subject lessons.** A subject's own lesson is unchanged. Any lesson drawn from several
+  subjects picks from study subjects first.
+
+**Data.** The kind is a new column, `enrolments.kind` (`study` or `interest`, default `study`,
+with a check constraint). It appears in the family data download. Existing enrolments become
+`study`.
+
+**APIs.**
+
+- `POST /v1/student/subjects` lets the pupil add a subject, with `{ subjectId, board, tier, kind }`.
+  It returns 409 `already_added`, and 400 `invalid_subjects` for a study subject outside the
+  school year.
+- `DELETE /v1/student/subjects/:subjectId` removes an interest subject only. It returns 403
+  `study_subject` otherwise.
+- The parent's `POST /v1/students/:id/subjects` takes an optional `kind`.
+- `PATCH /v1/students/:id/enrolments/:subjectId` takes `kind`.
+- Every enrolment the API returns carries `kind`.
+
+**Web (W).** The Study or Interest choice on both add forms. A For fun group on My stats, the
+parent dashboard and its PDF. An "Interest" tag on the map and in My subjects. Remove for an
+interest subject in My subjects. The kind control in Parent home.
+
 ## Learning loop (workstream F)
 
 - **Content gate.** Students only ever see items whose verification status is `verified`.
