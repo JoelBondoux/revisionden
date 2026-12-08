@@ -7,6 +7,11 @@
 import { validateSubjectChoices, type SubjectChoice, type SubjectProblem } from './onboarding';
 import type { EnrolmentKind } from './schemas';
 
+/** An enrolment's kind: missing (from an older API) means study. */
+export function enrolmentKind(enrolment: { kind?: EnrolmentKind }): EnrolmentKind {
+  return enrolment.kind ?? 'study';
+}
+
 /**
  * Checks an interest subject: any subject in the list, at either level, whatever the school year.
  * Its board and tier follow the same rules as a study subject's.

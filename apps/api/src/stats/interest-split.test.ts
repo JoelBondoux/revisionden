@@ -53,12 +53,12 @@ describe('the parent dashboard with an interest subject', () => {
     expect(d.tiles.accuracy.value).toBe(100);
     expect(d.tiles.activeMinutes.value).toBe(20);
     expect(d.studyTime.weeks.at(-1)!.value).toBe(20);
-    expect(d.forFun.subjects.map((s) => [s.subjectId, s.name])).toEqual([
+    expect(d.forFun!.subjects.map((s) => [s.subjectId, s.name])).toEqual([
       ['gcse-history', 'History'],
     ]);
-    expect(d.forFun.subjects[0]).not.toHaveProperty('targetGrade');
-    expect(d.forFun.activeMinutes).toBe(30);
-    expect(d.forFun.accuracy).toBe(0);
+    expect(d.forFun!.subjects[0]).not.toHaveProperty('targetGrade');
+    expect(d.forFun!.activeMinutes).toBe(30);
+    expect(d.forFun!.accuracy).toBe(0);
     // The streak is app-wide, so interest practice keeps it going.
     expect(d.tiles.streak.current).toBe(2);
   });
@@ -87,19 +87,14 @@ describe('My stats with an interest subject', () => {
     expect(s.tiles.answered).toMatchObject({ value: 5, correct: 5 });
     expect(s.tiles.accuracy.value).toBe(100);
     expect(s.tiles.xp.value).toBe(40);
-    expect(s.forFun.subjects.map((m) => m.subjectId)).toEqual(['gcse-history']);
+    expect(s.forFun!.subjects.map((m) => m.subjectId)).toEqual(['gcse-history']);
     expect(s.forFun).toMatchObject({ answered: 7, accuracy: 0 });
   });
 });
 
 describe('older clients', () => {
-  it('reads a response without the For fun group as an empty one', () => {
-    const fun = ParentDashboardSchema.shape.forFun.parse(undefined);
-    expect(fun).toEqual({ subjects: [], activeMinutes: 0, accuracy: null });
-    expect(StudentStatsSchema.shape.forFun.parse(undefined)).toEqual({
-      subjects: [],
-      answered: 0,
-      accuracy: null,
-    });
+  it('still accepts a response without the For fun group (no interest subjects)', () => {
+    expect(ParentDashboardSchema.shape.forFun.parse(undefined)).toBeUndefined();
+    expect(StudentStatsSchema.shape.forFun.parse(undefined)).toBeUndefined();
   });
 });

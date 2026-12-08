@@ -143,7 +143,8 @@ export type StudentSubjects = z.infer<typeof StudentSubjectsSchema>;
  * subject (the default) or an interest subject (F36).
  */
 export const AddSubjectRequestSchema = SubjectChoiceSchema.extend({
-  kind: EnrolmentKindSchema.default('study'),
+  /** Missing means study. */
+  kind: EnrolmentKindSchema.optional(),
 });
 export type AddSubjectRequest = z.infer<typeof AddSubjectRequestSchema>;
 
