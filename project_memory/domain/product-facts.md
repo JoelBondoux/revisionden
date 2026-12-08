@@ -147,11 +147,16 @@ Tags: #product #rules #limits #defaults
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
   "Interest subjects"; spec stage, not built yet):
   - Each enrolment is `study` (the default) or `interest`.
-  - The pupil chooses which when adding a subject, which is new: today only parents add subjects.
-    A parent can change it later.
+  - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
+    never study ones; today only parents add subjects. Parents are told of a pupil's change
+    (activity log and the "new since last visit" notice). Study to interest clears both targets,
+    after the parent confirms.
+  - Boards and tiers still apply. A tiered GCSE on Not sure is treated as Foundation (F30).
   - An interest subject never counts in any grading. It has no target grades and no predicted
     grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
-    separate "For fun" group, with no grade columns and no weak spots.
+    separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
+    minutes, accuracy, study time, healthy habits) count study subjects only, and interest practice
+    is shown under For fun.
   - It earns XP, streaks, rewards and unlocks as normal.
   - It may be any subject currently offered, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.

@@ -315,7 +315,7 @@ Product owner decision, 2026-11-25: **parent view only**.
 /v1/students/:id/link-tokens/:tokenId`, `POST /v1/device/link` with `{ code }`,
   `GET /v1/students/:id/devices` (with `deviceType`).
 
-## Interest subjects (F36, owner approved 2026-12-08)
+## Interest subjects (F36, owner approved 2026-12-08; lead rulings on #622)
 
 A pupil may take any GCSE or A-Level subject just for interest, outside their normal study. This
 is allowed and encouraged. An interest subject never counts in any grading. It is a game mechanic
@@ -325,20 +325,33 @@ only: it earns XP, streaks, rewards and unlocks exactly like a study subject.
 today) or `interest`. It is a property of the enrolment, not of the pupil, so it adds no personal
 data.
 
-- **Adding.** The pupil can add a subject in Settings > My subjects and chooses Study or Interest
-  as they add it. Today only a parent can add subjects. The parent's Add a subject form (Parent
-  home) gets the same choice, with Study selected by default.
-- **Changing.** A parent can change the kind either way at any time (logged as an important
-  change, "changed {nickname}'s subjects"). The pupil cannot change it once added.
+- **Adding.**
+  - The pupil can add a subject in Settings > My subjects, but **only as an interest subject**.
+    A pupil can never add a study subject. Today only a parent can add subjects.
+  - The parent's Add a subject form (Parent home) offers Study or Interest, with Study selected by
+    default.
+  - When a pupil adds or removes an interest subject, the parents are told: it goes in the family
+    activity log and appears in the "new since last visit" notice (no push notification).
+- **Changing.**
+  - Only a parent can change a subject's kind, either way, at any time. It is logged as an
+    important change ("changed {nickname}'s subjects").
+  - Turning a study subject into an interest subject first shows the parent a confirm line saying
+    that both target grades will be cleared.
+  - The pupil cannot change the kind.
 - **Removing.** A parent can remove any subject, as today. The pupil can remove an interest
   subject but not a study subject.
 - **School year.** A study subject must fit the school year, as today (Years 9–11 GCSE, 12–13
   A-Level). An interest subject can be any subject currently offered, at either level. Subjects
   the owner has paused are not offered.
-- **Boards and tiers.** These still apply, so the tier filter (F30) and content picking work as
-  normal. Not sure is allowed and counts as a thing to check, as today.
-- **Switching back and forth.** Switching kind keeps all answers, mastery and rewards. Switching
-  from study to interest clears both target grades. Switching back starts with no targets.
+- **Boards and tiers.**
+  - These are still chosen for an interest subject, exactly as for a study subject.
+  - Not sure is allowed and counts as a thing to check.
+  - A tiered GCSE left on Not sure is treated as Foundation until a tier is chosen (F30), so the
+    tier filter and content picking work as normal.
+- **Switching back and forth.**
+  - Switching kind keeps all answers, mastery and rewards.
+  - Study to interest clears both target grades, after the parent confirms.
+  - Interest to study starts with no targets.
 
 **Every place a grade is worked out or shown, and what an interest subject does there:**
 
@@ -354,10 +367,15 @@ data.
 | Starting test                                                                                | Sets first mastery. Gives no grade | Unchanged. The pupil may take one.                                                                                                                                                                                |
 | Answer standard levels (S4, levels 2 and 3)                                                  | Never shown as a grade             | Unchanged                                                                                                                                                                                                         |
 
-**Things that work exactly as for study subjects:** XP, double XP, streaks, gift and skip days,
-rewards, styles, badges, milestones (other than the two target ones), the map, lessons, recall
-checks, the friends league, and the tiles on the stats pages (active minutes, accuracy and
-streak), which measure practice, not grades.
+**Things that work exactly as for study subjects:** XP, double XP, the app-wide streak, gift and
+skip days, rewards, styles, badges, milestones (other than the two target ones), the map, lessons,
+recall checks and the friends league.
+
+**Effort figures** (lead ruling) count study subjects only. This covers active minutes, accuracy,
+the study time chart and healthy habits, on both stats pages and the PDF. Interest practice is shown
+separately under **For fun** (minutes and accuracy). Interest practice never meets a requirement set
+for a study subject, for example the extra daily goal a low effort score adds in that subject. It
+still keeps the app-wide streak going and earns XP, since rewards accrue as normal.
 
 **Study subjects come first.** Interest subjects never crowd study subjects out:
 
@@ -378,18 +396,25 @@ with a check constraint). It appears in the family data download. Existing enrol
 
 **APIs.**
 
-- `POST /v1/student/subjects` lets the pupil add a subject, with `{ subjectId, board, tier, kind }`.
-  It returns 409 `already_added`, and 400 `invalid_subjects` for a study subject outside the
-  school year.
+- `POST /v1/student/subjects` lets the pupil add an interest subject, with
+  `{ subjectId, board, tier }`. It always creates an interest subject, and returns 409
+  `already_added` if the subject is already on the list. The parents are told (logged as
+  `subject_added_by_student`).
 - `DELETE /v1/student/subjects/:subjectId` removes an interest subject only. It returns 403
-  `study_subject` otherwise.
+  `study_subject` otherwise. The parents are told (`subject_removed_by_student`).
 - The parent's `POST /v1/students/:id/subjects` takes an optional `kind`.
 - `PATCH /v1/students/:id/enrolments/:subjectId` takes `kind`.
 - Every enrolment the API returns carries `kind`.
 
-**Web (W).** The Study or Interest choice on both add forms. A For fun group on My stats, the
-parent dashboard and its PDF. An "Interest" tag on the map and in My subjects. Remove for an
-interest subject in My subjects. The kind control in Parent home.
+**Web (W).**
+
+- Add an interest subject in My subjects (interest only), and Remove for an interest subject.
+- The Study or Interest choice on the parent's Add a subject form.
+- A kind control in Parent home, with the confirm line about targets when moving study to
+  interest.
+- A For fun group (subjects, minutes, accuracy) on My stats, the parent dashboard and its PDF.
+- An "Interest" tag on the map and in My subjects.
+- The pupil's add and remove shown in the family activity and the "new since last visit" notice.
 
 ## Learning loop (workstream F)
 
