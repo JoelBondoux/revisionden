@@ -91,12 +91,12 @@ describe('quarantine and the content gate', () => {
     expect(res.status).toBe(404);
   });
 
-  it('a content id needs a version when the item is not in the database', async () => {
+  it('a content id that is not in the database cannot be reported, with or without a version (F34)', async () => {
     const headers = await student();
-    expect((await report(headers, 'not-synced-item')).status).toBe(400);
+    expect((await report(headers, 'not-synced-item')).status).toBe(404);
     expect(
       (await report(headers, 'not-synced-item', { itemVersion: 1, reason: 'typo' })).status,
-    ).toBe(201);
+    ).toBe(404);
   });
 
   it('a content sync does not lift a quarantine', async () => {

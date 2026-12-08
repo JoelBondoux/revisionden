@@ -1,0 +1,3 @@
+### Added
+
+- Verification (S4, lead ruling 2026-12-01): shared standard results. A rule many questions rely on (for example the gradient formula) can now be declared once in `content/standard-results/<subject>.json`, checked once by the route that backs it (an official DfE or gov.uk quote, a maths engine proof, the fact-check, or an individually approved definition), and referenced from questions with `relies_on`. The validator blocks a verified question that relies on an unchecked result, and a stored fingerprint of each result flags questions to re-check when a result's wording changes. The results themselves follow, strand by strand.

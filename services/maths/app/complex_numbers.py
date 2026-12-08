@@ -2,7 +2,7 @@
 
 Complex mode is opt-in. The ordinary parser (``app/equivalence.py``) reads ``i`` and ``e`` as
 letters, and nothing here changes that: only the check kinds in ``KINDS`` below read ``i`` as the
-imaginary unit and ``e`` as Euler's number. An item asks for them with ``verify.domain: "complex"``.
+imaginary unit and ``e`` as Euler's number. An item asks for them with ``verify.mode: "complex"``.
 
 In complex mode an expression may also use ``abs(z)`` or ``|z|`` (modulus), ``arg(z)`` (the
 principal argument, -pi < arg z <= pi), ``re(z)``, ``im(z)`` and ``conj(z)``. Input goes through the
@@ -405,7 +405,7 @@ def _final(line, expected: dict) -> tuple[bool, bool | None]:
 
 
 def check_complex_working(lines: list[str], expected: dict) -> tuple[int | None, bool | None, bool | None]:
-    """Lines of working in complex mode (``expected["domain"] == "complex"``).
+    """Lines of working in complex mode (``expected["mode"] == "complex"``).
 
     Returns (index of the first line that does not follow from the one before, or None; whether
     the final answer is correct, or None when no answer is expected; the form flag from

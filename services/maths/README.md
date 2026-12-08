@@ -20,6 +20,11 @@ first line that does not follow from the line before (`null` when every step is 
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
 
+`expected` can also say how the item reads what is typed, both false by default: `euler: true`
+(the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
+are content-checked with both, so live marking must send both for them
+(`docs/VERIFICATION.md`, "Live marking reads the item the way content checking did").
+
 - `form` can also be an answer form (`app/forms.py`): `fraction`, `simplest_fraction`,
   `improper_fraction` (lowest terms, never a mixed number), `standard_form` (1 ≤ A < 10) or `index_form` (different primes with powers). The answer must
   then have the right value and be written that way: `360` is not index form.
@@ -67,7 +72,7 @@ treated as `x^2`. Typed bars are read by the engine only: the short-answer text 
 `app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
 change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
 the imaginary unit and `e` as Euler's number, and an item asks for them with
-`verify.domain: "complex"`:
+`verify.mode: "complex"`:
 
 | Kind                 | Item                                 | Passes when                                                                                         |
 | -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -94,7 +99,7 @@ cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rul
 zeros, cancelled or not. The list of what counts as restricted as written is one function,
 `restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
 out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
-expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+expected answer has `mode: "complex"` (a mode sent as `domain` is refused, never ignored): expression lines follow when they are the same complex
 number, equation lines in one unknown when they have the same complex roots (the same root polynomial,
 so no solver is used here either). A final root set is
 written `z = ... or z = ...`, with the same letter for every root and each root once. A whole line
@@ -134,6 +139,13 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
 `pnpm content:validate` uses it to verify every maths answer in `content/`.
+
+A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
+`integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`compose`, `inverse` and `partial_fractions`. The engine works the
+answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
+`real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
+rules: `docs/VERIFICATION.md`, "A-Level verify methods".
 
 ## Question templates
 

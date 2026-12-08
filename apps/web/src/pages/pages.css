@@ -66,6 +66,12 @@
   border-color: var(--color-primary);
 }
 
+/* The card's own shadow outranked the shared focus ring, so keyboard focus was invisible in every
+   look (J's new-pupil walk-through, W31). */
+.profile:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
 .profile:active {
   transform: translateY(3px);
   box-shadow: none;

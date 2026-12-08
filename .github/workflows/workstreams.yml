@@ -1,0 +1,35 @@
+name: Workstreams page
+
+# G14b: each workstream keeps its row in docs/workstreams/<ID>.md and docs/WORKSTREAMS.md is
+# generated from them (pnpm workstreams:build), so two pull requests never edit the same line.
+# A pull request into dev must not edit the generated page (unless it changes the page template
+# and rebuilds it); a merge train (head branch train/...) must commit exactly what build produces.
+on:
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workstreams-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  page:
+    name: Workstreams page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check the row files and the generated page
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/workstream-rows.mjs check-pr --base "origin/${{ github.base_ref }}" --head "$HEAD_REF"
