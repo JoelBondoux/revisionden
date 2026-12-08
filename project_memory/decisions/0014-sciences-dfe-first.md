@@ -48,5 +48,5 @@ Owner decision, given in the lead session and relayed to S8: **"Offer combined a
 RevisionDen offers GCSE Combined Science and GCSE Biology, Chemistry and Physics. This replaces
 "build for both until the owner says which the family takes": both are products. The rest of
 this decision stands (DfE first, no AQA document read, section numbers empty, Higher-only flags
-provisional). How the Combined view is derived, and what is still unknown (specification code,
-grading, tier rule), is in `docs/design/combined-science.md`.
+provisional). How the Combined view is derived, how Combined is graded and tiered (from Ofqual's documents),
+and what is still unknown (the specification code), is in `docs/design/combined-science.md`.

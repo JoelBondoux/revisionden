@@ -118,8 +118,8 @@
       Both are offered, so the Combined-or-separate half is settled
       (`project_memory/decisions/0014-sciences-dfe-first.md`, `docs/design/combined-science.md`).
       Still open, so the box stays unticked: `docs/CONTENT_PLAN.md` still says content is built only
-      for the combinations a family has selected, and Combined's specification code, grading and
-      tier rule are not known.
+      for the combinations a family has selected, and Combined's specification code is not known
+      (grading and the tier rule are now settled from Ofqual's documents, in the design note).
 - [ ] **Hidden tracks with no data yet (R7b).** Fact Checker (`factChecks`: `item_reports` has a
       family id but no student id, workstream V), Planner (`plannedWeeks`: no planned sessions,
       workstream P), Pace Setter (`pacedPapers`: no timed papers, workstream X) and Perfectionist

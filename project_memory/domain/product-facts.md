@@ -131,7 +131,11 @@ Tags: #product #rules #limits #defaults
   (2026-12-08, recorded by the lead), so RevisionDen offers GCSE Combined Science and the three
   separate sciences. Not built: the proposal is `docs/design/combined-science.md` (the Combined
   view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
-  no copied items). Not yet known for Combined: specification code, grading, tier rule.
+  no copied items). Combined Science grading and
+  tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
+  paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
+  9-9 (4-3 allowed as a near miss). Quotes and citations in `docs/design/combined-science.md`.
+  Not yet known for Combined: its AQA specification code and course name (owner, by hand).
   `docs/sourcing/gcse-sciences-aqa.md`.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
