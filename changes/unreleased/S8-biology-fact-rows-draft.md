@@ -13,3 +13,5 @@
   (`docs/drafts/biology-health-nhs-check.md`): 14 stated, 14 half, 6 not stated. Checking work only.
 - A coverage check of batches 1 and 2 against the permitted sources
   (`docs/drafts/biology-coverage-check.md`): 22 of 110 rows have a source, 9 half, 79 none.
+- Draft check of 19 reviewed biology rows against four more US government sites: 12 stated, 6
+  half stated (`docs/drafts/biology-us-federal-check.md`). Checking work only (S8).

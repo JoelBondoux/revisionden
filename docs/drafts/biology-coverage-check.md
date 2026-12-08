@@ -15,6 +15,10 @@
 > of its articles was read instead. No permitted source is about plants or school laboratory work,
 > and none was found to try for them.
 
+> **Update, later on 2026-12-08:** four more US government sites were opened and checked against
+> 19 of the rows below; 12 are now stated and 6 half stated. The tables below are the earlier
+> count. New totals for all 176 rows are in `biology-us-federal-check.md`.
+
 ## Totals
 
 | Batch                | Rows | DfE line | Stated by another source | Half | Not stated |
