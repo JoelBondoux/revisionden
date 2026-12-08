@@ -147,7 +147,8 @@ trees) is not built yet either.
   potential energy passed only one run of two while its statement still began "In a gravity
   field," (words the short quote does not contain); the lead ruled to drop them, and the
   earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
-- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Signed off by the owner on 2026-12-08; the lead recorded a `human-approval` check on each
+  (#671), so all 28 are verified.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
 
@@ -167,8 +168,8 @@ trees) is not built yet either.
   exact on all 255. Engine check, recheck and units check pass on all 255.
 - Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
   AQA document, no AQA wording, no constants.
-- Still to do before any can be released: the standard results' sign-off, the tier flags'
-  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+- Still to do before any can be released: the tier flags' sign-off (the
+  equations' sign-off is done), the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
 
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
