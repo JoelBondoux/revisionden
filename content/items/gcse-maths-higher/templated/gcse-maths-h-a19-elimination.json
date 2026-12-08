@@ -375,11 +375,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:50:24Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfZWixZkaBx5PpHTrhAiAqeU4X7D): no problems found | run 2 (chatcmpl-EsfZXHx0SfdBGAH2mfrApu2hJcOfJ): no problems found"
+          "at": "2026-12-08T06:30:36Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj0aq44l1xhXEEiHKqfPPbydSkRa): unsupported_claim (explanation): The explanation states that adding the equations gives 12x = 24, then x = 2, and after substitution 4y = -20 so y = -5, but these factual steps are not backed by any quoted source or engine check.; unsupported_claim (explanation): The explanation states the check 6 × 2 - 4 × (-5) = 32, which is a factual claim about the values satisfying the equation, but it is not backed by any quoted source or engine check. | run 2 (chatcmpl-Esj0c7QjY8wIHcTYNIEnUaQfyeQj4): unsupported_claim (explanation): The explanation states a specific checking claim, but no quoted source supports that substituted values satisfy the second equation; the maths engine has not checked the item.; confidence medium"
         }
       ]
     }

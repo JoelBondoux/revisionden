@@ -207,7 +207,8 @@ A side that is not a number (1/0) is an error. What bounds the work: the number 
 side would have when multiplied out is counted from how it is written, including what is inside
 every function, root and denominator, and an equation above 500 is refused first, before
 anything is expanded, factored or simplified (live marking then marks it not correct rather than
-hanging).
+hanging). Its degree is read from how it is written in the same way (powers multiply, products
+add), and an equation of degree above 50 is refused at the same point.
 
 Two rules hold for every one of these methods:
 
@@ -250,6 +251,20 @@ Two rules hold for every one of these methods:
   inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
   curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
   be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **Complete, or not claimed** (lead ruling, 2026-12-08). The engine certifies "these are ALL the
+  roots" only where that is proved: a polynomial (algebra); a factor that is never zero (e^x);
+  a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
+  own period lists every root with an exact count and no solver; and what identities reduce to
+  those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
+  still show the set is wrong, but `derivative_roots` returns the distinct outcome
+  `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
+  cannot be verified by the engine alone. Such items are not supported yet: nothing records a
+  person's approval of completeness, so the item fails content validation. If a real item needs
+  one, the approval will be a named check in the item's verification record (S5's reviewer
+  tools), not an item field (lead decision, 2026-12-08). An `inverse` whose turning points are not proved complete is an error. The numeric
+  scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
@@ -448,6 +463,13 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 
 `--write` only changes draft content: verified versions are immutable.
 
+**Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
+symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
+`packages/core`): "minutes", "hours", "seconds", "days", "metres", "litres", "grams", "degrees",
+"percent", "pounds", "pence" and their listed variants, and "per" between units ("litres per
+minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
+guessed. `pnpm content:exact-check` does not yet run in CI.
+
 **Quote check (step 2).** Sources are fetched only from the official hosts in
 `scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
 lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
@@ -572,6 +594,8 @@ rule before anyone marks it verified.
 
 **Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
 
+**Second two-run pilot, same 40 items (S4, 2026-12-08, after the twelve shared basics, their sign-off and S5's strategy and computation fix #629):** 16 pass, 15 fail in both runs, 9 unstable (first pilot: 17, 16, 7). 80 calls, 153,310 input and 7,744 output tokens, about $0.50. The reviewer now cites the shared results, but flags the next claim along: a rectangle's or kite's symmetry, a cube's view from above, due east as 90° from north, the equal sides of a right-angled isosceles triangle, "a pie chart is a full circle" against the declared "angles add up to 360°". Verdicts also moved for reasons unrelated to the change: 8 of 40 items switched between pass and fail (4 each way), for claims one run listed and the other did not ("milli means one thousandth"). Adding standard results one claim at a time does not shorten the owner's queue on this evidence.
+
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
 separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
@@ -679,8 +703,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they

@@ -146,12 +146,44 @@ Tags: #product #rules #limits #defaults
   `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
   Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
   Draft; tier flags provisional.
+- Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
+  chemistry formulas, so each is a definition-route standard result for the owner's individual
+  approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
+  and unit definitions (percentage yield, atom economy, concentration in g/dm³ and mol/dm³, gas
+  volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
+  constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
+  twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  by page only (free for educational use with acknowledgement; commercial use needs CIAAW
+  contacted first), its table never copied or fetched automatically; nothing from iupac.org is
+  used. `docs/research/chemistry-constants-terms-2026-12.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
   combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
   the single-science document; its content is covered by another leaf, so no leaf was added.
   Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+- GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
+  28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
+  list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
+  Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
+  pressure due to a column of liquid); five are not in the combined-science appendix (moment,
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
+  asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
+  gravitational potential energy, liquid column pressure); each was re-checked against its
+  unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
+  by the lead as a `human-approval` check on each); all 28 are verified.
+- GCSE Physics calculation items (S8, 2026-12-08): 60 draft template items in
+  `content/items/gcse-physics/templated/` from 12 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): four DfE equations of the form y = a × b (force,
+  momentum (Higher only), distance travelled, wave speed), each asked three ways (substitute,
+  and rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
+  item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
+  standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
+  independent recheck, units check and quote check pass on all 60. Template items can now carry
+  `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
@@ -410,7 +442,8 @@ Tags: #product #rules #limits #defaults
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
-  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher,
+  and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
   then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
@@ -554,6 +587,8 @@ Tags: #product #rules #limits #defaults
 - Content is JSON in `content/`, checked by `pnpm content:validate` (schemas in
   `content/schemas/`). Every item has `source_ref` and `checked_by`; every topic-tree leaf has a
   specification reference; trees are at most 3 levels deep. Detail: `docs/CONTENT_PLAN.md`.
+- CI's content-validation job also runs `pnpm content:exact-check` on the whole bank (units,
+  chemical equations, equation sheets), so an item whose exact check fails cannot reach `dev` (G16).
 - No content string may hold a control character (U+0000 to U+001F except tab and newline):
   `pnpm content:validate` refuses them with the field path, because Postgres refuses `\u0000` in
   jsonb (22P05) and the content sync fails. Check records written by the pipeline
@@ -700,7 +735,13 @@ Tags: #product #rules #limits #defaults
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
-  drafts until it does. Details: `docs/VERIFICATION.md`.
+  drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
+  "these are all the roots" (`derivative_roots`) only where that is proved (polynomials, a
+  polynomial in one wave, and what identities reduce to those); otherwise it returns the outcome
+  `completeness_not_proved`, never a pass. Such items are not supported yet: they fail content
+  validation, and no approval route exists (if one is ever needed it will be a named check in
+  the verification record, owned by S5's reviewer tools; lead decision, 2026-12-08). Details:
+  `docs/VERIFICATION.md`.
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
@@ -735,8 +776,8 @@ Tags: #product #rules #limits #defaults
   options say how the item reads what is typed, both false by default: `euler` (e is Euler's
   number; applies to all three kinds) and `real` (letters are real numbers; not used by
   `equation`). The same rule is the engine's `equation` check kind for content. An equation of
-  more than 500 terms when multiplied out, counted from how it is written before anything is
-  expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
+  more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
+  before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
@@ -750,11 +791,15 @@ Tags: #product #rules #limits #defaults
   complex roots compared as a set, and the answer's form (`verify.form`: cartesian,
   modulus_argument, exponential). Used by content validation only: live marking of a typed
   complex answer and the blind-answer comparison are not wired up yet, so complex items stay
-  draft. No model-solution steps in complex mode. Complex mode uses the engine's one reader
-  and one exact equality rule: no value is equal because it is close. A root set is checked
-  without a solver: the equation must be a polynomial in the unknown, the number of roots is
-  counted from that polynomial, each answer is proved to be a root and the answers are proved
-  distinct; an equation that is not a polynomial (`exp(z) = 1`) is refused.
+  draft. Lines of working are checked in complex mode too (S7 E2b): `/check-working` takes
+  `mode: "complex"` and a complex `form`, and replies with `final_answer_form_ok` (`false` =
+  right value, wrong form) when a form was asked. Authoring rule (F, 2026-12-01): a real-valued
+  answer stays numeric; a complex answer or root set is worked_maths with a one-line answer.
+  Complex mode uses the engine's one reader and one exact equality rule: no value is equal
+  because it is close. A root set is checked without a solver: the equation must be a polynomial
+  in the unknown, the number of roots is counted from that polynomial, each answer is proved to be
+  a root and the answers are proved distinct; an equation that is not a polynomial (`exp(z) = 1`)
+  is refused. Lines of working compare root sets the same way.
 - sec, cosec and cot (S7, 2026-12-01, for A-Level Maths): the engine reads `sec(x)`, `cosec(x)`
   and `cot(x)` (those spellings, with brackets) by rewriting them to `1/cos(x)`, `1/sin(x)` and
   `cos(x)/sin(x)` before anything else, so they can never be treated differently from the
@@ -1088,7 +1133,8 @@ Tags: #product #rules #limits #defaults
   valid on drafts but are checked again under the two-run rule before an item is verified. The
   two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
   about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
-  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). Real
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
+  the next unbacked claim, so more results alone do not shorten the queue. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
@@ -1472,6 +1518,16 @@ Tags: #product #rules #limits #defaults
 - Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
   a link to another website, such as an exam board's, that website's own cookies and privacy rules
   apply. Not a material change: no new data, purpose or processor, so no re-prompt.
+- All rights reserved (L18, owner request 2026-12-08): root `LICENSE` ("© 2026 JoelBondoux.net.
+  All rights reserved."; viewing only, no copying, AI training or text and data mining without
+  written permission; gov.uk quotations stay under the Open Government Licence, open-source
+  packages keep their licences, exam board specifications not reproduced; contact
+  help@revisionden.com), terms of use 1.1 section 8, and `"license": "UNLICENSED"` in every
+  `package.json`. Any terms version change shows parents the "We've updated" notice, so families
+  see this line; it is not a material change (no new data, purpose or processor). The rights
+  holder is the trading name JoelBondoux.net and nothing more: the owner confirmed it in the lead
+  session on 2026-12-08 ("You can say RevisionDen is made and owned by JoelBondoux.net"). Draft for solicitor
+  review.
 
 ## Bug Hunter and secret achievements (planned)
 
