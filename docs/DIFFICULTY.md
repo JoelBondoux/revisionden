@@ -74,6 +74,9 @@ would use.
 - Applying the same multiplier n times counts as at least two steps: forming the power, then
   multiplying ("2000 × 0.9 every year for 3 years" is 0.9³, then × 2000). A power on its own, with
   nothing to multiply ("(5/8)²"), is one step.
+- Deciding a region, interval or case by reasoning (the sign of a quadratic, which root is valid,
+  which case applies, such as a maximum or a minimum) is a step and puts the item at 3 or above
+  (lead ruling 2026-12-01). Being told which root to give ("give the positive solution") is not.
 - Where an item's tag follows this rule, it keeps it, even when another rater disagrees.
 
 ### Named procedures: a closed list
@@ -157,6 +160,10 @@ Rules of thumb:
   (three or four lines) is a 4; a 5 needs a longer chain.
 - Foundation tier covers grades 1 to 5, so every learning point taught at Foundation should have
   items at difficulty 1 and 2, not only 3 and above.
+- Every topic with Higher-only content (a Higher-only learning point, or a DfE statement that mixes
+  bold and plain text) has at least 2 items at difficulty 4 or 5 (floor (b), lead ruling
+  2026-12-01; checked by `scripts/content/tiers.test.mjs`). The hard items and their blind ratings
+  are logged in `docs/DIFFICULTY_REPITCH.md`.
 
 ## Tiers
 

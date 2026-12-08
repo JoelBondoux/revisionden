@@ -4,6 +4,7 @@ import { itemReports, items, reportAllowances, reviewerRoles, students } from '@
 import { syncContent, type ContentItem } from './learning/content-sync';
 import {
   claimHidingAllowance,
+  quarantine,
   quarantinedItemIds,
   refundHidingAllowance,
   settleLostDuplicate,
@@ -37,6 +38,7 @@ const REPORTABLE = [
   'shared-item',
   'race-item-a',
   'race-item-b',
+  'race-item-c',
   ...Array.from({ length: 20 }, (_, i) => `cap-item-${i + 1}`),
   ...Array.from({ length: 25 }, (_, i) => `burst-item-${i + 1}`),
   ...Array.from({ length: 20 }, (_, i) => `fill-item-${i + 1}`),
@@ -212,7 +214,12 @@ describe('a duplicate that loses a race gives its allowance back (F34, Codex on 
 });
 
 describe('a duplicate that hid the item takes over a family-only winner (F34, Codex on #598)', () => {
-  const setUp = async (nickname: string, itemId: string, winnerHides: boolean) => {
+  const setUp = async (
+    nickname: string,
+    itemId: string,
+    winnerHides: boolean,
+    winnerStatus: 'open' | 'no_error' = 'open',
+  ) => {
     const kid = await t.familyStudent(nickname, [TEST_SUBJECT]);
     const [{ familyId }] = (await t.db
       .select({ familyId: students.familyId })
@@ -230,6 +237,7 @@ describe('a duplicate that hid the item takes over a family-only winner (F34, Co
         reportedBy: 'student',
         familyId,
         hidesGlobally: winnerHides,
+        status: winnerStatus,
       })
       .returning({ id: itemReports.id });
     const used = async () =>
@@ -244,15 +252,29 @@ describe('a duplicate that hid the item takes over a family-only winner (F34, Co
 
   it('a winner that hid only for the family now owns the hide for everyone, and the slot stays used', async () => {
     const s = await setUp('race_kid_a', 'race-item-a', false);
-    await settleLostDuplicate(t.db, s.winner, s.familyId, s.day);
+    await settleLostDuplicate(t.db, s.winner, 'race-item-a', s.familyId, s.day);
     expect(await s.hides()).toBe(true);
     expect(await s.used()).toBe(20);
   });
 
   it('a winner that already hid for everyone keeps it, and the loser gives its slot back', async () => {
     const s = await setUp('race_kid_b', 'race-item-b', true);
-    await settleLostDuplicate(t.db, s.winner, s.familyId, s.day);
+    await settleLostDuplicate(t.db, s.winner, 'race-item-b', s.familyId, s.day);
     expect(await s.hides()).toBe(true);
+    expect(await s.used()).toBe(19);
+  });
+
+  it('a loser that hid the item after the winner was decided "no error" releases it again (lead, train #608)', async () => {
+    // The winner was recorded and decided "no error" (item released) before the loser's hide
+    // landed, so nothing open is left to keep the item hidden.
+    const s = await setUp('race_kid_c', 'race-item-c', false, 'no_error');
+    await quarantine(t.db, 'race-item-c', 1, 'report');
+    await settleLostDuplicate(t.db, s.winner, 'race-item-c', s.familyId, s.day);
+    expect((await quarantinedItemIds(t.db)).has('race-item-c')).toBe(false);
+    const [item] = await t.db.select().from(items).where(eq(items.contentId, 'race-item-c'));
+    expect(item!.status).toBe('verified');
+    // A decided report never takes the hide over, so the loser's slot comes back.
+    expect(await s.hides()).toBe(false);
     expect(await s.used()).toBe(19);
   });
 });

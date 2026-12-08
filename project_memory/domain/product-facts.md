@@ -504,6 +504,17 @@ Tags: #product #rules #limits #defaults
   for similar-question retries); `scripts/content/learning-points.test.mjs` guards both across the
   whole bank (S4, lead ruling 2026-12-01). GCSE Maths Higher is complete as draft content: all 97
   1MA1 references and all 330 learning points have at least 3 items and `expected_seconds` (5 to 900; slower than twice it is shaky).
+  Foundation (S4, lead ruling 2026-12-01): every learning point taught at Foundation has at least 3
+  items a Foundation pupil can see and at least 2 of them at difficulty 1 or 2
+  (`scripts/content/tiers.test.mjs`); 48 Foundation easy items were written for this.
+- Hard-item floor (b) (S4, lead ruling 2026-12-01): every GCSE Maths topic with Higher-only content (a
+  Higher-only learning point, or a DfE statement mixing bold and plain text: 37 topics) has at least
+  2 live items at difficulty 4 or 5 (`scripts/content/tiers.test.mjs`). 71 items were written for
+  this (`<topic>-02xx`): 61 at 4 and 10 that came out at 3 under the written rule. Blind ratings and
+  the 12 recorded differences are in `docs/DIFFICULTY_REPITCH.md`. Six of them (surd and inequality
+  answers, which the app compares as text) are held in their own draft PR until equivalence-aware
+  marking exists, so 65 are live and a19, a22, a24 and n8 sit below the floor, listed as held in
+  the test (lead ruling 2026-12-01).
 - Every item needs an "Explain" walkthrough (F7, #156; lead ruling for S3-N2, 2026-11-26): an
   `explanation`, plus the working for a calculation (`steps` on worked_maths, otherwise written
   out in the explanation, as the schema allows `steps` only on worked_maths). Rule in
@@ -527,10 +538,10 @@ Tags: #product #rules #limits #defaults
   with `tier: "higher"` on the 69 that are Higher only and `higher_only: true` on the 11 wholly
   Higher topics (A13, A15, A16, A20, R15, G8, G10, G22, G23, P9, S3; G8, G22 and A16 count as
   Higher because their only plain-type words are formula symbols). An item may narrow itself with
-  its own `tier: "higher"` (34 items on 23 learning points). Every item on a Higher-only point, with
-  its own tier, or in a topic whose DfE statement mixes bold and plain text (483 items) has a row in
+  its own `tier: "higher"` (49 items on 25 learning points, with the hard items of 2026-12-01). Every item on a Higher-only point, with
+  its own tier, or in a topic whose DfE statement mixes bold and plain text (579 items) has a row in
   `scripts/content/tier-audit.json`: the skill it needs, the DfE text that covers it, whether that
-  text is bold, and its tier, checked by a blind model pass that never saw our tag (450 agreed; 33
+  text is bold, and its tier, checked by a blind model pass that never saw our tag (539 agreed; 40
   settled by the DfE text, reason recorded). A learning point is Higher-only only if every item on
   it is; `scripts/content/tiers.test.mjs` makes the table the source of truth, so a new item in
   scope fails until it has a row;
@@ -547,7 +558,9 @@ Tags: #product #rules #limits #defaults
   OGL). It is not an official grade and is never shown to pupils or parents as a grade or a grade
   prediction. The 2 / 3 line is a step count (lead ruling 2026-12-01): 2 is a routine procedure of
   at most two steps, even with a recalled formula; 3 is three or more steps, a formula rearranged,
-  or two units converted. The 1 / 2 line is
+  or two units converted. Deciding a region, interval or case by reasoning (the sign of a
+  quadratic, which root is valid, a maximum or a minimum) is a step and puts an item at 3 or above
+  (lead ruling 2026-12-01). Rounding to an accuracy is a step. The 1 / 2 line is
   counted too: 1 is recall or exactly one step; 2 is two steps, or one step needing a recalled
   formula or one unit conversion. A tag that follows the rule stands even when another rater
   disagrees. A "recalled formula" is only one on the guide's closed list (compound
@@ -617,7 +630,7 @@ Tags: #product #rules #limits #defaults
   the function is, or the item states the `domain` it is meant on (ln x + c for 1/x needs
   `domain: ["0", null]`). Nothing passes on sampled values alone: root sets, branches (corners
   and cusps end one) and inverses are proved or the check is an error. `expanded` follows the
-  live-marking rule (2(x - 1) + 1 counts as expanded; recorded limit). An answer with a point
+  live-marking rule (F33: no bracketed sum is left as written, so 2(x - 1) + 1 is not expanded). An answer with a point
   removed (2x^2/x for 2x) is not the answer. `/check-working` takes `expected.euler` and
   `expected.real` so live marking can read an A-Level item the way content checking did; the
   app does not send them yet (F27 part two), so A-Level items are not live-markable and stay
@@ -952,6 +965,9 @@ Tags: #product #rules #limits #defaults
   two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition; the owner signed off all five on 2026-12-01 (`human-approval`, tool `human:owner`), so all five are verified; quote-check runs on result quotes. More are added by strand.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
+- Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
+  after dropping the item's own unit in any spelling ("cm", "centimetres"); another unit or word
+  never matches (n8-0203).
 - Blind answer must come from a different provider from the writer (Claude by default) and be
   highly confident; any adversarial-review problem it counts fails the item. The verdict comes
   from structured fields (lead ruling 2026-12-01): an `unsupported_claim` whose `backed_by` and
@@ -994,7 +1010,10 @@ Tags: #product #rules #limits #defaults
   but hides the item only for that family (`hides_globally` false, so it never keeps the item
   hidden for everyone when another family's report is cleared), through `pickableFor` (open reports of this version or
   later, so a newer item version lifts it). A report of a content id not in the database is
-  refused (404). The
+  refused (404). When two of a family's reports of the same item race, every hide for everyone
+  stays backed by an open, counted report: a family-only winner takes over the loser's hide
+  (slot kept), otherwise the loser's slot is refunded, and a loser whose hide landed after the
+  winner was decided "no error" releases the item again (F35). The
   parent-portal PDF export of the audit report is not built yet.
 
 ## Study plan
