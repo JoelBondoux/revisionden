@@ -195,15 +195,16 @@ Tags: #product #rules #limits #defaults
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
-- GCSE Physics calculation items (S8, 2026-12-08): 135 draft template items in
-  `content/items/gcse-physics/templated/` from 27 templates (`services/maths/app/templates/gcse_physics.py`,
-  course `gcse-physics`, 5 per template): nine DfE equations of the form y = a × b (force,
-  momentum (Higher only), distance travelled, wave speed, work done, charge flow, potential
-  difference, electrical power, energy transferred), each asked three ways (substitute, and
+- GCSE Physics calculation items (S8, 2026-12-08): 195 draft template items in
+  `content/items/gcse-physics/templated/` from 39 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): thirteen DfE equations of the form y = a × b or
+  a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
+  flow, potential difference, electrical power, energy transferred, power from work done,
+  acceleration, density, pressure (separate-only)), each asked three ways (substitute, and
   rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 135. Template items can now carry
+  independent recheck, units check and quote check pass on all 195. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
