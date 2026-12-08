@@ -17,18 +17,18 @@ that reproduces the bug.
 
 ## 2. Test layers
 
-| Layer                 | Tool                                                              | Where            | Runs                                 |
-| --------------------- | ----------------------------------------------------------------- | ---------------- | ------------------------------------ |
-| Unit (pure logic)     | Vitest                                                            | `packages/core`  | Every push, every PR                 |
-| Unit (scripts)        | `node --test`                                                     | `scripts/`       | Every push, every PR                 |
-| Component             | Vitest + Testing Library                                          | `apps/web`       | Every push, every PR                 |
-| API integration       | Vitest + Hono `app.request`, Postgres via PGlite or a Neon branch | `apps/api`       | Every push, every PR                 |
-| Contract              | Shared Zod schemas used by both web and API                       | `packages/core`  | Every PR                             |
-| Maths engine          | pytest                                                            | `services/maths` | Every push, every PR                 |
-| Content validation    | JSON Schema + answer checks (maths answers checked by the engine) | `content/`       | Every PR touching content            |
-| End-to-end            | Playwright (phone, tablet, desktop viewports)                     | `e2e/`           | PRs into `dev`, `staging` and `main` |
-| Accessibility         | axe-core inside Playwright; WCAG 2.2 AA                           | `e2e/`           | PRs into `dev`, `staging` and `main` |
-| AI marking evaluation | Golden set of answers with known marks; tolerance ±1 level        | `evals/`         | Weekly and on prompt changes         |
+| Layer                 | Tool                                                                                                                                                                            | Where            | Runs                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------------------------ |
+| Unit (pure logic)     | Vitest                                                                                                                                                                          | `packages/core`  | Every push, every PR                 |
+| Unit (scripts)        | `node --test`                                                                                                                                                                   | `scripts/`       | Every push, every PR                 |
+| Component             | Vitest + Testing Library                                                                                                                                                        | `apps/web`       | Every push, every PR                 |
+| API integration       | Vitest + Hono `app.request`, Postgres via PGlite or a Neon branch                                                                                                               | `apps/api`       | Every push, every PR                 |
+| Contract              | Shared Zod schemas used by both web and API                                                                                                                                     | `packages/core`  | Every PR                             |
+| Maths engine          | pytest                                                                                                                                                                          | `services/maths` | Every push, every PR                 |
+| Content validation    | JSON Schema + answer checks (maths answers checked by the engine); `pnpm content:exact-check` re-checks every item's units, chemical equations and equation-sheet lookups (G16) | `content/`       | Every PR touching content            |
+| End-to-end            | Playwright (phone, tablet, desktop viewports)                                                                                                                                   | `e2e/`           | PRs into `dev`, `staging` and `main` |
+| Accessibility         | axe-core inside Playwright; WCAG 2.2 AA                                                                                                                                         | `e2e/`           | PRs into `dev`, `staging` and `main` |
+| AI marking evaluation | Golden set of answers with known marks; tolerance ±1 level                                                                                                                      | `evals/`         | Weekly and on prompt changes         |
 
 ## 3. Coverage gates
 
