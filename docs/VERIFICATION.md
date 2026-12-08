@@ -128,6 +128,10 @@ expression is computation with an empty rule, not a rule.
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
 
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`.
+
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
 the third provider's blind statement, as above; a proof alone never passes a fact.
@@ -156,6 +160,7 @@ methods the letter e is Euler's number.
 | `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`). A value that is not a number in any input is an error, and an answer whose powers, once put into the equation, would pass degree 50 is refused before anything is compared                                                                                                                                                                                                  |
 
 A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
 `form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
@@ -164,6 +169,19 @@ the line-by-line check does not apply, and an unchecked model solution is not al
 the working goes in the explanation. An integral the engine cannot do is an error, never a pass. The same holds for an implicit
 answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
 other checks in the run.
+
+**The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
+optional `euler`). Two equations are the same relation when one side minus the other, for one, is
+a non-zero constant multiple of the same for the other, exactly, and both are restricted as
+written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
+2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
+multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
+A side that is not a number (1/0) is an error. What bounds the work: the number of terms each
+side would have when multiplied out is counted from how it is written, including what is inside
+every function, root and denominator, and an equation above 500 is refused first, before
+anything is expanded, factored or simplified (live marking then marks it not correct rather than
+hanging). Its degree is read from how it is written in the same way (powers multiply, products
+add), and an equation of degree above 50 is refused at the same point.
 
 Two rules hold for every one of these methods:
 
@@ -206,11 +224,27 @@ Two rules hold for every one of these methods:
   inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
   curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
   be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **Complete, or not claimed** (lead ruling, 2026-12-08). The engine certifies "these are ALL the
+  roots" only where that is proved: a polynomial (algebra); a factor that is never zero (e^x);
+  a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
+  own period lists every root with an exact count and no solver; and what identities reduce to
+  those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
+  still show the set is wrong, but `derivative_roots` returns the distinct outcome
+  `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
+  cannot be verified by the engine alone. Such items are not supported yet: nothing records a
+  person's approval of completeness, so the item fails content validation. If a real item needs
+  one, the approval will be a named check in the item's verification record (S5's reviewer
+  tools), not an item field (lead decision, 2026-12-08). An `inverse` whose turning points are not proved complete is an error. The numeric
+  scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
   worked item's model answer through the live-marking check as one typed line, so an answer
   cannot be verified here and then marked wrong for the learner who types it.
+  A model answer that is itself an equation (y = 2x - 1) goes through the same check as an
+  equation in any form (`expected.equation` on `/check-working`).
   The model answer compared with itself would always pass, so the same check is also run on the
   answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
   unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
@@ -402,6 +436,13 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 
 `--write` only changes draft content: verified versions are immutable.
 
+**Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
+symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
+`packages/core`): "minutes", "hours", "seconds", "days", "metres", "litres", "grams", "degrees",
+"percent", "pounds", "pence" and their listed variants, and "per" between units ("litres per
+minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
+guessed. `pnpm content:exact-check` does not yet run in CI.
+
 **Quote check (step 2).** Sources are fetched only from the official hosts in
 `scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
 lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
@@ -526,6 +567,8 @@ rule before anyone marks it verified.
 
 **Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
 
+**Second two-run pilot, same 40 items (S4, 2026-12-08, after the twelve shared basics, their sign-off and S5's strategy and computation fix #629):** 16 pass, 15 fail in both runs, 9 unstable (first pilot: 17, 16, 7). 80 calls, 153,310 input and 7,744 output tokens, about $0.50. The reviewer now cites the shared results, but flags the next claim along: a rectangle's or kite's symmetry, a cube's view from above, due east as 90° from north, the equal sides of a right-angled isosceles triangle, "a pie chart is a full circle" against the declared "angles add up to 360°". Verdicts also moved for reasons unrelated to the change: 8 of 40 items switched between pass and fail (4 each way), for claims one run listed and the other did not ("milli means one thousandth"). Adding standard results one claim at a time does not shorten the owner's queue on this evidence.
+
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
 separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
@@ -633,8 +676,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
@@ -642,6 +686,12 @@ behave exactly as those do on every path and are not defined where the reciproca
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.mode: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

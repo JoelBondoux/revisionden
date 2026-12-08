@@ -49,6 +49,7 @@ const COMPUTED_METHODS = new Set([
   'tangent',
   'implicit_derivative',
   'parametric_derivative',
+  'differential_equation',
 ]);
 
 async function filesUnder(dir) {
@@ -758,29 +759,42 @@ function engineValue(answer) {
  * Content checking and live marking must agree: each worked item's model answer, typed as one
  * line, has to pass the same check a learner's answer gets (form and subject included), and so
  * does the answer written another way (the engine writes it), while a near miss must fail. An
- * answer that is itself an equation is marked another way and is not checked here.
+ * answer that is itself an equation (a line, a circle) is marked as an equation in any form.
  */
 export function liveAnswerChecks(items) {
   const checks = [];
   for (const item of items) {
     if (item.type !== 'worked_maths') continue;
     const { verify, answer } = item;
-    if (answer.expression === undefined || answer.expression.includes('=')) continue;
-    // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.mode === 'complex') continue;
-    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
-    const expected = { expression: answer.expression };
-    if (form) expected.form = form;
-    if (answer.subject) expected.subject = answer.subject;
-    // The reading content checking used (A-Level methods: e is Euler's number, letters are
-    // real). Live marking must be sent the same options: /check-working expected.euler, .real.
-    const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
+    if (answer.expression === undefined) continue;
+    // The reading content checking used. Live marking must be sent the same options on
+    // /check-working: expected.mode for an item in one of the engine's modes (S7: complex,
+    // matrix), or expected.euler and .real for the A-Level methods (e is Euler's number, letters
+    // are real).
+    const live =
+      verify.mode !== undefined
+        ? { mode: verify.mode }
+        : COMPUTED_METHODS.has(verify.method)
+          ? { euler: true, real: true }
+          : {};
+    let expected;
+    if (answer.expression.includes('=')) {
+      // An equation is compared as a relation: only the reading of e applies to it. Complex
+      // mode has no equation reader, so no live check there.
+      if (verify.mode === 'complex') continue;
+      expected = { equation: answer.expression, ...(live.euler ? { euler: true } : {}) };
+    } else {
+      const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+      expected = { expression: answer.expression, ...live };
+      if (form) expected.form = form;
+      if (answer.subject) expected.subject = answer.subject;
+    }
     checks.push({
       id: `${item.id}#live`,
       kind: 'working',
       lines: [answer.expression],
       live,
-      expected: { ...expected, ...live },
+      expected,
     });
   }
   return checks;
@@ -790,14 +804,15 @@ export function liveAnswerChecks(items) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
-    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : (method ?? 'value'),
-        ...(complex ? { expression: item.verify.expression } : fields),
+        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
+        ...(complex || matrix ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -816,8 +831,24 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (matrix) {
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'matrix', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (complex) {
-        // Model-solution steps are not checked in complex mode yet (the schema refuses them).
         const check =
           verify.method === 'solve'
             ? {
@@ -835,6 +866,15 @@ export function mathsChecks(items) {
               };
         if (verify.form) check.form = verify.form;
         checks.push(check);
+        if (item.steps) {
+          // A model solution is followed line by line in complex mode too.
+          const expected =
+            verify.method === 'solve'
+              ? { mode: 'complex', solutions: answer.solutions }
+              : { mode: 'complex', expression: verify.expression };
+          if (verify.form) expected.form = verify.form;
+          checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
+        }
         continue;
       }
       if (verify.method === 'solve') {
@@ -848,14 +888,16 @@ export function mathsChecks(items) {
           ...(verify.real ? { real: true } : {}),
           ...(verify.euler ? { euler: true } : {}),
         });
-        expected = { solutions: answer.solutions };
+        // The steps are read the way the answer was: e as Euler's number where the item says so.
+        expected = { solutions: answer.solutions, ...(verify.euler ? { euler: true } : {}) };
         if (answer.form) expected.form = answer.form;
       } else if (COMPUTED_METHODS.has(verify.method)) {
         const { method, ...fields } = verify;
         const check = { id: item.id, kind: method, ...fields };
         if (SOLUTION_METHODS.has(method)) {
           check.solutions = answer.solutions;
-          expected = { solutions: answer.solutions };
+          // An A-Level method: its steps are read with e as Euler's number and real letters.
+          expected = { solutions: answer.solutions, euler: true, real: true };
         } else {
           check.answer = answer.expression;
           if (answer.subject) check.subject = answer.subject;
