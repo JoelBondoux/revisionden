@@ -163,6 +163,7 @@ trees) is not built yet either.
 - Still to do before any can be released: the standard results' sign-off, the tier flags'
   sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
+
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
 
 The DfE document states **no chemistry formulas** (physics has Appendix 1; chemistry has
