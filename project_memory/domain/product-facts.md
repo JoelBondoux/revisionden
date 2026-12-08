@@ -141,6 +141,13 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
+  Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
+  3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), and ECDC (text
+  only, CC BY 4.0). Ruled out: OpenStax, AQA, Oak. Serlo is not a source on its own (not an
+  official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
+  translations must agree and a doubtful row stays draft. Details and terms read:
+  `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);

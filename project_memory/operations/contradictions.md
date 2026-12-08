@@ -5,6 +5,21 @@
 
 ## Open
 
+- [ ] **NHS website quotes and how they are credited (for the owner's solicitor).** The NHS
+      website's terms (clause 3.6, read 2026-12-08) ask for the credit "Information from the NHS
+      website" on unchanged, dated copies, but say adapted content must not name the NHS as its
+      source. A biology fact row would hold a short word-for-word NHS quote as its citation while
+      the row's own sentence is ours. The lead accepted that reading for draft and checking work
+      (2026-12-08) and ruled that **no NHS-cited row ships to families until the owner's
+      solicitor has looked at clause 3.6**. Also for the solicitor (lead, same day): three US
+      government sites are permitted text sources and call their text "public domain" under US
+      law; whether anything more is needed to use it in the UK. Also for the solicitor (lead, same day):
+      if a short line is quoted, or quoted in our own translation, from a source under a
+      share-alike licence (CC BY-SA 4.0), what that obliges: S8's reading is that only the quoted
+      or translated line must carry the same licence, not the row, the question or the bank,
+      provided the row was written independently and the quote sits beside it as a citation.
+      Not settled: legal questions. Paths:
+      `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
 - [ ] **Rights notice (L18): solicitor review.** The root `LICENSE`
       and terms of use 1.1 section 8 (all rights reserved; no copying, AI training or text and
       data mining without permission; gov.uk, open-source and exam board carve-outs) are drafts.
