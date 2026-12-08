@@ -101,6 +101,7 @@
   },
   {
     "id": "gcse-maths-h-a17-0102",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a17",
     "type": "worked_maths",
     "difficulty": 3,
@@ -622,6 +623,7 @@
   },
   {
     "id": "gcse-maths-h-a17-0107",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a17",
     "type": "worked_maths",
     "difficulty": 3,
@@ -722,6 +724,7 @@
   },
   {
     "id": "gcse-maths-h-a17-0108",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a17",
     "type": "worked_maths",
     "difficulty": 3,

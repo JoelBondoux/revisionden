@@ -36,10 +36,10 @@ import math
 import string
 
 from sympy import (
-    Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list, FiniteSet,
-    floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval, lambdify, log, Max,
-    Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S, sign, simplify, sin,
-    solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
+    Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list,
+    FiniteSet, floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval,
+    lambdify, log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S,
+    sign, simplify, sin, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 from sympy.simplify.fu import TR8

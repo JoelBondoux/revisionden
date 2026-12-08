@@ -151,8 +151,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:50:47Z",
-          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsfZscyHiCYuQ4t3BhxIJOLBMstm0): no problems found | run 2 (chatcmpl-EsfZsia2JZ882012TGz8jArHU7Yot): unsupported_claim (explanation): The explanation states \"gf(-3) means g(f(-3))\". This is a factual claim about composite function notation, but the quoted source only states interpreting the succession of two functions as a composite function; it does not quote or define the notation \"gf(x)\" specifically as \"g(f(x))\".; not counted: computation (explanation): The computation f(-3) = 2 × (-3) - 2 = -8 is correct.; not counted: computation (explanation): The computation g(-8) = (-8)^2 = 64 is correct."
+          "at": "2026-12-08T06:30:57Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj0uAH8LaizTorPDDlRvEFvdPEAw): unsupported_claim (explanation): The explanation states that gf(-3) means g(f(-3)), which is a factual claim about composite function notation, but no quoted source explicitly supports this exact notation claim. | run 2 (chatcmpl-Esj0wzTTQPt9JNUfCfNHbQGyZhD4y): unsupported_claim (hint): The hint states that gf(-3) means g(f(-3)), which is a factual claim about composite function notation, but the item provides no quoted source supporting the omission of the composition symbol in this notation.; unsupported_claim (explanation): The explanation states that gf(-3) means g(f(-3)), which is a factual claim about composite function notation, but the item provides no quoted source supporting the omission of the composition symbol in this notation.; not counted: computation (explanation): The step f(-3) = 2 × (-3) - 2 = -8 is correct.; not counted: computation (explanation): The step g(-8) = (-8)^2 = 64 is correct."
         }
       ]
     }

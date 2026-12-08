@@ -51,7 +51,7 @@ from sympy import (
     together,
 )
 from sympy.polys.polyerrors import PolynomialError
-from app.equivalence import clearly_different, is_zero, parse, restricted_parts
+from app.equivalence import MAX_LENGTH, clearly_different, is_zero, parse, restricted_parts
 from app.notation import normalise
 
 FORMS = ("cartesian", "modulus_argument", "exponential")
@@ -305,6 +305,128 @@ def _solve(check: dict) -> str | None:
         if error:
             return error
     return None
+
+
+ALTERNATIVES = re.compile(r"\s+or\s+|,")
+MAX_LINES = 50
+
+
+def _line_polynomial(line) -> Poly | None:
+    """The polynomial whose roots are exactly the roots of a line of equations in one unknown (see
+    ``root_polynomial``); None when the line has no unknown or more than one."""
+    _, _, equations, sides_text = line
+    symbols = set().union(*((lhs - rhs).free_symbols for lhs, rhs in equations))
+    if len(symbols) != 1:
+        return None
+    (unknown,) = symbols
+    result = None
+    for index in range(len(equations)):
+        part = root_polynomial(f"{sides_text[2 * index]} = {sides_text[2 * index + 1]}", unknown)
+        result = part if result is None else Poly((result * part).as_expr(), unknown, extension=True).sqf_part()
+    return result.monic()
+
+
+def _same_set(a: list[Expr], b: list[Expr]) -> bool:
+    """True when two lists of numbers are the same set, each match proved exactly."""
+    return all(any(is_zero(x - y) for y in b) for x in a) and all(any(is_zero(y - x) for x in a) for y in b)
+
+
+def _read_line(text: str) -> tuple[str, Expr | None, list[tuple[Expr, Expr]], list[str]]:
+    """A line of working: an expression, or equations joined by ``or`` or commas. Returns the text,
+    the expression (or None), the equations, and the text of each equation's two sides."""
+    text = normalise(text)
+    # The whole line obeys the limit every expression obeys, before it is split into alternatives:
+    # the work a line can ask for is bounded by its length.
+    if len(text) > MAX_LENGTH:
+        raise ValueError(f"Expression is longer than {MAX_LENGTH} characters")
+    if "=" not in text:
+        return text, parse_complex(text), [], []
+    equations, sides_text = [], []
+    for part in ALTERNATIVES.split(text):
+        sides = part.split("=")
+        if len(sides) != 2:
+            raise ValueError(f"Each equation needs exactly one = sign: {part!r}")
+        equations.append((parse_complex(sides[0]), parse_complex(sides[1])))
+        sides_text.extend(side.strip() for side in sides)
+    return text, None, equations, sides_text
+
+
+def _line_follows(before, after) -> bool:
+    if (before[1] is None) != (after[1] is None):
+        return False  # an expression never follows from an equation, or the other way round
+    if before[1] is not None:
+        return is_zero(before[1] - after[1])
+    # The same roots: the two lines have the same root polynomial. No solver is involved.
+    polynomial_before, polynomial_after = _line_polynomial(before), _line_polynomial(after)
+    if polynomial_before is None or polynomial_after is None or polynomial_before.gens != polynomial_after.gens:
+        return False
+    if polynomial_before.degree() != polynomial_after.degree():
+        return False
+    difference = Poly(polynomial_before.as_expr() - polynomial_after.as_expr(), *polynomial_before.gens)
+    return all(is_zero(coefficient) for coefficient in difference.all_coeffs())
+
+
+def _final(line, expected: dict) -> tuple[bool, bool | None]:
+    """(final answer correct, form ok). The answer is correct only with the right value AND the
+    asked form; form ok is False for a right value in the wrong form, True when both are right,
+    and None when no form was asked or the value is wrong."""
+    form = expected.get("form")
+    text, expression, equations, sides_text = line
+    if "solutions" in expected:
+        if not equations:
+            return False, None
+        values, written, letters = [], [], set()
+        for index, (lhs, rhs) in enumerate(equations):
+            # Each equation must state a value: <letter> = <number>, either way round. Which side is
+            # the letter is decided from the line AS WRITTEN: "z^2/z = 0" reads as z = 0 only after
+            # cancelling, and is not defined at 0, so it states no root.
+            left, right = (parse_complex(sides_text[2 * index + k], evaluate=False) for k in (0, 1))
+            if isinstance(left, Symbol) and not right.free_symbols:
+                values.append(rhs)
+                written.append(sides_text[2 * index + 1])
+                letters.add(left)
+            elif isinstance(right, Symbol) and not left.free_symbols:
+                values.append(lhs)
+                written.append(sides_text[2 * index])
+                letters.add(right)
+            else:
+                return False, None
+        if len(letters) != 1:
+            return False, None  # the roots of one unknown, not a different letter for each
+        wanted = [parse_complex(s) for s in expected["solutions"]]
+        repeated = any(is_zero(x - y) for i, x in enumerate(values) for y in values[:i])
+        if repeated or len(values) != len(wanted) or not _same_set(values, wanted):
+            return False, None
+    else:
+        if expression is None or not is_zero(expression - parse_complex(expected["expression"])):
+            return False, None
+        written = [text]
+    if form is None:
+        return True, None
+    in_form = all(in_complex_form(w, form) for w in written)
+    return in_form, in_form
+
+
+def check_complex_working(lines: list[str], expected: dict) -> tuple[int | None, bool | None, bool | None]:
+    """Lines of working in complex mode (``expected["mode"] == "complex"``).
+
+    Returns (index of the first line that does not follow from the one before, or None; whether
+    the final answer is correct, or None when no answer is expected; the form flag from
+    ``_final``). Expression lines follow when they are the same complex number; equation lines in
+    one unknown follow when they have the same complex roots.
+    """
+    if not lines:
+        raise ValueError("Give at least one line of working")
+    if len(lines) > MAX_LINES:
+        raise ValueError(f"Give at most {MAX_LINES} lines of working")
+    if expected.get("form") is not None and expected["form"] not in FORMS:
+        raise ValueError(f"unknown complex form {expected['form']!r}: use one of {', '.join(FORMS)}")
+    read = [_read_line(text) for text in lines]
+    first_wrong = next((i for i in range(1, len(read)) if not _line_follows(read[i - 1], read[i])), None)
+    if "solutions" not in expected and "expression" not in expected:
+        return first_wrong, None, None
+    correct, form_ok = _final(read[-1], expected)
+    return first_wrong, correct, form_ok
 
 
 KINDS: dict[str, Callable[[dict], str | None]] = {

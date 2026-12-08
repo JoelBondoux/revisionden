@@ -34,12 +34,15 @@ const subjectName = (subjectId: string) => findSubject(subjectId)?.name ?? subje
 const onScale = (grade: string | null, scale: readonly string[] | null) =>
   grade !== null && scale?.includes(grade) ? grade : null;
 
-/** Both targets for each enrolled subject, with the grades they can take. */
+/**
+ * Both targets for each enrolled study subject, with the grades they can take. An interest
+ * subject never has a target (F36), so it is left out.
+ */
 export async function targetGrades(db: Database, studentId: string): Promise<TargetGrades> {
   const rows = await db
     .select()
     .from(enrolments)
-    .where(eq(enrolments.studentId, studentId))
+    .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'study')))
     .orderBy(asc(enrolments.subjectId));
   return {
     subjects: rows.map((e) => {
@@ -63,11 +66,15 @@ export function targetGradeAdapters({ db }: { db: Database }): Pick<StatsAdapter
         .select()
         .from(enrolments)
         .where(and(eq(enrolments.studentId, studentId), eq(enrolments.subjectId, subjectId)));
-      const target = row ? onScale(row.parentTargetGrade, gradeScaleFor(row)) : null;
+      const target =
+        row?.kind === 'study' ? onScale(row.parentTargetGrade, gradeScaleFor(row)) : null;
       return { predictedGrade: null, targetGrade: target };
     },
   };
 }
+
+const interestSubject = () =>
+  new ApiError(422, 'interest_subject', 'A subject taken just for interest has no target grade');
 
 /** Checks a target against the subject's scale and saves it in the given column. */
 async function saveTarget(
@@ -80,6 +87,7 @@ async function saveTarget(
   const where = and(eq(enrolments.studentId, studentId), eq(enrolments.subjectId, subjectId));
   const [row] = await db.select().from(enrolments).where(where);
   if (!row) throw new ApiError(404, 'not_found', 'That subject is not one of the child’s');
+  if (row.kind === 'interest') throw interestSubject();
   if (targetGrade !== null) {
     const scale = gradeScaleFor(row);
     if (!scale) {
@@ -93,10 +101,13 @@ async function saveTarget(
       throw new ApiError(422, 'grade_not_on_scale', 'That grade is not on this subject’s scale');
     }
   }
-  await db
+  // Only while it is still a study subject, so a parent's change to interest in between wins.
+  const [saved] = await db
     .update(enrolments)
     .set({ [column]: targetGrade })
-    .where(where);
+    .where(and(where, eq(enrolments.kind, 'study')))
+    .returning({ subjectId: enrolments.subjectId });
+  if (!saved) throw interestSubject();
   return targetGrades(db, studentId);
 }
 

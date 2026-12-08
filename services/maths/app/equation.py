@@ -21,6 +21,7 @@ from math import comb, prod
 from sympy import Expr, Function, Poly, cancel, expand, factor_list, preorder_traversal
 from sympy.polys.polyerrors import BasePolynomialError
 
+from app.calculus import written_degree
 from app.equivalence import restricted_parts
 from app.equivalence import is_zero, parse
 
@@ -74,6 +75,11 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
     if max(_terms(side) for side in written) > MAX_TERMS:
         raise ValueError(f"the equation is too large to compare: more than {MAX_TERMS} terms "
                          "when multiplied out")
+    # Terms do not see degree: a power of a power is one term of a huge degree, and dividing or
+    # factoring it does not finish. The degree is read from the written trees in the same way.
+    if max(written_degree(side) for side in written) > MAX_DEGREE:
+        raise ValueError(f"the equation is too large to compare: degree above {MAX_DEGREE} "
+                         "when multiplied out")
     restrictions = _restrictions(written[0]) | _restrictions(written[1])
     sides = parse(left, euler=euler), parse(right, euler=euler)
     difference = sides[0] - sides[1]
@@ -83,6 +89,7 @@ def _relation(text, euler: bool) -> tuple[Expr, frozenset]:
 
 
 MAX_TERMS = 500
+MAX_DEGREE = 50        # the reader's own limit on an exponent
 
 
 def _terms(expr: Expr) -> int:

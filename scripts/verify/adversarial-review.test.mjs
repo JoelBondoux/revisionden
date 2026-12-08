@@ -566,6 +566,7 @@ const computation = (rule, extra = {}) => ({
   backed_by: 'nothing',
   backed_ref: 0,
   rule,
+  fact: '',
   ...extra,
 });
 
@@ -825,4 +826,232 @@ test('the prompt says a fact or result backs only the claim it states, and subst
     system,
     /Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule\./,
   );
+});
+
+// Lead ruling 2026-12-08 (S4 pilot #625): a bare computation is never counted, however the model
+// labels it, and a strategy or mnemonic in a hint or explanation is not itself a claim. Any fact a
+// strategy encodes still needs a backing, normally a relied-on standard result.
+const said = (content, extra = {}) => ({
+  kind: 'unsupported_claim',
+  part: 'hint',
+  description: 'Fixture wording.',
+  backed_by: 'nothing',
+  backed_ref: 0,
+  rule: '',
+  content,
+  fact: '',
+  ...extra,
+});
+
+test('the reviewer is told to separate a strategy or mnemonic from a fact it states', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /content to "strategy"/);
+  assert.match(system, /A method, picture or mnemonic/);
+  assert.match(system, /put that fact in fact/);
+  assert.match(system, /standard result/);
+  assert.match(
+    reviewPrompt({ ...item, hint: 'Look at the first number.' }).prompt,
+    /A method, picture or mnemonic in it is a strategy, not a claim/,
+  );
+  const problem = REVIEW_SCHEMA.properties.problems.items;
+  assert.deepEqual(problem.properties.content.enum, ['fact', 'computation', 'strategy']);
+  assert.equal(problem.properties.fact.type, 'string');
+  assert.ok(problem.required.includes('content'));
+  assert.ok(problem.required.includes('fact'));
+});
+
+test('a bare computation filed as an unsupported claim is not counted (r2-0110)', async () => {
+  const r = await verdict(
+    item,
+    said('computation', {
+      part: 'explanation',
+      description: '3 × 50 = 150 is just a computation.',
+    }),
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(
+    r.check.notes,
+    /not counted: unsupported_claim \(explanation\) computation: 3 × 50 = 150 is just a computation\./,
+  );
+});
+
+test('a computation filed as an unsupported claim that names a rule still needs a backing', async () => {
+  const r = await verdict(
+    item,
+    said('computation', { part: 'explanation', rule: 'sin = opposite ÷ hypotenuse' }),
+  );
+  assert.equal(r.result, 'fail');
+});
+
+test('a strategy that encodes no fact is not counted (g24-0110 hint)', async () => {
+  const r = await verdict(item, said('strategy', { description: 'Look at the first number.' }));
+  assert.equal(r.result, 'pass');
+  assert.match(r.check.notes, /not counted: strategy \(hint\): Look at the first number\./);
+});
+
+test('a fact stated next to a strategy still fails without a backing (g24-0110 explanation)', async () => {
+  const r = await runAdversarialReview(
+    item,
+    fake({
+      problems: [
+        said('strategy', { description: 'Look at the first number.' }),
+        said('fact', { part: 'explanation', description: 'The x part moves it right.' }),
+      ],
+      confidence: 'high',
+    }),
+    { now: AT },
+  );
+  assert.equal(r.result, 'fail');
+  assert.match(r.check.notes, /^unsupported_claim \(explanation\): The x part moves it right\./);
+});
+
+test('a strategy whose fact resolves to a declared fact is not counted (g3-0112)', async () => {
+  const r = await verdict(
+    withFacts,
+    said('strategy', {
+      description: 'Walk round the shape.',
+      fact: 'Exterior angles add up to 360°.',
+      backed_by: 'declared_fact',
+      backed_ref: 1,
+    }),
+  );
+  assert.equal(r.result, 'pass');
+  assert.match(
+    r.check.notes,
+    /not counted: strategy \(hint\) encoding "Exterior angles add up to 360°\." backed by declared_fact 1: Walk round the shape\./,
+  );
+});
+
+test('a strategy whose fact resolves to a relied-on standard result is not counted (g3-0105)', async () => {
+  const problem = said('strategy', {
+    description: 'C shape.',
+    fact: 'Co-interior angles add up to 180°.',
+    backed_by: 'declared_fact',
+    backed_ref: 2,
+  });
+  const r = await runAdversarialReview(relying, fake({ problems: [problem], confidence: 'high' }), {
+    now: AT,
+    standardResults,
+  });
+  assert.equal(r.result, 'pass', r.check.notes);
+  assert.match(r.check.notes, /backed by declared_fact 2 \(standard result fixture-result-a\)/);
+});
+
+test('a strategy whose fact has no backing counts, with the fact recorded', async () => {
+  for (const backed of [{}, { backed_by: 'declared_fact', backed_ref: 9 }]) {
+    const r = await verdict(
+      item,
+      said('strategy', {
+        description: 'C shape.',
+        fact: 'Co-interior angles add up to 180°.',
+        ...backed,
+      }),
+    );
+    assert.equal(r.result, 'fail');
+    assert.match(
+      r.check.notes,
+      /^unsupported_claim \(hint\): C shape\. \(encodes "Co-interior angles add up to 180°\."\)/,
+    );
+  }
+});
+
+test('a claim with no or an unknown content counts as a fact, so the model cannot skip it', async () => {
+  const missing = said('strategy');
+  delete missing.content;
+  const missingFact = said('strategy');
+  delete missingFact.fact;
+  for (const problem of [missing, said('mnemonic'), said(undefined), missingFact]) {
+    const r = await verdict(item, problem);
+    assert.equal(r.result, 'fail', JSON.stringify(problem));
+  }
+});
+
+test('a strategy that is wrong is still a factual error', async () => {
+  const r = await verdict(item, { ...said('strategy'), kind: 'factual_error' });
+  assert.equal(r.result, 'fail');
+});
+
+// Lead review of #629, 2026-12-08: two fail-open gaps (a strategy naming a rule, a computation
+// naming a fact) and the strategy route limited to the hint and the explanation.
+test('a strategy that names a rule is not a bare strategy, so it needs a backing', async () => {
+  const r = await verdict(item, said('strategy', { rule: 'co-interior angles sum to 180' }));
+  assert.equal(r.result, 'fail');
+  assert.doesNotMatch(r.check.notes, /not counted/);
+});
+
+test('a computation that names a fact is not a bare computation, so it needs a backing', async () => {
+  for (const kind of ['unsupported_claim', 'computation']) {
+    const r = await verdict(item, {
+      ...said('computation', { part: 'explanation' }),
+      kind,
+      fact: 'angles in a triangle sum to 180',
+    });
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('a computation with a blank, missing or null rule or fact field is handled strictly', async () => {
+  const exempt = await verdict(item, said('computation', { rule: '   ', fact: ' ' }));
+  assert.equal(exempt.result, 'pass', 'whitespace only is blank');
+  for (const change of [
+    (p) => delete p.rule,
+    (p) => (p.rule = null),
+    (p) => delete p.fact,
+    (p) => (p.fact = null),
+    (p) => (p.fact = ['x']),
+  ]) {
+    for (const kind of ['unsupported_claim', 'computation']) {
+      const p = { ...said('computation'), kind };
+      change(p);
+      const r = await verdict(item, p);
+      assert.equal(r.result, 'fail', `${kind} ${change}`);
+    }
+  }
+});
+
+test('a strategy fact that is not a string counts', async () => {
+  for (const fact of [null, 7, ['x'], { a: 1 }]) {
+    const r = await verdict(item, said('strategy', { fact }));
+    assert.equal(r.result, 'fail', JSON.stringify(fact));
+  }
+});
+
+test('content in odd casing or not a string counts as a fact', async () => {
+  for (const content of ['Strategy', 'STRATEGY', ' strategy', ['strategy'], 'Computation']) {
+    const r = await verdict(item, said(content));
+    assert.equal(r.result, 'fail', JSON.stringify(content));
+  }
+});
+
+test('the strategy route is only for the hint and the explanation', async () => {
+  for (const part of ['hint', 'explanation', 'Hint', 'explanation, step 2']) {
+    const r = await verdict(item, said('strategy', { part }));
+    assert.equal(r.result, 'pass', part);
+  }
+  for (const part of ['question', 'answer', 'option 2', 'mark_scheme', '', undefined]) {
+    const r = await verdict(item, said('strategy', { part }));
+    assert.equal(r.result, 'fail', String(part));
+  }
+});
+
+test('a strategy in one run and a counted fact in the other is unstable, so it fails', async () => {
+  const strategy = { problems: [said('strategy')], confidence: 'high' };
+  const fact = { problems: [said('fact')], confidence: 'high' };
+  for (const [first, second] of [
+    [strategy, fact],
+    [fact, strategy],
+  ]) {
+    const r = await runReviewTwice(item, draws(first, second), { now: AT });
+    assert.equal(r.result, 'fail');
+    assert.match(r.check.notes, /1 of 2 runs passed/);
+  }
+});
+
+test('the reviewer is told most strategies carry a fact and to put it in fact', () => {
+  const { system } = reviewPrompt(item);
+  assert.match(system, /Most strategies rely on a fact/);
+  assert.match(system, /Leave fact empty only if/);
+  assert.doesNotMatch(system, /"look at the first number", "a C shape"\) is not itself a claim/);
+  const { prompt } = reviewPrompt({ ...item, hint: 'Look at the first number.' });
+  assert.match(prompt, /most rely on a fact/);
 });

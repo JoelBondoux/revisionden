@@ -154,14 +154,24 @@ def _marked_like_a_learner(expected: dict, reading: dict) -> str | None:
         return None
     if "expression" not in expected:
         return None
-    # Printed with the reading content checking used; marked with what live marking is sent.
-    read = reader(euler=reading.get("euler", False), real=reading.get("real", False))
+    def accepted(text: str) -> bool:
+        # A line live marking cannot read is not accepted: in matrix mode a matrix plus 1 is an error.
+        try:
+            return bool(check_working([text], expected).final_answer_correct)
+        except ValueError:
+            return False
+
     model = expected["expression"]
+    if expected.get("mode") is None:
+        # Printed with the reading content checking used; marked with what live marking is sent.
+        printed = _printed(model, reader(euler=reading.get("euler", False), real=reading.get("real", False)))
+    else:
+        printed = None  # an opt-in mode (S7) has its own names: the ordinary reader cannot print it
     if expected.get("form") is None:
-        for other in (_printed(model, read), f"2({model})/2"):
-            if other is not None and not check_working([other], expected).final_answer_correct:
+        for other in (printed, f"2({model})/2"):
+            if other is not None and not accepted(other):
                 return f"live marking refuses the answer written another way: {other}"
-    if check_working([f"({model}) + 1"], expected).final_answer_correct:
+    if accepted(f"({model}) + 1"):
         return f"live marking accepts a wrong answer: ({model}) + 1"
     return None
 
