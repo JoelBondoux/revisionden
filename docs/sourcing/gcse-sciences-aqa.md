@@ -1,7 +1,7 @@
 # Sourcing record: GCSE Biology, Chemistry, Physics and Combined Science (AQA)
 
 > Live record (workstream S8, started 2026-12-08). What was read, what each source may back and
-> what is still open. Nothing is built yet.
+> what is still open.
 
 ## Board and course
 
@@ -46,24 +46,98 @@ What the DfE documents give us:
   downloading to personal non-commercial or school use.
 - So far S8 has **not** downloaded, read, quoted or stored any AQA specification, paper or mark
   scheme.
-- Rule for S8 (from the lead): AQA is cited by **specification section number only**, never
-  quoted, stored or machine-processed. How the section numbers are obtained is the open question
-  below.
+- Rule for S8 (decision 0014): no AQA document is read, quoted, stored or machine-processed, and
+  no AQA section number is recorded until a person supplies it.
 
-## Open (waiting for the lead)
+## Ruling (lead, 2026-12-08; decision 0014)
 
-1. **How do AQA section numbers reach the topic trees** without a build session reading the
-   specification? Options are in `docs/research/aqa-terms-2026-12.md`. S8 recommends starting
-   with DfE-first trees and adding AQA numbers once the owner or AQA has answered.
-2. **Combined (Trilogy) or separate sciences?** With the owner.
-3. **Code not yet matching the rule** (outside S8's paths, noted in the PR): the content
-   validator's location-only rule covers Pearson and OCR but not AQA
-   (`scripts/content/validate.mjs`, `BOARD_PUBLISHER`, `BOARD_HOST`), and AQA is still on the
-   quote checker's list of official hosts.
+DfE-first. No session reads any AQA document. Trees are built from the DfE documents, AQA
+section numbers stay empty (`board_spec_ref: []`) until a person supplies them, and Higher-only
+flags are provisional until a person has checked `docs/SCIENCE_TIER_SIGNOFF.md`.
 
-## Planned order (after the go-ahead)
+## Topic trees
 
-1. Topic trees for Physics, Chemistry and Biology with tier and Combined/separate flags.
+How each tree is made (the same for all three sciences):
+
+- One leaf per bullet under "GCSE <subject> specifications should require students to" in the
+  DfE single-science document, in document order: topic heading > bold sub-heading > bullet. The
+  six "key ideas" bullets in each subject's introduction are not learning points and are left
+  out. "Uses of mathematics" bullets are kept as leaves.
+- `spec_ref` is our own numbering of that order (`DfE-P3.2.2` = Physics, topic 3, group 2,
+  bullet 2). It is not a board number.
+- Titles are our own wording. The citation quotes the DfE bullet (a bullet over 50 words or 400
+  characters, or one that runs over a page, is quoted from its start up to a clause break).
+- **Combined or separate:** each bullet is compared with the DfE combined-science document after
+  stripping punctuation and case. A bullet with no match (below 95% similar) is `separate_only`.
+- **Higher only:** the DfE underlines Higher-only content with thin drawn lines. A script reads
+  those lines from the PDF page and marks a wholly underlined bullet `higher_only`; a partly
+  underlined bullet gets two learning points, one for both tiers and one with `tier: "higher"`.
+  The two DfE documents agree on every Higher flag for the bullets they share.
+
+### Physics (`content/topic-trees/gcse-physics-aqa.json`, 2026-12-08)
+
+- 10 topics, 43 groups, 123 leaves (DfE pages 34 to 45).
+- 23 leaves are Higher only; 2 are part Higher (DfE-P1.2.4 and DfE-P3.3.3).
+- 36 leaves are separate-only. All 87 physics bullets of the combined document are matched: 83
+  word for word, 3 with small differences (a maths reference, and two typing slips in the single
+  document, "expain" and "and and", which our quotes keep as printed), and 1 that is the first
+  half of DfE-P3.3.3 (so that leaf is in Combined, and only its Higher learning point is
+  separate-only).
+- Quote check (`pnpm content:quote-check --only gcse-physics-aqa`), 2026-12-08: pass; all 123
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+### Chemistry (`content/topic-trees/gcse-chemistry-aqa.json`, 2026-12-08)
+
+- 9 topics, 45 groups, 161 leaves (DfE pages 21 to 32).
+- 23 leaves are Higher only. 19 are wholly underlined; 4 are underlined except for a superscript
+  or the maths reference in brackets and are treated as wholly Higher (DfE-C7.4.1, C7.5.1,
+  C7.7.2, C7.7.5). 3 are part Higher (DfE-C3.1.3 and C3.1.4: half equations and ionic equations;
+  C5.3.3: only the maths reference "4e" is underlined, read as the tangent part of the skill).
+- 43 leaves are separate-only. All 118 chemistry bullets of the combined document are matched;
+  one is a shorter version of DfE-C2.5.4 (Combined stops at atoms), so that leaf is in Combined
+  and has a separate-only learning point for nanoparticles.
+- Three quotes are a clean part of the bullet, because subscripts and superscripts do not
+  survive text extraction (DfE-C7.4.1, C7.5.1, C8.2.2). DfE-C7.5.2 ends with a comma in the DfE
+  document; DfE-C6.3.4 has the DfE's slip "arew".
+- Quote check (`pnpm content:quote-check --only gcse-chemistry-aqa`), 2026-12-08: pass; all 161
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
+
+- 7 topics, 33 groups, 143 leaves (DfE pages 10 to 19).
+- 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
+- 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
+  matched word for word.
+- **One Combined bullet has no twin.** Under Ecosystems, "Use of mathematics", the combined
+  document says "understand and use percentiles (1c)" where the single-science document says
+  "Use fractions and percentages (1c)" (DfE-B6.6.4, so marked separate-only). No leaf was added
+  for it: percentiles are already covered for both courses by DfE-B2.5.5. So the single-science
+  tree is a superset of Combined in content, though not bullet for bullet.
+- Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
+  text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
+  topics).
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-08: pass; all 143
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+The Combined Science subject (how it draws on the three
+trees) is not built yet either.
+
+## Open
+
+1. **Combined (Trilogy) or separate sciences?** With the owner.
+2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
+3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
+4. The app does not read `separate_only` yet.
+
+Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA citation and
+`aqa.org.uk` is no longer among the quote checker's hosts.
+
+## Planned order
+
+1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results, then engine-checked
    template items, Foundation and Higher.
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
