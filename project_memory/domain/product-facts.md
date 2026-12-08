@@ -983,7 +983,10 @@ Tags: #product #rules #limits #defaults
   two-run pass's notes start with "2 of 2 runs passed." (`TWO_RUN_PASS`), read by
   `isTwoRunReviewPass` in `scripts/verify/record.mjs`; the validator requires it on verified items.
   `--single-run` is exploration only and is never recorded. Single-run passes from before stay
-  valid on drafts but are checked again under the two-run rule before an item is verified. Real
+  valid on drafts but are checked again under the two-run rule before an item is verified. The
+  two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
+  about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
