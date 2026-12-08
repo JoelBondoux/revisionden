@@ -5,7 +5,7 @@
  */
 import { and, eq } from 'drizzle-orm';
 import { WEAK_SPOT_THRESHOLD, cardsLeftToday, localDate, pickTodaysCards } from '@revisionden/core';
-import { mastery, type Database } from '@revisionden/db';
+import { enrolments, mastery, type Database } from '@revisionden/db';
 import { toCard, type Loaded } from './flashcard-store';
 
 export async function todaysCards(
@@ -33,14 +33,35 @@ export async function todaysCards(
   const backlog = loaded.filter((l) => l.card.dueAt.getTime() <= nowMs).length;
   const left = cardsLeftToday(reviewedToday, extra);
   const byId = new Map(loaded.map((l) => [l.card.id, l]));
-  const picked = pickTodaysCards(
-    loaded.map((l) => ({
-      card: toCard(l.card),
-      weakSpot: weak.has(l.card.topicId),
-      ...(l.card.origin === 'wrong_answer' ? { wrongAnswerAt: l.card.createdAt.getTime() } : {}),
-    })),
-    nowMs,
+  // F36: study cards fill today's places first; interest cards only take the places left.
+  const interest = new Set(
+    (
+      await db
+        .select({ subjectId: enrolments.subjectId })
+        .from(enrolments)
+        .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'interest')))
+    ).map((e) => e.subjectId),
+  );
+  const pick = (group: readonly Loaded[], places: number) =>
+    pickTodaysCards(
+      group.map((l) => ({
+        card: toCard(l.card),
+        weakSpot: weak.has(l.card.topicId),
+        ...(l.card.origin === 'wrong_answer' ? { wrongAnswerAt: l.card.createdAt.getTime() } : {}),
+      })),
+      nowMs,
+      places,
+    ).map((c) => byId.get(c.id)!);
+  const studyPicked = pick(
+    loaded.filter((l) => !interest.has(l.topic.subjectId)),
     left,
-  ).map((c) => byId.get(c.id)!);
+  );
+  const picked = [
+    ...studyPicked,
+    ...pick(
+      loaded.filter((l) => interest.has(l.topic.subjectId)),
+      left - studyPicked.length,
+    ),
+  ];
   return { due: picked, backlog, reviewedToday, doneToday: backlog > 0 && picked.length === 0 };
 }

@@ -153,3 +153,38 @@ def test_the_size_guard_runs_before_any_expanding_inside_a_function_too():
                   "y = 1/((x + 1)^50*(z + 2)^50*(x - z)^40)"):
         assert "too large" in run_check(
             {"id": "a", "kind": "equation", "expected": other, "given": other})["error"]
+
+
+def test_powers_of_powers_are_refused_by_degree_before_any_work():
+    """Review finding on #551 (2026-12-08): the term count does not see degree. A power of a
+    power has one term but a huge degree, and dividing or factoring it never finished. The
+    degree is now read from the sides as written and capped before any other step."""
+    import multiprocessing
+    from app.content_check import run_check
+    from app.equation import same_equation
+
+    cases = [("x = 1", "(((x^50)^50)^50)^50 = 1"),            # reached cancel(given/expected)
+             ("x = 2", "1/(((x^50)^50)^50 - 1) = 1"),         # reached factor_list
+             ("(x^50)^50 = 1", "(x^50)^50 = 1"),
+             ("y = x^50*x", "y = x^50*x")]
+
+    def work(queue):
+        results = [run_check({"id": "a", "kind": "equation", "expected": expected, "given": given})
+                   for expected, given in cases]
+        queue.put((results, [same_equation(expected, given) for expected, given in cases]))
+
+    queue = multiprocessing.Queue()
+    process = multiprocessing.Process(target=work, args=(queue,))
+    process.start()
+    process.join(10)
+    if process.is_alive():
+        process.terminate()
+        pytest.fail("the equation check ran for more than 10 seconds instead of refusing")
+    results, live = queue.get(timeout=5)
+    for result in results:
+        assert not result["ok"] and "too large" in result["error"] and "degree" in result["error"]
+    assert live == [False] * len(cases)                 # live marking: refused, not hung
+    # The reader's own largest power is still inside the limit, on either side of a fraction.
+    assert same_equation("y = x^50", "2y = 2x^50")
+    assert same_equation("y*x^49 = 1", "2y*x^49 = 2")
+    assert same_equation("y = (x^5)^10", "y = x^50")

@@ -229,7 +229,7 @@ formula and its assumptions. Summary of what is built:
   child's progress is kept and comes back if the subject is added again: only the enrolment is
   deleted, never the answers or mastery. A subject with no questions ready yet shows "Questions
   coming soon". Adding, removing and changing a board or tier are important changes in the family
-  activity log ("added a subject for …", "removed a subject from …", "changed a board or tier
+  activity log ("added a subject for …", "removed a subject from …", "changed a subject
   for …"), so the other parent is told. A board or tier change clears a target grade that is no
   longer on the scale. The child's own Settings > My subjects works as before. API:
   `GET`/`POST /v1/students/:id/subjects` (400 `invalid_subjects`, 409 `already_added`),
@@ -341,8 +341,8 @@ data.
 - **Removing.** A parent can remove any subject, as today. The pupil can remove an interest
   subject but not a study subject.
 - **School year.** A study subject must fit the school year, as today (Years 9–11 GCSE, 12–13
-  A-Level). An interest subject can be any subject currently offered, at either level. Subjects
-  the owner has paused are not offered.
+  A-Level). An interest subject can be any subject on the onboarding list, at either level
+  (`validateInterestChoice` in `packages/core/src/interest-subjects.ts`).
 - **Boards and tiers.**
   - These are still chosen for an interest subject, exactly as for a study subject.
   - Not sure is allowed and counts as a thing to check.
@@ -371,8 +371,13 @@ data.
 skip days, rewards, styles, badges, milestones (other than the two target ones), the map, lessons,
 recall checks and the friends league.
 
-**Effort figures** (lead ruling) count study subjects only. This covers active minutes, accuracy,
-the study time chart and healthy habits, on both stats pages and the PDF. Interest practice is shown
+**Effort figures** (lead ruling) count study subjects only: the subjects taken for study now. A
+subject no longer taken counts in neither group, so removing an interest subject never turns its
+practice into study results, and a removed study subject's progress comes back if it is added again
+(Codex on #626). This covers active minutes, accuracy
+and the study time chart on the parent dashboard and its PDF, and the answered and accuracy tiles
+on My stats. Healthy habits (quiet-hour sessions, days over the daily limit, rest days) still
+count all practice, because they are about wellbeing and match the daily limit itself. Interest practice is shown
 separately under **For fun** (minutes and accuracy). Interest practice never meets a requirement set
 for a study subject, for example the extra daily goal a low effort score adds in that subject. It
 still keeps the app-wide streak going and earns XP, since rewards accrue as normal.
@@ -383,12 +388,12 @@ still keeps the app-wide streak going and earns XP, since rewards accrue as norm
   fill slots that study subjects cannot.
 - **Flashcards (`learning/flashcard-store.ts`, 20 a day).** Due study cards come before due
   interest cards. New deck cards from interest subjects are added after study ones.
-- **Reminders.** Only ever name a study subject. A pupil with only interest subjects still gets
-  their normal reminder.
+- **Reminders.** Reminders do not name a subject today, so nothing changes. If they ever name
+  one, it must be a study subject.
 - **Parent focus.** A parent may still choose an interest subject as the focus, since that is
   their explicit choice.
-- **Mixed-subject lessons.** A subject's own lesson is unchanged. Any lesson drawn from several
-  subjects picks from study subjects first.
+- **Mixed-subject lessons.** Every lesson today is from one subject or topic, so nothing changes.
+  Any future lesson drawn from several subjects must pick from study subjects first.
 
 **Data.** The kind is a new column, `enrolments.kind` (`study` or `interest`, default `study`,
 with a check constraint). It appears in the family data download. Existing enrolments become
@@ -406,7 +411,7 @@ with a check constraint). It appears in the family data download. Existing enrol
 - `PATCH /v1/students/:id/enrolments/:subjectId` takes `kind`.
 - Every enrolment the API returns carries `kind`.
 
-**Web (W).**
+**Web (built in W34).**
 
 - Add an interest subject in My subjects (interest only), and Remove for an interest subject.
 - The Study or Interest choice on the parent's Add a subject form.

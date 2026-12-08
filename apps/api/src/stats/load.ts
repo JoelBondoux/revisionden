@@ -4,7 +4,15 @@
  */
 import { asc, eq, isNotNull, and } from 'drizzle-orm';
 import type { ActivityEvent, DayXp, StatsAnswer } from '@revisionden/core';
-import { attempts, dailyXp, flashcards, items, topics, type Database } from '@revisionden/db';
+import {
+  attempts,
+  dailyXp,
+  enrolments,
+  flashcards,
+  items,
+  topics,
+  type Database,
+} from '@revisionden/db';
 import { getProgress } from '../learning/progress';
 import { loadReminderSettings } from '../notifications/runner';
 import { limitOn, loadLimitContext } from '../daily-limit/state';
@@ -19,6 +27,10 @@ export interface StudentStatsData {
   settings: ReminderSettings;
   /** The student's daily limit in minutes on a local date (workstream K7). */
   limitOn?: (day: string) => number;
+  /** F36: subjects taken just for interest, kept out of grades and study effort figures. */
+  interestSubjects?: ReadonlySet<string>;
+  /** F36: subjects taken for study now; only these count in grades and study effort figures. */
+  studySubjects?: ReadonlySet<string>;
 }
 
 export async function loadStatsData(
@@ -83,9 +95,18 @@ export async function loadStatsData(
     })),
   ];
 
+  const enrolled = await db
+    .select({ subjectId: enrolments.subjectId, kind: enrolments.kind })
+    .from(enrolments)
+    .where(eq(enrolments.studentId, studentId));
+  const ofKind = (kind: 'study' | 'interest') =>
+    new Set(enrolled.filter((e) => e.kind === kind).map((e) => e.subjectId));
+
   return {
     answers,
     activity,
+    interestSubjects: ofKind('interest'),
+    studySubjects: ofKind('study'),
     days,
     streak: { current: streak.current, best: streak.best },
     topicTitles,

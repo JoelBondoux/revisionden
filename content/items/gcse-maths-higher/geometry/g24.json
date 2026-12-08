@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g24-0101",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "short_answer",
     "difficulty": 1,
@@ -77,14 +78,15 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:52:12Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfbEYzCuWLUKIKhk5FPXNMVNP4fR): unsupported_claim (hint): The hint states the sign convention 'Right and up are positive; left and down are negative.' This is a factual claim about coordinate/vector directions, but no quoted source states this.; unsupported_claim (explanation): The explanation states 'Right is positive x and down is negative y', which is a factual claim about coordinate/vector directions not supported by any quoted source. | run 2 (chatcmpl-EsfbGI1vuwWuHlLrey2xTasIPEHJi): unsupported_claim (hint): The hint states that right and up are positive and left and down are negative. This is a factual claim about the coordinate convention, but no quoted source provided states this.; unsupported_claim (explanation): The explanation states that right is positive x and down is negative y. This factual claim about coordinate directions is not stated by the quoted sources."
+          "at": "2026-12-08T06:32:09Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj25dNUbVbSkxMxFWNabXxBypuNN): no problems found; relied on standard result gcse-maths-result-column-vector-directions (declared fact 1) | run 2 (chatcmpl-Esj26aXm2d9NxcfhQZTev61NDIOFy): ambiguity (prompt): The prompt says 'Write the translation as a vector (x, y)', which uses coordinate-pair notation rather than the standard GCSE column-vector notation usually meant by 'vector'. A student could reasonably give (4,-3) as intended or wonder whether a column vector is required.; not counted: unsupported_claim (hint) backed by declared_fact 1 (standard result gcse-maths-result-column-vector-directions): The hint states 'Right and up are positive; left and down are negative.' This is a factual claim about vector directions that is not supported by the quoted sources here, though it matches the declared standard result.; not counted: unsupported_claim (explanation) backed by declared_fact 1 (standard result gcse-maths-result-column-vector-directions): The explanation states 'Right is positive x and down is negative y'. This is a factual claim about vector directions that is not supported by the quoted sources here, though it matches the declared standard result.; relied on standard result gcse-maths-result-column-vector-directions (declared fact 1)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-g24-0102",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "short_answer",
     "difficulty": 1,
@@ -505,6 +507,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0107",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -595,6 +598,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0108",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,
@@ -678,6 +682,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0109",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,
@@ -761,6 +766,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0110",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,
@@ -836,8 +842,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:52:18Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfbJqWEnh0Ftwr3pigmpZJjNfbwj): unsupported_claim (explanation): The explanation states 'The x part is 5, so it moves 5 units right.' This makes a factual claim about how to interpret the first component of the vector, but no quoted source states that the x component gives the horizontal movement or that positive 5 means right.; unsupported_claim (hint): The hint 'Look at the first number.' relies on the factual idea that the first component of the vector determines the required movement here, but no quoted source supports that interpretation rule. | run 2 (chatcmpl-EsfbMZM4jUNLiC3v3jS5oeMqe8HPC): unsupported_claim (explanation): The explanation claims that the x part of the vector determines a movement of 5 units right ('The x part is 5, so it moves 5 units right.'), but no quoted source states this interpretation rule for vector components.; unsupported_claim (hint): The hint 'Look at the first number.' relies on the unstated factual idea that the first number in the vector gives the horizontal movement, but no quoted source supports that claim."
+          "at": "2026-12-08T06:32:13Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj2AKffxI9A2l2XrMMBJH2F2BlHE): no problems found; relied on standard result gcse-maths-result-column-vector-directions (declared fact 1) | run 2 (chatcmpl-Esj2BquT4YTM4p4DALsjg8Fz6VFWj): unsupported_claim (explanation): The explanation states that the x part is 5, but no quoted source or declared fact supports identifying 5 specifically as the x-part of the written vector (5, 0). The declared fact is about a column vector with top and bottom entries, not this bracket notation.; unsupported_claim (explanation): The explanation states that it moves 5 units right. While the answer is correct, this directional interpretation for the written vector notation used here is not supported by a quoted source, and the declared fact only states this for a column vector with top and bottom entries.; relied on standard result gcse-maths-result-column-vector-directions (declared fact 1)"
         }
       ]
     }

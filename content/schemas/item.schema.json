@@ -1885,26 +1885,6 @@
               "required": ["steps"]
             }
           }
-        },
-        {
-          "if": {
-            "required": ["verify"],
-            "properties": {
-              "verify": {
-                "required": ["mode"],
-                "properties": {
-                  "mode": {
-                    "const": "complex"
-                  }
-                }
-              }
-            }
-          },
-          "then": {
-            "not": {
-              "required": ["steps"]
-            }
-          }
         }
       ]
     },
