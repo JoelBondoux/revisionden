@@ -554,7 +554,10 @@ in the notes for the person who approves the item. Tests use recorded fixtures o
 answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
 the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
 the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for
-truth and to report any false or doubtful one as `factual_error`, which counts. Only the sourcing
+truth and to report any false or doubtful one as `factual_error`, which counts. The hint
+instructions in this mode never ask for a quote, and in every scope the prompt says a statement
+the reviewer believes false is always a `factual_error`, never an `unsupported_claim`, so a false
+hint cannot slip through as merely unsourced (lead's stand-in review of #649). Only the sourcing
 kinds are let through there (`unsupported_claim`, and a `computation` that names a rule); a
 factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
 reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted

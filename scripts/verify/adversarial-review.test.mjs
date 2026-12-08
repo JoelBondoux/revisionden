@@ -1175,6 +1175,29 @@ test('in answer-path mode either run reporting a false hint fails the two-run re
   assert.match(both.check.notes, /claim scope answer-path/);
 });
 
+// Lead, 2026-12-08 (stand-in review of #649): in answer-path mode the hint text must not also
+// say a new fact needs a quote (unsupported_claim), or a false hint could be reported as
+// unsupported and then let through. A false statement is a factual_error in every scope.
+test('in answer-path mode the hint prompt never asks for a quote, and a false statement is always factual_error', () => {
+  const withHint = { ...item, hint: 'Fixture hint.' };
+  const strict = reviewPrompt(withHint);
+  const scopedPrompt = reviewPrompt(withHint, { claimScope: 'answer-path' });
+  const hintText = (p) => p.prompt.split('\n').find((line) => line.startsWith('The hint is'));
+  assert.match(hintText(strict), /needs a quoted source like any other \(unsupported_claim\)/);
+  assert.doesNotMatch(hintText(scopedPrompt), /needs a quoted source/);
+  assert.doesNotMatch(hintText(scopedPrompt), /unsupported_claim/);
+  assert.match(
+    hintText(scopedPrompt),
+    /needs no quoted source, but check every fact in it for truth/,
+  );
+  for (const { system } of [strict, scopedPrompt]) {
+    assert.match(
+      system,
+      /A statement you believe false is always a factual_error, never an unsupported_claim, whatever the claim scope and whether or not it has a source\./,
+    );
+  }
+});
+
 test('in answer-path mode the prompt asks for every hint and explanation fact to be checked for truth', () => {
   const withHint = { ...item, hint: 'Fixture hint.' };
   const strict = reviewPrompt(withHint);
