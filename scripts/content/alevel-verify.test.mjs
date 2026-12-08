@@ -455,7 +455,7 @@ test('an indefinite integral can state the domain it is meant on, open at either
 
 test('a worked item in complex mode gets no ordinary working check until working reads that mode', () => {
   const complex = worked(
-    { method: 'expression', expression: 'conj(3 + 4i)', domain: 'complex' },
+    { method: 'expression', expression: 'conj(3 + 4i)', mode: 'complex' },
     { expression: '3 - 4i' },
   );
   assert.ok(schemaOk(complex), JSON.stringify(validators.item.errors));

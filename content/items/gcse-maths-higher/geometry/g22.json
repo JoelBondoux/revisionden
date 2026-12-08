@@ -92,8 +92,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:46Z",
-          "notes": "no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
+          "at": "2026-12-08T02:52:05Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esfb9dg8gS11JgXyB53XCQRU2KgDE): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.) | run 2 (chatcmpl-EsfbANxgGirmOn5HyU1mtiMpkomfA): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
         }
       ]
     }
@@ -1065,8 +1065,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:01Z",
-          "notes": "no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
+          "at": "2026-12-08T02:52:08Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfbCfkL11Isapn3UGHMyAXqLBWm0): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.) | run 2 (chatcmpl-EsfbDCBV2EJPO4OMNKvq3PrE5ziGv): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
         }
       ]
     }
