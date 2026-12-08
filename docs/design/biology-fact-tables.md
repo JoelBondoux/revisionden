@@ -124,14 +124,16 @@ the first draft, **4 of 53 rows restate a DfE line**; in the second, 3 of 57. Th
 The lead's rulings (2026-12-08). Terms as read are in
 `docs/research/biology-sources-terms-2026-12.md`.
 
-| Source                                            | Ruling                                                                                                                                                                                                                                  |
-| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DfE subject content, gov.uk                       | Permitted (Open Government Licence v3.0).                                                                                                                                                                                               |
-| NHS website (nhs.uk)                              | Permitted for draft and checking work: short quotes, with its attribution line; third-party material and images excluded. **No NHS-cited row ships to families until the owner's solicitor has looked at clause 3.6 of the NHS terms.** |
-| OpenStax                                          | **Ruled out.** Non-commercial share-alike licence and an explicit ban on AI use. Nothing from it is used.                                                                                                                               |
-| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | Opened by the owner; terms read (public domain text with credit, no AI clause found, MedlinePlus's encyclopedia excluded). **Awaiting the lead's ruling**; no subject content read.                                                     |
-| HSE, NICE                                         | Not opened.                                                                                                                                                                                                                             |
-| AQA, Oak                                          | Never.                                                                                                                                                                                                                                  |
+| Source                                 | Ruling                                                                                                                                                                                                                                                        |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DfE subject content, gov.uk            | Permitted (Open Government Licence v3.0).                                                                                                                                                                                                                     |
+| NHS website (nhs.uk)                   | Permitted for draft and checking work: short quotes, with its attribution line; third-party material and images excluded. **No NHS-cited row ships to families until the owner's solicitor has looked at clause 3.6 of the NHS terms.**                       |
+| OpenStax                               | **Ruled out.** Non-commercial share-alike licence and an explicit ban on AI use. Nothing from it is used.                                                                                                                                                     |
+| NHGRI (genome.gov)                     | **Permitted**, text only. Credit "Courtesy: National Human Genome Research Institute" with a link. Skip anything carrying a third-party credit line.                                                                                                          |
+| National Cancer Institute (cancer.gov) | **Permitted**, text only. Credit the National Cancer Institute and link to the page by its title.                                                                                                                                                             |
+| MedlinePlus (medlineplus.gov)          | **Permitted**, text only, and only pages with no copyright label; never its medical encyclopedia, drug or supplement pages or images. The "no copyright label" check is recorded with each quote. Credit "Source: MedlinePlus, National Library of Medicine." |
+| HSE, NICE                              | Not opened.                                                                                                                                                                                                                                                   |
+| AQA, Oak                               | Never.                                                                                                                                                                                                                                                        |
 
 Rules that go with them:
 
@@ -141,6 +143,11 @@ Rules that go with them:
   "owner-attested" route: the owner's knowledge alone never makes content. Such rows stay listed
   so a source can be added later. Rows 16 and 17 of the first batch (Petri dish taping, 25 °C)
   are there now.
+- **The DfE bullet still says what is in the course.** A US or NHS source shows that a fact is
+  true; it does not show that the fact belongs in GCSE Biology. Every row hangs on a DfE leaf for
+  that.
+- **For the owner's solicitor**, alongside the NHS clause: "public domain under U.S. law" is about
+  US copyright, so whether anything more is needed to use those texts in the UK.
 - **An NHS quote is evidence, shown as a quote.** The NHS terms forbid naming the NHS as the
   source of adapted wording, so a row's own sentence is never presented as the NHS's words (see
   the research note).

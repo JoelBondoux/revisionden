@@ -6,14 +6,14 @@ front-matter page (see OpenStax below). Rulings are the lead's, 2026-12-08.
 
 ## Summary
 
-| Source                                            | Ruling                                                | Why                                                                                    |
-| ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| gov.uk documents                                  | **Permitted**                                         | Open Government Licence v3.0                                                           |
-| NHS website (nhs.uk)                              | **Permitted**, with the rules below                   | Open Government Licence under its own terms; no AI clause found                        |
-| OpenStax (openstax.org)                           | **Ruled out** by the lead                             | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
-| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | Terms read 2026-12-08; **awaiting the lead's ruling** | Public domain text with credit; third-party material excluded; no AI clause found      |
-| HSE, NICE                                         | Not opened, terms not read                            | Not asked for yet                                                                      |
-| AQA, Oak                                          | Never                                                 | Decision 0014 and the lead's ruling                                                    |
+| Source                                            | Ruling                                              | Why                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| gov.uk documents                                  | **Permitted**                                       | Open Government Licence v3.0                                                           |
+| NHS website (nhs.uk)                              | **Permitted**, with the rules below                 | Open Government Licence under its own terms; no AI clause found                        |
+| OpenStax (openstax.org)                           | **Ruled out** by the lead                           | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below | Public domain text with credit; third-party material excluded; no AI clause found      |
+| HSE, NICE                                         | Not opened, terms not read                          | Not asked for yet                                                                      |
+| AQA, Oak                                          | Never                                               | Decision 0014 and the lead's ruling                                                    |
 
 ## NHS website
 
@@ -91,7 +91,7 @@ fetched once, before the robots file had been read, and nothing but its licence 
 ## US government sites: NHGRI, MedlinePlus, NCI
 
 The owner opened these three hosts on 2026-12-08. Only their copyright or reuse pages and robots
-files were read; **no subject content has been read**, pending the lead's ruling.
+files were read for this section.
 
 | Site                                          | Page read                                                                              | What it says                                                                                                                                                                                                                                                                            | Exceptions                                                                                                                                                                                                                        | AI or text-mining clause                          | Credit asked for                                                                                                        |
 | --------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -102,7 +102,16 @@ files were read; **no subject content has been read**, pending the lead's ruling
 Page hashes as fetched (SHA-256): genome.gov `62b0b55c…c7f6dc`, MedlinePlus `46df3760…afdd5b`,
 cancer.gov `e8a33b79…2d1b35`.
 
-Points for the ruling:
+**Lead's ruling, 2026-12-08:** all three are permitted as official citation sources for biology
+fact rows, **text only** (no images or graphics). genome.gov: credit "Courtesy: National Human
+Genome Research Institute" with a link; skip anything carrying a third-party credit line.
+cancer.gov: credit the National Cancer Institute and link by title. medlineplus.gov: only pages
+with no copyright label, never the A.D.A.M. encyclopedia, drug or supplement monographs or images;
+record the "no copyright label" check with each quote; credit "Source: MedlinePlus, National
+Library of Medicine." Same standard as DfE and NHS quotes: the source states the fact in its own
+words. The US-law point below goes to the owner's solicitor with the NHS clause.
+
+Points raised for the ruling:
 
 - All three are US federal sites whose own text is public domain, with a requested credit. None
   reserves rights against AI use on the pages read.

@@ -11,7 +11,9 @@
       source. A biology fact row would hold a short word-for-word NHS quote as its citation while
       the row's own sentence is ours. The lead accepted that reading for draft and checking work
       (2026-12-08) and ruled that **no NHS-cited row ships to families until the owner's
-      solicitor has looked at clause 3.6**. Not settled: a legal question. Paths:
+      solicitor has looked at clause 3.6**. Also for the solicitor (lead, same day): three US
+      government sites are permitted text sources and call their text "public domain" under US
+      law; whether anything more is needed to use it in the UK. Not settled: legal questions. Paths:
       `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
 - [ ] **Rights notice (L18): solicitor review.** The root `LICENSE`
       and terms of use 1.1 section 8 (all rights reserved; no copying, AI training or text and
