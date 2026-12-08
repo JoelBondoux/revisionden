@@ -87,7 +87,26 @@ How each tree is made (the same for all three sciences):
   quotes exact on their stated page.
 - Draft. Tier flags provisional.
 
-Chemistry and Biology: not built yet. The Combined Science subject (how it draws on the three
+### Chemistry (`content/topic-trees/gcse-chemistry-aqa.json`, 2026-12-08)
+
+- 9 topics, 45 groups, 161 leaves (DfE pages 21 to 32).
+- 23 leaves are Higher only. 19 are wholly underlined; 4 are underlined except for a superscript
+  or the maths reference in brackets and are treated as wholly Higher (DfE-C7.4.1, C7.5.1,
+  C7.7.2, C7.7.5). 3 are part Higher (DfE-C3.1.3 and C3.1.4: half equations and ionic equations;
+  C5.3.3: only the maths reference "4e" is underlined, read as the tangent part of the skill).
+- 43 leaves are separate-only. All 118 chemistry bullets of the combined document are matched;
+  one is a shorter version of DfE-C2.5.4 (Combined stops at atoms), so that leaf is in Combined
+  and has a separate-only learning point for nanoparticles.
+- Three quotes are a clean part of the bullet, because subscripts and superscripts do not
+  survive text extraction (DfE-C7.4.1, C7.5.1, C8.2.2). DfE-C7.5.2 ends with a comma in the DfE
+  document; DfE-C6.3.4 has the DfE's slip "arew".
+- Quote check (`pnpm content:quote-check --only gcse-chemistry-aqa`), 2026-12-08: pass; all 161
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+Biology: not built yet. One thing found already: the combined document has a biology bullet
+("understand and use percentiles") that the single-science document does not, so the single
+tree is not quite a superset. The Combined Science subject (how it draws on the three
 trees) is not built yet either.
 
 ## Open
@@ -102,7 +121,7 @@ trees) is not built yet either.
 
 ## Planned order
 
-1. Topic trees: Physics (done, draft), then Chemistry and Biology.
+1. Topic trees: Physics and Chemistry (done, draft), then Biology.
 2. Physics calculations from the DfE equation list: standard results, then engine-checked
    template items, Foundation and Higher.
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the

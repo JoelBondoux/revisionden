@@ -26,10 +26,27 @@ const SCIENCES = [
     topics: 10,
     leaves: 123,
     higher: 23,
-    split: 2,
+    // Partly underlined bullets: a learning point for both tiers and a Higher one.
+    partHigher: ['gcse-physics-1-2-4', 'gcse-physics-3-3-3'],
     separate: 36,
     // 3.3.3: Combined has only the first half; the Higher half is separate-only.
     separatePoints: ['gcse-physics-3-3-3-lp-higher'],
+  },
+  {
+    subject: 'gcse-chemistry',
+    name: 'Chemistry',
+    spec_code: '8462',
+    tree: 'gcse-chemistry-aqa',
+    letter: 'C',
+    topics: 9,
+    leaves: 161,
+    // 19 wholly underlined, and 4 underlined but for a superscript or a maths reference
+    // (7.4.1, 7.5.1, 7.7.2, 7.7.5).
+    higher: 23,
+    partHigher: ['gcse-chemistry-3-1-3', 'gcse-chemistry-3-1-4', 'gcse-chemistry-5-3-3'],
+    separate: 43,
+    // 2.5.4: Combined stops at atoms; nanoparticles are separate-only.
+    separatePoints: ['gcse-chemistry-2-5-4-lp-separate'],
   },
 ];
 
@@ -107,20 +124,20 @@ for (const s of SCIENCES) {
   test(`${s.name} Higher-only, split and separate-only counts match the DfE documents`, () => {
     const nodes = all().map(({ node }) => node);
     assert.equal(nodes.filter((n) => n.higher_only).length, s.higher);
-    const split = nodes.filter((n) => n.learning_points);
-    assert.equal(split.length, s.split);
-    for (const n of split) {
-      assert.equal(n.higher_only, undefined, `${n.id} is only partly Higher`);
-      assert.deepEqual(
-        n.learning_points.map((p) => p.tier ?? 'both'),
-        ['both', 'higher'],
-        n.id,
-      );
+    const points = nodes.flatMap((n) => n.learning_points ?? []);
+    const partHigher = nodes.filter((n) => n.learning_points?.some((p) => p.tier === 'higher'));
+    assert.deepEqual(
+      partHigher.map((n) => n.id),
+      s.partHigher,
+    );
+    for (const n of nodes.filter((x) => x.learning_points)) {
+      assert.equal(n.higher_only, undefined, `${n.id} is only partly Higher or partly separate`);
+      assert.equal(n.learning_points.length, 2, n.id);
+      assert.deepEqual(n.learning_points[0], { id: `${n.id}-lp-core` }, n.id);
     }
     assert.equal(nodes.filter((n) => n.separate_only).length, s.separate);
-    const points = split.flatMap((n) => n.learning_points).filter((p) => p.separate_only);
     assert.deepEqual(
-      points.map((p) => p.id),
+      points.filter((p) => p.separate_only).map((p) => p.id),
       s.separatePoints,
     );
   });
