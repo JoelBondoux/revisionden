@@ -82,6 +82,26 @@ use") OpenStax is **not usable**, and no book content has been or will be read. 
 preface page sits under `/books/`, which the robots file bars to one named AI crawler; it was
 fetched once, before the robots file had been read, and nothing but its licence lines was used.
 
+## First test: do NHS pages state the reworded rows?
+
+Read 2026-12-08, after the lead's ruling: `nhs.uk/conditions/cancer/` (page last reviewed 27 May
+2025), `nhs.uk/conditions/benign-brain-tumour/` (27 February 2025) and the stem cell transplant
+pages `nhs.uk/conditions/stem-cell-transplant/risks/` and `/what-happens/`.
+
+| Row | Draft fact                                                           | What the NHS page says, in its own words                                                                                                                                 | Covered?                                                                                                   |
+| --- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| 27  | Benign tumours stay in one place; malignant ones spread (metastasis) | "Sometimes cancer spreads from one place to another. This is called secondary cancer, or metastasis." Benign tumours "are less likely to spread than cancerous tumours." | Half. Spread and the word metastasis: yes. "Stays in one place": no, the NHS says "less likely to spread". |
+| 33  | Rejection and infection risks depend on the source of the cells      | "If you had a transplant that used stem cells from a donor, there is a risk the transplanted cells may attack the other cells in your body."                             | Not as worded. That is the donated cells attacking the patient, not the patient rejecting them.            |
+| 24  | Animal cells differentiate early; some adult stem cells remain       | Nothing found                                                                                                                                                            | No                                                                                                         |
+| 30  | Adult stem cells are multipotent, not pluripotent                    | Nothing found                                                                                                                                                            | No                                                                                                         |
+| 32  | Stem cells could treat diabetes or paralysis                         | Nothing found (the pages are about transplants for blood and bone marrow conditions)                                                                                     | No                                                                                                         |
+
+So of the five rows the NHS website might have covered, it states **half of one**. Two lessons:
+NHS pages are patient advice and seldom state textbook biology; and checking a row against a
+source can show the row itself is too absolute (row 27 would need splitting and softening, then
+the owner's eye again). With OpenStax ruled out, most cell-biology rows have no permitted source
+yet.
+
 ## Rows with no permitted source
 
 Lead's ruling: they stay draft, are listed so a source can be added later, and are excluded from
