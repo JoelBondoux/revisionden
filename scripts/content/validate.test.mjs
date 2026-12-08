@@ -469,6 +469,26 @@ test('a fully checked verified item passes', async () => {
   assert.deepEqual(await check([item]), []);
 });
 
+// Lead ruling 2026-12-01: a verified item needs a two-run review pass (docs/VERIFICATION.md); a
+// pass recorded from a single run is checked again under the two-run rule first.
+test('a verified item whose review passed in a single run fails', async () => {
+  const v = verified({ maths: true });
+  const item = {
+    ...numericItem,
+    citations: [quotedCitation()],
+    verification: {
+      ...v,
+      checks: v.checks.map((c) =>
+        c.name === 'adversarial-review' ? { ...c, notes: 'no problems found' } : c,
+      ),
+    },
+  };
+  assert.match(
+    messages(await check([item])),
+    /verified items need a two-run adversarial review pass/,
+  );
+});
+
 test('a verified item whose citations have no quote fails', async () => {
   const item = { ...numericItem, verification: verified({ maths: true }) };
   assert.match(messages(await check([item])), /verified content needs a quote in every citation/);
@@ -1269,4 +1289,28 @@ test('a question with code keeps the program out of the prompt', async () => {
     await codeErrors({ prompt: 'What does this print?\n\nprint(1)' }),
     /the prompt has a line break; the program belongs in code/,
   );
+});
+
+test('an item that still gives the engine mode in verify.domain is told where it goes, through content validation', async () => {
+  // The schema refuses verify.domain here, and validation stops at schema errors, so the message
+  // that says what to write has to be among them (Codex on #602).
+  const old = {
+    ...numericItem,
+    id: 'old-mode',
+    verify: { ...numericItem.verify, domain: 'complex' },
+  };
+  const errors = await validateContent(content({ items: [at('items/b.json', old)] }), {
+    checkMaths: fakeEngine(),
+  });
+  const mine = errors.filter((e) => e.id === 'old-mode');
+  assert.ok(
+    mine.some(
+      (e) =>
+        e.file === 'items/b.json' &&
+        e.message === 'verify.domain is a set of values, not a mode: write verify.mode: "complex"',
+    ),
+    messages(errors),
+  );
+  // Said once, not twice.
+  assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
 });

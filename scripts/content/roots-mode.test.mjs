@@ -1,4 +1,4 @@
-// Roots of polynomials (workstream S7): an item opts in with verify.domain: "roots". Only then
+// Roots of polynomials (workstream S7): an item opts in with verify.mode: "roots". Only then
 // does the maths engine read roots(p, x, expression) and transformed(p, x, m x + c, w); every other
 // item is sent as before.
 import { test } from 'node:test';
@@ -24,7 +24,7 @@ const sumOfSquares = {
   type: 'numeric',
   prompt: 'The roots of x³ − 2x² + 5x − 7 = 0 are α, β and γ. Find the value of α² + β² + γ².',
   answer: { value: '-6' },
-  verify: { expression: `roots(${CUBIC}, x, alpha^2 + beta^2 + gamma^2)`, domain: 'roots' },
+  verify: { expression: `roots(${CUBIC}, x, alpha^2 + beta^2 + gamma^2)`, mode: 'roots' },
 };
 const newEquation = {
   ...base,
@@ -35,7 +35,7 @@ const newEquation = {
   verify: {
     method: 'expression',
     expression: `transformed(${CUBIC}, x, 2x, w) = 0`,
-    domain: 'roots',
+    mode: 'roots',
   },
   steps: ['(w/2)^3 - 2(w/2)^2 + 5(w/2) - 7 = 0', 'w^3 - 4w^2 + 20w - 56 = 0'],
 };
@@ -48,7 +48,7 @@ const inLetters = {
   verify: {
     method: 'expression',
     expression: 'roots(x^2 + p x + q, x, alpha^2 + beta^2)',
-    domain: 'roots',
+    mode: 'roots',
   },
 };
 
@@ -75,7 +75,7 @@ test('roots items are sent to the engine as roots kinds, with steps as roots wor
       id: 'fm-r-2#steps',
       kind: 'working',
       lines: newEquation.steps,
-      expected: { domain: 'roots', expression: `transformed(${CUBIC}, x, 2x, w) = 0` },
+      expected: { mode: 'roots', expression: `transformed(${CUBIC}, x, 2x, w) = 0` },
     },
     {
       id: 'fm-r-3',
@@ -97,7 +97,7 @@ test('the schema refuses a form, or the solve method, with the roots opt-in', ()
   const solve = {
     ...inLetters,
     answer: { solutions: ['1'] },
-    verify: { method: 'solve', equation: 'x = 1', domain: 'roots' },
+    verify: { method: 'solve', equation: 'x = 1', mode: 'roots' },
   };
   assert.notDeepEqual(errorsFor(solve), []);
 });

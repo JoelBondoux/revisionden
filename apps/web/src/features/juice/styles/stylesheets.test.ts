@@ -193,3 +193,27 @@ describe('the page transitions with reduced motion', () => {
     expect(read('../transitions/PageTransition.tsx')).toContain(`import './transitions.css';`);
   });
 });
+
+// J21 (W21b painted sweep, lead: first looks a new pupil meets): Doodle Diary and Sticker Book give
+// each answer a drop shadow of their own, and that rule outranked the arena's focus ring (also a
+// box-shadow), so a keyboard user could not see which answer was focused. The focus ring now wins
+// in every look, and no look may take it back with an !important shadow of its own.
+describe('the focused answer', () => {
+  const arena = read('../../../design/arena.css');
+
+  it('shows the focus ring in every look, whatever shadow the look gives its answers', () => {
+    expect(arena).toMatch(
+      /\.answer-option:has\(input:focus-visible\)\s*\{[^}]*box-shadow: var\(--focus-ring\) !important;/,
+    );
+  });
+
+  it.each(EFFECT_STYLE_IDS)(
+    'is never given an !important shadow by %s, except a marked answer',
+    (id) => {
+      for (const [, selector, body] of read(`${id}.css`).matchAll(/([^{}]*)\{([^}]*)\}/g)) {
+        if (!selector!.includes('.answer-option') || selector!.includes('--right')) continue;
+        expect(body, selector!.trim()).not.toMatch(/box-shadow:[^;]*!important/);
+      }
+    },
+  );
+});

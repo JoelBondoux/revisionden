@@ -3,12 +3,16 @@
     "id": "gcse-maths-h-r9-0101",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-r9-lp-multiplier",
     "expected_seconds": 25,
     "prompt": "Write down the decimal multiplier for an increase of 8%.",
-    "answer": { "value": "1.08" },
-    "verify": { "expression": "1 + 8/100" },
+    "answer": {
+      "value": "1.08"
+    },
+    "verify": {
+      "expression": "1 + 8/100"
+    },
     "marks": 1,
     "explanation": "After an 8% increase you have 100% + 8% = 108% of the amount. 108% as a decimal is 1.08.",
     "hint": "What percentage of the amount do you have after the increase? Write it as a decimal.",
@@ -100,8 +104,13 @@
     "learning_point": "gcse-maths-h-r9-lp-multiplier",
     "expected_seconds": 35,
     "prompt": "A price of £45 is reduced by 20%. Work out the new price.",
-    "answer": { "value": "36", "unit": "£" },
-    "verify": { "expression": "45 * 0.8" },
+    "answer": {
+      "value": "36",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "45 * 0.8"
+    },
     "marks": 1,
     "explanation": "A 20% reduction leaves 80%. 0.8 × 45 = 36, so the new price is £36.",
     "hint": "What percentage is left after a 20% reduction? Multiply by it as a decimal.",
@@ -189,12 +198,17 @@
     "id": "gcse-maths-h-r9-0103",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r9-lp-multiplier",
     "expected_seconds": 40,
     "prompt": "A house was worth £120 000. Its value is now 160% of what it was. Work out its value now.",
-    "answer": { "value": "192000", "unit": "£" },
-    "verify": { "expression": "120000 * 1.6" },
+    "answer": {
+      "value": "192000",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "120000 * 1.6"
+    },
     "marks": 1,
     "explanation": "160% as a decimal is 1.6. 1.6 × 120 000 = 192 000, so the house is now worth £192 000.",
     "hint": "Write 160% as a decimal and multiply.",
@@ -286,8 +300,13 @@
     "learning_point": "gcse-maths-h-r9-lp-express-percentage",
     "expected_seconds": 30,
     "prompt": "Write 18 as a percentage of 72.",
-    "answer": { "value": "25", "unit": "%" },
-    "verify": { "expression": "18/72 * 100" },
+    "answer": {
+      "value": "25",
+      "unit": "%"
+    },
+    "verify": {
+      "expression": "18/72 * 100"
+    },
     "marks": 1,
     "explanation": "18/72 = 1/4, and 1/4 = 25%.",
     "hint": "Make a fraction of 18 over 72, then change it to a percentage.",
@@ -379,8 +398,13 @@
     "learning_point": "gcse-maths-h-r9-lp-express-percentage",
     "expected_seconds": 35,
     "prompt": "A test is marked out of 40. A student scores 34. What percentage did they score?",
-    "answer": { "value": "85", "unit": "%" },
-    "verify": { "expression": "34/40 * 100" },
+    "answer": {
+      "value": "85",
+      "unit": "%"
+    },
+    "verify": {
+      "expression": "34/40 * 100"
+    },
     "marks": 1,
     "explanation": "34/40 = 0.85, and 0.85 = 85%.",
     "hint": "Write the score as a fraction of 40, then multiply by 100.",
@@ -468,12 +492,17 @@
     "id": "gcse-maths-h-r9-0106",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r9-lp-express-percentage",
     "expected_seconds": 40,
     "prompt": "A plant grows from 20 cm tall to 27 cm tall. Work out the percentage increase in its height.",
-    "answer": { "value": "35", "unit": "%" },
-    "verify": { "expression": "(27 - 20)/20 * 100" },
+    "answer": {
+      "value": "35",
+      "unit": "%"
+    },
+    "verify": {
+      "expression": "(27 - 20)/20 * 100"
+    },
     "marks": 1,
     "explanation": "The increase is 27 - 20 = 7 cm. As a percentage of the original: 7/20 × 100 = 35%.",
     "hint": "Find the increase first, then write it as a percentage of the original height.",
@@ -561,12 +590,14 @@
     "id": "gcse-maths-h-r9-0107",
     "topic": "gcse-maths-h-r9",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r9-lp-express-percentage",
     "expected_seconds": 40,
     "prompt": "Which is the higher score: 17 out of 20, or 21 out of 25?",
     "options": ["17 out of 20", "21 out of 25", "They are the same"],
-    "answer": { "option": 0 },
+    "answer": {
+      "option": 0
+    },
     "marks": 1,
     "explanation": "17 out of 20 = 17/20 = 85%. 21 out of 25 = 21/25 = 84%. So 17 out of 20 is higher.",
     "hint": "Change both scores to percentages so you can compare them.",
@@ -646,12 +677,18 @@
     "id": "gcse-maths-h-r9-0108",
     "topic": "gcse-maths-h-r9",
     "type": "worked_maths",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-r9-lp-reverse",
     "expected_seconds": 120,
     "prompt": "After a 15% reduction, a jacket costs £68. The price before the reduction was £x. Work out x.",
-    "answer": { "solutions": ["80"] },
-    "verify": { "method": "solve", "equation": "(85/100)*x = 68", "variable": "x" },
+    "answer": {
+      "solutions": ["80"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "(85/100)*x = 68",
+      "variable": "x"
+    },
     "steps": ["(85/100)*x = 68", "x = 68/0.85", "x = 80"],
     "marks": 3,
     "mark_scheme": [
@@ -745,12 +782,17 @@
     "id": "gcse-maths-h-r9-0109",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-r9-lp-reverse",
     "expected_seconds": 60,
     "prompt": "After a 12% increase, a salary is £28 000. Work out the salary before the increase.",
-    "answer": { "value": "25000", "unit": "£" },
-    "verify": { "expression": "28000/1.12" },
+    "answer": {
+      "value": "25000",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "28000/1.12"
+    },
     "marks": 2,
     "mark_scheme": ["M1 for 28 000 ÷ 1.12", "A1 for 25 000"],
     "explanation": "After the increase the salary is 112% of the original. So original = 28 000 ÷ 1.12 = 25 000. Check: 12% of £25 000 is £3000, and 25 000 + 3000 = 28 000.",
@@ -839,12 +881,17 @@
     "id": "gcse-maths-h-r9-0110",
     "topic": "gcse-maths-h-r9",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r9-lp-reverse",
     "expected_seconds": 45,
     "prompt": "£2500 is invested at 3% simple interest per year. How much interest is earned in 4 years?",
-    "answer": { "value": "300", "unit": "£" },
-    "verify": { "expression": "2500 * 0.03 * 4" },
+    "answer": {
+      "value": "300",
+      "unit": "£"
+    },
+    "verify": {
+      "expression": "2500 * 0.03 * 4"
+    },
     "marks": 1,
     "explanation": "3% of £2500 is 0.03 × 2500 = £75 each year. Over 4 years: 4 × 75 = £300.",
     "hint": "Find the interest for one year, then multiply by the number of years.",
@@ -1174,6 +1221,93 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:49:14Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r9-0114",
+    "topic": "gcse-maths-h-r9",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-r9-lp-reverse",
+    "expected_seconds": 30,
+    "prompt": "After a 25% increase, a price is £100. Which calculation gives the price before the increase?",
+    "options": ["100 ÷ 1.25", "100 × 1.25", "100 × 0.75", "100 - 25"],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "A 25% increase multiplies the original price by 1.25. To undo it, divide by 1.25: original = 100 ÷ 1.25 (= £80).",
+    "hint": "The increase multiplied the original by a number. What undoes that?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R9",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R9",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 9 (page 8)",
+        "quote": "interpret percentages and percentage changes as a fraction or a decimal, and interpret these multiplicatively",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement R9, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:25Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 8 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:02:44Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:02:47Z",
+          "notes": "unsupported_claim (explanation): The explanation states specific mathematical claims: 'A 25% increase multiplies the original price by 1.25' and 'To undo it, divide by 1.25'. These claims are mathematically correct, but the only quoted source says to 'interpret percentages and percentage changes as a fraction or a decimal, and interpret these multiplicatively'; it does not explicitly support these stated rules, and source 1 is location-only so cannot support factual claims.; confidence medium"
         }
       ]
     }

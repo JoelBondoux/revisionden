@@ -96,7 +96,7 @@
     "id": "gcse-maths-h-a7-0102",
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a7-lp-evaluate",
     "expected_seconds": 30,
     "prompt": "g(x) = x^2 + 1. Work out g(-3).",
@@ -189,7 +189,7 @@
     "id": "gcse-maths-h-a7-0103",
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a7-lp-evaluate",
     "expected_seconds": 30,
     "prompt": "h(x) = (x + 6)/2. Work out h(-10).",
@@ -667,7 +667,7 @@
     "id": "gcse-maths-h-a7-0108",
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 45,
     "prompt": "f(x) = 2x + 1 and g(x) = x^2. Work out fg(3).",
@@ -760,7 +760,7 @@
     "id": "gcse-maths-h-a7-0109",
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 45,
     "prompt": "f(x) = 2x + 1 and g(x) = x^2. Work out gf(3).",
@@ -853,7 +853,7 @@
     "id": "gcse-maths-h-a7-0110",
     "topic": "gcse-maths-h-a7",
     "type": "worked_maths",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a7-lp-composite",
     "expected_seconds": 60,
     "prompt": "f(x) = 3x - 2 and g(x) = x + 4. Find fg(x). Give your answer in its simplest form.",
@@ -1113,7 +1113,7 @@
     "id": "gcse-maths-h-a7-0113",
     "topic": "gcse-maths-h-a7",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a7-lp-function-cards",
     "expected_seconds": 15,
     "front": "In fg(x), which function is applied first: f or g?",
@@ -1189,6 +1189,184 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:27Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a7-0201",
+    "topic": "gcse-maths-h-a7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a7-lp-composite",
+    "expected_seconds": 180,
+    "prompt": "f(x) = 3x - 1 and g(x) = x^2 + 2. Solve fg(x) = 23. Give your answers as surds.",
+    "answer": { "solutions": ["sqrt(6)", "-sqrt(6)"] },
+    "verify": { "method": "solve", "equation": "3*(x^2 + 2) - 1 = 23", "variable": "x" },
+    "marks": 3,
+    "steps": ["3(x^2 + 2) - 1 = 23", "3x^2 = 18", "x^2 = 6", "x = sqrt(6) or x = -sqrt(6)"],
+    "mark_scheme": [
+      "M1 for fg(x) = 3(x^2 + 2) - 1",
+      "M1 for 3x^2 + 5 = 23 or x^2 = 6",
+      "A1 for x = ±√6"
+    ],
+    "explanation": "fg(x) means apply g first, then f: fg(x) = 3(x^2 + 2) - 1 = 3x^2 + 5. Then 3x^2 + 5 = 23, so 3x^2 = 18, x^2 = 6 and x = √6 or x = -√6.",
+    "hint": "Work out the composite function as one expression first. Which function acts first?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A7",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 7 (page 6)",
+        "quote": "interpret the succession of two functions as a ‘composite function’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A7; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects composite functions with solving an equation, and both roots must be found. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:10Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:01Z",
+          "notes": "model answered \"-1-sqrt(6), -1+sqrt(6)\"; expected \"sqrt(6), -sqrt(6)\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:02Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve 3*(x^2 + 2) - 1 = 23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a7-0202",
+    "topic": "gcse-maths-h-a7",
+    "type": "worked_maths",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a7-lp-inverse",
+    "expected_seconds": 180,
+    "prompt": "f(x) = 4x - 3 and g(x) = (x + 1)/2. Solve f^-1(x) = g(x).",
+    "answer": { "solutions": ["1"] },
+    "verify": { "method": "solve", "equation": "(x + 3)/4 = (x + 1)/2", "variable": "x" },
+    "marks": 3,
+    "steps": ["(x + 3)/4 = (x + 1)/2", "x + 3 = 2x + 2", "x = 1"],
+    "mark_scheme": ["M1 for f^-1(x) = (x + 3)/4", "M1 for (x + 3)/4 = (x + 1)/2", "A1 for x = 1"],
+    "explanation": "To find f^-1, write y = 4x - 3 and make x the subject: x = (y + 3)/4, so f^-1(x) = (x + 3)/4. Then (x + 3)/4 = (x + 1)/2. Multiply both sides by 4: x + 3 = 2x + 2, so x = 1.",
+    "hint": "Find the inverse function first, then set it equal to g(x).",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A7",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 7 (page 6)",
+        "quote": "interpret the reverse process as the ‘inverse function’",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A7; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects finding an inverse function with solving an equation. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:11Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:04Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:08Z",
+          "notes": "unsupported_claim (explanation): The explanation states the specific inverse f^-1(x) = (x + 3)/4 and gives the algebraic derivation. The quoted source only supports the general idea of interpreting the reverse process as the inverse function, not this specific factual claim; no quoted source is provided for these detailed algebraic statements.; unsupported_claim (explanation): The explanation states that setting (x + 3)/4 = (x + 1)/2 and solving gives x = 1. Although this is mathematically correct, the explanation makes specific factual claims not backed by any quoted source, declared fact, or engine check of the explanation itself."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against solve (x + 3)/4 = (x + 1)/2"
         }
       ]
     }

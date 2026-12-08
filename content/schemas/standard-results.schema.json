@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JoelBondoux/revisionden/content/schemas/standard-results.schema.json",
+  "title": "Standard results",
+  "description": "Shared standard results for one subject (S4 declaration pass, lead ruling 2026-12-01): rules declared once, checked once, and referenced by id from the items that rely on them (item relies_on). File: content/standard-results/<subject>.json.",
+  "type": "object",
+  "required": ["subject", "results"],
+  "additionalProperties": false,
+  "properties": {
+    "subject": { "$ref": "#/$defs/id", "description": "Id of a subject in content/subjects/." },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "statement", "ask", "route", "verification"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id", "description": "<subject>-result-<name>." },
+          "statement": {
+            "$ref": "#/$defs/text",
+            "description": "The result in plain words. Items store its SHA-256 (verification.relies_on_hashes), so any edit makes the items that rely on it stale."
+          },
+          "ask": {
+            "$ref": "#/$defs/text",
+            "description": "A neutral question whose answer is the result, for the blind statement at the fact-check stage."
+          },
+          "route": {
+            "enum": ["quote", "engine", "fact-check", "definition"],
+            "description": "How the result is backed, in order of preference: quote (a DfE or gov.uk quote that states it), engine (a maths engine proof), fact-check (the decision-0009 fact-check, run once for the result), definition (a decision-0008 definition, approved individually)."
+          },
+          "engine": {
+            "$ref": "item.schema.json#/properties/facts/items/properties/engine",
+            "description": "For route engine: the maths engine check that proves the result, in the same form as an item fact's engine. The proof only proves the check given, so the owner's sign-off judges that it captures the result."
+          },
+          "citations": { "$ref": "common.schema.json#/$defs/citations" },
+          "needs_human_approval": {
+            "type": "boolean",
+            "description": "Must be true for route definition."
+          },
+          "verification": { "$ref": "common.schema.json#/$defs/verification" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "text": { "type": "string", "minLength": 1 }
+  }
+}
