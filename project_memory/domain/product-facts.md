@@ -177,8 +177,8 @@ Tags: #product #rules #limits #defaults
   "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
   asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
   gravitational potential energy, liquid column pressure); each was re-checked against its
-  unchanged DfE quote and passed both runs. All draft until the owner's sign-off, which
-  only the lead records.
+  unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
+  by the lead as a `human-approval` check on each); all 28 are verified.
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
