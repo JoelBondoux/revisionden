@@ -19,6 +19,8 @@ Each check has an ``id`` and a ``kind``:
   ``parametric_derivative``, ``compose``, ``inverse`` and ``partial_fractions``. The engine
   works the answer out from the function itself. One compared as a number (``at``, or ``lower``
   and ``upper``) takes the same ``tolerance``, rounding and ``form`` as ``value``.
+- ``equation``: ``expected`` and ``given``, each one equation; they must define the same
+  relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
   the A-Level kinds always read it that way.
 - Complex mode (``app/complex_numbers.py``, opt-in): ``complex_value``, ``complex_expression`` and
@@ -39,7 +41,7 @@ from typing import Callable, TextIO
 
 from sympy import N, Rational, sstr
 
-from app import calculus, complex_numbers, facts, functions, partial_fractions
+from app import calculus, complex_numbers, equation, facts, functions, partial_fractions
 from app.cs import facts as cs_facts
 from app.equivalence import (
     are_equivalent, is_zero, parse, parse_equation, reader, solutions_match,
@@ -132,6 +134,14 @@ def _marked_like_a_learner(expected: dict, reading: dict) -> str | None:
     An answer held to a written form is only checked against the near miss: another way of
     writing it would not be in that form.
     """
+    if "equation" in expected:
+        # The same relation written another way (doubled) passes; one side moved by 1 fails.
+        left, _, right = expected["equation"].partition("=")
+        if not check_working([f"2({left}) = 2({right})"], expected).final_answer_correct:
+            return "live marking refuses the equation written another way (both sides doubled)"
+        if check_working([f"{left} = ({right}) + 1"], expected).final_answer_correct:
+            return f"live marking accepts a wrong equation: {left} = ({right}) + 1"
+        return None
     if "expression" not in expected:
         return None
     def accepted(text: str) -> bool:
@@ -253,6 +263,7 @@ KINDS: dict[str, Callable[[dict], str | None]] = {
     **facts.KINDS,
     **cs_facts.KINDS,
     **A_LEVEL,
+    **equation.KINDS,
     **complex_numbers.KINDS,
 }
 
