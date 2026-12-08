@@ -152,6 +152,13 @@ Tags: #product #rules #limits #defaults
   combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
   the single-science document; its content is covered by another leaf, so no leaf was added.
   Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+- GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
+  28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
+  list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
+  Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
+  pressure due to a column of liquid); five are not in the combined-science appendix (moment,
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). All draft:
+  the paid "quote states the result" check and the owner's sign-off are still to come.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted

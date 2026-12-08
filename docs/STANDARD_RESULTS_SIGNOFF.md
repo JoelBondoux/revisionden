@@ -178,3 +178,311 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Checks passed: none
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (1): gcse-maths-h-g13-0109
+
+## gcse-physics-result-force-mass-acceleration
+
+- Statement: Force equals mass multiplied by acceleration.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "force = mass x acceleration"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-kinetic-energy
+
+- Statement: Kinetic energy equals 0.5 multiplied by mass multiplied by speed squared.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "kinetic energy = 0.5 x mass x (speed) 2"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-momentum
+
+- Statement: Momentum equals mass multiplied by velocity.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "momentum = mass x velocity"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-work-done
+
+- Statement: Work done equals force multiplied by distance, where the distance is along the line of action of the force.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "work done = force x distance (along the line of action of the force)"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-power-work-time
+
+- Statement: Power equals work done divided by time.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "power = work done ÷ time"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-efficiency
+
+- Statement: Efficiency equals output energy transfer divided by input energy transfer.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "efficiency = output energy transfer ÷ input energy transfer"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-gravity-force
+
+- Statement: Gravity force equals mass multiplied by the gravity constant, g.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "gravity force = mass x gravity constant (g)"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-gravitational-potential-energy
+
+- Statement: In a gravity field, potential energy equals mass multiplied by height multiplied by the gravity constant, g.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "potential energy = mass x height x gravity constant (g)"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-spring-force
+
+- Statement: The force exerted by a spring equals extension multiplied by spring constant.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "force exerted by a spring = extension x spring constant"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-moment
+
+- Statement: The moment of a force equals force multiplied by distance, where the distance is normal to the direction of the force.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "moment of a force = force x distance (normal to direction of the force)"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-distance-speed-time
+
+- Statement: Distance travelled equals speed multiplied by time.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "distance travelled = speed x time"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-acceleration
+
+- Statement: Acceleration equals change in velocity divided by time.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "acceleration = change in velocity ÷ time"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-wave-speed
+
+- Statement: Wave speed equals frequency multiplied by wavelength.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "wave speed = frequency x wavelength"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-charge-flow
+
+- Statement: Charge flow equals current multiplied by time.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "charge flow = current x time"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-potential-difference
+
+- Statement: Potential difference equals current multiplied by resistance.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "potential difference = current x resistance"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-electrical-power
+
+- Statement: Power equals potential difference multiplied by current, which also equals current squared multiplied by resistance.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "power = potential difference x current = (current) 2 x resistance"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-energy-transferred
+
+- Statement: Energy transferred equals power multiplied by time, which also equals charge flow multiplied by potential difference.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "energy transferred = power x time = charge flow x potential difference"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-density
+
+- Statement: Density equals mass divided by volume.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "density = mass ÷ volume"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-pressure
+
+- Statement: Pressure equals the force normal to a surface divided by the area of that surface.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
+- Quote: "pressure = force normal to a surface ÷ area of that surface"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-uniform-acceleration
+
+- Statement: Final velocity squared minus initial velocity squared equals 2 multiplied by acceleration multiplied by distance.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-specific-heat-capacity
+
+- Statement: Change in thermal energy equals mass multiplied by specific heat capacity multiplied by change in temperature.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "change in thermal energy = m x specific heat capacity x change in temperature"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-specific-latent-heat
+
+- Statement: Thermal energy for a change of state equals mass multiplied by specific latent heat.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "thermal energy for a change of state = m x specific latent heat"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-elastic-energy
+
+- Statement: Energy transferred in stretching equals 0.5 multiplied by spring constant multiplied by extension squared.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "energy transferred in stretching = 0.5 x spring constant x (extension) 2"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-force-on-conductor
+
+- Statement: The force on a conductor carrying a current at right angles to a magnetic field equals magnetic flux density multiplied by current multiplied by length.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-transformer-power
+
+- Statement: Potential difference across the primary coil multiplied by current in the primary coil equals potential difference across the secondary coil multiplied by current in the secondary coil.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "potential difference across primary coil x current in primary coil = potential difference across secondary coil x current in secondary coil"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-transformer-turns
+
+- Statement: Potential difference across the primary coil divided by potential difference across the secondary coil equals the number of turns in the primary coil divided by the number of turns in the secondary coil.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-gas-pressure-volume
+
+- Statement: For a given mass of gas at a constant temperature, pressure multiplied by volume is constant.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
+
+## gcse-physics-result-liquid-column-pressure
+
+- Statement: The pressure due to a column of liquid equals the height of the column multiplied by the density of the liquid multiplied by g.
+- Route: quote
+- Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
+- Quote: "pressure due to a column of liquid = height of column x density of liquid x g"
+- Status: draft
+- Checks passed: quote-check
+- Ready for sign-off: no (needs quote-states-result)
+- Items relying on it (0): none
