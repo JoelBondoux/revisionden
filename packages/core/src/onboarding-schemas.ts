@@ -7,6 +7,7 @@ import { ONBOARDING_YEARS } from './onboarding';
 import {
   AvatarCodeSchema,
   BoardSchema,
+  EnrolmentKindSchema,
   EnrolmentSchema,
   NicknameSchema,
   StudentSchema,
@@ -112,6 +113,24 @@ export const UpdateSubjectChoiceRequestSchema = z
   .refine((v) => v.board !== undefined || v.tier !== undefined, 'Send a board or a tier');
 export type UpdateSubjectChoiceRequest = z.infer<typeof UpdateSubjectChoiceRequestSchema>;
 
+/** PATCH /v1/students/:id/enrolments/:subjectId: a parent may also change the kind (F36). */
+export const ParentUpdateSubjectRequestSchema = z
+  .object({
+    board: BoardSchema.optional(),
+    tier: TierSchema.optional(),
+    kind: EnrolmentKindSchema.optional(),
+  })
+  .strict()
+  .refine(
+    (v) => v.board !== undefined || v.tier !== undefined || v.kind !== undefined,
+    'Send a board, a tier or a kind',
+  );
+export type ParentUpdateSubjectRequest = z.infer<typeof ParentUpdateSubjectRequestSchema>;
+
+/** POST /v1/student/subjects: a pupil adds a subject, always as an interest subject (F36). */
+export const StudentAddSubjectRequestSchema = SubjectChoiceSchema;
+export type StudentAddSubjectRequest = z.infer<typeof StudentAddSubjectRequestSchema>;
+
 /** GET /v1/student/subjects: the student's own subjects and how many are left to check. */
 export const StudentSubjectsSchema = z.object({
   enrolments: z.array(EnrolmentSchema),
@@ -119,8 +138,13 @@ export const StudentSubjectsSchema = z.object({
 });
 export type StudentSubjects = z.infer<typeof StudentSubjectsSchema>;
 
-/** POST /v1/students/:id/subjects: a parent adds a subject after onboarding (E5). */
-export const AddSubjectRequestSchema = SubjectChoiceSchema;
+/**
+ * POST /v1/students/:id/subjects: a parent adds a subject after onboarding (E5), as a study
+ * subject (the default) or an interest subject (F36).
+ */
+export const AddSubjectRequestSchema = SubjectChoiceSchema.extend({
+  kind: EnrolmentKindSchema.default('study'),
+});
 export type AddSubjectRequest = z.infer<typeof AddSubjectRequestSchema>;
 
 /**
