@@ -998,7 +998,15 @@ Tags: #product #rules #limits #defaults
   definition, a passing engine record, or a quoted, not location-only, source by number) is not
   counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
   substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
-  definition or convention; standard rules are declared as facts on the item. A review
+  definition or convention; standard rules are declared as facts on the item. Lead ruling
+  2026-12-08 (#625): an `unsupported_claim` also gives `content` (`fact`, `computation` or
+  `strategy`) and `fact`; a bare computation (content `computation`, empty rule) is never counted,
+  a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
+  a resolving backing (normally a relied-on standard result); a missing or unknown content counts
+  as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
+  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
+  exists (a declared fact at that number, a passing engine record); nothing checks that it states
+  the fact needed. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
