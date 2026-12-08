@@ -87,6 +87,13 @@
       contact details. The wording in `docs/legal/privacy-notice.md` ("ico.org.uk/make-a-complaint,
       or by phone on 0303 123 1113") could not be re-checked: ico.org.uk is blocked from the build
       sessions. Not settled: the product owner will check ico.org.uk personally (decision 0006).
+- [ ] **CIAAW atomic weights and a paid tier.** The chemistry "taken as" relative atomic masses
+      (`content/standard-results/gcse-chemistry.json`) cite CIAAW, whose terms allow free use
+      "for educational purposes" with an acknowledgement and say "For commercial use of this
+      content please contact CIAAW Secretariat" (https://www.ciaaw.org/impressum.htm, read
+      2026-12-08). `docs/PRICING.md` plans an optional paid tier. Not settled: the owner asks
+      CIAAW before any paid tier launches; the lead has told the owner. Also needed: CIAAW's
+      acknowledgement on the credits page (workstreams L and W).
 - [ ] **Combined Science and the build rule.** `docs/CONTENT_PLAN.md` "Initial subject set" leaves
       out GCSE Combined Science, which `project_memory/domain/product-facts.md` and
       `packages/core/src/onboarding.ts` offer; it also says content is built "only for the board and
