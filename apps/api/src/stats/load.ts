@@ -4,7 +4,15 @@
  */
 import { asc, eq, isNotNull, and } from 'drizzle-orm';
 import type { ActivityEvent, DayXp, StatsAnswer } from '@revisionden/core';
-import { attempts, dailyXp, flashcards, items, topics, type Database } from '@revisionden/db';
+import {
+  attempts,
+  dailyXp,
+  enrolments,
+  flashcards,
+  items,
+  topics,
+  type Database,
+} from '@revisionden/db';
 import { getProgress } from '../learning/progress';
 import { loadReminderSettings } from '../notifications/runner';
 import { limitOn, loadLimitContext } from '../daily-limit/state';
@@ -19,6 +27,8 @@ export interface StudentStatsData {
   settings: ReminderSettings;
   /** The student's daily limit in minutes on a local date (workstream K7). */
   limitOn?: (day: string) => number;
+  /** F36: subjects taken just for interest, kept out of grades and study effort figures. */
+  interestSubjects?: ReadonlySet<string>;
 }
 
 export async function loadStatsData(
@@ -83,9 +93,15 @@ export async function loadStatsData(
     })),
   ];
 
+  const interest = await db
+    .select({ subjectId: enrolments.subjectId })
+    .from(enrolments)
+    .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'interest')));
+
   return {
     answers,
     activity,
+    interestSubjects: new Set(interest.map((e) => e.subjectId)),
     days,
     streak: { current: streak.current, best: streak.best },
     topicTitles,
