@@ -151,6 +151,19 @@ trees) is not built yet either.
 - Not yet declared: symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
 
+## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
+
+- 60 draft template items from 12 templates (4 equations, each asked three ways): force = mass
+  × acceleration, momentum = mass × velocity (Higher only), distance travelled = speed × time,
+  wave speed = frequency × wavelength. `docs/TEMPLATES.md`, preview
+  `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
+- Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
+  exact on all 60. Engine check, recheck and units check pass on all 60.
+- Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
+- Still to do before any can be released: the standard results' sign-off, the tier flags'
+  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+  owner's template approval.
+
 ## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
 
 The DfE document states **no chemistry formulas** (physics has Appendix 1; chemistry has
@@ -168,8 +181,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   2024" by page and row only; the table is not copied and nothing fetches it automatically.
   The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
   Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
-  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 is rounding half
-  up, and the result says so.
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 would be rounding half
+  up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
+  (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
+  owner signed off all 22 chemistry results the same day.
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.
@@ -193,6 +209,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher.
+   engine-checked template items, Foundation and Higher (first 60 done, draft; more equations,
+   decimals, unit conversions and rounding to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.
