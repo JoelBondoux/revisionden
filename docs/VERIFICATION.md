@@ -421,6 +421,13 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 
 `--write` only changes draft content: verified versions are immutable.
 
+**Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
+symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
+`packages/core`): "minutes", "hours", "seconds", "days", "metres", "litres", "grams", "degrees",
+"percent", "pounds", "pence" and their listed variants, and "per" between units ("litres per
+minute"). Each word stands for one unit and takes no prefix; any other word is refused, never
+guessed. `pnpm content:exact-check` does not yet run in CI.
+
 **Quote check (step 2).** Sources are fetched only from the official hosts in
 `scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
 lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
