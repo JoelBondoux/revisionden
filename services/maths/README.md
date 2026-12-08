@@ -72,7 +72,7 @@ treated as `x^2`. Typed bars are read by the engine only: the short-answer text 
 `app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
 change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
 the imaginary unit and `e` as Euler's number, and an item asks for them with
-`verify.domain: "complex"`:
+`verify.mode: "complex"`:
 
 | Kind                 | Item                                 | Passes when                                                                                         |
 | -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
