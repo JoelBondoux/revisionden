@@ -142,6 +142,10 @@ Tags: #product #rules #limits #defaults
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
   all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
   Science subject is not built.
+- GCSE Chemistry tree (S8, 2026-12-08): `content/topic-trees/gcse-chemistry-aqa.json`, subject
+  `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
+  Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
+  Draft; tier flags provisional.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
