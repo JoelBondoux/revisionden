@@ -31,6 +31,45 @@ const SINCE: Record<StatsPeriod, string> = {
   year: 'this year',
 };
 
+type MasteryItem = StudentStats['mastery'][number];
+
+/** Mastery bars, with a rise called out and a drop never shown to the student. */
+function MasteryList({ subjects, period }: { subjects: MasteryItem[]; period: StatsPeriod }) {
+  return (
+    <ul className="stats-list">
+      {subjects.map((m) => {
+        const change = kindChange(m.mastery, m.mastery - m.change);
+        return (
+          <li key={m.subjectId}>
+            <div className="stats-list__row">
+              <span>{m.name}</span>
+              <span>{m.mastery}%</span>
+            </div>
+            <GrowIn enterKey={`mastery:${m.subjectId}`}>
+              <ProgressBar label={`${m.name} mastery`} value={m.mastery} max={100} />
+            </GrowIn>
+            {change.trend === 'up' && (
+              <span className="stat-tile__note">{`+${change.by} ${SINCE[period]}`}</span>
+            )}
+            {change.trend === 'same' && <span className="stat-tile__note">Same</span>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** F36: practice on subjects for fun, kept out of the tiles above. */
+const forFunNote = ({ answered, accuracy }: StudentStats['forFun']) =>
+  answered === 0
+    ? ''
+    : [
+        `${answered} ${answered === 1 ? 'question' : 'questions'}`,
+        accuracy !== null && `${accuracy}% right`,
+      ]
+        .filter(Boolean)
+        .join(' · ');
+
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
 
 /**
@@ -156,28 +195,23 @@ function StatsView({ stats }: { stats: StudentStats }) {
         {stats.mastery.length === 0 ? (
           <NotSetUp text="Start a lesson to see your mastery here." />
         ) : (
-          <ul className="stats-list">
-            {stats.mastery.map((m) => {
-              const change = kindChange(m.mastery, m.mastery - m.change);
-              return (
-                <li key={m.subjectId}>
-                  <div className="stats-list__row">
-                    <span>{m.name}</span>
-                    <span>{m.mastery}%</span>
-                  </div>
-                  <GrowIn enterKey={`mastery:${m.subjectId}`}>
-                    <ProgressBar label={`${m.name} mastery`} value={m.mastery} max={100} />
-                  </GrowIn>
-                  {change.trend === 'up' && (
-                    <span className="stat-tile__note">{`+${change.by} ${SINCE[period]}`}</span>
-                  )}
-                  {change.trend === 'same' && <span className="stat-tile__note">Same</span>}
-                </li>
-              );
-            })}
-          </ul>
+          <MasteryList subjects={stats.mastery} period={period} />
         )}
       </Card>
+
+      {stats.forFun.subjects.length > 0 && (
+        <Card title="For fun">
+          <p className="secondary-text">
+            {[
+              "Subjects you're trying just for fun. They don't count in grades.",
+              forFunNote(stats.forFun),
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          </p>
+          <MasteryList subjects={stats.forFun.subjects} period={period} />
+        </Card>
+      )}
 
       <MyTargetGrades targets={stats.targets} />
 
