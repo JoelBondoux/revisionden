@@ -62,6 +62,8 @@ function fakeApi(initial: OnboardedChild[] = []): OnboardingApi & { children: On
     removeChildSubject: vi.fn(),
     getMySubjects: vi.fn(),
     updateMySubject: vi.fn(),
+    addMySubject: vi.fn(),
+    removeMySubject: vi.fn(),
     getMe: vi.fn(),
     getMyAvatar: vi.fn(),
     saveMyAvatar: vi.fn(),

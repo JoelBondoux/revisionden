@@ -1,86 +1,83 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
-  BOARD_LABELS,
-  TIER_LABELS,
-  boardsFor,
+  LEVEL_LABELS,
+  SUBJECTS,
   findSubject,
   subjectsForLevel,
-  type StudentAddSubjectRequest,
-  type BoardChoice,
+  type AddSubjectRequest,
+  type EnrolmentKind,
+  type Level,
   type OnboardedChild,
   type ParentSubject,
-  type TierChoice,
-  type UpdateSubjectChoiceRequest,
+  type ParentUpdateSubjectRequest,
 } from '@revisionden/core';
-import { Button, Card } from '../../components';
+import { Button, Card, Pill } from '../../components';
 import { BackIcon } from '../../components/icons';
 import { LinkButton } from '../../components/links';
+import { BoardAndTier, newChoice } from './BoardAndTier';
 import { ChoiceGroup } from './ChoiceGroup';
 import { useOnboardingApi } from './OnboardingApiContext';
 import './onboarding.css';
 
-type PickedTier = Exclude<TierChoice, 'none'>;
-
 const errorText = (err: unknown, fallback: string) =>
   err instanceof Error ? err.message : fallback;
 
-/** A new subject starts like onboarding: its only board if it has one, otherwise Not sure. */
-function newChoice(subjectId: string): StudentAddSubjectRequest {
-  const boards = boardsFor(subjectId);
-  return {
-    subjectId,
-    board: boards.length === 1 ? boards[0]! : 'not_sure',
-    tier: findSubject(subjectId)?.tiered ? 'not_sure' : 'none',
-  };
-}
+const KIND_OPTIONS: { value: EnrolmentKind; label: string }[] = [
+  { value: 'study', label: 'Study' },
+  { value: 'interest', label: 'Interest' },
+];
 
-function BoardAndTier({
+/**
+ * Study or Interest (F36). Interest to study saves straight away; study to interest first shows a
+ * confirm line, because it clears both target grades.
+ */
+function KindControl({
+  nickname,
   name,
-  subjectId,
-  board,
-  tier,
+  kind,
   onChange,
 }: {
+  nickname: string;
   name: string;
-  subjectId: string;
-  board: string;
-  tier: string;
-  onChange: (change: UpdateSubjectChoiceRequest) => void;
+  kind: EnrolmentKind;
+  onChange: (kind: EnrolmentKind) => void;
 }) {
-  const subject = findSubject(subjectId);
-  // Both rows end in "Not sure", so each has a visible heading and its own fieldset.
+  const [confirming, setConfirming] = useState(false);
   return (
-    <>
-      <fieldset className="choice-fieldset">
-        <legend className="choice-fieldset__legend">Exam board</legend>
-        <ChoiceGroup<BoardChoice>
-          label={`${name} exam board`}
-          showLabel={false}
-          options={[...(subject?.boards ?? []), 'not_sure' as const].map((b) => ({
-            value: b,
-            label: BOARD_LABELS[b],
-          }))}
-          value={board as BoardChoice}
-          onChange={(value) => onChange({ board: value })}
-        />
-      </fieldset>
-      {subject?.tiered && (
-        <fieldset className="choice-fieldset">
-          <legend className="choice-fieldset__legend">Tier</legend>
-          <ChoiceGroup<PickedTier>
-            label={`${name} tier`}
-            showLabel={false}
-            options={(['foundation', 'higher', 'not_sure'] as const).map((t) => ({
-              value: t,
-              label: TIER_LABELS[t],
-            }))}
-            value={tier as PickedTier}
-            onChange={(value) => onChange({ tier: value })}
-          />
-        </fieldset>
+    <fieldset className="choice-fieldset">
+      <legend className="choice-fieldset__legend">Study or interest</legend>
+      <ChoiceGroup<EnrolmentKind>
+        label={`${name} kind`}
+        showLabel={false}
+        options={KIND_OPTIONS}
+        value={confirming ? 'interest' : kind}
+        onChange={(value) => {
+          if (value === kind) return setConfirming(false);
+          if (value === 'interest') return setConfirming(true);
+          onChange(value);
+        }}
+      />
+      {confirming && (
+        <div className="stack">
+          <p>
+            Both of {nickname}&apos;s target grades for {name} will be cleared. {name} will not
+            count in any grades.
+          </p>
+          <Button
+            onClick={() => {
+              setConfirming(false);
+              onChange('interest');
+            }}
+          >
+            Yes, make {name} Interest
+          </Button>
+          <Button variant="secondary" onClick={() => setConfirming(false)}>
+            Keep it as Study
+          </Button>
+        </div>
       )}
-    </>
+    </fieldset>
   );
 }
 
@@ -92,13 +89,15 @@ function SubjectCard({
 }: {
   nickname: string;
   subject: ParentSubject;
-  onChange: (change: UpdateSubjectChoiceRequest) => void;
+  onChange: (change: ParentUpdateSubjectRequest) => void;
   onRemove: () => void;
 }) {
   const [confirming, setConfirming] = useState(false);
   const name = findSubject(subject.subjectId)?.name ?? subject.subjectId;
+  const kind = subject.kind ?? 'study';
   return (
     <Card title={name} className="subject-choice">
+      {kind === 'interest' && <Pill tone="primary">Interest</Pill>}
       {!subject.hasQuestions && <p className="coming-soon-badge">Questions coming soon</p>}
       <BoardAndTier
         name={name}
@@ -106,6 +105,12 @@ function SubjectCard({
         board={subject.board}
         tier={subject.tier}
         onChange={onChange}
+      />
+      <KindControl
+        nickname={nickname}
+        name={name}
+        kind={kind}
+        onChange={(value) => onChange({ kind: value })}
       />
       {confirming ? (
         <div className="stack">
@@ -128,6 +133,36 @@ function SubjectCard({
   );
 }
 
+const LEVELS: readonly Level[] = ['gcse', 'a_level'];
+
+function SubjectChips({
+  label,
+  subjects,
+  picked,
+  onPick,
+}: {
+  label: string;
+  subjects: readonly { id: string; name: string }[];
+  picked?: string;
+  onPick: (subjectId: string) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="chip-row">
+      {subjects.map((s) => (
+        <button
+          key={s.id}
+          type="button"
+          className="chip"
+          aria-pressed={picked === s.id}
+          onClick={() => onPick(s.id)}
+        >
+          {s.name}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function AddSubject({
   child,
   taken,
@@ -136,15 +171,21 @@ function AddSubject({
   child: OnboardedChild;
   taken: string[];
   /** Resolves true once the subject is added; false when it failed (the error is shown). */
-  onAdd: (choice: StudentAddSubjectRequest) => Promise<boolean>;
+  onAdd: (choice: AddSubjectRequest) => Promise<boolean>;
 }) {
-  const [choice, setChoice] = useState<StudentAddSubjectRequest>();
+  const [kind, setKind] = useState<EnrolmentKind>('study');
+  const [choice, setChoice] = useState<AddSubjectRequest>();
   const [saving, setSaving] = useState(false);
+  // A study subject fits the school year; an interest subject can be any subject (F36).
   const offered = useMemo(
-    () => subjectsForLevel(child.level).filter((s) => !taken.includes(s.id)),
-    [child.level, taken],
+    () =>
+      (kind === 'study' ? subjectsForLevel(child.level) : SUBJECTS).filter(
+        (s) => !taken.includes(s.id),
+      ),
+    [child.level, kind, taken],
   );
   const picked = choice ? findSubject(choice.subjectId) : undefined;
+  const pick = (subjectId: string) => setChoice({ ...newChoice(subjectId), kind });
   const add = async () => {
     if (!choice) return;
     setSaving(true);
@@ -157,19 +198,42 @@ function AddSubject({
   };
   return (
     <Card title="Add a subject">
-      <div role="group" aria-label="Add a subject" className="chip-row">
-        {offered.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            className="chip"
-            aria-pressed={choice?.subjectId === s.id}
-            onClick={() => setChoice(newChoice(s.id))}
-          >
-            {s.name}
-          </button>
-        ))}
-      </div>
+      <ChoiceGroup<EnrolmentKind>
+        label="Kind of subject to add"
+        options={KIND_OPTIONS}
+        value={kind}
+        onChange={(value) => {
+          setKind(value);
+          setChoice(undefined);
+        }}
+      />
+      {kind === 'interest' ? (
+        <>
+          <p className="secondary-text">
+            Just for fun: any GCSE or A-Level subject. It never counts towards grades, and
+            {` ${child.student.nickname}`} still earns XP and rewards.
+          </p>
+          {LEVELS.map((level) => {
+            const subjects = offered.filter((s) => s.level === level);
+            return subjects.length === 0 ? null : (
+              <SubjectChips
+                key={level}
+                label={`Add ${level === 'a_level' ? 'an' : 'a'} ${LEVEL_LABELS[level]} subject`}
+                subjects={subjects}
+                picked={choice?.subjectId}
+                onPick={pick}
+              />
+            );
+          })}
+        </>
+      ) : (
+        <SubjectChips
+          label="Add a subject"
+          subjects={offered}
+          picked={choice?.subjectId}
+          onPick={pick}
+        />
+      )}
       {choice && picked && (
         <div className="stack">
           <BoardAndTier
@@ -177,7 +241,7 @@ function AddSubject({
             subjectId={choice.subjectId}
             board={choice.board}
             tier={choice.tier}
-            onChange={(change) => setChoice({ ...choice, ...change } as StudentAddSubjectRequest)}
+            onChange={(change) => setChoice({ ...choice, ...change } as AddSubjectRequest)}
           />
           <Button onClick={add} disabled={saving}>
             Add {picked.name}

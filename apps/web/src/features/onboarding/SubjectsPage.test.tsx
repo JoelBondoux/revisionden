@@ -7,7 +7,7 @@ import {
   type AddSubjectRequest,
   type OnboardedChild,
   type ParentSubject,
-  type UpdateSubjectChoiceRequest,
+  type ParentUpdateSubjectRequest,
 } from '@revisionden/core';
 import { fakeOnboardingApi } from '../../test/fakeOnboardingApi';
 import { OnboardingApiError } from './api';
@@ -16,8 +16,13 @@ import { SubjectsPage } from './SubjectsPage';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 
-const subject = (subjectId: string, board: string, tier: string, hasQuestions = true) =>
-  ({ studentId: ID, subjectId, board, tier, hasQuestions }) as ParentSubject;
+const subject = (
+  subjectId: string,
+  board: string,
+  tier: string,
+  hasQuestions = true,
+  kind: 'study' | 'interest' = 'study',
+) => ({ studentId: ID, subjectId, board, tier, hasQuestions, kind }) as ParentSubject;
 
 const child: OnboardedChild = {
   student: { id: ID, nickname: 'Comet_7', avatarCode: encodeAvatar(DEFAULT_AVATAR), yearGroup: 11 },
@@ -35,14 +40,17 @@ function setup(initial: ParentSubject[], children: OnboardedChild[] = [child]) {
     getFamily: vi.fn(async () => ({ children })),
     getChildSubjects: vi.fn(async () => [...subjects]),
     addChildSubject: vi.fn(async (_id: string, choice: AddSubjectRequest) => {
-      subjects = [...subjects, subject(choice.subjectId, choice.board, choice.tier, false)];
+      subjects = [
+        ...subjects,
+        subject(choice.subjectId, choice.board, choice.tier, false, choice.kind),
+      ];
       return subjects.at(-1)!;
     }),
     removeChildSubject: vi.fn(async (_id: string, subjectId: string) => {
       subjects = subjects.filter((s) => s.subjectId !== subjectId);
     }),
     updateChildSubject: vi.fn(
-      async (_id: string, subjectId: string, change: UpdateSubjectChoiceRequest) => {
+      async (_id: string, subjectId: string, change: ParentUpdateSubjectRequest) => {
         subjects = subjects.map((s) =>
           s.subjectId === subjectId ? ({ ...s, ...change } as ParentSubject) : s,
         );
@@ -126,8 +134,70 @@ describe('SubjectsPage (parent)', () => {
       subjectId: 'gcse-physics',
       board: 'not_sure',
       tier: 'not_sure',
+      kind: 'study',
     });
     expect(await screen.findByRole('region', { name: 'Physics' })).toBeInTheDocument();
+  });
+
+  it('adds a subject for fun, offering every subject at either level (F36)', async () => {
+    const { api, user } = setup([subject('gcse-maths', 'Edexcel', 'higher')]);
+    await screen.findByRole('region', { name: 'Maths' });
+    const kind = screen.getByRole('radiogroup', { name: 'Kind of subject to add' });
+    expect(within(kind).getByRole('radio', { name: 'Study' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await user.click(within(kind).getByRole('radio', { name: 'Interest' }));
+    expect(screen.getByText(/never counts towards grades/)).toBeInTheDocument();
+    const aLevel = screen.getByRole('group', { name: 'Add an A-Level subject' });
+    expect(
+      within(screen.getByRole('group', { name: 'Add a GCSE subject' })).queryByRole('button', {
+        name: 'Maths',
+      }),
+    ).toBeNull();
+    await user.click(within(aLevel).getByRole('button', { name: 'Further Maths' }));
+    await user.click(screen.getByRole('button', { name: 'Add Further Maths' }));
+    expect(api.addChildSubject).toHaveBeenCalledWith(ID, {
+      subjectId: 'alevel-further-maths',
+      board: 'not_sure',
+      tier: 'none',
+      kind: 'interest',
+    });
+    const added = await screen.findByRole('region', { name: 'Further Maths' });
+    expect(within(added).getByText('Interest', { selector: '.pill' })).toBeInTheDocument();
+  });
+
+  it('turns study into interest only after a confirm that targets will be cleared', async () => {
+    const { api, user } = setup([subject('gcse-maths', 'Edexcel', 'higher')]);
+    const maths = await screen.findByRole('region', { name: 'Maths' });
+    const kind = within(maths).getByRole('radiogroup', { name: 'Maths kind' });
+    expect(within(maths).queryByText('Interest', { selector: '.pill' })).toBeNull();
+
+    await user.click(within(kind).getByRole('radio', { name: 'Interest' }));
+    expect(api.updateChildSubject).not.toHaveBeenCalled();
+    expect(
+      within(maths).getByText(
+        "Both of Comet_7's target grades for Maths will be cleared. Maths will not count in any grades.",
+      ),
+    ).toBeInTheDocument();
+    await user.click(within(maths).getByRole('button', { name: 'Keep it as Study' }));
+    expect(within(maths).queryByText(/target grades for Maths will be cleared/)).toBeNull();
+
+    await user.click(within(kind).getByRole('radio', { name: 'Interest' }));
+    await user.click(within(maths).getByRole('button', { name: 'Yes, make Maths Interest' }));
+    expect(api.updateChildSubject).toHaveBeenCalledWith(ID, 'gcse-maths', { kind: 'interest' });
+    expect(await within(card('Maths')).findByText('Interest', { selector: '.pill' })).toBeVisible();
+  });
+
+  it('turns interest back into study straight away', async () => {
+    const { api, user } = setup([subject('gcse-drama', 'AQA', 'none', true, 'interest')]);
+    const drama = await screen.findByRole('region', { name: 'Drama' });
+    await user.click(
+      within(within(drama).getByRole('radiogroup', { name: 'Drama kind' })).getByRole('radio', {
+        name: 'Study',
+      }),
+    );
+    expect(api.updateChildSubject).toHaveBeenCalledWith(ID, 'gcse-drama', { kind: 'study' });
   });
 
   it('removes a subject only after a confirm that says progress is kept', async () => {
