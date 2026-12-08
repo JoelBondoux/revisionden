@@ -147,18 +147,20 @@ trees) is not built yet either.
 
 ## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
 
-- 210 draft template items from 42 templates (14 equations, each asked three ways). Batch 1:
+- 255 draft template items from 51 templates (17 relations, each asked three ways). Batch 1:
   force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
   speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
   charge flow = current × time, potential difference = current × resistance, power = potential
   difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
   power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
   pressure = force ÷ area (separate-only). Batch 4: energy transferred = charge flow ×
-  potential difference. `docs/TEMPLATES.md`, preview
+  potential difference. Decimals batch: force = extension × spring constant, and potential
+  difference and charge flow again with a current to one decimal place. `docs/TEMPLATES.md`, preview
   `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
-  exact on all 210. Engine check, recheck and units check pass on all 210.
-- Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
+  exact on all 255. Engine check, recheck and units check pass on all 255.
+- Exact values in SI units (whole numbers, or one decimal place held as exact fractions). No
+  AQA document, no AQA wording, no constants.
 - Still to do before any can be released: the standard results' sign-off, the tier flags'
   sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
@@ -177,7 +179,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results (done, draft), then
-   engine-checked template items, Foundation and Higher (210 done, draft; the equations with
+   engine-checked template items, Foundation and Higher (255 done, draft; the equations with
    squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.

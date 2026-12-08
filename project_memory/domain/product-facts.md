@@ -167,17 +167,17 @@ Tags: #product #rules #limits #defaults
 - Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
   stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
   2026-12-08; not built yet).
-- GCSE Physics calculation items (S8, 2026-12-08): 210 draft template items in
-  `content/items/gcse-physics/templated/` from 42 templates (`services/maths/app/templates/gcse_physics.py`,
+- GCSE Physics calculation items (S8, 2026-12-08): 255 draft template items in
+  `content/items/gcse-physics/templated/` from 51 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
-  acceleration, density, pressure (separate-only), energy from charge flow), each asked three
-  ways (substitute, and
-  rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
+  acceleration, density, pressure (separate-only), energy from charge flow, spring force, and potential difference and charge flow again with
+  a current to one decimal place), each asked three ways (substitute, and
+  rearrange for either factor). Exact values in SI units: whole numbers, or one decimal place held as exact fractions (no floats, no rounding; answers end within two decimal places, written with a leading digit and no trailing zero; decimal relations are one difficulty step harder). Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 210. Template items can now carry
+  independent recheck, units check and quote check pass on all 255. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
