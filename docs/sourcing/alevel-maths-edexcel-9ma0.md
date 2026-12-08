@@ -510,6 +510,80 @@ has a hint and an explanation. Written engine-first: the sequences and series me
   D4 0109's hint no longer mentions the sum formula. Their review records no longer describe
   them and were removed.
 
+## Items, Pure: trigonometry (E1 to E9)
+
+73 draft items in `content/items/alevel-maths/pure/trigonometry/` (`e1.json` to `e9.json`): 40
+numeric, 27 worked maths and 6 multiple choice. 24 learning points, 3 or 4 items each. Every item
+has a hint and an explanation. Written engine-first: the trigonometry methods (`triangle`,
+`sector`, `trig_graph`, `small_angle`, `harmonic_form`, `trig_solve`;
+`services/maths/app/trigonometry.py`) were built before any item.
+
+| Reference | Items | Learning points                                                                                       |
+| --------- | ----- | ----------------------------------------------------------------------------------------------------- |
+| E1        | 12    | the sine rule; the cosine rule; the area of a triangle; arcs and sectors                              |
+| E2        | 6     | approximating an expression; approximate values of a fraction                                         |
+| E3        | 9     | the period of a graph; greatest and least values; exact values                                        |
+| E4        | 9     | reciprocal functions; inverse functions; equations with reciprocal functions                          |
+| E5        | 9     | using sin squared plus cos squared; using tan equals sin over cos; using the sec and cosec identities |
+| E6        | 9     | double angle equations; R alpha form; addition formulae                                               |
+| E7        | 9     | equations in an interval; quadratic equations; multiples of the angle                                 |
+| E8        | 3     | proving an identity                                                                                   |
+| E9        | 7     | models with sine and cosine; forces and displacements                                                 |
+
+- **Answers.** All 67 numeric and worked items pass the maths engine. 58 are worked out by the
+  engine from the question: `trig_solve` (24), `triangle` (12), `trig_graph` (9), `small_angle`
+  (6), `harmonic_form` (4) and `sector` (3). The other 9 (exact values, sec, cosec and cot, and
+  arcsin, arccos and arctan) ask for the value of an expression the question writes out, and the
+  engine evaluates that same expression (a test holds the item to it). The 6 multiple choice
+  items (addition formulae and proofs) each carry an engine proof of the identity as a fact.
+- **Every equation is proved complete.** All 24 `trig_solve` items are a polynomial in one sin,
+  cos or tan, or reduce to one by an identity the engine checks, so the engine proves the solutions listed are all of them in the interval;
+  none returns "completeness not proved". Each prompt states the interval and the unit.
+- **Answers that would need π or a surd typed** are avoided for now, because the engine reads
+  `pi` and `sqrt(3)` and not the symbols: exact-value items are chosen to have rational answers,
+  inverse-function items ask for the angle divided by π, and the one radian equation tells the
+  student to write π as pi.
+- **Context items (E9)** give the angle inside the triangle in the question, so that no diagram
+  is needed; graph models are written in x because `trig_graph` reads a function of x only.
+- **Citations.** One DfE citation per item, `supports: ["question"]`. Sector items quote "Work
+  with radian measure, including use for arc length and area of sector"; exact-value items quote
+  "Know and use exact values of sin and cos for"; R alpha items quote "Understand and use
+  expressions for" (the last two stop before typeset maths).
+- **Unsupported by any cited source** (listed in `facts`, decision 0009), 64 items, all with a
+  maths engine proof for every fact: the sine rule, the cosine rule and the triangle area; arc
+  length and sector area; the small angle approximations; periods and ranges of the graphs; the
+  identities for sin² + cos², tan, sec² and cosec²; the reciprocal and inverse definitions; the
+  double angle and addition formulae; and the R cos(x - α) and R sin(x + α) forms.
+- **Marking note.** The 27 worked items stay draft like the other A-Level worked items.
+
+### Checks run (2026-12-08)
+
+| Step                 | Result                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| 2 Quote check        | 73 pass, all exact                                                                            |
+| 3 Blind answer       | OpenAI `gpt-5.4-2026-03-05`: 59 pass, 14 fail (all model slips; none is an error in the item) |
+| 4 Adversarial review | OpenAI `gpt-5.4-2026-03-05`, two runs each: 23 pass, 50 fail                                  |
+| 4b Fact check        | **Not run** (capped): 64 items list `facts`, all with an engine proof for every fact          |
+| 5 Maths engine       | 67 of 67 numeric and worked items pass                                                        |
+| 6 Schema and links   | Pass                                                                                          |
+
+- **Blind answer failures (14, not re-run to get a pass):** E1 0101, 0102, 0103, 0105, 0106 and
+  E9 0107 (calculator slips, for example 11.2 for 8 sin 75° ÷ sin 40° = 12.0); E5 0101, 0102,
+  0103, 0106, 0108, 0109, E6 0102 and E7 0105 (wrong or missing angles). Each expected answer
+  passes the engine and was also confirmed by this session with a brute-force numeric search
+  that does not use the engine.
+- **Adversarial review failures (50).** All are "unsupported claim": that a step of the working
+  (an exact value such as cos 60° = 1/2, the sign of sin, cos or tan in a quadrant, a
+  factorisation, the period of tan) is not in the short DfE quote or a declared fact. Three also
+  carry a label that does not hold up: E4 0103 "factual error" (the hint says cot is 1 over tan;
+  the declared fact writes it as cos x over sin x), E6 0106 "wrong answer" (the reviewer's own
+  working reaches the same 67.4°) and E8 0101 "outside specification" (double angles are in E6).
+  Not re-run: they wait for declared standard results (`relies_on`) and the next reviewer change.
+- **Changed after the first run (4 items), review run again on each:** E5 0104 and 0105 explain
+  more clearly why dividing by cos x is safe; E3 0109 has its own hint (the shared one talked
+  about quadrants, which this item does not need); E1 0106 names the inverse cosine. All four
+  still fail on "unsupported claim" only.
+
 ## Still open
 
 - **Pearson location citations.** Each leaf should also carry a location-only Pearson citation
