@@ -3,12 +3,18 @@
     "id": "gcse-maths-h-a21-0101",
     "topic": "gcse-maths-h-a21",
     "type": "worked_maths",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 60,
     "prompt": "I think of a number, multiply it by 4 and subtract 7. The answer is 25. Form an equation and solve it to find the number.",
-    "answer": { "solutions": ["8"] },
-    "verify": { "method": "solve", "equation": "4n - 7 = 25", "variable": "n" },
+    "answer": {
+      "solutions": ["8"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "4n - 7 = 25",
+      "variable": "n"
+    },
     "steps": ["4n - 7 = 25", "4n = 32", "n = 8"],
     "marks": 3,
     "mark_scheme": [
@@ -105,8 +111,14 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 90,
     "prompt": "A rectangle is (x + 5) cm long and x cm wide. Its perimeter is 38 cm. Form an equation and solve it to find x.",
-    "answer": { "solutions": ["7"] },
-    "verify": { "method": "solve", "equation": "2(x + 5) + 2x = 38", "variable": "x" },
+    "answer": {
+      "solutions": ["7"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2(x + 5) + 2x = 38",
+      "variable": "x"
+    },
     "steps": ["2(x + 5) + 2x = 38", "2x + 10 + 2x = 38", "4x + 10 = 38", "4x = 28", "x = 7"],
     "marks": 3,
     "mark_scheme": [
@@ -199,12 +211,18 @@
     "id": "gcse-maths-h-a21-0103",
     "topic": "gcse-maths-h-a21",
     "type": "worked_maths",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 75,
     "prompt": "A sister is 3 years older than her brother. Their ages add up to 41. Let the brother be b years old. Form an equation and solve it to find b.",
-    "answer": { "solutions": ["19"] },
-    "verify": { "method": "solve", "equation": "b + b + 3 = 41", "variable": "b" },
+    "answer": {
+      "solutions": ["19"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "b + b + 3 = 41",
+      "variable": "b"
+    },
     "steps": ["b + b + 3 = 41", "2b + 3 = 41", "2b = 38", "b = 19"],
     "marks": 3,
     "mark_scheme": ["B1 for b + b + 3 = 41 oe", "M1 for 2b = 38 oe", "A1 for 19"],
@@ -297,8 +315,14 @@
     "learning_point": "gcse-maths-h-a21-lp-form-linear",
     "expected_seconds": 100,
     "prompt": "An adult ticket costs £x and a child ticket costs £4 less. Two adult tickets and three child tickets cost £48 altogether. Form an equation and solve it to find x.",
-    "answer": { "solutions": ["12"] },
-    "verify": { "method": "solve", "equation": "2x + 3(x - 4) = 48", "variable": "x" },
+    "answer": {
+      "solutions": ["12"]
+    },
+    "verify": {
+      "method": "solve",
+      "equation": "2x + 3(x - 4) = 48",
+      "variable": "x"
+    },
     "steps": ["2x + 3(x - 4) = 48", "5x - 12 = 48", "5x = 60", "x = 12"],
     "marks": 3,
     "mark_scheme": [
@@ -391,12 +415,17 @@
     "id": "gcse-maths-h-a21-0105",
     "topic": "gcse-maths-h-a21",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 120,
     "prompt": "3 pens and 2 rulers cost 390p. 1 pen and 2 rulers cost 190p. Work out the cost of one pen, in pence.",
-    "answer": { "value": "100", "unit": "pence" },
-    "verify": { "expression": "(390 - 190)/2" },
+    "answer": {
+      "value": "100",
+      "unit": "pence"
+    },
+    "verify": {
+      "expression": "(390 - 190)/2"
+    },
     "marks": 3,
     "mark_scheme": [
       "B1 for 3p + 2r = 390 and p + 2r = 190",
@@ -488,12 +517,18 @@
     "id": "gcse-maths-h-a21-0106",
     "topic": "gcse-maths-h-a21",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 150,
     "prompt": "A rectangle is (x + 3) cm long and x cm wide. Its area is 40 cm^2. Form and solve an equation to find the width of the rectangle.",
-    "answer": { "value": "5", "unit": "cm", "subject": "x" },
-    "verify": { "expression": "(-3 + sqrt(9 + 160))/2" },
+    "answer": {
+      "value": "5",
+      "unit": "cm",
+      "subject": "x"
+    },
+    "verify": {
+      "expression": "(-3 + sqrt(9 + 160))/2"
+    },
     "marks": 4,
     "mark_scheme": [
       "B1 for x(x + 3) = 40",
@@ -587,12 +622,16 @@
     "id": "gcse-maths-h-a21-0107",
     "topic": "gcse-maths-h-a21",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a21-lp-form-harder",
     "expected_seconds": 150,
     "prompt": "The product of two consecutive positive integers is 156. Form and solve an equation to find the smaller integer.",
-    "answer": { "value": "12" },
-    "verify": { "expression": "(-1 + sqrt(1 + 4*156))/2" },
+    "answer": {
+      "value": "12"
+    },
+    "verify": {
+      "expression": "(-1 + sqrt(1 + 4*156))/2"
+    },
     "marks": 4,
     "mark_scheme": [
       "B1 for n(n + 1) = 156",
@@ -926,6 +965,273 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:16Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a21-0111",
+    "topic": "gcse-maths-h-a21",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-a21-lp-form-harder",
+    "expected_seconds": 40,
+    "prompt": "Two numbers, x and y, add up to 10. Their difference, x - y, is 2. Which pair of equations describes this?",
+    "options": [
+      "x + y = 10 and x - y = 2",
+      "x + y = 2 and x - y = 10",
+      "xy = 10 and x - y = 2",
+      "x + y = 10 and xy = 2"
+    ],
+    "answer": {
+      "option": 0
+    },
+    "marks": 1,
+    "explanation": "\"Add up to 10\" gives x + y = 10, and \"x - y is 2\" gives x - y = 2.",
+    "hint": "Turn each sentence into an equation on its own.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A21",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 21 (page 7)",
+        "quote": "derive an equation (or two simultaneous equations)",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:04Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:09Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:11Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a21-0112",
+    "topic": "gcse-maths-h-a21",
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-a21-lp-form-linear",
+    "expected_seconds": 30,
+    "prompt": "I think of a number, n, and add 5. The answer is 12. Which equation shows this?",
+    "options": ["5n = 12", "n + 12 = 5", "n - 5 = 12", "n + 5 = 12"],
+    "answer": {
+      "option": 3
+    },
+    "marks": 1,
+    "explanation": "Adding 5 to n gives n + 5, and this equals 12, so n + 5 = 12.",
+    "hint": "Write what happens to n, then set it equal to the answer.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A21",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 21 (page 7)",
+        "quote": "translate simple situations or procedures into algebraic expressions or formulae",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:05Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:13Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:14Z",
+          "notes": "no problems found"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a21-0113",
+    "topic": "gcse-maths-h-a21",
+    "type": "short_answer",
+    "difficulty": 1,
+    "learning_point": "gcse-maths-h-a21-lp-form-linear",
+    "expected_seconds": 30,
+    "prompt": "A square has sides of length x cm. Write an expression for its perimeter, in cm.",
+    "answer": {
+      "accepted": ["4x", "4 x", "4 × x", "4*x", "x + x + x + x"],
+      "any_order": true,
+      "units": ["cm"]
+    },
+    "marks": 1,
+    "explanation": "A square has 4 equal sides, so its perimeter is x + x + x + x = 4x cm.",
+    "hint": "Add up the lengths of all four sides.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A21",
+    "checked_by": ["author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A21",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 21 (page 7)",
+        "quote": "translate simple situations or procedures into algebraic expressions or formulae",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the Foundation easy-item gap (lead ruling 2026-12-01), from the DfE subject content statement A21, Foundation (non-bold) part only; the question is original. Pitched with docs/DIFFICULTY.md at level 1 and checked against the Higher criteria in scripts/content/tiers.test.mjs (it meets none). Answer checked by hand. The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T10:30:00Z"
+        },
+        {
+          "name": "schema",
+          "result": "pass",
+          "tool": "revisionden-content-validate",
+          "tool_version": "00.01.002",
+          "notes": "pnpm content:validate: schema, ids, links and maths answers valid",
+          "at": "2026-12-01T10:35:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T09:59:05Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:16Z",
+          "notes": "model answered \"4x\"; expected \"4x | 4 x | 4 × x | 4*x | x + x + x + x\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:01:19Z",
+          "notes": "unsupported_claim (explanation): The explanation states the factual claim 'A square has 4 equal sides'. The cited quoted source only supports translating simple situations into algebraic expressions and does not support this geometric property; source 1 is location-only and cannot support factual claims.; unsupported_claim (hint): The hint states 'all four sides', which makes the factual claim that the square has four sides. No quoted source provided supports this claim; source 1 is location-only and source 2 is about translating situations into algebraic expressions, not properties of squares."
         }
       ]
     }

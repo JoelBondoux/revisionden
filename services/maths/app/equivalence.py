@@ -24,6 +24,7 @@ from sympy import (
     atanh,
     cos,
     cosh,
+    E,
     exp,
     expand,
     Expr,
@@ -198,6 +199,7 @@ def _check_powers(expr: Expr) -> None:
 
 def parse(
     text: str, evaluate: bool = True, functions: dict | None = None, exact: bool = False,
+    euler: bool = False,
     names: dict | None = None,
 ) -> Expr:
     """Parse one untrusted expression safely, or raise ValueError.
@@ -210,6 +212,7 @@ def parse(
     fraction it writes (0.1 is 1/10, 2.675 is 2675/1000): nothing it returns holds a
     floating-point number, so no comparison or rounding is ever made in floating point.
     ``exact`` is kept so existing callers still work; it no longer changes anything.
+    With ``euler=True`` the letter e is Euler's number (A-Level); by default it is an unknown.
 
     ``names`` adds the names of an opt-in mode to the ordinary ones (complex mode adds ``i``,
     ``e``, ``arg``, ``re``, ``im`` and ``conj``), so a mode never needs a reader of its own.
@@ -220,7 +223,8 @@ def parse(
     _check_text(typed, names or ())
     # Errors quote what was typed, not the text after bars and sec, cosec, cot are rewritten.
     text = _reciprocals(_bars(typed))
-    names = {**_names(), **(functions or {}), **(names or {})}
+    euler_name = {"e": E} if euler else {}
+    names = {**_names(), **(functions or {}), **euler_name, **(names or {})}
     try:
         unevaluated = parse_expr(
             text,
@@ -263,14 +267,35 @@ def _sympy_core() -> dict:
     }
 
 
-def parse_equation(text: str) -> Expr:
+# Letters as real variables, for items that work in the real numbers (A-Level calculus), so that
+# sqrt(x^2) is |x| and ln|x| differentiates to 1/x. Said once, here.
+REAL_LETTERS = {name: Symbol(name, real=True) for name in string.ascii_letters}
+
+
+def reader(euler: bool = False, real: bool = False):
+    """The reader for one way of reading an item: ``read(text, evaluate=True)``.
+
+    Content checking and live marking must read an item the same way, so both get their reader
+    here: ``euler`` makes the letter e Euler's number, ``real`` makes every letter a real number.
+    With neither it is ``parse`` as it has always been.
+    """
+    if not isinstance(euler, bool) or not isinstance(real, bool):
+        raise ValueError("euler and real must be true or false")
+    functions = REAL_LETTERS if real else None
+
+    def read(text: str, evaluate: bool = True) -> Expr:
+        return parse(text, evaluate=evaluate, exact=True, euler=euler, functions=functions)
+    return read
+
+
+def parse_equation(text: str, euler: bool = False) -> Expr:
     """Parse ``lhs = rhs`` into ``lhs - rhs``, or a plain expression into itself."""
     parts = text.split("=")
     if len(parts) == 1:
-        return parse(text)
+        return parse(text, euler=euler)
     if len(parts) != 2:
         raise ValueError(f"Use exactly one = sign: {text!r}")
-    return parse(parts[0]) - parse(parts[1])
+    return parse(parts[0], euler=euler) - parse(parts[1], euler=euler)
 
 
 def _evaluated(tree: Expr) -> Expr:
@@ -329,22 +354,31 @@ def same_value(a: Expr, b: Expr) -> bool:
     return is_zero(a - b)
 
 
-def are_equivalent(a: str, b: str) -> bool:
+def are_equivalent(a: str, b: str, euler: bool = False) -> bool:
     """True when two expressions are mathematically identical."""
-    return same_value(parse(a), parse(b))
+    return same_value(parse(a, euler=euler), parse(b, euler=euler))
 
 
-def solutions_match(expression: str, answers: list[str], variable: str = "x") -> bool:
-    """True when the answers are exactly the solutions of the equation (or expression = 0)."""
+def solutions_match(
+    expression: str, answers: list[str], variable: str = "x", real: bool = False,
+    euler: bool = False,
+) -> bool:
+    """True when the answers are exactly the solutions of the equation (or expression = 0).
+
+    Complex solutions count unless ``real=True`` (A-Level: x^3 = 8 has the one real root 2).
+    """
     x = Symbol(variable)
-    equation = parse_equation(expression)
+    equation = parse_equation(expression, euler=euler)
     if writes_modulus(expression):
         # A modulus equation is solved over the real numbers (SymPy needs to be told x is real).
-        real = Symbol(variable, real=True)
-        expected = solve(equation.subs(x, real), real)
+        real_x = Symbol(variable, real=True)
+        found = solve(equation.subs(x, real_x), real_x)
     else:
-        expected = solve(equation, x)
-    given = [parse(s) for s in answers]
+        found = solve(equation, x)
+    if real and any(s.is_real is None for s in found):
+        raise ValueError("could not tell whether every root is real")
+    expected = [s for s in found if not (real and s.is_real is False)]
+    given = [parse(s, euler=euler) for s in answers]
     # Compared as sets, by value: every solution is given and every given value is a solution.
     return all(any(same_value(e, g) for g in given) for e in expected) and all(
         any(same_value(g, e) for e in expected) for g in given

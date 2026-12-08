@@ -113,7 +113,14 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   `expanded`) compared with `answer.expression`. Optional `steps` (a model solution) are checked
   line by line.
 
-Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+- A-Level methods the engine works out from the function itself (VERIFICATION.md, "A-Level verify
+  methods"): `derivative`, `integral`, `derivative_roots`, `tangent`, `implicit_derivative`,
+  `parametric_derivative`, `compose`, `inverse` and `partial_fractions`, on `worked_maths` (compared with `answer.expression` or `answer.solutions`)
+  and, with `at` or `lower` and `upper`, on `numeric` (compared with `answer.value`). Never write
+  the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
+  and `solve` and a numeric expression take `euler: true` (e is Euler's number).
+
+Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
 `modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
@@ -121,7 +128,7 @@ complex mode too. An answer that is a real number stays `numeric`; an answer tha
 number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
 student answers. Details: `services/maths/README.md`.
 
-Matrices (A-Level Further Maths): add `verify.domain: "matrix"` and write matrices by rows,
+Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices by rows,
 `[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
 and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
 `worked_maths` with `answer.expression` a matrix.
@@ -235,6 +242,10 @@ approval.
 Items, strand 3 (algorithm tracing, 2.3.1 (e) and (f)): 63 template items (9 templates), all
 draft. They cite OCR by location only and quote the DfE subject content for computer science
 (lead ruling 2026-12-01). All 63 list `facts` and need individual human approval.
+
+Items, strand 4 (program tracing, 2.2.1 (a) to (d) and 1.2.4 (c)): 105 template items (15
+templates), all draft. 2.2.1 items quote the DfE line "fundamentals of programming"; Little Man
+Computer items cite by location only. All 105 list `facts` and need individual human approval.
 
 ## A-Level Further Maths (Pearson Edexcel 9FM0, compulsory core only)
 

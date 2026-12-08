@@ -87,7 +87,7 @@ def test_complex_mode_reads_decimals_exactly_too(text):
 def working(lines, expected):
     from app.working import check_working
 
-    return check_working(lines, {"domain": "complex", **expected})
+    return check_working(lines, {"mode": "complex", **expected})
 
 
 def test_a_close_decimal_is_not_the_final_answer_in_complex_working():
