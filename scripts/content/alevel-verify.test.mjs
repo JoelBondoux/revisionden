@@ -219,7 +219,7 @@ test('model solution steps are refused where line-by-line checking does not appl
     id: 'w-1#steps',
     kind: 'working',
     lines: ['3x^2 - 12 = 0', 'x^2 = 4', 'x = 2 or x = -2'],
-    expected: { solutions: ['2', '-2'] },
+    expected: { solutions: ['2', '-2'], euler: true, real: true },
   });
 });
 
@@ -331,6 +331,37 @@ test('tangent, implicit and parametric items send the curve as the question give
   assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
 });
 
+test('a differential equation item sends the equation and the point', () => {
+  const particular = worked(
+    { method: 'differential_equation', rhs: '2y', through: ['0', '3'] },
+    { expression: '3e^(2x)', subject: 'y' },
+  );
+  assert.ok(schemaOk(particular), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(particular), [
+    {
+      id: 'w-1',
+      kind: 'differential_equation',
+      rhs: '2y',
+      through: ['0', '3'],
+      answer: '3e^(2x)',
+      subject: 'y',
+    },
+  ]);
+  const general = worked(
+    { method: 'differential_equation', rhs: '-2(T - 20)', variable: 't', dependent: 'T' },
+    { expression: '20 + A e^(-2t)', subject: 'T' },
+  );
+  assert.ok(schemaOk(general), JSON.stringify(validators.item.errors));
+  assert.equal(schemaOk(worked({ method: 'differential_equation' }, { expression: 'x' })), false);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'differential_equation', rhs: '2y', through: ['0'] }, { expression: 'x' }),
+    ),
+    false,
+  );
+  assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
+});
+
 test('derivative roots can declare the interval the roots must lie in', () => {
   const item = worked(
     { method: 'derivative_roots', function: 'sin(x)', interval: ['0', '2pi'] },
@@ -420,6 +451,20 @@ test('the answer form is sent with every computed method, and the model answer i
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
   // A GCSE item is read the plain way: no options are sent.
   assert.deepEqual(live.live, {});
+  // An answer that is itself an equation is put through live marking as an equation.
+  const line = worked(
+    { method: 'tangent', function: 'x^2', at: '1' },
+    { expression: 'y = 2x - 1' },
+  );
+  assert.deepEqual(liveAnswerChecks([line]), [
+    {
+      id: 'w-1#live',
+      kind: 'working',
+      lines: ['y = 2x - 1'],
+      live: { euler: true, real: true },
+      expected: { equation: 'y = 2x - 1', euler: true },
+    },
+  ]);
 });
 
 test('an indefinite integral can state the domain it is meant on, open at either end', () => {
@@ -464,4 +509,30 @@ test('a worked item in complex mode gets the live check in complex mode, with it
     expression: '3 - 4i',
     mode: 'complex',
   });
+});
+
+test('model-solution steps are read the way the answer was: e as Euler’s number where the item says so', () => {
+  const solve = {
+    ...worked({ method: 'solve', equation: 'x = ln(e)', euler: true }, { solutions: ['1'] }),
+    steps: ['x = ln(e)', 'x = 1'],
+  };
+  assert.ok(schemaOk(solve), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(solve)[1], {
+    id: 'w-1#steps',
+    kind: 'working',
+    lines: ['x = ln(e)', 'x = 1'],
+    expected: { solutions: ['1'], euler: true },
+  });
+  // Stationary points are an A-Level method: its steps are read with e and real letters.
+  const roots = {
+    ...worked({ method: 'derivative_roots', function: 'e^x - x' }, { solutions: ['0'] }),
+    steps: ['e^x - 1 = 0', 'x = 0'],
+  };
+  assert.deepEqual(check(roots)[1].expected, { solutions: ['0'], euler: true, real: true });
+  // Without the option nothing is added.
+  const plain = {
+    ...worked({ method: 'solve', equation: '2x = 4' }, { solutions: ['2'] }),
+    steps: ['2x = 4', 'x = 2'],
+  };
+  assert.deepEqual(check(plain)[1].expected, { solutions: ['2'] });
 });

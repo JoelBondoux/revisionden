@@ -742,8 +742,10 @@ Tags: #product #rules #limits #defaults
   against: `derivative` (any order; expression, or value at a point), `integral` (indefinite up to
   a constant, with a constant of integration required; definite as a value), `compose`,
   `inverse` (a domain point picks the branch), `partial_fractions` (equal and in that form),
-  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`
-  and `parametric_derivative`. The letter e is Euler's number in them. Model solution
+  `derivative_roots` (stationary points), `tangent` (tangent or normal line), `implicit_derivative`,
+  `parametric_derivative` and `differential_equation` (a solution of dy/dx = f(x, y), through a
+  point or with one arbitrary constant that can give every solution: x^2 + c^2 and e^(x + c)
+  are refused, c e^x passes). The letter e is Euler's number in them. Model solution
   `steps` are refused with all but `derivative_roots`. Opt-in, off by default: `real: true` on
   `solve` (real roots only) and `euler: true` on `solve` and numeric expressions. Not built:
   two letters written together ("xh"). Rule: no author-checked maths items; if the engine cannot
@@ -777,6 +779,19 @@ Tags: #product #rules #limits #defaults
 - `services/maths`: SymPy, no AI. `POST /check-working` returns the 0-based index of the first
   line of working that does not follow from the previous line, and whether the final answer is
   correct. Input is limited to safe maths (single letters, a few functions, 200 characters).
+- `/check-working` expected answers (S6, 2026-12-08): `expected` holds exactly one of three
+  kinds. `solutions` (a list; the last line must give exactly these values), `expression` (with
+  optional `form` and `subject`), or `equation`: an answer that is itself an equation (a line, a
+  circle), right in any form. With `equation`, **only the final line is marked** and the lines
+  before it are not judged: `first_wrong_line` is always null and `final_answer_correct` says
+  whether the last line is the same relation (a non-zero constant multiple, with the same
+  restrictions as written: y = 1/x is not xy = 1). An unreadable line is still reported. Two
+  options say how the item reads what is typed, both false by default: `euler` (e is Euler's
+  number; applies to all three kinds) and `real` (letters are real numbers; not used by
+  `equation`). The same rule is the engine's `equation` check kind for content. An equation of
+  more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
+  before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
+  equation".
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the
   inner one). Modulus equations are solved over the real numbers. Letters are not assumed real,
