@@ -158,8 +158,9 @@ for (const s of SCIENCES) {
 
 // Physics equations (S8): DfE Appendix 1, "Equations in physics", as shared standard results on
 // the quote route. List (a) is recalled (19 equations), list (b) is selected from a list (9).
-// They stay draft: only the lead records the owner's sign-off.
-test('the physics standard results are the 28 DfE Appendix 1 equations, quoted and still draft', () => {
+// The owner signed off all 28 on 2026-12-08; the lead recorded it, so each is verified and
+// carries exactly one human-approval check by the owner.
+test('the physics standard results are the 28 DfE Appendix 1 equations, quoted and signed off by the owner', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
   assert.ok(file, 'content/standard-results/gcse-physics.json should exist');
   const results = file.data.results;
@@ -169,8 +170,11 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   for (const r of results) {
     assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
     assert.equal(r.route, 'quote', r.id);
-    assert.equal(r.verification.status, 'draft', r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    assert.equal(r.verification.status, 'verified', r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].result, 'pass', r.id);
     assert.equal(r.citations.length, 1, r.id);
     const [c] = r.citations;
     assert.equal(c.url, DFE_SINGLE, r.id);
