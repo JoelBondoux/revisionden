@@ -223,6 +223,11 @@ templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independen
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
+chemistry items yet.
+
 ## A-Level Computer Science (OCR H446)
 
 `content/topic-trees/alevel-computer-science-ocr-h446.json`: one leaf per lettered point of

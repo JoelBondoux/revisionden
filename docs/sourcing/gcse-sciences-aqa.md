@@ -167,6 +167,33 @@ trees) is not built yet either.
 - Still to do before any can be released: the standard results' sign-off, the tier flags'
   sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
   owner's template approval.
+## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
+
+The DfE document states **no chemistry formulas** (physics has Appendix 1; chemistry has
+nothing like it), so each formula is a definition that rests on the DfE bullet naming it and
+needs the owner's individual approval (decision 0008). 22 results, all draft:
+
+- **Nine formula and unit definitions:** percentage yield, atom economy, concentration in
+  g/dm³, gas volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass,
+  concentration in mol/dm³, and the Avogadro constant's value.
+- **One quote:** the molar gas volume at room temperature and pressure, "assumed to be 24dm 3"
+  in the DfE bullet DfE-C7.4.1 (quote check exact; the two-run "quote states the result" check
+  passed both runs, 2026-12-08, under a cent).
+- **Twelve "taken as" relative atomic masses** (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27,
+  S 32, Cl 35.5, K 39, Ca 40, Cu 63.5). Each cites CIAAW's "Abridged Standard Atomic Weights
+  2024" by page and row only; the table is not copied and nothing fetches it automatically.
+  The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
+  Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 is rounding half
+  up, and the result says so.
+- **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
+  Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
+  DfE and gov.uk documents.
+- Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
+  from iupac.org is used.
+- Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
+  exist yet.
 
 ## Open
 
