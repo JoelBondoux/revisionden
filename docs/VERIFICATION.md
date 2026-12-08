@@ -471,7 +471,21 @@ substitution, rearranging) is not a sourced fact: the reviewer tags it `computat
 empty; one that names a rule (the gradient rule, the sine ratio, what fg(x) means, how bearings are
 written) needs a resolving backing like an `unsupported_claim`, so standard rules are declared as
 facts or definitions on the item. Computation is still checked for correctness, by the engine
-record or the reviewer's literal factual_error check. A review with no
+record or the reviewer's literal factual_error check.
+
+**Computations and strategies (lead ruling, 2026-12-08, S4 pilot #625).** A bare computation is
+never counted, however the model labels it: every `unsupported_claim` also says in `content`
+whether it is a `fact`, a `computation` or a `strategy`, and one whose content is `computation`
+with an empty `rule` is treated like a `computation` step (r2-0110, "3 × 50 = 150", had been filed
+as an unsupported claim and slipped through). A strategy or mnemonic in a hint or explanation
+("walk round the polygon", "look at the first number", "a C shape") is not itself a claim and is
+not counted when its `fact` field is empty. Any mathematical fact a strategy encodes goes in
+`fact` and still needs a resolving backing, normally `declared_fact` pointing at a verified
+standard result the item relies on; the notes record it ("not counted: strategy (hint) encoding
+"…" backed by declared_fact 2 (standard result …)"). A missing or unknown `content` counts as a
+fact, and a strategy with no `fact` field counts as encoding one, so the model cannot skip either.
+Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
+call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 
