@@ -75,9 +75,6 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
 - Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
-- Status: draft
-- Checks passed: quote-check, maths-engine
-- Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -89,10 +86,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "simplifying expressions involving sums, products and powers, including the laws of indices"
-- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
-- Status: draft
-- Checks passed: quote-check, maths-engine
-- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
+- Proof: maths engine, identity proved: a**m \* a**n = a\*\*(m + n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -104,10 +98,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "multiplying a single term over a bracket"
-- Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
-- Status: draft
-- Checks passed: quote-check, maths-engine
-- Proof: maths engine, identity proved: a*(b + c) = a*b + a\*c
+- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -119,10 +110,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: engine
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Algebra, statement 4 (page 6)
 - Quote: "expanding products of two or more binomials"
-- Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
-- Status: draft
-- Checks passed: quote-check, maths-engine
-- Proof: maths engine, identity proved: (x + a)*(x + b) = x\*\*2 + (a + b)*x + a\*b
+- Proof: maths engine, identity proved: a**m / a**n = a\*\*(m - n)
 - Status: verified
 - Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
@@ -259,7 +247,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-gravity-force
 
-- Statement: Gravity force equals mass multiplied by the gravity constant, g.
+- Statement: Weight equals mass multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "gravity force = mass x gravity constant (g)"
@@ -270,13 +258,13 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-gravitational-potential-energy
 
-- Statement: In a gravity field, potential energy equals mass multiplied by height multiplied by the gravity constant, g.
+- Statement: In a gravity field, potential energy equals mass multiplied by height multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "potential energy = mass x height x gravity constant (g)"
 - Status: draft
-- Checks passed: quote-check, quote-states-result
-- Ready for sign-off: yes
+- Checks passed: quote-check
+- Ready for sign-off: no (quote-states-result failed)
 - Items relying on it (0): none
 
 ## gcse-physics-result-spring-force
@@ -490,7 +478,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## gcse-physics-result-liquid-column-pressure
 
-- Statement: The pressure due to a column of liquid equals the height of the column multiplied by the density of the liquid multiplied by g.
+- Statement: The pressure due to a column of liquid equals the height of the column multiplied by the density of the liquid multiplied by gravitational field strength (g).
 - Route: quote
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "pressure due to a column of liquid = height of column x density of liquid x g"
