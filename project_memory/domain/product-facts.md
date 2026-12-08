@@ -190,6 +190,14 @@ Tags: #product #rules #limits #defaults
   French headwords with English meanings, not the full 1,200 to 1,700 word list, which each board
   publishes itself. Detail, proofs of concept and owner decisions:
   `docs/research/question-generation-2026-11.md`.
+- Biology fact tables (S8; owner 2026-12-08, recorded by the lead): the owner read a draft of 53
+  cell biology fact rows (`docs/drafts/biology-cell-fact-rows.md`), found all correct at GCSE
+  level, reworded seven, and said "Biology took about 15 minutes, go ahead with that approach."
+  So the fact-table route of decision 0010 is go for GCSE Biology. Measured review cost: about
+  15 minutes per 53 rows, roughly 17 seconds a row. S8 owns the pipeline; it is designed first as
+  a docs change. A row becomes content only with a DfE quote or another official source the lead
+  has approved, never on the owner's knowledge alone; the 53 draft rows are not content. No AQA
+  or Oak material, and nothing from a site that reserves rights against AI use.
 - Onboarding takes Years 9 to 13 (9–11 GCSE, 12–13 A-Level). Exams are worked out from the year:
   Year 11 and 13 sit them next summer (2027 in school year 2026/27), Year 10 and 12 a year later,
   Year 9 two years later.

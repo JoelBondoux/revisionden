@@ -17,8 +17,14 @@
 > statement correct for GCSE-level biology, including the rows flagged Check. Seven rows were
 > reworded to the owner's wording: 16, 17, 24, 27, 30, 32 and 33 (flag "Check, reworded"). The
 > rewordings are the owner's own, not taken from a source. This is still a draft and not content:
-> no approval is recorded, and the owner's time taken and the decision on the fact-table route
-> are still to come.
+> no approval is recorded.
+>
+> **Owner's decision (2026-12-08, given to the lead).** "Biology took about 15 minutes, go ahead
+> with that approach." So the fact-table route (decision 0010) is go for biology, at a measured
+> review cost of about 15 minutes for 53 rows (roughly 17 seconds a row). Lead's rulings with it:
+> S8 owns the pipeline and designs it first as a docs change; a row is content only with a DfE
+> quote or another approved official source, never on the owner's knowledge alone, so the rows
+> here stay draft until each has one.
 
 Flags: **DfE** = the DfE document says this itself. **Check** = the writer is less than certain
 of the wording, or it goes beyond what the DfE bullet names. **Formula** = would be a definition
