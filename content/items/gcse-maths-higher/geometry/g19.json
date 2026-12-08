@@ -103,7 +103,7 @@
     "id": "gcse-maths-h-g19-0102",
     "topic": "gcse-maths-h-g19",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-g19-lp-similar-lengths",
     "expected_seconds": 50,
     "prompt": "In triangle ABC, D is on AB and E is on AC, and DE is parallel to BC, so triangle ADE is similar to triangle ABC. AD = 4 cm, AB = 10 cm and DE = 6 cm. Work out BC.",
@@ -203,7 +203,7 @@
     "id": "gcse-maths-h-g19-0103",
     "topic": "gcse-maths-h-g19",
     "type": "worked_maths",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-g19-lp-similar-lengths",
     "expected_seconds": 90,
     "prompt": "Two similar rectangles have widths 6 cm and 12 cm. The smaller rectangle is 8 cm long and the larger is x cm long. Work out x.",
@@ -405,7 +405,7 @@
     "id": "gcse-maths-h-g19-0105",
     "topic": "gcse-maths-h-g19",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-g19-lp-area-volume",
     "expected_seconds": 60,
     "prompt": "Two similar bottles have heights 10 cm and 15 cm. The smaller bottle holds 400 ml. How much does the larger bottle hold?",
@@ -505,7 +505,7 @@
     "id": "gcse-maths-h-g19-0106",
     "topic": "gcse-maths-h-g19",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-g19-lp-area-volume",
     "expected_seconds": 60,
     "prompt": "Two similar shapes have areas of 9 cm² and 25 cm². A side of the smaller shape is 6 cm. Work out the matching side of the larger shape.",
@@ -605,7 +605,7 @@
     "id": "gcse-maths-h-g19-0107",
     "topic": "gcse-maths-h-g19",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g19-lp-congruent-similar",
     "expected_seconds": 25,
     "prompt": "Two shapes are congruent. Which statement is true?",
@@ -786,7 +786,7 @@
     "id": "gcse-maths-h-g19-0109",
     "topic": "gcse-maths-h-g19",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g19-lp-sf-recall",
     "expected_seconds": 10,
     "front": "The volume scale factor is 8. What is the length scale factor?",
@@ -876,7 +876,7 @@
     "id": "gcse-maths-h-g19-0110",
     "topic": "gcse-maths-h-g19",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g19-lp-sf-recall",
     "expected_seconds": 10,
     "front": "The area scale factor is 9. What is the length scale factor?",
@@ -966,7 +966,7 @@
     "id": "gcse-maths-h-g19-0111",
     "topic": "gcse-maths-h-g19",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g19-lp-congruent-similar",
     "expected_seconds": 25,
     "prompt": "Two triangles have the same angles but different side lengths. Which word describes them?",
@@ -1052,7 +1052,7 @@
     "id": "gcse-maths-h-g19-0112",
     "topic": "gcse-maths-h-g19",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g19-lp-congruent-similar",
     "expected_seconds": 30,
     "prompt": "Two shapes are similar and the scale factor between them is 1. What else can you say about them?",
@@ -1135,6 +1135,187 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T04:15:09Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g19-0201",
+    "topic": "gcse-maths-h-g19",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g19-lp-area-volume",
+    "expected_seconds": 240,
+    "prompt": "A solid cone is cut parallel to its base, halfway up its height. The small cone cut off the top has a volume of 150 cm³. Work out the volume of the remaining piece (the frustum).",
+    "answer": { "value": "1050", "unit": "cm³" },
+    "verify": { "expression": "150*2^3 - 150" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for the small cone and the whole cone being similar with length scale factor 2",
+      "M1 for 150 × 8 = 1200",
+      "A1 for 1050 cm³"
+    ],
+    "explanation": "The small cone and the whole cone are similar, and the whole cone is twice as tall, so its volume is 2^3 = 8 times as big: 150 × 8 = 1200 cm³. The frustum is the whole cone minus the small cone: 1200 - 150 = 1050 cm³.",
+    "hint": "Compare the small cone with the whole cone. Are they similar? What is the scale factor?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 19 (page 10)",
+        "quote": "apply the concepts of congruence and similarity, including the relationships between lengths, areas and volumes in similar figures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G19; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects similarity with a composite solid: spots the similar cones, then subtracts. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:13Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:20Z",
+          "notes": "model answered \"1050 cm^3\"; expected \"1050\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:21Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 150*2^3 - 150"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-g19-0202",
+    "topic": "gcse-maths-h-g19",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-g19-lp-area-volume",
+    "expected_seconds": 300,
+    "prompt": "Two similar jugs have surface areas of 180 cm² and 405 cm². The larger jug holds 3.8 litres more than the smaller jug. Work out how many litres the smaller jug holds.",
+    "answer": { "value": "1.6", "unit": "litres" },
+    "verify": { "expression": "3.8*8/(27 - 8)" },
+    "marks": 4,
+    "mark_scheme": [
+      "M1 for area ratio 4 : 9",
+      "M1 for length ratio 2 : 3 and volume ratio 8 : 27",
+      "M1 for 19 parts = 3.8",
+      "A1 for 1.6 litres"
+    ],
+    "explanation": "180 : 405 = 4 : 9, so the length ratio is 2 : 3 and the volume ratio is 8 : 27. The difference is 27 - 8 = 19 parts, which is 3.8 litres, so 1 part is 0.2 litres. The smaller jug holds 8 × 0.2 = 1.6 litres.",
+    "hint": "Find the volume ratio from the area ratio. Then think of the difference as a number of parts.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference G19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 G19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Geometry and measures, statement 19 (page 10)",
+        "quote": "apply the concepts of congruence and similarity, including the relationships between lengths, areas and volumes in similar figures",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement G19; the question is original. Pitched with docs/DIFFICULTY.md at level 4: a chain: area ratio to length ratio to volume ratio, then a ratio-difference problem. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:14Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:25Z",
+          "notes": "model answered \"1.8 litres\"; expected \"1.6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:52:26Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 3.8*8/(27 - 8)"
         }
       ]
     }

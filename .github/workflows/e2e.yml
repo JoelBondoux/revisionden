@@ -62,10 +62,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # ubuntu-26.04 runner images list packages.microsoft.com, whose apt release file is no longer
       # signed, so apt-get update inside --with-deps can fail on it (G12). Nothing here needs it.
+      - name: Fetch Ubuntu packages from the runner mirror
+        # security.ubuntu.com sometimes refuses a runner for minutes; the runner's Azure mirror
+        # carries the same pockets. apt also retries each file (G15).
+        run: |
+          sudo sed -i -E 's#https?://security\.ubuntu\.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+          echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
       - name: Drop the unsigned Microsoft apt source
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
       - name: Install Chromium for Playwright
-        run: pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
+        run: bash scripts/retry.sh 3 20 pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
       - name: Use the shared build
         uses: actions/download-artifact@v4
         with:
@@ -100,10 +106,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # ubuntu-26.04 runner images list packages.microsoft.com, whose apt release file is no longer
       # signed, so apt-get update inside --with-deps can fail on it (G12). Nothing here needs it.
+      - name: Fetch Ubuntu packages from the runner mirror
+        # security.ubuntu.com sometimes refuses a runner for minutes; the runner's Azure mirror
+        # carries the same pockets. apt also retries each file (G15).
+        run: |
+          sudo sed -i -E 's#https?://security\.ubuntu\.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list.d/*.sources /etc/apt/sources.list 2>/dev/null || true
+          echo 'Acquire::Retries "5";' | sudo tee /etc/apt/apt.conf.d/80-retries
       - name: Drop the unsigned Microsoft apt source
         run: grep -rl packages.microsoft.com /etc/apt/sources.list.d | xargs -r sudo rm -f
       - name: Install Chromium for Playwright
-        run: pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
+        run: bash scripts/retry.sh 3 20 pnpm --filter @revisionden/e2e exec playwright install --with-deps chromium
       - name: Use the shared build
         uses: actions/download-artifact@v4
         with:

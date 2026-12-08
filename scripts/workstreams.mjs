@@ -68,12 +68,37 @@ export function dedupeWorkstreams(page, choose) {
   return kept.filter((line, i) => !(line === '' && kept[i - 1] === '')).join('\n');
 }
 
-/** The newest candidate by git blame time (uncommitted lines count as newest). */
-export function newestByBlame(path) {
-  const porcelain = execFileSync('git', ['blame', '--line-porcelain', '--', path], {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
+/** Commits that changed `path` only in whitespace (formatting), as of `rev`. */
+export function formatOnlyCommits(path, { cwd, rev = 'HEAD' } = {}) {
+  const run = (args) => execFileSync('git', args, { cwd, encoding: 'utf8' });
+  const commits = run(['log', '--no-merges', '--format=%H', rev, '--', path])
+    .split('\n')
+    .filter(Boolean);
+  return commits.filter((c) => {
+    try {
+      execFileSync('git', ['diff', '-w', '--quiet', `${c}^`, c, '--', path], {
+        cwd,
+        stdio: 'ignore',
+      });
+      return true; // no change once whitespace is ignored
+    } catch {
+      return false; // a real change (or a root commit)
+    }
   });
+}
+
+/**
+ * The newest candidate by git blame time (uncommitted lines count as newest). Blame ignores
+ * whitespace (-w) and skips formatting-only commits, so re-padding a stale row by a formatter
+ * does not make it look newer than the row that really changed (Codex on #537).
+ */
+export function newestByBlame(path, { cwd, rev } = {}) {
+  const ignore = formatOnlyCommits(path, { cwd, rev }).flatMap((c) => ['--ignore-rev', c]);
+  const porcelain = execFileSync(
+    'git',
+    ['blame', '-w', ...ignore, '--line-porcelain', ...(rev ? [rev] : []), '--', path],
+    { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  );
   const times = [];
   let time = 0;
   for (const line of porcelain.split('\n')) {
