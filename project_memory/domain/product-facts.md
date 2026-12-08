@@ -679,8 +679,8 @@ Tags: #product #rules #limits #defaults
   options say how the item reads what is typed, both false by default: `euler` (e is Euler's
   number; applies to all three kinds) and `real` (letters are real numbers; not used by
   `equation`). The same rule is the engine's `equation` check kind for content. An equation of
-  more than 500 terms when multiplied out, counted from how it is written before anything is
-  expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
+  more than 500 terms, or of degree above 50, when multiplied out, counted from how it is written
+  before anything is expanded, is refused (marked not correct in live marking). `docs/VERIFICATION.md`, "The same
   equation".
 - Modulus (S7, 2026-12-01): the engine reads `abs(...)` and bars (`|2x - 1|`) as the modulus of a
   real expression. Bars pair left to right; bars inside bars are refused (use `abs(...)` for the

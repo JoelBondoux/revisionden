@@ -168,7 +168,8 @@ A side that is not a number (1/0) is an error. What bounds the work: the number 
 side would have when multiplied out is counted from how it is written, including what is inside
 every function, root and denominator, and an equation above 500 is refused first, before
 anything is expanded, factored or simplified (live marking then marks it not correct rather than
-hanging).
+hanging). Its degree is read from how it is written in the same way (powers multiply, products
+add), and an equation of degree above 50 is refused at the same point.
 
 Two rules hold for every one of these methods:
 
