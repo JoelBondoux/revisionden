@@ -198,7 +198,15 @@ other checks in the run.
 **Sequences and series methods** (`services/maths/app/sequences.py`). Every count of terms (`n`,
 `terms`, `power`, the limits of a sum, a position in `terms`) must be a whole number; anything else
 is an error. Conditions are enforced, not assumed: a sum to infinity needs a ratio strictly between
--1 and 1, and a binomial approximation needs x strictly inside the range of validity.
+-1 and 1, and a binomial approximation needs x strictly inside the range of validity. Nothing
+is read off a few terms: "increasing" or "decreasing" is proved for every n at once (the change
+from one term to the next never has the wrong sign) or the check is an error, and it is not
+attempted with sin, cos or tan; a period is proved from the rule itself; "neither" is shown by two
+pairs of terms the engine finds. A value that is not a number (1/0) in any input is an error. What
+bounds the work: an expansion has at most 20 terms, a recurrence 1000 steps, a sum or a search for
+the least n 10 000 terms, a period 60; and exact values are followed only while they stay under
+2000 digits (or, for surds, 200 operations), so a rule that squares a fraction, or a sum of
+thousands of roots, is refused at once.
 
 **The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
 optional `euler`). Two equations are the same relation when one side minus the other, for one, is
