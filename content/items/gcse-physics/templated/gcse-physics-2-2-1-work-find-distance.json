@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-2-2-1-t-work-find-distance-01",
+    "topic": "gcse-physics-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-2-1-lp-work-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A force of 5 N moves a box along the line of action of the force. The work done is 60 J. Calculate the distance moved. Give your answer in metres (m).",
+    "answer": { "value": "12", "unit": "m" },
+    "verify": { "expression": "60 / 5" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 60 ÷ 5", "A1 for 12"],
+    "hint": "Use the equation work done = force × distance, then rearrange it to make distance the subject.",
+    "explanation": "Work done = force × distance, so distance = work done ÷ force = 60 ÷ 5 = 12 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-work-done"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-2-1-work-find-distance", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-2-1-work-find-distance v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-2-2-1-work-find-distance (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:32Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:33Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-2-1-t-work-find-distance-02",
+    "topic": "gcse-physics-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-2-1-lp-work-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A force of 19 N moves a box along the line of action of the force. The work done is 209 J. Calculate the distance moved. Give your answer in metres (m).",
+    "answer": { "value": "11", "unit": "m" },
+    "verify": { "expression": "209 / 19" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 209 ÷ 19", "A1 for 11"],
+    "hint": "Use the equation work done = force × distance, then rearrange it to make distance the subject.",
+    "explanation": "Work done = force × distance, so distance = work done ÷ force = 209 ÷ 19 = 11 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-work-done"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-2-1-work-find-distance", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-2-1-work-find-distance v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-2-2-1-work-find-distance (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:33Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:34Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-2-1-t-work-find-distance-03",
+    "topic": "gcse-physics-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-2-1-lp-work-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A force of 23 N moves a box along the line of action of the force. The work done is 69 J. Calculate the distance moved. Give your answer in metres (m).",
+    "answer": { "value": "3", "unit": "m" },
+    "verify": { "expression": "69 / 23" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 69 ÷ 23", "A1 for 3"],
+    "hint": "Use the equation work done = force × distance, then rearrange it to make distance the subject.",
+    "explanation": "Work done = force × distance, so distance = work done ÷ force = 69 ÷ 23 = 3 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-work-done"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-2-1-work-find-distance", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-2-1-work-find-distance v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-2-2-1-work-find-distance (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:34Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:35Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-2-1-t-work-find-distance-04",
+    "topic": "gcse-physics-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-2-1-lp-work-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A force of 43 N moves a box along the line of action of the force. The work done is 817 J. Calculate the distance moved. Give your answer in metres (m).",
+    "answer": { "value": "19", "unit": "m" },
+    "verify": { "expression": "817 / 43" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 817 ÷ 43", "A1 for 19"],
+    "hint": "Use the equation work done = force × distance, then rearrange it to make distance the subject.",
+    "explanation": "Work done = force × distance, so distance = work done ÷ force = 817 ÷ 43 = 19 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-work-done"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-2-1-work-find-distance", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-2-1-work-find-distance v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-2-2-1-work-find-distance (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:35Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:36Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-2-2-1-t-work-find-distance-05",
+    "topic": "gcse-physics-2-2-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-2-2-1-lp-work-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A force of 33 N moves a box along the line of action of the force. The work done is 495 J. Calculate the distance moved. Give your answer in metres (m).",
+    "answer": { "value": "15", "unit": "m" },
+    "verify": { "expression": "495 / 33" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 495 ÷ 33", "A1 for 15"],
+    "hint": "Use the equation work done = force × distance, then rearrange it to make distance the subject.",
+    "explanation": "Work done = force × distance, so distance = work done ÷ force = 495 ÷ 33 = 15 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-work-done"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P2.2.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces (page 35)",
+        "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "work done = force x distance (along the line of action of the force)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-2-2-1-work-find-distance", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-2-2-1-work-find-distance v1",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Generated from template gcse-physics-2-2-1-work-find-distance (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T08:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:36Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:59:37Z",
+          "notes": "citation 1: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
