@@ -159,7 +159,14 @@ methods the letter e is Euler's number.
 y, a point is `["3", "4"]`). The writer gives how the line, circle or curve is defined in the
 question and never the equation the answer is checked against, so the perpendicular gradient,
 the completed square, the tangent to a circle and the elimination of a parameter are all the
-engine's own work. Anything the engine cannot decide is an error, never a pass.
+engine's own work. Anything the engine cannot decide is an error, never a pass. The meeting
+points of two curves are never taken on the solver's word: eliminating one letter gives a
+polynomial whose real roots hold every place the curves can meet, and each root is either a point
+found or is shown to have no real point on both curves; anything else is an error. A value that
+is not a number (1/0) in any input, the answer included, is an error. What bounds the work: two
+curves that could meet in more than 36 points, a parametric curve of degree above 8 (after sin
+and cos are written in the half-angle tangent), and an answer of more than 500 terms when
+multiplied out are refused before any work.
 
 _Part of a curve._ Parametric equations can trace only part of the curve their Cartesian equation
 describes: x = t², y = t⁴ gives y = x² only for x ≥ 0. The `cartesian` check decides this for
