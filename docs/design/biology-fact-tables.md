@@ -124,13 +124,14 @@ the first draft, **4 of 53 rows restate a DfE line**; in the second, 3 of 57. Th
 The lead's rulings (2026-12-08). Terms as read are in
 `docs/research/biology-sources-terms-2026-12.md`.
 
-| Source                           | Ruling                                                                                                                 |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| DfE subject content, gov.uk      | Permitted (Open Government Licence v3.0).                                                                              |
-| NHS website (nhs.uk)             | Permitted for short quotes, with its attribution line; third-party material and images excluded.                       |
-| OpenStax                         | Terms read first, as told: non-commercial share-alike licence and an explicit ban on AI use. S8's reading: not usable. |
-| NCI, NIH, MedlinePlus, HSE, NICE | Not opened. Come back only if gov.uk and the NHS website leave real gaps.                                              |
-| AQA, Oak                         | Never.                                                                                                                 |
+| Source                                            | Ruling                                                                                                                                                                                                                                  |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DfE subject content, gov.uk                       | Permitted (Open Government Licence v3.0).                                                                                                                                                                                               |
+| NHS website (nhs.uk)                              | Permitted for draft and checking work: short quotes, with its attribution line; third-party material and images excluded. **No NHS-cited row ships to families until the owner's solicitor has looked at clause 3.6 of the NHS terms.** |
+| OpenStax                                          | **Ruled out.** Non-commercial share-alike licence and an explicit ban on AI use. Nothing from it is used.                                                                                                                               |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | Opened by the owner; terms read (public domain text with credit, no AI clause found, MedlinePlus's encyclopedia excluded). **Awaiting the lead's ruling**; no subject content read.                                                     |
+| HSE, NICE                                         | Not opened.                                                                                                                                                                                                                             |
+| AQA, Oak                                          | Never.                                                                                                                                                                                                                                  |
 
 Rules that go with them:
 

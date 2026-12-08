@@ -6,13 +6,14 @@ front-matter page (see OpenStax below). Rulings are the lead's, 2026-12-08.
 
 ## Summary
 
-| Source                           | Ruling                                         | Why                                                                                    |
-| -------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| gov.uk documents                 | **Permitted**                                  | Open Government Licence v3.0                                                           |
-| NHS website (nhs.uk)             | **Permitted**, with the rules below            | Open Government Licence under its own terms; no AI clause found                        |
-| OpenStax (openstax.org)          | **Not usable** (S8's reading; lead to confirm) | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
-| NCI, NIH, MedlinePlus, HSE, NICE | Not opened, terms not read                     | Lead: come back only if gov.uk and the NHS website leave real gaps                     |
-| AQA, Oak                         | Never                                          | Decision 0014 and the lead's ruling                                                    |
+| Source                                            | Ruling                                                | Why                                                                                    |
+| ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| gov.uk documents                                  | **Permitted**                                         | Open Government Licence v3.0                                                           |
+| NHS website (nhs.uk)                              | **Permitted**, with the rules below                   | Open Government Licence under its own terms; no AI clause found                        |
+| OpenStax (openstax.org)                           | **Ruled out** by the lead                             | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | Terms read 2026-12-08; **awaiting the lead's ruling** | Public domain text with credit; third-party material excluded; no AI clause found      |
+| HSE, NICE                                         | Not opened, terms not read                            | Not asked for yet                                                                      |
+| AQA, Oak                                          | Never                                                 | Decision 0014 and the lead's ruling                                                    |
 
 ## NHS website
 
@@ -54,7 +55,11 @@ What this means for fact rows (S8's reading, for the lead to confirm):
 3. A quoted NHS line must state the fact in its own words, with no chain of inference (lead's
    ruling), and must not be lifted out of a context that changes its meaning.
 4. The credits page needs the clause 3.6(a) site-wide statement (workstreams L and W).
-5. NHS pages are written as health advice for the public, not as teaching text. A quote is
+5. **Lead's ruling, 2026-12-08:** this reading is accepted for draft and checking work only.
+   Because clause 3.6 touches how a citation is shown to families, **no NHS-cited row ships to
+   families until the owner's solicitor has looked at clause 3.6**
+   (`project_memory/operations/contradictions.md`).
+6. NHS pages are written as health advice for the public, not as teaching text. A quote is
    evidence that a fact is true; it is never medical advice in RevisionDen.
 
 ## OpenStax
@@ -78,9 +83,38 @@ The owner opened `openstax.org` so its terms could be read first. Read 2026-12-0
 
 Reading: not the expected CC BY 4.0. It is non-commercial and share-alike, and it reserves rights
 against AI use in terms. Under the lead's rule ("nothing from sites that reserve rights against AI
-use") OpenStax is **not usable**, and no book content has been or will be read. Honest note: the
+use") OpenStax is **not usable**, and no book content has been or will be read. The lead ruled OpenStax out on 2026-12-08 and the
+host was removed from the environment. Honest note: the
 preface page sits under `/books/`, which the robots file bars to one named AI crawler; it was
 fetched once, before the robots file had been read, and nothing but its licence lines was used.
+
+## US government sites: NHGRI, MedlinePlus, NCI
+
+The owner opened these three hosts on 2026-12-08. Only their copyright or reuse pages and robots
+files were read; **no subject content has been read**, pending the lead's ruling.
+
+| Site                                          | Page read                                                                              | What it says                                                                                                                                                                                                                                                                            | Exceptions                                                                                                                                                                                                                        | AI or text-mining clause                          | Credit asked for                                                                                                        |
+| --------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| National Human Genome Research Institute      | <https://www.genome.gov/about-nhgri/Policies-Guidance/Copyright>                       | "Text, graphics, videos, illustrations and other information on National Human Genome Research Institute (NHGRI) websites are in the public domain, unless otherwise indicated. You may freely use and distribute this information"                                                     | Previously copyrighted text published with permission "will carry a credit line indicating that it did not originate at NHGRI"                                                                                                    | None found on the page or in `robots.txt`         | "Courtesy: National Human Genome Research Institute" with a link back to genome.gov                                     |
+| MedlinePlus (US National Library of Medicine) | <https://medlineplus.gov/about/using/usingcontent/> ("Last updated November 23, 2026") | "Works produced by the federal government are not copyrighted under U.S. law. You may reproduce, redistribute, and link freely to non-copyrighted content". Public domain areas include "Summaries on health topic pages", "Medical test information" and "Summaries on Genetics pages" | **Copyrighted, not usable:** "Any content from the A.D.A.M. Medical Encyclopedia", drug monographs, herbs and supplements monographs, and most images. "Copyrighted materials are labeled, generally near the bottom of the page" | None found on the page or in `robots.txt`         | "Courtesy of MedlinePlus from the National Library of Medicine" or "Source: MedlinePlus, National Library of Medicine." |
+| National Cancer Institute                     | <https://www.cancer.gov/policies/copyright-reuse> ("Reviewed: March 12, 2025")         | "Unless otherwise indicated, all text within National Cancer Institute (NCI) products is free of copyright and may be reused without our permission. Credit the National Cancer Institute as the source."                                                                               | Graphics are "a mix of copyrighted and copyright-free materials"; the NCI logo and PDQ trademark only on unchanged products; adapted patient publications must say they are adapted                                               | None found on the page; `robots.txt` has no rules | Credit NCI, and for digital use link to the original by its title                                                       |
+
+Page hashes as fetched (SHA-256): genome.gov `62b0b55c…c7f6dc`, MedlinePlus `46df3760…afdd5b`,
+cancer.gov `e8a33b79…2d1b35`.
+
+Points for the ruling:
+
+- All three are US federal sites whose own text is public domain, with a requested credit. None
+  reserves rights against AI use on the pages read.
+- **MedlinePlus is mixed.** Its Medical Encyclopedia is licensed from a company (A.D.A.M.) and
+  must not be used; only pages without a copyright label near the bottom are public domain. Each
+  quote would need that check recorded.
+- "Public domain under U.S. law" is a statement about US copyright. Whether anything further is
+  needed for use in the UK is a question for the owner's solicitor, not one this note can answer.
+- These are American sources for an English exam course. They can show a fact is true; they do
+  not show it is in the GCSE course. The DfE bullet on the row's topic still does that job.
+- NCI asks adapted material to be marked as adapted. A short verbatim quote in a citation is not
+  an adaptation; our own row sentence is ours.
 
 ## First test: do NHS pages state the reworded rows?
 
