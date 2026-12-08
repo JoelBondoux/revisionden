@@ -185,8 +185,8 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
    for Combined are settled from two Ofqual documents on gov.uk (Open Government Licence, read
    2026-12-08; quotes and citations in `docs/design/combined-science.md`): one tier for the whole
-   qualification, paired grades from 9-9 to 1-1. Still open for Combined: its specification code
-   and course name (owner, by hand).
+   qualification, paired grades from 9-9 to 1-1. The AQA course is "Combined Science: Trilogy",
+   specification code 8464, supplied by the owner by hand on 2026-12-08 (no AQA document read).
 2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
 3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
 4. The app does not read `separate_only` yet.

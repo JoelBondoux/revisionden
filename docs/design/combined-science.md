@@ -74,16 +74,17 @@ Proposed `content/subjects/gcse-combined-science.json`:
   "name": "Combined Science",
   "level": "GCSE",
   "draws_on": ["gcse-biology", "gcse-chemistry", "gcse-physics"],
-  "boards": [{ "board": "aqa", "spec_code": "TO CONFIRM", "tiers": ["foundation", "higher"] }]
+  "boards": [{ "board": "aqa", "spec_code": "8464", "tiers": ["foundation", "higher"] }]
 }
 ```
 
 - `draws_on` is new. It says "this subject has no tree of its own; build its view from these
   subjects' trees with the rule above".
-- **The specification code is not filled in.** The schema needs one, and the only place it is
-  stated is AQA's own material, which no session reads. The owner (or the lead, from the owner)
-  supplies it by hand, the same way AQA section numbers are handled. The owner should also say
-  which AQA combined course is meant, since the earlier notes say "Trilogy".
+- **The specification code is 8464 and the AQA course is "Combined Science: Trilogy".** Both were
+  supplied by the owner by hand on 2026-12-08 ("Combined Science: Trilogy, 8464 is correct", given
+  to the lead). No AQA document was read by any session to get them, the same way AQA section
+  numbers are handled. The subject keeps the plain name "Combined Science" in the product; the
+  course name is recorded here so it is clear which AQA combined course is meant.
 - Tiers: Foundation and Higher, as onboarding already says.
 
 ### 4. Grades and tiers: what Ofqual says
@@ -138,8 +139,8 @@ What follows for RevisionDen:
 
 ### 5. Still not known
 
-- **The specification code and course name.** Only stated in AQA's own material. The lead is
-  asking the owner to confirm them by hand; the entry says "TO CONFIRM" until then.
+- Nothing about the course name or code: the owner supplied both by hand (section 3).
+- **AQA section numbers** stay empty until the owner supplies them by hand (decision 0014).
 
 ## What others would need to change (not done here)
 

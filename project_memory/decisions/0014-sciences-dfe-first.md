@@ -49,4 +49,6 @@ RevisionDen offers GCSE Combined Science and GCSE Biology, Chemistry and Physics
 "build for both until the owner says which the family takes": both are products. The rest of
 this decision stands (DfE first, no AQA document read, section numbers empty, Higher-only flags
 provisional). How the Combined view is derived, how Combined is graded and tiered (from Ofqual's documents),
-and what is still unknown (the specification code), is in `docs/design/combined-science.md`.
+and the course name and code, are in `docs/design/combined-science.md`. The AQA course is
+"Combined Science: Trilogy", specification code 8464: the owner supplied both by hand on
+2026-12-08, and no session read an AQA document to get them.
