@@ -224,6 +224,11 @@ function schemaErrors(content, validators) {
           errors.push({ file, id: data?.id, message: `${where} ${e.message} ${extra}`.trim() });
         }
       }
+      // Said here, with the schema errors, because validation stops at them: the schema refuses a
+      // mode in verify.domain, and this is the message that says what to write instead.
+      if (kind === 'items') {
+        for (const message of modeErrors(data ?? {})) errors.push({ file, id: data?.id, message });
+      }
     }
   }
   return errors;
@@ -417,6 +422,17 @@ function askedForm(prompt) {
   // A decimal point (0.375) or the dots of a recurring decimal (0.2727...) end no sentence.
   const text = prompt.replace(/(\d)\.(?=\d)/g, '$1').replace(/\.{3}|…/g, '');
   return ASKS_FOR_FORM.find(([, asks]) => asks.test(text))?.[0] ?? null;
+}
+
+/**
+ * One field, one meaning: verify.mode switches the maths engine's mode (complex); verify.domain is
+ * a set of values (the interval an inverse or an integral is meant on). A mode written in
+ * verify.domain is refused, with where it goes.
+ */
+export function modeErrors(item) {
+  const domain = item.verify?.domain;
+  if (typeof domain !== 'string') return [];
+  return [`verify.domain is a set of values, not a mode: write verify.mode: "${domain}"`];
 }
 
 /** A numeric answer in a form: the question asks for it, the answer says so, and is in it. */
@@ -739,7 +755,7 @@ export function liveAnswerChecks(items) {
     const { verify, answer } = item;
     if (answer.expression === undefined) continue;
     // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.domain === 'complex') continue;
+    if (verify.mode === 'complex') continue;
     // The reading content checking used (A-Level methods: e is Euler's number, letters are
     // real). Live marking must be sent the same options: /check-working expected.euler, .real.
     const live = COMPUTED_METHODS.has(verify.method) ? { euler: true, real: true } : {};
@@ -769,7 +785,7 @@ export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
     // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
-    const complex = item.verify?.domain === 'complex';
+    const complex = item.verify?.mode === 'complex';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {

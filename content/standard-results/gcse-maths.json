@@ -21,7 +21,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -47,6 +47,14 @@
             "tool_version": "gpt-5.4-2026-03-05",
             "at": "2026-12-01T13:12:12Z",
             "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwPGomj7jHFrBRJ3Kj97e9CU6Mc): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.' No extra conditions, formulas, or conventions are added in the result. | run 2 (chatcmpl-EqHwReDeuxdFkM7SKCtr9ErPfv5qH): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.'"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
           }
         ]
       }
@@ -57,7 +65,20 @@
       "ask": "In circle formulas such as C = 2πr = πd, what do r and d stand for?",
       "route": "definition",
       "needs_human_approval": true,
-      "verification": { "status": "draft", "version": 1, "checks": [] }
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true. This definition was on the list as needing individual approval; the owner's confirmation named all five results, this one included."
+          }
+        ]
+      }
     },
     {
       "id": "gcse-maths-result-circle-area",
@@ -79,7 +100,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -105,6 +126,14 @@
             "tool_version": "gpt-5.4-2026-03-05",
             "at": "2026-12-01T13:12:17Z",
             "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwTpbCJojZUCUlRnMMCPCTlDUWh): The quote states 'area of a circle = π r 2', where the extracted text 'r 2' corresponds to r squared. This is the same result as 'The area of a circle with radius r is πr²', with only standard mathematical notation/restatement and nothing added. | run 2 (chatcmpl-EqHwVzt7rtB0yDyhhAmWJtehXF1gY): The quote states 'area of a circle = π r 2', where 'r 2' is standard extracted-PDF text for r squared. This matches 'The area of a circle with radius r is πr²' with no added conditions or content."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
           }
         ]
       }
@@ -114,7 +143,10 @@
       "statement": "In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².",
       "ask": "What does Pythagoras' theorem say about the sides of a right-angled triangle?",
       "route": "engine",
-      "engine": { "kind": "identity", "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2" },
+      "engine": {
+        "kind": "identity",
+        "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2"
+      },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -130,7 +162,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -156,6 +188,14 @@
             "tool_version": "sympy 1.13.3",
             "at": "2026-12-01T12:58:07Z",
             "notes": "identity proved: (a - 0)**2 + (0 - b)**2 = a**2 + b**2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
           }
         ]
       }
@@ -180,7 +220,7 @@
         }
       ],
       "verification": {
-        "status": "draft",
+        "status": "verified",
         "version": 1,
         "checks": [
           {
@@ -206,6 +246,14 @@
             "tool_version": "gpt-5.4-2026-03-05",
             "at": "2026-12-01T13:12:22Z",
             "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwXlVudcNiM8iEb5MbKWFgt9wFk): The quote exactly states: 'the base angles of an isosceles triangle are equal', which matches the result with nothing added or omitted. | run 2 (chatcmpl-EqHwadMLAlr4kcBC4QmMcwALwrgJD): The quote exactly matches the result: it states that the base angles of an isosceles triangle are equal, with no extra conditions or additions."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
           }
         ]
       }

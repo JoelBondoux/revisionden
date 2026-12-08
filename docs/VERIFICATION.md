@@ -511,6 +511,8 @@ pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" r
 single run before this rule stays valid on a draft, but the item is checked again under the two-run
 rule before anyone marks it verified.
 
+**Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
+
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
 separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
@@ -607,7 +609,8 @@ may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right 
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
-`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+`verify.mode: "complex"` (a mode is never written in `verify.domain`, which is a set of values: the
+interval an inverse or an integral is meant on). Only then does the engine read `i` as the imaginary unit (elsewhere it
 stays an ordinary letter). Methods:
 
 | Item                               | Engine check         | Confirms                                                                                        |
