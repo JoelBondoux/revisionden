@@ -1,0 +1,931 @@
+{
+  "subject": "gcse-chemistry",
+  "results": [
+    {
+      "id": "gcse-chemistry-result-percentage-yield",
+      "statement": "Percentage yield equals the actual yield divided by the theoretical yield, multiplied by 100.",
+      "ask": "How is the percentage yield of a reaction calculated?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical and allied industries (page 31)",
+          "quote": "calculate the percentage yield of a reaction product from the actual yield of a reaction",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:02Z",
+            "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-atom-economy",
+      "statement": "Atom economy equals the relative formula mass of the desired product divided by the sum of the relative formula masses of all the reactants, each counted as many times as the balanced equation shows, multiplied by 100.",
+      "ask": "How is the atom economy of a reaction calculated?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical and allied industries (page 31)",
+          "quote": "define the atom economy of a reaction",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:03Z",
+            "notes": "citation 1: found on page 31 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-concentration-mass",
+      "statement": "The concentration of a solution in g/dm³ equals the mass of solute in grams divided by the volume of the solution in dm³.",
+      "ask": "How is the concentration of a solution in g/dm³ calculated?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:03Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-molar-gas-volume",
+      "statement": "The molar gas volume at room temperature and pressure is assumed to be 24 dm³.",
+      "ask": "What is the molar gas volume at room temperature and pressure assumed to be?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "molar gas volume at room temperature and pressure (assumed to be 24dm 3 )",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): the statement restates the value the DfE subject content gives in this bullet; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:04Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T08:02:44Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EskRlteUETb2FbxRAcKI1Jv8D6Vn8): The quote explicitly states 'molar gas volume at room temperature and pressure (assumed to be 24dm 3 )', which is the same result as 'The molar gas volume at room temperature and pressure is assumed to be 24 dm³.' | run 2 (chatcmpl-EskRnsCtno8jdcYwmFpsEVHF97Dmn): The quote explicitly says 'molar gas volume at room temperature and pressure (assumed to be 24dm 3 )', which is the same statement as the result, with only standard formatting differences (dm³ vs dm 3)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-gas-volume",
+      "statement": "The volume of a gas at room temperature and pressure equals its amount in moles multiplied by the molar gas volume.",
+      "ask": "How is the volume of a gas at room temperature and pressure calculated from its amount in moles?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "describe the relationship between molar amounts of gases and their volumes and vice versa, and calculate the volumes of gases involved in reactions, using the molar gas volume at room temperature and pressure",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:05Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-dm3-cm3",
+      "statement": "1 dm³ equals 1000 cm³.",
+      "ask": "How many cubic centimetres are there in one cubic decimetre?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain how the mass of a solute and the volume of the solution is related to the concentration of the solution.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:05Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-relative-formula-mass",
+      "statement": "The relative formula mass of a substance is the sum of the relative atomic masses of all the atoms shown in its formula.",
+      "ask": "How is the relative formula mass of a substance worked out?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "calculate relative formula masses of species separately and in a balanced chemical equation.",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:06Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-moles-mass",
+      "statement": "The amount of a substance in moles equals its mass in grams divided by its relative formula mass.",
+      "ask": "How is the amount of a substance in moles calculated from its mass?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "explain how the mass of a given substance is related to the amount of that substance in moles and vice versa",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:07Z",
+            "notes": "citation 1: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-concentration-moles",
+      "statement": "The concentration of a solution in mol/dm³ equals the amount of solute in moles divided by the volume of the solution in dm³.",
+      "ask": "How is the concentration of a solution in mol/dm³ calculated?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 29)",
+          "quote": "is related to the mass of the solute and the volume of the solution",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a standard definition. The DfE subject content names the term or the calculation but states no formula, so it rests on that bullet and needs the owner's individual approval (decision 0008)."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:07Z",
+            "notes": "citation 1: found on page 29 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-avogadro-constant",
+      "statement": "The Avogadro constant is 6.02214076 × 10^23 per mole.",
+      "ask": "What is the value of the Avogadro constant?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "BIPM (Bureau International des Poids et Mesures)",
+          "title": "SI defining constants",
+          "document_ref": "BIPM website, SI defining constants (read 2026-12-08); CC BY 4.0",
+          "url": "https://www.bipm.org/en/measurement-units/si-defining-constants",
+          "location": "Table of defining constants, row for the Avogadro constant",
+          "supports": ["answer"]
+        },
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "Department for Education",
+          "title": "Biology, Chemistry and Physics: GCSE subject content",
+          "document_ref": "June 2015 (file updated May 2019)",
+          "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+          "location": "Chemistry: Chemical analysis (page 28)",
+          "quote": "recall and use the definitions of the Avogadro constant (in standard form) and of the mole",
+          "retrieved_at": "2026-12-08",
+          "supports": ["topic"],
+          "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): the value is the exact SI defining value as given on the cited BIPM page (material © BIPM, Creative Commons Attribution 4.0 International; no endorsement implied). The content tools cannot quote-check bipm.org, so this is a definition for the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:08Z",
+            "notes": "citation 1: location only, not fetched; citation 2: found on page 28 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-hydrogen",
+      "statement": "In GCSE calculations the relative atomic mass of hydrogen (H) is taken as 1, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of hydrogen in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for hydrogen (Z = 1)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:08Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-carbon",
+      "statement": "In GCSE calculations the relative atomic mass of carbon (C) is taken as 12, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of carbon in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for carbon (Z = 6)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:08Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-nitrogen",
+      "statement": "In GCSE calculations the relative atomic mass of nitrogen (N) is taken as 14, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of nitrogen in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for nitrogen (Z = 7)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:09Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-oxygen",
+      "statement": "In GCSE calculations the relative atomic mass of oxygen (O) is taken as 16, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of oxygen in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for oxygen (Z = 8)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:09Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-sodium",
+      "statement": "In GCSE calculations the relative atomic mass of sodium (Na) is taken as 23, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of sodium in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for sodium (Z = 11)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:10Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-magnesium",
+      "statement": "In GCSE calculations the relative atomic mass of magnesium (Mg) is taken as 24, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of magnesium in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for magnesium (Z = 12)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:10Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-aluminium",
+      "statement": "In GCSE calculations the relative atomic mass of aluminium (Al) is taken as 27, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of aluminium in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for aluminium (Z = 13)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:10Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-sulfur",
+      "statement": "In GCSE calculations the relative atomic mass of sulfur (S) is taken as 32, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of sulfur in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for sulfur (Z = 16)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:11Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-chlorine",
+      "statement": "In GCSE calculations the relative atomic mass of chlorine (Cl) is taken as 35.5, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to one decimal place, the value usually used in GCSE chemistry; CIAAW's value lies exactly halfway between two one-decimal values, and it is rounded up.",
+      "ask": "What value is used for the relative atomic mass of chlorine in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for chlorine (Z = 17)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:11Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-potassium",
+      "statement": "In GCSE calculations the relative atomic mass of potassium (K) is taken as 39, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of potassium in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for potassium (Z = 19)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:11Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-calcium",
+      "statement": "In GCSE calculations the relative atomic mass of calcium (Ca) is taken as 40, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to the nearest whole number.",
+      "ask": "What value is used for the relative atomic mass of calcium in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for calcium (Z = 20)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:11Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-chemistry-result-ar-copper",
+      "statement": "In GCSE calculations the relative atomic mass of copper (Cu) is taken as 63.5, which is CIAAW's abridged standard atomic weight (2024 table) rounded by RevisionDen to one decimal place, the value usually used in GCSE chemistry.",
+      "ask": "What value is used for the relative atomic mass of copper in GCSE calculations?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "citations": [
+        {
+          "source_type": "location",
+          "publisher": "CIAAW (Commission on Isotopic Abundances and Atomic Weights)",
+          "title": "Abridged Standard Atomic Weights 2024",
+          "document_ref": "CIAAW website, Abridged Standard Atomic Weights 2024, based on Atomic Weights 2021 (read 2026-12-08); © CIAAW and IUPAC",
+          "url": "https://www.ciaaw.org/abridged-atomic-weights.htm",
+          "location": "Table of abridged standard atomic weights, row for copper (Z = 29)",
+          "supports": ["answer"]
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S8 2026-12-08",
+            "at": "2026-12-08T08:10:00Z",
+            "notes": "Declaration pass (S8): a \"taken as\" value. The rounding is RevisionDen's, checked by reading the cited CIAAW row on 2026-12-08; CIAAW is cited by page only, its table is not copied. Needs the owner's individual approval."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T07:59:12Z",
+            "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+          }
+        ]
+      }
+    }
+  ]
+}
