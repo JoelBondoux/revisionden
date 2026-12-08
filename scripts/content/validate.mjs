@@ -783,11 +783,12 @@ export function liveAnswerChecks(items) {
     const { verify, answer } = item;
     if (answer.expression === undefined) continue;
     // The reading content checking used. Live marking must be sent the same options on
-    // /check-working: expected.mode for an item in complex mode (S7), or expected.euler and
-    // .real for the A-Level methods (e is Euler's number, letters are real).
+    // /check-working: expected.mode for an item in one of the engine's modes (S7: complex,
+    // matrix), or expected.euler and .real for the A-Level methods (e is Euler's number, letters
+    // are real).
     const live =
-      verify.mode === 'complex'
-        ? { mode: 'complex' }
+      verify.mode !== undefined
+        ? { mode: verify.mode }
         : COMPUTED_METHODS.has(verify.method)
           ? { euler: true, real: true }
           : {};
@@ -818,14 +819,15 @@ export function liveAnswerChecks(items) {
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
-    // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
+    // Complex mode and matrices (S7): only items that opt in are read that way.
     const complex = item.verify?.mode === 'complex';
+    const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : (method ?? 'value'),
-        ...(complex ? { expression: item.verify.expression } : fields),
+        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
+        ...(complex || matrix ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -844,6 +846,23 @@ export function mathsChecks(items) {
     } else if (item.type === 'worked_maths') {
       const { verify, answer } = item;
       let expected;
+      if (matrix) {
+        checks.push({
+          id: item.id,
+          kind: 'matrix_value',
+          expression: verify.expression,
+          answer: answer.expression,
+        });
+        if (item.steps) {
+          checks.push({
+            id: `${item.id}#steps`,
+            kind: 'working',
+            lines: item.steps,
+            expected: { mode: 'matrix', expression: verify.expression },
+          });
+        }
+        continue;
+      }
       if (complex) {
         const check =
           verify.method === 'solve'
