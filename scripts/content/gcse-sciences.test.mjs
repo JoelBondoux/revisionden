@@ -155,3 +155,33 @@ for (const s of SCIENCES) {
     );
   });
 }
+
+// Physics equations (S8): DfE Appendix 1, "Equations in physics", as shared standard results on
+// the quote route. List (a) is recalled (19 equations), list (b) is selected from a list (9).
+// They stay draft: only the lead records the owner's sign-off.
+test('the physics standard results are the 28 DfE Appendix 1 equations, quoted and still draft', () => {
+  const file = content.standardResults.find((r) => r.data.subject === 'gcse-physics');
+  assert.ok(file, 'content/standard-results/gcse-physics.json should exist');
+  const results = file.data.results;
+  assert.equal(results.length, 28);
+  assert.equal(new Set(results.map((r) => r.id)).size, 28);
+  const lists = { a: 0, b: 0 };
+  for (const r of results) {
+    assert.match(r.id, /^gcse-physics-result-[a-z0-9-]+$/);
+    assert.equal(r.route, 'quote', r.id);
+    assert.equal(r.verification.status, 'draft', r.id);
+    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    assert.equal(r.citations.length, 1, r.id);
+    const [c] = r.citations;
+    assert.equal(c.url, DFE_SINGLE, r.id);
+    assert.equal(c.source_type, 'dfe_subject_content', r.id);
+    assert.deepEqual(c.supports, ['answer'], r.id);
+    const list = c.location.match(
+      /^Appendix 1, Equations in physics, list \((a|b)\) \(page (46|47)\)$/,
+    );
+    assert.ok(list, `${r.id}: location "${c.location}"`);
+    assert.equal(list[2], list[1] === 'a' ? '46' : '47', r.id);
+    lists[list[1]] += 1;
+  }
+  assert.deepEqual(lists, { a: 19, b: 9 });
+});

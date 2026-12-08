@@ -125,6 +125,26 @@ How each tree is made (the same for all three sciences):
 The Combined Science subject (how it draws on the three
 trees) is not built yet either.
 
+## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
+
+- The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
+  quote route: list (a), which students recall (19, page 46), and list (b), which they select
+  from a list (9, page 47). Each statement restates the DfE line in words and adds nothing (no
+  symbols, units or names the DfE line does not give), because the "quote states the result"
+  check fails a statement that says more than its quote.
+- Quote check, 2026-12-08: all 28 exact. Squared terms keep the extracted spacing, "(speed) 2".
+- Higher only (underlined): momentum, force on a conductor, transformer turns ratio, pressure
+  due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
+- Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
+  transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
+- "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
+  runs (56 calls, 16,038 input and 3,467 output tokens, about $0.09 at the list prices used in
+  `docs/VERIFICATION.md`). Each run is recorded on its result; none was re-run.
+- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Not yet declared: what the DfE's "gravity force" and "gravity constant (g)" are called in
+  questions (weight, gravitational field strength), symbols and SI units. These will be
+  definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
+
 ## Open
 
 1. **Combined (Trilogy) or separate sciences?** With the owner.
@@ -138,7 +158,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 ## Planned order
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
-2. Physics calculations from the DfE equation list: standard results, then engine-checked
-   template items, Foundation and Higher.
+2. Physics calculations from the DfE equation list: standard results (done, draft), then
+   engine-checked template items, Foundation and Higher.
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.
