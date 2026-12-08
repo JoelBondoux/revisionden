@@ -358,11 +358,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:45:52Z",
-          "notes": "no problems found"
+          "at": "2026-12-08T02:52:40Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsfbhLMOGOoEpRqdB4jPceVVSPfFe): unsupported_claim (explanation): The explanation states the rule 'To multiply powers of 10, add their indices'. This is a factual mathematical claim, but no quoted source provided states this rule. | run 2 (chatcmpl-EsfbjbrOeVwnRx8Fg1ql96ftNJkrO): no problems found"
         }
       ]
     }

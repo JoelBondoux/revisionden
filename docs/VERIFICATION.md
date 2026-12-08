@@ -52,8 +52,16 @@ statements share the board's numbering. Its attribution, used on the About page,
 default: "Contains public sector information licensed under the Open Government Licence v3.0."
 An item with no DfE match keeps the location only and is reviewed individually
 (`needs_human_approval: true`); its quote check then passes with the note "location only:
-individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
-quote from a Pearson source.
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/board-sources.test.mjs`) refuses any
+quote from a Pearson, OCR or AQA source.
+
+**AQA documents: location only too** (lead ruling 2026-12-08, S8,
+`docs/research/aqa-terms-2026-12.md`). AQA's terms forbid download or storage beyond personal use
+and any AI-related use, so AQA documents are cited exactly as Pearson and OCR documents are: by
+location only, never quoted, and never fetched. The content validator rejects an AQA citation (by
+publisher or by an `aqa.org.uk` address) that is not a location citation or carries a quote, and
+`aqa.org.uk` is not among the quote checker's hosts. Quoted support comes from the DfE subject
+content where it covers the point.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
@@ -86,14 +94,14 @@ citations?, needs_human_approval?, verification }`, and items name it in `relies
 records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
 never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
-(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson, OCR and AQA by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled. Twelve shared basics were added after the two-run review pilot (lead ruling 2026-12-08), so that items stop failing on facts no quoted source states: the trigonometric ratios (quote route, DfE G20; two-run quote check passed); two index laws, multiplying a single term over a bracket and multiplying two binomials (engine identities, proved); and seven definitions for individual owner sign-off (gf(x) notation, column-vector directions, triangle side labels, bearings, a full turn of 360° and pie charts, regular polygons and their symmetry, the cube). 127 GCSE Higher items now name them in `relies_on` (generated template items cannot yet: the generator in `services/maths` does not emit `relies_on`). All twelve stay draft until the owner signs them off.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
@@ -395,8 +403,8 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
-lead ruling 2026-12-01: both are cited by location only) over https, and cached
+`scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
+lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
@@ -522,6 +530,8 @@ pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" r
 single run before this rule stays valid on a draft, but the item is checked again under the two-run
 rule before anyone marks it verified.
 
+**Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
+
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
 separately at step 4b. When an item needs individual approval under decision 0008, the reviewer
@@ -618,7 +628,8 @@ may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right 
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
-`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+`verify.mode: "complex"` (a mode is never written in `verify.domain`, which is a set of values: the
+interval an inverse or an integral is meant on). Only then does the engine read `i` as the imaginary unit (elsewhere it
 stays an ordinary letter). Methods:
 
 | Item                               | Engine check         | Confirms                                                                                        |
