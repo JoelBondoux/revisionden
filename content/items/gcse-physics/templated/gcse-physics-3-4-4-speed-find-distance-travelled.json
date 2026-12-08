@@ -1,0 +1,447 @@
+[
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-distance-travelled-01",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-substitute",
+    "expected_seconds": 60,
+    "prompt": "A cyclist travels at a steady speed of 12 m/s for 30 s. Calculate the distance travelled. Give your answer in metres (m).",
+    "answer": { "value": "360", "unit": "m" },
+    "verify": { "expression": "12 * 30" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 12 × 30", "A1 for 360"],
+    "hint": "Use the equation distance travelled = speed × time.",
+    "explanation": "Distance travelled = speed × time = 12 × 30 = 360 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-speed-find-distance-travelled",
+      "version": 1,
+      "seed": 1
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-distance-travelled v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-distance-travelled (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:25Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:04Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-distance-travelled-02",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-substitute",
+    "expected_seconds": 60,
+    "prompt": "A cyclist travels at a steady speed of 3 m/s for 100 s. Calculate the distance travelled. Give your answer in metres (m).",
+    "answer": { "value": "300", "unit": "m" },
+    "verify": { "expression": "3 * 100" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 3 × 100", "A1 for 300"],
+    "hint": "Use the equation distance travelled = speed × time.",
+    "explanation": "Distance travelled = speed × time = 3 × 100 = 300 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-speed-find-distance-travelled",
+      "version": 1,
+      "seed": 2
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-distance-travelled v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-distance-travelled (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:25Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:05Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-distance-travelled-03",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-substitute",
+    "expected_seconds": 60,
+    "prompt": "A cyclist travels at a steady speed of 4 m/s for 95 s. Calculate the distance travelled. Give your answer in metres (m).",
+    "answer": { "value": "380", "unit": "m" },
+    "verify": { "expression": "4 * 95" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 4 × 95", "A1 for 380"],
+    "hint": "Use the equation distance travelled = speed × time.",
+    "explanation": "Distance travelled = speed × time = 4 × 95 = 380 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-speed-find-distance-travelled",
+      "version": 1,
+      "seed": 3
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-distance-travelled v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-distance-travelled (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:25Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:06Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-distance-travelled-04",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-substitute",
+    "expected_seconds": 60,
+    "prompt": "A cyclist travels at a steady speed of 5 m/s for 30 s. Calculate the distance travelled. Give your answer in metres (m).",
+    "answer": { "value": "150", "unit": "m" },
+    "verify": { "expression": "5 * 30" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 5 × 30", "A1 for 150"],
+    "hint": "Use the equation distance travelled = speed × time.",
+    "explanation": "Distance travelled = speed × time = 5 × 30 = 150 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-speed-find-distance-travelled",
+      "version": 1,
+      "seed": 4
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-distance-travelled v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-distance-travelled (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:26Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:07Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-3-4-4-t-speed-find-distance-travelled-05",
+    "topic": "gcse-physics-3-4-4",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "gcse-physics-3-4-4-lp-speed-substitute",
+    "expected_seconds": 60,
+    "prompt": "A cyclist travels at a steady speed of 2 m/s for 50 s. Calculate the distance travelled. Give your answer in metres (m).",
+    "answer": { "value": "100", "unit": "m" },
+    "verify": { "expression": "2 * 50" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 2 × 50", "A1 for 100"],
+    "hint": "Use the equation distance travelled = speed × time.",
+    "explanation": "Distance travelled = speed × time = 2 × 50 = 100 m.",
+    "exact": { "quantity": "length" },
+    "relies_on": ["gcse-physics-result-distance-speed-time"],
+    "tags": ["calculation", "substitute"],
+    "source_ref": "DfE GCSE physics subject content DfE-P3.4.4",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Forces and motion (page 37)",
+        "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "distance travelled = speed x time",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": {
+      "id": "gcse-physics-3-4-4-speed-find-distance-travelled",
+      "version": 1,
+      "seed": 5
+    },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-3-4-4-speed-find-distance-travelled v1",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Generated from template gcse-physics-3-4-4-speed-find-distance-travelled (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T07:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:39:26Z",
+          "notes": "m is a unit of length"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T06:40:07Z",
+          "notes": "citation 1: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]

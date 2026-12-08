@@ -219,7 +219,10 @@ are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_T
 and until then no item in the tree can be released. AQA's own section numbers are left empty.
 The Combined Science subject is not built yet.
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
-as shared standard results (quote route, all quotes exact, draft until the owner signs them off). Record:
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
+`content/items/gcse-physics/templated/` holds the first 60 draft physics calculation items (12
+templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
+units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 `content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
