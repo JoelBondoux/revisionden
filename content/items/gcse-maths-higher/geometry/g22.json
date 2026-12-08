@@ -90,11 +90,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:52:05Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esfb9dg8gS11JgXyB53XCQRU2KgDE): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.) | run 2 (chatcmpl-EsfbANxgGirmOn5HyU1mtiMpkomfA): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
+          "at": "2026-12-08T06:32:01Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1v4ehB8CVMGhRv5c2mJYOIa8O2): unsupported_claim (explanation): The explanation states \"so b = 8 × sin 65° ÷ sin 40°\", which is a rearranged and substituted form not stated by any quoted source. It is not merely computation because it asserts the algebraic setup for this item.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states the specific sine-rule equation for this triangle, \"a/sin A = b/sin B\", but no quoted source states this instantiated form; the only direct backing available is the declared general sine rule.; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.) | run 2 (chatcmpl-Esj1yNJLYL1QvCJlCSCe6Czuxlgso): unsupported_claim (explanation): The explanation states '≈ 11.3 cm' but no quoted source states this rounded value; the maths engine checked only the answer, not the explanation.; not counted: unsupported_claim (explanation) computation: The explanation states the numerical result 'b = 8 × sin 65° ÷ sin 40° = 11.279…' but no quoted source states this value; the maths engine checked only the answer, not the explanation.; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
         }
       ]
     }
@@ -1071,11 +1071,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:52:08Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfbCfkL11Isapn3UGHMyAXqLBWm0): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.) | run 2 (chatcmpl-EsfbDCBV2EJPO4OMNKvq3PrE5ziGv): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
+          "at": "2026-12-08T06:32:04Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj21ELiXaagsPgEA9aFSMTNbp0tz): no problems found; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.); relied on standard result gcse-maths-result-triangle-side-labels (declared fact 2) | run 2 (chatcmpl-Esj224rppF5qpIb1bKvrWyzAEmT2T): unsupported_claim (hint): The hint makes a new factual claim that the rule pairs each side with its opposite angle, but no quoted source states this claim.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states that the sine rule links each side with the sine of the angle opposite it, but no quoted source states this claim.; relied on declared fact 1 (In any triangle ABC, a/sin A = b/sin B = c/sin C.)"
         }
       ]
     }
