@@ -6,15 +6,17 @@ front-matter page (see OpenStax below). Rulings are the lead's, 2026-12-08.
 
 ## Summary
 
-| Source                                            | Ruling                                                | Why                                                                                    |
-| ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| gov.uk documents                                  | **Permitted**                                         | Open Government Licence v3.0                                                           |
-| NHS website (nhs.uk)                              | **Permitted**, with the rules below                   | Open Government Licence under its own terms; no AI clause found                        |
-| OpenStax (openstax.org)                           | **Ruled out** by the lead                             | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
-| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below   | Public domain text with credit; third-party material excluded; no AI clause found      |
-| HSE, NICE                                         | Not opened, terms not read                            | Not asked for yet                                                                      |
-| ECDC, Serlo, NDLA, ZPE (European)                 | Terms read 2026-12-08; **awaiting the lead's ruling** | See the European sources section                                                       |
-| AQA, Oak                                          | Never                                                 | Decision 0014 and the lead's ruling                                                    |
+| Source                                            | Ruling                                                                           | Why                                                                                            |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| gov.uk documents                                  | **Permitted**                                                                    | Open Government Licence v3.0                                                                   |
+| NHS website (nhs.uk)                              | **Permitted**, with the rules below                                              | Open Government Licence under its own terms; no AI clause found                                |
+| OpenStax (openstax.org)                           | **Ruled out** by the lead                                                        | Non-commercial, share-alike licence; explicit ban on AI use without written permission         |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below                              | Public domain text with credit; third-party material excluded; no AI clause found              |
+| HSE, NICE                                         | Not opened, terms not read                                                       | Not asked for yet                                                                              |
+| ECDC (ecdc.europa.eu)                             | **Permitted** by the lead, text only                                             | CC BY 4.0: credit ECDC, link the licence, mark changes                                         |
+| Serlo (de.serlo.org)                              | **Not a source on its own** (lead): not an official body; content not to be read | CC BY-SA 4.0                                                                                   |
+| NDLA (ndla.no), ZPE (zpe.gov.pl)                  | No ruling yet                                                                    | NDLA: one page's text is CC BY-SA 4.0. ZPE: licence line not reached. See the European section |
+| AQA, Oak                                          | Never                                                                            | Decision 0014 and the lead's ruling                                                            |
 
 ## NHS website
 
@@ -130,8 +132,7 @@ Points raised for the ruling:
 
 The owner asked whether European sources could fill the gap ("They don't have to be in English if
 you can translate") and opened four hosts on 2026-12-08. Only licence, terms, copyright, about
-and robots pages were read; **no subject content**. Verdicts are S8's reading for the lead to
-rule on.
+and robots pages were read; **no subject content**. Verdicts in the table are S8's reading; the lead's rulings (2026-12-08) follow it.
 
 | Site                       | Publisher                                                                                                                      | Licence found                                                                                      | Site-wide or per page                                                                                 | Conditions                                                                                                                                                                                                                                                                                | AI, text-mining or scraping clause                                                      | S8's verdict                                                                                                                    |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -170,7 +171,36 @@ Two things worth knowing before the ruling:
   true; the DfE bullet still shows it is in the course. School courses differ between countries,
   so a foreign textbook may teach a fact in more or less depth than GCSE.
 
-### Quoting a source that is not in English (S8's view, for the lead)
+### The lead's rulings (2026-12-08)
+
+- **ECDC: permitted**, text only. Credit ECDC, link the CC BY 4.0 licence, mark changes.
+- **Serlo: not a source on its own.** It is not an official body under rule 7 of `CLAUDE.md`, so
+  its content is not read.
+- **NDLA and ZPE:** one resource page on each may be opened only to read its licence line and
+  attribution box. Results below; no ruling yet on either as a source.
+- **If a non-English source is ever used:** two independent translations must agree, a row whose
+  translation is in doubt stays draft, and the translated line is marked as changed.
+
+### One licence line each from NDLA and ZPE (read 2026-12-08)
+
+Only the licence and attribution data were pulled out of the page; the lesson text was not read.
+
+- **NDLA.** Page: <https://ndla.no/r/biologi-1/eukaryote-celler/c0eb89928a> (found through the
+  site's own sitemap; SHA-256 as fetched `cd929fc6…ac6d3c`). The page's own description of itself
+  gives the article's licence as `"license":"https://creativecommons.org/licenses/by-sa/4.0/"`,
+  that is **CC BY-SA 4.0**, with publisher "NDLA" ("Nasjonal digital læringsarena"), two named
+  authors, two named contributors and no separate copyright holder. **Pictures on the same page
+  carry different licences**: one `CC-BY-NC-4.0` (rights held by a picture agency) and two
+  `CC-BY-NC-SA-4.0`, each with its own credit. So on this page: text is attribution plus
+  share-alike; pictures are non-commercial and would not be usable. The licence is set per
+  article and per picture, so one page does not prove the rest of the site.
+- **ZPE. Not reached.** The site has no sitemap and its pages, including search, are an empty
+  shell filled in by script, so no e-material address could be found by ordinary reading. Trying
+  the site's internal data addresses was stopped by this session's safety check and was not
+  pursued. To finish this, someone needs to supply the address of one biology e-material; even
+  then its licence line may only appear in a browser.
+
+### Quoting a source that is not in English (S8's view; accepted by the lead as the rule)
 
 1. **Citation shape.** Store the original-language quote word for word, with its language, as the
    citation. Store our English translation beside it, marked as ours. The quote checker runs on
