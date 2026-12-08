@@ -9,8 +9,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: quote
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 17 (page 10)
 - Quote: "circumference of a circle = 2 π r = π d"
-- Status: draft
-- Checks passed: quote-check, quote-states-result
+- Status: verified
+- Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (9): gcse-maths-h-g17-0101, gcse-maths-h-g17-0102, gcse-maths-h-g17-0104, gcse-maths-h-g17-0111, gcse-maths-h-g17-0112, gcse-maths-h-g18-0102, gcse-maths-h-g18-0106, gcse-maths-h-g18-0111, gcse-maths-h-n8-0009
 
@@ -18,8 +18,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 - Statement: In circle formulas, r stands for the radius of the circle and d for its diameter.
 - Route: definition
-- Status: draft
-- Checks passed: none
+- Status: verified
+- Checks passed: human-approval
 - Ready for sign-off: yes, individually (a definition)
 - Items relying on it (9): gcse-maths-h-g17-0101, gcse-maths-h-g17-0102, gcse-maths-h-g17-0104, gcse-maths-h-g17-0111, gcse-maths-h-g17-0112, gcse-maths-h-g18-0102, gcse-maths-h-g18-0106, gcse-maths-h-g18-0111, gcse-maths-h-n8-0009
 
@@ -29,8 +29,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: quote
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 17 (page 10)
 - Quote: "area of a circle = π r 2"
-- Status: draft
-- Checks passed: quote-check, quote-states-result
+- Status: verified
+- Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (7): gcse-maths-h-g16-0107, gcse-maths-h-g17-0103, gcse-maths-h-g17-0105, gcse-maths-h-g17-0110, gcse-maths-h-g17-0113, gcse-maths-h-g17-0114, gcse-maths-h-n8-0008
 
@@ -41,8 +41,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 20 (page 10)
 - Quote: "Pythagoras’ theorem, a 2 + b 2 = c 2"
 - Proof: maths engine, identity proved: (a - 0)**2 + (0 - b)**2 = a**2 + b**2
-- Status: draft
-- Checks passed: quote-check, maths-engine
+- Status: verified
+- Checks passed: quote-check, maths-engine, human-approval
 - Ready for sign-off: yes
 - Items relying on it (7): gcse-maths-h-g10-0108, gcse-maths-h-g11-0104, gcse-maths-h-g11-0109, gcse-maths-h-g11-0112, gcse-maths-h-g20-0101, gcse-maths-h-g20-0104, gcse-maths-h-g20-0110
 
@@ -52,7 +52,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Route: quote
 - Source: DfE, Mathematics: GCSE subject content and assessment objectives, Subject content, Geometry and measures, statement 6 (page 9)
 - Quote: "the base angles of an isosceles triangle are equal"
-- Status: draft
-- Checks passed: quote-check, quote-states-result
+- Status: verified
+- Checks passed: quote-check, quote-states-result, human-approval
 - Ready for sign-off: yes
 - Items relying on it (5): gcse-maths-h-g6-0101, gcse-maths-h-g6-0102, gcse-maths-h-g6-0103, gcse-maths-h-g6-0108, gcse-maths-h-g6-0109
