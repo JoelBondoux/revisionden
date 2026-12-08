@@ -291,3 +291,52 @@ test('a sum to infinity or an approximation item states its condition', () => {
     assert.match(d.explanation, /is inside \|x\| </, d.id);
   }
 });
+
+test('trigonometry (E1 to E9) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 9; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-e${n}`) >= 3, `E${n} has too few items`);
+  }
+});
+
+test('every trigonometry answer is worked out by the engine from the question', () => {
+  const methods = new Set([
+    'triangle',
+    'sector',
+    'trig_graph',
+    'small_angle',
+    'harmonic_form',
+    'trig_solve',
+  ]);
+  // These ask for the value of an expression the question writes out; the engine evaluates it.
+  const valueOfAnExpression = /-lp-(exact-values|reciprocal-functions|inverse-functions)$/;
+  const strand = items.filter((d) => /^alevel-maths-e\d$/.test(d.topic));
+  const checked = strand.filter((d) => d.type === 'numeric' || d.type === 'worked_maths');
+  assert.ok(checked.length >= 50, `only ${checked.length} items`);
+  for (const d of checked) {
+    if (valueOfAnExpression.test(d.learning_point)) {
+      assert.ok(d.verify.expression && !d.verify.method, `${d.id} is not a plain expression`);
+      // The question writes π; the engine reads it typed as pi.
+      const typed = d.prompt.replaceAll('π', 'pi');
+      assert.ok(typed.includes(d.verify.expression), `${d.id} checks another expression`);
+      continue;
+    }
+    assert.ok(methods.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+  }
+  // A multiple choice item about an identity carries an engine proof of it.
+  for (const d of strand.filter((i) => i.type === 'multiple_choice')) {
+    assert.ok(
+      d.facts?.some((f) => f.engine?.kind === 'identity'),
+      `${d.id} has no engine proof of the identity`,
+    );
+  }
+});
+
+test('a trigonometric equation item states its interval and the unit of the angle', () => {
+  const solved = items.filter((d) => d.verify?.method === 'trig_solve');
+  assert.ok(solved.length >= 15, `only ${solved.length} items`);
+  for (const d of solved) {
+    assert.match(d.prompt, /≤|</, `${d.id} states no interval`);
+    assert.match(d.prompt, d.verify.unit === 'degrees' ? /°/ : /π|radians/, d.id);
+  }
+});

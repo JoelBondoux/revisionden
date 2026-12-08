@@ -1,0 +1,726 @@
+[
+  {
+    "id": "alevel-maths-e5-0101",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
+    "expected_seconds": 200,
+    "prompt": "Solve 2sin^2 x + 3cos x = 3 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["0", "60", "300", "360"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "2sin(x)^2 + 3cos(x) = 3",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use sin^2 x + cos^2 x = 1 to write the equation with only one of sin x and cos x. It becomes a quadratic.",
+    "explanation": "Replace sin^2 x by 1 - cos^2 x: 2 - 2cos^2 x + 3cos x = 3, so 2cos^2 x - 3cos x + 1 = 0, which factorises as (2cos x - 1)(cos x - 1) = 0. cos x = 1 gives x = 0° or 360°. cos x = 1/2 gives x = 60° or 300°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:21Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:10Z",
+          "notes": "model answered \"90, 150, 210, 270\"; expected \"0, 60, 300, 360\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:16Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFncHMCabtzUL0iFxiS38dvtjGV): unsupported_claim (explanation): The explanation says the rearranged equation factorises as (2cos x - 1)(cos x - 1) = 0. This is a mathematical claim not backed by any quoted source or declared fact.; unsupported_claim (explanation): The explanation states that cos x = 1 gives x = 0° or 360°. This solution claim is not backed by a quoted source or declared fact.; unsupported_claim (explanation): The explanation states that cos x = 1/2 gives x = 60° or 300°. This solution claim is not backed by a quoted source or declared fact.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.) | run 2 (chatcmpl-EsiFpXzKcPxceg9Y1dJp61jIaHJip): unsupported_claim (explanation): The claim 'which factorises as (2cos x - 1)(cos x - 1) = 0' is not backed by any quoted source or declared fact. It is mathematically correct, but factorisation is a new factual claim in the explanation and no quoted source states it.; unsupported_claim (explanation): The claim 'cos x = 1 gives x = 0° or 360°' is not backed by any quoted source or declared fact. The engine checked only the final answer, not this explanation step.; unsupported_claim (explanation): The claim 'cos x = 1/2 gives x = 60° or 300°' is not backed by any quoted source or declared fact. The engine checked only the final answer, not this explanation step.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0102",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
+    "expected_seconds": 200,
+    "prompt": "Solve 2cos^2 x = 3sin x for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["30", "150"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "2cos(x)^2 = 3sin(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use sin^2 x + cos^2 x = 1 to write the equation with only one of sin x and cos x. It becomes a quadratic.",
+    "explanation": "Replace cos^2 x by 1 - sin^2 x: 2 - 2sin^2 x = 3sin x, so 2sin^2 x + 3sin x - 2 = 0, which factorises as (2sin x - 1)(sin x + 2) = 0. sin x = -2 is impossible. sin x = 1/2 gives x = 30° or 150°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:21Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:21Z",
+          "notes": "model answered \"x = 41.4°, 138.6°, 270°\"; expected \"30, 150\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:28Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFxF3fKmyPD5w3HvHKbVc7yb4sh): unsupported_claim (explanation): The explanation claims the resulting equation factorises as (2sin x - 1)(sin x + 2) = 0, but no quoted source states this algebraic factorisation rule or this specific factorisation. It is not a declared fact either.; unsupported_claim (explanation): The explanation claims 'sin x = -2 is impossible'. No quoted source states the range of sine, and this claim is not covered by the declared fact.; unsupported_claim (explanation): The explanation claims 'sin x = 1/2 gives x = 30° or 150°.' No quoted source states these trigonometric values/solutions, and this is not a declared fact.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.) | run 2 (chatcmpl-EsiG1OZrTkCgMy5rDcLm2HbhUCIxV): unsupported_claim (explanation): The statement 'which factorises as (2sin x - 1)(sin x + 2) = 0' is a mathematical claim not backed by a quoted source or declared fact. It is correct algebraically, but this item requires factual claims in the explanation to be supported or else reported as unsupported.; unsupported_claim (explanation): The statement 'sin x = -2 is impossible' is a new factual claim not backed by a quoted source or declared fact.; unsupported_claim (explanation): The statement 'sin x = 1/2 gives x = 30° or 150°' is a new factual claim not backed by a quoted source or declared fact.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0103",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-sin-squared-plus-cos-squared",
+    "expected_seconds": 200,
+    "prompt": "Solve cos^2 x - sin x = 1 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["0", "180", "270", "360"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cos(x)^2 - sin(x) = 1",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use sin^2 x + cos^2 x = 1 to write the equation with only one of sin x and cos x. It becomes a quadratic.",
+    "explanation": "Replace cos^2 x by 1 - sin^2 x: 1 - sin^2 x - sin x = 1, so sin^2 x + sin x = 0 and sin x(sin x + 1) = 0. sin x = 0 gives x = 0°, 180° or 360°. sin x = -1 gives x = 270°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin^2 x + cos^2 x = 1 for every x.",
+        "ask": "What is sin^2 x + cos^2 x equal to for every x?",
+        "engine": { "kind": "identity", "equation": "sin(x)^2 + cos(x)^2 = 1" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:22Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:31Z",
+          "notes": "model answered \"90, 270\"; expected \"0, 180, 270, 360\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:38Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiG8zghY2LsFzUH2KdZZSg9xiY3e): unsupported_claim (explanation): The explanation claims specific solution sets: 'sin x = 0 gives x = 0°, 180° or 360°. sin x = -1 gives x = 270°.' These are factual mathematical claims, but no quoted source states them, and the maths engine checked only the answer, not the explanation.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.) | run 2 (chatcmpl-EsiGACUdW3D6GfDnHiSr6thYHVgCr): unsupported_claim (explanation): The explanation states 'It becomes a quadratic' implicitly by rewriting to sin^2 x + sin x = 0, and then factorises to sin x(sin x + 1) = 0. These are mathematical claims/steps not backed by any quoted source; the only declared fact is sin^2 x + cos^2 x = 1, and the official source quote is only 'Understand and use', which does not state these claims.; unsupported_claim (explanation): The explanation claims 'sin x = 0 gives x = 0°, 180° or 360°'. No quoted source states these trigonometric solution values, and they are not declared facts.; unsupported_claim (explanation): The explanation claims 'sin x = -1 gives x = 270°'. No quoted source states this trigonometric solution value, and it is not a declared fact.; relied on declared fact 1 (sin^2 x + cos^2 x = 1 for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0104",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
+    "expected_seconds": 150,
+    "prompt": "Solve sin x = 2cos x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["63.4", "243.4"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sin(x) = 2cos(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 3,
+    "hint": "Divide by cos x to turn sin x over cos x into tan x. Check first that cos x cannot be zero at a solution.",
+    "explanation": "If cos x were 0, the equation would need sin x to be 0 as well, but sin x and cos x are never both 0. So cos x is not 0 and both sides can be divided by it: tan x = 2. Then x = 63.4° and, since tan repeats every 180°, x = 63.4° + 180° = 243.4°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "tan x = sin x / cos x wherever cos x is not zero.",
+        "ask": "How is tan x written in terms of sin x and cos x?",
+        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:23Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:40Z",
+          "notes": "model answered \"63.4, 243.4\"; expected \"63.4, 243.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:44:51Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiIInRDnkIltc8wb3mddClpWYezR): unsupported_claim (explanation): The claim 'sin x and cos x are never both 0' is used to justify dividing by cos x, but no quoted source states this fact and it is not one of the declared standard facts.; unsupported_claim (explanation): The claim 'since tan repeats every 180°' is used to generate the second solution, but no quoted source states this periodicity and it is not one of the declared standard facts.; relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.) | run 2 (chatcmpl-EsiIL9ol2LFpwEIeEX5ecxcBpYUE4): unsupported_claim (explanation): The claim \"sin x and cos x are never both 0\" is a factual claim used to justify dividing by cos x, but no quoted source states this claim.; unsupported_claim (explanation): The claim \"since tan repeats every 180°\" is a factual claim used to generate the second solution, but no quoted source states this claim.; relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0105",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
+    "expected_seconds": 150,
+    "prompt": "Solve 3sin x = cos x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["18.4", "198.4"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "3sin(x) = cos(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 3,
+    "hint": "Divide by cos x to turn sin x over cos x into tan x. Check first that cos x cannot be zero at a solution.",
+    "explanation": "If cos x were 0, the equation would need sin x to be 0 as well, but sin x and cos x are never both 0. So cos x is not 0 and both sides can be divided by it: 3tan x = 1, so tan x = 1/3. Then x = 18.4° and, since tan repeats every 180°, x = 18.4° + 180° = 198.4°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "tan x = sin x / cos x wherever cos x is not zero.",
+        "ask": "How is tan x written in terms of sin x and cos x?",
+        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:23Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:50Z",
+          "notes": "model answered \"18.4, 198.4\"; expected \"18.4, 198.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:44:56Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiINsz8qRnVcN5aPzUu1qC7gDpMr): unsupported_claim (explanation): The statement 'sin x and cos x are never both 0' is a factual claim used to justify dividing by cos x, but no quoted source states this claim.; unsupported_claim (explanation): The statement 'since tan repeats every 180°' is a factual claim used to generate the second solution, but no quoted source states this claim.; relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.) | run 2 (chatcmpl-EsiIPVewdKL7xRQr71qwyVbiqrPrb): unsupported_claim (explanation): The claim \"sin x and cos x are never both 0\" is used to justify dividing by cos x, but no quoted source states this claim and it is not one of the declared facts.; unsupported_claim (explanation): The claim \"tan repeats every 180°\" is used to generate the second solution, but no quoted source states this claim and it is not one of the declared facts.; relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0106",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-tan-equals-sin-over-cos",
+    "expected_seconds": 200,
+    "prompt": "Solve tan x = 2sin x for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["0", "60", "180", "300", "360"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "tan(x) = 2sin(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Write tan x as sin x over cos x and bring everything to one side. Factorise instead of dividing by sin x, or you lose solutions.",
+    "explanation": "sin x/cos x = 2sin x, so sin x = 2sin x cos x and sin x(1 - 2cos x) = 0. sin x = 0 gives x = 0°, 180° or 360°. cos x = 1/2 gives x = 60° or 300°. cos x is not zero at any of these, so tan x is defined at all of them.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "tan x = sin x / cos x wherever cos x is not zero.",
+        "ask": "How is tan x written in terms of sin x and cos x?",
+        "engine": { "kind": "identity", "equation": "tan(x) = sin(x)/cos(x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:24Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:59Z",
+          "notes": "model answered \"0, 180, 360, 45, 135\"; expected \"0, 60, 180, 300, 360\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:06Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGZLUDbFoTYKXVLcH4sOqQFab2Z): unsupported_claim (explanation): The step 'sin x = 0 gives x = 0°, 180° or 360°' is a factual claim about where sine is zero, but no quoted source states this result.; unsupported_claim (explanation): The step 'cos x = 1/2 gives x = 60° or 300°' is a factual claim about where cosine equals 1/2, but no quoted source states this result.; unsupported_claim (explanation): The statement 'cos x is not zero at any of these, so tan x is defined at all of them' includes the factual claim that cosine is non-zero at the listed angles, but no quoted source states this.; relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.) | run 2 (chatcmpl-EsiGcVFUmHXSrm0pU5wT3QhY2iLQR): unsupported_claim (explanation): The step 'sin x = 0 gives x = 0°, 180° or 360°' is a factual claim about the solutions of sin x = 0 on 0° ≤ x ≤ 360°, but no quoted source states this result.; unsupported_claim (explanation): The step 'cos x = 1/2 gives x = 60° or 300°' is a factual claim about the solutions of cos x = 1/2 on 0° ≤ x ≤ 360°, but no quoted source states this result.; unsupported_claim (explanation): The statement 'cos x is not zero at any of these, so tan x is defined at all of them' makes a new factual claim about the listed angles and about where tan x is defined, but no quoted source states these facts. The definition tan x = sin x / cos x wherever cos x is not zero only backs the general definition, not the specific claim about these angles. (claimed backing definition 1 does not resolve); relied on declared fact 1 (tan x = sin x / cos x wherever cos x is not zero.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0107",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
+    "expected_seconds": 150,
+    "prompt": "Solve sec^2 x = 2 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["45", "135", "225", "315"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sec(x)^2 = 2",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 3,
+    "hint": "Use sec^2 x = 1 + tan^2 x (or cosec^2 x = 1 + cot^2 x) to write the equation with only tan x (or cot x). It becomes a quadratic.",
+    "explanation": "Replace sec^2 x by 1 + tan^2 x: 1 + tan^2 x = 2, so tan^2 x = 1 and tan x = 1 or tan x = -1. tan x = 1 gives x = 45° or 225°. tan x = -1 gives x = 135° or 315°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec^2 x = 1 + tan^2 x wherever cos x is not zero.",
+        "ask": "How is sec^2 x related to tan^2 x?",
+        "engine": { "kind": "identity", "equation": "sec(x)^2 = 1 + tan(x)^2" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:25Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:08Z",
+          "notes": "model answered \"45°, 135°, 225°, 315°\"; expected \"45, 135, 225, 315\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:14Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGiqE7nzixcRyiRnDaQRa4EPaFW): unsupported_claim (hint): The hint says \"It becomes a quadratic.\" This is a new factual claim about the transformed equation, but no quoted source states it. The maths engine only checked the final answer, not this claim.; unsupported_claim (explanation): The step \"tan x = 1 gives x = 45° or 225°\" is mathematically correct, but no quoted source or declared fact in the item states these specific tangent solutions.; unsupported_claim (explanation): The step \"tan x = -1 gives x = 135° or 315°\" is mathematically correct, but no quoted source or declared fact in the item states these specific tangent solutions.; relied on declared fact 1 (sec^2 x = 1 + tan^2 x wherever cos x is not zero.) | run 2 (chatcmpl-EsiGllqeTKUggaavFAXxLy6RjbXEN): unsupported_claim (hint): The hint says 'It becomes a quadratic.' This is a new mathematical claim about the transformed equation, but no quoted source states this, and the engine only checked the final answer.; unsupported_claim (explanation): The step 'tan x = 1 gives x = 45° or 225°' is a factual claim about the solutions of tan x = 1 on 0° ≤ x ≤ 360°, but no quoted source states this.; unsupported_claim (explanation): The step 'tan x = -1 gives x = 135° or 315°' is a factual claim about the solutions of tan x = -1 on 0° ≤ x ≤ 360°, but no quoted source states this.; relied on declared fact 1 (sec^2 x = 1 + tan^2 x wherever cos x is not zero.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0108",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
+    "expected_seconds": 220,
+    "prompt": "Solve sec^2 x = 3 + tan x for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["63.4", "135", "243.4", "315"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sec(x)^2 = 3 + tan(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 4,
+    "hint": "Use sec^2 x = 1 + tan^2 x (or cosec^2 x = 1 + cot^2 x) to write the equation with only tan x (or cot x). It becomes a quadratic.",
+    "explanation": "Replace sec^2 x by 1 + tan^2 x: 1 + tan^2 x = 3 + tan x, so tan^2 x - tan x - 2 = 0, which factorises as (tan x - 2)(tan x + 1) = 0. tan x = 2 gives x = 63.4° or 243.4°. tan x = -1 gives x = 135° or 315°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sec^2 x = 1 + tan^2 x wherever cos x is not zero.",
+        "ask": "How is sec^2 x related to tan^2 x?",
+        "engine": { "kind": "identity", "equation": "sec(x)^2 = 1 + tan(x)^2" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:25Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:17Z",
+          "notes": "model answered \"59.5, 180.0, 300.5\"; expected \"63.4, 135, 243.4, 315\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:25Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGrBT1gBVNEVmaTvzattMiK2ND9): unsupported_claim (explanation): The statement 'so tan^2 x - tan x - 2 = 0, which factorises as (tan x - 2)(tan x + 1) = 0' includes the claim that the resulting equation factorises in that way. This is mathematically correct, but no quoted source states this algebraic factorisation step, and it is not covered by the declared fact.; unsupported_claim (explanation): The statement 'tan x = 2 gives x = 63.4° or 243.4°' makes a new factual claim about the solutions of tan x = 2 in the interval 0° ≤ x ≤ 360°. The engine checked only the final answer, and no quoted source states these values. (claimed backing engine_record does not resolve); unsupported_claim (explanation): The statement 'tan x = -1 gives x = 135° or 315°' makes a new factual claim about the solutions of tan x = -1 in the interval 0° ≤ x ≤ 360°. The engine checked only the final answer, and no quoted source states these values. (claimed backing engine_record does not resolve); relied on declared fact 1 (sec^2 x = 1 + tan^2 x wherever cos x is not zero.) | run 2 (chatcmpl-EsiGx2ba9AoLUbhkqto4xT7StUouH): unsupported_claim (explanation): The claim \"tan x = 2 gives x = 63.4° or 243.4°\" is not backed by any quoted source or declared fact. The engine checked only the final answer, not this explanatory step.; unsupported_claim (explanation): The claim \"tan x = -1 gives x = 135° or 315°\" is not backed by any quoted source or declared fact. The engine checked only the final answer, not this explanatory step.; relied on declared fact 1 (sec^2 x = 1 + tan^2 x wherever cos x is not zero.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e5-0109",
+    "topic": "alevel-maths-e5",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e5-lp-using-the-sec-and-cosec-identities",
+    "expected_seconds": 220,
+    "prompt": "Solve cosec^2 x = 3cot x - 1 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["26.6", "45", "206.6", "225"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cosec(x)^2 = 3cot(x) - 1",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 4,
+    "hint": "Use sec^2 x = 1 + tan^2 x (or cosec^2 x = 1 + cot^2 x) to write the equation with only tan x (or cot x). It becomes a quadratic.",
+    "explanation": "Replace cosec^2 x by 1 + cot^2 x: 1 + cot^2 x = 3cot x - 1, so cot^2 x - 3cot x + 2 = 0, which factorises as (cot x - 1)(cot x - 2) = 0. cot x = 1 means tan x = 1, so x = 45° or 225°. cot x = 2 means tan x = 1/2, so x = 26.6° or 206.6°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E5",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cosec^2 x = 1 + cot^2 x wherever sin x is not zero.",
+        "ask": "How is cosec^2 x related to cot^2 x?",
+        "engine": { "kind": "identity", "equation": "cosec(x)^2 = 1 + cot(x)^2" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E5 (page 9)",
+        "quote": "Understand and use",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E5); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:26Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:30Z",
+          "notes": "model answered \"30.0, 150.0\"; expected \"26.6, 45, 206.6, 225\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:38Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiH4v7RRHeJNJxY7szCxLlN5QrFt): unsupported_claim (hint): The hint states \"Use sec^2 x = 1 + tan^2 x\", but this identity is not one of the declared facts and is not stated in the quoted source. The quoted source only says \"Understand and use\" and does not quote the identity itself.; unsupported_claim (hint): The hint claims \"It becomes a quadratic.\" This is a new factual claim about the transformed equation, and it is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim \"which factorises as (cot x - 1)(cot x - 2) = 0\" is not backed by a quoted source or declared fact. Although it is algebraically correct, the item provides no quoted source for this factual claim.; unsupported_claim (explanation): The claim \"cot x = 1 means tan x = 1\" is not backed by a quoted source or declared fact.; unsupported_claim (explanation): The claim \"so x = 45° or 225°\" is not backed by a quoted source or declared fact.; unsupported_claim (explanation): The claim \"cot x = 2 means tan x = 1/2\" is not backed by a quoted source or declared fact.; unsupported_claim (explanation): The claim \"so x = 26.6° or 206.6°\" is not backed by a quoted source or declared fact.; relied on declared fact 1 (cosec^2 x = 1 + cot^2 x wherever sin x is not zero.) | run 2 (chatcmpl-EsiH9n7yiFew2Jjb0eFN52W0rsZa7): unsupported_claim (explanation): The claim 'cot x = 1 means tan x = 1' is not backed by any quoted source or declared fact in the item.; unsupported_claim (explanation): The claim 'x = 45° or 225°' from tan x = 1 is not backed by any quoted source or declared fact in the item.; unsupported_claim (explanation): The claim 'cot x = 2 means tan x = 1/2' is not backed by any quoted source or declared fact in the item.; unsupported_claim (explanation): The claim 'x = 26.6° or 206.6°' from tan x = 1/2 is not backed by any quoted source or declared fact in the item.; relied on declared fact 1 (cosec^2 x = 1 + cot^2 x wherever sin x is not zero.)"
+        }
+      ]
+    }
+  }
+]

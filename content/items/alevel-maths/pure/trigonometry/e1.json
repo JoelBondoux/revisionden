@@ -1,0 +1,1076 @@
+[
+  {
+    "id": "alevel-maths-e1-0101",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-sine-rule",
+    "expected_seconds": 120,
+    "prompt": "In triangle ABC, angle A = 40°, angle B = 75° and the side BC, opposite A, is 8 cm. Find the length of the side AC, opposite B, in cm. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "12.0", "significant_figures": 3 },
+    "verify": {
+      "method": "triangle",
+      "A": "40",
+      "B": "75",
+      "a": "8",
+      "unit": "degrees",
+      "find": "b"
+    },
+    "marks": 2,
+    "hint": "Use the sine rule: each side divided by the sine of the angle opposite it gives the same number. Pair the side you want with its opposite angle.",
+    "explanation": "By the sine rule, AC/sin 75° = 8/sin 40°. So AC = 8 × sin 75° ÷ sin 40° = 12.02..., which is 12.0 cm to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).",
+        "ask": "What does the sine rule say about the sides and angles of any triangle?",
+        "engine": {
+          "kind": "triangle",
+          "A": "30",
+          "B": "90",
+          "a": "5",
+          "unit": "degrees",
+          "find": "b",
+          "answer": "10"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:56Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:09Z",
+          "notes": "model answered \"11.2 cm\"; expected \"12.0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:12Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFmy7h3OQInBTlZkWtWYL1eZN9J): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).) | run 2 (chatcmpl-EsiFnqnEr5Fda6gqvT8oEivQGEdcR): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0102",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-sine-rule",
+    "expected_seconds": 120,
+    "prompt": "In triangle ABC, angle A = 50°, angle C = 60° and the side AB, opposite C, is 10 cm. Find the length of the side BC, opposite A, in cm. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "8.85", "significant_figures": 3 },
+    "verify": {
+      "method": "triangle",
+      "A": "50",
+      "C": "60",
+      "c": "10",
+      "unit": "degrees",
+      "find": "a"
+    },
+    "marks": 2,
+    "hint": "Use the sine rule: each side divided by the sine of the angle opposite it gives the same number. Pair the side you want with its opposite angle.",
+    "explanation": "By the sine rule, BC/sin 50° = 10/sin 60°. So BC = 10 × sin 50° ÷ sin 60° = 8.845..., which is 8.85 cm to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).",
+        "ask": "What does the sine rule say about the sides and angles of any triangle?",
+        "engine": {
+          "kind": "triangle",
+          "A": "30",
+          "B": "90",
+          "a": "5",
+          "unit": "degrees",
+          "find": "b",
+          "answer": "10"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:56Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:14Z",
+          "notes": "model answered \"8.45 cm\"; expected \"8.85\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:16Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiFqgM24y5PXMNH6DE5DLmlXC2de): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).) | run 2 (chatcmpl-EsiFrzKZAlm985qq0imE8LNRgmo4h): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0103",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e1-lp-the-sine-rule",
+    "expected_seconds": 150,
+    "prompt": "In triangle ABC, the side opposite A is 7 cm, the side opposite B is 10 cm and angle B = 65°. Find angle A in degrees. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "39.4", "decimal_places": 1 },
+    "verify": {
+      "method": "triangle",
+      "a": "7",
+      "b": "10",
+      "B": "65",
+      "unit": "degrees",
+      "find": "A"
+    },
+    "marks": 3,
+    "hint": "Use the sine rule: each side divided by the sine of the angle opposite it gives the same number. Pair the side you want with its opposite angle. The smaller side is opposite the smaller angle.",
+    "explanation": "By the sine rule, sin A/7 = sin 65°/10, so sin A = 7 × sin 65° ÷ 10 = 0.6344... A is opposite the shorter side, so it is smaller than 65° and is acute: A = 39.4° to 1 decimal place.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).",
+        "ask": "What does the sine rule say about the sides and angles of any triangle?",
+        "engine": {
+          "kind": "triangle",
+          "A": "30",
+          "B": "90",
+          "a": "5",
+          "unit": "degrees",
+          "find": "b",
+          "answer": "10"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:57Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:20Z",
+          "notes": "model answered \"39.8°\"; expected \"39.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:25Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFwfKUYxBmiYfjOjYYn8npWq5Pz): unsupported_claim (hint): The hint says \"The smaller side is opposite the smaller angle.\" This is a new factual claim about triangle side-angle size ordering, but no quoted source states it.; unsupported_claim (explanation): The explanation says \"A is opposite the shorter side, so it is smaller than 65° and is acute.\" This uses the claim that the shorter side is opposite the smaller angle, but no quoted source states that claim.; not counted: computation (explanation): The explanation states \"sin A = 7 × sin 65° ÷ 10 = 0.6344...\" but 7×sin(65°)/10 ≈ 0.63441545, so the rounded decimal shown is inaccurate.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).) | run 2 (chatcmpl-EsiFzrNHenWn7sm10OpK2Z5fZTdqr): unsupported_claim (hint): The hint states, \"The smaller side is opposite the smaller angle.\" This is a factual claim about triangles, but it is not stated in the declared fact or the quoted source.; unsupported_claim (explanation): The explanation states, \"A is opposite the shorter side, so it is smaller than 65° and is acute.\" This relies on the triangle property that the smaller side is opposite the smaller angle, which is not stated in the declared fact or the quoted source.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a/sin A = b/sin B = c/sin C (the sine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0104",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
+    "expected_seconds": 120,
+    "prompt": "Two sides of a triangle are 5 cm and 8 cm, and the angle between them is 60°. Find the length of the third side, in cm.",
+    "answer": { "value": "7" },
+    "verify": {
+      "method": "triangle",
+      "b": "5",
+      "c": "8",
+      "A": "60",
+      "unit": "degrees",
+      "find": "a"
+    },
+    "marks": 2,
+    "hint": "Use the cosine rule: a^2 = b^2 + c^2 - 2bc cos A, where A is the angle between the sides b and c.",
+    "explanation": "By the cosine rule, a^2 = 5^2 + 8^2 - 2 × 5 × 8 × cos 60° = 25 + 64 - 40 = 49. So the third side is 7 cm.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:58Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:27Z",
+          "notes": "model answered \"7 cm\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:30Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiG4SrhFHQ7vcAY2mwu4wQeUTpyg): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiG5wQ3UjjLNjaEUk8mowufdvuWd): no problems found; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0105",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
+    "expected_seconds": 140,
+    "prompt": "Two sides of a triangle are 6 cm and 9 cm, and the angle between them is 110°. Find the length of the third side, in cm. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "12.4", "significant_figures": 3 },
+    "verify": {
+      "method": "triangle",
+      "a": "6",
+      "b": "9",
+      "C": "110",
+      "unit": "degrees",
+      "find": "c"
+    },
+    "marks": 2,
+    "hint": "Use the cosine rule: a^2 = b^2 + c^2 - 2bc cos A, where A is the angle between the sides b and c.",
+    "explanation": "By the cosine rule, c^2 = 6^2 + 9^2 - 2 × 6 × 9 × cos 110° = 117 - 108 cos 110° = 153.9... (cos 110° is negative, so the side is longer than it would be for a right angle). So c = 12.4 cm to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:59Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:33Z",
+          "notes": "model answered \"12.2 cm\"; expected \"12.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:37Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiG9WbPD7XEBOPOOCkyMwJGfpf2f): unsupported_claim (explanation): The claim \"cos 110° is negative\" is not stated in the declared fact or the quoted source. It is a new factual claim used to justify the sign change and needs quoted support under the stated rules.; unsupported_claim (explanation): The claim \"the side is longer than it would be for a right angle\" is a new factual comparison not stated in the declared fact or the quoted source.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiGBm58dJ3OJQZwVPsoMiaDJXiim): unsupported_claim (explanation): The claim \"cos 110° is negative\" is not stated by the declared fact or the quoted source. It is an extra factual claim used to justify the sign change, but no quoted source in the item states it.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0106",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e1-lp-the-cosine-rule",
+    "expected_seconds": 150,
+    "prompt": "The sides of a triangle are 5 cm, 6 cm and 7 cm. Find the largest angle of the triangle, in degrees. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "78.5", "decimal_places": 1 },
+    "verify": {
+      "method": "triangle",
+      "a": "5",
+      "b": "6",
+      "c": "7",
+      "unit": "degrees",
+      "find": "C"
+    },
+    "marks": 3,
+    "hint": "The largest angle is opposite the longest side. Rearrange the cosine rule to give the cosine of that angle.",
+    "explanation": "The largest angle is opposite the 7 cm side. By the cosine rule, cos C = (5^2 + 6^2 - 7^2)/(2 × 5 × 6) = 12/60 = 0.2. So C = cos^-1(0.2) = 78.5° to 1 decimal place.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).",
+        "ask": "What does the cosine rule say about the sides of any triangle and one of its angles?",
+        "engine": {
+          "kind": "triangle",
+          "b": "5",
+          "c": "8",
+          "A": "60",
+          "unit": "degrees",
+          "find": "a",
+          "answer": "7"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:39:59Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:40Z",
+          "notes": "model answered \"81.8°\"; expected \"78.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:45:06Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiIYlgZAZncxUHiUgXDlvGRJ2tBx): unsupported_claim (explanation): The statement 'The largest angle is opposite the 7 cm side' is a new factual claim not stated in the declared fact or quoted source. No quoted source provided here states that in a triangle the largest angle is opposite the longest side.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).) | run 2 (chatcmpl-EsiIZ4AKJarIvsBJhyWFMXDaUEnr8): unsupported_claim (hint): The hint states, \"The largest angle is opposite the longest side.\" This is a new factual claim about triangles that is not stated in the quoted source and has not been established by the maths engine.; unsupported_claim (explanation): The explanation states, \"The largest angle is opposite the 7 cm side.\" This depends on the unstated general claim that the largest angle is opposite the longest side, which is not given in the quoted source.; relied on declared fact 1 (In any triangle with sides a, b, c opposite angles A, B, C: a^2 = b^2 + c^2 - 2bc cos A (the cosine rule).)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0107",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
+    "expected_seconds": 90,
+    "prompt": "Two sides of a triangle are 8 cm and 11 cm, and the angle between them is 30°. Find the area of the triangle, in cm^2.",
+    "answer": { "value": "22" },
+    "verify": {
+      "method": "triangle",
+      "a": "8",
+      "b": "11",
+      "C": "30",
+      "unit": "degrees",
+      "find": "area"
+    },
+    "marks": 2,
+    "hint": "The area of a triangle is half the product of two sides times the sine of the angle between them.",
+    "explanation": "Area = (1/2) × 8 × 11 × sin 30° = 44 × 0.5 = 22 cm^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.",
+        "ask": "What is the area of a triangle in terms of two sides and the angle between them?",
+        "engine": {
+          "kind": "triangle",
+          "a": "4",
+          "b": "5",
+          "C": "30",
+          "unit": "degrees",
+          "find": "area",
+          "answer": "5"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:00Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:48Z",
+          "notes": "model answered \"22 cm^2\"; expected \"22\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:51Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGOoFgoDfNo534ZmBfK4YEocUTz): no problems found; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.) | run 2 (chatcmpl-EsiGP52jQr3TMU211CdqM6PQhVPuc): no problems found; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0108",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
+    "expected_seconds": 100,
+    "prompt": "Two sides of a triangle are 7 cm and 9 cm, and the angle between them is 52°. Find the area of the triangle, in cm^2. Give your answer correct to 3 significant figures.",
+    "answer": { "value": "24.8", "significant_figures": 3 },
+    "verify": {
+      "method": "triangle",
+      "a": "7",
+      "b": "9",
+      "C": "52",
+      "unit": "degrees",
+      "find": "area"
+    },
+    "marks": 2,
+    "hint": "The area of a triangle is half the product of two sides times the sine of the angle between them.",
+    "explanation": "Area = (1/2) × 7 × 9 × sin 52° = 31.5 × sin 52° = 24.82..., which is 24.8 cm^2 to 3 significant figures.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.",
+        "ask": "What is the area of a triangle in terms of two sides and the angle between them?",
+        "engine": {
+          "kind": "triangle",
+          "a": "4",
+          "b": "5",
+          "C": "30",
+          "unit": "degrees",
+          "find": "area",
+          "answer": "5"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:01Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:53Z",
+          "notes": "model answered \"24.8 cm^2\"; expected \"24.8\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:56Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGUYoHJhZUrVwxTZGILdOLfCQcv): no problems found; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.) | run 2 (chatcmpl-EsiGVweATQtsr1lJzAfh7nApZ7Zo3): no problems found; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0109",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-the-area-of-a-triangle",
+    "expected_seconds": 90,
+    "prompt": "Two sides of a triangle are 10 cm and 12 cm, and the angle between them is 150°. Find the area of the triangle, in cm^2.",
+    "answer": { "value": "30" },
+    "verify": {
+      "method": "triangle",
+      "a": "10",
+      "b": "12",
+      "C": "150",
+      "unit": "degrees",
+      "find": "area"
+    },
+    "marks": 2,
+    "hint": "The area of a triangle is half the product of two sides times the sine of the angle between them.",
+    "explanation": "Area = (1/2) × 10 × 12 × sin 150° = 60 × 0.5 = 30 cm^2, because sin 150° = sin 30° = 0.5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.",
+        "ask": "What is the area of a triangle in terms of two sides and the angle between them?",
+        "engine": {
+          "kind": "triangle",
+          "a": "4",
+          "b": "5",
+          "C": "30",
+          "unit": "degrees",
+          "find": "area",
+          "answer": "5"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Understand and use the definitions of sine, cosine and tangent for all arguments; the sine and cosine rules; the area of a triangle in the form",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method triangle); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:01Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:57Z",
+          "notes": "model answered \"30 cm^2\"; expected \"30\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:01Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGYbl5BXroYEj4KIdsB3hf3055m): unsupported_claim (explanation): The claim \"sin 150° = sin 30° = 0.5\" is not backed by the quoted source or the declared fact. It is needed for the worked solution but no quoted source states this claim.; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.) | run 2 (chatcmpl-EsiGasTBSif2dxMDe6K2dnA13acbX): unsupported_claim (explanation): The claim 'sin 150° = sin 30° = 0.5' is used to justify the numerical value, but no quoted source or declared fact in the item states this trigonometric value or identity.; relied on declared fact 1 (The area of a triangle with sides a and b and the angle C between them is (1/2)ab sin C.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0110",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 1,
+    "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
+    "expected_seconds": 60,
+    "prompt": "A sector of a circle has radius 6 cm and angle 1.5 radians. Find the length of its arc, in cm.",
+    "answer": { "value": "9" },
+    "verify": {
+      "method": "sector",
+      "radius": "6",
+      "angle": "1.5",
+      "unit": "radians",
+      "find": "arc_length"
+    },
+    "marks": 1,
+    "hint": "With the angle in radians, arc length = rθ and sector area = (1/2)r^2θ.",
+    "explanation": "Arc length = rθ = 6 × 1.5 = 9 cm.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.",
+        "ask": "What are the arc length and the area of a sector of radius r whose angle θ is measured in radians?",
+        "engine": {
+          "kind": "sector",
+          "radius": "4",
+          "angle": "2",
+          "unit": "radians",
+          "find": "area",
+          "answer": "16"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Work with radian measure, including use for arc length and area of sector",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method sector); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:02Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:03Z",
+          "notes": "model answered \"9 cm\"; expected \"9\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:06Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGePGKPduB5TkuGLHP1BsA4C947): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.) | run 2 (chatcmpl-EsiGfW8Kxjrbtfle3ujyyYuUOsRLI): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0111",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
+    "expected_seconds": 70,
+    "prompt": "A sector of a circle has radius 4 cm and angle 2.5 radians. Find the area of the sector, in cm^2.",
+    "answer": { "value": "20" },
+    "verify": {
+      "method": "sector",
+      "radius": "4",
+      "angle": "2.5",
+      "unit": "radians",
+      "find": "area"
+    },
+    "marks": 1,
+    "hint": "With the angle in radians, arc length = rθ and sector area = (1/2)r^2θ.",
+    "explanation": "Area = (1/2)r^2θ = (1/2) × 4^2 × 2.5 = 8 × 2.5 = 20 cm^2.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.",
+        "ask": "What are the arc length and the area of a sector of radius r whose angle θ is measured in radians?",
+        "engine": {
+          "kind": "sector",
+          "radius": "4",
+          "angle": "2",
+          "unit": "radians",
+          "find": "area",
+          "answer": "16"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Work with radian measure, including use for arc length and area of sector",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method sector); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:03Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:08Z",
+          "notes": "model answered \"20 cm^2\"; expected \"20\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:10Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGifn6TBBDgCyqQkrQ7FYepw9iq): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.) | run 2 (chatcmpl-EsiGjmFg5C6iVFpZKjXk0n7QBFS99): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e1-0112",
+    "topic": "alevel-maths-e1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e1-lp-arcs-and-sectors",
+    "expected_seconds": 80,
+    "prompt": "A sector of a circle has radius 6 cm and an arc of length 15 cm. Find the angle of the sector, in radians.",
+    "answer": { "value": "2.5" },
+    "verify": {
+      "method": "sector",
+      "radius": "6",
+      "arc_length": "15",
+      "unit": "radians",
+      "find": "angle"
+    },
+    "marks": 1,
+    "hint": "With the angle in radians, arc length = rθ and sector area = (1/2)r^2θ. Rearrange the one that uses what you are given.",
+    "explanation": "Arc length = rθ, so 15 = 6θ and θ = 15 ÷ 6 = 2.5 radians.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E1",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.",
+        "ask": "What are the arc length and the area of a sector of radius r whose angle θ is measured in radians?",
+        "engine": {
+          "kind": "sector",
+          "radius": "4",
+          "angle": "2",
+          "unit": "radians",
+          "find": "area",
+          "answer": "16"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E1 (page 8)",
+        "quote": "Work with radian measure, including use for arc length and area of sector",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E1); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method sector); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:03Z",
+          "notes": "citation 1: found on page 8 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:12Z",
+          "notes": "model answered \"2.5 rad\"; expected \"2.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:14Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsiGmEwJuapsPNbRjkgRfRokHUynI): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.) | run 2 (chatcmpl-EsiGnKYFPxwMnEvFsbiQAtIfUfiLJ): no problems found; relied on declared fact 1 (For a sector of radius r and angle θ measured in radians, the arc length is rθ and the area is (1/2)r^2θ.)"
+        }
+      ]
+    }
+  }
+]

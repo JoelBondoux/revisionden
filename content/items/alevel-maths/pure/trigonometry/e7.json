@@ -1,0 +1,661 @@
+[
+  {
+    "id": "alevel-maths-e7-0101",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
+    "expected_seconds": 130,
+    "prompt": "Solve cos x = -0.3 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["107.5", "252.5"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cos(x) = -0.3",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 3,
+    "hint": "Find one angle with your calculator, then use the symmetry of the graph (or the quadrants) to find every other angle in the interval.",
+    "explanation": "The calculator gives x = 107.46°. The cosine graph is symmetrical about 180°, so the other angle is 360° - 107.46° = 252.54°. To 1 decimal place, x = 107.5° or 252.5°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:33Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:10Z",
+          "notes": "model answered \"107.5, 252.5\"; expected \"107.5, 252.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:14Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFmiKCm10Tt8P0xb9jrgvODybZ0): unsupported_claim (explanation): The statement \"The cosine graph is symmetrical about 180°\" is a factual claim used to justify the second solution, but no quoted source states this property. | run 2 (chatcmpl-EsiFofg2ujurcC4xMaH9OhNQBgMrs): unsupported_claim (explanation): The statement \"The cosine graph is symmetrical about 180°\" is a factual claim about the cosine graph, but no quoted source provided states this property."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0102",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
+    "expected_seconds": 130,
+    "prompt": "Solve tan x = -1.5 for 0° ≤ x ≤ 360°. Give your answers correct to 1 decimal place.",
+    "answer": { "solutions": ["123.7", "303.7"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "tan(x) = -1.5",
+      "interval": ["0", "360"],
+      "unit": "degrees",
+      "decimal_places": 1
+    },
+    "marks": 3,
+    "hint": "Find one angle with your calculator, then use the symmetry of the graph (or the quadrants) to find every other angle in the interval. tan repeats every 180°.",
+    "explanation": "The calculator gives x = -56.31°, which is outside the interval. tan repeats every 180°, so x = -56.31° + 180° = 123.69° or x = -56.31° + 360° = 303.69°. To 1 decimal place, x = 123.7° or 303.7°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:34Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:16Z",
+          "notes": "model answered \"123.7, 303.7\"; expected \"123.7, 303.7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:24Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFs82KqnGXVR4wvXbuZwOJ0WaYc): unsupported_claim (explanation): The statement \"tan repeats every 180°\" is a factual claim about the tangent function's periodicity, but no quoted source states this.; unsupported_claim (explanation): The statement \"The calculator gives x = -56.31°\" is a factual claim/result not backed by any quoted source. The maths engine checked only the final answer, not this working step.; unsupported_claim (hint): The statement \"tan repeats every 180°\" is a new factual claim in the hint, but no quoted source states this.; not counted: computation (explanation): -56.31° + 180° = 123.69° is computed correctly.; not counted: computation (explanation): -56.31° + 360° = 303.69° is computed correctly.; not counted: computation (explanation): 123.69° rounds to 123.7° to 1 decimal place, and 303.69° rounds to 303.7° correctly. | run 2 (chatcmpl-EsiFxJhrrWtQ5kXQc2kzqKkiSjN88): unsupported_claim (explanation): The statement \"tan repeats every 180°\" is a factual claim about the tangent function's period, but no quoted source states this.; unsupported_claim (explanation): The statement \"The calculator gives x = -56.31°\" is a factual claim not backed by any quoted source or by the engine record, which checked only the final answer.; not counted: computation (explanation): Using the stated value, -56.31° + 180° = 123.69° is computed correctly.; not counted: computation (explanation): Using the stated value, -56.31° + 360° = 303.69° is computed correctly."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0103",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e7-lp-equations-in-an-interval",
+    "expected_seconds": 120,
+    "prompt": "x is measured in radians. Solve 2sin x = 1 for 0 ≤ x ≤ 2π. Give your answers in terms of π, writing π as pi.",
+    "answer": { "solutions": ["pi/6", "5pi/6"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "2sin(x) = 1",
+      "interval": ["0", "2pi"],
+      "unit": "radians"
+    },
+    "marks": 3,
+    "hint": "Find one angle with your calculator, then use the symmetry of the graph (or the quadrants) to find every other angle in the interval.",
+    "explanation": "sin x = 1/2. One angle is π/6. Sine is also positive in the second quadrant, so the other is π - π/6 = 5π/6.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:35Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:29Z",
+          "notes": "model answered \"pi/6, 5*pi/6\"; expected \"pi/6, 5pi/6\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:33Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiG54QOKYykZ0rIpWmAvGwrDAv5h): unsupported_claim (explanation): The statement \"One angle is π/6\" is a factual claim not backed by the quoted source. The only official source quoted supports solving trigonometric equations in an interval, but does not state this specific exact value.; unsupported_claim (explanation): The statement \"Sine is also positive in the second quadrant\" is a factual claim not backed by the quoted source. | run 2 (chatcmpl-EsiG7m1PWqGgRxkfzytBeINPecWnJ): unsupported_claim (explanation): The explanation states \"One angle is π/6.\" This is a factual claim about the solution value, but no quoted source states this specific trigonometric fact.; unsupported_claim (explanation): The explanation states \"Sine is also positive in the second quadrant\". This is a factual claim not supported by the quoted source provided.; not counted: computation (explanation): The step \"π - π/6 = 5π/6\" is correct arithmetic."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0104",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-quadratic-equations",
+    "expected_seconds": 200,
+    "prompt": "Solve 2sin^2 x - sin x - 1 = 0 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["90", "210", "330"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "2sin(x)^2 - sin(x) - 1 = 0",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Treat it as a quadratic in sin x, cos x or tan x: factorise it, then solve each simple equation in the interval.",
+    "explanation": "(2sin x + 1)(sin x - 1) = 0. sin x = 1 gives x = 90°. sin x = -1/2 gives x = 180° + 30° = 210° or x = 360° - 30° = 330°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:35Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:36Z",
+          "notes": "model answered \"90°, 210°, 330°\"; expected \"90, 210, 330\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:43Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGCUQ4VoC9E8vA0fPVk3puHa6Jn): unsupported_claim (explanation): The factorisation '(2sin x + 1)(sin x - 1) = 0' is a factual mathematical claim, but no quoted source states this factorisation or a rule justifying it.; unsupported_claim (explanation): The statement 'sin x = 1 gives x = 90°' is a factual claim about trigonometric values/solutions, but no quoted source states this fact.; unsupported_claim (explanation): The statement 'sin x = -1/2 gives x = 180° + 30° = 210° or x = 360° - 30° = 330°' is a factual claim about trigonometric solutions, but no quoted source states these values or the solving rule. | run 2 (chatcmpl-EsiGGLv9ld1x8s8hKC9ajzOiI0apF): unsupported_claim (explanation): The factorisation '(2sin x + 1)(sin x - 1) = 0' is a factual mathematical claim, but no quoted source states this step or a rule that justifies it. The engine checked only the answer, not the explanation.; unsupported_claim (explanation): The claim 'sin x = 1 gives x = 90°' is a factual mathematical claim, but no quoted source states this trig value or a rule for deriving it. The engine did not check the explanation.; unsupported_claim (explanation): The claim 'sin x = -1/2 gives x = 180° + 30° = 210° or x = 360° - 30° = 330°' is a factual mathematical claim, but no quoted source states these solutions or the reference-angle rule used. The engine did not check the explanation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0105",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-quadratic-equations",
+    "expected_seconds": 200,
+    "prompt": "Solve 2cos^2 x + cos x - 1 = 0 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["60", "180", "300"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "2cos(x)^2 + cos(x) - 1 = 0",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Treat it as a quadratic in sin x, cos x or tan x: factorise it, then solve each simple equation in the interval.",
+    "explanation": "(2cos x - 1)(cos x + 1) = 0. cos x = 1/2 gives x = 60° or 300°. cos x = -1 gives x = 180°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:36Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:45Z",
+          "notes": "model answered \"60, 120, 180\"; expected \"60, 180, 300\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:52Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGMaObxxirnXPynGmepnBJdp3sI): unsupported_claim (explanation): The factorisation '(2cos x - 1)(cos x + 1) = 0' is a mathematical claim used in the worked solution, but no quoted source states or supports this step.; unsupported_claim (explanation): The claim 'cos x = 1/2 gives x = 60° or 300°' is used in the worked solution, but no quoted source states these cosine values/solutions.; unsupported_claim (explanation): The claim 'cos x = -1 gives x = 180°' is used in the worked solution, but no quoted source states this cosine value/solution.; not counted: computation (explanation): Expanding '(2cos x - 1)(cos x + 1)' gives 2cos^2 x + cos x - 1, so this factorisation is computationally correct. | run 2 (chatcmpl-EsiGP1eBlETKdNLKYdr9D3ZB1a9Fi): unsupported_claim (explanation): The factorisation '(2cos x - 1)(cos x + 1) = 0' is a factual mathematical claim, but no quoted source states this factorisation rule or this worked step. The maths engine checked only the answer, not the explanation.; unsupported_claim (explanation): The claim 'cos x = 1/2 gives x = 60° or 300°' is a factual claim in the explanation, but no quoted source states these specific solution values. The engine did not check the explanation.; unsupported_claim (explanation): The claim 'cos x = -1 gives x = 180°' is a factual claim in the explanation, but no quoted source states this specific solution value. The engine did not check the explanation."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0106",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-quadratic-equations",
+    "expected_seconds": 180,
+    "prompt": "Solve 4sin^2 x = 1 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["30", "150", "210", "330"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "4sin(x)^2 = 1",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Take the square root of both sides, and remember the negative root as well as the positive one.",
+    "explanation": "sin^2 x = 1/4, so sin x = 1/2 or sin x = -1/2. sin x = 1/2 gives x = 30° or 150°. sin x = -1/2 gives x = 210° or 330°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:37Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:54Z",
+          "notes": "model answered \"30, 150, 210, 330\"; expected \"30, 150, 210, 330\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:58Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiGUDuR97knLMjqmJoXrxQH0DuES): no problems found | run 2 (chatcmpl-EsiGWSI6nMOBSJd3AwnP9qS3quJeX): unsupported_claim (explanation): The statement \"sin x = 1/2 gives x = 30° or 150°\" makes a factual claim about the solutions of a trigonometric equation, but no quoted source states these specific values.; unsupported_claim (explanation): The statement \"sin x = -1/2 gives x = 210° or 330°\" makes a factual claim about the solutions of a trigonometric equation, but no quoted source states these specific values."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0107",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
+    "expected_seconds": 180,
+    "prompt": "Solve sin 3x = 1/2 for 0° ≤ x ≤ 180°.",
+    "answer": { "solutions": ["10", "50", "130", "170"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sin(3x) = 1/2",
+      "interval": ["0", "180"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Solve for the multiple of x first. Its interval is wider than the interval for x, so list every value in the wider interval before dividing.",
+    "explanation": "3x lies between 0° and 540°. sin 3x = 1/2 gives 3x = 30°, 150°, 390° or 510°. Dividing by 3: x = 10°, 50°, 130° or 170°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:38Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:00Z",
+          "notes": "model answered \"10°, 50°, 130°, 170°\"; expected \"10, 50, 130, 170\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:05Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGaaQDYrITnlDBsgVjdqMWx6HBl): unsupported_claim (explanation): The statement \"3x lies between 0° and 540°\" is a factual claim about the interval for 3x, but no quoted source states this.; unsupported_claim (explanation): The statement \"sin 3x = 1/2 gives 3x = 30°, 150°, 390° or 510°\" is a factual claim about the solutions of a trigonometric equation, but no quoted source states these values. | run 2 (chatcmpl-EsiGdL94gnrmm7WX1m54uEn0akwuP): unsupported_claim (explanation): The explanation states that \"sin 3x = 1/2 gives 3x = 30°, 150°, 390° or 510°\". The quoted source only states that students should solve simple trigonometric equations in a given interval; it does not provide these specific sine values or solution angles, so this factual claim is not backed by a quoted source."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0108",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
+    "expected_seconds": 180,
+    "prompt": "Solve cos 2x = -1/2 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["60", "120", "240", "300"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cos(2x) = -1/2",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Solve for the multiple of x first. Its interval is wider than the interval for x, so list every value in the wider interval before dividing.",
+    "explanation": "2x lies between 0° and 720°. cos 2x = -1/2 gives 2x = 120°, 240°, 480° or 600°. Dividing by 2: x = 60°, 120°, 240° or 300°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:38Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:07Z",
+          "notes": "model answered \"60°, 120°, 240°, 300°\"; expected \"60, 120, 240, 300\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:12Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGhXQMLU7aAR6QTv2XVyzab4yHC): unsupported_claim (explanation): The explanation states that 2x lies between 0° and 720°. This is a factual claim used in the solution, but no quoted source states this interval fact.; unsupported_claim (explanation): The explanation states that cos 2x = -1/2 gives 2x = 120°, 240°, 480° or 600°. These specific cosine solutions are not backed by any quoted source. | run 2 (chatcmpl-EsiGkKDef4TdktaXzrR6Dh5jXIqaV): unsupported_claim (explanation): The explanation states that 2x lies between 0° and 720°, but no quoted source provided states this interval transformation.; unsupported_claim (explanation): The explanation states that cos 2x = -1/2 gives 2x = 120°, 240°, 480° or 600°, but no quoted source provided states these cosine solutions.; not counted: computation (explanation): Dividing 120°, 240°, 480° and 600° by 2 gives 60°, 120°, 240° and 300°, which is correct."
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e7-0109",
+    "topic": "alevel-maths-e7",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e7-lp-multiples-of-the-angle",
+    "expected_seconds": 160,
+    "prompt": "Solve tan 2x = 1 for 0° ≤ x ≤ 180°.",
+    "answer": { "solutions": ["22.5", "112.5"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "tan(2x) = 1",
+      "interval": ["0", "180"],
+      "unit": "degrees"
+    },
+    "marks": 3,
+    "hint": "Solve for the multiple of x first. Its interval is wider than the interval for x, so list every value in the wider interval before dividing.",
+    "explanation": "2x lies between 0° and 360°. tan 2x = 1 gives 2x = 45° or 225°. Dividing by 2: x = 22.5° or 112.5°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E7",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E7 (page 9)",
+        "quote": "Solve simple trigonometric equations in a given interval, including quadratic equations in sin, cos and tan and equations involving multiples of the unknown angle",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E7); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:39Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:14Z",
+          "notes": "model answered \"22.5°, 112.5°\"; expected \"22.5, 112.5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:19Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGoXhg4ACdQJrvvwBrVzEMafda1): unsupported_claim (explanation): The statement '2x lies between 0° and 360°' is a new factual claim derived from the given interval for x, but no quoted source states this and the explanation has not been engine-checked.; unsupported_claim (explanation): The statement 'tan 2x = 1 gives 2x = 45° or 225°' is a factual claim about the solutions of a trigonometric equation, but no quoted source states these values and the explanation has not been engine-checked. | run 2 (chatcmpl-EsiGrOd80JDi87dBxpFtoXvcOaOdl): unsupported_claim (explanation): The statement '2x lies between 0° and 360°' is a factual claim derived from the given interval for x, but no quoted source states this and the explanation has not been engine-checked.; unsupported_claim (explanation): The claim 'tan 2x = 1 gives 2x = 45° or 225°' is not backed by the quoted source. It is mathematically correct, but any factual claim in the explanation needs a quoted source unless it is only computation."
+        }
+      ]
+    }
+  }
+]

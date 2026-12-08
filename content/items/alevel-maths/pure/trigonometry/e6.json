@@ -1,0 +1,762 @@
+[
+  {
+    "id": "alevel-maths-e6-0101",
+    "topic": "alevel-maths-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-double-angle-equations",
+    "expected_seconds": 200,
+    "prompt": "Solve sin 2x = cos x for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["30", "90", "150", "270"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "sin(2x) = cos(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use a double angle formula so that every term has the same angle, x. Then bring everything to one side and factorise. Do not divide by cos x.",
+    "explanation": "sin 2x = 2sin x cos x, so 2sin x cos x - cos x = 0 and cos x(2sin x - 1) = 0. cos x = 0 gives x = 90° or 270°. sin x = 1/2 gives x = 30° or 150°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "sin 2x = 2 sin x cos x for every x.",
+        "ask": "What is the double angle formula for sin 2x?",
+        "engine": { "kind": "identity", "equation": "sin(2x) = 2sin(x)cos(x)" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:27Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:09Z",
+          "notes": "model answered \"30, 90, 150, 270\"; expected \"30, 90, 150, 270\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:14Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiFmdPEozg4pwAAEiGc6ZETW6D9e): unsupported_claim (explanation): The step 'cos x = 0 gives x = 90° or 270°' is a factual claim not backed by a quoted source or declared fact.; unsupported_claim (explanation): The step 'sin x = 1/2 gives x = 30° or 150°' is a factual claim not backed by a quoted source or declared fact.; relied on declared fact 1 (sin 2x = 2 sin x cos x for every x.) | run 2 (chatcmpl-EsiFo6gPpm4LAaZgAORgHoSVDwZmv): unsupported_claim (explanation): The step 'cos x = 0 gives x = 90° or 270°' is a factual claim about the solutions of cos x = 0 in the interval, but no quoted source or declared fact states this.; unsupported_claim (explanation): The step 'sin x = 1/2 gives x = 30° or 150°' is a factual claim about the solutions of sin x = 1/2 in the interval, but no quoted source or declared fact states this.; relied on declared fact 1 (sin 2x = 2 sin x cos x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0102",
+    "topic": "alevel-maths-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-double-angle-equations",
+    "expected_seconds": 220,
+    "prompt": "Solve cos 2x + 3sin x = 2 for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["30", "90", "150"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cos(2x) + 3sin(x) = 2",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use a double angle formula so that every term has the same angle, x. Then bring everything to one side and factorise. Pick the form of cos 2x that uses only sin x.",
+    "explanation": "Use cos 2x = 1 - 2sin^2 x: 1 - 2sin^2 x + 3sin x = 2, so 2sin^2 x - 3sin x + 1 = 0, which factorises as (2sin x - 1)(sin x - 1) = 0. sin x = 1/2 gives x = 30° or 150°. sin x = 1 gives x = 90°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.",
+        "ask": "What are the three forms of the double angle formula for cos 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(cos(2x) - (2cos(x)^2 - 1))^2 + (cos(2x) - (1 - 2sin(x)^2))^2 + (cos(2x) - (cos(x)^2 - sin(x)^2))^2 = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:27Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:17Z",
+          "notes": "model answered \"30, 150, 270\"; expected \"30, 90, 150\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:21Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiFtUmxnZthzuPB8dgrEz7z0b4xS): unsupported_claim (explanation): The step 'sin x = 1/2 gives x = 30° or 150°. sin x = 1 gives x = 90°.' states specific solutions for sine values, but no quoted source or declared fact in the item supports these exact solution facts.; relied on declared fact 1 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.) | run 2 (chatcmpl-EsiFwInddqgAveDzyvkmYLVfdADLG): no problems found; relied on declared fact 1 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0103",
+    "topic": "alevel-maths-e6",
+    "type": "worked_maths",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-double-angle-equations",
+    "expected_seconds": 220,
+    "prompt": "Solve cos 2x = cos x for 0° ≤ x ≤ 360°.",
+    "answer": { "solutions": ["0", "120", "240", "360"] },
+    "verify": {
+      "method": "trig_solve",
+      "equation": "cos(2x) = cos(x)",
+      "interval": ["0", "360"],
+      "unit": "degrees"
+    },
+    "marks": 4,
+    "hint": "Use a double angle formula so that every term has the same angle, x. Then bring everything to one side and factorise. Pick the form of cos 2x that uses only cos x.",
+    "explanation": "Use cos 2x = 2cos^2 x - 1: 2cos^2 x - cos x - 1 = 0, which factorises as (2cos x + 1)(cos x - 1) = 0. cos x = 1 gives x = 0° or 360°. cos x = -1/2 gives x = 120° or 240°.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.",
+        "ask": "What are the three forms of the double angle formula for cos 2x?",
+        "engine": {
+          "kind": "identity",
+          "equation": "(cos(2x) - (2cos(x)^2 - 1))^2 + (cos(2x) - (1 - 2sin(x)^2))^2 + (cos(2x) - (cos(x)^2 - sin(x)^2))^2 = 0"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method trig_solve); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:28Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:24Z",
+          "notes": "model answered \"0°, 120°, 240°, 360°\"; expected \"0, 120, 240, 360\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:27Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-EsiG0Hlg8LDChMSJNEGZJPI6jKhaw): no problems found; relied on declared fact 1 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.) | run 2 (chatcmpl-EsiG1kvXCdIxFkjCNf0lUJlfXYC8H): unsupported_claim (explanation): The statement 'cos x = 1 gives x = 0° or 360°' is a factual claim not stated by the declared fact or the quoted source. No quoted source is provided for these specific solutions.; unsupported_claim (explanation): The statement 'cos x = -1/2 gives x = 120° or 240°' is a factual claim not stated by the declared fact or the quoted source. No quoted source is provided for these specific solutions.; relied on declared fact 1 (cos 2x = cos^2 x - sin^2 x = 2cos^2 x - 1 = 1 - 2sin^2 x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0104",
+    "topic": "alevel-maths-e6",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "alevel-maths-e6-lp-r-alpha-form",
+    "expected_seconds": 120,
+    "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of R.",
+    "answer": { "value": "5" },
+    "verify": {
+      "method": "harmonic_form",
+      "expression": "3cos(x) + 4sin(x)",
+      "target": "cos_minus",
+      "unit": "degrees",
+      "find": "R"
+    },
+    "marks": 2,
+    "hint": "Expand R cos(x - α) or R sin(x + α) with the addition formula and match the amounts of cos x and sin x. R comes from squaring and adding; α from dividing.",
+    "explanation": "R cos(x - α) = R cos α cos x + R sin α sin x, so R cos α = 3 and R sin α = 4. Squaring and adding: R^2 = 3^2 + 4^2 = 25, so R = 5.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.",
+        "ask": "How is a cos x + b sin x written in the form R cos(x - α), with a and b positive?",
+        "engine": {
+          "kind": "harmonic_form",
+          "expression": "cos(x) + sin(x)",
+          "target": "cos_minus",
+          "unit": "degrees",
+          "find": "alpha",
+          "answer": "45"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use expressions for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method harmonic_form); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:29Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:29Z",
+          "notes": "model answered \"5\"; expected \"5\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:35Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiG5ZQ32CEK7jl3ZhV7gbe67bZa2): unsupported_claim (hint): The hint says \"Expand R cos(x - α) or R sin(x + α) with the addition formula...\" The alternative form R sin(x + α) is a new mathematical claim/method not backed by the quoted source text, which only says \"Understand and use expressions for\", and it is not covered by the declared fact given for this item.; unsupported_claim (explanation): The explanation states the expansion \"R cos(x - α) = R cos α cos x + R sin α sin x\". This addition-formula claim is not backed by the quoted source text provided, and it is not itself stated in the declared fact.; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.) | run 2 (chatcmpl-EsiG8nnh5j5xY9n5k2RiGx2NESh6i): unsupported_claim (explanation): The explanation states the angle subtraction expansion: \"R cos(x - α) = R cos α cos x + R sin α sin x\". This is a factual mathematical claim, but no quoted official source states this identity, and declared fact 1 does not itself state the expansion formula.; unsupported_claim (hint): The hint says to \"Expand R cos(x - α) or R sin(x + α) with the addition formula\". This introduces the claim that these expressions can be expanded using trig addition formulae, but no quoted source gives those formulae, and the engine checked only the final answer.; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0105",
+    "topic": "alevel-maths-e6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-r-alpha-form",
+    "expected_seconds": 140,
+    "prompt": "3cos x + 4sin x can be written as R cos(x - α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "53.1", "decimal_places": 1 },
+    "verify": {
+      "method": "harmonic_form",
+      "expression": "3cos(x) + 4sin(x)",
+      "target": "cos_minus",
+      "unit": "degrees",
+      "find": "alpha"
+    },
+    "marks": 2,
+    "hint": "Expand R cos(x - α) or R sin(x + α) with the addition formula and match the amounts of cos x and sin x. R comes from squaring and adding; α from dividing.",
+    "explanation": "R cos(x - α) = R cos α cos x + R sin α sin x, so R cos α = 3 and R sin α = 4. Dividing: tan α = 4/3, so α = 53.1° to 1 decimal place.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.",
+        "ask": "How is a cos x + b sin x written in the form R cos(x - α), with a and b positive?",
+        "engine": {
+          "kind": "harmonic_form",
+          "expression": "cos(x) + sin(x)",
+          "target": "cos_minus",
+          "unit": "degrees",
+          "find": "alpha",
+          "answer": "45"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use expressions for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method harmonic_form); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:29Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:38Z",
+          "notes": "model answered \"53.1°\"; expected \"53.1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:47Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGExiuqqRTSXKgAcinBK2kDFmlF): unsupported_claim (explanation): The explanation claims the addition-formula expansion \"R cos(x - α) = R cos α cos x + R sin α sin x\", but no quoted source states this identity. The only official source quote given is \"Understand and use expressions for\", which does not state the formula, and declared fact 1 does not itself state this expansion.; unsupported_claim (explanation): The explanation claims \"R cos α = 3 and R sin α = 4\" by matching coefficients after expansion, but no quoted source states this coefficient-matching step, and it is not stated in declared fact 1.; unsupported_claim (hint): The hint claims you can \"Expand R cos(x - α) or R sin(x + α) with the addition formula and match the amounts of cos x and sin x\", but no quoted source states these addition-formula expansions or the coefficient-matching method. The quoted source is too vague to back this specific claim, and declared fact 1 does not state it.; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.) | run 2 (chatcmpl-EsiGISoE9tMqaFv8Iuz3IuZwXjFgu): unsupported_claim (explanation): The explanation states R cos(x - α) = R cos α cos x + R sin α sin x, but no quoted source states this expansion. The item provides no quoted source for the cosine addition formula.; unsupported_claim (explanation): The explanation states that from matching coefficients, R cos α = 3 and R sin α = 4. No quoted source states this step; it depends on the unsupported expansion and coefficient matching.; unsupported_claim (hint): The hint tells students to expand R cos(x - α) or R sin(x + α) with the addition formula and match coefficients. No quoted source states the addition formula or this coefficient-matching method.; not counted: unsupported_claim (question) backed by declared_fact 1: The prompt claims that 3cos x + 4sin x can be written as R cos(x - α), with R positive and α between 0° and 90°, but the only quoted official source says only \"Understand and use expressions for\" and does not state this result. The claim is backed by a declared fact, not by a quoted source.; not counted: unsupported_claim (explanation) backed by declared_fact 1: The explanation states tan α = 4/3. Although this matches the declared standard fact in result, this exact claim in the explanation is not cited from a quoted source, and the route given depends on unsupported prior claims.; relied on declared fact 1 (a cos x + b sin x, with a and b positive, equals R cos(x - α) where R = √(a^2 + b^2) and tan α = b/a.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0106",
+    "topic": "alevel-maths-e6",
+    "type": "numeric",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-r-alpha-form",
+    "expected_seconds": 140,
+    "prompt": "5sin x + 12cos x can be written as R sin(x + α), where R is positive and α is between 0° and 90°. Find the value of α in degrees. Give your answer correct to 1 decimal place.",
+    "answer": { "value": "67.4", "decimal_places": 1 },
+    "verify": {
+      "method": "harmonic_form",
+      "expression": "5sin(x) + 12cos(x)",
+      "target": "sin_plus",
+      "unit": "degrees",
+      "find": "alpha"
+    },
+    "marks": 2,
+    "hint": "Expand R cos(x - α) or R sin(x + α) with the addition formula and match the amounts of cos x and sin x. R comes from squaring and adding; α from dividing.",
+    "explanation": "R sin(x + α) = R cos α sin x + R sin α cos x, so R cos α = 5 and R sin α = 12. Dividing: tan α = 12/5, so α = 67.4° to 1 decimal place.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["maths-engine", "author"],
+    "facts": [
+      {
+        "statement": "a sin x + b cos x, with a and b positive, equals R sin(x + α) where R = √(a^2 + b^2) and tan α = b/a.",
+        "ask": "How is a sin x + b cos x written in the form R sin(x + α), with a and b positive?",
+        "engine": {
+          "kind": "harmonic_form",
+          "expression": "sin(x) + cos(x)",
+          "target": "sin_plus",
+          "unit": "degrees",
+          "find": "alpha",
+          "answer": "45"
+        }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use expressions for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. Answer worked out by the maths engine from the triangle, sector, graph, expression or equation as the question gives it (verify.method harmonic_form); this session supplied no working for the engine to trust. The explanation was checked numerically (SymPy) by this session. Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:30Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:50Z",
+          "notes": "model answered \"67.4°\"; expected \"67.4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:55Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGQfwKIyqm9bGbMN5KOIbm0iRXf): wrong_answer (answer): The marked answer 67.4 is not correct for 5sin x + 12cos x = R sin(x + α). Matching coefficients gives R cos α = 5 and R sin α = 12, so tan α = 12/5 and α ≈ 67.380..., which rounds to 67.4° only if α is defined that way; but for R sin(x + α), the coefficient of sin x is R cos α and of cos x is R sin α, so this calculation is consistent and the answer is correct. No issue here.; relied on declared fact 1 (a sin x + b cos x, with a and b positive, equals R sin(x + α) where R = √(a^2 + b^2) and tan α = b/a.); confidence low | run 2 (chatcmpl-EsiGSHiGmV7gANqHypD8yPYKH7KDO): unsupported_claim (explanation): The explanation states the specific expansion 'R sin(x + α) = R cos α sin x + R sin α cos x'. The quoted official source only says 'Understand and use expressions for' and does not state this addition formula, and declared fact 1 does not itself state the expansion identity.; unsupported_claim (explanation): The explanation states 'R cos α = 5 and R sin α = 12' by matching coefficients after expansion. This specific coefficient-matching claim is not stated in the quoted source, and declared fact 1 gives only the final standard result for a sin x + b cos x, not these intermediate equalities.; relied on declared fact 1 (a sin x + b cos x, with a and b positive, equals R sin(x + α) where R = √(a^2 + b^2) and tan α = b/a.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0107",
+    "topic": "alevel-maths-e6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-addition-formulae",
+    "expected_seconds": 120,
+    "prompt": "x is measured in radians. Which expression is equal to sin(x + π/6) for every x?",
+    "options": [
+      "(1/2)sin x + (√3/2)cos x",
+      "sin x + 1/2",
+      "(√3/2)sin x - (1/2)cos x",
+      "(√3/2)sin x + (1/2)cos x"
+    ],
+    "answer": { "option": 3 },
+    "marks": 1,
+    "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
+    "explanation": "sin(x + π/6) = sin x cos(π/6) + cos x sin(π/6). cos(π/6) = √3/2 and sin(π/6) = 1/2, so this is (√3/2)sin x + (1/2)cos x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "sin(A + B) = sin A cos B + cos A sin B for all A and B.",
+        "ask": "What is the addition formula for sin(A + B)?",
+        "engine": { "kind": "identity", "equation": "sin(x + y) = sin(x)cos(y) + cos(x)sin(y)" }
+      },
+      {
+        "statement": "sin(x + π/6) = (√3/2)sin x + (1/2)cos x for every x.",
+        "ask": "How does sin(x + π/6) expand in terms of sin x and cos x?",
+        "engine": { "kind": "identity", "equation": "sin(x + pi/6) = sqrt(3)sin(x)/2 + cos(x)/2" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:31Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:42:57Z",
+          "notes": "model answered \"3\"; expected \"3\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:04Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGXi6Dw4zu4IxI9iIVur1DvEYZn): unsupported_claim (explanation): The step 'cos(π/6) = √3/2 and sin(π/6) = 1/2' is not supported by any quoted source or declared fact in the item.; unsupported_claim (hint): The hint refers to 'the exact values of sin and cos (or tan) of the fixed angle', which introduces the factual claim that these exact trigonometric values are to be used, but no quoted source supports those exact values or this claim.; not counted: unsupported_claim (question) backed by declared_fact 2: The prompt asks for an expression equal to sin(x + π/6) for every x, which relies on the angle addition expansion/result for this specific angle, but the quoted source does not state that claim. It is only backed here by a declared fact/result, not by a quoted source.; relied on declared fact 2 (sin(x + π/6) = (√3/2)sin x + (1/2)cos x for every x.) | run 2 (chatcmpl-EsiGbniGM98A57kTQrtNgqFkLac8z): unsupported_claim (hint): The hint says to use the exact values of sin and cos \"(or tan)\" of the fixed angle. This introduces tan as relevant, but no quoted source states any claim about exact values of tan here, and tan is not needed for this item.; unsupported_claim (explanation): The claim \"cos(π/6) = √3/2\" is not backed by any quoted source or declared fact.; unsupported_claim (explanation): The claim \"sin(π/6) = 1/2\" is not backed by any quoted source or declared fact.; relied on declared fact 1 (sin(A + B) = sin A cos B + cos A sin B for all A and B.); relied on declared fact 2 (sin(x + π/6) = (√3/2)sin x + (1/2)cos x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0108",
+    "topic": "alevel-maths-e6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-addition-formulae",
+    "expected_seconds": 120,
+    "prompt": "x is measured in radians. Which expression is equal to cos(x - π/3) for every x?",
+    "options": [
+      "(1/2)cos x + (√3/2)sin x",
+      "(1/2)cos x - (√3/2)sin x",
+      "(√3/2)cos x + (1/2)sin x",
+      "cos x - 1/2"
+    ],
+    "answer": { "option": 0 },
+    "marks": 1,
+    "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
+    "explanation": "cos(x - π/3) = cos x cos(π/3) + sin x sin(π/3). cos(π/3) = 1/2 and sin(π/3) = √3/2, so this is (1/2)cos x + (√3/2)sin x.",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "cos(A - B) = cos A cos B + sin A sin B for all A and B.",
+        "ask": "What is the formula for cos(A - B)?",
+        "engine": { "kind": "identity", "equation": "cos(x - y) = cos(x)cos(y) + sin(x)sin(y)" }
+      },
+      {
+        "statement": "cos(x - π/3) = (1/2)cos x + (√3/2)sin x for every x.",
+        "ask": "How does cos(x - π/3) expand in terms of sin x and cos x?",
+        "engine": { "kind": "identity", "equation": "cos(x - pi/3) = cos(x)/2 + sqrt(3)sin(x)/2" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:31Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:06Z",
+          "notes": "model answered \"0\"; expected \"0\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:12Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGgPaSwy8n1fhEJlPKbmazA7R1u): unsupported_claim (hint): The hint says to use the exact values of sin and cos (or tan) of the fixed angle. This introduces a claim about exact trigonometric values for π/3 that is not stated in any quoted source. The hint is allowed to suggest a method, but new factual claims still need quoted-source support.; unsupported_claim (explanation): The explanation claims cos(π/3) = 1/2. No quoted source states this, and declared fact 1 does not cover exact values.; unsupported_claim (explanation): The explanation claims sin(π/3) = √3/2. No quoted source states this, and declared fact 1 does not cover exact values.; relied on declared fact 1 (cos(A - B) = cos A cos B + sin A sin B for all A and B.); relied on declared fact 2 (cos(x - π/3) = (1/2)cos x + (√3/2)sin x for every x.) | run 2 (chatcmpl-EsiGj35tdHeHZfq0MK7NwGwBUynaw): unsupported_claim (hint): The hint says to use the exact values of sin and cos (or tan) of the fixed angle. This introduces the claim that exact trigonometric values for special angles such as π/3 are available/needed, but no quoted source states this.; unsupported_claim (explanation): The claim 'cos(π/3) = 1/2 and sin(π/3) = √3/2' is not stated in any quoted source or declared fact.; relied on declared fact 1 (cos(A - B) = cos A cos B + sin A sin B for all A and B.); relied on declared fact 2 (cos(x - π/3) = (1/2)cos x + (√3/2)sin x for every x.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-maths-e6-0109",
+    "topic": "alevel-maths-e6",
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "learning_point": "alevel-maths-e6-lp-addition-formulae",
+    "expected_seconds": 130,
+    "prompt": "x is measured in radians. Which expression is equal to tan(x + π/4) wherever both are defined?",
+    "options": [
+      "(1 - tan x)/(1 + tan x)",
+      "(1 + tan x)/(1 - tan x)",
+      "1 + tan x",
+      "(tan x - 1)/(tan x + 1)"
+    ],
+    "answer": { "option": 1 },
+    "marks": 1,
+    "hint": "Expand with the addition formula, then put in the exact values of sin and cos (or tan) of the fixed angle.",
+    "explanation": "tan(x + π/4) = (tan x + tan(π/4))/(1 - tan x tan(π/4)). tan(π/4) = 1, so this is (1 + tan x)/(1 - tan x).",
+    "source_ref": "DfE Mathematics AS and A level content (DFE-00706-2014), content reference E6",
+    "checked_by": ["author"],
+    "facts": [
+      {
+        "statement": "tan(A + B) = (tan A + tan B)/(1 - tan A tan B) wherever both sides are defined.",
+        "ask": "What is the addition formula for tan(A + B)?",
+        "engine": { "kind": "identity", "equation": "tan(x + pi/4) = (tan(x) + 1)/(1 - tan(x))" }
+      }
+    ],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics AS and A level content",
+        "document_ref": "DFE-00706-2014 (April 2016)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7f273a40f0b62305b85670/GCE_AS_and_A_level_subject_content_for_mathematics_with_appendices.pdf",
+        "location": "Detailed content statements, E Trigonometry, content reference E6 (page 9)",
+        "quote": "Understand and use double angle formulae; use of formulae for",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S6 writer 2026-12-01",
+          "result": "pass",
+          "at": "2026-12-08T06:00:00Z",
+          "notes": "Written by this session (S6); the question is original, not taken from any paper or board document. Question scope cited (DfE content reference E6); no Pearson document was read. No engine check applies to this item type; the correct option and each wrong option were checked with SymPy by this session.  Hint is a method nudge written from this item's own working; it does not state the answer."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T05:40:32Z",
+          "notes": "citation 1: found on page 9 (sha256 65cf23ce356eb4c1dab3d336236ab35ed9189461e7c29e5c98f4315242cb575d)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:14Z",
+          "notes": "model answered \"1\"; expected \"1\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-08T05:43:19Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsiGoHvCsB7I99lFmBw9rsT4LQjNf): unsupported_claim (hint): The hint tells students to use the exact values of sin and cos (or tan) of the fixed angle, which introduces the factual claim that tan(π/4) (or equivalently sin(π/4), cos(π/4)) has a known exact value, but no quoted source states this.; unsupported_claim (explanation): The statement \"tan(π/4) = 1\" is needed for the derivation, but no quoted source states this exact value.; relied on declared fact 1 (tan(A + B) = (tan A + tan B)/(1 - tan A tan B) wherever both sides are defined.) | run 2 (chatcmpl-EsiGqHI7OrNglNcE96fG1n1k7j8GM): unsupported_claim (hint): The hint tells students to use the exact values of sin and cos (or tan) of the fixed angle, which introduces the factual claim that such exact values are known/used here, specifically for π/4, but no quoted source states this.; unsupported_claim (explanation): The statement 'tan(π/4) = 1' is needed for the solution, but no quoted source states this exact value.; relied on declared fact 1 (tan(A + B) = (tan A + tan B)/(1 - tan A tan B) wherever both sides are defined.)"
+        }
+      ]
+    }
+  }
+]
