@@ -412,6 +412,24 @@ test('an OCR citation that quotes OCR text fails (lead ruling 2026-12-01)', asyn
   assert.match(messages(errors), /Pearson and OCR sources are cited by location only/);
 });
 
+test('an AQA citation that quotes AQA text fails (lead ruling 2026-12-08)', async () => {
+  for (const c of [
+    quotedCitation({ publisher: 'AQA', url: 'https://www.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'Exam board', url: 'https://filestore.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'AQA', url: 'https://example.org/copy.pdf' }),
+  ]) {
+    const errors = await check([{ ...numericItem, citations: [c] }]);
+    assert.match(messages(errors), /AQA sources are cited by location only/, c.url);
+  }
+});
+
+test('the word AQA inside another name does not make a citation AQA-owned', async () => {
+  const errors = await check([
+    { ...numericItem, citations: [quotedCitation({ publisher: 'Department for Education' })] },
+  ]);
+  assert.doesNotMatch(messages(errors), /AQA sources/);
+});
+
 test('a location citation may not carry a quote', async () => {
   const bad = citation({
     source_type: 'location',

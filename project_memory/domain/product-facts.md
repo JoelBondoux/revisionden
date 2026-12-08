@@ -115,6 +115,27 @@ Tags: #product #rules #limits #defaults
   from the DfE subject content (Open Government Licence) where it covers the point. The content
   validator rejects a quoted OCR citation and the quote checker never fetches from
   `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
+- AQA terms (S8, read 2026-12-08): AQA's AI clause is unchanged (no AQA material in connection
+  with AI training, nor in or on a third-party work any part of which is AI-generated); it is on
+  the copyright page and in the "Policy on the use of AQA material" (version 4.0, February 2024).
+  AQA material may be reproduced only with written permission and never on third-party websites;
+  linking is allowed. The website terms (last updated 16 September 2026, clauses 3.1 and 3.2)
+  allow downloading only for personal non-commercial or school use. No text and data mining
+  wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
+  yet. `docs/research/aqa-terms-2026-12.md`.
+- GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
+  content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
+  (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
+  shown only by underlining, which text extraction loses, so Higher-only flags need a person's
+  check. AQA is cited by specification section number only, never quoted, stored or
+  machine-processed; no AQA specification has been read by S8, and how section numbers are
+  obtained is open with the lead. Combined (Trilogy) or separate sciences: not yet known, so the
+  build serves both. Nothing built yet. `docs/sourcing/gcse-sciences-aqa.md`.
+- AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
+  forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
+  by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
+  AQA citation (by publisher or `aqa.org.uk` address) and `aqa.org.uk` is not among the quote
+  checker's hosts. No content cited AQA when the rule was added.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
@@ -145,7 +166,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; spec stage, not built yet):
+  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -155,10 +176,10 @@ Tags: #product #rules #limits #defaults
   - An interest subject never counts in any grading. It has no target grades and no predicted
     grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
     separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
-    minutes, accuracy, study time, healthy habits) count study subjects only, and interest practice
-    is shown under For fun.
+    minutes, accuracy, study time, answered) count the subjects taken for study now (a subject no longer taken counts nowhere), and interest practice is
+    shown under For fun. Healthy habits (wellbeing) count all practice.
   - It earns XP, streaks, rewards and unlocks as normal.
-  - It may be any subject currently offered, whatever the school year.
+  - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
 
 ## Learning rules
@@ -1038,6 +1059,10 @@ Tags: #product #rules #limits #defaults
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
   two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition; the owner signed off all five on 2026-12-01 (`human-approval`, tool `human:owner`), so all five are verified; quote-check runs on result quotes. More are added by strand.
+  Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
+  review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
+  definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
+  regular polygons, the cube), draft until the owner signs them off; 127 items name them in `relies_on` (template items not yet).
   A-Level Maths has its own file, `content/standard-results/alevel-maths.json` (S6, 2026-12-08): 22
   trigonometry results, 20 by engine proof and 2 definitions, all draft until the owner signs off
   the list; 51 trigonometry items rely on them. No paid check was run for them.
@@ -1053,7 +1078,15 @@ Tags: #product #rules #limits #defaults
   definition, a passing engine record, or a quoted, not location-only, source by number) is not
   counted; an unresolved pointer counts as unbacked. A `computation` step (only arithmetic,
   substitution or rearranging with the item's own numbers) is exempt only when it names no rule,
-  definition or convention; standard rules are declared as facts on the item. A review
+  definition or convention; standard rules are declared as facts on the item. Lead ruling
+  2026-12-08 (#625): an `unsupported_claim` also gives `content` (`fact`, `computation` or
+  `strategy`) and `fact`; a bare computation (content `computation`, empty rule) is never counted,
+  a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
+  a resolving backing (normally a relied-on standard result); a missing or unknown content counts
+  as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
+  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
+  exists (a declared fact at that number, a passing engine record); nothing checks that it states
+  the fact needed. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual

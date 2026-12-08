@@ -42,10 +42,12 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
   /** Picks today's item ids from the student's practised topics in their enrolled subjects. */
   async function pickSet(studentId: string, day: string, now: Date): Promise<string[]> {
     const enrolled = await db
-      .select({ subjectId: enrolments.subjectId })
+      .select({ subjectId: enrolments.subjectId, kind: enrolments.kind })
       .from(enrolments)
       .where(eq(enrolments.studentId, studentId));
     const subjectIds = enrolled.map((e) => e.subjectId);
+    // F36: interest subjects only fill places study subjects cannot.
+    const interest = new Set(enrolled.filter((e) => e.kind === 'interest').map((e) => e.subjectId));
     if (subjectIds.length === 0) return [];
     // Tier filter first (F30): a Foundation pupil's set never holds a Higher-only item.
     const pickable = await pickableFor(db, studentId, servable);
@@ -86,8 +88,6 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
       .where(and(eq(flashcards.studentId, studentId), isNotNull(flashcards.itemId)));
     const dueAt = new Map(cards.map((c) => [c.itemId, c.dueAt.getTime()]));
     const nowMs = now.getTime();
-    // Learning points due on the review ladder come first (F5), then the usual picks.
-    const warm = (await warmUps(db, pickable, studentId, subjectIds, now)).map((i) => i.id);
     const candidates: Candidate[] = rows.map((r) =>
       r.type === 'flashcard'
         ? {
@@ -98,18 +98,30 @@ export function studentDailyRoutes({ db, clock, config, mathsEngine }: LearnDeps
           }
         : { itemId: r.id, topicId: r.topicId, kind: 'question' },
     );
-    const picked = selectDailySet({
-      topics: practised.map((p) => ({
-        topicId: p.topicId,
-        subjectId: p.subjectId,
-        mastery: level.get(p.topicId) ?? 0,
-        lastPractisedAt: p.last ? p.last.getTime() : null,
-      })),
-      candidates,
-      now: nowMs,
-      rng: createRng(dailySeed(studentId, day)),
-    }).map((c) => c.itemId);
-    return [...warm, ...picked.filter((id) => !warm.includes(id))].slice(0, DAILY_SET_SIZE);
+    const topicSubject = new Map(practised.map((p) => [p.topicId, p.subjectId]));
+    /** Warm-ups due on the review ladder (F5), then the usual picks, from some subjects. */
+    const picksFrom = async (forInterest: boolean) => {
+      const inGroup = (subjectId: string) => interest.has(subjectId) === forInterest;
+      const groupSubjects = subjectIds.filter(inGroup);
+      if (groupSubjects.length === 0) return [];
+      const warm = (await warmUps(db, pickable, studentId, groupSubjects, now)).map((i) => i.id);
+      const picked = selectDailySet({
+        topics: practised
+          .filter((p) => inGroup(p.subjectId))
+          .map((p) => ({
+            topicId: p.topicId,
+            subjectId: p.subjectId,
+            mastery: level.get(p.topicId) ?? 0,
+            lastPractisedAt: p.last ? p.last.getTime() : null,
+          })),
+        candidates: candidates.filter((c) => inGroup(topicSubject.get(c.topicId) ?? '')),
+        now: nowMs,
+        rng: createRng(dailySeed(studentId, day)),
+      }).map((c) => c.itemId);
+      return [...warm, ...picked.filter((id) => !warm.includes(id))];
+    };
+    const ordered = [...(await picksFrom(false)), ...(await picksFrom(true))];
+    return [...new Set(ordered)].slice(0, DAILY_SET_SIZE);
   }
 
   /** Today's stored set, made on the first request of the day. */
