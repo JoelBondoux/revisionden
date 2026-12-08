@@ -12,6 +12,12 @@
 > **How to check a row.** Is the sentence true as written, at GCSE level, with nothing
 > misleading? Tick, correct, or strike out. Please note roughly how long the whole list took.
 
+> **Owner's review (2026-12-08, given to the lead).** "Batch 3 all correct as written". No
+> rewordings and no time figure; the owner did not object to the named examples. Still a draft
+> and not content: no approval is recorded, and every row without a permitted source stays draft.
+> The rewordings proposed in `biology-health-nhs-check.md` for half-stated rows have **not** been
+> seen by the owner; the sentences below are the reviewed ones and stay as the rows.
+
 Flags: **DfE** = the DfE document says this itself. **NHS?** = the NHS website (a permitted
 source) is likely to state this, not yet checked. **NHS or gov.uk?** = likewise, for how medicines
 are tested. **Check** = the writer is less than certain of the wording, or it goes beyond what the

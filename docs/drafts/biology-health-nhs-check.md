@@ -10,6 +10,11 @@
 > says it in different terms; a reworded row that the quote does state is offered, and would need
 > the owner's eye again. **Not stated** = no sentence found, or the page could not be read.
 > Page paths are under `https://www.nhs.uk`. Quotes are word for word.
+>
+> **The reworded rows in the last column have not been seen by the owner.** The owner reviewed
+> the rows as first written ("Batch 3 all correct as written", 2026-12-08) and those stay as the
+> rows. The rewordings are kept here as proposals for a later owner pass, once the source route
+> is settled.
 
 | Row | Verdict    | What the NHS page says                                                                                                                                                                                                        | Page                                                                                 | Reworded row the quote would support                                                                          |
 | --- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
