@@ -1,10 +1,11 @@
-# Proposal: curriculum-cited fact rows (GCSE Biology)
+# Curriculum-cited fact rows (GCSE Biology)
 
-> **A proposal, not a rule.** Nothing here is in force. The owner decided the direction in the
-> lead session on 2026-12-08 ("go with 1 and 2"); the wording below has **not** been approved, no
-> row uses it, and no paid check has been run. `docs/VERIFICATION.md` belongs to workstream V and
-> `CLAUDE.md` to the lead, so the exact text proposed for each is set out here for them to apply
-> once the owner agrees.
+> **Approved by the owner on 2026-12-08** (in the lead session, recorded by the lead): "Yes to
+> both. But use 'curriculum-cited, human-approved'". That approves this rule and the spend on the
+> two model checks, up to US$5 in total for biology. The rule takes effect when the lead applies
+> the text in section 4 to `docs/VERIFICATION.md` and `CLAUDE.md` and writes decision record 0015;
+> those files belong to workstream V and the lead, so they are not changed here. No row uses the
+> route yet and no paid check has been run.
 
 ## 1. Why
 
@@ -15,7 +16,7 @@ draft rows have one, 29 have half of one and 94 have none
 diffusion, enzymes, respiration, laboratory technique) that the owner has read and found correct.
 The DfE subject content says they are on the course but does not state them.
 
-The owner's decision has two parts:
+The owner's decision ("go with 1 and 2") has two parts:
 
 1. **Route 2, unchanged:** where a permitted official source states the fact, cite it.
 2. **Route 1, new:** where none does, cite the DfE statement that puts the topic on the course,
@@ -47,7 +48,7 @@ The owner's decision has two parts:
    the row back to the owner with the model's reason. A reworded row is a new version and goes
    through every check again, the owner's included.
 7. **The label.** Every verified row carries one of two labels, which the app and the credits
-   page can read: **official source states it** or **curriculum-cited, owner-approved**.
+   page can read: **official source states it** or **curriculum-cited, human-approved**.
 8. **When the curriculum changes.** Each citation names the exact DfE file by its SHA-256. The
    project keeps one list of the DfE documents in force. When the DfE replaces a document, the
    list is updated and every row citing the old file is flagged for re-review automatically; the
@@ -80,12 +81,12 @@ Two additions to the row in `docs/design/biology-fact-tables.md` section 2:
 }
 ```
 
-| Field              | Meaning                                                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `source_route`     | Gains a fourth value. `dfe` and `official` mean a source states the fact; `curriculum` means the DfE citation shows scope only; `none` stays draft.      |
-| `role`             | On each citation: `states` (the quote says the fact) or `scope` (the quote puts the topic on the course). A `curriculum` row has only `scope` citations. |
-| `document`         | A key into the list of DfE documents in force, so a replaced document can flag its rows.                                                                 |
-| `sources_searched` | Which permitted sources were checked before falling back, and when.                                                                                      |
+| Field              | Meaning                                                                                                                                                                                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source_route`     | Gains a fourth value. `dfe` and `official` mean a source states the fact; `curriculum` means the DfE citation shows scope only; `none` stays draft.                                                                                                                                                                         |
+| `role`             | On each citation: `states` (the quote says the fact) or `scope` (the quote puts the topic on the course). A `curriculum` row has only `scope` citations. A third value, `partial`, marks a quote that says part of the fact (the half-stated rows): it is kept as supporting material and never counts as stating the fact. |
+| `document`         | A key into the list of DfE documents in force, so a replaced document can flag its rows.                                                                                                                                                                                                                                    |
+| `sources_searched` | Which permitted sources were checked before falling back, and when.                                                                                                                                                                                                                                                         |
 
 The label in rule 7 is read straight from `source_route`; it is not stored twice.
 
@@ -110,7 +111,7 @@ Checks on a `curriculum` row, replacing check 3 of the design note:
 > item still passes steps 1 to 6. A fact-table row is verified by one of two routes, and its
 > `source_route` says which. **Official source states it** (`dfe`, `official`): a permitted
 > official source states the fact in its own words and the quote is attached. **Curriculum-cited,
-> owner-approved** (`curriculum`): used only where no permitted source states the fact. The row
+> human-approved** (`curriculum`): used only where no permitted source states the fact. The row
 > cites the DfE GCSE subject content statement it falls under (document, SHA-256, location,
 > quote), marked as showing scope; it carries a human-approval check from the owner; and two
 > models from two different providers, neither the provider that drafted the row, each judge the
@@ -146,7 +147,8 @@ rows with no permitted source stay draft with no owner-attested route.
 
 ## 5. Cost of the two model checks
 
-No paid check is run until the owner approves both the rule and the spend.
+The owner approved the spend on 2026-12-08, capped at US$5 in total for biology. Before each
+paid run the row count and estimated cost go to the lead.
 
 - **Measured:** the two-run check on the 28 physics equations cost about $0.09, about a third of
   a cent a row, with one provider.
@@ -158,19 +160,25 @@ No paid check is run until the owner approves both the rule and the spend.
   roughly 450 to 500 rows. If about half need this route, that is roughly 250 rows: **about $1 to
   $2.50**. Checking every row this way, sourced or not, would be about $2 to $5.
 
-## 6. What it does not solve, and open points for the owner
+## 6. What it does not solve, and what the owner settled
 
 - **It is weaker than a quote.** Two models agreeing is evidence, not a source. The label keeps
   that visible, and a real source replaces the route whenever one is found.
-- **Which providers.** Rows are drafted with Anthropic's model, so the two checkers would be the
-  other two providers the pipeline already supports (OpenAI and Google). If one is unavailable
-  the row waits.
-- **A flagged row while it waits for re-review** (rule 8): this proposal leaves it in use, since
-  the fact is still true and only its place on the course is in question. The owner may prefer it
-  withdrawn until reviewed.
-- **The 29 half-stated rows.** Each either takes the reworded sentence its quote supports (which
-  the owner has not yet seen) or keeps its reviewed wording and uses this route.
-- **Other subjects.** Chemistry and physics facts would need the owner to extend the rule.
+
+Settled by the owner with the approval (2026-12-08, as put by the lead):
+
+- **Scope:** biology fact-table rows only for now. Other subjects need a separate decision.
+- **Which providers:** rows are drafted with Anthropic's model, so the two checkers are OpenAI
+  and Google. If one is unavailable the row waits.
+- **A row flagged after a DfE change** (rule 8) stays in use until it is re-reviewed.
+- **The 29 half-stated rows** go through this route with their reviewed wording, and the partial
+  quote stays attached to the row as supporting material (it is not a `states` citation).
+- **Spend:** the two model checks may cost up to US$5 in total for biology. The check tool stops
+  before that figure and reports the actual spend after each run.
+- **Approvals already given:** the owner's approval of rows 1 to 176 (batch 1 with the reworded
+  rows 16, 17, 24, 27, 30, 32 and 33; batch 2 with 95 and 110; batch 3 as written) is recorded on
+  the rows by the lead once the fact table exists. A row whose wording changes after that needs
+  the owner again.
 
 ## 7. Who would change what, once approved
 
