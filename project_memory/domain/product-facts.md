@@ -127,10 +127,54 @@ Tags: #product #rules #limits #defaults
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
   shown only by underlining, which text extraction loses, so Higher-only flags need a person's
-  check. AQA is cited by specification section number only, never quoted, stored or
-  machine-processed; no AQA specification has been read by S8, and how section numbers are
-  obtained is open with the lead. Combined (Trilogy) or separate sciences: not yet known, so the
-  build serves both. Nothing built yet. `docs/sourcing/gcse-sciences-aqa.md`.
+  check. Combined (Trilogy) or separate sciences: not yet known, so the build serves both.
+  `docs/sourcing/gcse-sciences-aqa.md`.
+- GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
+  stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
+  leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
+  numbering of the DfE order (`DfE-P3.2.2`), and `board_spec_ref` (AQA's section numbers) stays
+  empty until a person supplies it. `separate_only` (leaf or learning point) marks content not
+  in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
+  are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
+  `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
+  `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
+  Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
+  all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
+  Science subject is not built.
+- GCSE Chemistry tree (S8, 2026-12-08): `content/topic-trees/gcse-chemistry-aqa.json`, subject
+  `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
+  Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
+  Draft; tier flags provisional.
+- Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
+  chemistry formulas, so each is a definition-route standard result for the owner's individual
+  approval. `content/standard-results/gcse-chemistry.json` holds 22 draft results: nine formula
+  and unit definitions (percentage yield, atom economy, concentration in g/dm³ and mol/dm³, gas
+  volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
+  constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
+  twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding; chlorine is an exact tie rounded
+  up). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  by page only (free for educational use with acknowledgement; commercial use needs CIAAW
+  contacted first), its table never copied or fetched automatically; nothing from iupac.org is
+  used. `docs/research/chemistry-constants-terms-2026-12.md`.
+- GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
+  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
+  Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
+  combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
+  the single-science document; its content is covered by another leaf, so no leaf was added.
+  Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
+- GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
+  28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
+  list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
+  Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
+  pressure due to a column of liquid); five are not in the combined-science appendix (moment,
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
+  asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
+  gravitational potential energy, liquid column pressure); each was re-checked against its
+  unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
+  by the lead as a `human-approval` check on each); all 28 are verified.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
@@ -166,7 +210,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
+  "Interest subjects"; core, API and migration 0038 built; web built in W34):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -181,6 +225,11 @@ Tags: #product #rules #limits #defaults
   - It earns XP, streaks, rewards and unlocks as normal.
   - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+  - Web (W34): the pupil adds one from the "Add a subject for fun" card in Settings > My
+    subjects (any subject at either level) and removes it there; the tag reads "Interest" (My
+    subjects, the parent Subjects page, the map's Subject selection). The parent's Add a subject
+    form has a Study or Interest choice (Study by default), and each subject a Study or interest
+    control. The stats group is titled "For fun".
 
 ## Learning rules
 
@@ -384,7 +433,8 @@ Tags: #product #rules #limits #defaults
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
-  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher,
+  and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
   then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
@@ -1040,7 +1090,8 @@ Tags: #product #rules #limits #defaults
   valid on drafts but are checked again under the two-run rule before an item is verified. The
   two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
   about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
-  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). Real
+  are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
+  the next unbacked claim, so more results alone do not shorten the queue. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;
@@ -1424,6 +1475,16 @@ Tags: #product #rules #limits #defaults
 - Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
   a link to another website, such as an exam board's, that website's own cookies and privacy rules
   apply. Not a material change: no new data, purpose or processor, so no re-prompt.
+- All rights reserved (L18, owner request 2026-12-08): root `LICENSE` ("© 2026 JoelBondoux.net.
+  All rights reserved."; viewing only, no copying, AI training or text and data mining without
+  written permission; gov.uk quotations stay under the Open Government Licence, open-source
+  packages keep their licences, exam board specifications not reproduced; contact
+  help@revisionden.com), terms of use 1.1 section 8, and `"license": "UNLICENSED"` in every
+  `package.json`. Any terms version change shows parents the "We've updated" notice, so families
+  see this line; it is not a material change (no new data, purpose or processor). The rights
+  holder is the trading name JoelBondoux.net and nothing more: the owner confirmed it in the lead
+  session on 2026-12-08 ("You can say RevisionDen is made and owned by JoelBondoux.net"). Draft for solicitor
+  review.
 
 ## Bug Hunter and secret achievements (planned)
 
