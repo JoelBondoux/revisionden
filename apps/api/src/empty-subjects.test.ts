@@ -85,3 +85,74 @@ describe('subjects with no questions yet (RD-MBXKTC)', () => {
     expect(((await recall.json()) as { items: unknown[] }).items).toEqual([]);
   });
 });
+
+/**
+ * F37 (from S8, GCSE sciences): a subject's topic tree can land before any question does, so the
+ * subject has topics but nothing to serve. Made-up test content, not educational content.
+ */
+describe('a subject with a topic tree but no questions yet (S8 science trees)', () => {
+  const TREE_ONLY = 'gcse-physics';
+  const LEAF = 'tree-only-topic';
+
+  beforeAll(async () => {
+    await syncContent(t.db, {
+      topicTrees: [
+        {
+          id: 'tree-only',
+          subject: TREE_ONLY,
+          board: 'test-board',
+          topics: [
+            {
+              id: 'tree-only-unit',
+              title: 'Tree-only unit',
+              children: [
+                {
+                  id: LEAF,
+                  title: 'Tree-only topic',
+                  spec_ref: ['T9'],
+                  citations: testTopicTree.topics[0]!.children![0]!.citations,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      items: [],
+    });
+  });
+
+  it('is "coming soon" on the map, with every topic locked and no mission', async () => {
+    const { headers } = await t.familyStudent('tree_only', [TREE_ONLY]);
+    const body = await map(headers);
+    expect(body).toMatchObject({ subjectId: TREE_ONLY, status: 'coming_soon', nextMission: null });
+    expect(body.subjects).toEqual([
+      { subjectId: TREE_ONLY, subject: 'Physics', hasContent: false, lastPractisedAt: null },
+    ]);
+    const states = body.units.flatMap((u) => u.topics.map((topic) => topic.status));
+    // The tree shows, so the pupil sees what is coming, but nothing opens a lesson.
+    expect(states).toEqual(['locked']);
+  });
+
+  it('opens on another subject that has questions', async () => {
+    const { headers } = await t.familyStudent('tree_only_first', [TREE_ONLY, TEST_SUBJECT]);
+    expect(await map(headers)).toMatchObject({ subjectId: TEST_SUBJECT, status: 'ready' });
+  });
+
+  it('never starts an empty session: lessons, 5-a-day, recall and the topic list are empty', async () => {
+    const { headers } = await t.familyStudent('tree_only_rest', [TREE_ONLY]);
+    for (const path of [
+      `/v1/student/learn/lesson?topicId=${LEAF}`,
+      `/v1/student/learn/lesson?subjectId=${TREE_ONLY}`,
+      `/v1/student/recall?topicId=${LEAF}`,
+    ]) {
+      const res = await get(path, headers);
+      expect(res.status, path).toBe(200);
+      expect(((await res.json()) as { items: unknown[] }).items, path).toEqual([]);
+    }
+    const daily = await get('/v1/student/daily', headers);
+    expect(DailySetResponseSchema.parse(await daily.json())).toMatchObject({ items: [], total: 0 });
+    const topics = await get(`/v1/student/learn/subjects/${TREE_ONLY}/topics`, headers);
+    expect(topics.status).toBe(200);
+    expect(((await topics.json()) as { topics: unknown[] }).topics).toEqual([]);
+  });
+});

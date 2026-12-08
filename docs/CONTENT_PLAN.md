@@ -222,8 +222,15 @@ own titles, the DfE bullet quoted, `separate_only` for content
 that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
 are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
 and until then no item in the tree can be released. AQA's own section numbers are left empty.
-The Combined Science subject is not built yet. Record:
+The Combined Science subject is not built yet.
+`content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off). Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
+chemistry items yet.
 
 ## A-Level Computer Science (OCR H446)
 
