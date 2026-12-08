@@ -137,8 +137,10 @@ trees) is not built yet either.
   due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
 - Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
   transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
-- All draft. Still needed: the two-run "quote states the result" model check (paid, needs the
-  lead's say-so) and the owner's sign-off, which only the lead records.
+- "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
+  runs (56 calls, 16,038 input and 3,467 output tokens, about $0.09 at the list prices used in
+  `docs/VERIFICATION.md`). Each run is recorded on its result; none was re-run.
+- All draft. Still needed: the owner's sign-off, which only the lead records.
 - Not yet declared: what the DfE's "gravity force" and "gravity constant (g)" are called in
   questions (weight, gravitational field strength), symbols and SI units. These will be
   definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.

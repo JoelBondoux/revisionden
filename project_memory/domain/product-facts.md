@@ -157,8 +157,9 @@ Tags: #product #rules #limits #defaults
   list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
   Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
   pressure due to a column of liquid); five are not in the combined-science appendix (moment,
-  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). All draft:
-  the paid "quote states the result" check and the owner's sign-off are still to come.
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). All draft until
+  the owner's sign-off, which only the lead records.
 - GCSE Physics calculation items (S8, 2026-12-08): 60 draft template items in
   `content/items/gcse-physics/templated/` from 12 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): four DfE equations of the form y = a × b (force,
@@ -203,7 +204,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
+  "Interest subjects"; core, API and migration 0038 built; web built in W34):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -218,6 +219,11 @@ Tags: #product #rules #limits #defaults
   - It earns XP, streaks, rewards and unlocks as normal.
   - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
+  - Web (W34): the pupil adds one from the "Add a subject for fun" card in Settings > My
+    subjects (any subject at either level) and removes it there; the tag reads "Interest" (My
+    subjects, the parent Subjects page, the map's Subject selection). The parent's Add a subject
+    form has a Study or Interest choice (Study by default), and each subject a Study or interest
+    control. The stats group is titled "For fun".
 
 ## Learning rules
 
@@ -1043,7 +1049,7 @@ Tags: #product #rules #limits #defaults
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), draft until the owner signs them off; 127 items name them in `relies_on` (template items not yet).
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet).
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
