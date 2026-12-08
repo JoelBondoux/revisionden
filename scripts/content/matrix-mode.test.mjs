@@ -1,8 +1,8 @@
-// Matrices (workstream S7): an item opts in with verify.domain: "matrix". Only then does the maths
+// Matrices (workstream S7): an item opts in with verify.mode: "matrix". Only then does the maths
 // engine read square brackets as a matrix written by rows; every other item is sent as before.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mathsChecks } from './validate.mjs';
+import { liveAnswerChecks, mathsChecks } from './validate.mjs';
 import { createValidators } from './schemas.mjs';
 import { createPythonChecker } from './maths-engine.mjs';
 import { citation, draft } from './test-helpers.mjs';
@@ -22,7 +22,7 @@ const determinant = {
   type: 'numeric',
   prompt: 'Find the determinant.',
   answer: { value: '10' },
-  verify: { expression: 'det([[3, 2], [1, 4]])', domain: 'matrix' },
+  verify: { expression: 'det([[3, 2], [1, 4]])', mode: 'matrix' },
 };
 const product = {
   ...base,
@@ -33,7 +33,7 @@ const product = {
   verify: {
     method: 'expression',
     expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
-    domain: 'matrix',
+    mode: 'matrix',
   },
 };
 const inverse = {
@@ -42,7 +42,7 @@ const inverse = {
   type: 'worked_maths',
   prompt: 'Find the inverse.',
   answer: { expression: '[[3, -1], [-5, 2]]' },
-  verify: { method: 'expression', expression: '[[2, 1], [5, 3]]^-1', domain: 'matrix' },
+  verify: { method: 'expression', expression: '[[2, 1], [5, 3]]^-1', mode: 'matrix' },
   steps: ['[[2, 1], [5, 3]]^-1', '(1/1)[[3, -1], [-5, 2]]', '[[3, -1], [-5, 2]]'],
 };
 
@@ -70,7 +70,7 @@ test('matrix items are sent to the engine as matrix_value, with steps as matrix 
       id: 'fm-m-3#steps',
       kind: 'working',
       lines: inverse.steps,
-      expected: { domain: 'matrix', expression: '[[2, 1], [5, 3]]^-1' },
+      expected: { mode: 'matrix', expression: '[[2, 1], [5, 3]]^-1' },
     },
   ]);
 });
@@ -88,7 +88,7 @@ test('the schema refuses a form, or the solve method, with the matrix opt-in', (
   const solve = {
     ...product,
     answer: { solutions: ['1'] },
-    verify: { method: 'solve', equation: 'x = 1', domain: 'matrix' },
+    verify: { method: 'solve', equation: 'x = 1', mode: 'matrix' },
   };
   assert.notDeepEqual(errorsFor(solve), []);
 });
@@ -108,6 +108,28 @@ test('the Python engine confirms right matrix answers and rejects wrong ones', a
       ['fm-m-4', false],
       ['fm-m-5', true],
       ['fm-m-5#steps', false],
+    ],
+  );
+});
+
+test('a worked matrix item gets the live check in matrix mode, and the real engine passes its own answer', async () => {
+  // The model answer typed as one line must pass the check a learner's answer gets, in the same
+  // mode: the ordinary reader refuses square brackets.
+  const live = liveAnswerChecks([product, inverse]);
+  assert.deepEqual(live[0], {
+    id: 'fm-m-2#live',
+    kind: 'working',
+    lines: ['[[10, -1], [20, -1]]'],
+    live: { mode: 'matrix' },
+    expected: { expression: '[[10, -1], [20, -1]]', mode: 'matrix' },
+  });
+  const check = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' });
+  const results = await check(live);
+  assert.deepEqual(
+    results.map((r) => [r.id, r.ok]),
+    [
+      ['fm-m-2#live', true],
+      ['fm-m-3#live', true],
     ],
   );
 });

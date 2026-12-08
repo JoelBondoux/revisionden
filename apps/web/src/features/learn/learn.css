@@ -131,9 +131,12 @@
 .lesson__xp {
   min-width: 7ch;
   text-align: right;
-  /* J16c: the lesson sits on the look's own page, so its words use the look's edge colour (a
-     deeper main colour in light mode, the light accent in dark), never the arena gold. It reads
-     on the page wash and texture in every look (GAME_FEEL.md, e2e lesson.spec.ts). */
+  /* J19: on a solid surface chip, so no page art (a look's glow or texture, which stays put while
+     the lesson scrolls) can show behind the count. Its words use the look's edge colour (J16c),
+     tested at 4.5:1 or better on the surface in every look (design/controlContrast.test.ts). */
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
   color: var(--color-primary-edge);
   white-space: nowrap;
 }

@@ -52,3 +52,6 @@ BOOLEAN_ALGEBRA = dfe("Boolean algebra", ANNEX_TOPICS)
 FOLLOWING_ALGORITHMS = dfe(
     "following and writing algorithms",
     "Subject content, Knowledge and understanding, paragraph 4 (page 2; PDF page 2)")
+FUNDAMENTALS_OF_PROGRAMMING = dfe(
+    "fundamentals of programming",
+    "Subject content, Knowledge and understanding, paragraph 4 (PDF page 1)")

@@ -1,5 +1,5 @@
 """Red/green tests for matrices (workstream S7, E3). Opt-in: only the matrix check kinds and
-``domain: "matrix"`` read square brackets; the ordinary parser still refuses them."""
+``mode: "matrix"`` read square brackets; the ordinary parser still refuses them."""
 import pytest
 
 from app.content_check import run_check
@@ -139,7 +139,7 @@ def test_bad_input_is_reported_as_a_failed_check_not_a_crash():
 
 # ---- lines of working and a typed final answer -----------------------------------------------
 
-MATRIX = {"domain": "matrix"}
+MATRIX = {"mode": "matrix"}
 
 
 def test_a_one_line_matrix_answer_is_marked():
@@ -173,18 +173,18 @@ client = TestClient(app)
 
 
 def test_the_api_marks_a_typed_matrix_answer():
-    body = {"lines": ["[[10, -1], [20, -1]]"], "expected": {"domain": "matrix", "expression": f"{A} * {B}"}}
+    body = {"lines": ["[[10, -1], [20, -1]]"], "expected": {"mode": "matrix", "expression": f"{A} * {B}"}}
     assert client.post("/check-working", json=body).json() == {"first_wrong_line": None, "final_answer_correct": True}
     body["lines"] = ["[[3, 4], [2, 6]]"]
     assert client.post("/check-working", json=body).json()["final_answer_correct"] is False
 
 
 def test_the_api_refuses_a_form_or_solutions_with_a_matrix_answer_and_reports_bad_input():
-    with_form = {"lines": [A], "expected": {"domain": "matrix", "expression": A, "form": "expanded"}}
+    with_form = {"lines": [A], "expected": {"mode": "matrix", "expression": A, "form": "expanded"}}
     assert client.post("/check-working", json=with_form).status_code == 422
-    with_solutions = {"lines": [A], "expected": {"domain": "matrix", "solutions": [A]}}
+    with_solutions = {"lines": [A], "expected": {"mode": "matrix", "solutions": [A]}}
     assert client.post("/check-working", json=with_solutions).status_code == 422
-    singular = {"lines": ["[[2, 4], [1, 2]]^-1"], "expected": {"domain": "matrix", "expression": A}}
+    singular = {"lines": ["[[2, 4], [1, 2]]^-1"], "expected": {"mode": "matrix", "expression": A}}
     assert client.post("/check-working", json=singular).status_code == 400
 
 
@@ -257,7 +257,7 @@ def test_the_bound_is_on_the_value_not_on_how_it_is_written():
 @pytest.mark.parametrize("text", ["[[1/0, 1]]", "[[0/0]]", "0^-1 [[1]]", "det([[1/0, 1], [1, 1]])"])
 def test_a_value_that_is_not_a_number_is_never_equal_to_anything_even_itself(text):
     assert not matrix_equal(text, text)
-    assert check_working([text], {"domain": "matrix", "expression": text}).final_answer_correct is False
+    assert check_working([text], {"mode": "matrix", "expression": text}).final_answer_correct is False
 
 
 def test_an_inverse_with_letters_is_refused_only_when_the_determinant_is_proved_zero():
@@ -275,3 +275,17 @@ def test_an_inverse_with_letters_is_refused_only_when_the_determinant_is_proved_
 def test_a_one_by_one_matrix_is_not_a_number():
     assert not matrix_equal("[[5]]", "5")
     assert matrix_equal("entry([[5]], 1, 1)", "5") and matrix_equal("det([[5]])", "5")
+
+
+def test_the_live_answer_check_marks_a_matrix_answer_as_a_learner_s_would_be():
+    """Content checking and live marking must agree in matrix mode too: the model answer passes
+    written another way, and a near miss (which here is not even a matrix) is never accepted."""
+    expected = {"expression": "[[10, -1], [20, -1]]", "mode": "matrix"}
+    live = {"id": "m#live", "kind": "working", "lines": ["[[10, -1], [20, -1]]"], "live": {"mode": "matrix"},
+            "expected": expected}
+    assert run_check(live) == {"id": "m#live", "ok": True}
+    wrong = {**live, "lines": ["[[10, -1], [20, 1]]"]}
+    assert run_check(wrong)["ok"] is False
+    number = {"id": "n#live", "kind": "working", "lines": ["10"], "live": {"mode": "matrix"},
+              "expected": {"expression": "det([[3, 2], [1, 4]])", "mode": "matrix"}}
+    assert run_check(number) == {"id": "n#live", "ok": True}

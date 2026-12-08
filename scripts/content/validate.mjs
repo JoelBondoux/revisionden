@@ -1,10 +1,11 @@
 // Validates the content folder: schemas, unique ids, links between files, and maths answers.
+import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -20,6 +21,7 @@ const FOLDERS = {
   markSchemes: 'mark-schemes',
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
+  standardResults: 'standard-results',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -28,10 +30,26 @@ const SCHEMA_FOR = {
   markSchemes: 'markScheme',
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
+  standardResults: 'standardResults',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
 const MATHS_TYPES = new Set(['numeric', 'worked_maths', 'area_model']);
+// Verify methods whose answer is a list of solutions, not one expression.
+const SOLUTION_METHODS = new Set(['solve', 'derivative_roots']);
+// A-Level methods the engine works out from the function itself (services/maths: calculus.py,
+// functions.py, partial_fractions.py). The verify block is sent as it is, under kind = method.
+const COMPUTED_METHODS = new Set([
+  'derivative',
+  'integral',
+  'compose',
+  'inverse',
+  'partial_fractions',
+  'derivative_roots',
+  'tangent',
+  'implicit_derivative',
+  'parametric_derivative',
+]);
 
 async function filesUnder(dir) {
   try {
@@ -56,6 +74,7 @@ export async function loadContent(root) {
     markSchemes: [],
     diagrams: [],
     learnLinks: [],
+    standardResults: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -86,6 +105,105 @@ export async function loadContent(root) {
   return content;
 }
 
+/** SHA-256 (hex) of a standard result's statement; items store it in verification.relies_on_hashes. */
+export function statementHash(result) {
+  return createHash('sha256').update(result.statement, 'utf8').digest('hex');
+}
+
+/** The shared standard results under root/standard-results, as a Map of id to result. */
+export async function loadStandardResults(root) {
+  const map = new Map();
+  for (const path of await jsonFiles(join(root, FOLDERS.standardResults))) {
+    const data = JSON.parse(await readFile(path, 'utf8'));
+    for (const r of data.results ?? []) map.set(r.id, { ...r, subject: data.subject });
+  }
+  return map;
+}
+
+// A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
+// sheet or specification (lead ruling 2026-12-01).
+export const isOfficialQuote = (c) =>
+  Boolean(c.quote) &&
+  !isBoardOwnedCitation(c) &&
+  (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||
+    (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
+
+// What a verified result needs, by route (lead ruling 2026-12-01). Every route ends with the
+// owner's one-batch sign-off of the results list (human-approval). A quote also needs the two-run
+// model check that the quote states the result with nothing added; an engine proof replaces it.
+const ROUTE_CHECKS = {
+  quote: ['quote-check', 'quote-states-result', 'human-approval'],
+  engine: ['maths-engine', 'human-approval'],
+  'fact-check': ['fact-check', 'human-approval'],
+  definition: ['human-approval'],
+};
+
+/** Shared standard results and the items that rely on them (S4 declaration pass). */
+function standardResultErrors(content) {
+  const errors = [];
+  const subjects = new Set(content.subjects.map(({ data }) => data.id));
+  const results = new Map();
+  for (const { file, data } of content.standardResults ?? []) {
+    if (!subjects.has(data.subject)) {
+      errors.push({ file, message: `unknown subject ${data.subject}` });
+    }
+    for (const r of data.results) {
+      const fail = (message) => errors.push({ file, id: r.id, message });
+      if (!r.id.startsWith(`${data.subject}-result-`)) {
+        fail(`a standard result id must start with ${data.subject}-result-`);
+      }
+      if (results.has(r.id)) fail(`standard result ${r.id} is declared more than once`);
+      results.set(r.id, r);
+      if (r.route === 'definition' && r.needs_human_approval !== true) {
+        fail('a definition needs needs_human_approval: true (individual approval)');
+      }
+      if (r.route === 'engine' && !r.engine)
+        fail('an engine result needs an engine proof (engine)');
+      if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
+        fail('the quote route needs a quoted DfE or gov.uk citation');
+      }
+      for (const c of r.citations ?? []) citationRuleErrors(c).forEach(fail);
+      if (r.verification.status === 'verified') {
+        for (const c of r.verification.checks.filter((c) => c.result === 'fail')) {
+          fail(`a verified standard result has a failed ${c.name} check`);
+        }
+      }
+      if (r.verification.status === 'verified') {
+        for (const check of ROUTE_CHECKS[r.route] ?? []) {
+          const ok = r.verification.checks.some((c) =>
+            check === 'quote-states-result'
+              ? isTwoRunPass(c, check)
+              : c.name === check && c.result === 'pass',
+          );
+          if (!ok) fail(`a verified ${r.route} result needs a passing ${check} check`);
+        }
+      }
+    }
+  }
+  for (const { file, data: item } of content.items) {
+    const fail = (message) => errors.push({ file, id: item.id, message });
+    const relies = item.relies_on ?? [];
+    const hashes = item.verification?.relies_on_hashes ?? {};
+    for (const id of Object.keys(hashes)) {
+      if (!relies.includes(id)) fail(`stores a hash for ${id}, which it does not rely on`);
+    }
+    for (const id of relies) {
+      const r = results.get(id);
+      if (!r) {
+        fail(`relies on unknown standard result ${id}`);
+        continue;
+      }
+      if (item.verification?.status !== 'verified') continue;
+      if (r.verification.status !== 'verified') fail(`relies on ${id}, which is not verified`);
+      if (!hashes[id]) fail(`no stored hash for ${id}; re-run the review`);
+      else if (hashes[id] !== statementHash(r)) {
+        fail(`standard result ${id} has changed since it was checked; re-run the review`);
+      }
+    }
+  }
+  return errors;
+}
+
 function* walkTopics(nodes) {
   for (const node of nodes ?? []) {
     yield node;
@@ -104,6 +222,11 @@ function schemaErrors(content, validators) {
           const extra = e.params?.missingProperty ?? e.params?.additionalProperty ?? '';
           errors.push({ file, id: data?.id, message: `${where} ${e.message} ${extra}`.trim() });
         }
+      }
+      // Said here, with the schema errors, because validation stops at them: the schema refuses a
+      // mode in verify.domain, and this is the message that says what to write instead.
+      if (kind === 'items') {
+        for (const message of modeErrors(data ?? {})) errors.push({ file, id: data?.id, message });
       }
     }
   }
@@ -212,7 +335,7 @@ function linkErrors(content) {
     if (item.type === 'worked_maths') workedFormErrors(item).forEach(fail);
     if (item.type === 'area_model') areaModelErrors(item).forEach(fail);
     if (item.type === 'worked_maths') {
-      const wants = item.verify.method === 'solve' ? 'solutions' : 'expression';
+      const wants = SOLUTION_METHODS.has(item.verify.method) ? 'solutions' : 'expression';
       if (!(wants in item.answer))
         fail(`verify method ${item.verify.method} needs answer.${wants}`);
     }
@@ -298,6 +421,17 @@ function askedForm(prompt) {
   // A decimal point (0.375) or the dots of a recurring decimal (0.2727...) end no sentence.
   const text = prompt.replace(/(\d)\.(?=\d)/g, '$1').replace(/\.{3}|…/g, '');
   return ASKS_FOR_FORM.find(([, asks]) => asks.test(text))?.[0] ?? null;
+}
+
+/**
+ * One field, one meaning: verify.mode switches the maths engine's mode (complex); verify.domain is
+ * a set of values (the interval an inverse or an integral is meant on). A mode written in
+ * verify.domain is refused, with where it goes.
+ */
+export function modeErrors(item) {
+  const domain = item.verify?.domain;
+  if (typeof domain !== 'string') return [];
+  return [`verify.domain is a set of values, not a mode: write verify.mode: "${domain}"`];
 }
 
 /** A numeric answer in a form: the question asks for it, the answer says so, and is in it. */
@@ -392,6 +526,17 @@ function verificationErrors(kind, file, data) {
   }
   if (!verification.reviewed_by) fail('verified content needs reviewed_by (a reviewer role)');
   const passed = (name) => verification.checks.some((c) => c.name === name && c.result === 'pass');
+  // Lead ruling 2026-12-01 (docs/VERIFICATION.md): the review must have passed under the two-run
+  // rule; a pass recorded from one run is checked again before the item is verified.
+  if (
+    kind === 'items' &&
+    passed('adversarial-review') &&
+    !verification.checks.some(isTwoRunReviewPass)
+  ) {
+    fail(
+      'verified items need a two-run adversarial review pass ("2 of 2 runs passed."); check a single-run pass again first',
+    );
+  }
   // Decision 0009: a fact that fails the fact-check keeps the item for individual review, so a
   // failed fact-check is allowed only with needs_human_approval and a passing human-approval.
   const factFailAllowed = data.needs_human_approval === true && passed('human-approval');
@@ -424,6 +569,23 @@ function verificationErrors(kind, file, data) {
   return errors;
 }
 
+/** The rules every citation follows, wherever it appears. */
+function citationRuleErrors(c) {
+  const errors = [];
+  if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
+    errors.push('a location citation has no quote, retrieved_at or sha256');
+  }
+  if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
+    errors.push(
+      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+    );
+  }
+  if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
+    errors.push(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
+  }
+  return errors;
+}
+
 function citationErrors(content) {
   const errors = [];
   for (const kind of ['items', 'topicTrees', 'markSchemes', 'diagrams']) {
@@ -431,15 +593,7 @@ function citationErrors(content) {
       const fail = (message) => errors.push({ file, id: data.id, message });
       const citations = citationsOf(kind, data);
       for (const c of citations) {
-        if (isLocation(c) && (c.quote || c.retrieved_at || c.sha256)) {
-          fail('a location citation has no quote, retrieved_at or sha256');
-        }
-        if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
-          fail('Pearson and OCR sources are cited by location only, with no quote (decision 0013)');
-        }
-        if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
-          fail(`quote is ${wordCount(c.quote)} words; keep it to ${MAX_QUOTE_WORDS} or fewer`);
-        }
+        citationRuleErrors(c).forEach(fail);
         for (const part of c.supports.filter((p) => p.startsWith('distractor:'))) {
           const index = Number(part.split(':')[1]);
           if (data.type !== 'multiple_choice') fail('only multiple choice items have distractors');
@@ -543,6 +697,10 @@ function versioned(content) {
   for (const kind of Object.keys(KIND_LABEL)) {
     for (const { file, data } of content[kind] ?? []) byId.set(data.id, { file, data });
   }
+  // Each shared standard result is versioned on its own, by its result id.
+  for (const { file, data } of content.standardResults ?? []) {
+    for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -583,18 +741,56 @@ function engineValue(answer) {
   return standard.plain;
 }
 
+/**
+ * Content checking and live marking must agree: each worked item's model answer, typed as one
+ * line, has to pass the same check a learner's answer gets (form and subject included), and so
+ * does the answer written another way (the engine writes it), while a near miss must fail. An
+ * answer that is itself an equation is marked another way and is not checked here.
+ */
+export function liveAnswerChecks(items) {
+  const checks = [];
+  for (const item of items) {
+    if (item.type !== 'worked_maths') continue;
+    const { verify, answer } = item;
+    if (answer.expression === undefined || answer.expression.includes('=')) continue;
+    const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
+    const expected = { expression: answer.expression };
+    if (form) expected.form = form;
+    if (answer.subject) expected.subject = answer.subject;
+    // The reading content checking used. Live marking must be sent the same options on
+    // /check-working: expected.mode for an item in one of the engine's modes (S7: complex,
+    // matrix), or expected.euler and .real for the A-Level methods (e is Euler's number, letters
+    // are real).
+    const live =
+      verify.mode !== undefined
+        ? { mode: verify.mode }
+        : COMPUTED_METHODS.has(verify.method)
+          ? { euler: true, real: true }
+          : {};
+    checks.push({
+      id: `${item.id}#live`,
+      kind: 'working',
+      lines: [answer.expression],
+      live,
+      expected: { ...expected, ...live },
+    });
+  }
+  return checks;
+}
+
 /** The checks to send to the maths engine (services/maths, app.content_check). */
 export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
     // Complex mode and matrices (S7): only items that opt in are read that way.
-    const complex = item.verify?.domain === 'complex';
-    const matrix = item.verify?.domain === 'matrix';
+    const complex = item.verify?.mode === 'complex';
+    const matrix = item.verify?.mode === 'matrix';
     if (item.type === 'numeric') {
+      const { method, ...fields } = item.verify;
       const check = {
         id: item.id,
-        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : 'value',
-        expression: item.verify.expression,
+        kind: complex ? 'complex_value' : matrix ? 'matrix_value' : (method ?? 'value'),
+        ...(complex || matrix ? { expression: item.verify.expression } : fields),
         answer: engineValue(item.answer),
       };
       for (const key of ['tolerance', 'decimal_places', 'significant_figures', 'form']) {
@@ -625,7 +821,7 @@ export function mathsChecks(items) {
             id: `${item.id}#steps`,
             kind: 'working',
             lines: item.steps,
-            expected: { domain: 'matrix', expression: verify.expression },
+            expected: { mode: 'matrix', expression: verify.expression },
           });
         }
         continue;
@@ -652,8 +848,8 @@ export function mathsChecks(items) {
           // A model solution is followed line by line in complex mode too.
           const expected =
             verify.method === 'solve'
-              ? { domain: 'complex', solutions: answer.solutions }
-              : { domain: 'complex', expression: verify.expression };
+              ? { mode: 'complex', solutions: answer.solutions }
+              : { mode: 'complex', expression: verify.expression };
           if (verify.form) expected.form = verify.form;
           checks.push({ id: `${item.id}#steps`, kind: 'working', lines: item.steps, expected });
         }
@@ -667,9 +863,28 @@ export function mathsChecks(items) {
           variable: verify.variable ?? 'x',
           solutions: answer.solutions,
           ...(answer.form ? { form: answer.form } : {}),
+          ...(verify.real ? { real: true } : {}),
+          ...(verify.euler ? { euler: true } : {}),
         });
         expected = { solutions: answer.solutions };
         if (answer.form) expected.form = answer.form;
+      } else if (COMPUTED_METHODS.has(verify.method)) {
+        const { method, ...fields } = verify;
+        const check = { id: item.id, kind: method, ...fields };
+        if (SOLUTION_METHODS.has(method)) {
+          check.solutions = answer.solutions;
+          expected = { solutions: answer.solutions };
+        } else {
+          check.answer = answer.expression;
+          if (answer.subject) check.subject = answer.subject;
+        }
+        // The form the question asks for is enforced by the engine for every method, so a model
+        // answer in the wrong form cannot be verified.
+        if (answer.form) {
+          check.form = answer.form;
+          if (expected) expected.form = answer.form;
+        }
+        checks.push(check);
       } else {
         const check = {
           id: item.id,
@@ -696,12 +911,18 @@ export function mathsChecks(items) {
 
 async function mathsErrors(content, checkMaths) {
   const fileOf = new Map(content.items.map(({ file, data }) => [data.id, file]));
-  const results = await checkMaths(mathsChecks(content.items.map((i) => i.data)));
+  const data = content.items.map((i) => i.data);
+  const results = await checkMaths([...mathsChecks(data), ...liveAnswerChecks(data)]);
   return results
     .filter((r) => !r.ok)
     .map((r) => {
       const [id, part] = r.id.split('#');
-      const label = part === 'steps' ? 'model solution' : 'answer';
+      const label =
+        part === 'steps'
+          ? 'model solution'
+          : part === 'live'
+            ? 'model answer, as live marking would mark it'
+            : 'answer';
       return { file: fileOf.get(id), id, message: `maths engine: ${r.error} (${label})` };
     });
 }
@@ -762,7 +983,12 @@ export async function validateContent(content, { checkMaths, validators = create
     ...schemaErrors(content, validators),
   ];
   if (errors.length) return errors;
-  errors.push(...linkErrors(content), ...citationErrors(content), ...learnLinkErrors(content));
+  errors.push(
+    ...linkErrors(content),
+    ...citationErrors(content),
+    ...learnLinkErrors(content),
+    ...standardResultErrors(content),
+  );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);
 }

@@ -1,8 +1,8 @@
-// Complex mode (workstream S7): an item opts in with verify.domain: "complex". Only then does the
+// Complex mode (workstream S7): an item opts in with verify.mode: "complex". Only then does the
 // maths engine read i as the imaginary unit; every other item is sent exactly as before.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mathsChecks } from './validate.mjs';
+import { mathsChecks, modeErrors } from './validate.mjs';
 import { createValidators } from './schemas.mjs';
 import { citation, draft } from './test-helpers.mjs';
 
@@ -21,7 +21,7 @@ const numeric = {
   type: 'numeric',
   prompt: 'Find |3 + 4i|.',
   answer: { value: '5' },
-  verify: { expression: 'abs(3 + 4i)', domain: 'complex' },
+  verify: { expression: 'abs(3 + 4i)', mode: 'complex' },
 };
 const rounded = {
   ...base,
@@ -29,7 +29,7 @@ const rounded = {
   type: 'numeric',
   prompt: 'Find arg(3 + 4i) to 3 significant figures.',
   answer: { value: '0.927', significant_figures: 3 },
-  verify: { expression: 'arg(3 + 4i)', domain: 'complex' },
+  verify: { expression: 'arg(3 + 4i)', mode: 'complex' },
 };
 const expression = {
   ...base,
@@ -40,7 +40,7 @@ const expression = {
   verify: {
     method: 'expression',
     expression: '(3 + 4i)/(1 - 2i)',
-    domain: 'complex',
+    mode: 'complex',
     form: 'cartesian',
   },
 };
@@ -50,7 +50,7 @@ const solve = {
   type: 'worked_maths',
   prompt: 'Solve z^2 + 4z + 13 = 0.',
   answer: { solutions: ['-2 + 3i', '-2 - 3i'] },
-  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', domain: 'complex' },
+  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', mode: 'complex' },
 };
 
 const errorsFor = (item) => {
@@ -117,9 +117,35 @@ test('the schema accepts the complex opt-in on numeric and worked maths items', 
   }
 });
 
-test('the schema refuses any other domain', () => {
-  const bad = { ...numeric, verify: { ...numeric.verify, domain: 'real' } };
+test('the schema refuses any other mode', () => {
+  const bad = { ...numeric, verify: { ...numeric.verify, mode: 'real' } };
   assert.notDeepEqual(errorsFor(bad), []);
+});
+
+// One field, one meaning (lead, 2026-12-01): verify.mode switches the engine's mode; verify.domain
+// is a set of values (the interval an inverse or an integral is meant on) and nothing else.
+test('a mode written in verify.domain is refused, on every kind of item, with a message that says where it goes', () => {
+  for (const item of [numeric, rounded, expression, solve]) {
+    const { mode, ...rest } = item.verify;
+    const old = { ...item, verify: { ...rest, domain: mode } };
+    assert.notDeepEqual(errorsFor(old), [], item.id);
+    assert.deepEqual(modeErrors(old), [
+      'verify.domain is a set of values, not a mode: write verify.mode: "complex"',
+    ]);
+    assert.deepEqual(modeErrors(item), [], item.id);
+    // The engine is not asked to read it in complex mode either.
+    assert.ok(!mathsChecks([old]).some((check) => check.kind.startsWith('complex')), item.id);
+  }
+});
+
+test('verify.domain as a set of values is not a mode and is left alone', () => {
+  const interval = {
+    type: 'worked_maths',
+    verify: { method: 'integral', function: '1/x', domain: ['0', null] },
+  };
+  assert.deepEqual(modeErrors(interval), []);
+  assert.deepEqual(modeErrors({ type: 'numeric', verify: { expression: '1 + 1' } }), []);
+  assert.deepEqual(modeErrors({ type: 'multiple_choice' }), []);
 });
 
 test('the schema refuses a complex form on an item that has not opted in', () => {
@@ -141,11 +167,11 @@ test('a complex item may carry a model solution, which is checked line by line i
     id: 'fm-w-2#steps',
     kind: 'working',
     lines: withSteps.steps,
-    expected: { domain: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] },
+    expected: { mode: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] },
   });
   const worked = { ...expression, steps: ['(3 + 4i)/(1 - 2i)', '(-5 + 10i)/5', '-1 + 2i'] };
   assert.deepEqual(mathsChecks([worked])[1].expected, {
-    domain: 'complex',
+    mode: 'complex',
     expression: '(3 + 4i)/(1 - 2i)',
     form: 'cartesian',
   });

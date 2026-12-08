@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-a19-0101",
     "topic": "gcse-maths-h-a19",
     "type": "short_answer",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a19-lp-linear-linear",
     "expected_seconds": 120,
     "prompt": "Solve the simultaneous equations 3x + 2y = 13 and x - 2y = -1.",
@@ -171,7 +171,7 @@
     "id": "gcse-maths-h-a19-0103",
     "topic": "gcse-maths-h-a19",
     "type": "numeric",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a19-lp-linear-linear",
     "expected_seconds": 40,
     "prompt": "x + y = 10 and x - y = 4. Work out the value of x.",
@@ -264,7 +264,7 @@
     "id": "gcse-maths-h-a19-0104",
     "topic": "gcse-maths-h-a19",
     "type": "worked_maths",
-    "difficulty": 2,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a19-lp-linear-linear",
     "expected_seconds": 60,
     "prompt": "y = 2x - 1 and 3x + y = 14. Substitute the first equation into the second and solve for x.",
@@ -452,7 +452,7 @@
     "id": "gcse-maths-h-a19-0106",
     "topic": "gcse-maths-h-a19",
     "type": "worked_maths",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a19-lp-linear-quadratic",
     "expected_seconds": 180,
     "prompt": "The line y = x + 1 meets the circle x^2 + y^2 = 25 at two points. Find the x-coordinates of these points.",
@@ -558,7 +558,7 @@
     "id": "gcse-maths-h-a19-0107",
     "topic": "gcse-maths-h-a19",
     "type": "worked_maths",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a19-lp-linear-quadratic",
     "expected_seconds": 150,
     "prompt": "The line y = 3x + 2 meets the curve y = 2x^2 at two points. Find the x-coordinates of these points.",
@@ -656,7 +656,7 @@
     "id": "gcse-maths-h-a19-0108",
     "topic": "gcse-maths-h-a19",
     "type": "flashcard",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a19-lp-simultaneous-cards",
     "expected_seconds": 15,
     "front": "x + y = 5 and x - y = 1. What is the value of x?",
@@ -739,7 +739,7 @@
     "id": "gcse-maths-h-a19-0109",
     "topic": "gcse-maths-h-a19",
     "type": "flashcard",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a19-lp-simultaneous-cards",
     "expected_seconds": 15,
     "front": "x + y = 5 and x - y = 1. What is the value of y?",
@@ -897,6 +897,92 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:13Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a19-0202",
+    "topic": "gcse-maths-h-a19",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a19-lp-linear-quadratic",
+    "expected_seconds": 240,
+    "prompt": "The line y = x + k touches the curve y = x^2 + 3x + 5 at exactly one point. Work out the value of k.",
+    "answer": { "value": "4" },
+    "verify": { "expression": "5 - (2/2)^2" },
+    "marks": 3,
+    "mark_scheme": ["M1 for x^2 + 2x + 5 - k = 0", "M1 for (x + 1)^2 + 4 - k = 0", "A1 for k = 4"],
+    "explanation": "Where they meet, x^2 + 3x + 5 = x + k, so x^2 + 2x + 5 - k = 0. Completing the square: (x + 1)^2 + 4 - k = 0. There is exactly one solution when (x + 1)^2 = 0 is the only option, which needs 4 - k = 0, so k = 4.",
+    "hint": "Set the expressions equal. When does a quadratic equation have exactly one solution?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A19",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A19",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 19 (page 7)",
+        "quote": "solve two simultaneous equations in two variables (linear/linear or linear/quadratic) algebraically",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A19; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects simultaneous equations with completing the square to decide when there is one solution. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:00Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:50Z",
+          "notes": "model answered \"11/4\"; expected \"4\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:50:54Z",
+          "notes": "unsupported_claim (explanation): The explanation states completing the square gives '(x + 1)^2 + 4 - k = 0'. This is mathematically correct, but the instruction requires any factual claim in the explanation to be backed by a quoted source, declared fact/definition, or the engine-checked answer. The supplied quoted sources support the topic area but do not state this algebraic step.; unsupported_claim (explanation): The explanation states 'There is exactly one solution when (x + 1)^2 = 0 is the only option'. Although mathematically valid here, this factual claim is not backed by any quoted source or declared fact.; unsupported_claim (hint): The hint says 'When does a quadratic equation have exactly one solution?' This introduces a factual mathematical claim about quadratics as part of the method, but no quoted source is provided to support it."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 5 - (2/2)^2"
         }
       ]
     }
