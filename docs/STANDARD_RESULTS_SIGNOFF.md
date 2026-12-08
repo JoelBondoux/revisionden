@@ -186,8 +186,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "force = mass x acceleration"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-kinetic-energy
@@ -197,8 +197,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "kinetic energy = 0.5 x mass x (speed) 2"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-momentum
@@ -208,8 +208,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "momentum = mass x velocity"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-work-done
@@ -219,8 +219,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "work done = force x distance (along the line of action of the force)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-power-work-time
@@ -230,8 +230,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "power = work done ÷ time"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-efficiency
@@ -241,8 +241,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "efficiency = output energy transfer ÷ input energy transfer"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-gravity-force
@@ -252,8 +252,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "gravity force = mass x gravity constant (g)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-gravitational-potential-energy
@@ -263,8 +263,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "potential energy = mass x height x gravity constant (g)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-spring-force
@@ -274,8 +274,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "force exerted by a spring = extension x spring constant"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-moment
@@ -285,8 +285,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "moment of a force = force x distance (normal to direction of the force)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-distance-speed-time
@@ -296,8 +296,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "distance travelled = speed x time"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-acceleration
@@ -307,8 +307,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "acceleration = change in velocity ÷ time"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-wave-speed
@@ -318,8 +318,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "wave speed = frequency x wavelength"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-charge-flow
@@ -329,8 +329,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "charge flow = current x time"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-potential-difference
@@ -340,8 +340,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "potential difference = current x resistance"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-electrical-power
@@ -351,8 +351,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "power = potential difference x current = (current) 2 x resistance"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-energy-transferred
@@ -362,8 +362,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "energy transferred = power x time = charge flow x potential difference"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-density
@@ -373,8 +373,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "density = mass ÷ volume"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-pressure
@@ -384,8 +384,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (a) (page 46)
 - Quote: "pressure = force normal to a surface ÷ area of that surface"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-uniform-acceleration
@@ -395,8 +395,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-specific-heat-capacity
@@ -406,8 +406,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "change in thermal energy = m x specific heat capacity x change in temperature"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-specific-latent-heat
@@ -417,8 +417,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "thermal energy for a change of state = m x specific latent heat"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-elastic-energy
@@ -428,8 +428,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "energy transferred in stretching = 0.5 x spring constant x (extension) 2"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-force-on-conductor
@@ -439,8 +439,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "force on a conductor (at right angles to a magnetic field) carrying a current: = magnetic flux density x current x length"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-transformer-power
@@ -450,8 +450,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "potential difference across primary coil x current in primary coil = potential difference across secondary coil x current in secondary coil"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-transformer-turns
@@ -461,8 +461,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "potential difference across primary coil ÷ potential difference across secondary coil = number of turns in primary coil ÷ number of turns in secondary coil"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-gas-pressure-volume
@@ -472,8 +472,8 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "for gases: pressure x volume = constant (for a given mass of gas and at a constant temperature)"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none
 
 ## gcse-physics-result-liquid-column-pressure
@@ -483,6 +483,6 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Source: Department for Education, Biology, Chemistry and Physics: GCSE subject content, Appendix 1, Equations in physics, list (b) (page 47)
 - Quote: "pressure due to a column of liquid = height of column x density of liquid x g"
 - Status: draft
-- Checks passed: quote-check
-- Ready for sign-off: no (needs quote-states-result)
+- Checks passed: quote-check, quote-states-result
+- Ready for sign-off: yes
 - Items relying on it (0): none

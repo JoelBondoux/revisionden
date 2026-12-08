@@ -39,6 +39,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:25:58Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:22Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjNcqbiVvBILx89jVNaN6hcDQJMq): The quote explicitly states 'force = mass x acceleration', which is exactly the same result as 'Force equals mass multiplied by acceleration.' | run 2 (chatcmpl-EsjNd03hMjSrOcYB0d2C9s6CMEQZS): The quote explicitly states 'force = mass x acceleration', which is exactly the same result as 'Force equals mass multiplied by acceleration'."
           }
         ]
       }
@@ -81,6 +89,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:25:59Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:41Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjNuL415usaxJmm5kG2ztvdIrSf0): The quote explicitly gives 'kinetic energy = 0.5 x mass x (speed) 2', which is the same as 0.5 multiplied by mass multiplied by speed squared. | run 2 (chatcmpl-EsjNwbngwpA3U3KYMGEVvmy9amgTd): The quote explicitly states 'kinetic energy = 0.5 x mass x (speed) 2', which is the same formula as 'Kinetic energy equals 0.5 multiplied by mass multiplied by speed squared' using plain-text notation for the square and multiplication."
           }
         ]
       }
@@ -123,6 +139,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:25:59Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:44Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjNymxZSsAKlAHXCrfvywT8Y7xeq): The quote explicitly states 'momentum = mass x velocity', which is exactly the same result as 'Momentum equals mass multiplied by velocity.' | run 2 (chatcmpl-EsjNzh6d09o286KW520p8g2cYBTXU): The quote explicitly states 'momentum = mass x velocity', which is exactly the same result as 'Momentum equals mass multiplied by velocity.'"
           }
         ]
       }
@@ -165,6 +189,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:00Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:48Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjO1XyHoj1owpZmy7Mcb55UCK87I): The quote states exactly 'work done = force x distance (along the line of action of the force)', which matches the result with equivalent wording ('multiplied by' for 'x'). No extra conditions or formulas are added in the result. | run 2 (chatcmpl-EsjO2GF34eZPzLubCzTRtAESOuJmn): The quote explicitly states 'work done = force x distance (along the line of action of the force)', which is exactly the same result as 'Work done equals force multiplied by distance, where the distance is along the line of action of the force.'"
           }
         ]
       }
@@ -207,6 +239,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:00Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:50Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjO4fjCZs1dxLjMy7yOpFSyS5mcg): The quote explicitly states 'power = work done ÷ time', which is exactly the same result as 'Power equals work done divided by time'. | run 2 (chatcmpl-EsjO5BgfIbxHWkrWrIoZp6LGF2THp): The quote explicitly states 'power = work done ÷ time', which is exactly the same result as 'Power equals work done divided by time.'"
           }
         ]
       }
@@ -249,6 +289,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:01Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:54Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjO7P35ops0DF1nwguxICa0UjzB7): The quote explicitly gives the same formula: efficiency = output energy transfer ÷ input energy transfer. The result is just a wording of the quoted equation, with nothing extra added. | run 2 (chatcmpl-EsjO9ePJkc5U1DjBs9XRAtpzNnXb7): The quote states exactly that efficiency equals output energy transfer divided by input energy transfer, using the division symbol."
           }
         ]
       }
@@ -291,6 +339,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:01Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:54:57Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOA2MEIF1oGknJ6adOCYdXGxdUS): The quote explicitly states 'gravity force = mass x gravity constant (g)', which is exactly the same result as 'Gravity force equals mass multiplied by the gravity constant, g.' | run 2 (chatcmpl-EsjOCjw3dInc502W2sjlTO7oSVoYf): The quote explicitly states 'gravity force = mass x gravity constant (g)', which is the same result as 'Gravity force equals mass multiplied by the gravity constant, g.'"
           }
         ]
       }
@@ -333,6 +389,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:02Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:00Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjODS8BxqmXi8Va8uZCxktqYxbyF): The quote explicitly states 'potential energy = mass x height x gravity constant (g)', which is the same formula as the result: potential energy equals mass multiplied by height multiplied by the gravity constant, g. The result’s wording 'In a gravity field' is consistent with the meaning of gravitational potential energy and does not add a distinct extra condition beyond what the quoted formula states. | run 2 (chatcmpl-EsjOFaojR3PHRSgkMHYaEwmCoiWz4): The quote explicitly states 'potential energy = mass x height x gravity constant (g)', which is the same formula as 'potential energy equals mass multiplied by height multiplied by the gravity constant, g.'"
           }
         ]
       }
@@ -375,6 +439,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:03Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:02Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOGRKABDdyGNq8UvKXVIR4mKytw): The quote exactly states that the force exerted by a spring equals extension multiplied by spring constant. | run 2 (chatcmpl-EsjOHYxLQNpKG1PB2PSjEXyOP1aiA): The quote states exactly the same relationship: force exerted by a spring equals extension multiplied by spring constant."
           }
         ]
       }
@@ -417,6 +489,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:03Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:06Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOJPaNN7V5mYLIAYCEOYfePJYvy): The quote explicitly states 'moment of a force = force x distance (normal to direction of the force)', which is the same as 'The moment of a force equals force multiplied by distance, where the distance is normal to the direction of the force.' The result is just a rewording with no extra conditions or conventions added. | run 2 (chatcmpl-EsjOLxzHw47Fd8uFU8qCT06rElGvX): The quote explicitly gives 'moment of a force = force x distance (normal to direction of the force)', which is the same as 'The moment of a force equals force multiplied by distance, where the distance is normal to the direction of the force.'"
           }
         ]
       }
@@ -459,6 +539,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:04Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:08Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOMO8VErppftjn5Ta0nLsa66T1I): The quote explicitly states 'distance travelled = speed x time', which is exactly the same result as 'Distance travelled equals speed multiplied by time.' | run 2 (chatcmpl-EsjON5lf0TYipbLnOMqGmgsK4inA0): The quote explicitly states 'distance travelled = speed x time', which is exactly the same result as 'Distance travelled equals speed multiplied by time'."
           }
         ]
       }
@@ -501,6 +589,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:05Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:11Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOPvs5z1uijRt2qk2pgYyU74VwD): The quote explicitly states 'acceleration = change in velocity ÷ time', which is exactly the same result as 'Acceleration equals change in velocity divided by time.' | run 2 (chatcmpl-EsjOQ7n0sK05bgDZjo8YKdt0XtyqZ): The quote explicitly states 'acceleration = change in velocity ÷ time', which is exactly the same result as 'Acceleration equals change in velocity divided by time.' No extra conditions, cases, or conventions are introduced in the result."
           }
         ]
       }
@@ -543,6 +639,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:05Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:14Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOSOhuYMALGnNPTfiDLLKEeVnXf): The quote explicitly states 'wave speed = frequency x wavelength', which is exactly the same as 'Wave speed equals frequency multiplied by wavelength.' | run 2 (chatcmpl-EsjOT9uKvlT4ePWxFmZRBZwXmXoXo): The quote explicitly states 'wave speed = frequency x wavelength', which is exactly the same result as 'Wave speed equals frequency multiplied by wavelength.'"
           }
         ]
       }
@@ -585,6 +689,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:06Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:17Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOUYZEH6hlPwrkPFzdx7FhAA7q2): The quote explicitly states 'charge flow = current x time', which is exactly the same result as 'Charge flow equals current multiplied by time.' | run 2 (chatcmpl-EsjOWsFedS9Se9OtsNHgfwM26PcsD): The quote explicitly states 'charge flow = current x time', which is exactly the same result as 'Charge flow equals current multiplied by time'."
           }
         ]
       }
@@ -627,6 +739,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:06Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:20Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOXMrLSZ7N6Trm2eIAdXeCeve4C): The quote states exactly the same relationship: potential difference = current × resistance, which is equivalent to ‘potential difference equals current multiplied by resistance.’ | run 2 (chatcmpl-EsjOZnugR6bY6zNZzaMI5ueCHpIl5): The quote states exactly the same relationship as the result: potential difference = current × resistance."
           }
         ]
       }
@@ -669,6 +789,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:07Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:23Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOaltvXXpYvQFF9t9eO3JmYUs6e): The quote states 'power = potential difference x current = (current) 2 x resistance', which is the same result as 'Power equals potential difference multiplied by current, which also equals current squared multiplied by resistance.' The '(current) 2' is extracted-text notation for current squared. | run 2 (chatcmpl-EsjOcVxCHQmBL4PmX47aCK3FCBziU): The quote explicitly states 'power = potential difference x current = (current) 2 x resistance', which matches 'Power equals potential difference multiplied by current, which also equals current squared multiplied by resistance.' The plain '2' in extracted text corresponds to a square."
           }
         ]
       }
@@ -711,6 +839,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:08Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:27Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOeJbDSVVSMfby61PEch8F3oySm): The quote states exactly the same equality: energy transferred = power × time = charge flow × potential difference. The result is just a wording of the quoted formula with no extra conditions or conventions added. | run 2 (chatcmpl-EsjOftSQTBLS0AW7Ta7HAnMqQTkPF): The quote states exactly the same relationship: energy transferred = power × time = charge flow × potential difference. The result is just a wording of the quoted formula."
           }
         ]
       }
@@ -753,6 +889,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:08Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:29Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOhfOeiPSTF1FgqQ1oyGQIdj5fO): The quote explicitly states 'density = mass ÷ volume', which is exactly the same result as 'Density equals mass divided by volume'. | run 2 (chatcmpl-EsjOiTaOQeNUlWFdorwfbEFJ1uXRE): The quote explicitly states 'density = mass ÷ volume', which is exactly the same result as 'Density equals mass divided by volume'."
           }
         ]
       }
@@ -795,6 +939,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:09Z",
             "notes": "citation 1: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:32Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOkSRkpFTd4YyVyI31Pap2T75e0): The quote explicitly states 'pressure = force normal to a surface ÷ area of that surface', which is exactly the same result as 'Pressure equals the force normal to a surface divided by the area of that surface.' No extra conditions, formulas, or conventions are introduced in the result. | run 2 (chatcmpl-EsjOlKLE5vnFQ8GuAUw1FFDmXMTHo): The quote explicitly states 'pressure = force normal to a surface ÷ area of that surface', which is exactly the same result as 'Pressure equals the force normal to a surface divided by the area of that surface.'"
           }
         ]
       }
@@ -837,6 +989,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:09Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:36Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOnitZRmZlu2QrYKZRoTwvEUlNG): The quote explicitly gives '(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance', which is exactly the stated result in words, with squared quantities represented by plain 2 from extracted PDF text. | run 2 (chatcmpl-EsjOoCQ4vpdoUAjWbY73jbl2fBkST): The quote gives the same equation exactly: '(final velocity) 2 - (initial velocity) 2 = 2 x acceleration x distance', which is the stated result in words."
           }
         ]
       }
@@ -879,6 +1039,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:10Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:39Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOq1orlPIrJt9XBGfGxyMzwo34c): The quote explicitly states 'change in thermal energy = m x specific heat capacity x change in temperature', which is the same result as 'Change in thermal energy equals mass multiplied by specific heat capacity multiplied by change in temperature.' Using 'm' for mass is standard notation and adds nothing beyond the quote. | run 2 (chatcmpl-EsjOsyHQhBMDclyX4OCQqdwBRxDs6): The quote explicitly states 'change in thermal energy = m x specific heat capacity x change in temperature', which is the same result as 'Change in thermal energy equals mass multiplied by specific heat capacity multiplied by change in temperature.' Using 'm' for mass is standard notation and adds nothing beyond the quoted statement."
           }
         ]
       }
@@ -921,6 +1089,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:11Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:42Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOuupEu68wlEnygD16Fowy3aJMR): The quote explicitly states 'thermal energy for a change of state = m x specific latent heat', which is exactly the same result as 'Thermal energy for a change of state equals mass multiplied by specific latent heat.' | run 2 (chatcmpl-EsjOvTXmCOSYml3FeeWJHYFFDEn07): The quote directly states 'thermal energy for a change of state = m x specific latent heat', which is exactly the result reworded as 'equals mass multiplied by specific latent heat'."
           }
         ]
       }
@@ -963,6 +1139,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:11Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:46Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjOytFB8TqoQDZPmROlOP6LNIGuV): The quote explicitly states 'energy transferred in stretching = 0.5 x spring constant x (extension) 2', which is the same formula as 'Energy transferred in stretching equals 0.5 multiplied by spring constant multiplied by extension squared'. | run 2 (chatcmpl-EsjOzmpfZMrcpIYK47CTI30o3YIYy): The quote explicitly gives 'energy transferred in stretching = 0.5 x spring constant x (extension) 2', which is the same as 0.5 multiplied by spring constant multiplied by extension squared."
           }
         ]
       }
@@ -1005,6 +1189,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:12Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:50Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjP1YiKJsUBSUbY66UkybqhjMDrs): The quote explicitly states: force on a conductor at right angles to a magnetic field carrying a current = magnetic flux density × current × length, which is exactly the same result as the statement. | run 2 (chatcmpl-EsjP2mg8jvAXUQ0be7u03J5P2ue7Z): The quote explicitly states: force on a conductor at right angles to a magnetic field carrying a current equals magnetic flux density × current × length. This matches the result exactly, just with symbols/words formatted differently."
           }
         ]
       }
@@ -1047,6 +1239,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:13Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:55Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjP6Sxp9ogYrlGdPTKEjZ48yvCu3): The quote states exactly that the potential difference across the primary coil multiplied by the current in the primary coil equals the potential difference across the secondary coil multiplied by the current in the secondary coil. | run 2 (chatcmpl-EsjP719peeQXrHluU7K0kuqXb2EjC): The quote explicitly states the same equation in words: potential difference across the primary coil times current in the primary coil equals potential difference across the secondary coil times current in the secondary coil. The result is just a rewording with 'multiplied by' instead of 'x' and added definite articles."
           }
         ]
       }
@@ -1089,6 +1289,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:13Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:55:58Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjP9ZbbPIefpKqd5KHL3T9wQQp9d): The quote states exactly the same transformer ratio relationship as the result, with the same quantities on each side and no extra conditions or conventions needed. | run 2 (chatcmpl-EsjPB7gBJumBSzuVYFwak3kkmhkRq): The quote states exactly the same transformer ratio relationship as the result, with the same quantities and no extra conditions or conventions needed."
           }
         ]
       }
@@ -1131,6 +1339,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:14Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:56:02Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjPDbw85JZBT9kmdK3sR9QhSsuSq): The quote explicitly states 'pressure x volume = constant' and includes the same conditions 'for a given mass of gas' and 'at a constant temperature'. This is exactly the result, just with 'multiplied by' rewording 'x'. | run 2 (chatcmpl-EsjPFC9da8Xe33D30YaDX8f2t6WkF): The quote explicitly states 'pressure x volume = constant' and includes the same conditions 'for a given mass of gas' and 'at a constant temperature'. This is exactly the result, just with 'x' instead of 'multiplied by'."
           }
         ]
       }
@@ -1173,6 +1389,14 @@
             "tool_version": "1.0.0",
             "at": "2026-12-08T06:26:15Z",
             "notes": "citation 1: found on page 47 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T06:56:05Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsjPGBUEBXZ1RGQ7dSpzH5VMomUWX): The quote explicitly states the same formula: pressure due to a column of liquid = height of column × density of liquid × g. The result is just a rewording of the quoted text with no added conditions or conventions. | run 2 (chatcmpl-EsjPI2PWYVvyg2L7QpmQbWZDCJrRO): The quote explicitly states 'pressure due to a column of liquid = height of column x density of liquid x g', which is the same result as the statement, just with equivalent wording."
           }
         ]
       }

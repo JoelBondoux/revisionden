@@ -157,8 +157,9 @@ Tags: #product #rules #limits #defaults
   list); all 28 DfE quotes exact; statements restate the DfE line and add nothing. Four are
   Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
   pressure due to a column of liquid); five are not in the combined-science appendix (moment,
-  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). All draft:
-  the paid "quote states the result" check and the owner's sign-off are still to come.
+  pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). All draft until
+  the owner's sign-off, which only the lead records.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
