@@ -32,24 +32,36 @@ class ExpectedAnswer(BaseModel):
         | None
     ) = None
     subject: str | None = Field(default=None, min_length=1, max_length=20)
-    # Opt in (S7). complex: i is the imaginary unit and the three complex forms apply.
-    # matrix: square brackets are matrices written by rows; the answer is an expression.
+    # Opt in to a mode of the engine (S7). complex: i is the imaginary unit and the three complex
+    # forms apply. matrix: square brackets are matrices written by rows; the answer is an expression.
     # roots: roots(p, x, expression) and transformed(p, x, m x + c, w); the answer is an expression
     # or an equation, with no form.
-    domain: Literal["complex", "matrix", "roots"] | None = None
+    mode: Literal["complex", "matrix", "roots"] | None = None
+    # How the item reads what is typed (A-Level items): e as Euler's number, letters as real.
+    euler: bool = False
+    real: bool = False
+
+    @model_validator(mode="before")
+    @classmethod
+    def mode_is_not_domain(cls, data):
+        # The mode switch is ``mode``. Sent under its old name it must not be ignored: the answer
+        # would be marked as real working.
+        if isinstance(data, dict) and isinstance(data.get("domain"), str):
+            raise ValueError('An engine mode is given as "mode", not "domain"')
+        return data
 
     @model_validator(mode="after")
     def exactly_one_kind(self):
         if (self.solutions is None) == (self.expression is None):
             raise ValueError("Give either solutions or expression")
         complex_form = self.form in ("cartesian", "modulus_argument", "exponential")
-        if self.domain == "complex" and self.form is not None and not complex_form:
+        if self.mode == "complex" and self.form is not None and not complex_form:
             raise ValueError("In complex mode the form is cartesian, modulus_argument or exponential")
-        if self.domain != "complex" and complex_form:
-            raise ValueError("A complex form needs domain: complex")
-        if self.domain == "matrix" and (self.form is not None or self.expression is None):
+        if self.mode != "complex" and complex_form:
+            raise ValueError("A complex form needs mode: complex")
+        if self.mode == "matrix" and (self.form is not None or self.expression is None):
             raise ValueError("A matrix answer is an expression, with no form")
-        if self.domain == "roots" and (self.form is not None or self.expression is None):
+        if self.mode == "roots" and (self.form is not None or self.expression is None):
             raise ValueError("A roots answer is an expression or an equation, with no form")
         return self
 

@@ -1,7 +1,7 @@
 """Roots of polynomial equations for A-Level Further Maths (workstream S7). SymPy only, no AI.
 
-Opt-in, like complex mode and matrices: an item opts in with ``verify.domain: "roots"``. Only the
-kinds here, and working with ``domain: "roots"``, read these names; the ordinary parser still
+Opt-in, like complex mode and matrices: an item opts in with ``verify.mode: "roots"``. Only the
+kinds here, and working with ``mode: "roots"``, read these names; the ordinary parser still
 refuses them. Roots mode has no reader and no equality rule of its own: it is the engine's one
 reader (``equivalence.parse``) with these names added, and values are compared by ``is_zero``.
 
@@ -265,7 +265,7 @@ def _expression(check: dict) -> str | None:
 
 
 def check_roots_working(lines: list[str], expected: dict) -> tuple[int | None, bool | None, None]:
-    """Lines of working with ``domain: "roots"``.
+    """Lines of working with ``mode: "roots"``.
 
     Each line is an expression or an equation. An expression follows from an expression with the
     same value; an equation follows from an equation that is the same one multiplied through by a

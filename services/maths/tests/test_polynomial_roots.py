@@ -1,6 +1,6 @@
 """Roots of polynomial equations (workstream S7, A-Level Further Maths D1 and D2).
 
-Opt-in (``verify.domain: "roots"``). The engine never solves the equation: it uses the relations
+Opt-in (``verify.mode: "roots"``). The engine never solves the equation: it uses the relations
 between the roots and the coefficients, which is what the topic is. These tests check it against
 polynomials built from roots we know, where the same quantity can be worked out directly.
 """
@@ -252,7 +252,7 @@ def test_an_answer_may_not_just_repeat_what_it_was_asked_for():
 # ---- lines of working -----------------------------------------------------------------------------
 
 def working(lines, **expected):
-    return check_working(lines, {"domain": "roots", **expected})
+    return check_working(lines, {"mode": "roots", **expected})
 
 
 def test_working_towards_a_value():
@@ -300,10 +300,10 @@ def test_the_api_takes_roots_working():
     client = TestClient(app)
     reply = client.post("/check-working", json={
         "lines": ["w^3/8 - w^2/2 + 5w/2 - 7 = 0", "w^3 - 4w^2 + 20w - 56 = 0"],
-        "expected": {"domain": "roots", "expression": "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"}})
+        "expected": {"mode": "roots", "expression": "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"}})
     assert reply.status_code == 200
     assert reply.json()["first_wrong_line"] is None and reply.json()["final_answer_correct"] is True
-    for expected in [{"domain": "roots", "expression": "w", "form": "factorised"}, {"domain": "roots", "solutions": ["1"]}]:
+    for expected in [{"mode": "roots", "expression": "w", "form": "factorised"}, {"mode": "roots", "solutions": ["1"]}]:
         assert client.post("/check-working", json={"lines": ["w"], "expected": expected}).status_code == 422
 
 
@@ -387,6 +387,6 @@ def test_an_equation_is_right_only_as_a_number_times_the_expected_one(answer):
     equation = "transformed(x^3 - 2x^2 + 5x - 7, x, 2x, w) = 0"
     assert not run("roots_expression", expression=equation, answer=answer)["ok"], answer
     try:
-        assert check_working([answer], {"domain": "roots", "expression": equation}).final_answer_correct is False
+        assert check_working([answer], {"mode": "roots", "expression": equation}).final_answer_correct is False
     except ValueError:
         assert "/0" in answer      # a line that is not a number is an error, never a pass

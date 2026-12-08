@@ -20,6 +20,11 @@ first line that does not follow from the line before (`null` when every step is 
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
 
+`expected` can also say how the item reads what is typed, both false by default: `euler: true`
+(the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
+are content-checked with both, so live marking must send both for them
+(`docs/VERIFICATION.md`, "Live marking reads the item the way content checking did").
+
 - `form` can also be an answer form (`app/forms.py`): `fraction`, `simplest_fraction`,
   `improper_fraction` (lowest terms, never a mixed number), `standard_form` (1 ≤ A < 10) or `index_form` (different primes with powers). The answer must
   then have the right value and be written that way: `360` is not index form.
@@ -67,7 +72,7 @@ treated as `x^2`. Typed bars are read by the engine only: the short-answer text 
 `app/complex_numbers.py`. The ordinary parser reads `i` and `e` as letters, and that does not
 change: GCSE and A-Level Maths items are unaffected (tested). Only three check kinds read `i` as
 the imaginary unit and `e` as Euler's number, and an item asks for them with
-`verify.domain: "complex"`:
+`verify.mode: "complex"`:
 
 | Kind                 | Item                                 | Passes when                                                                                         |
 | -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------- |
@@ -94,7 +99,7 @@ cancel on reading (`z + arg(z) - arg(z) = 0`), and every written denominator rul
 zeros, cancelled or not. The list of what counts as restricted as written is one function,
 `restricted_parts` in `app/equivalence.py`, shared with the A-Level Maths checks. The same input limits apply, and powers are checked before anything is worked
 out. Lines of working (`check_working`, `POST /check-working`) are read in complex mode when the
-expected answer has `domain: "complex"`: expression lines follow when they are the same complex
+expected answer has `mode: "complex"` (a mode sent as `domain` is refused, never ignored): expression lines follow when they are the same complex
 number, equation lines in one unknown when they have the same complex roots (the same root polynomial,
 so no solver is used here either). A final root set is
 written `z = ... or z = ...`, with the same letter for every root and each root once. A whole line
@@ -104,7 +109,7 @@ a right answer. When a `form` is asked, the reply also carries
 `final_answer_form_ok`: `false` means the value is right but the form is not (the answer is still
 marked not correct, so the app can say "right value, but give it in the form a + bi"), `true`
 means both are right. The field is left out when no complex form was asked, so replies for real
-working are unchanged. The API and app side of live marking (sending `domain` and `form`) is a
+working are unchanged. The API and app side of live marking (sending `mode` and `form`) is a
 separate piece of work.
 
 ## sec, cosec and cot
@@ -133,7 +138,7 @@ in a letter (`arsinh(x)` against `ln(x + sqrt(x^2 + 1))`) is not recognised: che
 ## Matrices (opt-in)
 
 `app/matrices.py`. The ordinary parser refuses square brackets, and that does not change. An item
-opts in with `verify.domain: "matrix"`; the check kind is `matrix_value` (numeric items and
+opts in with `verify.mode: "matrix"`; the check kind is `matrix_value` (numeric items and
 worked maths with `method: "expression"`).
 
 - A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
@@ -149,7 +154,7 @@ worked maths with `method: "expression"`).
   refused before it is worked out, and a determinant or inverse of a matrix with letters is at
   most 4 by 4. With letters, an inverse is refused when the determinant is proved to be 0; the
   letters otherwise stand for values where it is not 0, which the question must state.
-- Lines of working and a typed final answer are checked with `domain: "matrix"` on the expected
+- Lines of working and a typed final answer are checked with `mode: "matrix"` on the expected
   answer (`check_working`, `POST /check-working`): each line must have the same value as the one
   before. A matrix answer has no `form` and no `solutions`.
 - Numbers about a matrix: `rank(M)`, `rows(M)`, `cols(M)`; one row as a matrix: `row(M, n)`. Matrices the engine works out itself:
@@ -166,7 +171,7 @@ worked maths with `method: "expression"`).
 ### Multiple choice worked out by the engine (`matrix_choice`)
 
 `app/matrix_choice.py`. A multiple-choice item is engine-checked only when the engine derives its
-answer. The item gives each option a list of claims (`verify.options`, with `verify.domain:
+answer. The item gives each option a list of claims (`verify.options`, with `verify.mode:
 "matrix"`), and the check passes only when **every claim of the keyed option is proved and every
 other option has a claim that is proved false**. A wrong key fails, a second right option fails,
 and an option the engine cannot decide fails.
@@ -190,7 +195,7 @@ vector counts as parallel to every vector.
 
 ## Roots of polynomial equations (opt-in)
 
-`app/polynomial_roots.py`. An item opts in with `verify.domain: "roots"`; the check kinds are
+`app/polynomial_roots.py`. An item opts in with `verify.mode: "roots"`; the check kinds are
 `roots_value` (numeric items) and `roots_expression` (worked maths with `method: "expression"`).
 Roots mode is the ordinary reader with a few names added, and values are compared by the one exact
 rule. **The engine never solves the equation**: it uses the relations between the roots and the
@@ -215,7 +220,7 @@ coefficients, which is what the topic is.
   asks for the same expression. Written as an equation (`transformed(...) = 0`) it asks for an
   equation: that one multiplied through by any number other than 0 and arranged in any way. An
   expression is never right for an equation, or the other way round, and `0 = 0` is never right.
-- Lines of working (`check_working`, `POST /check-working` with `domain: "roots"`): an expression
+- Lines of working (`check_working`, `POST /check-working` with `mode: "roots"`): an expression
   follows from an expression with the same value, an equation from the same equation multiplied
   through; an expression never follows from an equation. No `form`, no `solutions`.
 
@@ -223,6 +228,13 @@ coefficients, which is what the topic is.
 
 `python -m app.content_check` reads `{"checks": [...]}` on stdin and writes results to stdout.
 `pnpm content:validate` uses it to verify every maths answer in `content/`.
+
+A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
+`integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`compose`, `inverse` and `partial_fractions`. The engine works the
+answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
+`real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
+rules: `docs/VERIFICATION.md`, "A-Level verify methods".
 
 ## Question templates
 

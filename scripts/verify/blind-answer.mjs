@@ -310,6 +310,22 @@ function solutionsOf(text) {
     .filter(Boolean);
 }
 
+/**
+ * An exact answer such as a surd ("2 + sqrt(3) cm") with the item's own unit, in any of its
+ * spellings, after it: the unit is dropped so the value compares as written (n8-0203). Any other
+ * tail stays, so another unit or a word never matches.
+ */
+function withoutOwnUnit(text, unit) {
+  const t = String(text).trim();
+  if (!unit) return t;
+  for (const spelling of unitSpellings(unit)) {
+    if (t.toLowerCase().endsWith(` ${spelling.toLowerCase()}`)) {
+      return t.slice(0, t.length - spelling.length).trim();
+    }
+  }
+  return t;
+}
+
 /** { expected, matches(answer) } for an item, or null when it has no single answer. */
 function expectation(item) {
   switch (item.type) {
@@ -349,7 +365,7 @@ function expectation(item) {
           if (rounding) return meetsRounding(numberText(a) ?? '', value, rounding);
           return isPlainNumber(value)
             ? closeEnough(a, value, item.answer.tolerance)
-            : tight(a) === tight(value);
+            : tight(withoutOwnUnit(a, item.answer.unit)) === tight(value);
         },
       };
     }

@@ -101,6 +101,23 @@ test('numeric answers match within the item tolerance and ignore units and comma
   assert.equal(off.result, 'fail');
 });
 
+test('a surd answer may name the item unit, but never another unit (n8-0203)', async () => {
+  const item = draftItem('fixture-surd', undefined, {
+    type: 'numeric',
+    prompt: 'Fixture length?',
+    answer: { value: '2 + sqrt(3)', unit: 'cm' },
+    verify: { expression: 'sqrt(7 + 4*sqrt(3))' },
+  });
+  const run = (answer) =>
+    runBlindAnswer(item, fakeProvider({ answer, confidence: 'high', reasoning: '' }), { now: AT });
+  assert.equal((await run('2 + sqrt(3) cm')).result, 'pass');
+  assert.equal((await run('2 + sqrt(3) centimetres')).result, 'pass');
+  assert.equal((await run('2 + sqrt(3)')).result, 'pass');
+  assert.equal((await run('2 + sqrt(3) m')).result, 'fail');
+  assert.equal((await run('2 + sqrt(3) apples')).result, 'fail');
+  assert.equal((await run('2 + sqrt(5) cm')).result, 'fail');
+});
+
 test('numeric answers given as fractions are compared by value', async () => {
   const item = draftItem('fixture-frac', undefined, {
     type: 'numeric',

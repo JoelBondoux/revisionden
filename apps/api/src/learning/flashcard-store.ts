@@ -6,6 +6,7 @@ import { and, asc, eq, inArray, isNull, or, type SQL } from 'drizzle-orm';
 import type { Card } from '@revisionden/core';
 import { enrolments, flashcards, items, topics, type Database } from '@revisionden/db';
 import type { ItemRow } from './items';
+import { pickableFor } from './tier-filter';
 
 type CardRow = typeof flashcards.$inferSelect;
 type TopicRow = typeof topics.$inferSelect;
@@ -24,20 +25,27 @@ export const toCard = (row: CardRow): Card => ({
 });
 
 export function flashcardStore(db: Database, servable: SQL) {
-  /** The student's cards whose content may be served (own cards have no item). */
+  /**
+   * The student's cards whose content may be served (own cards have no item). Cards from items
+   * the pupil's tier excludes are hidden, not deleted (F30), so they come back if the tier changes.
+   */
   async function loadCards(studentId: string, where?: SQL): Promise<Loaded[]> {
+    const pickable = await pickableFor(db, studentId, servable);
     return db
       .select({ card: flashcards, item: items, topic: topics })
       .from(flashcards)
       .innerJoin(topics, eq(topics.id, flashcards.topicId))
       .leftJoin(items, eq(items.id, flashcards.itemId))
       .where(
-        and(eq(flashcards.studentId, studentId), or(isNull(flashcards.itemId), servable), where),
+        and(eq(flashcards.studentId, studentId), or(isNull(flashcards.itemId), pickable), where),
       )
       .orderBy(asc(flashcards.dueAt), asc(flashcards.createdAt));
   }
 
-  /** Makes a row for each servable deck card in the student's subjects not yet seen. */
+  /**
+   * Makes a row for each servable deck card in the student's subjects not yet seen. Deck cards
+   * the pupil's tier excludes are never added (F30); cards they already hold are kept.
+   */
   async function addNewDeckCards(studentId: string, now: Date) {
     const subjects = await db
       .select({ subjectId: enrolments.subjectId })
@@ -50,7 +58,7 @@ export function flashcardStore(db: Database, servable: SQL) {
       .innerJoin(topics, eq(topics.id, items.topicId))
       .where(
         and(
-          servable,
+          await pickableFor(db, studentId, servable),
           eq(items.type, 'flashcard'),
           inArray(
             topics.subjectId,

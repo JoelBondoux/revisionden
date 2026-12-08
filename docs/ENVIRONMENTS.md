@@ -44,17 +44,24 @@ runs there. G creates nothing on the apex.
 
 Every resource is named `revisionden` or starts `revisionden-` (decision 0003). No ids here.
 
-| Piece          | Development                     | Staging                         | Production                       |
-| -------------- | ------------------------------- | ------------------------------- | -------------------------------- |
-| Neon branch    | `dev`                           | `staging`                       | `main`                           |
-| Migrations     | 0000–0005 applied               | 0000–0005 applied               | 0000–0005 applied                |
-| R2 bucket (EU) | `revisionden-uploads-dev`       | `revisionden-uploads-staging`   | `revisionden-uploads-production` |
-| API Worker     | `revisionden-api-dev`           | `revisionden-api-staging`       | `revisionden-api`                |
-| API host       | `api-dev.revisionden.com`       | `api-staging.revisionden.com`   | `api.revisionden.com`            |
-| Web Worker     | `revisionden-web-dev`           | `revisionden-web-staging`       | `revisionden-web` (not yet)      |
-| Web host       | `dev.revisionden.com`           | `staging.revisionden.com`       | `app.revisionden.com` (not yet)  |
-| `/health`      | `misconfigured` (OAuth missing) | `misconfigured` (OAuth missing) | `misconfigured` (OAuth missing)  |
+| Piece          | Development               | Staging                       | Production                       |
+| -------------- | ------------------------- | ----------------------------- | -------------------------------- |
+| Neon branch    | `dev`                     | `staging`                     | `main`                           |
+| Migrations     | applied by every deploy   | applied by every deploy       | applied by every deploy          |
+| R2 bucket (EU) | `revisionden-uploads-dev` | `revisionden-uploads-staging` | `revisionden-uploads-production` |
+| API Worker     | `revisionden-api-dev`     | `revisionden-api-staging`     | `revisionden-api`                |
+| API host       | `api-dev.revisionden.com` | `api-staging.revisionden.com` | `api.revisionden.com`            |
+| Web Worker     | `revisionden-web-dev`     | `revisionden-web-staging`     | `revisionden-web` (not yet)      |
+| Web host       | `dev.revisionden.com`     | `staging.revisionden.com`     | `app.revisionden.com` (not yet)  |
+| `/health`      | 200 reported (see below)  | 200 reported (see below)      | not re-checked                   |
 
+- `/health` answers 200 `ok` only when the Worker's settings pass validation, which needs at
+  least one sign-in provider (Google or Microsoft); otherwise it answers 503 `misconfigured`
+  (`apps/api/src/worker.ts`). The lead reported 200 on dev and staging and passkey sign-in
+  working on 2026-12-01, so a sign-in provider is set on both; not re-checked from a session
+  (the session network cannot reach the hosts). The table of secrets below dates from
+  2026-11-25 and has not been re-checked: Worker secrets cannot be read back, only listed with
+  `wrangler secret list --env <env>`.
 - Neon project `revisionden`, region `aws-eu-west-2` (London), Postgres 17, database
   `revisionden`, owner role `revisionden_owner`. `staging` and `dev` were branched from `main`
   before any data was added.
@@ -296,17 +303,19 @@ the public key is the 65-byte uncompressed point, the private key the 32-byte sc
 with `wrangler secret put`. Changing the keys means every device has to turn reminders on again.
 
 `SERVE_DRAFT_CONTENT` (workstream F) is off unless set to `true`, and only works when
-`ENVIRONMENT` is `development`: staging and production never serve draft content, whatever it
-says. The dev Worker sets it to `true` in `apps/api/wrangler.toml` (`[env.dev.vars]`) so the family
-can try the pilot drafts on dev.revisionden.com; a config test fails if staging or production set
-it. Set it in `apps/api/.dev.vars` to try the drafts locally; the app then shows a
-"DRAFT CONTENT" banner. Load content into a database with
+`ENVIRONMENT` is `development` or `staging`: production never serves draft content, whatever it
+says. The dev and staging Workers set it to `true` in `apps/api/wrangler.toml` (`[env.dev.vars]`,
+`[env.staging.vars]`; owner, 2026-12-01: the family tests on staging with draft questions shown);
+a config test fails if production sets it. Each draft question carries the same slim note at the
+bottom of the screen in every environment ("Draft content: not checked yet. For testing only.").
+Set it in `apps/api/.dev.vars` to try the drafts locally. Load content into a database with
 `DATABASE_URL=... pnpm --filter @revisionden/api content:sync`.
 
 `STYLE_TESTER` (workstream J) works the same way: off unless `true`, and only when `ENVIRONMENT`
-is `development`. The dev Worker sets it so testers see "Tester: try any style" in Settings →
-Effect style (any effect style and theme, nothing unlocked for real); a config test fails if
-staging or production set it.
+is `development`. It shows "Tester: try any style" in Settings → Effect style (any effect style
+and theme, nothing unlocked for real). No deployed Worker sets it, dev included, since the family
+tests on dev (J20, owner 2026-12-01); a config test fails if dev, staging or production set it.
+Set it in `apps/api/.dev.vars` to use the tester locally.
 
 `FRIENDS_ENABLED` (workstream FL, lead ruling 2026-11-26) works the same way: the friends league
 (friends, codes, the league and the parent Friends page) exists only in development until
@@ -345,6 +354,18 @@ Migrations are generated from `packages/db/src/schema.ts` with
 `DATABASE_URL=<branch url> pnpm --filter @revisionden/db db:migrate`. Deploys run
 `pnpm --filter @revisionden/db db:migrate:deploy` instead, which uses Neon's HTTPS driver (no
 Postgres port or WebSocket needed) and the same migrations table, so the two can be mixed. Made-up seed data: `DATABASE_URL=<dev url> pnpm --filter @revisionden/db db:seed`.
+
+## Production release checklist (content)
+
+Production deploys run migrations but never load content; content reaches production only by
+a deliberate sync. Before the first production content publish, and after any release that adds
+a content column (for example migration 0036, `items.higher_only`, F30):
+
+1. Run `DATABASE_URL=<production url> pnpm --filter @revisionden/api content:sync`.
+2. It ends with the tier audit (F32): it fails, naming the items, if any item that content/
+   marks Higher-only (its own `tier`, its learning point's `tier`, or a `higher_only` topic) is
+   stored as for both tiers. A failed audit means Foundation pupils could see Higher-only
+   questions: fix it before telling families the content is live.
 
 ## One-off set-up steps
 
