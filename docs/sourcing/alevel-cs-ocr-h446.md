@@ -262,6 +262,20 @@ committed (public repository); the quote checker caches it outside the repo.
   items were checked once more: blind and review 14 of 14. So 101 of 105 now pass both; the 4
   blind misses stay recorded for individual review with the hand trace above.
 
+## Items, strand 5 (scheduling and SQL)
+
+- 42 template items (6 templates) for 1.2.1 (d) and 1.3.2 (d). Answers come from the CS engine
+  (`app/cs/systems.py`, SQL in SQLite), each rechecked by the template's own Python (see
+  `docs/TEMPLATES.md`).
+- Citations: each item cites its leaf by location and quotes the DfE subject content: 1.2.1 (d)
+  "the need for and functions of systems software" (paragraph 4, page 2), 1.3.2 (d) "the use of
+  databases to store, retrieve and manipulate data, including database programming and producing a
+  data model" (paragraph 5, page 2). The same lines are on the topic tree leaves (#499). Quote
+  check, 2026-12-08: 42 of 42 pass.
+- Unsupported by any quoted source (listed in `facts`): how first come first served, shortest job
+  first and round robin choose the next job, and what SQL SELECT ... WHERE with AND, DELETE and
+  INNER JOIN do. All 42 need individual approval. Model checks: not run yet.
+
 ## Still open
 
 - Nothing open for the topic tree.

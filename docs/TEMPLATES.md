@@ -256,6 +256,29 @@ Computer).
 - Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
   dev.
 
+## A-Level Computer Science, strand 5: scheduling and SQL (S5, 2026-12-08)
+
+`app/templates/alevel_cs_systems.py`, joined to `alevel_cs.TEMPLATES`. 6 templates, 7 items each,
+for 1.2.1 (d) (first come first served waiting time, shortest job first order, round robin finish
+time) and 1.3.2 (d) (an SQL SELECT with AND, a DELETE, an INNER JOIN lookup).
+
+- The CS engine writes the answer (`app/cs/systems.py`; SQL runs in SQLite on an in-memory copy of
+  the tables). Each `recheck` first checks the jobs or tables in the question are the drawn ones,
+  then works the answer out with its own plain Python (never `app/cs/systems.py` or SQLite).
+- Bounds (lead, 2026-12-08): at most 10 jobs of 1 to 100 units, tables of at most 50 rows and 10
+  columns holding whole numbers or text, one statement of the expected kind (a SELECT runs
+  read-only), at most 1000 characters, stopped after about 100,000 SQLite steps. Anything else is
+  refused, never answered.
+- Every scheduling question states its conventions: all jobs arrive together at the start in the
+  stated order, what a time slice does, and what waiting time means. Ties cannot happen (shortest
+  job first draws different times).
+- The SQL is in the question text, not `code` (which holds only OCR pseudocode or Little Man
+  Computer). Tables are fictional (Product and Supplier), shown row by row.
+- Every item declares how its scheduler or SQL statement works in `facts` (decision 0009) and needs
+  individual approval. 1.2.1 items quote the DfE line "the need for and functions of systems
+  software" (paragraph 4); 1.3.2 items quote "the use of databases to store, retrieve and
+  manipulate data, including database programming and producing a data model" (paragraph 5).
+
 ## Later
 
 - Fresh numbers per student at run time (the engine serves a new seed per attempt, marked against
