@@ -78,7 +78,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: draft
 - Checks passed: quote-check, maths-engine
 - Ready for sign-off: yes
-- Items relying on it (9): gcse-maths-h-a4-0109, gcse-maths-h-n7-0006, gcse-maths-h-n7-0008, gcse-maths-h-n9-0004, gcse-maths-h-n9-t-standard-form-multiply-01, gcse-maths-h-n9-t-standard-form-multiply-02, gcse-maths-h-n9-t-standard-form-multiply-03, gcse-maths-h-n9-t-standard-form-multiply-04, gcse-maths-h-n9-t-standard-form-multiply-05
+- Items relying on it (4): gcse-maths-h-a4-0109, gcse-maths-h-n7-0006, gcse-maths-h-n7-0008, gcse-maths-h-n9-0004
 
 ## gcse-maths-result-index-divide
 
@@ -114,7 +114,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: draft
 - Checks passed: quote-check, maths-engine
 - Ready for sign-off: yes
-- Items relying on it (44): gcse-maths-h-a11-0101, gcse-maths-h-a11-0201, gcse-maths-h-a18-0101, gcse-maths-h-a18-0102, gcse-maths-h-a18-0112, gcse-maths-h-a18-0201, gcse-maths-h-a19-0106, gcse-maths-h-a19-0107, gcse-maths-h-a21-0106, gcse-maths-h-a22-0106, gcse-maths-h-a22-0107, gcse-maths-h-a22-0109, gcse-maths-h-a4-0102, gcse-maths-h-a4-0103, gcse-maths-h-a4-0104, gcse-maths-h-a4-0105, gcse-maths-h-a4-0107, gcse-maths-h-a4-0112, gcse-maths-h-a4-0201, gcse-maths-h-a4-0202, gcse-maths-h-a6-0101, gcse-maths-h-a6-0102, gcse-maths-h-a6-0103, gcse-maths-h-a6-0105, gcse-maths-h-a6-0107, gcse-maths-h-a6-0108, gcse-maths-h-a6-0109, gcse-maths-h-a4-area-0002, gcse-maths-h-a4-area-0003, gcse-maths-h-n8-0007, gcse-maths-h-n8-0014, gcse-maths-h-n8-0015, gcse-maths-h-a18-0001, gcse-maths-h-a4-0002, gcse-maths-h-a18-t-quadratic-factorising-01, gcse-maths-h-a18-t-quadratic-factorising-03, gcse-maths-h-a18-t-quadratic-factorising-04, gcse-maths-h-a18-t-quadratic-factorising-05, gcse-maths-h-a18-t-quadratic-factorising-06, gcse-maths-h-a4-t-double-brackets-01, gcse-maths-h-a4-t-double-brackets-02, gcse-maths-h-a4-t-double-brackets-03, gcse-maths-h-a4-t-double-brackets-04, gcse-maths-h-a4-t-double-brackets-05
+- Items relying on it (34): gcse-maths-h-a11-0101, gcse-maths-h-a11-0201, gcse-maths-h-a18-0101, gcse-maths-h-a18-0102, gcse-maths-h-a18-0112, gcse-maths-h-a18-0201, gcse-maths-h-a19-0106, gcse-maths-h-a19-0107, gcse-maths-h-a21-0106, gcse-maths-h-a22-0106, gcse-maths-h-a22-0107, gcse-maths-h-a22-0109, gcse-maths-h-a4-0102, gcse-maths-h-a4-0103, gcse-maths-h-a4-0104, gcse-maths-h-a4-0105, gcse-maths-h-a4-0107, gcse-maths-h-a4-0112, gcse-maths-h-a4-0201, gcse-maths-h-a4-0202, gcse-maths-h-a6-0101, gcse-maths-h-a6-0102, gcse-maths-h-a6-0103, gcse-maths-h-a6-0105, gcse-maths-h-a6-0107, gcse-maths-h-a6-0108, gcse-maths-h-a6-0109, gcse-maths-h-a4-area-0002, gcse-maths-h-a4-area-0003, gcse-maths-h-n8-0007, gcse-maths-h-n8-0014, gcse-maths-h-n8-0015, gcse-maths-h-a18-0001, gcse-maths-h-a4-0002
 
 ## gcse-maths-result-composite-function
 
@@ -123,7 +123,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 - Status: draft
 - Checks passed: none
 - Ready for sign-off: yes, individually (a definition)
-- Items relying on it (10): gcse-maths-h-a7-0108, gcse-maths-h-a7-0109, gcse-maths-h-a7-0110, gcse-maths-h-a7-0113, gcse-maths-h-a7-0201, gcse-maths-h-a7-t-composite-function-01, gcse-maths-h-a7-t-composite-function-02, gcse-maths-h-a7-t-composite-function-03, gcse-maths-h-a7-t-composite-function-04, gcse-maths-h-a7-t-composite-function-05
+- Items relying on it (5): gcse-maths-h-a7-0108, gcse-maths-h-a7-0109, gcse-maths-h-a7-0110, gcse-maths-h-a7-0113, gcse-maths-h-a7-0201
 
 ## gcse-maths-result-column-vector-directions
 

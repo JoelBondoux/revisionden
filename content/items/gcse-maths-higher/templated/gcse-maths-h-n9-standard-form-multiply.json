@@ -1,7 +1,6 @@
 [
   {
     "id": "gcse-maths-h-n9-t-standard-form-multiply-01",
-    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 2,
@@ -94,7 +93,6 @@
   },
   {
     "id": "gcse-maths-h-n9-t-standard-form-multiply-02",
-    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 3,
@@ -187,7 +185,6 @@
   },
   {
     "id": "gcse-maths-h-n9-t-standard-form-multiply-03",
-    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 3,
@@ -280,7 +277,6 @@
   },
   {
     "id": "gcse-maths-h-n9-t-standard-form-multiply-04",
-    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 3,
@@ -373,7 +369,6 @@
   },
   {
     "id": "gcse-maths-h-n9-t-standard-form-multiply-05",
-    "relies_on": ["gcse-maths-result-index-multiply"],
     "topic": "gcse-maths-h-n9",
     "type": "worked_maths",
     "difficulty": 3,
