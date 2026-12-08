@@ -4,6 +4,7 @@ import {
   LEVEL_LABELS,
   SUBJECTS,
   TIER_LABELS,
+  enrolmentKind,
   findSubject,
   type Board,
   type Level,
@@ -291,7 +292,7 @@ export function MySubjectsCard() {
             {subjects.enrolments.map((e) => {
               const items = checkItems([e]);
               const name = subjectName(e.subjectId);
-              const forFun = e.kind === 'interest';
+              const forFun = enrolmentKind(e) === 'interest';
               return (
                 <li key={e.subjectId} className="stack">
                   <span className="profile__name subject-name-row">
@@ -342,7 +343,9 @@ export function useInterestSubjectIds(): ReadonlySet<string> {
   return useMemo(
     () =>
       new Set(
-        (subjects?.enrolments ?? []).filter((e) => e.kind === 'interest').map((e) => e.subjectId),
+        (subjects?.enrolments ?? [])
+          .filter((e) => enrolmentKind(e) === 'interest')
+          .map((e) => e.subjectId),
       ),
     [subjects],
   );

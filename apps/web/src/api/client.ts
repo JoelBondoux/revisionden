@@ -1,4 +1,4 @@
-import type { ZodType, ZodTypeDef } from 'zod';
+import type { ZodType } from 'zod';
 import {
   ApiErrorSchema,
   ClientErrorReportSchema,
@@ -117,7 +117,7 @@ export function failureRef(
 export async function apiRequest<T>(
   options: ClientOptions,
   path: string,
-  schema: ZodType<T, ZodTypeDef, unknown>,
+  schema: ZodType<T>,
   init: RequestInit = {},
 ): Promise<T> {
   const { baseUrl, random = Math.random } = options;

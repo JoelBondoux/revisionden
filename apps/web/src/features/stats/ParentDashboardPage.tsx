@@ -233,7 +233,7 @@ function DashboardView({
         )}
       </Card>
 
-      {data.forFun.subjects.length > 0 && <ForFunCard forFun={data.forFun} />}
+      {data.forFun && data.forFun.subjects.length > 0 && <ForFunCard forFun={data.forFun} />}
 
       <Card title="Weak spots">
         {data.weakSpots.length === 0 ? (
@@ -329,7 +329,7 @@ function AiAllowanceCard({ allowance }: { allowance: ParentDashboard['aiAllowanc
 }
 
 /** F36: subjects for fun, apart from the Subjects table, with no grade columns. */
-function ForFunCard({ forFun }: { forFun: ParentDashboard['forFun'] }) {
+function ForFunCard({ forFun }: { forFun: NonNullable<ParentDashboard['forFun']> }) {
   const practice = [
     `${formatMinutes(forFun.activeMinutes)} this week`,
     forFun.accuracy !== null && `${forFun.accuracy}% accuracy`,

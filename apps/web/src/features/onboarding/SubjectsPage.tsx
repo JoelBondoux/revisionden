@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import {
   LEVEL_LABELS,
   SUBJECTS,
+  enrolmentKind,
   findSubject,
   subjectsForLevel,
   type AddSubjectRequest,
@@ -94,7 +95,7 @@ function SubjectCard({
 }) {
   const [confirming, setConfirming] = useState(false);
   const name = findSubject(subject.subjectId)?.name ?? subject.subjectId;
-  const kind = subject.kind ?? 'study';
+  const kind = enrolmentKind(subject);
   return (
     <Card title={name} className="subject-choice">
       {kind === 'interest' && <Pill tone="primary">Interest</Pill>}

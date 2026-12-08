@@ -60,7 +60,7 @@ function MasteryList({ subjects, period }: { subjects: MasteryItem[]; period: St
 }
 
 /** F36: practice on subjects for fun, kept out of the tiles above. */
-const forFunNote = ({ answered, accuracy }: StudentStats['forFun']) =>
+const forFunNote = ({ answered, accuracy }: NonNullable<StudentStats['forFun']>) =>
   answered === 0
     ? ''
     : [
@@ -199,7 +199,7 @@ function StatsView({ stats }: { stats: StudentStats }) {
         )}
       </Card>
 
-      {stats.forFun.subjects.length > 0 && (
+      {stats.forFun && stats.forFun.subjects.length > 0 && (
         <Card title="For fun">
           <p className="secondary-text">
             {[

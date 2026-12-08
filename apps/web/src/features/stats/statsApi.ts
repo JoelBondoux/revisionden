@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { z, type ZodType, type ZodTypeDef } from 'zod';
+import { z, type ZodType } from 'zod';
 import {
   ParentDailyLimitSchema,
   ParentDashboardSchema,
@@ -61,14 +61,9 @@ export function createStatsApi({
   baseUrl: string;
   fetch?: typeof globalThis.fetch;
 }): StatsApi {
-  const get = <T>(path: string, schema: ZodType<T, ZodTypeDef, unknown>): Promise<T> =>
+  const get = <T>(path: string, schema: ZodType<T>): Promise<T> =>
     apiRequest({ baseUrl, fetch }, `v1/${path}`, schema);
-  const send = <T>(
-    method: string,
-    path: string,
-    schema: ZodType<T, ZodTypeDef, unknown>,
-    body?: unknown,
-  ) =>
+  const send = <T>(method: string, path: string, schema: ZodType<T>, body?: unknown) =>
     apiRequest({ baseUrl, fetch }, `v1/${path}`, schema, {
       method,
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),

@@ -14,7 +14,3 @@
 
 - Family activity: the new-since-last-visit notice lists the child's add or remove of a subject for fun, and says "new changes since your last visit" when not every new change was by the other parent.
 - Target grades: a 422 `interest_subject` says the subject is now for fun, so it has no target grade.
-
-### Fixed
-
-- Web typecheck against #626's schemas: the zod schemas for enrolments and stats now have defaults, so the web request helpers take `ZodType<T, ZodTypeDef, unknown>` and the mocks carry `kind` and `forFun`.
