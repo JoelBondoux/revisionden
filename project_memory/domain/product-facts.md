@@ -158,8 +158,11 @@ Tags: #product #rules #limits #defaults
   Higher only by the DfE's underlining (momentum, force on a conductor, transformer turns ratio,
   pressure due to a column of liquid); five are not in the combined-science appendix (moment,
   pressure, transformer turns ratio, gas pressure x volume, liquid column pressure). The two-run
-  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). All draft until
-  the owner's sign-off, which only the lead records.
+  "quote states the result" check passed for all 28 (2026-12-08, about $0.09). The owner then
+  asked for "Weight" and "gravitational field strength (g)" in three statements (gravity force,
+  gravitational potential energy, liquid column pressure); each was re-checked against its
+  unchanged DfE quote and passed both runs. All draft until the owner's sign-off, which
+  only the lead records.
 - GCSE Physics calculation items (S8, 2026-12-08): 60 draft template items in
   `content/items/gcse-physics/templated/` from 12 templates (`services/maths/app/templates/gcse_physics.py`,
   course `gcse-physics`, 5 per template): four DfE equations of the form y = a × b (force,
