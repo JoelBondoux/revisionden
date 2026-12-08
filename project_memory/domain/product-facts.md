@@ -145,7 +145,7 @@ Tags: #product #rules #limits #defaults
   Year 9 two years later.
 
 - Interest subjects (F36, owner approved 2026-12-08; rules in `docs/PRODUCT_RULES.md`,
-  "Interest subjects"; spec stage, not built yet):
+  "Interest subjects"; core, API and migration 0038 built; web to follow from W):
   - Each enrolment is `study` (the default) or `interest`.
   - Only a parent sets or changes the kind. A pupil may add or remove interest subjects only,
     never study ones; today only parents add subjects. Parents are told of a pupil's change
@@ -155,10 +155,10 @@ Tags: #product #rules #limits #defaults
   - An interest subject never counts in any grading. It has no target grades and no predicted
     grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
     separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
-    minutes, accuracy, study time, healthy habits) count study subjects only, and interest practice
-    is shown under For fun.
+    minutes, accuracy, study time, answered) count the subjects taken for study now (a subject no longer taken counts nowhere), and interest practice is
+    shown under For fun. Healthy habits (wellbeing) count all practice.
   - It earns XP, streaks, rewards and unlocks as normal.
-  - It may be any subject currently offered, whatever the school year.
+  - It may be any subject on the onboarding list, whatever the school year.
   - Study subjects come first in the 5-a-day, flashcards, reminders and mixed lessons.
 
 ## Learning rules
@@ -982,6 +982,10 @@ Tags: #product #rules #limits #defaults
   <id>; route: <route>)"), so a claim it states resolves through the declared_fact pointer;
   unverified or missing results are not shown, and the model-check CLI writes hashes, for shown results only, on a
   two-run review pass (S5). First file: `content/standard-results/gcse-maths.json`, four draft quote-route results (circle circumference, circle area, Pythagoras, isosceles base angles), relied on by 28 GCSE Higher items; five results now: circle area, circumference (quoted formula only) and isosceles base angles passed the two-run quote check, Pythagoras is proved by the engine (route engine, `engine` field), and `gcse-maths-result-circle-radius-diameter` is a definition; the owner signed off all five on 2026-12-01 (`human-approval`, tool `human:owner`), so all five are verified; quote-check runs on result quotes. More are added by strand.
+  Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
+  review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
+  definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
+  regular polygons, the cube), draft until the owner signs them off; 127 items name them in `relies_on` (template items not yet).
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,

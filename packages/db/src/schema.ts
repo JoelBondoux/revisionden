@@ -411,11 +411,18 @@ export const enrolments = pgTable(
     // other is the child's own.
     parentTargetGrade: text('parent_target_grade'),
     studentTargetGrade: text('student_target_grade'),
+    // F36: 'study' counts in grading; 'interest' never does (no targets, no predicted grade, not in
+    // study effort figures) but earns rewards as normal. Only a parent sets or changes it; a pupil
+    // can only add interest subjects.
+    kind: text('kind', { enum: ['study', 'interest'] })
+      .notNull()
+      .default('study'),
     createdAt: createdAt(),
   },
   (t) => [
     primaryKey({ columns: [t.studentId, t.subjectId] }),
     check('enrolments_tier_values', sql`${t.tier} in ('foundation', 'higher', 'none', 'not_sure')`),
+    check('enrolments_kind_values', sql`${t.kind} in ('study', 'interest')`),
   ],
 );
 

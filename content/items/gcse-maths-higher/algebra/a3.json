@@ -345,6 +345,7 @@
   },
   {
     "id": "gcse-maths-h-a3-0105",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a3",
     "type": "worked_maths",
     "difficulty": 2,
@@ -737,6 +738,7 @@
   },
   {
     "id": "gcse-maths-h-a3-0109",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a3",
     "type": "flashcard",
     "difficulty": 1,
