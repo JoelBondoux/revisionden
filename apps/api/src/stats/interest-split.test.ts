@@ -39,6 +39,7 @@ const data: StudentStatsData = {
   ]),
   settings: DEFAULT_REMINDER_SETTINGS,
   interestSubjects: new Set(['gcse-history']),
+  studySubjects: new Set(['gcse-maths']),
 };
 const student = { id: '00000000-0000-4000-8000-000000000009', nickname: 'fun_kid' };
 const aiAllowance = { percentUsed: 0, usedUp: false, resetsOn: '2026-12-01' };
@@ -67,7 +68,11 @@ describe('the parent dashboard with an interest subject', () => {
     const d = ParentDashboardSchema.parse(
       await buildDashboard(
         student,
-        { ...data, interestSubjects: new Set() },
+        {
+          ...data,
+          interestSubjects: new Set(),
+          studySubjects: new Set(['gcse-maths', 'gcse-history']),
+        },
         now,
         aiAllowance,
         NOT_SET_UP,
@@ -89,6 +94,26 @@ describe('My stats with an interest subject', () => {
     expect(s.tiles.xp.value).toBe(40);
     expect(s.forFun!.subjects.map((m) => m.subjectId)).toEqual(['gcse-history']);
     expect(s.forFun).toMatchObject({ answered: 7, accuracy: 0 });
+  });
+});
+
+describe('a subject no longer taken (Codex on #626)', () => {
+  it('never counts in study figures, so a removed interest subject cannot become study results', async () => {
+    // History was taken for interest, practised, then removed: it is in neither set now.
+    const removed = { ...data, interestSubjects: new Set<string>() };
+    const d = ParentDashboardSchema.parse(
+      await buildDashboard(student, removed, now, aiAllowance, NOT_SET_UP),
+    );
+    expect(d.subjects.map((s) => s.subjectId)).toEqual(['gcse-maths']);
+    expect(d.tiles.accuracy.value).toBe(100);
+    expect(d.tiles.activeMinutes.value).toBe(20);
+    expect(d.weakSpots.map((w) => w.subjectId)).not.toContain('gcse-history');
+    expect(d.forFun!.subjects).toEqual([]);
+    const s = StudentStatsSchema.parse(
+      await buildStudentStats(student.id, removed, 'week', now, NOT_SET_UP),
+    );
+    expect(s.mastery.map((m) => m.subjectId)).toEqual(['gcse-maths']);
+    expect(s.tiles.answered).toMatchObject({ value: 5, correct: 5 });
   });
 });
 

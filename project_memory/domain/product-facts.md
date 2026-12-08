@@ -155,7 +155,7 @@ Tags: #product #rules #limits #defaults
   - An interest subject never counts in any grading. It has no target grades and no predicted
     grade, and grade boundaries never move its feedback level. On the stats pages it sits in a
     separate "For fun" group, with no grade columns and no weak spots. Effort figures (active
-    minutes, accuracy, study time, answered) count study subjects only, and interest practice is
+    minutes, accuracy, study time, answered) count the subjects taken for study now (a subject no longer taken counts nowhere), and interest practice is
     shown under For fun. Healthy habits (wellbeing) count all practice.
   - It earns XP, streaks, rewards and unlocks as normal.
   - It may be any subject on the onboarding list, whatever the school year.

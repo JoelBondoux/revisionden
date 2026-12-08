@@ -371,7 +371,10 @@ data.
 skip days, rewards, styles, badges, milestones (other than the two target ones), the map, lessons,
 recall checks and the friends league.
 
-**Effort figures** (lead ruling) count study subjects only. This covers active minutes, accuracy
+**Effort figures** (lead ruling) count study subjects only: the subjects taken for study now. A
+subject no longer taken counts in neither group, so removing an interest subject never turns its
+practice into study results, and a removed study subject's progress comes back if it is added again
+(Codex on #626). This covers active minutes, accuracy
 and the study time chart on the parent dashboard and its PDF, and the answered and accuracy tiles
 on My stats. Healthy habits (quiet-hour sessions, days over the daily limit, rest days) still
 count all practice, because they are about wellbeing and match the daily limit itself. Interest practice is shown
