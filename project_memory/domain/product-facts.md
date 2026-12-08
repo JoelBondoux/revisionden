@@ -115,6 +115,22 @@ Tags: #product #rules #limits #defaults
   from the DfE subject content (Open Government Licence) where it covers the point. The content
   validator rejects a quoted OCR citation and the quote checker never fetches from
   `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
+- AQA terms (S8, read 2026-12-08): AQA's AI clause is unchanged (no AQA material in connection
+  with AI training, nor in or on a third-party work any part of which is AI-generated); it is on
+  the copyright page and in the "Policy on the use of AQA material" (version 4.0, February 2024).
+  AQA material may be reproduced only with written permission and never on third-party websites;
+  linking is allowed. The website terms (last updated 16 September 2026, clauses 3.1 and 3.2)
+  allow downloading only for personal non-commercial or school use. No text and data mining
+  wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
+  yet. `docs/research/aqa-terms-2026-12.md`.
+- GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
+  content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
+  (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
+  shown only by underlining, which text extraction loses, so Higher-only flags need a person's
+  check. AQA is cited by specification section number only, never quoted, stored or
+  machine-processed; no AQA specification has been read by S8, and how section numbers are
+  obtained is open with the lead. Combined (Trilogy) or separate sciences: not yet known, so the
+  build serves both. Nothing built yet. `docs/sourcing/gcse-sciences-aqa.md`.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
