@@ -135,6 +135,7 @@ The lead's rulings (2026-12-08). Terms as read are in
 | ECDC (ecdc.europa.eu)                  | **Permitted**, text only (CC BY 4.0). Credit ECDC, link the licence, mark changes. Third-party content excluded. Infectious disease only.                                                                                                                     |
 | Serlo (de.serlo.org)                   | **Not a source on its own**: not an official body. Its content is not read.                                                                                                                                                                                   |
 | NDLA (ndla.no), ZPE (zpe.gov.pl)       | No ruling. One NDLA page read for its licence line only (text CC BY-SA 4.0, pictures non-commercial); ZPE not reached.                                                                                                                                        |
+| NHLBI, SEER training, USGS, NIDDK      | **Permitted**, text only (US federal sites; terms read 2026-12-08). Credit each as its terms ask; SEER under the National Cancer Institute's policy; third-party pictures excluded.                                                                           |
 | HSE, NICE                              | Not opened.                                                                                                                                                                                                                                                   |
 | AQA, Oak                               | Never.                                                                                                                                                                                                                                                        |
 
@@ -186,6 +187,12 @@ rate a batch of 50 rows is **about $0.16**, or under $0.25 allowing for re-runs 
 
 S8 then builds, test first: the generator (plain code, no model), the clash check, the sign-off
 page, and the first verified rows.
+
+> **Change approved by the owner (2026-12-08):** a row with no stating source may cite the DfE
+> subject content for scope and rest on the owner's approval plus two model checks, labelled
+> "curriculum-cited, human-approved". The rule is in `docs/design/biology-curriculum-cited-rows.md`
+> and takes effect when the lead applies it to `docs/VERIFICATION.md`. It replaces "rows with no
+> permitted source stay draft" below.
 
 ## 8. Settled by the lead, and what is next
 

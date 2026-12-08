@@ -6,17 +6,18 @@ front-matter page (see OpenStax below). Rulings are the lead's, 2026-12-08.
 
 ## Summary
 
-| Source                                            | Ruling                                                                           | Why                                                                                            |
-| ------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| gov.uk documents                                  | **Permitted**                                                                    | Open Government Licence v3.0                                                                   |
-| NHS website (nhs.uk)                              | **Permitted**, with the rules below                                              | Open Government Licence under its own terms; no AI clause found                                |
-| OpenStax (openstax.org)                           | **Ruled out** by the lead                                                        | Non-commercial, share-alike licence; explicit ban on AI use without written permission         |
-| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below                              | Public domain text with credit; third-party material excluded; no AI clause found              |
-| HSE, NICE                                         | Not opened, terms not read                                                       | Not asked for yet                                                                              |
-| ECDC (ecdc.europa.eu)                             | **Permitted** by the lead, text only                                             | CC BY 4.0: credit ECDC, link the licence, mark changes                                         |
-| Serlo (de.serlo.org)                              | **Not a source on its own** (lead): not an official body; content not to be read | CC BY-SA 4.0                                                                                   |
-| NDLA (ndla.no), ZPE (zpe.gov.pl)                  | No ruling yet                                                                    | NDLA: one page's text is CC BY-SA 4.0. ZPE: licence line not reached. See the European section |
-| AQA, Oak                                          | Never                                                                            | Decision 0014 and the lead's ruling                                                            |
+| Source                                                                                                  | Ruling                                                                               | Why                                                                                            |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| gov.uk documents                                                                                        | **Permitted**                                                                        | Open Government Licence v3.0                                                                   |
+| NHS website (nhs.uk)                                                                                    | **Permitted**, with the rules below                                                  | Open Government Licence under its own terms; no AI clause found                                |
+| OpenStax (openstax.org)                                                                                 | **Ruled out** by the lead                                                            | Non-commercial, share-alike licence; explicit ban on AI use without written permission         |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov)                                                       | **Permitted**, text only, with the conditions below                                  | Public domain text with credit; third-party material excluded; no AI clause found              |
+| NHLBI (nhlbi.nih.gov), SEER training (training.seer.cancer.gov), USGS (usgs.gov), NIDDK (niddk.nih.gov) | **Permitted**, text only (terms read 2026-12-08; the lead accepted the SEER reading) | US federal text, public domain or copyright free, with credit; third-party pictures excluded   |
+| HSE, NICE                                                                                               | Not opened, terms not read                                                           | Not asked for yet                                                                              |
+| ECDC (ecdc.europa.eu)                                                                                   | **Permitted** by the lead, text only                                                 | CC BY 4.0: credit ECDC, link the licence, mark changes                                         |
+| Serlo (de.serlo.org)                                                                                    | **Not a source on its own** (lead): not an official body; content not to be read     | CC BY-SA 4.0                                                                                   |
+| NDLA (ndla.no), ZPE (zpe.gov.pl)                                                                        | No ruling yet                                                                        | NDLA: one page's text is CC BY-SA 4.0. ZPE: licence line not reached. See the European section |
+| AQA, Oak                                                                                                | Never                                                                                | Decision 0014 and the lead's ruling                                                            |
 
 ## NHS website
 
@@ -127,6 +128,41 @@ Points raised for the ruling:
   not show it is in the GCSE course. The DfE bullet on the row's topic still does that job.
 - NCI asks adapted material to be marked as adapted. A short verbatim quote in a citation is not
   an adaptation; our own row sentence is ours.
+
+## Four more US government sites: NHLBI, SEER training, USGS, NIDDK
+
+The owner opened these four hosts on 2026-12-08 after a short trial that used Wikipedia's
+reference lists only to find where official pages might be (Wikipedia itself is never cited,
+quoted or stored). Each site's reuse page was read before any content page.
+
+| Site                       | Publisher                                                                                           | What its terms say                                                                                                                                                                                                 | Credit asked                                                                                                                                   | Excluded                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `www.nhlbi.nih.gov`        | National Heart, Lung, and Blood Institute (US National Institutes of Health)                        | "Most of the information on the NHLBI website is in the public domain and can be used without restriction."                                                                                                        | "Source: National Heart, Lung, and Blood Institute; National Institutes of Health; U.S. Department of Health and Human Services."              | Pictures and animations marked as third-party copyright; logos      |
+| `training.seer.cancer.gov` | National Cancer Institute (SEER training modules)                                                   | No terms page of its own. The institute's policy is applied: "Unless otherwise indicated, all text within National Cancer Institute (NCI) products is free of copyright and may be reused without our permission." | "Credit the National Cancer Institute as the source." Each SEER page also ends with its own citation line naming the institute, which is kept. | Anything marked third-party; graphics not credited to the institute |
+| `www.usgs.gov`             | US Geological Survey                                                                                | "USGS-authored or produced data and information are considered to be in the U.S. Public Domain."                                                                                                                   | "Credit: U.S. Geological Survey"                                                                                                               | Non-USGS pictures and graphics, which are marked as copyrighted     |
+| `www.niddk.nih.gov`        | National Institute of Diabetes and Digestive and Kidney Diseases (US National Institutes of Health) | "The majority of information on this site is copyright free and can be freely downloaded and reproduced."                                                                                                          | Unchanged content "should acknowledge" the institute as the source                                                                             | Co-sponsored documents; third-party graphics; logos                 |
+
+Terms pages read (2026-12-08), with SHA-256 of each as fetched:
+
+- NHLBI: <https://www.nhlbi.nih.gov/about/contact/trademark-branding-and-logo> (`564e0c0d…1f7b24`).
+- National Cancer Institute, applied to SEER: <https://www.cancer.gov/policies/copyright-reuse>
+  (`e8a33b79…2d1b35`).
+- USGS: <https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits>
+  (`db9e5b90…a5d358`).
+- NIDDK: <https://www.niddk.nih.gov/copyright> (`977bc7ff…1c2126`).
+
+Notes:
+
+- **The SEER reading is S8's, accepted by the lead (2026-12-08):** the policy applied is the
+  National Cancer Institute's, each page's own citation line is kept, and anything marked
+  third-party is excluded.
+- NHLBI asks that its "publications, videos, images, or other formatted multimedia products" are
+  not changed. A short word-for-word quote used as a citation changes nothing.
+- No clause about AI or text mining was found on any of the four pages or in the sites'
+  `robots.txt` files. NIDDK's `robots.txt` asks crawlers to wait 10 seconds between requests.
+- The solicitor's open question on US public-domain text used in the UK covers these four too.
+- What the pages state, row by row, is in `docs/drafts/biology-us-federal-check.md` (12 of 19
+  reviewed rows stated, 6 half stated).
 
 ## European sources: ECDC, Serlo, NDLA, ZPE
 
