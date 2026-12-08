@@ -1006,7 +1006,7 @@ Tags: #product #rules #limits #defaults
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), draft until the owner signs them off; 127 items name them in `relies_on` (template items not yet).
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet).
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
