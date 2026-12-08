@@ -146,6 +146,15 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
+<file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
+  rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
+  provider that drafted the rows) whether each statement is correct at GCSE level and falls under
+  its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
+  check per provider on the row; anything other than "correct" and "in scope" from either sends
+  the row back to the owner. Spend is counted from the tokens each provider reports, against
+  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
+  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
