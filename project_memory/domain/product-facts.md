@@ -1077,8 +1077,8 @@ Tags: #product #rules #limits #defaults
   as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
   possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
   exists (a declared fact at that number, a passing engine record); nothing checks that it states
-  the fact needed. A claim-scope switch exists (`--claim-scope answer-path`, a
-  proposal to the owner, not yet approved; default strict): it would ask for a quote only on the
+  the fact needed. A claim-scope switch exists (`--claim-scope answer-path`, owner
+  approved 2026-12-08 via the lead; default strict): it asks for a quote only on the
   answer path and check hint and explanation facts for truth, unquoted. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes

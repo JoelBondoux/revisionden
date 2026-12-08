@@ -425,7 +425,7 @@ export async function runAdversarialReview(
     (p.kind === 'unsupported_claim' && !pureComputation(p) && !bareStrategy(p)) ||
     (p.kind === 'computation' && !pureComputation(p));
   const backed = (p) => needsSource(p) && backing(item, p, { standardResults }) !== null;
-  // Answer-path mode (a proposal, not yet approved): in the hint and the explanation a claim needs
+  // Answer-path mode (owner approved 2026-12-08): in the hint and the explanation a claim needs
   // no quote. Only the sourcing kinds are let through; a false, doubtful, wrong or badly worded
   // hint still counts.
   const acceptedUnquoted = (p) =>

@@ -503,7 +503,7 @@ call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 
-**Claim scope (a proposal to the owner, not yet approved; off by default).** `--claim-scope
+**Claim scope (owner approved 2026-12-08, via the lead; off by default).** `--claim-scope
 answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
 the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
 the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for

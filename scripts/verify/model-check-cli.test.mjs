@@ -438,7 +438,7 @@ test('a two-run pass replaces stale hashes with exactly the current ones', async
   });
 });
 
-// Lead, 2026-12-08 (proposal to the owner, not yet approved): --claim-scope answer-path asks for
+// Lead, 2026-12-08 (owner approved 2026-12-08): --claim-scope answer-path asks for
 // a quote only on the answer path. Without the flag the review stays strict.
 const unquotedExplanation = {
   problems: [

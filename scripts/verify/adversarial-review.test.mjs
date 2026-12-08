@@ -1057,7 +1057,7 @@ test('the reviewer is told most strategies carry a fact and to put it in fact', 
   assert.match(prompt, /most rely on a fact/);
 });
 
-// Lead, 2026-12-08 (proposal to the owner, not yet approved; S4 pilot 2, #648): an explicit mode
+// Lead, 2026-12-08 (owner approved 2026-12-08; S4 pilot 2, #648): an explicit mode
 // that scopes unsupported_claim to the answer path. In the hint and the explanation a fact is
 // checked for truth by both runs but needs no quote. Default stays today's strict behaviour.
 const inHint = (part, kind = 'unsupported_claim', extra = {}) => ({
