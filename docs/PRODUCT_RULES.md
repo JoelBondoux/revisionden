@@ -725,7 +725,7 @@ or animation, the avatar's `react('nod' | 'hmm' | 'hop')`, placement and timing)
 - Computing subjects (subject or topic id containing "comput") show ^ as typed, with no Power
   key: there ^ is a real symbol (owner).
 - Implemented in `packages/core/src/powers.ts` and `apps/web/src/components/MathText.tsx`; the
-  e2e sweep `e2e/tests/powers.spec.ts` checks every real item that shows a power.
+  test `apps/web/src/features/learn/powers.content.test.tsx` checks every real item that shows a power, without a browser, and the e2e sweep `e2e/tests/powers.spec.ts` opens a fixed sample (3 per subject and item type) on the real lesson page, so it stays quick as content grows (F38).
 
 ## Flashcards and mastery
 
