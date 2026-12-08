@@ -6,14 +6,15 @@ front-matter page (see OpenStax below). Rulings are the lead's, 2026-12-08.
 
 ## Summary
 
-| Source                                            | Ruling                                              | Why                                                                                    |
-| ------------------------------------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| gov.uk documents                                  | **Permitted**                                       | Open Government Licence v3.0                                                           |
-| NHS website (nhs.uk)                              | **Permitted**, with the rules below                 | Open Government Licence under its own terms; no AI clause found                        |
-| OpenStax (openstax.org)                           | **Ruled out** by the lead                           | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
-| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below | Public domain text with credit; third-party material excluded; no AI clause found      |
-| HSE, NICE                                         | Not opened, terms not read                          | Not asked for yet                                                                      |
-| AQA, Oak                                          | Never                                               | Decision 0014 and the lead's ruling                                                    |
+| Source                                            | Ruling                                                | Why                                                                                    |
+| ------------------------------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| gov.uk documents                                  | **Permitted**                                         | Open Government Licence v3.0                                                           |
+| NHS website (nhs.uk)                              | **Permitted**, with the rules below                   | Open Government Licence under its own terms; no AI clause found                        |
+| OpenStax (openstax.org)                           | **Ruled out** by the lead                             | Non-commercial, share-alike licence; explicit ban on AI use without written permission |
+| NHGRI (genome.gov), MedlinePlus, NCI (cancer.gov) | **Permitted**, text only, with the conditions below   | Public domain text with credit; third-party material excluded; no AI clause found      |
+| HSE, NICE                                         | Not opened, terms not read                            | Not asked for yet                                                                      |
+| ECDC, Serlo, NDLA, ZPE (European)                 | Terms read 2026-12-08; **awaiting the lead's ruling** | See the European sources section                                                       |
+| AQA, Oak                                          | Never                                                 | Decision 0014 and the lead's ruling                                                    |
 
 ## NHS website
 
@@ -124,6 +125,81 @@ Points raised for the ruling:
   not show it is in the GCSE course. The DfE bullet on the row's topic still does that job.
 - NCI asks adapted material to be marked as adapted. A short verbatim quote in a citation is not
   an adaptation; our own row sentence is ours.
+
+## European sources: ECDC, Serlo, NDLA, ZPE
+
+The owner asked whether European sources could fill the gap ("They don't have to be in English if
+you can translate") and opened four hosts on 2026-12-08. Only licence, terms, copyright, about
+and robots pages were read; **no subject content**. Verdicts are S8's reading for the lead to
+rule on.
+
+| Site                       | Publisher                                                                                                                      | Licence found                                                                                      | Site-wide or per page                                                                                 | Conditions                                                                                                                                                                                                                                                                                | AI, text-mining or scraping clause                                                      | S8's verdict                                                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| ECDC, `www.ecdc.europa.eu` | European Centre for Disease Prevention and Control, an EU agency                                                               | **CC BY 4.0**                                                                                      | Site-wide for material ECDC owns, "unless otherwise stated"                                           | Acknowledge ECDC as creator, link to the licence, say if modified. Third-party content excluded. Logo not to be used.                                                                                                                                                                     | None found on the copyright page or in `robots.txt`                                     | **Usable.** Covers infectious disease only.                                                                                     |
+| Serlo, `de.serlo.org`      | Gesellschaft für freie Bildung e. V., a German non-profit association (not a government body)                                  | **CC BY-SA 4.0**                                                                                   | Site-wide for contributed content; some maths exercises carry another licence, marked on the exercise | Attribution and share-alike                                                                                                                                                                                                                                                               | None found in the terms; `robots.txt` bars `/license` and history pages to all crawlers | **Usable with conditions on licence, but not an official body.** Whether it counts as an "official" source is the lead's call.  |
+| NDLA, `ndla.no`            | Nasjonal digital læringsarena, a collaboration of Norwegian county councils ("et fylkeskommunalt samarbeid")                   | Says only "åpne lisenser" (open licences); **the licence itself is per resource** and was not read | Per resource                                                                                          | Unknown until a resource's licence box is read                                                                                                                                                                                                                                            | None found about others' use. NDLA describes its own use of AI (see below).             | **No verdict yet.** Needs a look at one resource's licence line.                                                                |
+| ZPE, `zpe.gov.pl`          | Run for Poland's Minister of National Education by two of its units (Ośrodek Rozwoju Edukacji, Centrum Informatyczne Edukacji) | **None in the terms.**                                                                             | Per material, if at all                                                                               | The terms say a Material may be used "tylko i wyłącznie w zakresie dozwolonym przepisami ustawy o prawie autorskim i prawach pokrewnych" (only as far as copyright law allows), and registered users undertake to use an account "w celach niekomercyjnych" (for non-commercial purposes) | None found; `robots.txt` allows everything                                              | **Not usable on the terms alone.** A material might carry its own open licence; that needs a look at a material's licence line. |
+
+Pages read (2026-12-08), with SHA-256 of each as fetched:
+
+- ECDC copyright: <https://www.ecdc.europa.eu/en/copyright> (`b4a0b690…a18e77`). "Unless otherwise
+  stated, information and documents made publicly available on ECDC web pages and for which ECDC
+  owns the copyright are licenced in accordance with the CC BY 4.0 licence". The three conditions:
+  "ECDC is always acknowledged as the creator of the licenced material; you provide a link to the
+  CC BY 4.0 licence; and you indicate if you modified the licence material." And: "The
+  above-mentioned permission DOES NOT apply to content supplied by third parties."
+- Serlo terms: <https://de.serlo.org/nutzungsbedingungen> (`94e12191…bfc937`). Contributors agree
+  to put their content under "http://creativecommons.org/licenses/by-sa/4.0/"; re-users: "Du
+  kannst den Inhalt von Serlo-Angeboten frei weiternutzen" (you may freely reuse the content of
+  Serlo's offerings), with the exception noted for some maths exercises.
+- NDLA: <https://ndla.no/om/hva-gjr-vi> (`a121f2b9…690fbe`) and <https://ndla.no/om/about-us>.
+  "Fordi vi har valgt åpne lisenser, kan både lærere, elever og andre bruke, endre og dele
+  ressursene våre" (because we have chosen open licences, teachers, pupils and others can use,
+  change and share our resources). The "cite or reuse" box on its pages is filled in by script
+  and could not be read.
+- ZPE terms: <https://zpe.gov.pl/regulamin> (`8d559874…7347f3`).
+
+Two things worth knowing before the ruling:
+
+- **NDLA says it uses AI in making its resources**, as support: for ideas, structure, language
+  polishing, adapting existing resources, and "enkle kontrolloppgaver" (simple check questions),
+  with subject specialists always responsible and AI never the factual source. That is their
+  statement about quality control, not a restriction on us, but it bears on how much weight an
+  NDLA sentence should carry as an "official" source.
+- **None of the four is an English exam authority.** Like the US sources, they can show a fact is
+  true; the DfE bullet still shows it is in the course. School courses differ between countries,
+  so a foreign textbook may teach a fact in more or less depth than GCSE.
+
+### Quoting a source that is not in English (S8's view, for the lead)
+
+1. **Citation shape.** Store the original-language quote word for word, with its language, as the
+   citation. Store our English translation beside it, marked as ours. The quote checker runs on
+   the original. The "source states the fact in its own words" check is made against the
+   original, never against our translation.
+2. **The weak point is who reads the original.** The owner approves the English row; nobody on
+   the project reads Polish, Norwegian or German. The link from quote to row would rest on a
+   machine translation, which is a weaker guarantee than an English quote the owner can read. If
+   this route is used, the translation should be checked independently (two separate
+   translations that must agree), and a row whose translation is in any doubt stays draft.
+3. **Translation is adaptation.** Under Creative Commons licences a translation is an adapted
+   work, so the translated quote must say it was changed ("translated by RevisionDen") and, under
+   a share-alike licence, be offered under the same licence.
+
+### What share-alike would oblige for a short quoted line (S8's view; a question for the solicitor)
+
+- For the quoted line itself and our translation of it: credit the source and authors as the
+  licence asks, link to the licence, say what was changed, and license the translated line under
+  CC BY-SA 4.0. That is a small, separable piece.
+- It should **not** turn a whole question or the question bank share-alike, provided the quote
+  sits beside our own material as a citation and is not merged into it. A fact is not
+  copyrightable; a row sentence written independently in our own words is ours.
+- The risk to avoid: a row sentence that is really a translation or close paraphrase of the
+  source. That could be an adapted work, and share-alike would then reach the row and anything
+  built on it. So rows must be written first, from general knowledge, and only then matched to a
+  quote, which is how the drafts are made now.
+- A very short quote may also be lawful as quotation without relying on the licence at all. Which
+  basis to rely on, and how the credit must appear to families, is for the owner's solicitor,
+  with the NHS and US-law points.
 
 ## First test: do NHS pages state the reworded rows?
 
