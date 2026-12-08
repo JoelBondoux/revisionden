@@ -24,6 +24,7 @@ from sympy import (
 from sympy.calculus.util import function_range
 
 from app.calculus import (
+    CompletenessNotProved,
     answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
     same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
 )
@@ -120,7 +121,11 @@ def _turning_points(function: Expr, x: Symbol, stretch: Interval):
     candidate with the same sign on both sides (x = 0 for x^3) is not a change of direction.
     """
     gradient = differentiate(function, x)
-    candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    try:
+        candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    except CompletenessNotProved as not_proved:
+        # One to one cannot rest on a set of turning points that is not proved complete.
+        raise ValueError(str(not_proved)) from not_proved
     inside = sorted(point for point in candidates if point not in (stretch.start, stretch.end))
     marks = [stretch.start, *inside, stretch.end]
     turning = []

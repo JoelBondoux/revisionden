@@ -4,10 +4,10 @@
 
 ## Initial subject set
 
-| Level   | Subjects                                                                                                       |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| GCSE    | English Language, English Literature, Maths, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
-| A-Level | Maths, Further Maths, Computer Science, Physics                                                                |
+| Level   | Subjects                                                                                                                         |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| GCSE    | English Language, English Literature, Maths, Combined Science, Biology, Chemistry, Physics, Drama, Film Studies, French, History |
+| A-Level | Maths, Further Maths, Computer Science, Physics                                                                                  |
 
 Exam boards and tiers are chosen in the app. Content is built only for the board and tier
 combinations actually selected, starting with the subjects that need most help.
@@ -120,11 +120,33 @@ Item types: `multiple_choice`, `short_answer`, `numeric`, `worked_maths`, `flash
   the derivative yourself in `verify.expression`. `solve` takes `real: true` (real roots only),
   and `solve` and a numeric expression take `euler: true` (e is Euler's number).
 
-Complex numbers (A-Level Further Maths): add `verify.domain: "complex"` to a numeric or
+Complex numbers (A-Level Further Maths): add `verify.mode: "complex"` to a numeric or
 worked_maths item and the engine reads `i` as the imaginary unit (`abs`, `arg`, `re`, `im`, `conj`
 allowed; `solve` compares the full set of complex roots; `verify.form` may be `cartesian`,
-`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. No `steps` in complex
-mode yet. Details: `services/maths/README.md`.
+`modulus_argument` or `exponential`). Without it `i` is an ordinary letter. `steps` are checked in
+complex mode too. An answer that is a real number stays `numeric`; an answer that is a complex
+number or a set of roots is `worked_maths` with a one-line answer, so it reaches the engine when a
+student answers. Details: `services/maths/README.md`.
+
+Matrices (A-Level Further Maths): add `verify.mode: "matrix"` and write matrices by rows,
+`[[1, 2], [3, 4]]`. `verify.expression` may use products, `^n`, `^-1`, `^T`, `det(...)`, `inv(...)`
+and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item; a matrix answer is
+`worked_maths` with `answer.expression` a matrix.
+
+Roots of polynomials (A-Level Further Maths): add `verify.mode: "roots"`. For a symmetric
+function of the roots write `roots(x^3 - 2x^2 + 5x - 7, x, alpha^2 + beta^2 + gamma^2)` (a number
+is a `numeric` item; an answer in letters is `worked_maths`). For an equation with changed roots
+write `transformed(x^3 - 2x^2 + 5x - 7, x, 2x + 1, w) = 0` (with the `= 0`, so an equation is
+asked for) and give the answer as an equation, `w^3 - 7w^2 + 31w - 81 = 0`: any non-zero multiple
+of it, arranged any way, is accepted.
+
+Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
+multiple choice): give every option its claims in `verify.options`, with
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
+reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
+on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
+options should be mistakes a student could really make (the other axis, the opposite turn, the
+product the other way round). See `docs/VERIFICATION.md` and `services/maths/README.md`.
 
 A maths `flashcard` can add `back_formula` (`formula` in maths-engine notation, e.g.
 `x = (-b +- sqrt(b^2 - 4ac)) / (2a)`, and optional `conditions`, e.g. `["a ≠ 0"]`) so its blind
@@ -204,6 +226,26 @@ GCSE Maths Higher, Pearson Edexcel 1MA1: `content/topic-trees/gcse-maths-edexcel
 (quote, page, `retrieved_at`, `sha256`); the record of what was read, what each citation backs
 and what is still unsupported is in [`sourcing/gcse-maths-1ma1-pilot.md`](sourcing/gcse-maths-1ma1-pilot.md).
 All pilot content is still `draft` until it passes the rest of the pipeline.
+
+## GCSE sciences (AQA; built from the DfE subject content)
+
+Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves),
+`content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) and
+`content/topic-trees/gcse-biology-aqa.json` (143 leaves) have one leaf per bullet of the
+DfE "Biology, Chemistry and Physics: GCSE subject content" (Open Government Licence v3.0): our
+own titles, the DfE bullet quoted, `separate_only` for content
+that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
+are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
+and until then no item in the tree can be released. AQA's own section numbers are left empty.
+The Combined Science subject is not built yet.
+`content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
+as shared standard results (quote route, all quotes exact, draft until the owner signs them off). Record:
+[`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
+
+`content/standard-results/gcse-chemistry.json` declares 22 draft chemistry results: nine formula
+and unit definitions, the DfE's 24 dm³ molar gas volume, and twelve relative atomic masses
+"taken as" rounded values citing CIAAW by page only (`sourcing/gcse-sciences-aqa.md`). No
+chemistry items yet.
 
 ## A-Level Computer Science (OCR H446)
 

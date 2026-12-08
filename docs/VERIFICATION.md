@@ -52,8 +52,16 @@ statements share the board's numbering. Its attribution, used on the About page,
 default: "Contains public sector information licensed under the Open Government Licence v3.0."
 An item with no DfE match keeps the location only and is reviewed individually
 (`needs_human_approval: true`); its quote check then passes with the note "location only:
-individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/pearson-sources.test.mjs`) refuses any
-quote from a Pearson source.
+individual review", so it reaches the review queue, and it is never batch-sampled. A guard (`scripts/content/board-sources.test.mjs`) refuses any
+quote from a Pearson, OCR or AQA source.
+
+**AQA documents: location only too** (lead ruling 2026-12-08, S8,
+`docs/research/aqa-terms-2026-12.md`). AQA's terms forbid download or storage beyond personal use
+and any AI-related use, so AQA documents are cited exactly as Pearson and OCR documents are: by
+location only, never quoted, and never fetched. The content validator rejects an AQA citation (by
+publisher or by an `aqa.org.uk` address) that is not a location citation or carries a quote, and
+`aqa.org.uk` is not among the quote checker's hosts. Quoted support comes from the DfE subject
+content where it covers the point.
 
 **Set texts** (decision 0010). A public-domain set text (`set_text`) counts as an official source
 for **quotations only**: its words, who says them and where they occur. The item must also cite the
@@ -86,14 +94,14 @@ citations?, needs_human_approval?, verification }`, and items name it in `relies
 records how it is backed, in order of preference: `quote` (a DfE or gov.uk quote that states it,
 never a board's formula sheet or specification), `engine` (a maths engine proof), `fact-check`
 (the decision-0009 fact-check, run once for the result instead of once per item) or `definition`
-(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson and OCR by location only, decision 0013, on every route), an item that relies
+(a decision-0008 definition, which keeps individual approval: `needs_human_approval: true`). A result becomes verified in three steps (lead ruling 2026-12-01): the route's check passes; for a quote, a two-run model check (`quote-states-result`, `pnpm content:results --check <provider>`, a different provider from the writer) also passes, asking only "does the quoted text state this result, with nothing added?" (any added condition, formula or convention fails; both runs must pass, and runs that disagree mean not verified); then the owner signs off the generated one-page list (`pnpm content:results --list`, kept in `docs/STANDARD_RESULTS_SIGNOFF.md`) as one batch, recorded as `human-approval`. An engine proof replaces the two-run check; definitions keep individual approval. The validator (`pnpm content:validate`) refuses a result marked verified without every check its route needs (quote: `quote-check`, a two-run `quote-states-result` and `human-approval`; engine: `maths-engine` and `human-approval`; fact-check: `fact-check` and `human-approval`; definition: `human-approval`) or with any failed check, a result citation that breaks the citation rules (Pearson, OCR and AQA by location only, decision 0013, on every route), an item that relies
 on an unknown result, and a verified item that relies on a result that is not verified. When an
 item's review passes, the tool stores the SHA-256 of each relied-on statement in
 `verification.relies_on_hashes` (`statementHash` in `scripts/content/validate.mjs`); a verified item
 whose stored hash differs from the current statement is stale and refused until it is reviewed
 again. Relying on a result is not proof that it covers a claim: the reviewer still judges that,
 through the declared-facts pointer check, where a result that does not itself state the claim
-does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled.
+does not back it. A verified result is immutable like other verified content: an edit needs a higher version. `loadStandardResults(contentRoot)` gives tools the results as a Map by id. `pnpm content:quote-check` checks result quotes like item quotes (the record names the result id) and writes the record back into the results file. The first file, `content/standard-results/gcse-maths.json`, holds four quote-route results (circle circumference and area from DfE G17, Pythagoras from G20, isosceles base angles from G6), all draft until the owner signs them off; the first two-run check passed circle area and isosceles base angles and failed circumference and Pythagoras (both runs: the statements say what r, d and c are, and that the triangle is right-angled, which the bare formulas quoted do not), so, on the lead's ruling, circumference was split into the quoted formula ("2πr, which is also πd", which then passed both runs) plus a definition result `gcse-maths-result-circle-radius-diameter` ("r is the radius, d the diameter", individual approval), and Pythagoras moved to the engine route: an `engine` field on the result (same form as an item fact's) is proved with `pnpm content:results --engine`, here by coordinates (right angle at the origin, legs on the axes: `(a - 0)**2 + (0 - b)**2 = a**2 + b**2`); the superseded failed `quote-states-result` records (both runs, with response ids) are kept in git history at commit e86bfe86, `content/standard-results/gcse-maths.json`. Fact-check is the last resort while the third-provider stage is capped; quotes keep the extracted PDF text's exact spacing (e.g. `2 π r`), since a near match is not a pass. The cosine rule waits for the fact-check route because the DfE G22 text extracts scrambled. Twelve shared basics were added after the two-run review pilot (lead ruling 2026-12-08), so that items stop failing on facts no quoted source states: the trigonometric ratios (quote route, DfE G20; two-run quote check passed); two index laws, multiplying a single term over a bracket and multiplying two binomials (engine identities, proved); and seven definitions for individual owner sign-off (gf(x) notation, column-vector directions, triangle side labels, bearings, a full turn of 360° and pie charts, regular polygons and their symmetry, the cube). 127 GCSE Higher items now name them in `relies_on` (generated template items cannot yet: the generator in `services/maths` does not emit `relies_on`). All twelve stay draft until the owner signs them off.
 In the review (S5, format agreed with S4), `pnpm content:model-check --review` loads them and
 shows the reviewer each result in the item's `relies_on` that exists and is verified, numbered
 after the item's own declared facts as "N. <statement> (standard result <id>; route: <route>)".
@@ -119,6 +127,15 @@ expression is computation with an empty rule, not a rule.
 `complex_expression` or `complex_solve` (fields as for the item checks of the same names, under
 "Complex mode" below), so a fact such as i² = -1 is proved in complex mode:
 `{"kind": "complex_expression", "expression": "i^2", "answer": "-1"}`.
+
+**Matrix fact proofs (S7).** A fact's `engine` can also be `matrix_value` (fields as for the item
+check, under "Matrices" below): `{"kind": "matrix_value", "expression": "det([[1, 2], [2, 4]])",
+"answer": "0"}`. `matrix_choice` is registered too (the engine's registry and the schema list must
+match), but a fact is one statement, so prove it with `matrix_value`.
+
+**Roots fact proofs (S7).** A fact's `engine` can also be `roots_value` or `roots_expression`:
+`{"kind": "roots_expression", "expression": "roots(x^2 + p x + q, x, alpha + beta)", "answer": "-p"}`
+proves that the sum of the roots of a quadratic is -p.
 
 **CS fact proofs (CS engine, `services/maths/app/cs/facts.py`; S5, lead ruling 2026-11-27).**
 For A-Level Computer Science items, a fact's `engine` can also be one of these. Each is paired with
@@ -198,6 +215,20 @@ Two rules hold for every one of these methods:
   inverse expression is proved to land on the branch (its range, not a few values); dy/dx on a
   curve is compared by algebra on the curve itself; "real roots only" counts only roots known to
   be real. What each method assumes, and the test that holds it to that, is tabled in PR #493.
+- **Complete, or not claimed** (lead ruling, 2026-12-08). The engine certifies "these are ALL the
+  roots" only where that is proved: a polynomial (algebra); a factor that is never zero (e^x);
+  a polynomial in one sin, cos or tan of a multiple of x on a bounded interval, where the wave's
+  own period lists every root with an exact count and no solver; and what identities reduce to
+  those (tan as sin over cos, double angles written out, sin² as 1 − cos², products of waves as
+  sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mixed; ln or e^x
+  with x beside it, such as e^x − 2x) each value given is still verified and a numeric scan may
+  still show the set is wrong, but `derivative_roots` returns the distinct outcome
+  `completeness_not_proved` ("completeness not proved: ..."), which is never a pass: the item
+  cannot be verified by the engine alone. Such items are not supported yet: nothing records a
+  person's approval of completeness, so the item fails content validation. If a real item needs
+  one, the approval will be a named check in the item's verification record (S5's reviewer
+  tools), not an item field (lead decision, 2026-12-08). An `inverse` whose turning points are not proved complete is an error. The numeric
+  scan (`calculus.scanned_roots`) sees crossings and places where the curve only touches zero.
 - **The form asked for is enforced.** When an item's answer has a `form` (a fraction, factorised,
   expanded), every method holds the model answer to it, by the same rule live marking uses; a
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
@@ -395,8 +426,8 @@ quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking ru
 `--write` only changes draft content: verified versions are immutable.
 
 **Quote check (step 2).** Sources are fetched only from the official hosts in
-`scripts/verify/sources.mjs` (AQA, Eduqas, WJEC, gov.uk; never Pearson, decision 0013, or OCR,
-lead ruling 2026-12-01: both are cited by location only) over https, and cached
+`scripts/verify/sources.mjs` (Eduqas, WJEC, gov.uk; never Pearson, decision 0013, OCR,
+lead ruling 2026-12-01, or AQA, lead ruling 2026-12-08: all three are cited by location only) over https, and cached
 outside the repository (`REVISIONDEN_SOURCE_CACHE`, default `~/.cache/revisionden/sources`);
 exam board documents are never committed. Text is compared after normalising whitespace,
 ligatures, curly quotes, dashes, soft hyphens, words split across lines and spaces inside
@@ -471,7 +502,27 @@ substitution, rearranging) is not a sourced fact: the reviewer tags it `computat
 empty; one that names a rule (the gradient rule, the sine ratio, what fg(x) means, how bearings are
 written) needs a resolving backing like an `unsupported_claim`, so standard rules are declared as
 facts or definitions on the item. Computation is still checked for correctness, by the engine
-record or the reviewer's literal factual_error check. A review with no
+record or the reviewer's literal factual_error check.
+
+**Computations and strategies (lead ruling, 2026-12-08, S4 pilot #625).** A bare computation is
+never counted, however the model labels it: every `unsupported_claim` also says in `content`
+whether it is a `fact`, a `computation` or a `strategy`, and one whose content is `computation`
+with an empty `rule` is treated like a `computation` step (r2-0110, "3 × 50 = 150", had been filed
+as an unsupported claim and slipped through). A strategy or mnemonic in a hint or explanation
+("walk round the polygon", "look at the first number", "a C shape") is not itself a claim and is
+not counted when its `fact` field is empty. Any mathematical fact a strategy encodes goes in
+`fact` and still needs a resolving backing, normally `declared_fact` pointing at a verified
+standard result the item relies on; the notes record it ("not counted: strategy (hint) encoding
+"…" backed by declared_fact 2 (standard result …)"). A missing or unknown `content` counts as a
+fact, and a strategy with no `fact` field counts as encoding one, so the model cannot skip either.
+Lead review of #629: a bare computation names no rule and no fact, and a bare strategy names
+neither; a strategy is only possible in the hint or the explanation (in the question, answer or
+anywhere else it counts as a fact). Blank means a string of whitespace at most: a missing, null or
+non-string `rule` or `fact` is not blank. **Known limit** (already on dev, follow-up proposed):
+"the backing resolves" checks only that the pointer exists (a declared fact at that number, a
+passing engine record), not that it states the fact the claim or strategy needs.
+Nothing else is loosened: named rules still need a backing, the two-run rule is unchanged and no
+call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 
@@ -495,6 +546,10 @@ draw: 6 items passed both pinned runs and failed an unpinned one. Two unpinned r
 pass let 17 of 40 through; only 1 of those failed a later pinned run. A "pass" recorded from a
 single run before this rule stays valid on a draft, but the item is checked again under the two-run
 rule before anyone marks it verified.
+
+**Two-run pilot on the control sample (S4, 2026-12-08, owner's go-ahead).** The same 40 items (seed 532), reviewed twice each by `openai:gpt-5.4-2026-03-05` on dev `ae8b7fcb` with the five standard results verified: 17 pass, 16 fail in both runs, 7 unstable (1 of 2 runs passed); every run is recorded on the item and none was re-run. 80 calls used 118,044 input and 8,340 output tokens (about 2,950 in and 210 out per item, no cached input), about $0.42 at list prices ($2.50 and $15 per million), so about $0.0105 an item. Of the 23 that did not pass, 22 failed on `unsupported_claim` only, for basic facts in hints and explanations that no quoted source states (trigonometric ratio definitions and SOH CAH TOA, shape properties, vector and labelling conventions, algebra steps such as a factorisation or an index law); one (a20-0104) failed on `factual_error` about an iterate's stated accuracy.
+
+**Second two-run pilot, same 40 items (S4, 2026-12-08, after the twelve shared basics, their sign-off and S5's strategy and computation fix #629):** 16 pass, 15 fail in both runs, 9 unstable (first pilot: 17, 16, 7). 80 calls, 153,310 input and 7,744 output tokens, about $0.50. The reviewer now cites the shared results, but flags the next claim along: a rectangle's or kite's symmetry, a cube's view from above, due east as 90° from north, the equal sides of a right-angled isosceles triangle, "a pie chart is a full circle" against the declared "angles add up to 360°". Verdicts also moved for reasons unrelated to the change: 8 of 40 items switched between pass and fail (4 each way), for claims one run listed and the other did not ("milli means one thousandth"). Adding standard results one claim at a time does not shorten the owner's queue on this evidence.
 
 **Declared facts and definitions in the review (S4, lead's ruling, 2026-11-27).** When an item
 lists `facts` (decision 0009), the reviewer sees them, numbered, and is told each is checked
@@ -592,7 +647,8 @@ may use a modulus, written `abs(2x - 1)` or `|2x - 1|`. Bars pair left to right 
 nested (use `abs(...)` inside). A modulus equation is solved over the real numbers.
 
 **Complex mode (step 5, S7).** A numeric or worked-maths item opts in with
-`verify.domain: "complex"`. Only then does the engine read `i` as the imaginary unit (elsewhere it
+`verify.mode: "complex"` (a mode is never written in `verify.domain`, which is a set of values: the
+interval an inverse or an integral is meant on). Only then does the engine read `i` as the imaginary unit (elsewhere it
 stays an ordinary letter). Methods:
 
 | Item                               | Engine check         | Confirms                                                                                        |
@@ -602,8 +658,9 @@ stays an ordinary letter). Methods:
 | worked maths, `method: solve`      | `complex_solve`      | `answer.solutions` are exactly the distinct complex roots, any order; polynomial equations only |
 
 `verify.form` is `cartesian`, `modulus_argument` or `exponential` (modulus positive, argument in
--π < θ ≤ π). Model-solution steps are not checked in complex mode, so such items may not have
-`steps`. The blind-answer step does not compare complex answers yet.
+-π < θ ≤ π). Model-solution `steps` are checked line by line in complex mode (expression lines by
+value, equation lines by their complex roots). The blind-answer step does not compare complex
+answers yet.
 
 **sec, cosec and cot (step 5, S7).** Expressions may use `sec(x)`, `cosec(x)` and `cot(x)`. The
 engine reads them as the reciprocals they are (`1/cos(x)`, `1/sin(x)`, `cos(x)/sin(x)`), so they
@@ -612,6 +669,35 @@ same holds for `sech(x)`, `cosech(x)` and `coth(x)` (`1/cosh(x)`, `1/sinh(x)`, `
 
 **Hyperbolic and inverse functions (step 5, S7).** Expressions may use `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos` and `arctan`.
+
+**Matrices (step 5, S7).** A numeric item or a worked-maths item with `method: expression` opts in
+with `verify.mode: "matrix"`. The engine check is `matrix_value`: `verify.expression` (matrices
+written by rows, with products, powers, `^-1`, `^T`, `det`, `inv`, `entry`) has the same value as
+the answer, a matrix of the same size with equal entries, or a number. `steps` are checked line by
+line. No `form`.
+
+**Roots of polynomial equations (step 5, S7).** A numeric item or a worked-maths item with
+`method: expression` opts in with `verify.mode: "roots"`. `verify.expression` may then use
+`roots(p, x, expression)` (a symmetric expression in the roots `alpha`, `beta`, `gamma`, `delta`,
+worked out from the coefficients without solving) and `transformed(p, x, m x + c, w)` (the
+polynomial whose roots are a linear change of the roots of `p`). The engine checks are
+`roots_value` and `roots_expression`. When `verify.expression` is written as an equation
+(`transformed(...) = 0`) the answer must be an equation: that one times any number but 0, arranged
+any way. Otherwise the answer must be the same expression. The answer is read by the ordinary
+parser. `steps` are checked line by line. No `form`.
+
+**Multiple choice worked out by the engine (step 5, S7; lead ruling 2026-12-01).** A
+multiple-choice item is counted as engine-checked only when the engine derives its answer. It adds
+`verify: { "mode": "matrix", "where": { "M": "…" }, "options": [[claims for option 1], …] }` and
+`checked_by` includes `maths-engine`. The engine check is `matrix_choice`: every claim of the keyed
+option must be proved, and every other option must have a claim that is proved false, so a wrong
+key, a second right option, and an option the engine cannot decide all fail validation. Claims are
+`X = Y`, `X != Y`, `defined(X)`, `parallel(u, v)` and `consistent(M, b)` (with `not` in front of
+the last three, and `or` between claims), and may use the transformation matrices the engine works out itself
+(`rotation(90)`, `reflection(45)`, `enlargement(3)`, `rotationz(90)`, `mirrorx()` and so on; list
+in `services/maths/README.md`). A claim with letters is a statement about every value of the
+letters. Multiple-choice items without `verify` are not engine-checked and are listed for
+individual review.
 
 **Exact checks (step 5).** An item names the facts to check in an optional `exact` block:
 `quantity` (its `answer.unit` must have that dimension), `chemical_equation` (atoms and charge

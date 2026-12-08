@@ -1,6 +1,6 @@
 # Terms of use
 
-Version: 1.0
+Version: 1.1
 Effective date: {{EFFECTIVE_DATE}}
 
 ## In plain English
@@ -16,6 +16,9 @@ Effective date: {{EFFECTIVE_DATE}}
   any result in an exam.
 - **AI marks are a guide**, not a real exam mark.
 - The app is free. We may change it, pause it or stop it. We'll try to warn you first.
+- **All rights reserved.** RevisionDen is made and owned by {{OPERATOR_NAME}}. You can use it
+  for your family's own revision, but you may not copy, share, sell or use its questions,
+  answers or other material to train AI, or mine it, without our written permission.
 - Your legal rights as a consumer are not affected.
 - If the summary and the full text seem to differ, the full text is the one that counts.
 
@@ -113,11 +116,24 @@ your device, browser or internet connection.
 
 ### 8. Intellectual property
 
-8.1 The app, its design, its mascot and the questions we write belong to us or our licensors. You
-and the students you add may use them for personal, non-commercial revision. Exam board material
-quoted in citations remains the property of the exam boards and is used for reference.
+8.1 RevisionDen is made and owned by {{OPERATOR_NAME}}. The app, its code, design and mascot, and
+the questions, answers, mark schemes, diagrams, artwork and text we write belong to us or our
+licensors, and all rights in them are reserved. You and the students you add may use them for
+personal, non-commercial revision.
 
-8.2 Flashcards a student writes remain theirs; they let us store and show them in the app.
+8.2 You may not copy, modify, share, publish or sell any of that material, or use it to train,
+test or evaluate machine-learning or artificial intelligence systems, without our written
+permission. We also reserve the right to carry out, or allow, text and data mining of the app
+and its content. This applies to the extent the law allows; it does not take away any right the
+law gives you that cannot be overridden.
+
+8.3 Some material is not ours. Quotations from Department for Education and other gov.uk
+documents are Crown copyright, reproduced under the Open Government Licence v3.0 with the
+attribution shown in the app. Exam board specifications are not reproduced; we refer to them by
+section number only, and they remain the property of the exam boards. The open-source packages
+the app is built with keep their own licences, listed on the About page.
+
+8.4 Flashcards a student writes remain theirs; they let us store and show them in the app.
 
 ### 9. Complaints
 
@@ -135,4 +151,8 @@ where you live.
 
 ## Changes
 
+- 1.1: Added that RevisionDen is made and owned by {{OPERATOR_NAME}}, that all rights are
+  reserved (no copying, sharing, selling, AI training or text and data mining without permission),
+  and which material is not ours (gov.uk quotations under the Open Government Licence, exam board
+  specifications referred to by section number only, open-source packages).
 - 1.0 ({{EFFECTIVE_DATE}}): First version (draft, not yet reviewed by a solicitor).

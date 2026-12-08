@@ -412,6 +412,24 @@ test('an OCR citation that quotes OCR text fails (lead ruling 2026-12-01)', asyn
   assert.match(messages(errors), /Pearson and OCR sources are cited by location only/);
 });
 
+test('an AQA citation that quotes AQA text fails (lead ruling 2026-12-08)', async () => {
+  for (const c of [
+    quotedCitation({ publisher: 'AQA', url: 'https://www.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'Exam board', url: 'https://filestore.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'AQA', url: 'https://example.org/copy.pdf' }),
+  ]) {
+    const errors = await check([{ ...numericItem, citations: [c] }]);
+    assert.match(messages(errors), /AQA sources are cited by location only/, c.url);
+  }
+});
+
+test('the word AQA inside another name does not make a citation AQA-owned', async () => {
+  const errors = await check([
+    { ...numericItem, citations: [quotedCitation({ publisher: 'Department for Education' })] },
+  ]);
+  assert.doesNotMatch(messages(errors), /AQA sources/);
+});
+
 test('a location citation may not carry a quote', async () => {
   const bad = citation({
     source_type: 'location',
@@ -1289,4 +1307,88 @@ test('a question with code keeps the program out of the prompt', async () => {
     await codeErrors({ prompt: 'What does this print?\n\nprint(1)' }),
     /the prompt has a line break; the program belongs in code/,
   );
+});
+
+test('an item that still gives the engine mode in verify.domain is told where it goes, through content validation', async () => {
+  // The schema refuses verify.domain here, and validation stops at schema errors, so the message
+  // that says what to write has to be among them (Codex on #602).
+  const old = {
+    ...numericItem,
+    id: 'old-mode',
+    verify: { ...numericItem.verify, domain: 'complex' },
+  };
+  const errors = await validateContent(content({ items: [at('items/b.json', old)] }), {
+    checkMaths: fakeEngine(),
+  });
+  const mine = errors.filter((e) => e.id === 'old-mode');
+  assert.ok(
+    mine.some(
+      (e) =>
+        e.file === 'items/b.json' &&
+        e.message === 'verify.domain is a set of values, not a mode: write verify.mode: "complex"',
+    ),
+    messages(errors),
+  );
+  // Said once, not twice.
+  assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
+});
+
+// GCSE sciences (S8, lead ruling 2026-12-08): the trees are built from the DfE subject content.
+// A leaf may be separate-only (not in Combined Science) and keeps an empty list for the board's
+// own section numbers; the tree says whether its Higher-only flags have been checked by a person.
+const scienceTree = (extra = {}, leafExtra = {}) => {
+  const t = structuredClone(tree);
+  Object.assign(t, extra);
+  Object.assign(t.topics[0].children[0], leafExtra);
+  return at('topic-trees/tree.json', t);
+};
+const verifiedItem = {
+  ...numericItem,
+  citations: [quotedCitation()],
+  verification: verified({ maths: true }),
+};
+
+test('a tree may mark a leaf separate-only, keep an empty board reference list and call its tier flags provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [
+        scienceTree({ tier_flags: 'provisional' }, { separate_only: true, board_spec_ref: [] }),
+      ],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('tier flags are only "provisional" or "checked"', async () => {
+  const errors = await validateContent(
+    content({ topicTrees: [scienceTree({ tier_flags: 'probably' })] }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.ok(errors.length > 0);
+});
+
+test('an item cannot be verified while the tier flags of its tree are provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'provisional' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /tier flags of gcse-maths-edexcel-higher are provisional, so its items stay draft/,
+  );
+});
+
+test('an item can be verified once the tier flags of its tree are checked', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'checked' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
 });

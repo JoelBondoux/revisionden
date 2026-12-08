@@ -82,6 +82,45 @@ def test_complex_mode_reads_decimals_exactly_too(text):
         assert not parse_complex(text, evaluate=evaluate).atoms(Float)
 
 
+# ---- lines of working in complex mode are exact too ----------------------------------------------
+
+def working(lines, expected):
+    from app.working import check_working
+
+    return check_working(lines, {"mode": "complex", **expected})
+
+
+def test_a_close_decimal_is_not_the_final_answer_in_complex_working():
+    assert working(["sqrt(2)"], {"expression": "sqrt(2)"}).final_answer_correct
+    assert not working([ROOT_TWO], {"expression": "sqrt(2)"}).final_answer_correct
+    assert not working([f"1 + {ROOT_TWO}i"], {"expression": "1 + sqrt(2)i"}).final_answer_correct
+
+
+def test_a_line_with_close_decimal_roots_does_not_follow_in_complex_working():
+    exact = working(["z^2 = 2", "z = sqrt(2) or z = -sqrt(2)"], {"solutions": ["sqrt(2)", "-sqrt(2)"]})
+    assert exact.first_wrong_line is None and exact.final_answer_correct
+    close = working(["z^2 = 2", f"z = {ROOT_TWO} or z = -{ROOT_TWO}"], {"solutions": ["sqrt(2)", "-sqrt(2)"]})
+    assert close.first_wrong_line == 1 and not close.final_answer_correct
+
+
+@pytest.mark.parametrize("lines,solutions", [
+    (["z^2 + 4z + 13 = 0", "(z + 2)^2 = -9", "z = -2 + 3i or z = -2 - 3i"], ["-2 + 3i", "-2 - 3i"]),
+    (["z^3 = 8i", "z = sqrt(3) + i or z = -sqrt(3) + i or z = -2i"], ["2e^(i pi/6)", "2e^(5 i pi/6)", "2e^(-i pi/2)"]),
+    (["z^4 = -16", "z = sqrt(2) + sqrt(2)i, z = -sqrt(2) + sqrt(2)i, z = -sqrt(2) - sqrt(2)i, z = sqrt(2) - sqrt(2)i"],
+     ["2e^(i pi/4)", "2e^(3 i pi/4)", "2e^(-3 i pi/4)", "2e^(-i pi/4)"]),
+])
+def test_exact_root_lines_follow_and_match_roots_keyed_in_another_form(lines, solutions):
+    result = working(lines, {"solutions": solutions})
+    assert result.first_wrong_line is None and result.final_answer_correct
+    dropped = working([*lines[:-1], lines[-1].split(" or ")[0].split(",")[0]], {"solutions": solutions})
+    assert dropped.first_wrong_line is not None and not dropped.final_answer_correct
+
+
+def test_the_same_root_stated_twice_is_not_a_full_set_in_complex_working():
+    result = working(["z = -2 + 3i or z = (-4 + 6i)/2"], {"solutions": ["-2 + 3i", "-2 - 3i"]})
+    assert not result.final_answer_correct
+
+
 # ---- every root, and only an equation whose roots can all be counted (Codex on #495) --------------
 
 @pytest.mark.parametrize("equation,answers", [
@@ -128,6 +167,32 @@ def test_a_root_of_the_denominator_is_never_a_root_of_the_equation():
     assert not roots_match("(z^2 - 1)/(z - 1) = 0", ["1", "-1"])
     assert not roots_match("(z^2 - 1)/(z - 1) = 0", ["1"])
     assert not roots_match("(z - 1)^2 (z + 2)/(z - 1) = 0", ["1", "-2"])
+
+
+# ---- lines of working compare root sets by the same polynomial, with no solver ---------------------
+
+def test_a_line_whose_roots_cannot_all_be_counted_is_refused_in_working():
+    for lines in (["exp(z) = 1", "z = 0"], ["z = 0", "sin(z) = 0"], ["|z| = 1", "z = 1 or z = -1"]):
+        with pytest.raises(ValueError):
+            working(lines, {"solutions": ["0"]})
+
+
+@pytest.mark.parametrize("lines,follows", [
+    (["z^2 = 4", "z = 2 or z = -2"], True),
+    (["z^2 = 4", "z = 2"], False),                                  # a root lost
+    (["z^2 = 4", "z = 2 or z = -2 or z = 0"], False),               # a root gained
+    (["(z - 1)^2 = 0", "z = 1"], True),                             # a repeated root is one root
+    (["(z^2 - 1)/(z - 1) = 0", "z = -1"], True),
+    (["(z^2 - 1)/(z - 1) = 0", "z = 1 or z = -1"], False),          # 1 is not a root of the first line
+    (["z^2 - (3 + 2i)z + (1 + 3i) = 0", "(z - 1 - i)(z - 2 - i) = 0", "z = 1 + i or z = 2 + i"], True),
+    (["z^3 = 8", "(z - 2)(z^2 + 2z + 4) = 0", "z = 2 or z = -1 + sqrt(3)i or z = -1 - sqrt(3)i"], True),
+    (["z^3 = 8", "z = 2 or z = -1 + sqrt(3)i or z = -1 + sqrt(3)i"], False),
+    (["2z = 6", "z = 3"], True),
+    (["z = 3", "w = 3"], False),                                    # another unknown
+])
+def test_equation_lines_follow_exactly_when_they_have_the_same_roots(lines, follows):
+    result = working(lines, {"solutions": ["0"]})
+    assert (result.first_wrong_line is None) is follows
 
 
 # ---- the decision comes from the equation as written (Codex on #495, second finding) ---------------
@@ -205,6 +270,27 @@ def test_the_list_of_restricted_parts_is_shared_not_rewritten_here():
     assert all(part.has(z) or part.is_number for part in parts)
     source = (pathlib.Path(__file__).resolve().parent.parent / "app" / "complex_numbers.py").read_text()
     assert "restricted_parts" in source and not re.search(r"preorder_traversal", source)
+
+
+# ---- the same "as written" rule on lines of working (Codex on #495, second finding) ---------------
+
+@pytest.mark.parametrize("line", [
+    "z + arg(z) - arg(z) = 0", "z |z|/|z| = 0", "z + conj(z) - conj(z) = 1", "exp(z) - exp(z) + z = 0",
+    "ln(z) - ln(z) + z^2 = 1", "z sqrt(z)/sqrt(z) = 4",
+])
+def test_a_working_line_with_a_function_of_the_unknown_is_refused_cancelled_or_not(line):
+    with pytest.raises(ValueError):
+        working([line, "z = 0"], {"solutions": ["0"]})
+    with pytest.raises(ValueError):
+        working(["z = 0", line], {"solutions": ["0"]})
+
+
+def test_a_working_line_keeps_the_zeros_of_its_written_denominators_out():
+    assert working(["(z^2 - 1)/(z - 1) = 0", "z = -1"], {"solutions": ["-1"]}).first_wrong_line is None
+    assert working(["(z^2 - 1)/(z - 1) = 0", "z = 1 or z = -1"], {"solutions": ["-1"]}).first_wrong_line == 1
+    assert working(["1/z + z = 1/z + 2", "z = 2"], {"solutions": ["2"]}).first_wrong_line is None
+    assert working(["z^2/z = 2", "z = 2"], {"solutions": ["2"]}).first_wrong_line is None
+    assert working(["z^2 = 2z", "z^2/z = 2"], {"solutions": ["2"]}).first_wrong_line == 1     # dividing by z loses 0
 
 
 def test_complex_mode_reads_sec_cosec_and_cot_through_the_same_reader():

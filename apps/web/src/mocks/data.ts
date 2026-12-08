@@ -23,6 +23,7 @@ const demoChild = (
         subjectId: level === 'gcse' ? 'gcse-maths' : 'alevel-maths',
         board: 'Edexcel',
         tier: level === 'gcse' ? 'higher' : 'none',
+        kind: 'study',
       },
     ],
     level,

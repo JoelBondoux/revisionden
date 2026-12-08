@@ -165,8 +165,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:29Z",
-          "notes": "unsupported_claim (explanation): The explanation states that a standing cone 'looks like a triangle: wide at the base and coming to a point.' The sources support interpreting elevations, and the declared definition covers what an elevation is, but no quoted source or declared fact supports this specific factual claim about the elevation of a cone.; unsupported_claim (hint): The hint adds the factual claim that the relevant view is 'from the side, at eye level.' While the declared definition supports 'front or side' for an elevation, no quoted source or declared fact supports the added description 'at eye level'.; confidence medium"
+          "at": "2026-12-08T06:31:23Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1KvuTKq30udIeZc4eQ9AowmPOb): unsupported_claim (explanation): The explanation states that from the front, a standing cone looks like a triangle. This factual claim is not stated in any quoted source; the specification only says students should construct and interpret plans and elevations of 3D shapes.; unsupported_claim (explanation): The explanation adds that the cone is 'wide at the base and coming to a point'. This is an uncited factual description of the elevation, not supported by any quoted source. | run 2 (chatcmpl-Esj1NdfbFgtxeoUIscC3ZtO3ANBeL): unsupported_claim (explanation): The explanation states that from the front, a standing cone looks like a triangle. This factual claim is not stated in any quoted source.; unsupported_claim (explanation): The explanation adds that the cone is wide at the base and comes to a point. This descriptive factual claim is not stated in any quoted source."
         }
       ]
     }
@@ -705,6 +705,7 @@
   },
   {
     "id": "gcse-maths-h-g13-0109",
+    "relies_on": ["gcse-maths-result-cube"],
     "topic": "gcse-maths-h-g13",
     "type": "flashcard",
     "difficulty": 1,
@@ -781,8 +782,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:44Z",
-          "notes": "unsupported_claim (hint): The hint states 'All faces of a cube are the same shape.' This is a new factual claim about cubes. It is not supported by the quoted sources, and it is not covered by the declared standard definition, which only defines plan/elevation.; unsupported_claim (explanation): The explanation says 'From above, a cube shows one square face.' The 'from above' part matches the declared definition of a plan, but the claim that the visible face is square is a new factual claim about cubes and is not supported by the quoted sources or declared facts."
+          "at": "2026-12-08T06:31:28Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1Q1rhVfM9Jq0L2pEiqpVqin7oO): unsupported_claim (explanation): The explanation states that from above, a cube shows one square face, but no quoted source or declared definition/fact provided states this specific claim.; relied on standard result gcse-maths-result-cube (declared fact 1) | run 2 (chatcmpl-Esj1Sj015WNQ8jQi7ApqlA3lG3NRB): unsupported_claim (explanation): The explanation says 'From above, a cube shows one square face.' This makes a factual claim about the plan/view of a cube, but no quoted source states this, and the declared fact only states that cube faces are identical squares, not what is seen from above.; relied on standard result gcse-maths-result-cube (declared fact 1)"
         }
       ]
     }
