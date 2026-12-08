@@ -218,7 +218,7 @@ and until then no item in the tree can be released. AQA's own section numbers ar
 The Combined Science subject is not built yet.
 `content/standard-results/gcse-physics.json` declares the 28 physics equations of DfE Appendix 1
 as shared standard results (quote route, all quotes exact, draft until the owner signs them off).
-`content/items/gcse-physics/templated/` holds the first 195 draft physics calculation items (39
+`content/items/gcse-physics/templated/` holds the first 210 draft physics calculation items (42
 templates, `docs/TEMPLATES.md`), each checked by the maths engine, an independent recheck and the
 units checker. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
