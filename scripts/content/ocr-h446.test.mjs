@@ -1,4 +1,4 @@
-// Checks the real A-Level Computer Science topic tree (OCR H446, board provisional).
+// Checks the real A-Level Computer Science topic tree (OCR H446, board confirmed by the owner).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
@@ -61,12 +61,13 @@ test('the A-Level Computer Science subject offers OCR H446', () => {
   assert.deepEqual(subject.data.boards, [{ board: 'ocr', spec_code: 'H446' }]);
 });
 
-test('the H446 tree exists, links to the subject and says the board is provisional', () => {
+test('the H446 tree exists, links to the subject and says the board is confirmed', () => {
   assert.ok(tree, 'content/topic-trees should hold alevel-computer-science-ocr-h446');
   assert.equal(tree.data.subject, 'alevel-computer-science');
   assert.equal(tree.data.board, 'ocr');
   assert.equal(tree.data.specification.code, 'H446');
-  assert.match(tree.data.notes, /provisional/i);
+  assert.match(tree.data.notes, /confirmed/i);
+  assert.doesNotMatch(tree.data.notes, /provisional/i);
 });
 
 test('the H446 tree is at most three levels deep', () => {
@@ -130,8 +131,12 @@ test('every A-Level Computer Science item links to an H446 leaf and stays draft'
       data.citations.some((c) => c.url === SPEC_URL && c.source_type === 'location' && !c.quote),
       data.id,
     );
+    // Decision 0013: where no DfE line covers the topic (Little Man Computer, 1.2.4(c)), an item
+    // cites by location only and must wait for individual approval.
+    const locationOnly = data.citations.every((c) => c.source_type === 'location');
     assert.ok(
-      data.citations.some((c) => c.url === DFE_URL && c.quote),
+      data.citations.some((c) => c.url === DFE_URL && c.quote) ||
+        (locationOnly && data.needs_human_approval === true),
       data.id,
     );
   }

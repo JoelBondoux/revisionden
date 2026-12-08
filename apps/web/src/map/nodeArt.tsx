@@ -77,7 +77,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         <path
           d="M20 3l5 11 12 1.5-9 8.5 2.5 12L20 30l-10.5 6 2.5-12-9-8.5L15 14z"
           fill="#ff9f1c"
-          stroke="#fff"
+          stroke="#2f2a3d"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -135,7 +135,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         <path
           d="M20 3l5 11 12 1.5-9 8.5 2.5 12L20 30l-10.5 6 2.5-12-9-8.5L15 14z"
           fill="#fff7c2"
-          stroke="#e0a800"
+          stroke="#5a2fc0"
           strokeWidth="2"
           strokeLinejoin="round"
         />
@@ -253,7 +253,7 @@ export const NODE_ART: Readonly<Record<string, NodeArt>> = {
         <path
           d="M-10 0l7 8 14-16"
           fill="none"
-          stroke="#fff"
+          stroke="#111"
           strokeWidth="4.5"
           strokeLinecap="round"
           strokeLinejoin="round"

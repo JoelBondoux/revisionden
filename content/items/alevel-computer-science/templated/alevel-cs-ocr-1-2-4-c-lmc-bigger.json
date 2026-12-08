@@ -1,0 +1,604 @@
+[
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-01",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 23 then 67. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["67"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 67 - 23 = 44, so BRP branches to showb and the program outputs 67.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:26Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:11Z",
+          "notes": "model answered \"67\"; expected \"67\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:12Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-02",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 38 then 15. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["38"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 15 - 38 = -23, so BRP does not branch and the program outputs 38.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:26Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:14Z",
+          "notes": "model answered \"38\"; expected \"38\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:15Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-03",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 49 then 76. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["76"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 76 - 49 = 27, so BRP branches to showb and the program outputs 76.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:27Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:18Z",
+          "notes": "model answered \"76\"; expected \"76\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:20Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-04",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 56 then 67. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["67"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 67 - 56 = 11, so BRP branches to showb and the program outputs 67.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:27Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:21Z",
+          "notes": "model answered \"67\"; expected \"67\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:23Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-05",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 50 then 69. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["69"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 69 - 50 = 19, so BRP branches to showb and the program outputs 69.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:27Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:25Z",
+          "notes": "model answered \"69\"; expected \"69\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:26Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-06",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 20 then 35. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["35"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 35 - 20 = 15, so BRP branches to showb and the program outputs 35.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 6 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 6) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:28Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:28Z",
+          "notes": "model answered \"35\"; expected \"35\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:29Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "alevel-cs-ocr-1-2-4-c-t-lmc-bigger-07",
+    "topic": "alevel-cs-ocr-1-2-4-c",
+    "type": "short_answer",
+    "difficulty": 3,
+    "learning_point": "alevel-cs-ocr-1-2-4-c-lp-lmc-bigger",
+    "expected_seconds": 150,
+    "prompt": "In this program BRP branches when the accumulator is zero or more. This Little Man Computer program is given the inputs 6 then 22. What does it output?",
+    "code": "        INP\n        STA first\n        INP\n        STA second\n        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\nshowb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT",
+    "code_language": "lmc",
+    "answer": { "accepted": ["22"] },
+    "marks": 1,
+    "hint": "After SUB first, the accumulator holds the second input minus the first.",
+    "explanation": "After SUB first the accumulator holds 22 - 6 = 16, so BRP branches to showb and the program outputs 22.",
+    "facts": [
+      {
+        "statement": "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+        "ask": "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?"
+      },
+      {
+        "statement": "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.",
+        "ask": "In Little Man Computer, when do BRA, BRZ and BRP branch?"
+      }
+    ],
+    "needs_human_approval": true,
+    "source_ref": "OCR H446 specification 1.2.4(c)",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Cambridge OCR",
+        "title": "Cambridge OCR Level 3 Advanced GCE in Computer Science H446 Specification",
+        "document_ref": "H446 Version 3.0 (April 2026)",
+        "url": "https://www.ocr.org.uk/Images/170844-specification-accredited-a-level-gce-computer-science-h446.pdf",
+        "location": "H446 1.2.4(c) (page 7; PDF page 13)",
+        "supports": ["question"]
+      }
+    ],
+    "template": { "id": "alevel-cs-ocr-1-2-4-c-lmc-bigger", "version": 1, "seed": 7 },
+    "verification": {
+      "status": "draft",
+      "version": 2,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "alevel-cs-ocr-1-2-4-c-lmc-bigger v1",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Generated from template alevel-cs-ocr-1-2-4-c-lmc-bigger (version 1, seed 7) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-cs-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T06:44:22Z",
+          "notes": "Template cross-check: the CS engine (services/maths/app/cs/lmc) ran the program and wrote the answer, and the template's recheck read the program back from the question and worked it out by a second method, its own Python version of the program's steps; the two agreed. The recheck established that the program outputs the bigger input, and the subtraction and branch the explanation states are right."
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T06:44:28Z",
+          "notes": "location only: individual review (decision 0013); citation 1: location only, not fetched"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:31Z",
+          "notes": "model answered \"22\"; expected \"22\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:28:32Z",
+          "notes": "no problems found; relied on declared fact 1 (In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.); relied on declared fact 2 (In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is zero and BRP branches when the accumulator is zero or more.)"
+        }
+      ]
+    }
+  }
+]

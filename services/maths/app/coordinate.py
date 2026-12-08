@@ -49,7 +49,7 @@ from sympy.calculus.util import function_range
 from sympy.polys.polyerrors import BasePolynomialError, PolynomialError
 
 from app.calculus import letter, read, real_here, written_domain
-from app.equation import same_equation
+from app.equation import equation
 from app.equivalence import is_zero
 
 X, Y = letter("x"), letter("y")      # the reader's own real variables
@@ -104,7 +104,11 @@ def _polynomial(text: str, name: str) -> Poly:
 def _same_as(curve: Expr, answer) -> bool:
     """The answer is the equation curve = 0 in some form (app/equation.py decides)."""
     typed = re.sub(r"\bE\b", "e", str(curve).replace("**", "^"))
-    return same_equation(f"{typed} = 0", answer, euler=True)
+    if not isinstance(answer, str) or answer.count("=") != 1:
+        return False
+    # The equation check itself, so an answer that is not a number, or is too large to compare,
+    # is an error here and never just "wrong".
+    return equation({"expected": f"{typed} = 0", "given": answer, "euler": True}) is None
 
 
 def _only(check: dict, names: tuple[str, ...], what: str) -> str:
@@ -308,6 +312,36 @@ def circle_tangent(check: dict) -> str | None:
 
 # --- where two curves meet --------------------------------------------------------------------
 
+MAX_MEETING_POINTS = 36
+
+
+def _prove_complete(polys: list[Expr], wanted: Symbol, other: Symbol, values: list[Expr]) -> None:
+    """The solver's meeting points are every one, or an error: its word is never taken for it.
+
+    Eliminating the other letter gives one polynomial whose real roots hold every value where
+    the curves can meet. Each root is either a value the solver found, or is shown to have no
+    real point on both curves there (the two curves, at that value, share no real root). A root
+    that is neither means a meeting point was lost.
+    """
+    unproved = "could not prove that every meeting point was found"
+    eliminant = resultant(polys[0], polys[1], other)
+    if eliminant == 0:
+        raise ValueError("the two curves meet endlessly often")
+    try:
+        roots = list(dict.fromkeys(Poly(eliminant, wanted).real_roots()))
+        for root in roots:
+            if any(_zero(root - value) for value in values):
+                continue
+            here = [Poly(poly.subs(wanted, root), other, extension=True) for poly in polys]
+            shared = here[0].gcd(here[1])
+            if shared.degree() > 0 and shared.count_roots() > 0:
+                raise ValueError(unproved)
+    except (BasePolynomialError, NotImplementedError, TypeError) as err:
+        raise ValueError(unproved) from err
+    if any(not any(_zero(root - value) for root in roots) for value in values):
+        raise ValueError(unproved)
+
+
 def intersection(check: dict) -> str | None:
     equations = check["equations"]
     if not isinstance(equations, list) or len(equations) != 2:
@@ -315,7 +349,12 @@ def intersection(check: dict) -> str | None:
     if check.get("find") not in ("x", "y"):
         raise ValueError("find must be x or y")
     wanted = X if check["find"] == "x" else Y
-    polys = [_polynomial(text, "an equation").as_expr() for text in equations]
+    read_polys = [_polynomial(text, "an equation") for text in equations]
+    # What bounds the work: two curves of degrees m and n meet in up to m*n points.
+    if read_polys[0].total_degree() * read_polys[1].total_degree() > MAX_MEETING_POINTS:
+        raise ValueError(f"the curves are too large to intersect: they could meet in more than "
+                         f"{MAX_MEETING_POINTS} points")
+    polys = [poly.as_expr() for poly in read_polys]
     found = solve(polys, [X, Y], dict=True)
     values: list[Expr] = []
     for point in found:
@@ -326,6 +365,7 @@ def intersection(check: dict) -> str | None:
             raise ValueError("could not tell whether a meeting point is real")
         if all(real) and not any(_zero(point[wanted] - v) for v in values):
             values.append(point[wanted])
+    _prove_complete(polys, wanted, Y if wanted == X else X, values)
     given = [read(text) for text in check["solutions"]]
     if len(given) == len(values) and all(any(_zero(g - v) for v in values) for g in given) and all(
             any(_zero(g - v) for g in given) for v in values):
@@ -441,13 +481,21 @@ def _part_traced(check: dict, curve: Expr, traced: int, t: Symbol):
     return axis, image
 
 
+MAX_PARAMETRIC_DEGREE = 8
+
+
 def cartesian(check: dict) -> str | None:
     t = _parameter(check)
     u = Symbol("u_")
     px, py = read(check["x"]), read(check["y"])
     if not (px.free_symbols | py.free_symbols) <= {t}:
         raise ValueError("x and y must be written in the parameter only")
-    curve, traced = _curve(_rational(px, t, u), _rational(py, t, u), u)
+    rx, ry = _rational(px, t, u), _rational(py, t, u)
+    # What bounds the work: eliminating the parameter grows with these degrees.
+    if max(_size(rx, u), _size(ry, u)) > MAX_PARAMETRIC_DEGREE:
+        raise ValueError(f"the curve is too large to eliminate the parameter from: degree above "
+                         f"{MAX_PARAMETRIC_DEGREE}")
+    curve, traced = _curve(rx, ry, u)
     part = _part_traced(check, curve, traced, t)
     stated = [name for name in ("x_range", "y_range") if name in check]
     if part is None and stated:

@@ -13,6 +13,7 @@ const FILES = {
   markScheme: 'mark-scheme.schema.json',
   diagram: 'diagram.schema.json',
   learnLinks: 'learn-links.schema.json',
+  standardResults: 'standard-results.schema.json',
 };
 const SHARED = ['common.schema.json'];
 
