@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g15-0101",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -101,6 +102,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0102",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -201,6 +203,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0103",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "numeric",
     "difficulty": 1,
@@ -295,6 +298,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0104",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -662,6 +666,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0108",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,
@@ -746,6 +751,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0109",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,
@@ -830,6 +836,7 @@
   },
   {
     "id": "gcse-maths-h-g15-0110",
+    "relies_on": ["gcse-maths-result-bearings"],
     "topic": "gcse-maths-h-g15",
     "type": "flashcard",
     "difficulty": 1,
