@@ -150,6 +150,18 @@ Tags: #product #rules #limits #defaults
   `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
   energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
   refused.
+- Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
+  chemistry formulas, so each is a definition-route standard result for the owner's individual
+  approval. `content/standard-results/gcse-chemistry.json` holds 22 draft results: nine formula
+  and unit definitions (percentage yield, atom economy, concentration in g/dm³ and mol/dm³, gas
+  volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
+  constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
+  twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding; chlorine is an exact tie rounded
+  up). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  by page only (free for educational use with acknowledgement; commercial use needs CIAAW
+  contacted first), its table never copied or fetched automatically; nothing from iupac.org is
+  used. `docs/research/chemistry-constants-terms-2026-12.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
   `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
   Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
