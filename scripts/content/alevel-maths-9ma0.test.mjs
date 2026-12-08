@@ -98,3 +98,99 @@ test('no quote in the 9MA0 tree comes from a Pearson document', () => {
 test('the 9MA0 tree stays draft', () => {
   assert.equal(tree.data.verification.status, 'draft');
 });
+
+const items = content.items
+  .map(({ data }) => data)
+  .filter((d) => d.topic.startsWith('alevel-maths-'));
+const count = (list, key) =>
+  list.reduce((seen, d) => seen.set(key(d), (seen.get(key(d)) ?? 0) + 1), new Map());
+
+test('every A-Level Maths item links to a 9MA0 leaf, stays draft and has a hint and an explanation', () => {
+  const ids = new Set(leaves(tree.data.topics).map(({ node }) => node.id));
+  assert.ok(items.length >= 100, `only ${items.length} items`);
+  for (const d of items) {
+    assert.ok(ids.has(d.topic), `${d.id} -> ${d.topic}`);
+    assert.ok(d.id.startsWith(`${d.topic}-`), `${d.id} is not named after ${d.topic}`);
+    assert.equal(d.verification.status, 'draft', d.id);
+    assert.ok(d.hint && d.explanation, `${d.id} needs a hint and an explanation`);
+  }
+});
+
+test('every A-Level Maths item quotes only the DfE content, at a page and with a hash', () => {
+  for (const d of items) {
+    for (const c of d.citations) {
+      assert.equal(c.source_type, 'dfe_subject_content', d.id);
+      assert.equal(c.url, DFE_URL, d.id);
+      assert.ok(c.quote && c.retrieved_at && c.sha256, `${d.id} has no quote`);
+      assert.match(c.location, /\(page \d+\)$/, d.id);
+      assert.deepEqual(c.supports, ['question'], d.id);
+    }
+    // Nothing a student sees, and no citation, names or quotes the board.
+    const shown = [d.prompt, d.options, d.hint, d.explanation, d.steps, d.source_ref, d.citations];
+    assert.doesNotMatch(JSON.stringify(shown), /pearson|edexcel/i, `${d.id} names the board`);
+  }
+});
+
+test('every A-Level Maths learning point has at least 3 items', () => {
+  for (const d of items) {
+    assert.ok(d.learning_point?.startsWith(`${d.topic}-lp-`), `${d.id} has no learning point`);
+  }
+  for (const [point, n] of count(items, (d) => d.learning_point)) {
+    assert.ok(n >= 3, `${point} has ${n} item(s)`);
+  }
+});
+
+test('algebra and functions (B1 to B11) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 11; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-b${n}`) >= 6, `B${n} has too few items`);
+  }
+});
+
+test('differentiation (G1 to G6) has items for every content reference', () => {
+  const perTopic = count(items, (d) => d.topic);
+  for (let n = 1; n <= 6; n += 1) {
+    assert.ok(perTopic.get(`alevel-maths-g${n}`) >= 6, `G${n} has too few items`);
+  }
+});
+
+test('function and partial fraction items are worked out by the engine from the question', () => {
+  const methodOf = (d) => d.verify?.method;
+  for (const d of items.filter((i) => /-b8-lp-(composite|inverse)/.test(i.learning_point))) {
+    const want = d.learning_point.includes('composite') ? 'compose' : 'inverse';
+    assert.equal(methodOf(d), want, d.id);
+  }
+  const b10 = items.filter((i) => i.topic === 'alevel-maths-b10');
+  assert.equal(b10.length, 9);
+  for (const d of b10) assert.equal(methodOf(d), 'partial_fractions', d.id);
+});
+
+test('no differentiation answer is checked against a derivative the writer wrote', () => {
+  // Only these learning points compare with numbers taken straight from the question.
+  const fromTheQuestion =
+    /-lp-(gradient-of-a-chord|finding-the-constant-in-a-differential-equation)$/;
+  const calculus = new Set([
+    'derivative',
+    'derivative_roots',
+    'tangent',
+    'implicit_derivative',
+    'parametric_derivative',
+  ]);
+  const engineChecked = items.filter(
+    (d) =>
+      /^alevel-maths-g\d$/.test(d.topic) && (d.type === 'numeric' || d.type === 'worked_maths'),
+  );
+  assert.ok(engineChecked.length >= 54, `only ${engineChecked.length} items`);
+  for (const d of engineChecked) {
+    if (fromTheQuestion.test(d.learning_point)) continue;
+    assert.ok(calculus.has(d.verify.method), `${d.id} uses ${d.verify.method ?? 'an expression'}`);
+    const note = d.verification.checks.find((c) => c.name === 'grounded-writing').notes;
+    assert.doesNotMatch(note, /cannot differentiate/, d.id);
+  }
+});
+
+test('modulus items give the engine the equation as the question writes it', () => {
+  const modulus = items.filter((d) => d.learning_point.endsWith('-lp-modulus-equations'));
+  assert.equal(modulus.length, 3);
+  for (const d of modulus) assert.match(d.verify.equation, /^\|.+\| = \d+$/, d.id);
+});
