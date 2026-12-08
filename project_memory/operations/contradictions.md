@@ -93,6 +93,11 @@
       tier combinations actually selected", while the owner now wants the most-used board first
       (`docs/research/board-shares-2026-11.md`). Not settled: a content-plan decision for the
       product owner, not a research change.
+      Update 2026-12-08 (S8): the owner asked for GCSE sciences on AQA, so the board half is
+      answered for sciences. Still open: whether the family takes Combined Science (Trilogy) or
+      the three separate sciences (the lead is asking the owner); until then S8 builds for both,
+      with Combined and separate-only flags (`docs/sourcing/gcse-sciences-aqa.md`).
+      `docs/CONTENT_PLAN.md` now lists Combined Science (fixed with the physics tree).
 - [ ] **Hidden tracks with no data yet (R7b).** Fact Checker (`factChecks`: `item_reports` has a
       family id but no student id, workstream V), Planner (`plannedWeeks`: no planned sessions,
       workstream P), Pace Setter (`pacedPapers`: no timed papers, workstream X) and Perfectionist
@@ -131,6 +136,16 @@
       owner's decision 0013 (2026-11-27, `decisions/0013-pearson-location-citations.md`): Pearson
       is cited by location only and the quoted source is the DfE subject content (Open Government
       Licence); every 1MA1 citation was re-cited. Still open: the AQA question above.
+      Update 2026-12-08 (S8, `docs/research/aqa-terms-2026-12.md`): AQA's pages were read again.
+      The AI clause is unchanged and is also in the "Policy on the use of AQA material" (version
+      4.0, February 2024). The website terms (last updated 16 September 2026, clauses 3.1 and
+      3.2) also limit downloading AQA material to personal non-commercial or school use. GCSE
+      sciences start from the DfE subject content only; S8 has read no AQA specification. Still
+      open: whether a build session may read the AQA specification to get section numbers, and
+      whether citing numbers alone counts as use of AQA material (legal answer or AQA
+      permission). Lead ruling the same day (decision 0014): no session reads any AQA document;
+      science trees are built from the DfE content and AQA numbers stay empty until a person
+      supplies them. That lets sciences go ahead, but the legal question itself is still open.
 - [x] **Pearson grade-scale quotes in `packages/core/src/target-grades.ts`.** Decision 0013 says
       no Pearson text is quoted or stored, but `GRADE_SCALES` holds three verbatim quotes from the
       1MA1 specification (Awarding and reporting, page 31) with the PDF's SHA-256. Not settled in

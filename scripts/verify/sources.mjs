@@ -10,10 +10,10 @@ import { fileURLToPath } from 'node:url';
  * Official sources the quote checker may fetch (docs/VERIFICATION.md section 2). Never Pearson:
  * its terms reserve text and data mining and AI training (decision 0013). Never OCR: it grants no
  * permission to reuse its specifications (lead ruling 2026-12-01), so OCR is cited by location.
+ * Never AQA: its terms forbid download or storage beyond personal use and any AI-related use
+ * (lead ruling 2026-12-08, docs/research/aqa-terms-2026-12.md), so AQA is cited by location.
  */
 export const ALLOWED_HOSTS = [
-  'www.aqa.org.uk',
-  'filestore.aqa.org.uk',
   'www.eduqas.co.uk',
   'www.wjec.co.uk',
   'www.gov.uk',
