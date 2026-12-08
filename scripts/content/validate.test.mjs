@@ -1314,3 +1314,63 @@ test('an item that still gives the engine mode in verify.domain is told where it
   // Said once, not twice.
   assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
 });
+
+// GCSE sciences (S8, lead ruling 2026-12-08): the trees are built from the DfE subject content.
+// A leaf may be separate-only (not in Combined Science) and keeps an empty list for the board's
+// own section numbers; the tree says whether its Higher-only flags have been checked by a person.
+const scienceTree = (extra = {}, leafExtra = {}) => {
+  const t = structuredClone(tree);
+  Object.assign(t, extra);
+  Object.assign(t.topics[0].children[0], leafExtra);
+  return at('topic-trees/tree.json', t);
+};
+const verifiedItem = {
+  ...numericItem,
+  citations: [quotedCitation()],
+  verification: verified({ maths: true }),
+};
+
+test('a tree may mark a leaf separate-only, keep an empty board reference list and call its tier flags provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [
+        scienceTree({ tier_flags: 'provisional' }, { separate_only: true, board_spec_ref: [] }),
+      ],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
+});
+
+test('tier flags are only "provisional" or "checked"', async () => {
+  const errors = await validateContent(
+    content({ topicTrees: [scienceTree({ tier_flags: 'probably' })] }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.ok(errors.length > 0);
+});
+
+test('an item cannot be verified while the tier flags of its tree are provisional', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'provisional' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.match(
+    messages(errors),
+    /tier flags of gcse-maths-edexcel-higher are provisional, so its items stay draft/,
+  );
+});
+
+test('an item can be verified once the tier flags of its tree are checked', async () => {
+  const errors = await validateContent(
+    content({
+      topicTrees: [scienceTree({ tier_flags: 'checked' })],
+      items: [at('items/a.json', verifiedItem)],
+    }),
+    { checkMaths: fakeEngine() },
+  );
+  assert.deepEqual(errors, []);
+});

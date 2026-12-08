@@ -127,10 +127,21 @@ Tags: #product #rules #limits #defaults
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
   shown only by underlining, which text extraction loses, so Higher-only flags need a person's
-  check. AQA is cited by specification section number only, never quoted, stored or
-  machine-processed; no AQA specification has been read by S8, and how section numbers are
-  obtained is open with the lead. Combined (Trilogy) or separate sciences: not yet known, so the
-  build serves both. Nothing built yet. `docs/sourcing/gcse-sciences-aqa.md`.
+  check. Combined (Trilogy) or separate sciences: not yet known, so the build serves both.
+  `docs/sourcing/gcse-sciences-aqa.md`.
+- GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
+  stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
+  leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
+  numbering of the DfE order (`DfE-P3.2.2`), and `board_spec_ref` (AQA's section numbers) stays
+  empty until a person supplies it. `separate_only` (leaf or learning point) marks content not
+  in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
+  are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
+  `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
+  `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
+  Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
+  all 123 DfE quotes exact. Draft. The app does not read `separate_only` yet, and the Combined
+  Science subject is not built.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
