@@ -115,6 +115,11 @@ Tags: #product #rules #limits #defaults
   from the DfE subject content (Open Government Licence) where it covers the point. The content
   validator rejects a quoted OCR citation and the quote checker never fetches from
   `www.ocr.org.uk`. `docs/research/ocr-terms-2026-11.md`.
+- AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
+  forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
+  by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
+  AQA citation (by publisher or `aqa.org.uk` address) and `aqa.org.uk` is not among the quote
+  checker's hosts. No content cited AQA when the rule was added.
 - Specialist tools research (2026-11-25, not yet a decision): quick wins are self-hosted and free
   for paid use (KaTeX, MathLive, pint, ChemPy, RDKit, SmilesDrawer, textstat, on-device Web Speech,
   the DfE French required-words list under OGL, and public-domain set texts: all 6 AQA Shakespeare
