@@ -421,22 +421,25 @@ def roots_in(expr: Expr, x: Symbol, domain):
     if is_zero(expr):
         raise ValueError("it is zero everywhere, not at a finite set of values")
     top = fraction(together(expr))[0]
-    best, failure = None, None
+    # First, a proof: the numerator, or an identically equal form of it, whose every factor is
+    # settled without the solver. Only when no form can be proved is the solver asked at all.
+    found, unproved = None, None
     for form in _reduced(top, x):
-        try:
-            found, unproved = _factor_roots(form, x, domain)
-        except CompletenessNotProved:
-            raise
-        except ValueError as err:
-            failure = failure or err        # another form may still settle it
-            continue
-        if best is None or unproved is None:
-            best = (found, unproved)
-        if unproved is None:
+        found, unproved = _factor_roots(form, x, domain, solver=False)
+        if found is not None:
             break
-    if best is None:
-        raise failure
-    found, unproved = best
+    if found is None:
+        failure = None
+        for form in _reduced(top, x):          # the solver settles some forms and not others
+            try:
+                found, unproved = _factor_roots(form, x, domain, solver=True)
+                break
+            except CompletenessNotProved:
+                raise
+            except ValueError as err:
+                failure = failure or err
+        if found is None:
+            raise failure
     undefined = breaks_in(expr, x, domain)
     roots = FiniteSet(*[root for root in found if root not in undefined])
     if unproved is not None:
@@ -444,8 +447,10 @@ def roots_in(expr: Expr, x: Symbol, domain):
     return roots
 
 
-def _factor_roots(top: Expr, x: Symbol, domain):
-    """(the roots of every factor, None) or (the roots found, why they are not proved complete)."""
+def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
+    """(the roots of every factor, None) when every factor is proved; with ``solver``, a factor
+    that cannot be proved is solved and scanned, giving (the roots found, why they are not proved
+    complete); without it, (None, None) as soon as one factor cannot be proved."""
     found, unproved = S.EmptySet, None
     for factor, _power in factor_list(top)[1]:
         if x not in factor.free_symbols or factor.is_nonzero:
@@ -463,6 +468,8 @@ def _factor_roots(top: Expr, x: Symbol, domain):
         if part is not None:
             found = found | part
             continue
+        if not solver:
+            return None, None
         part = solveset(inside, x, domain)
         if part is not S.EmptySet and not part.is_FiniteSet:
             raise ValueError("the roots are not a finite set of values: declare a domain or "
