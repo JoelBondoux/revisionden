@@ -15,3 +15,5 @@
   (`docs/drafts/biology-coverage-check.md`): 22 of 110 rows have a source, 9 half, 79 none.
 - Draft check of 19 reviewed biology rows against four more US government sites: 12 stated, 6
   half stated (`docs/drafts/biology-us-federal-check.md`). Checking work only (S8).
+- The 176 draft rows as a data file (`docs/drafts/biology-fact-rows.json`) for the two-model check:
+  53 with a stating source, 123 on the curriculum-cited route. Draft only (S8).
