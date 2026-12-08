@@ -17,12 +17,21 @@ Each check returns ``None`` when the answer is right, or the reason it is not. B
 """
 
 from sympy import (
-    Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root, sign,
+    count_ops, Expr, FiniteSet, Integer, Interval, Rational, S, Symbol, Union, diff, oo, real_root,
+    sign,
     solveset,
 )
 from sympy.calculus.util import function_range
 
-from app.calculus import answer_of, differentiate, read, same, value_at, variable_of, written_domain
+from app.calculus import (
+    answer_of, breaks_in, differentiate, highest_power, inside, parts_domain, piece_domain, read, restricted_parts, roots_in,
+    same, typed_answer, undefined_somewhere, value_at, variable_of, written_domain,
+)
+
+
+MAX_COMPOSED = 6
+MAX_COMPOSED_POWER = 50      # the reader's own limit on an exponent
+MAX_COMPOSED_SIZE = 200
 
 
 def _composite(check: dict, x: Symbol) -> Expr:
@@ -32,11 +41,21 @@ def _composite(check: dict, x: Symbol) -> Expr:
         raise ValueError("composite must name the functions in order, for example fg")
     if str(x) in functions:
         raise ValueError("a function cannot have the same name as the variable")
+    if len(order) > MAX_COMPOSED:
+        raise ValueError(f"composite names at most {MAX_COMPOSED} functions")
     result: Expr = x
+    power = 1
     for name in reversed(order):
         if name not in functions:
             raise ValueError(f"{name} is not defined in functions")
-        result = read(functions[name]).subs(x, result)
+        function = read(functions[name])
+        # What bounds the work: functions put inside each other multiply their powers and their
+        # size. Both are refused from what is written, before anything is expanded or compared.
+        power *= highest_power(function)
+        result = function.subs(x, result)
+        if power > MAX_COMPOSED_POWER or count_ops(result) > MAX_COMPOSED_SIZE:
+            raise ValueError(f"the composite {order} is too large to check: powers above "
+                             f"{MAX_COMPOSED_POWER} or more than {MAX_COMPOSED_SIZE} operations")
     return result
 
 
@@ -63,9 +82,23 @@ def compose(check: dict) -> str | None:
         if same(compose_value(check), answer):
             return None
         return f"{check['answer']} is not {name}({check['at']})"
-    if same(composite, answer):
-        return None
-    return f"{check['answer']} is not {name}({x})"
+    if not same(composite, answer):
+        return f"{check['answer']} is not {name}({x})"
+    return undefined_somewhere(check, x, lambda window: _composite_domain(check, x, window),
+                               (composite, answer), f"{name}({x})")
+
+
+def _composite_domain(check: dict, x: Symbol, within):
+    """Where the composite is defined, one function at a time: x must be a value the inner
+    function takes, and its result a value the next one takes."""
+    domain, inner = within, x
+    for name in reversed(check["composite"]):
+        text = check["functions"][name]
+        # A part that becomes a constant when the inner function is put in is still checked.
+        parts = [piece.subs(x, inner) for piece in restricted_parts(read(text, evaluate=False))]
+        domain = domain & parts_domain(parts, x, within, f"{name} of {inner}")
+        inner = read(text).subs(x, inner)
+    return domain
 
 
 def _intervals(domain) -> list:
@@ -80,14 +113,15 @@ def _intervals(domain) -> list:
 def _turning_points(function: Expr, x: Symbol, stretch: Interval):
     """Where the function changes direction on the stretch: only these end a branch.
 
-    A stationary point of inflection (x = 0 for x^3) is not one: the gradient is zero there but
-    has the same sign on both sides, so the function is still one to one across it.
+    The candidates are every point where the gradient is zero (found completely, or an error:
+    ``calculus.roots_in``) and every point where it is not defined: a corner (|x - 1| at 1) or a
+    cusp. Between two neighbouring candidates the gradient is continuous and never zero, so it
+    keeps one sign there and a single value settles that sign: this is a proof, not a sample. A
+    candidate with the same sign on both sides (x = 0 for x^3) is not a change of direction.
     """
     gradient = differentiate(function, x)
-    flat = solveset(gradient, x, domain=stretch)
-    if flat != S.EmptySet and not flat.is_FiniteSet:
-        raise ValueError("the function turns endlessly often: declare a domain it is one to one on")
-    inside = sorted(point for point in flat if point not in (stretch.start, stretch.end))
+    candidates = roots_in(gradient, x, stretch) | breaks_in(gradient, x, stretch)
+    inside = sorted(point for point in candidates if point not in (stretch.start, stretch.end))
     marks = [stretch.start, *inside, stretch.end]
     turning = []
     for place, point in enumerate(inside, start=1):
@@ -136,8 +170,8 @@ def _branch(check: dict, function: Expr, x: Symbol):
         images.append(function_range(function, x, stretch))
     for i, image in enumerate(images):
         for other in images[i + 1:]:
-            overlap = image & other
-            if overlap != S.EmptySet and not overlap.is_FiniteSet:
+            # Even one shared value means two inputs with one output.
+            if (image & other) != S.EmptySet:
                 raise ValueError(need)
     return defined
 
@@ -214,14 +248,48 @@ def inverse(check: dict) -> str | None:
     fed = _in_image(function, x, branch)
     if not same(function.subs(x, answer.subs(x, fed)), fed):
         return f"{check['answer']} is not the inverse of {check['function']}"
-    # And g must land back on the branch: g(f(a)) = a for values a across it.
+    # And g must land back on the branch: g(f(a)) = a for values a across it. These samples can
+    # only refuse; the proof follows.
     back = _real_roots(answer)
     start = [read(check["domain_point"])] if "domain_point" in check else []
     for value in start + _samples(branch):
         if not same(back.subs(x, function.subs(x, value)), value):
             return (f"{check['answer']} is the wrong branch: "
                     f"f^-1(f({value})) is not {value}")
+    # The proof that g's values all lie on the branch. With f one to one on the branch and
+    # f(g(b)) = b on its image, g is then the inverse.
+    image = function_range(function, x, branch)
+    whole = written_domain(check["function"], x)
+    try:
+        # On every path: g as written must be defined across the whole image (x/sqrt(x) is not
+        # sqrt(x): it has no value at 0).
+        defined = inside(image, _real_domain(typed_answer(check), x, image))
+        if defined is False:
+            return f"{check['answer']} is not defined everywhere the inverse is"
+        # Where the branch is all of f's domain that is enough, since f(g(b)) = b in the reals
+        # already puts g(b) where f is defined. Otherwise g's values must lie on the branch.
+        lands = defined if defined is not True or branch == whole else function_range(
+            back, x, image).is_subset(branch.closure)
+    except (NotImplementedError, ValueError, TypeError) as err:
+        if "not defined in the real numbers" in str(err):
+            raise
+        lands = None
+    if lands is False:
+        return f"{check['answer']} is the wrong branch: its values are not all on the branch"
+    if lands is not True:
+        raise ValueError("could not prove that the inverse's values all lie on the branch")
     return None
+
+
+def _real_domain(text: str, x: Symbol, within):
+    """Where an answer is real, reading an odd root as the real root (defined for every real)."""
+    parts = []
+    for piece in restricted_parts(read(text, evaluate=False)):
+        odd_root = piece.is_Pow and piece.exp.is_Rational and piece.exp.q % 2 == 1 and piece.exp.q > 1
+        if odd_root and x in piece.free_symbols:
+            piece = piece.base if piece.exp > 0 else 1 / piece.base
+        parts.append(piece)
+    return parts_domain(parts, x, within, text)
 
 
 KINDS = {"compose": compose, "inverse": inverse}

@@ -10,7 +10,7 @@ Notation is read strictly: ``1 / 2a`` is (1/2)·a, as in the rest of the maths e
 import re
 
 
-from app.equivalence import FUNCTIONS, parse, same_value
+from app.equivalence import is_name, parse, same_value
 
 _SYMBOLS = {
     "±": "+-",
@@ -28,7 +28,7 @@ _SYMBOLS = {
 def _letters_apart(match: re.Match) -> str:
     """``4ac`` means 4·a·c in a formula: split letter runs that are not function names."""
     word = match.group(0)
-    return word if word in FUNCTIONS or word == "or" else "*".join(word)
+    return word if is_name(word) or word == "or" else "*".join(word)
 
 
 def _normalise(text: str) -> str:

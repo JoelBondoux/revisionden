@@ -33,8 +33,8 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 """
 
 from sympy import (
-    Abs, Expr, Integer, Interval, Poly, Pow, S, Symbol, binomial as choose_number, expand,
-    factorial, oo, real_root, sign, simplify, solve, solveset,
+    Abs, Expr, Integer, Interval, Poly, Pow, S, Symbol, binomial as choose_number, cos,
+    count_ops, expand, factorial, oo, real_root, sign, simplify, sin, solve, solveset, tan,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
@@ -46,6 +46,25 @@ MAX_TERMS = 20          # of an expansion
 MAX_STEPS = 1000        # of a recurrence
 MAX_SUM = 10_000        # terms added, or stepped through for least_n
 MAX_PERIOD = 60
+MAX_DIGITS = 2000       # of an exact term or running total
+MAX_SIZE = 200          # operations in a term or total that is not a fraction (surds, logs)
+
+
+def _bounded(value: Expr) -> Expr:
+    """What bounds the work: exact values are followed only while they stay a sensible size.
+
+    Squaring a fraction doubles its length every step, and a sum of surds never collapses; both
+    would run for minutes. Refused as soon as the size is passed, before any more work.
+    """
+    if value.is_Rational:
+        bits = abs(int(value.p)).bit_length() + int(value.q).bit_length()
+        if bits * 0.30103 > MAX_DIGITS:
+            raise ValueError(f"the numbers are too large to follow exactly: more than "
+                             f"{MAX_DIGITS} digits")
+    elif count_ops(value) > MAX_SIZE:
+        raise ValueError("the terms are too large to follow exactly: they do not simplify to "
+                         "fractions")
+    return value
 
 
 def _whole(value, name: str, low: int, high: int) -> int:
@@ -192,15 +211,17 @@ def _rule(check: dict):
     if not step.free_symbols <= {X}:
         raise ValueError("next must be written in x only, for the term before")
 
+    reached = [first]           # each term is worked out once, however often it is asked for
+
     def term(n: int) -> Expr:
         if n > MAX_STEPS:
             raise ValueError(f"a recurrence is followed for at most {MAX_STEPS} terms")
-        value = first
-        for _ in range(n - 1):
-            value = value_at(step, X, value, "the next term", written=check["next"])
+        while len(reached) < n:
+            value = value_at(step, X, reached[-1], "the next term", written=check["next"])
             if value.is_real is not True:
                 raise ValueError("the next term is not defined as a real number")
-        return value
+            reached.append(_bounded(value))
+        return reached[n - 1]
     return None, term
 
 
@@ -270,14 +291,19 @@ def _behaves(check: dict) -> str | None:
     onwards = Interval(start, oo)
     if not onwards.is_subset(written_domain(check["nth_term"], N, onwards)):
         raise ValueError("the nth term is not defined for every n")
-    change = formula.subs(N, N + 1) - formula
-    against = solveset(change <= 0 if behaviour == "increasing" else change >= 0, N, onwards)
-    if against is S.EmptySet:
-        return None
+    # A pair of terms the wrong way round settles it at once; these can only refuse.
     for k in range(start, start + 200):
         step = term(k + 1) - term(k)
         if (step <= 0) == True if behaviour == "increasing" else (step >= 0) == True:  # noqa: E712
             return f"the sequence is not {behaviour}: look at terms {k} and {k + 1}"
+    # The proof is for every n at once: the change from one term to the next never has the wrong
+    # sign. It is not attempted with sin, cos or tan, whose inequalities the solver cannot be
+    # relied on to solve completely (and can take minutes to try).
+    change = formula.subs(N, N + 1) - formula
+    if not change.has(sin, cos, tan):
+        against = solveset(change <= 0 if behaviour == "increasing" else change >= 0, N, onwards)
+        if against is S.EmptySet:
+            return None
     raise ValueError(f"could not prove that the sequence is {behaviour} for every n")
 
 
@@ -315,9 +341,10 @@ def series_sum_value(check: dict) -> Expr:
             raise ValueError(f"the sum does not converge: its ratio {ratio} is not between -1 and 1")
         return _at_whole(term, index, lower, "the first term", check["term"]) / (1 - ratio)
     upper = _whole(check.get("upper"), "upper", lower, lower + MAX_SUM - 1)
-    return sum((_at_whole(term, index, k, "a term", check["term"])
-                for k in range(lower, upper + 1)),
-               S.Zero)
+    total = S.Zero
+    for k in range(lower, upper + 1):
+        total = _bounded(total + _bounded(_at_whole(term, index, k, "a term", check["term"])))
+    return total
 
 
 def series_sum(check: dict) -> str | None:
@@ -360,8 +387,8 @@ def _least_n(check: dict, term, total_of) -> Expr:
     bound = _real(check[tests[0]], tests[0])
     running = S.Zero
     for n in range(1, MAX_SUM + 1):
-        value = term(n)
-        running += value
+        value = _bounded(term(n))
+        running = _bounded(running + value)
         measured = value if tests[0].startswith("term") else running
         if (measured > bound if tests[0].endswith("above") else measured < bound) == True:  # noqa: E712
             return Integer(n)

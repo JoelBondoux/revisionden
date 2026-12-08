@@ -330,8 +330,10 @@ def test_the_first_geometric_term_or_sum_to_pass_a_value():
     assert ok("geometric", first="3", ratio="2", find="least_n", sum_above="1000", answer="9")
     assert ok("geometric", first="100", ratio="0.8", find="least_n", term_below="10",
               answer="12")
-    assert "never" in error("geometric", first="8", ratio="1/2", find="least_n",
-                            sum_above="16", answer="1")
+    # The sum creeps towards 16 and never passes it: refused (the exact terms outgrow the limit
+    # long before 10 000 of them), never answered.
+    assert "too large" in error("geometric", first="8", ratio="1/2", find="least_n",
+                                sum_above="16", answer="1")
 
 
 def test_property_geometric_answers_match_multiplying_term_by_term():
@@ -463,3 +465,75 @@ def test_sequences_use_the_domain_of_the_formula_as_written():
                                   answer="12")
     assert "not defined" in error("sequence", first="1", next="x^2/(x - 1) * (x - 1)", find="term",
                                   n=3, answer="1")
+
+
+# --- assumptions audit (2026-12-08): what bounds the work; non-numbers; proved, not sampled ------
+
+def _run(kind: str, **check) -> dict:
+    from app.content_check import run_check
+    return run_check({"id": "s", "kind": kind, **check})
+
+
+def _refused(kind: str, **check) -> str:
+    result = _run(kind, **check)
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+def test_work_that_grows_without_limit_is_refused_before_it_runs_away():
+    import time
+    start = time.monotonic()
+    # Squaring a fraction doubles its length every step.
+    grows = {"first": "1/3", "next": "x^2 + 1/7"}
+    assert "too large" in _refused("sequence", **grows, find="term", n=1000, answer="4",
+                                   significant_figures=3)
+    assert "too large" in _refused("sequence", **grows, find="period", answer="4")
+    assert "too large" in _refused("sequence", **grows, behaviour="neither")
+    assert "too large" in _refused("geometric", first="1", ratio="1.0001", find="least_n",
+                                   sum_above="10^30", answer="3")
+    assert "too large" in _refused("series_sum", term="sqrt(r)", lower=1, upper=10000,
+                                   answer="6", significant_figures=3)
+    assert "too large" in _refused("series_sum", term="r^50 + 3^r", lower=1, upper=10000,
+                                   answer="6", significant_figures=3)
+    assert time.monotonic() - start < 30      # each used to run for minutes
+    # Ordinary questions are far inside the limits.
+    assert _run("geometric", first="100", ratio="1.05", find="least_n", term_above="200",
+                answer="16")["ok"]
+    assert _run("series_sum", term="2r + 1", lower=1, upper=100, answer="10200")["ok"]
+    assert _run("series_sum", term="sqrt(r)", lower=1, upper=4, answer="3 + sqrt(2) + sqrt(3)")["ok"]
+    assert _run("sequence", first="2", next="1/(1 - x)", find="period", answer="3")["ok"]
+
+
+def test_increasing_is_proved_for_every_n_or_refused_never_read_off_a_few_terms():
+    import time
+    start = time.monotonic()
+    assert _run("sequence", nth_term="(n + 1)/(n + 2)", behaviour="increasing")["ok"]
+    # n + 2sin(n) rises for a long time between its falls: sine terms are not provable here.
+    result = _run("sequence", nth_term="n + 2sin(n)", behaviour="increasing")
+    assert not result["ok"]
+    result = _run("sequence", nth_term="n + sin(n)/2", behaviour="increasing")
+    assert not result["ok"] and "could not prove" in result["error"]
+    assert time.monotonic() - start < 30
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("binomial", {"expression": "(1 + x/0)^3", "answer": "1"}),
+    ("binomial", {"expression": "(1 + 2x)^3", "answer": "1 + 6x + 12x^2 + 8x^3 + 1/0"}),
+    ("binomial", {"expression": "(1 + 2x)^(1/2)", "find": "approximation", "terms": 3,
+                  "at": "1/0", "answer": "1"}),
+    ("choose", {"n": 5, "r": 2, "answer": "1/0"}),
+    ("sequence", {"nth_term": "n + 1/0", "find": "term", "n": 3, "answer": "3"}),
+    ("sequence", {"first": "1/0", "next": "2x", "find": "term", "n": 3, "answer": "3"}),
+    ("sequence", {"first": "1", "next": "2x + 1/0", "find": "term", "n": 3, "answer": "3"}),
+    ("sequence", {"nth_term": "1/(n - 3)", "find": "term", "n": 3, "answer": "3"}),
+    ("series_sum", {"term": "r + 1/0", "lower": 1, "upper": 3, "answer": "6"}),
+    ("series_sum", {"term": "1/(r - 2)", "lower": 1, "upper": 3, "answer": "6"}),
+    ("arithmetic", {"first": "1/0", "difference": "2", "find": "term", "n": 3, "answer": "3"}),
+    ("arithmetic", {"first": "1", "difference": "2", "find": "least_n", "sum_above": "1/0",
+                    "answer": "3"}),
+    ("geometric", {"first": "1", "ratio": "1/0", "find": "term", "n": 3, "answer": "3"}),
+    ("geometric", {"first": "1", "ratio": "2", "find": "term", "n": 3, "answer": "4 + 0/0"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_sequences_input(kind, check):
+    message = _refused(kind, **check)
+    assert "not a number" in message or "not defined in the real numbers" in message, message

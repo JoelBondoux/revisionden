@@ -219,7 +219,7 @@ test('model solution steps are refused where line-by-line checking does not appl
     id: 'w-1#steps',
     kind: 'working',
     lines: ['3x^2 - 12 = 0', 'x^2 = 4', 'x = 2 or x = -2'],
-    expected: { solutions: ['2', '-2'] },
+    expected: { solutions: ['2', '-2'], euler: true, real: true },
   });
 });
 
@@ -886,7 +886,15 @@ test('the answer form is sent with every computed method, and the model answer i
       id: 'w-1#live',
       kind: 'working',
       lines: ['1/10'],
-      expected: { expression: '1/10', form: 'fraction', subject: 'dy/dx' },
+      // How content checking read the item, and the same options sent to live marking.
+      live: { euler: true, real: true },
+      expected: {
+        expression: '1/10',
+        form: 'fraction',
+        subject: 'dy/dx',
+        euler: true,
+        real: true,
+      },
     },
   ]);
   const roots = worked(
@@ -901,6 +909,74 @@ test('the answer form is sent with every computed method, and the model answer i
   );
   const [live] = liveAnswerChecks([plain]);
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
+  // A GCSE item is read the plain way: no options are sent.
+  assert.deepEqual(live.live, {});
+  // An answer that is itself an equation is put through live marking as an equation.
+  const line = worked(
+    { method: 'tangent', function: 'x^2', at: '1' },
+    { expression: 'y = 2x - 1' },
+  );
+  assert.deepEqual(liveAnswerChecks([line]), [
+    {
+      id: 'w-1#live',
+      kind: 'working',
+      lines: ['y = 2x - 1'],
+      live: { euler: true, real: true },
+      expected: { equation: 'y = 2x - 1', euler: true },
+    },
+  ]);
+});
+
+test('an indefinite integral can state the domain it is meant on, open at either end', () => {
+  const item = worked(
+    { method: 'integral', function: '1/x', domain: ['0', null] },
+    { expression: 'ln(x) + c' },
+  );
+  assert.equal(schemaOk(item), true);
+  assert.deepEqual(check(item), [
+    { id: 'w-1', kind: 'integral', function: '1/x', domain: ['0', null], answer: 'ln(x) + c' },
+  ]);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'integral', function: '1/x', domain: ['0'] }, { expression: 'ln(x) + c' }),
+    ),
+    false,
+  );
+});
+
+test('a worked item in complex mode gets no ordinary working check until working reads that mode', () => {
+  const complex = worked(
+    { method: 'expression', expression: 'conj(3 + 4i)', domain: 'complex' },
+    { expression: '3 - 4i' },
+  );
+  assert.ok(schemaOk(complex), JSON.stringify(validators.item.errors));
+  assert.deepEqual(liveAnswerChecks([complex]), []);
+});
+
+test('model-solution steps are read the way the answer was: e as Euler’s number where the item says so', () => {
+  const solve = {
+    ...worked({ method: 'solve', equation: 'x = ln(e)', euler: true }, { solutions: ['1'] }),
+    steps: ['x = ln(e)', 'x = 1'],
+  };
+  assert.ok(schemaOk(solve), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(solve)[1], {
+    id: 'w-1#steps',
+    kind: 'working',
+    lines: ['x = ln(e)', 'x = 1'],
+    expected: { solutions: ['1'], euler: true },
+  });
+  // Stationary points are an A-Level method: its steps are read with e and real letters.
+  const roots = {
+    ...worked({ method: 'derivative_roots', function: 'e^x - x' }, { solutions: ['0'] }),
+    steps: ['e^x - 1 = 0', 'x = 0'],
+  };
+  assert.deepEqual(check(roots)[1].expected, { solutions: ['0'], euler: true, real: true });
+  // Without the option nothing is added.
+  const plain = {
+    ...worked({ method: 'solve', equation: '2x = 4' }, { solutions: ['2'] }),
+    steps: ['2x = 4', 'x = 2'],
+  };
+  assert.deepEqual(check(plain)[1].expected, { solutions: ['2'] });
 });
 
 // Trigonometry, part B (services/maths/app/trigonometry.py): equations, R cos(x - alpha), small angles.

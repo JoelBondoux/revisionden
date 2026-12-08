@@ -20,10 +20,23 @@ from dataclasses import dataclass
 from itertools import product
 from math import prod
 
-from sympy import Expr, FiniteSet, Mul, Pow, S, Symbol, Union, expand, simplify, solveset
+from sympy import (
+    Expr,
+    FiniteSet,
+    Mul,
+    Pow,
+    S,
+    Symbol,
+    Union,
+    expand,
+    factor_list,
+    simplify,
+    solveset,
+)
+from sympy.polys.polyerrors import PolynomialError
 
 from app.equation import same_equation
-from app.equivalence import parse, same_value, writes_modulus
+from app.equivalence import _evaluated, is_name, parse, reader, same_value, writes_modulus
 from app.forms import FORMS, in_form
 from app.notation import normalise
 
@@ -73,11 +86,11 @@ class UnreadableLine(ValueError):
         self.line = line
 
 
-def _parse_lines(lines: list[str], subject: str | None) -> list["Line"]:
+def _parse_lines(lines: list[str], subject: str | None, read=parse) -> list["Line"]:
     parsed = []
     for index, text in enumerate(lines):
         try:
-            parsed.append(_parse_line(text, subject))
+            parsed.append(_parse_line(text, subject, read))
         except ValueError as err:
             raise UnreadableLine(index, str(err)) from err
     return parsed
@@ -106,19 +119,19 @@ def without_subject(text: str, subject: str | None) -> str | None:
     return right.strip()
 
 
-def _parse_line(text: str, subject: str | None = None) -> Line:
+def _parse_line(text: str, subject: str | None = None, read=parse) -> Line:
     text = normalise(text)
     rhs = without_subject(text, subject)
     if rhs is not None and not LETTER.fullmatch(_squash(subject or "")):
-        return Line(text=text, expression=parse(rhs, exact=True), states_subject=True)
+        return Line(text=text, expression=read(rhs), states_subject=True)
     if "=" not in text:
-        return Line(text=text, expression=parse(text, exact=True))
+        return Line(text=text, expression=read(text))
     equations = []
     for part in ALTERNATIVES.split(text):
         sides = part.split("=")
         if len(sides) != 2:
             raise ValueError(f"Each equation needs exactly one = sign: {part!r}")
-        equations.append(Equation(parse(sides[0], exact=True), parse(sides[1], exact=True)))
+        equations.append(Equation(read(sides[0]), read(sides[1])))
     return Line(text=text, equations=tuple(equations))
 
 
@@ -199,24 +212,117 @@ def _solved_values(eq: Equation) -> list[Expr]:
     return values
 
 
-def _in_form(line: Line, form: str | None) -> bool:
+def _written_factors(tree: Expr) -> list[Expr]:
+    """The factors of a product as written. A power counts its base's factors once: repeating a
+    factor cannot change whether it splits, and copying it would let ``((1^50)^50)^50`` make
+    millions of entries (Codex on #595). The work grows with the length of the line only."""
+    if isinstance(tree, Mul):
+        return [f for arg in tree.args for f in _written_factors(arg)]
+    if isinstance(tree, Pow) and tree.exp.is_Integer and tree.exp > 0:
+        return _written_factors(tree.base)
+    return [tree]
+
+
+def _irreducible(factor: Expr) -> bool:
+    """A factor that cannot be factorised further over the integers: its coefficients have no
+    common factor and it does not split. A factor that is not a polynomial is left as it is."""
+    try:
+        content, parts = factor_list(factor)
+    except PolynomialError:
+        return True
+    if abs(content) != 1 or len(parts) != 1:
+        return False
+    power = parts[0][1]
+    # (x + 1)^(1/2) or x^n is left as written; only a whole power above 1 splits further.
+    return not (power.is_Integer and power > 1) if hasattr(power, "is_Integer") else power == 1
+
+
+def _factorised_fully(text: str, read=parse) -> bool:
+    """Written as a product (F33): a number times factors, each one irreducible over the
+    integers, so ``3x(2x - 5)`` is factorised fully but ``x(6x - 15)`` and ``1*(6x^2 - 15x)``
+    are not."""
+    written = read(text, evaluate=False)
+    if not isinstance(written, (Mul, Pow)):
+        return False
+    factors = [_evaluated(f) for f in _written_factors(written)]
+    letters = [f for f in factors if f.free_symbols]
+    return len(letters) > 0 and all(_irreducible(f) for f in letters)
+
+
+LETTERS_BEFORE = re.compile(r"[A-Za-z]+$")
+
+
+def _function_before(before: str) -> bool:
+    """The text before a bracket ends in a name the reader knows (``is_name``: every supported
+    function, including sinh, arsinh, sec and cot), so the bracket holds its argument."""
+    run = LETTERS_BEFORE.search(before)
+    return bool(run) and any(is_name(run.group()[k:]) for k in range(len(run.group())))
+
+
+def _sum_brackets(text: str):
+    """Each bracketed sum in the text, with what is written just before and after it."""
+    stack = []
+    for i, ch in enumerate(text):
+        if ch == "(":
+            stack.append(i)
+        elif ch == ")" and stack:
+            start = stack.pop()
+            inside = text[start + 1 : i]
+            depth = 0
+            is_sum = False
+            for j, c in enumerate(inside):
+                depth += c == "("
+                depth -= c == ")"
+                # Only a + or - after an operand adds or subtracts: after ^, *, / or ( it is a
+                # sign (x^-1, x*-1), so the bracket is not a sum (Codex on #595).
+                after_operand = j > 0 and (inside[j - 1].isalnum() or inside[j - 1] in ").!")
+                if depth == 0 and c in "+-" and after_operand:
+                    is_sum = True
+            if is_sum:
+                yield text[:start], text[i + 1 :]
+
+
+def _bracket_multiplied_in_text(text: str) -> bool:
+    """A bracketed sum with a factor, a minus sign, a power or a division written next to it.
+    SymPy multiplies out ``-(x + 1)`` and ``(x + 1)/2`` even when keeping the written shape, so
+    the text is read instead of the tree."""
+    squashed = normalise(text).replace(" ", "")
+    for before, after in _sum_brackets(squashed):
+        if _function_before(before):
+            continue
+        if before and (before[-1].isalnum() or before[-1] in ")*-."):
+            return True
+        if after and (after[0].isalnum() or after[0] in "(*^/"):
+            return True
+    return False
+
+
+def _expanded(line: Line) -> bool:
+    """No bracket left to multiply out, judged on the line as written (F33: ``2(x - 1) + 1`` is
+    not expanded, though it reads as ``2x - 1``), and nothing that expanding would change."""
+    if _bracket_multiplied_in_text(line.text):
+        return False
+    return expand(line.expression) == line.expression
+
+
+def _in_form(line: Line, form: str | None, read=parse) -> bool:
     if form in FORMS:
         return in_form(line.text, form)
     if form == "factorised":
-        return isinstance(parse(line.text, evaluate=False), (Mul, Pow))
+        return _factorised_fully(line.text, read)
     if form == "expanded":
-        return expand(line.expression) == line.expression
+        return _expanded(line)
     return True
 
 
-def _final_answer_correct(line: Line, expected: dict) -> bool:
+def _final_answer_correct(line: Line, expected: dict, read=parse) -> bool:
     rhs = without_subject(line.text, expected.get("subject"))
     if rhs is not None and "expression" in expected:
-        line = Line(text=rhs, expression=parse(rhs, exact=True))
+        line = Line(text=rhs, expression=read(rhs))
     if "solutions" in expected:
         if not line.is_equation:
             return False
-        wanted = FiniteSet(*(parse(s, exact=True) for s in expected["solutions"]))
+        wanted = FiniteSet(*(read(s) for s in expected["solutions"]))
         candidates = []
         for eq in dict.fromkeys(line.equations):
             # Keep only the readings that are a wanted value: a choice of readings can only
@@ -230,8 +336,8 @@ def _final_answer_correct(line: Line, expected: dict) -> bool:
         return any(_same_sets(FiniteSet(*values), wanted) for values in product(*candidates))
     if line.is_equation:
         return False
-    return _same_values(line.expression, parse(expected["expression"], exact=True)) and _in_form(
-        line, expected.get("form")
+    return _same_values(line.expression, read(expected["expression"])) and _in_form(
+        line, expected.get("form"), read
     )
 
 
@@ -242,25 +348,30 @@ def check_working(lines: list[str], expected: dict | None = None) -> WorkingResu
     form (final line only), ``{"solutions": [...]}`` for equations, or
     ``{"expression": "...", "form": ...}`` for expressions (``factorised``, ``expanded`` or an
     answer form from ``app/forms.py``), either with an
-    optional ``subject`` that the final line may state (``t = ...``).
+    optional ``subject`` that the final line may state (``t = ...``). ``euler: true`` reads the
+    letter e as Euler's number and ``real: true`` reads every letter as a real number, as the
+    item's content check did (``app.equivalence.reader``).
     """
     if not lines:
         raise ValueError("Give at least one line of working")
     if len(lines) > MAX_LINES:
         raise ValueError(f"Give at most {MAX_LINES} lines of working")
     subject = (expected or {}).get("subject")
-    parsed = _parse_lines(lines, subject)
+    # The item's way of reading: e as Euler's number, letters as real numbers (A-Level items).
+    read = reader(euler=(expected or {}).get("euler", False), real=(expected or {}).get("real", False))
+    parsed = _parse_lines(lines, subject, read)
     if expected is not None and "equation" in expected:
         # An answer that is an equation in any form (a line, a circle): only the final line is
         # marked, as the same relation (app/equation.py). The lines before it are not judged.
         return WorkingResult(
             first_wrong_line=None,
-            final_answer_correct=same_equation(expected["equation"], lines[-1]),
+            final_answer_correct=same_equation(expected["equation"], lines[-1],
+                                               euler=expected.get("euler", False)),
         )
-    letter = Symbol(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
+    letter = read(_squash(subject)) if subject and LETTER.fullmatch(_squash(subject)) else None
     first_wrong = next(
         (i for i in range(1, len(parsed)) if not _follows(parsed[i - 1], parsed[i], letter)),
         None,
     )
-    final = None if expected is None else _final_answer_correct(parsed[-1], expected)
+    final = None if expected is None else _final_answer_correct(parsed[-1], expected, read)
     return WorkingResult(first_wrong_line=first_wrong, final_answer_correct=final)

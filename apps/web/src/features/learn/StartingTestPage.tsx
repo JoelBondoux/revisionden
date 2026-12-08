@@ -15,7 +15,9 @@ import { ArenaProgress } from '../juice';
 import { useSound } from '../sound';
 import { useLearnApi } from './learnApi';
 import { NewRewards } from './NewRewards';
+import { ReadAloudButton, itemSpeechText } from '../read-aloud';
 import { DraftNote, ItemInput, toAnswer, type Draft } from './parts';
+import { useServedOptionOrder } from './shuffle';
 import { MORE_TIME_SECONDS, canAddTime, secondsLeft as timeLeft } from './startingTestTime';
 import { typedRow, UnreadableLineNote } from './unreadable';
 
@@ -81,10 +83,17 @@ function Runner({
   const startedAt = useRef(Date.now());
   const shownAt = useRef(Date.now());
   const finishing = useRef(false);
+  /** W32: once time is up the test takes no more answers (set at once, before any re-render). */
+  const timeUp = useRef(false);
+  const [locked, setLocked] = useState(false);
+  /** W32: the answer being saved, if any, so the results wait for it (it settles, never throws). */
+  const saving = useRef<Promise<void> | null>(null);
   const warned = useRef(false);
   // F17: "More time" adds two minutes, up to ten times (WCAG 2.2.1 extend).
   const extraSeconds = useRef(0);
   const [moreTimeUsed, setMoreTimeUsed] = useState(0);
+  // F22: read aloud reads the options in the order this question shows them (W29 added read aloud).
+  const optionOrder = useServedOptionOrder(test.items[index], index);
   const leftNow = useCallback(
     () =>
       timeLeft({
@@ -96,12 +105,15 @@ function Runner({
   );
 
   const finish = useCallback(
-    async (timeUp: boolean) => {
+    async (outOfTime: boolean) => {
       if (finishing.current) return;
       finishing.current = true;
       try {
+        // W32: an answer given before time ran out is saved before the results are worked out
+        // (they are read from saved answers). A failed save still lets the test finish.
+        await saving.current;
         const result = await api.finishStartingTest(test.id);
-        onFinished({ result, timeUp, earned: earned.current });
+        onFinished({ result, timeUp: outOfTime, earned: earned.current });
       } catch (err) {
         finishing.current = false;
         setError({ ref: refOf(err) });
@@ -120,7 +132,11 @@ function Runner({
         onAnnounce('One minute left.');
       }
       if (left === 0) {
-        onAnnounce('Time is up.');
+        if (!timeUp.current) {
+          timeUp.current = true;
+          setLocked(true);
+          onAnnounce('Time is up.');
+        }
         void finish(true);
       }
     }, 250);
@@ -140,19 +156,32 @@ function Runner({
   const answer = toAnswer(item, draft);
 
   async function next(skip: boolean) {
+    // W32: no answer is taken once time is up (the results are already on their way).
+    if (timeUp.current || finishing.current) return;
     setBusy(true);
     setError(null);
     setUnreadableLine(null);
     try {
       if (!skip && answer !== null) {
         play('submit', { mode: 'test' });
-        const marked = await api.submitAttempt({
+        const submitted = api.submitAttempt({
           itemId: item.id,
           answer,
           timeMs: Math.max(0, Date.now() - shownAt.current),
           mode: 'test',
           startingTestId: test.id,
         });
+        // The results wait for this answer, its rewards included, whatever happens to it.
+        const recorded = submitted.then((marked) => {
+          if (!('unreadable' in marked) && !('unmarked' in marked)) {
+            earned.current = [...earned.current, ...marked.newlyEarned];
+          }
+        });
+        saving.current = recorded.catch(() => undefined);
+        const marked = await submitted;
+        await recorded;
+        // Time ran out while this answer was saved: the results take over from here.
+        if (timeUp.current) return;
         // F27: an unreadable line is not an answer: stay here so it can be retyped.
         if ('unreadable' in marked) {
           setUnreadableLine(typedRow(typeof draft === 'string' ? draft : '', marked.line));
@@ -160,7 +189,6 @@ function Runner({
         }
         // Test mode stays quiet: rewards are announced on the results screen.
         // Unmarked (F12) earns nothing; the test moves on as usual.
-        if (!('unmarked' in marked)) earned.current = [...earned.current, ...marked.newlyEarned];
       }
       if (isLast) {
         await finish(false);
@@ -170,7 +198,8 @@ function Runner({
         shownAt.current = Date.now();
       }
     } catch (err) {
-      setError({ ref: refOf(err) });
+      // After time is up the results screen follows whatever happened to this answer.
+      if (!timeUp.current) setError({ ref: refOf(err) });
     } finally {
       setBusy(false);
     }
@@ -190,7 +219,15 @@ function Runner({
         )}
       </div>
       <h1>Starting test</h1>
-      <ItemInput key={item.id} item={item} draft={draft} disabled={busy} onChange={setDraft} />
+      <ReadAloudButton text={itemSpeechText(item, optionOrder)} label="Read the question aloud" />
+      <ItemInput
+        key={item.id}
+        item={item}
+        draft={draft}
+        disabled={busy || locked}
+        onChange={setDraft}
+        optionOrder={optionOrder}
+      />
       <div className="lesson__footer">
         {unreadableLine !== null && <UnreadableLineNote line={unreadableLine} />}
         {error && (
@@ -200,10 +237,10 @@ function Runner({
           </div>
         )}
         <div className="self-check">
-          <Button variant="secondary" disabled={busy} onClick={() => void next(true)}>
+          <Button variant="secondary" disabled={busy || locked} onClick={() => void next(true)}>
             Skip
           </Button>
-          <Button disabled={busy || answer === null} onClick={() => void next(false)}>
+          <Button disabled={busy || locked || answer === null} onClick={() => void next(false)}>
             {isLast ? 'Finish' : 'Next'}
           </Button>
         </div>

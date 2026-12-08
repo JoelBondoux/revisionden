@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-r15-0101",
     "topic": "gcse-maths-h-r15",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 45,
     "prompt": "The curve y = x² passes through (1, 1) and (3, 9). Work out the gradient of the chord joining these two points.",
@@ -196,7 +196,7 @@
     "id": "gcse-maths-h-r15-0103",
     "topic": "gcse-maths-h-r15",
     "type": "numeric",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 50,
     "prompt": "At 9:00 a car is 12 km from home. At 9:40 it is 60 km from home. Work out its average rate of change of distance, in km per minute.",
@@ -289,7 +289,7 @@
     "id": "gcse-maths-h-r15-0104",
     "topic": "gcse-maths-h-r15",
     "type": "worked_maths",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 120,
     "prompt": "Work out the average rate of change of y = x³ between x = 1 and x = 4.",
@@ -384,7 +384,7 @@
     "id": "gcse-maths-h-r15-0105",
     "topic": "gcse-maths-h-r15",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-instantaneous",
     "expected_seconds": 50,
     "prompt": "A tangent is drawn to a curve at the point (2, 5). The tangent also passes through (4, 11). Work out the gradient of the curve at (2, 5).",
@@ -477,7 +477,7 @@
     "id": "gcse-maths-h-r15-0106",
     "topic": "gcse-maths-h-r15",
     "type": "numeric",
-    "difficulty": 4,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-instantaneous",
     "expected_seconds": 50,
     "prompt": "A tangent to a curve at the point (1, 6) passes through (3, 2). Work out the instantaneous rate of change of the curve at x = 1.",
@@ -573,7 +573,7 @@
     "id": "gcse-maths-h-r15-0107",
     "topic": "gcse-maths-h-r15",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-r15-lp-instantaneous",
     "expected_seconds": 40,
     "prompt": "On a curved distance-time graph, what does the gradient of the tangent at a point give?",
@@ -676,7 +676,7 @@
     "id": "gcse-maths-h-r15-0108",
     "topic": "gcse-maths-h-r15",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-r15-lp-average-rate",
     "expected_seconds": 35,
     "prompt": "What gives the average rate of change of a curve between two points?",
@@ -766,7 +766,7 @@
     "id": "gcse-maths-h-r15-0109",
     "topic": "gcse-maths-h-r15",
     "type": "flashcard",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-rate-recall",
     "expected_seconds": 15,
     "front": "A chord joins (1, 3) and (4, 12) on a curve. What is the average rate of change between these points?",
@@ -933,7 +933,7 @@
     "id": "gcse-maths-h-r15-0111",
     "topic": "gcse-maths-h-r15",
     "type": "flashcard",
-    "difficulty": 1,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-r15-lp-rate-recall",
     "expected_seconds": 15,
     "front": "A chord joins (0, 2) and (2, 10). What is its gradient?",
@@ -1008,6 +1008,186 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T03:34:53Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r15-0201",
+    "topic": "gcse-maths-h-r15",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r15-lp-instantaneous",
+    "expected_seconds": 300,
+    "prompt": "The distance s metres travelled by an object after t seconds is s = 2t^2 + 3t. The average speed between t = 1 and t = 1 + h can be written as 7 + 2h. By considering what happens as h gets smaller, work out the instantaneous speed at t = 1.",
+    "answer": {
+      "no_subject": "The answer is the instantaneous speed, not a value of s, t or h.",
+      "value": "7",
+      "unit": "m/s"
+    },
+    "verify": { "expression": "4*1 + 3" },
+    "marks": 3,
+    "mark_scheme": [
+      "M1 for (2(1 + h)^2 + 3(1 + h) - 5)/h",
+      "M1 for simplifying to 7 + 2h",
+      "A1 for 7 m/s"
+    ],
+    "explanation": "At t = 1, s = 5. At t = 1 + h, s = 2(1 + h)^2 + 3(1 + h) = 5 + 7h + 2h^2. The gradient of the chord is (7h + 2h^2)/h = 7 + 2h. As h gets smaller, the chord gets closer to the tangent and 7 + 2h gets closer to 7, so the instantaneous speed at t = 1 is 7 m/s.",
+    "hint": "The average speed is the gradient of a chord. What happens to that chord as h gets very small?",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R15",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R15",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 15 (page 9)",
+        "quote": "interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of average and instantaneous rate of change (gradients of chords and tangents) in numerical, algebraic and graphical contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects average rate of change on a chord with the instantaneous rate, in an algebraic context. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:40Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:54Z",
+          "notes": "model answered \"7 m/s\"; expected \"7\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:55Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 4*1 + 3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-r15-0202",
+    "topic": "gcse-maths-h-r15",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-r15-lp-average-rate",
+    "expected_seconds": 240,
+    "prompt": "The volume V litres of water in a tank t minutes after a tap is opened is V = 500 - 20t + 0.2t^2, for 0 ≤ t ≤ 50. For what value of t is the average rate of change of V from time 0 to time t equal to -12 litres per minute?",
+    "answer": { "subject": "t", "value": "40", "unit": "minutes" },
+    "verify": { "expression": "(20 - 12)/0.2" },
+    "marks": 3,
+    "mark_scheme": ["M1 for (V(t) - 500)/t", "M1 for -20 + 0.2t = -12", "A1 for t = 40"],
+    "explanation": "The average rate of change from 0 to t is (V(t) - V(0))/t = (500 - 20t + 0.2t^2 - 500)/t = -20 + 0.2t. Setting -20 + 0.2t = -12 gives 0.2t = 8 and t = 40 minutes.",
+    "hint": "Write the average rate of change from 0 to t as an expression in t.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference R15",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 R15",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Ratio, proportion and rates of change, statement 15 (page 9)",
+        "quote": "interpret the gradient at a point on a curve as the instantaneous rate of change; apply the concepts of average and instantaneous rate of change (gradients of chords and tangents) in numerical, algebraic and graphical contexts",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement R15; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects the average rate of change with an algebraic expression and solves for the time. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:41Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:57Z",
+          "notes": "model answered \"40 minutes\"; expected \"40\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:54:59Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression (20 - 12)/0.2"
         }
       ]
     }
