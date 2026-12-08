@@ -118,37 +118,51 @@ At the measured rate a batch of 50 takes the owner about 15 minutes.
 ## 6. Sources: the real bottleneck
 
 The DfE subject content mostly says what pupils must be able to do; it rarely states the fact. In
-the first draft, **4 of 53 rows restate a DfE line**. The other 49 are true (the owner checked
-them) but have no source yet, so under the lead's ruling they are not content.
+the first draft, **4 of 53 rows restate a DfE line**; in the second, 3 of 57. The rest are true
+(the owner checked the first batch) but have no source yet, so they are not content.
 
-Candidate sources for the lead to rule on. "Read" means this session read the terms page today.
+The lead's rulings (2026-12-08). Terms as read are in
+`docs/research/biology-sources-terms-2026-12.md`.
 
-| Source                                                                      | Licence and AI terms                                                                                                                                                                                  | Read?                       | Likely use                                                                 |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------- |
-| DfE GCSE subject content (gov.uk)                                           | Open Government Licence v3.0                                                                                                                                                                          | Yes (in use)                | The few facts it states                                                    |
-| Other gov.uk documents (for example the national curriculum for science)    | Open Government Licence v3.0 unless a page says otherwise                                                                                                                                             | gov.uk terms yes; pages no  | Cells, health and disease, at a general level                              |
-| NHS website (nhs.uk)                                                        | Its terms release content under the current Open Government Licence, for any purpose including commercial, with a set attribution line; third-party material and images excluded. No AI clause found. | Yes, terms page, 2026-12-08 | Health facts: cancer and tumours, stem cell treatment, infection, diabetes |
-| US National Cancer Institute, US National Institutes of Health, MedlinePlus | Not read: the sites are not reachable from this session                                                                                                                                               | No                          | Cancer, stem cells                                                         |
-| OpenStax Biology                                                            | Not read: not reachable from this session                                                                                                                                                             | No                          | General cell biology                                                       |
-| Health and Safety Executive, NICE                                           | Not read: not reachable from this session                                                                                                                                                             | No                          | Laboratory safety, treatments                                              |
+| Source                           | Ruling                                                                                                                 |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| DfE subject content, gov.uk      | Permitted (Open Government Licence v3.0).                                                                              |
+| NHS website (nhs.uk)             | Permitted for short quotes, with its attribution line; third-party material and images excluded.                       |
+| OpenStax                         | Terms read first, as told: non-commercial share-alike licence and an explicit ban on AI use. S8's reading: not usable. |
+| NCI, NIH, MedlinePlus, HSE, NICE | Not opened. Come back only if gov.uk and the NHS website leave real gaps.                                              |
+| AQA, Oak                         | Never.                                                                                                                 |
 
-Not candidates: AQA, Oak, and any site that reserves rights against AI use.
+Rules that go with them:
 
-**The seven rows the owner reworded**, and where a source might come from:
+- **The quote must state the fact in its own words.** No chain of inference from a quote to a
+  row; the same standard as a DfE quote.
+- **A row with no permitted source stays draft and is left out of generation.** There is no
+  "owner-attested" route: the owner's knowledge alone never makes content. Such rows stay listed
+  so a source can be added later. Rows 16 and 17 of the first batch (Petri dish taping, 25 °C)
+  are there now.
+- **An NHS quote is evidence, shown as a quote.** The NHS terms forbid naming the NHS as the
+  source of adapted wording, so a row's own sentence is never presented as the NHS's words (see
+  the research note).
 
-| Row | Fact                                                           | Candidate                                                                           |
-| --- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| 16  | Petri dish taped but not fully sealed                          | None found yet. School practical guidance is mostly board or members-only material. |
-| 17  | School cultures incubated at 25 °C, or no higher               | None found yet, same reason.                                                        |
-| 24  | Animal cells differentiate early; some adult stem cells remain | NHS website or NIH, if it states it                                                 |
-| 27  | Malignant tumours spread (metastasis)                          | NHS website                                                                         |
-| 30  | Adult stem cells are multipotent, not pluripotent              | NIH; possibly NHS website                                                           |
-| 32  | Stem cell uses; some still under development                   | NHS website                                                                         |
-| 33  | Rejection and infection risks depend on the source             | NHS website                                                                         |
+The seven rows the owner reworded, and where a source might come from:
 
-No candidate page has been read for whether it states these facts: that waits for the lead's
-ruling on which sources may be used. Rows 16 and 17 may end up with no permitted source; they
-would then stay out of content, or the owner decides how practical-safety facts are sourced.
+| Row | Fact                                                           | Candidate                        |
+| --- | -------------------------------------------------------------- | -------------------------------- |
+| 16  | Petri dish taped but not fully sealed                          | None permitted: stays draft      |
+| 17  | School cultures incubated at 25 °C, or no higher               | None permitted: stays draft      |
+| 24  | Animal cells differentiate early; some adult stem cells remain | NHS website, if a page states it |
+| 27  | Malignant tumours spread (metastasis)                          | NHS website                      |
+| 30  | Adult stem cells are multipotent, not pluripotent              | NHS website, if a page states it |
+| 32  | Stem cell uses; some still under development                   | NHS website                      |
+| 33  | Rejection and infection risks depend on the source             | NHS website                      |
+
+No NHS page has yet been read for whether it states these facts. That is the next step, row by
+row; a row whose fact no permitted page states in its own words stays draft.
+
+**Cost of the paid check, if it is allowed later.** The "quote states the row" check is on hold
+(lead's ruling: no paid check on fact rows yet). For the owner's decision: the same check on the
+28 physics equations cost about $0.09 for two runs each, about a third of a cent a row. At that
+rate a batch of 50 rows is **about $0.16**, or under $0.25 allowing for re-runs after corrections.
 
 ## 7. What is needed outside S8's lane
 
@@ -157,16 +171,17 @@ would then stay out of content, or the owner decides how practical-safety facts 
 | Content schemas and validator (S5) | A fact-table schema; the row rules in section 2; a `fact_rows` list on items; refuse an item built on a row that is not verified. |
 | Quote checker (V)                  | Allow each newly approved source's host (for example nhs.uk), with its attribution line recorded.                                 |
 | Credits page (L, W)                | The NHS website's required statement, if the lead approves it as a source.                                                        |
-| Lead                               | Rule on the candidate sources; say when the paid "quote states the row" check may run; record each batch's approvals.             |
+| Lead                               | Take the paid-check cost estimate to the owner; confirm the reading of the NHS attribution rule; record each batch's approvals.   |
 
 S8 then builds, test first: the generator (plain code, no model), the clash check, the sign-off
 page, and the first verified rows.
 
-## 8. Questions for the lead
+## 8. Settled by the lead, and what is next
 
-1. Which of the candidate sources may be used? Should the unreachable sites be opened so their
-   terms can be read?
-2. May the NHS website's pages be read and quoted, given its terms above?
-3. For a row with no permitted source at all (16, 17): drop it, or is there another route?
-4. May the "quote states the row" check run on fact rows (paid, well under a cent a row at the rate
-   seen on the standard results), or should rows wait for the owner's checking rule?
+Settled on 2026-12-08: which sources are permitted (section 6); NHS pages may be read and quoted;
+rows with no permitted source stay draft with no owner-attested route; no paid check on fact rows
+yet, with the cost estimate above going to the owner.
+
+Next for S8, in order: find and quote the permitted source for each drafted row (DfE first, then
+the NHS website); keep drafting rows for the next topics, marking each DfE, NHS candidate or
+needs a source; then, once S5 has the schema, build the generator test first.
