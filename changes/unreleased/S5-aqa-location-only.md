@@ -1,0 +1,3 @@
+### Changed
+
+- Verification (S5, lead ruling 2026-12-08 for S8): AQA documents are now cited by location only, as Pearson and OCR documents are. The content validator rejects an AQA citation (by publisher or an `aqa.org.uk` address) that quotes AQA text or is not a location citation, and the quote checker no longer fetches from `www.aqa.org.uk` or `filestore.aqa.org.uk`, because AQA's terms forbid download or storage beyond personal use and any AI-related use (`docs/research/aqa-terms-2026-12.md`). No existing content cited AQA. Docs: `docs/VERIFICATION.md`, product facts. Tests: `validate.test.mjs`, `sources.test.mjs`, `board-sources.test.mjs`.

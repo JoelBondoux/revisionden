@@ -70,11 +70,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "pass",
+          "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:50:21Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfZToz5gRHmV0Jif237M6gSSUNDO): no problems found | run 2 (chatcmpl-EsfZUlNVpAJV1NCVfe6NO9gjuY72N): no problems found"
+          "at": "2026-12-08T06:30:30Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj0Tgo6Fef62uX5N7x9PZgDf1MBD): no problems found | run 2 (chatcmpl-Esj0V5pCJ7g32Ju6FprkNKwt1Sep1): unsupported_claim (explanation): The explanation states that 3 and 8 are the required numbers because 3 × 8 = 24 and 3 + 8 = 11, but these factual checks are not backed by a quoted source, declared fact, definition, or engine record.; unsupported_claim (explanation): The explanation states 'So (x + 3)(x + 8) = 0', but this factorisation step was not checked by the engine and is not backed by a quoted source, declared fact, or definition.; unsupported_claim (explanation): The explanation states 'One of the brackets must be 0', relying on the zero-product property, but no quoted source or declared fact is provided for this claim."
         }
       ]
     }
