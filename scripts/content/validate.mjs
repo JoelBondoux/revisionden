@@ -484,12 +484,18 @@ const wordCount = (text) => text.trim().split(/\s+/).length;
 // Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
 // document (by publisher or by web address) is cited by location only, never quoted. Lead ruling
 // 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR grants no permission to republish its
-// specifications, so OCR documents are cited the same way.
+// specifications, so OCR documents are cited the same way. Lead ruling 2026-12-08 (S8,
+// docs/research/aqa-terms-2026-12.md): AQA's terms forbid download or storage beyond personal use
+// and any AI-related use, so AQA documents are cited the same way too.
 const BOARD_PUBLISHER = /pearson|edexcel|\bocr\b/i;
 const BOARD_HOST = /(^|\.)(pearson\.com|ocr\.org\.uk)$/i;
+const AQA_PUBLISHER = /\baqa\b/i;
+const AQA_HOST = /(^|\.)aqa\.org\.uk$/i;
+const hostMatches = (c, pattern) => URL.canParse(c.url) && pattern.test(new URL(c.url).hostname);
+const isAqaCitation = (c) => AQA_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, AQA_HOST);
 export function isBoardOwnedCitation(c) {
-  if (BOARD_PUBLISHER.test(c.publisher ?? '')) return true;
-  return URL.canParse(c.url) && BOARD_HOST.test(new URL(c.url).hostname);
+  if (BOARD_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, BOARD_HOST)) return true;
+  return isAqaCitation(c);
 }
 const isLocation = (c) => c.source_type === 'location';
 
@@ -582,7 +588,9 @@ function citationRuleErrors(c) {
   }
   if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
     errors.push(
-      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+      isAqaCitation(c)
+        ? 'AQA sources are cited by location only, with no quote (lead ruling 2026-12-08)'
+        : 'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
     );
   }
   if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {

@@ -39,5 +39,5 @@ legal question that is still open (`project_memory/operations/contradictions.md`
   document, fills `board_spec_ref`, or mentions an AQA web address.
 - The app does not yet read `separate_only`; a Combined Science subject that draws on the three
   trees still needs designing (not built).
-- Still to do outside S8: the validator's location-only rule and the quote checker's host list do
-  not yet name AQA (routed to S5 by the lead).
+- Done by S5 the same day (#636): the validator rejects a quoted AQA citation and `aqa.org.uk`
+  is not among the quote checker's hosts.

@@ -1,6 +1,10 @@
 [
   {
     "id": "gcse-maths-h-a6-0101",
+    "relies_on": [
+      "gcse-maths-result-expand-single-bracket",
+      "gcse-maths-result-expand-two-brackets"
+    ],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -89,6 +93,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0102",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -181,6 +186,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0103",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "multiple_choice",
     "difficulty": 2,
@@ -268,6 +274,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0104",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a6",
     "type": "numeric",
     "difficulty": 2,
@@ -366,6 +373,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0105",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "worked_maths",
     "difficulty": 3,
@@ -597,6 +605,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0107",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "worked_maths",
     "difficulty": 3,
@@ -701,6 +710,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0108",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "extended_answer",
     "difficulty": 4,
@@ -802,6 +812,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0109",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a6",
     "type": "extended_answer",
     "difficulty": 4,
@@ -1172,6 +1183,7 @@
   },
   {
     "id": "gcse-maths-h-a6-0113",
+    "relies_on": ["gcse-maths-result-expand-single-bracket"],
     "topic": "gcse-maths-h-a6",
     "type": "flashcard",
     "difficulty": 1,
