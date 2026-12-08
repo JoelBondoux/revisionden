@@ -181,8 +181,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   2024" by page and row only; the table is not copied and nothing fetches it automatically.
   The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
   Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
-  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 is rounding half
-  up, and the result says so.
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 would be rounding half
+  up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
+  (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
+  owner signed off all 22 chemistry results the same day.
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.
