@@ -433,7 +433,8 @@ Tags: #product #rules #limits #defaults
 - Subjects with no questions yet (F8, RD-MBXKTC): the map defaults to the first enrolled subject
   with questions and answers `status: "coming_soon"` (plus `subjectId` and `subjects` with
   `hasContent` for the switcher) for one with none; 404 `no_subject` only with no subject at all
-  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher.
+  or an unknown id. The web shows "Questions for <subject> are on their way." and a switcher,
+  and no map while the subject is coming soon, even when its topic tree is already loaded (W35).
 - Current subject (UX-1, 2026-11-27): a button beside Pip in the top bar on Home, Learn and Cards
   ("Maths ▾", named "Maths, change subject") opens the "Your subjects" sheet: tap one to switch,
   then **Add or change subjects**, which opens the map's subject picker. The choice is kept on the
