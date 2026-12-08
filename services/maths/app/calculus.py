@@ -36,11 +36,13 @@ import math
 import string
 
 from sympy import (
-    Abs, diff, Expr, factor_list, FiniteSet, fraction, Function, idiff, Integer, Integral,
-    integrate,
-    Interval, lambdify, log, Max, Min, nan, nsimplify, oo, preorder_traversal, Rational, rem, S, sign, solve,
-    solveset, Symbol, together, Union, zoo,
+    Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list, FiniteSet,
+    floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval, lambdify, log, Max,
+    Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S, sign, simplify, sin,
+    solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
+from sympy.polys.polyerrors import BasePolynomialError
+from sympy.simplify.fu import TR8
 from sympy.calculus.util import continuous_domain, function_range, periodicity
 
 from app.equivalence import is_zero, reader, REAL_LETTERS, restricted_parts, same_value
@@ -212,37 +214,53 @@ def _scan_value(function, at: float):
     return value if isinstance(value, (int, float)) and math.isfinite(value) else None
 
 
-def _scanned_sign_changes(expr: Expr, x: Symbol, low: float, high: float) -> list[float]:
-    """Places on [low, high] where a fine numeric scan sees the expression cross zero.
+def _bisect(function, low: float, high: float):
+    f_low = _scan_value(function, low)
+    for _ in range(80):
+        middle = (low + high) / 2
+        f_middle = _scan_value(function, middle)
+        if f_low is None or f_middle is None:
+            return None
+        if (f_low < 0) == (f_middle < 0):
+            low, f_low = middle, f_middle
+        else:
+            high = middle
+    return (low + high) / 2
 
-    Used only to REFUSE: a crossing the exact solver did not report means its set is incomplete.
-    A scan can show a failure; it never proves a pass.
+
+def scanned_roots(expr: Expr, x: Symbol, low: float, high: float) -> list[float]:
+    """Roots on [low, high] seen by a fine numeric scan: crossings, and places where the curve
+    only touches zero (its slope changes sign there).
+
+    The one scan, for every method. It is used only to REFUSE: a root the exact solver did not
+    report means its set is incomplete. A scan can show a failure; it never proves a pass.
     """
     function = lambdify(x, expr, "math")
+    slope = lambdify(x, diff(expr, x), "math")
     step = (high - low) / SCAN
-    crossings = []
-    previous = _scan_value(function, low)
-    for k in range(1, SCAN + 1):
-        at = low + k * step
-        value = _scan_value(function, at)
-        if previous is not None and value is not None and (previous < 0) != (value < 0) and (
-                abs(previous) < 1e6 and abs(value) < 1e6):
-            a, b, f_a = at - step, at, previous
-            for _ in range(60):
-                middle = (a + b) / 2
-                f_middle = _scan_value(function, middle)
-                if f_middle is None:
-                    break
-                if (f_a < 0) == (f_middle < 0):
-                    a, f_a = middle, f_middle
-                else:
-                    b = middle
-            root = (a + b) / 2
-            settled = _scan_value(function, root)
-            if settled is not None and abs(settled) < 1e-6:      # a crossing, not a jump
-                crossings.append(root)
-        previous = value
-    return crossings
+    roots: list[float] = []
+
+    def add(root):
+        if root is None:
+            return
+        value = _scan_value(function, root)
+        if value is not None and abs(value) < 1e-7 and all(abs(root - r) > step / 10 for r in roots):
+            roots.append(root)
+    for k in range(SCAN + 1):
+        a = low + k * step
+        f_a = _scan_value(function, a)
+        if f_a is not None and abs(f_a) < 1e-12:
+            add(a)
+        if k == SCAN:
+            break
+        b = a + step
+        f_b = _scan_value(function, b)
+        g_a, g_b = _scan_value(slope, a), _scan_value(slope, b)
+        if f_a is not None and f_b is not None and (f_a < 0) != (f_b < 0):
+            add(_bisect(function, a, b))
+        if g_a is not None and g_b is not None and (g_a < 0) != (g_b < 0):
+            add(_bisect(slope, a, b))
+    return sorted(roots)
 
 
 def breaks_in(expr: Expr, x: Symbol, domain):
@@ -253,47 +271,232 @@ def breaks_in(expr: Expr, x: Symbol, domain):
     return missing
 
 
-def roots_in(expr: Expr, x: Symbol, domain):
-    """Every root of the expression in the domain, proved complete or an error.
+class CompletenessNotProved(ValueError):
+    """Each root found is a root and the scan saw no other, but "these are ALL the roots" is not
+    proved. Never a pass: a check that needs the whole set reports this outcome instead."""
 
-    The numerator is solved factor by factor. A polynomial factor is settled by algebra; a factor
-    that is never zero (e^x) has no roots; |u| is zero where u is. Any other factor (sin, cos,
-    ln ...) needs a bounded domain, and its exact roots are then checked against a numeric scan:
-    a crossing the solver did not report is an error, never a pass.
+    def __init__(self, roots, why: str):
+        super().__init__(f"completeness not proved: {why}")
+        self.roots = roots
+
+
+WAVES = (sin, cos, tan)
+
+
+def _one_wave(factor: Expr, x: Symbol):
+    """(wave, polynomial in a stand-in for it) when the factor is a polynomial in ONE sin, cos or
+    tan of a multiple of x plus a constant, with nothing else in x; else None."""
+    waves = factor.atoms(*WAVES)
+    if len(waves) != 1:
+        return None
+    [wave] = waves
+    stand_in = Symbol("w_", real=True)
+    swapped = factor.subs(wave, stand_in)
+    try:
+        if x in swapped.free_symbols or Poly(wave.args[0], x).degree() != 1:
+            return None
+        return wave, Poly(swapped, stand_in)
+    except BasePolynomialError:
+        return None
+
+
+def _wave_roots(wave: Expr, poly, x: Symbol, domain):
+    """Every root in a bounded interval of a polynomial in one wave, by an exact argument with a
+    count: the polynomial's real roots r, then every angle with that sine, cosine or tangent,
+    listed from the wave's own period. No solver is asked. None when a step cannot be decided.
+    """
+    if not isinstance(domain, Interval) or not (domain.inf.is_finite and domain.sup.is_finite):
+        return None
+    rate, shift = Poly(wave.args[0], x).all_coeffs()
+    ends = sorted((rate * domain.inf + shift, rate * domain.sup + shift), key=lambda e: float(e))
+    period = pi if wave.func == tan else 2 * pi
+    found = []
+    try:
+        if poly.degree() == 1:
+            values = [-poly.all_coeffs()[1] / poly.all_coeffs()[0]]
+        else:
+            values = list(dict.fromkeys(poly.real_roots()))
+    except (BasePolynomialError, NotImplementedError):
+        return None          # coefficients the root finder cannot order: not proved here
+    for value in values:
+        if wave.func == tan:
+            bases = [atan(value)]
+        else:
+            inside_range = (value >= -1, value <= 1)
+            if any(test not in (True, False, S.true, S.false) for test in inside_range):
+                return None
+            if not all(bool(test) for test in inside_range):
+                continue
+            bases = [asin(value), pi - asin(value)] if wave.func == sin else [
+                acos(value), -acos(value)]
+        for base in bases:
+            first, last = ceiling((ends[0] - base) / period), floor((ends[1] - base) / period)
+            if not (first.is_Integer and last.is_Integer):
+                return None
+            for turn in range(int(first), int(last) + 1):
+                root = simplify((base + turn * period - shift) / rate)
+                inside_domain = domain.contains(root)
+                if inside_domain is S.true:
+                    found.append(root)
+                elif inside_domain is not S.false:
+                    return None
+    return FiniteSet(*found)
+
+
+def _harmonic(factor: Expr, x: Symbol):
+    """a sin(t) + b cos(t) + c, for one angle t and numbers a, b, c, as R sin(t + alpha) + c:
+    one wave, by an identity. None when the factor is not of that form."""
+    waves = factor.atoms(*WAVES)
+    angles = {wave.args[0] for wave in waves}
+    if len(angles) != 1 or {wave.func for wave in waves} != {sin, cos}:
+        return None
+    [angle] = angles
+    s_, c_ = Symbol("s_", real=True), Symbol("c_", real=True)
+    try:
+        poly = Poly(factor.subs({sin(angle): s_, cos(angle): c_}), s_, c_)
+    except BasePolynomialError:
+        return None
+    a, b, c = poly.coeff_monomial(s_), poly.coeff_monomial(c_), poly.coeff_monomial(1)
+    if poly.total_degree() != 1 or any(v.free_symbols or v.is_real is not True for v in (a, b, c)):
+        return None
+    return sqrt(a**2 + b**2) * sin(angle + atan2(b, a)) + c
+
+
+def _whole_multiples(top: Expr, x: Symbol):
+    """(the numerator in a letter t, the rate g) with x = t/g chosen so that every angle is a
+    whole multiple of t plus a constant, which is what the double-angle identities need (in
+    degrees the angles read pi x/90 and pi x/180). None when the rates have no common measure."""
+    try:
+        rates = [Poly(wave.args[0], x).all_coeffs()[0] for wave in top.atoms(*WAVES)
+                 if x in wave.args[0].free_symbols and Poly(wave.args[0], x).degree() == 1]
+    except BasePolynomialError:
+        return None
+    if not rates:
+        return None
+    ratios = [nsimplify(rate / rates[0]) for rate in rates]
+    if not all(ratio.is_Rational for ratio in ratios):
+        return None
+    common = ilcm(1, *[int(ratio.q) for ratio in ratios])
+    rate = rates[0] / common
+    t = Symbol("t_", real=True)
+    return top.subs(x, t / rate), t, rate
+
+
+def _reduced(top: Expr, x: Symbol):
+    """The numerator, then identically equal forms whose factors each use one wave: tan written
+    as sin over cos, sin 2x written out, sin^2 as 1 - cos^2 (and the other way). Every step is
+    an identity (checked), so the roots are the same."""
+    yield top
+    if not top.has(*WAVES):
+        return
+    plain = fraction(together(top.replace(tan, lambda angle: sin(angle) / cos(angle))))[0]
+    forms = [plain, TR8(plain)]          # TR8: products of waves as sums (2 sin x cos x = sin 2x)
+    scaled = _whole_multiples(plain, x)
+    if scaled is not None:
+        in_t, t, rate = scaled
+        wider = expand_trig(in_t)
+        for form in [wider] + [
+                expand(wider.subs(first(angle) ** 2, 1 - second(angle) ** 2))
+                for angle in {wave.args[0] for wave in wider.atoms(sin, cos)}
+                for first, second in ((sin, cos), (cos, sin))]:
+            forms.append(form.subs(t, rate * x))
+    for form in forms:
+        if form is not top:
+            yield form
+
+
+def roots_in(expr: Expr, x: Symbol, domain):
+    """Every root of the expression in the domain, PROVED complete, or an error.
+
+    The numerator is solved factor by factor, and "these are all the roots" is certified only
+    where it is proved: a polynomial factor (algebra); a factor that is never zero (e^x); |u|
+    (zero where u is); a polynomial in one sin, cos or tan of a multiple of x, on a bounded
+    interval (the wave's own period lists every root, with no solver). The numerator is first
+    tried in identically equal forms that reduce it to such factors.
+
+    Any other factor (waves mixed together, ln, e^x with x beside it) is still solved, each root
+    is a root, and a numeric scan may show the set is short (an error). But that is not a proof,
+    so the result is ``CompletenessNotProved``, which carries the roots found: never a pass.
     """
     if is_zero(expr):
         raise ValueError("it is zero everywhere, not at a finite set of values")
     top = fraction(together(expr))[0]
-    found = S.EmptySet
+    # First, a proof: the numerator, or an identically equal form of it, whose every factor is
+    # settled without the solver. Only when no form can be proved is the solver asked at all.
+    found, unproved = None, None
+    for form in _reduced(top, x):
+        found, unproved = _factor_roots(form, x, domain, solver=False)
+        if found is not None:
+            break
+    if found is None:
+        failure = None
+        for form in _reduced(top, x):          # the solver settles some forms and not others
+            try:
+                found, unproved = _factor_roots(form, x, domain, solver=True)
+                break
+            except CompletenessNotProved:
+                raise
+            except ValueError as err:
+                failure = failure or err
+        if found is None:
+            raise failure
+    undefined = breaks_in(expr, x, domain)
+    roots = FiniteSet(*[root for root in found if root not in undefined])
+    if unproved is not None:
+        raise CompletenessNotProved(roots, unproved)
+    return roots
+
+
+def _factor_roots(top: Expr, x: Symbol, domain, solver: bool):
+    """(the roots of every factor, None) when every factor is proved; with ``solver``, a factor
+    that cannot be proved is solved and scanned, giving (the roots found, why they are not proved
+    complete); without it, (None, None) as soon as one factor cannot be proved."""
+    found, unproved = S.EmptySet, None
     for factor, _power in factor_list(top)[1]:
         if x not in factor.free_symbols or factor.is_nonzero:
             continue
         inside = factor.args[0] if isinstance(factor, Abs) else factor
+        if inside.is_polynomial(x):
+            part = solveset(inside, x, domain)
+            if part is not S.EmptySet and not part.is_FiniteSet:
+                raise ValueError("the roots are not a finite set of values: declare a domain or "
+                                 "interval on which they are")
+            found = found | part
+            continue
+        one_wave = _one_wave(inside, x) or _one_wave(_harmonic(inside, x) or inside, x)
+        part = _wave_roots(*one_wave, x, domain) if one_wave else None
+        if part is not None:
+            found = found | part
+            continue
+        if not solver:
+            return None, None
         part = solveset(inside, x, domain)
         if part is not S.EmptySet and not part.is_FiniteSet:
             raise ValueError("the roots are not a finite set of values: declare a domain or "
                              "interval on which they are")
-        if not inside.is_polynomial(x):
-            bounded = domain.inf.is_finite and domain.sup.is_finite
-            # sin, ln, e^x and the like can have roots no algebra finds: a bounded interval is
-            # needed. Roots and powers alone are algebra; they are still scanned over a wide
-            # window, which can only refuse.
-            if not bounded and inside.has(Function) and not all(
-                    isinstance(part_, Abs) for part_ in inside.atoms(Function)):
-                raise ValueError("declare a domain or interval: the engine can only prove it "
-                                 "has every root of this on a bounded interval")
-            low = float(domain.inf) if domain.inf.is_finite else -1000.0
-            high = float(domain.sup) if domain.sup.is_finite else 1000.0
-            exact = [float(root) for root in part]
-            tolerance = (high - low) / SCAN
-            for crossing in _scanned_sign_changes(inside, x, low, high):
-                if domain.contains(nsimplify(crossing)) is S.false:
-                    continue
-                if all(abs(crossing - root) > tolerance for root in exact):
-                    raise ValueError("could not prove that every root on the interval was found")
+        bounded = domain.inf.is_finite and domain.sup.is_finite
+        # sin, ln, e^x and the like can have roots no algebra finds: a bounded interval is
+        # needed. Roots and powers alone are algebra; they are still scanned over a wide window.
+        if not bounded and inside.has(Function) and not all(
+                isinstance(part_, Abs) for part_ in inside.atoms(Function)):
+            raise ValueError("declare a domain or interval: the engine can only look for every "
+                             "root of this on a bounded interval")
+        low = float(domain.inf) if domain.inf.is_finite else -1000.0
+        high = float(domain.sup) if domain.sup.is_finite else 1000.0
+        exact = [float(root) for root in part]
+        tolerance = (high - low) / SCAN
+        # The scan can only refuse: a root the solver did not report means its set is short.
+        for crossing in scanned_roots(inside, x, low, high):
+            if domain.contains(nsimplify(crossing)) is S.false:
+                continue
+            if all(abs(crossing - root) > tolerance for root in exact):
+                raise ValueError("the solver missed a root that a numeric scan can see")
+        if inside.has(Function) and not all(
+                isinstance(part_, Abs) for part_ in inside.atoms(Function)):
+            unproved = (f"no proof that {inside} has no other root in the interval (each root "
+                        "given is checked, and a numeric scan found no other)")
         found = found | part
-    undefined = breaks_in(expr, x, domain)
-    return FiniteSet(*[root for root in found if root not in undefined])
+    return found, unproved
 
 
 def real_here(expr: Expr, values: dict | None = None, what: str = "the expression") -> Expr:
@@ -475,12 +678,18 @@ def derivative_roots(check: dict) -> str | None:
     function = read(check["function"])
     # Only where the function itself is defined: ln(x) - x^2/2 has no stationary point at -1.
     # A corner (|x| at 0) is not a stationary point: the gradient is not defined there.
-    found = roots_in(differentiate(function, x, order), x,
-                     written_domain(check["function"], x, _interval(check)))
+    gap = None
+    try:
+        found = roots_in(differentiate(function, x, order), x,
+                         written_domain(check["function"], x, _interval(check)))
+    except CompletenessNotProved as not_proved:
+        gap, found = not_proved, not_proved.roots
     given = [read(s) for s in check["solutions"]]
     # Compared as sets, by value: every root is given and every given value is a root.
     if all(any(same(e, g) for g in given) for e in found) and all(
             any(same(g, e) for e in found) for g in given):
+        if gap is not None:
+            raise gap       # every value given is a root, but "all of them" is not proved
         return None
     name = "derivative" if order == 1 else f"derivative of order {order}"
     return f"{check['solutions']} are not where the {name} of {check['function']} is zero"

@@ -153,6 +153,13 @@ Sequences and series kinds (`app/sequences.py`): `binomial`, `choose`, `sequence
 fractions, adds a sum term by term and finds the terms of an arithmetic or geometric sequence. A
 sum to infinity or a binomial approximation outside its condition is an error.
 
+Trigonometry kinds (`app/trigonometry.py`): `triangle` (the engine chooses the sine rule, cosine
+rule or area formula; the ambiguous case must say which triangle), `sector` (arc length, area,
+perimeter, segment) and `trig_graph` (period, amplitude, greatest and least value of one wave).
+Angles carry their unit, degrees or radians. `trig_solve` gives exactly the solutions of an equation in an
+interval and proves the set complete against a numeric scan; `harmonic_form` writes a cos x + b sin x
+as R cos(x - alpha) and its relatives; `small_angle` substitutes the small-angle approximations.
+
 `equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
 multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
 is the same decision in Python.

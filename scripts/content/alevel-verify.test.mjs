@@ -821,6 +821,49 @@ test('a fact can be proved by a sequence check, including how a sequence behaves
   assert.ok(schemaOk(item), JSON.stringify(validators.item.errors));
 });
 
+// Trigonometry, part A (services/maths/app/trigonometry.py): triangles, sectors and graphs.
+test('triangle, sector and graph items send what the question gives and what to find', () => {
+  const cases = [
+    [{ method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'c' }, 'sqrt(39)'],
+    [{ method: 'triangle', a: '3', b: '4', c: '5', find: 'area' }, '6'],
+    [
+      { method: 'triangle', a: '7', b: '10', A: '30', unit: 'degrees', case: 'obtuse', find: 'B' },
+      '134.4',
+    ],
+    [{ method: 'sector', radius: '6', angle: 'pi/3', unit: 'radians', find: 'arc_length' }, '2pi'],
+    [{ method: 'sector', radius: '5', arc_length: '6', unit: 'radians', find: 'angle' }, '1.2'],
+    [{ method: 'trig_graph', function: '3 + 2sin(4x)', unit: 'degrees', find: 'period' }, '90'],
+  ];
+  for (const [verify, value] of cases) {
+    const item = numeric(verify, { value });
+    assert.ok(
+      schemaOk(item),
+      `${JSON.stringify(verify)} ${JSON.stringify(validators.item.errors)}`,
+    );
+    const { method, ...fields } = verify;
+    assert.deepEqual(check(item), [{ id: 'n-1', kind: method, ...fields, answer: value }]);
+  }
+  const rounded = numeric(
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'A' },
+    { value: '43.9', decimal_places: 1 },
+  );
+  assert.ok(schemaOk(rounded), JSON.stringify(validators.item.errors));
+  assert.equal(check(rounded)[0].decimal_places, 1);
+  const wrong = [
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'turns', find: 'c' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', find: 'd' },
+    { method: 'triangle', a: '5', b: '7', C: '60', unit: 'degrees', case: 'wide', find: 'c' },
+    { method: 'sector', radius: '6', angle: 'pi/3', find: 'area' },
+    { method: 'sector', radius: '6', angle: 'pi/3', unit: 'radians', find: 'volume' },
+    { method: 'trig_graph', function: 'sin(x)', unit: 'degrees', find: 'wavelength' },
+    { method: 'trig_graph', function: 'sin(x)', find: 'period' },
+  ];
+  for (const verify of wrong) {
+    assert.equal(schemaOk(numeric(verify, { value: '1' })), false, JSON.stringify(verify));
+  }
+});
+
 // Codex review of the train with #493: content checking and live marking must agree.
 test('the answer form is sent with every computed method, and the model answer is put through live marking', () => {
   const item = worked(
@@ -934,4 +977,113 @@ test('model-solution steps are read the way the answer was: e as Euler’s numbe
     steps: ['2x = 4', 'x = 2'],
   };
   assert.deepEqual(check(plain)[1].expected, { solutions: ['2'] });
+});
+
+// Trigonometry, part B (services/maths/app/trigonometry.py): equations, R cos(x - alpha), small angles.
+test('trig equation, harmonic form and small-angle items send the question as written', () => {
+  const solve = worked(
+    {
+      method: 'trig_solve',
+      equation: 'sin(x) = 1/3',
+      interval: ['0', '360'],
+      unit: 'degrees',
+      decimal_places: 1,
+    },
+    { solutions: ['19.5', '160.5'] },
+  );
+  assert.ok(schemaOk(solve), JSON.stringify(validators.item.errors));
+  assert.deepEqual(check(solve), [
+    {
+      id: 'w-1',
+      kind: 'trig_solve',
+      equation: 'sin(x) = 1/3',
+      interval: ['0', '360'],
+      unit: 'degrees',
+      decimal_places: 1,
+      solutions: ['19.5', '160.5'],
+    },
+  ]);
+  assert.ok(
+    schemaOk(
+      worked(
+        {
+          method: 'trig_solve',
+          equation: 'sin(x) = 0',
+          interval: ['0', '2pi'],
+          unit: 'radians',
+          ends: 'open',
+        },
+        { solutions: ['pi'] },
+      ),
+    ),
+  );
+  const harmonic = numeric(
+    {
+      method: 'harmonic_form',
+      expression: '3cos(x) + 4sin(x)',
+      target: 'cos_minus',
+      unit: 'degrees',
+      find: 'alpha',
+    },
+    { value: '53.13', decimal_places: 2 },
+  );
+  assert.ok(schemaOk(harmonic), JSON.stringify(validators.item.errors));
+  assert.equal(check(harmonic)[0].kind, 'harmonic_form');
+  const limit = numeric(
+    { method: 'small_angle', expression: '(1 - cos(4x))/(x sin(3x))' },
+    { value: '8/3' },
+  );
+  assert.ok(schemaOk(limit), JSON.stringify(validators.item.errors));
+  const approximation = worked(
+    { method: 'small_angle', expression: 'cos(2x)' },
+    { expression: '1 - 2x^2' },
+  );
+  assert.ok(schemaOk(approximation), JSON.stringify(validators.item.errors));
+  assert.equal(check(approximation)[0].answer, '1 - 2x^2');
+  const wrong = [
+    worked(
+      { method: 'trig_solve', equation: 'sin(x) = 0', interval: ['0', '360'] },
+      { solutions: ['0'] },
+    ),
+    worked(
+      { method: 'trig_solve', equation: 'sin(x) = 0', interval: ['0'], unit: 'degrees' },
+      { solutions: ['0'] },
+    ),
+    worked(
+      {
+        method: 'trig_solve',
+        equation: 'sin(x) = 0',
+        interval: ['0', '360'],
+        unit: 'degrees',
+        ends: 'ajar',
+      },
+      { solutions: ['0'] },
+    ),
+    worked(
+      { method: 'trig_solve', equation: 'sin(x) = 0', interval: ['0', '360'], unit: 'degrees' },
+      { solutions: ['0'] },
+      { steps: ['x', 'x'] },
+    ),
+    numeric(
+      {
+        method: 'harmonic_form',
+        expression: '3cos(x) + 4sin(x)',
+        target: 'tan_plus',
+        unit: 'degrees',
+        find: 'R',
+      },
+      { value: '5' },
+    ),
+    numeric(
+      {
+        method: 'harmonic_form',
+        expression: '3cos(x) + 4sin(x)',
+        target: 'cos_minus',
+        unit: 'degrees',
+      },
+      { value: '5' },
+    ),
+    numeric({ method: 'small_angle' }, { value: '1' }),
+  ];
+  for (const item of wrong) assert.equal(schemaOk(item), false, JSON.stringify(item.verify));
 });

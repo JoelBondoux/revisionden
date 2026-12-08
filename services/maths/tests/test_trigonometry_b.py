@@ -1,0 +1,371 @@
+"""Trigonometry checks, part B (A-Level E2, E6, E7): equations in an interval, the form
+R cos(x - alpha), and small-angle approximations."""
+import math
+import random
+
+import pytest
+
+from app.content_check import run_check
+
+
+def ok(kind: str, **check) -> bool:
+    return run_check({"id": "t", "kind": kind, **check})["ok"]
+
+
+def error(kind: str, **check) -> str:
+    result = run_check({"id": "t", "kind": kind, **check})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+DEG = {"interval": ["0", "360"], "unit": "degrees"}
+RAD = {"interval": ["0", "2pi"], "unit": "radians"}
+
+
+# --- trig_solve -------------------------------------------------------------------------------
+
+def test_every_solution_in_the_interval_and_no_other():
+    assert ok("trig_solve", equation="sin(x) = 1/2", **DEG, solutions=["30", "150"])
+    assert not ok("trig_solve", equation="sin(x) = 1/2", **DEG, solutions=["30"])
+    assert not ok("trig_solve", equation="sin(x) = 1/2", **DEG, solutions=["30", "150", "390"])
+    assert not ok("trig_solve", equation="sin(x) = 1/2", **DEG, solutions=["30", "210"])
+    assert ok("trig_solve", equation="cos(x) = -1/2", **RAD, solutions=["2pi/3", "4pi/3"])
+    assert ok("trig_solve", equation="tan(x) = 1", **DEG, solutions=["45", "225"])
+    assert ok("trig_solve", equation="sin(x) = 1/2", interval=["-180", "180"], unit="degrees",
+              solutions=["30", "150"])
+
+
+def test_multiples_of_the_angle_and_shifted_angles():
+    assert ok("trig_solve", equation="sin(2x) = 1/2", **DEG, solutions=["15", "75", "195", "255"])
+    assert ok("trig_solve", equation="cos(x - 30) = 1/2", **DEG, solutions=["90", "330"])
+    assert ok("trig_solve", equation="tan(3x) = 0", interval=["0", "90"], unit="degrees",
+              solutions=["0", "60"])
+    assert ok("trig_solve", equation="cos(2x) = 0", **RAD,
+              solutions=["pi/4", "3pi/4", "5pi/4", "7pi/4"])
+
+
+def test_quadratics_in_sin_cos_and_tan():
+    assert ok("trig_solve", equation="2sin(x)^2 - sin(x) - 1 = 0", **DEG,
+              solutions=["90", "210", "330"])
+    assert ok("trig_solve", equation="2cos(x)^2 = 1 + cos(x)", **DEG,
+              solutions=["0", "120", "240", "360"])
+    assert ok("trig_solve", equation="tan(x)^2 = 3", **DEG, solutions=["60", "120", "240", "300"])
+    assert not ok("trig_solve", equation="2sin(x)^2 - sin(x) - 1 = 0", **DEG,
+                  solutions=["90", "210"])
+
+
+def test_rounded_solutions_must_be_rounded_half_up_and_all_present():
+    third = {"equation": "sin(x) = 1/3", **DEG}
+    assert ok("trig_solve", **third, solutions=["19.5", "160.5"], decimal_places=1)
+    assert not ok("trig_solve", **third, solutions=["19.4", "160.5"], decimal_places=1)
+    assert not ok("trig_solve", **third, solutions=["19.5"], decimal_places=1)
+    assert not ok("trig_solve", **third, solutions=["19.47", "160.53"], decimal_places=1)
+    assert ok("trig_solve", equation="3cos(x) = 2", **RAD, solutions=["0.841", "5.44"],
+              significant_figures=3)
+    assert ok("trig_solve", equation="tan(x) = 2", **DEG, solutions=["63.4", "243.4"],
+              decimal_places=1)
+
+
+def test_the_ends_of_the_interval_are_closed_unless_the_item_says_otherwise():
+    zero = {"equation": "sin(x) = 0", **DEG}
+    assert ok("trig_solve", **zero, solutions=["0", "180", "360"])
+    assert ok("trig_solve", **zero, ends="open", solutions=["180"])
+    assert ok("trig_solve", **zero, ends="left_open", solutions=["180", "360"])
+    assert ok("trig_solve", **zero, ends="right_open", solutions=["0", "180"])
+    assert not ok("trig_solve", **zero, ends="open", solutions=["0", "180", "360"])
+    # A rounded answer within rounding of an end needs the item to say whether the end counts.
+    near = {"equation": "sin(x) = 0.0001", **DEG, "solutions": ["0.0", "180.0"],
+            "decimal_places": 1}
+    assert "ends" in error("trig_solve", **near)
+    assert ok("trig_solve", **near, ends="closed")
+
+
+def test_a_root_must_satisfy_the_equation_as_written():
+    # Multiplying sin(x)/cos(x) = 2sin(x) through by cos(x) is fine, but tan(x) = sin(x)/cos(x)
+    # style equations must not pick up points where the written equation is not defined.
+    written = {"equation": "sin(x)cos(x)/cos(x) = 0", **DEG}
+    assert ok("trig_solve", **written, solutions=["0", "180", "360"])
+    assert ok("trig_solve", equation="sin(2x)/cos(x) = 0", **DEG, solutions=["0", "180", "360"])
+    assert not ok("trig_solve", equation="sin(2x)/cos(x) = 0", **DEG,
+                  solutions=["0", "90", "180", "270", "360"])
+    assert ok("trig_solve", equation="tan(x) = 2sin(x)", **DEG,
+              solutions=["0", "60", "180", "300", "360"])
+
+
+@pytest.mark.parametrize("bad", [
+    {"equation": "sin(x) = 1/2", "unit": "degrees"},
+    {"equation": "sin(x) = 1/2", "interval": ["0", "360"]},
+    {"equation": "sin(x) = 1/2", "interval": ["360", "0"], "unit": "degrees"},
+    {"equation": "sin(x) = 1/2", "interval": ["0"], "unit": "degrees"},
+    {"equation": "sin(x)", "interval": ["0", "360"], "unit": "degrees"},
+    {"equation": "sin(x) = sin(x)", "interval": ["0", "360"], "unit": "degrees"},
+    {"equation": "sin(x) = x/90", "interval": ["0", "360"], "unit": "degrees"},
+    {"equation": "sin(x) = k", "interval": ["0", "360"], "unit": "degrees"},
+    {"equation": "sin(x) = 1/2", "interval": ["0", "360"], "unit": "degrees", "ends": "ajar"},
+    {"equation": "sin(x) = 1/2", "interval": ["0", "360"], "unit": "degrees",
+     "decimal_places": 1, "significant_figures": 3},
+])
+def test_an_equation_the_engine_cannot_settle_is_an_error(bad):
+    error("trig_solve", solutions=["30", "150"], **bad)
+
+
+def test_an_equation_with_no_solution_in_the_interval_has_none():
+    assert not ok("trig_solve", equation="sin(x) = 2", **DEG, solutions=["30"])
+    assert not ok("trig_solve", equation="sin(x) = 1/2", interval=["200", "300"],
+                  unit="degrees", solutions=["210"])
+
+
+def test_property_solutions_match_a_brute_force_scan():
+    rng = random.Random(20261214)
+    for _ in range(40):
+        name = rng.choice(["sin", "cos", "tan"])
+        multiple, shift = rng.choice([1, 2, 3]), rng.choice([0, 20, 45])
+        target = rng.choice(["1/2", "-1/2", "0.3", "-0.8", "1", "0"])
+        if name == "tan":
+            target = rng.choice(["1", "-2", "0.5"])
+        equation = f"{name}({multiple}x + {shift}) = {target}"
+        value = eval(target.replace("/", "/"))       # noqa: S307 (a fixed list of fractions)
+        def f(angle):
+            return getattr(math, name)(math.radians(multiple * angle + shift)) - value
+        # Brute force: scan the interval finely for sign changes that are real crossings.
+        scan, step = [], 0.01
+        for k in range(1, int(360 / step) - 1):
+            a, b = k * step, (k + 1) * step
+            if f(a) == 0 or f(a) * f(b) < 0 and abs(f(a)) < 1 and abs(f(b)) < 1:
+                scan.append((a + b) / 2)
+        result = run_check({"id": "p", "kind": "trig_solve", "equation": equation,
+                            "interval": ["0.005", "359.985"], "unit": "degrees",
+                            "solutions": [f"{round(s, 1)}" for s in scan], "decimal_places": 1,
+                            "ends": "closed"})
+        if any(abs(round(s, 1) * 10 % 1 - 0.5) < 0.02 for s in scan):
+            continue        # a scan value on a rounding edge proves nothing either way
+        assert result["ok"], (equation, scan, result)
+        if scan:
+            assert not ok("trig_solve", equation=equation, interval=["0.005", "359.985"],
+                          unit="degrees", solutions=[f"{round(s, 1)}" for s in scan[:-1]] or ["1"],
+                          decimal_places=1, ends="closed")
+
+
+# --- harmonic_form ----------------------------------------------------------------------------
+
+def test_r_and_alpha_for_each_form():
+    assert ok("harmonic_form", expression="3cos(x) + 4sin(x)", target="cos_minus", unit="degrees",
+              find="R", answer="5")
+    assert ok("harmonic_form", expression="3cos(x) + 4sin(x)", target="cos_minus", unit="degrees",
+              find="alpha", answer="53.13", decimal_places=2)
+    assert ok("harmonic_form", expression="3cos(x) + 4sin(x)", target="sin_plus", unit="degrees",
+              find="alpha", answer="36.87", decimal_places=2)
+    assert ok("harmonic_form", expression="cos(x) + sin(x)", target="cos_minus", unit="radians",
+              find="alpha", answer="pi/4")
+    assert ok("harmonic_form", expression="cos(x) + sin(x)", target="sin_plus", unit="radians",
+              find="R", answer="sqrt(2)")
+    assert ok("harmonic_form", expression="sqrt(3)cos(x) - sin(x)", target="cos_plus",
+              unit="degrees", find="alpha", answer="30")
+    assert ok("harmonic_form", expression="sin(x) - sqrt(3)cos(x)", target="sin_minus",
+              unit="degrees", find="alpha", answer="60")
+    assert not ok("harmonic_form", expression="3cos(x) + 4sin(x)", target="cos_minus",
+                  unit="degrees", find="alpha", answer="36.87", decimal_places=2)
+
+
+def test_greatest_and_least_values():
+    wave = {"expression": "5cos(x) + 12sin(x) + 2", "target": "cos_minus", "unit": "degrees"}
+    assert ok("harmonic_form", **wave, find="maximum", answer="15")
+    assert ok("harmonic_form", **wave, find="minimum", answer="-11")
+    assert ok("harmonic_form", **wave, find="R", answer="13")
+
+
+@pytest.mark.parametrize("bad", [
+    {"expression": "3cos(x) - 4sin(x)", "target": "cos_minus"},     # alpha would not be acute
+    {"expression": "3cos(x) + 4sin(x)", "target": "cos_plus"},
+    {"expression": "3cos(x) + 4sin(x)", "target": "sin_minus"},
+    {"expression": "3cos(x)", "target": "cos_minus"},
+    {"expression": "3cos(x) + 4sin(2x)", "target": "cos_minus"},
+    {"expression": "3cos(x)^2 + 4sin(x)", "target": "cos_minus"},
+    {"expression": "3cos(x) + 4sin(x) + x", "target": "cos_minus"},
+    {"expression": "3cos(x) + 4sin(x)", "target": "tan_plus"},
+    {"expression": "k cos(x) + 4sin(x)", "target": "cos_minus"},
+])
+def test_a_form_that_does_not_fit_is_an_error(bad):
+    error("harmonic_form", unit="degrees", find="alpha", answer="1", **bad)
+    assert "unit" in error("harmonic_form", expression="3cos(x) + 4sin(x)", target="cos_minus",
+                           find="alpha", answer="1")
+    assert "find" in error("harmonic_form", expression="3cos(x) + 4sin(x)", target="cos_minus",
+                           unit="degrees", find="beta", answer="1")
+
+
+def test_property_the_form_really_equals_the_expression():
+    from app.trigonometry import VALUES
+
+    rng = random.Random(20261215)
+    signs = {"cos_minus": (1, 1), "cos_plus": (1, -1), "sin_plus": (1, 1), "sin_minus": (-1, 1)}
+    for _ in range(60):
+        form = rng.choice(list(signs))
+        p, q = rng.randint(1, 9) * signs[form][0], rng.randint(1, 9) * signs[form][1]
+        given = {"expression": f"({p})*cos(x) + ({q})*sin(x)", "target": form, "unit": "radians"}
+        big = float(VALUES["harmonic_form"]({**given, "find": "R"}))
+        alpha = float(VALUES["harmonic_form"]({**given, "find": "alpha"}))
+        assert 0 < alpha < math.pi / 2
+        for angle in (0.3, 1.7, 4.1):
+            rebuilt = {"cos_minus": big * math.cos(angle - alpha),
+                       "cos_plus": big * math.cos(angle + alpha),
+                       "sin_plus": big * math.sin(angle + alpha),
+                       "sin_minus": big * math.sin(angle - alpha)}[form]
+            assert rebuilt == pytest.approx(p * math.cos(angle) + q * math.sin(angle), abs=1e-9)
+
+
+# --- small_angle ------------------------------------------------------------------------------
+
+def test_small_angle_approximations_are_substituted_by_the_engine():
+    assert ok("small_angle", expression="(1 - cos(4x))/(x sin(3x))", answer="8/3")
+    assert ok("small_angle", expression="sin(2x) + tan(3x)", answer="5x")
+    assert ok("small_angle", expression="cos(2x)", answer="1 - 2x^2")
+    assert ok("small_angle", expression="(sin(3x) + 4cos(x))", answer="4 + 3x - 2x^2")
+    assert ok("small_angle", expression="tan(2x)/sin(5x)", answer="2/5")
+    assert not ok("small_angle", expression="(1 - cos(4x))/(x sin(3x))", answer="4/3")
+    assert not ok("small_angle", expression="cos(2x)", answer="1 - x^2/2")
+    assert ok("small_angle", expression="(1 - cos(4x))/(x sin(3x))", answer="2.67",
+              decimal_places=2)
+
+
+@pytest.mark.parametrize("expression", [
+    "sin(x + 1)", "cos(x^2)", "sin(x)", "x^2 + 1", "sin(k x)", "sin(y)",
+])
+def test_only_sin_cos_and_tan_of_a_multiple_of_the_angle_are_replaced(expression):
+    if expression == "sin(x)":
+        assert ok("small_angle", expression=expression, answer="x")
+    else:
+        error("small_angle", expression=expression, answer="1")
+
+
+def test_property_the_approximation_is_close_for_a_small_angle():
+    from app.calculus import letter
+    from app.trigonometry import small_angle_approximation
+
+    x = letter("x")
+    for expression, true in [
+        ("(1 - cos(4x))/(x sin(3x))", lambda a: (1 - math.cos(4 * a)) / (a * math.sin(3 * a))),
+        ("sin(2x) + tan(3x)", lambda a: math.sin(2 * a) + math.tan(3 * a)),
+        ("cos(2x) + sin(x)", lambda a: math.cos(2 * a) + math.sin(a)),
+        ("tan(2x)/sin(5x)", lambda a: math.tan(2 * a) / math.sin(5 * a)),
+    ]:
+        approximation = small_angle_approximation({"expression": expression})
+        for angle in (0.01, -0.02):
+            assert float(approximation.subs(x, angle)) == pytest.approx(true(angle), abs=1e-3)
+
+
+# --- assumptions audit (2026-12-08): what bounds the work; non-numbers; one scan ----------------
+
+def _refused(kind: str, **check) -> str:
+    result = run_check({"id": "t", "kind": kind, **check})
+    assert not result["ok"] and result["error"].startswith("could not check"), result
+    return result["error"]
+
+
+def test_an_equation_too_large_to_solve_is_refused_before_any_solving():
+    import time
+    degrees = {"unit": "degrees", "interval": ["0", "360"], "solutions": ["30"]}
+    start = time.monotonic()
+    # 1000 turns of the wave in the interval: thousands of solutions, far too fine for the scan.
+    assert "too many turns" in _refused("trig_solve", equation="sin(1000x) = 1/2", **degrees)
+    assert "too many turns" in _refused("trig_solve", equation="sin(x) = 1/2", unit="degrees",
+                                        interval=["0", "360000"], solutions=["30"])
+    assert "powers above" in _refused("trig_solve", equation="sin(x)^20 + cos(3x)^15 = 1/2",
+                                      **degrees)
+    assert "multiple of" in _refused("trig_solve", equation="sin(x^2) = 1/2", unit="radians",
+                                     interval=["0", "3"], solutions=["1"])
+    assert time.monotonic() - start < 5
+    # Ordinary equations are far inside the limits.
+    assert run_check({"id": "t", "kind": "trig_solve", "equation": "3sin(x)^2 - 2cos(x) = 2",
+                      "unit": "degrees", "interval": ["0", "360"], "decimal_places": 1,
+                      "solutions": ["70.5", "289.5", "180"]})["ok"]
+    assert run_check({"id": "t", "kind": "trig_solve", "equation": "sin(3x) = 1/2",
+                      "unit": "degrees", "interval": ["0", "180"],
+                      "solutions": ["10", "50", "130", "170"]})["ok"]
+
+
+@pytest.mark.parametrize("kind, check", [
+    ("trig_solve", {"equation": "sin(x) = 1/2 + 1/0", "interval": ["0", "360"],
+                    "solutions": ["30", "150"], "unit": "degrees"}),
+    ("trig_solve", {"equation": "sin(x) = 1/2", "interval": ["1/0", "360"],
+                    "solutions": ["30", "150"], "unit": "degrees"}),
+    ("trig_solve", {"equation": "sin(x) = 1/2", "interval": ["0", "360"],
+                    "solutions": ["30", "1/0"], "unit": "degrees"}),
+    ("harmonic_form", {"expression": "3cos(x) + 4sin(x) + 1/0", "target": "cos_minus",
+                       "find": "R", "answer": "5", "unit": "degrees"}),
+    ("harmonic_form", {"expression": "3cos(x) + 4sin(x)", "target": "cos_minus", "find": "R",
+                       "answer": "1/0", "unit": "degrees"}),
+    ("small_angle", {"expression": "sin(2x)/x + 1/0", "answer": "2"}),
+    ("small_angle", {"expression": "sin(2x)/x", "answer": "2 + 0/0"}),
+])
+def test_a_value_that_is_not_a_number_is_refused_in_every_trig_b_input(kind, check):
+    assert "not a number" in _refused(kind, **check)
+
+
+def test_there_is_one_numeric_scan_and_one_root_finder():
+    from pathlib import Path
+    source = (Path(__file__).resolve().parents[1] / "app" / "trigonometry.py").read_text()
+    assert "lambdify" not in source and "solveset(" not in source
+    assert "roots_in(" in source and "scanned_roots(" in source
+
+
+# --- completeness is proved or it is not claimed (lead ruling, 2026-12-08) ----------------------
+
+def _outcome(kind: str, **check) -> dict:
+    return run_check({"id": "t", "kind": kind, **check})
+
+
+def test_all_the_roots_is_certified_only_when_it_is_proved():
+    degrees = {"unit": "degrees", "interval": ["0", "360"]}
+    # One wave, or a polynomial in one wave: every root follows from the wave's own period.
+    assert _outcome("trig_solve", equation="sin(x) = 1/2", solutions=["30", "150"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="2cos(x)^2 - cos(x) - 1 = 0",
+                    solutions=["0", "120", "240", "360"], **degrees)["ok"]
+    # Reduced to one wave by an identity: sin 2x = cos x is cos x (2 sin x - 1) = 0.
+    assert _outcome("trig_solve", equation="sin(2x) = cos(x)",
+                    solutions=["30", "90", "150", "270"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="3sin(x)^2 - 2cos(x) = 2", decimal_places=1,
+                    solutions=["70.5", "289.5", "180"], **degrees)["ok"]
+
+
+def test_a_mixed_equation_is_checked_but_not_certified_complete():
+    degrees = {"unit": "degrees", "interval": ["0", "360"]}
+    # sin x + sin 3x = cos x does not reduce to one wave by the identities the engine tries.
+    mixed = "sin(x) + sin(3x) = cos(x)"
+    every = ["15", "75", "90", "195", "255", "270"]
+    # The right set: each root is verified and the scan finds no other, but that is not a proof.
+    result = _outcome("trig_solve", equation=mixed, solutions=every, **degrees)
+    assert not result["ok"] and result["error"].startswith("completeness not proved")
+    assert result.get("outcome") == "completeness_not_proved"
+    # A wrong or short set is still plainly wrong: sampling may disprove.
+    for wrong in (every[:-1], every + ["300"], ["16"] + every[1:]):
+        result = _outcome("trig_solve", equation=mixed, solutions=wrong, **degrees)
+        assert not result["ok"] and "are not the solutions" in result["error"], result
+        assert "outcome" not in result
+    # The R sin(x + alpha) form and products of waves ARE reduced to one wave, so are proved.
+    assert _outcome("trig_solve", equation="sin(x) + cos(x) = 1", solutions=["0", "90", "360"],
+                    **degrees)["ok"]
+    assert _outcome("trig_solve", equation="2sin(x)cos(x) = 1/2",
+                    solutions=["15", "75", "195", "255"], **degrees)["ok"]
+    assert _outcome("trig_solve", equation="tan(x) = 2sin(x)",
+                    solutions=["0", "60", "180", "300", "360"], **degrees)["ok"]
+
+
+def test_stationary_points_are_certified_only_when_proved_complete():
+    # A polynomial gradient, a single wave, and e^x times a polynomial are all proved.
+    assert _outcome("derivative_roots", function="x^3 - 3x", solutions=["1", "-1"])["ok"]
+    assert _outcome("derivative_roots", function="sin(x)", interval=["0", "2pi"],
+                    solutions=["pi/2", "3pi/2"])["ok"]
+    assert _outcome("derivative_roots", function="x*e^x", solutions=["-1"])["ok"]
+    # e^x - 2 is zero at ln 2 and nowhere else, but the engine has no proof of "nowhere else".
+    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+                      solutions=["ln(2)"])
+    assert not result["ok"] and result.get("outcome") == "completeness_not_proved"
+    result = _outcome("derivative_roots", function="e^x - 2x", interval=["0", "2"],
+                      solutions=["1"])
+    assert not result["ok"] and "outcome" not in result
+
+
+def test_an_inverse_needs_its_turning_points_proved_complete():
+    # One to one on the branch cannot rest on an unproved set of turning points.
+    result = _outcome("inverse", function="e^x - 2x", domain=["1", "3"], answer="x")
+    assert not result["ok"] and "completeness not proved" in result["error"]

@@ -24,6 +24,8 @@ Each check has an ``id`` and a ``kind``:
   question; a number asked of one (``find``) takes rounding as ``value`` does.
 - A-Level sequences and series (``app/sequences.py``): ``binomial``, ``choose``, ``sequence``,
   ``series_sum``, ``arithmetic`` and ``geometric``.
+- A-Level trigonometry (``app/trigonometry.py``): ``triangle``, ``sector``, ``trig_graph``,
+  ``trig_solve``, ``harmonic_form`` and ``small_angle``.
 - ``equation``: ``expected`` and ``given``, each one equation; they must define the same
   relation, exactly, and be restricted as written in the same way (``app/equation.py``).
 - ``solve`` and ``value`` take ``euler`` (true: the letter e is Euler's number, so ln(e^3) is 3);
@@ -48,7 +50,7 @@ from sympy import N, Rational, sstr
 
 from app import (
     calculus, complex_numbers, coordinate, equation, facts, functions, partial_fractions,
-    sequences,
+    sequences, trigonometry,
 )
 from app.cs import facts as cs_facts
 from app.equivalence import (
@@ -220,6 +222,7 @@ COMPUTED_VALUES = {
     "parametric_derivative": calculus.parametric_value,
     **coordinate.VALUES,
     **sequences.VALUES,
+    **trigonometry.VALUES,
 }
 
 
@@ -251,7 +254,7 @@ def _computed(kind: str, exact: Callable[[dict], str | None]) -> Callable[[dict]
 # is held to the form the item asks for.
 _METHODS = {
     **calculus.KINDS, **functions.KINDS, **partial_fractions.KINDS, **coordinate.KINDS,
-    **sequences.KINDS,
+    **sequences.KINDS, **trigonometry.KINDS,
 }
 A_LEVEL = {kind: _formed(kind, _computed(kind, work) if kind in COMPUTED_VALUES else work)
            for kind, work in _METHODS.items()}
@@ -277,6 +280,11 @@ def run_check(check: dict) -> dict:
         return {"id": check.get("id"), "ok": False, "error": f"unknown check kind {check.get('kind')!r}"}
     try:
         error = kind(check)
+    except calculus.CompletenessNotProved as err:
+        # A distinct outcome, never a pass: each root given was verified and no other was seen,
+        # but the engine has no proof that these are all of them. It needs a person's approval.
+        return {"id": check.get("id"), "ok": False, "error": str(err),
+                "outcome": "completeness_not_proved"}
     except (ValueError, KeyError, TypeError, ArithmeticError, NotImplementedError) as err:
         error = f"could not check: {err}"
     return {"id": check.get("id"), "ok": True} if error is None else {
