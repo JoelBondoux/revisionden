@@ -19,6 +19,10 @@
     "tier": {
       "enum": ["foundation", "higher"]
     },
+    "tier_flags": {
+      "enum": ["provisional", "checked"],
+      "description": "Whether a person has checked the Higher-only flags of this tree against the source's page images. While provisional, no item in the tree can be verified."
+    },
     "specification": {
       "type": "object",
       "required": ["code", "title", "url"],
@@ -89,6 +93,18 @@
           "type": "boolean",
           "description": "True when the whole topic is assessed only at Higher tier (bold in the DfE subject content type key)."
         },
+        "separate_only": {
+          "type": "boolean",
+          "description": "True when the topic is in the separate science but not in Combined Science (it is in the DfE single-science subject content and not in the combined-science one)."
+        },
+        "board_spec_ref": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The exam board's own section numbers for this topic, when spec_ref holds references to another document (the DfE subject content). May be empty until a person supplies them."
+        },
         "learning_points": {
           "type": "array",
           "description": "The finer skills taught under this topic. Items name one in learning_point. A point with tier \"higher\" is Higher tier only; without a tier it is for both tiers.",
@@ -101,6 +117,10 @@
               },
               "tier": {
                 "enum": ["higher"]
+              },
+              "separate_only": {
+                "type": "boolean",
+                "description": "True when this point is not in Combined Science although its topic is."
               }
             },
             "additionalProperties": false
