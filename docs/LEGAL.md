@@ -106,8 +106,8 @@ hints, so the policies do not change version):
   section number only. Their text is not copied." (Pearson documents are cited by location only.)
 
 - **All rights reserved** (L18, owner request 2026-12-08). The root `LICENSE` file says "©
-  2026 {{RIGHTS_HOLDER}}. All rights reserved." and "RevisionDen is made and owned by
-  {{RIGHTS_HOLDER}}." The code, questions, answers, mark schemes, diagrams, artwork and text may
+  2026 JoelBondoux.net. All rights reserved." and "RevisionDen is made and owned by
+  JoelBondoux.net." The code, questions, answers, mark schemes, diagrams, artwork and text may
   be viewed but not copied, modified, redistributed, sold or used to train, test or evaluate
   machine-learning systems without written permission, and text and data mining is reserved (to
   the extent the law allows). It carves out gov.uk quotations (Crown copyright, Open Government
@@ -115,9 +115,9 @@ hints, so the policies do not change version):
   reproduced; section numbers only), and gives `help@revisionden.com` as the contact. Terms of use
   1.1 section 8 says the same. Every `package.json` is `"private": true` and
   `"license": "UNLICENSED"`. A test (`apps/web/src/features/legal/rightsNotice.test.ts`) guards all
-  of this. `{{RIGHTS_HOLDER}}` is not filled at build: it stays in the repository as written
-  until the product owner confirms, in the session making the change, the trading name to use
-  there (see "No personal details" below). Draft: the solicitor reviews the notice and the text
+  of this. The rights holder is written out as the trading name JoelBondoux.net: the product owner
+  confirmed it in the lead session on 2026-12-08 ("You can say RevisionDen is made and owned by
+  JoelBondoux.net"), and the lead made that change (see "No personal details" below). Draft: the solicitor reviews the notice and the text
   and data mining reservation.
 
 - **Truthful to the code.** Every statement about data must match what the code does today
@@ -126,7 +126,8 @@ hints, so the policies do not change version):
   `project_memory/operations/contradictions.md`. A new kind of data, processor or purpose needs the
   policy updated in the same PR.
 - **No personal details in the repository.** The rights holder in the root `LICENSE` is the
-  placeholder `{{RIGHTS_HOLDER}}` (not filled at build; see "All rights reserved"). The operator's name and contact email are
+  trading name JoelBondoux.net, the one name the owner has approved for the repository (see "All
+  rights reserved"); no personal name, email or address goes with it. The operator's name and contact email are
   placeholders (`{{OPERATOR_NAME}}`, `{{CONTACT_EMAIL}}`), filled at build from
   `VITE_OPERATOR_NAME` and `VITE_CONTACT_EMAIL`. The contact is `privacy@revisionden.com` and no
   postal address is shown (product owner, 2026-11-25); `{{POSTAL_ADDRESS}}` is still supported if

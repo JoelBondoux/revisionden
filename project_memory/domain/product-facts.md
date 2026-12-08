@@ -1473,14 +1473,15 @@ Tags: #product #rules #limits #defaults
 - Links to other websites (L16, 2026-11-27): cookies and storage policy 1.8 says that if you follow
   a link to another website, such as an exam board's, that website's own cookies and privacy rules
   apply. Not a material change: no new data, purpose or processor, so no re-prompt.
-- All rights reserved (L18, owner request 2026-12-08): root `LICENSE` ("© 2026 {{RIGHTS_HOLDER}}.
+- All rights reserved (L18, owner request 2026-12-08): root `LICENSE` ("© 2026 JoelBondoux.net.
   All rights reserved."; viewing only, no copying, AI training or text and data mining without
   written permission; gov.uk quotations stay under the Open Government Licence, open-source
   packages keep their licences, exam board specifications not reproduced; contact
   help@revisionden.com), terms of use 1.1 section 8, and `"license": "UNLICENSED"` in every
   `package.json`. Any terms version change shows parents the "We've updated" notice, so families
   see this line; it is not a material change (no new data, purpose or processor). The rights
-  holder stays a placeholder until the owner confirms the name in-session. Draft for solicitor
+  holder is the trading name JoelBondoux.net and nothing more: the owner confirmed it in the lead
+  session on 2026-12-08 ("You can say RevisionDen is made and owned by JoelBondoux.net"). Draft for solicitor
   review.
 
 ## Bug Hunter and secret achievements (planned)

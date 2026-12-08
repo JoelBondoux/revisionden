@@ -1,7 +1,7 @@
 /**
- * L18: the "all rights reserved" notice (owner request 2026-12-08, via the lead). The rights
- * holder stays a placeholder in the repository (docs/LEGAL.md "No personal details"), so these
- * tests also guard that no name is written into the notice by mistake.
+ * L18: the "all rights reserved" notice (owner request 2026-12-08). The rights holder is the
+ * trading name the owner confirmed in the lead session, "JoelBondoux.net", and nothing more
+ * (docs/LEGAL.md "No personal details"), so these tests also guard that wording.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -12,9 +12,9 @@ const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
 describe('rights notice', () => {
   const licence = read('LICENSE');
 
-  it('reserves all rights for the rights holder, named by a placeholder', () => {
-    expect(licence).toContain('© 2026 {{RIGHTS_HOLDER}}. All rights reserved.');
-    expect(licence).toContain('RevisionDen is made and owned by {{RIGHTS_HOLDER}}.');
+  it('reserves all rights for the rights holder, named by the trading name only', () => {
+    expect(licence).toContain('© 2026 JoelBondoux.net. All rights reserved.');
+    expect(licence).toContain('RevisionDen is made and owned by JoelBondoux.net.');
   });
 
   it('forbids copying and machine-learning use, and reserves text and data mining', () => {
