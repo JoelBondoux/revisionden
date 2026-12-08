@@ -207,14 +207,15 @@ All pilot content is still `draft` until it passes the rest of the pipeline.
 
 ## GCSE sciences (AQA; built from the DfE subject content)
 
-Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves)
-and `content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) have one leaf per bullet of the
+Decision 0014: no AQA document is read. `content/topic-trees/gcse-physics-aqa.json` (123 leaves),
+`content/topic-trees/gcse-chemistry-aqa.json` (161 leaves) and
+`content/topic-trees/gcse-biology-aqa.json` (143 leaves) have one leaf per bullet of the
 DfE "Biology, Chemistry and Physics: GCSE subject content" (Open Government Licence v3.0): our
 own titles, the DfE bullet quoted, `separate_only` for content
 that is not in Combined Science, and Higher-only flags from the DfE's underlining. Those flags
 are provisional until a person has checked [`SCIENCE_TIER_SIGNOFF.md`](SCIENCE_TIER_SIGNOFF.md),
 and until then no item in the tree can be released. AQA's own section numbers are left empty.
-Biology and the Combined Science subject are not built yet. Record:
+The Combined Science subject is not built yet. Record:
 [`sourcing/gcse-sciences-aqa.md`](sourcing/gcse-sciences-aqa.md). Still `draft`.
 
 ## A-Level Computer Science (OCR H446)

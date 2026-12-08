@@ -104,9 +104,25 @@ How each tree is made (the same for all three sciences):
   quotes exact on their stated page.
 - Draft. Tier flags provisional.
 
-Biology: not built yet. One thing found already: the combined document has a biology bullet
-("understand and use percentiles") that the single-science document does not, so the single
-tree is not quite a superset. The Combined Science subject (how it draws on the three
+### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
+
+- 7 topics, 33 groups, 143 leaves (DfE pages 10 to 19).
+- 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
+- 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
+  matched word for word.
+- **One Combined bullet has no twin.** Under Ecosystems, "Use of mathematics", the combined
+  document says "understand and use percentiles (1c)" where the single-science document says
+  "Use fractions and percentages (1c)" (DfE-B6.6.4, so marked separate-only). No leaf was added
+  for it: percentiles are already covered for both courses by DfE-B2.5.5. So the single-science
+  tree is a superset of Combined in content, though not bullet for bullet.
+- Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
+  text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
+  topics).
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-08: pass; all 143
+  quotes exact on their stated page.
+- Draft. Tier flags provisional.
+
+The Combined Science subject (how it draws on the three
 trees) is not built yet either.
 
 ## Open
@@ -121,7 +137,7 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 
 ## Planned order
 
-1. Topic trees: Physics and Chemistry (done, draft), then Biology.
+1. Topic trees: Physics, Chemistry and Biology (done, draft).
 2. Physics calculations from the DfE equation list: standard results, then engine-checked
    template items, Foundation and Higher.
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the

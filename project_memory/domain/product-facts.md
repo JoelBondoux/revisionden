@@ -146,6 +146,12 @@ Tags: #product #rules #limits #defaults
   `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
   Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
   Draft; tier flags provisional.
+- GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
+  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
+  Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
+  combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
+  the single-science document; its content is covered by another leaf, so no leaf was added.
+  Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
   by location only, never quoted, and no tool fetches them: the content validator rejects a quoted
