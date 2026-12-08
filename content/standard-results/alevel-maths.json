@@ -646,7 +646,7 @@
     },
     {
       "id": "alevel-maths-result-inverse-trig-ranges",
-      "statement": "arcsin x means the angle from -90° to 90° whose sine is x; arccos x means the angle from 0° to 180° whose cosine is x; arctan x means the angle strictly between -90° and 90° whose tangent is x.",
+      "statement": "The principal value of arcsin lies in the range −90° ≤ y ≤ 90°. The principal value of arccos lies in the range 0° ≤ y ≤ 180°. The principal value of arctan lies in the range −90° < y < 90°.",
       "ask": "What do arcsin x, arccos x and arctan x mean, and what range of angles does each give?",
       "route": "definition",
       "needs_human_approval": true,

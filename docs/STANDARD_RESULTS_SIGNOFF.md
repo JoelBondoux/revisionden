@@ -214,7 +214,7 @@ listed under it. Signing off means: the statement is right, and the quote or pro
 
 ## alevel-maths-result-inverse-trig-ranges
 
-- Statement: arcsin x means the angle from -90° to 90° whose sine is x; arccos x means the angle from 0° to 180° whose cosine is x; arctan x means the angle strictly between -90° and 90° whose tangent is x.
+- Statement: The principal value of arcsin lies in the range −90° ≤ y ≤ 90°. The principal value of arccos lies in the range 0° ≤ y ≤ 180°. The principal value of arctan lies in the range −90° < y < 90°.
 - Route: definition
 - Status: draft
 - Checks passed: none
