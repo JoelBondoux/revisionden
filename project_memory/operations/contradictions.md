@@ -114,6 +114,12 @@
       the three separate sciences (the lead is asking the owner); until then S8 builds for both,
       with Combined and separate-only flags (`docs/sourcing/gcse-sciences-aqa.md`).
       `docs/CONTENT_PLAN.md` now lists Combined Science (fixed with the physics tree).
+      Update 2026-12-08 (S8, owner decision recorded by the lead): "Offer combined and separate."
+      Both are offered, so the Combined-or-separate half is settled
+      (`project_memory/decisions/0014-sciences-dfe-first.md`, `docs/design/combined-science.md`).
+      Still open, so the box stays unticked: `docs/CONTENT_PLAN.md` still says content is built only
+      for the combinations a family has selected, and Combined's specification code, grading and
+      tier rule are not known.
 - [ ] **Hidden tracks with no data yet (R7b).** Fact Checker (`factChecks`: `item_reports` has a
       family id but no student id, workstream V), Planner (`plannedWeeks`: no planned sessions,
       workstream P), Pace Setter (`pacedPapers`: no timed papers, workstream X) and Perfectionist
