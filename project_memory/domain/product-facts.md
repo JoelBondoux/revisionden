@@ -169,8 +169,8 @@ Tags: #product #rules #limits #defaults
   the DfE subject content for scope, with the owner's recorded approval and two model checks
   (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
   human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
-  biology fact-table rows only; model-check spend capped at US$5 for biology. Takes effect when
-  the lead applies it to `docs/VERIFICATION.md` (decision record 0015 to come). Rule:
+  biology fact-table rows only; model-check spend capped at US$5 for biology. In force:
+  `docs/VERIFICATION.md` sections 2 and 3 and `decisions/0015-curriculum-cited-fact-rows.md`. Rule:
   `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
