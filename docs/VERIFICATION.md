@@ -148,6 +148,7 @@ methods the letter e is Euler's number.
 | `tangent`               | worked: `function`, `at`, optional `variable`, `normal`                                                                                    | `answer.expression` (the right-hand side of y = ...) is the tangent at that point, or with `normal: true` the normal; a vertical normal is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `implicit_derivative`   | numeric: `equation` in two letters, `point` (two coordinates), optional `variable`, `dependent`. worked: without `point`                   | It differentiates implicitly. Numeric: dy/dx at the point, which must lie on the curve. Worked: an expression in both letters, compared on the curve                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `parametric_derivative` | numeric: `x`, `y` in a `parameter` (default t), `at`. worked: without `at`                                                                 | dy/dx as (dy/dt)/(dx/dt): its value at that parameter value, or as an expression; dx/dt = 0 there is an error                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `differential_equation` | worked: `rhs` (the equation is dy/dx = rhs), optional `variable`, `dependent`, `through` (a point)                                         | `answer.expression` (y in terms of x) satisfies the equation. With `through` it passes through the point (the particular solution); without, it is the general solution and holds exactly one arbitrary constant, which must be able to give every solution: at a test value of x the answer has to be real and reach every y the equation allows except single values (so x^2 + c^2 and e^(x + c) are refused, c e^x and -1/(x + c) pass; one branch of a square root needs `through`). A value that is not a number in any input is an error, and an answer whose powers, once put into the equation, would pass degree 50 is refused before anything is compared                                                                                                                                                                                                  |
 
 A numeric answer from these methods takes `tolerance`, `decimal_places`, `significant_figures` and
 `form` exactly as a plain numeric item does. `steps` are allowed only with `solve`, `expression` and
@@ -156,6 +157,18 @@ the line-by-line check does not apply, and an unchecked model solution is not al
 the working goes in the explanation. An integral the engine cannot do is an error, never a pass. The same holds for an implicit
 answer the engine cannot compare on the curve, and one check the engine cannot do never stops the
 other checks in the run.
+
+**The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
+optional `euler`). Two equations are the same relation when one side minus the other, for one, is
+a non-zero constant multiple of the same for the other, exactly, and both are restricted as
+written in the same way (the same denominators, roots and logarithms). So x + 2y = 12,
+2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
+multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
+A side that is not a number (1/0) is an error. What bounds the work: the number of terms each
+side would have when multiplied out is counted from how it is written, including what is inside
+every function, root and denominator, and an equation above 500 is refused first, before
+anything is expanded, factored or simplified (live marking then marks it not correct rather than
+hanging).
 
 Two rules hold for every one of these methods:
 
@@ -203,6 +216,8 @@ Two rules hold for every one of these methods:
   form a method cannot enforce is an error, not ignored. `pnpm content:validate` also puts every
   worked item's model answer through the live-marking check as one typed line, so an answer
   cannot be verified here and then marked wrong for the learner who types it.
+  A model answer that is itself an equation (y = 2x - 1) goes through the same check as an
+  equation in any form (`expected.equation` on `/check-working`).
   The model answer compared with itself would always pass, so the same check is also run on the
   answer written another way (as the engine prints it, exp(3x) for e^(3x), and as an
   unsimplified fraction) and on a near miss (the answer plus 1), which must be marked wrong. An
