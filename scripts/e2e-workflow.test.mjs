@@ -205,6 +205,9 @@ test('before every Playwright system install, apt fetches from the runner Azure 
       assert.match(before, /Acquire::Retries "5"/, name);
       // A stalled connection hangs apt instead of failing it; make apt give up after 30s (G17).
       assert.match(before, /Acquire::http::Timeout "30"/, name);
+      // A stopped attempt can leave root's apt-get running (timeout's signal may not reach it
+      // through sudo); the retry waits up to 120s for the dpkg lock instead of failing on it (G17).
+      assert.match(before, /DPkg::Lock::Timeout "120"/, name);
     });
   }
 });
