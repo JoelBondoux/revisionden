@@ -153,6 +153,14 @@ Tags: #product #rules #limits #defaults
   official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
   translations must agree and a doubtful row stays draft. Details and terms read:
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and
+  2", then "Yes to both. But use 'curriculum-cited, human-approved'"): approved. Such a row cites
+  the DfE subject content for scope, with the owner's recorded approval and two model checks
+  (OpenAI and Google); rows are labelled "official source states it" or "curriculum-cited,
+  human-approved"; a replaced DfE document flags its rows, which stay in use until re-reviewed;
+  biology fact-table rows only; model-check spend capped at US$5 for biology. Takes effect when
+  the lead applies it to `docs/VERIFICATION.md` (decision record 0015 to come). Rule:
+  `docs/design/biology-curriculum-cited-rows.md`.
 - GCSE Physics tree (S8, 2026-12-08): `content/topic-trees/gcse-physics-aqa.json`, subject
   `gcse-physics` (AQA 8463, Foundation and Higher, one tree for both): 10 topics, 123 leaves, 23
   Higher only, 2 part Higher, 36 separate-only (plus one separate-only Higher learning point);
