@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
-import { controlCharacters, isTwoRunReviewPass } from '../verify/record.mjs';
+import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
   showsRounding,
@@ -123,18 +123,20 @@ export async function loadStandardResults(root) {
 
 // A quoted standard result is backed only by DfE or gov.uk documents, never a board's formula
 // sheet or specification (lead ruling 2026-12-01).
-const isOfficialQuote = (c) =>
+export const isOfficialQuote = (c) =>
   Boolean(c.quote) &&
   !isBoardOwnedCitation(c) &&
   (/^(dfe|department for education|ofqual)$/i.test(c.publisher ?? '') ||
     (URL.canParse(c.url) && /(^|\.)gov\.uk$/i.test(new URL(c.url).hostname)));
 
-// The check that backs each route: a result is usable only once that check has passed.
-const ROUTE_CHECK = {
-  quote: 'quote-check',
-  engine: 'maths-engine',
-  'fact-check': 'fact-check',
-  definition: 'human-approval',
+// What a verified result needs, by route (lead ruling 2026-12-01). Every route ends with the
+// owner's one-batch sign-off of the results list (human-approval). A quote also needs the two-run
+// model check that the quote states the result with nothing added; an engine proof replaces it.
+const ROUTE_CHECKS = {
+  quote: ['quote-check', 'quote-states-result', 'human-approval'],
+  engine: ['maths-engine', 'human-approval'],
+  'fact-check': ['fact-check', 'human-approval'],
+  definition: ['human-approval'],
 };
 
 /** Shared standard results and the items that rely on them (S4 declaration pass). */
@@ -156,6 +158,8 @@ function standardResultErrors(content) {
       if (r.route === 'definition' && r.needs_human_approval !== true) {
         fail('a definition needs needs_human_approval: true (individual approval)');
       }
+      if (r.route === 'engine' && !r.engine)
+        fail('an engine result needs an engine proof (engine)');
       if (r.route === 'quote' && !(r.citations ?? []).some(isOfficialQuote)) {
         fail('the quote route needs a quoted DfE or gov.uk citation');
       }
@@ -165,10 +169,15 @@ function standardResultErrors(content) {
           fail(`a verified standard result has a failed ${c.name} check`);
         }
       }
-      const check = ROUTE_CHECK[r.route];
-      const ok = r.verification.checks.some((c) => c.name === check && c.result === 'pass');
-      if (r.verification.status === 'verified' && !ok) {
-        fail(`a verified ${r.route} result needs a passing ${check} check`);
+      if (r.verification.status === 'verified') {
+        for (const check of ROUTE_CHECKS[r.route] ?? []) {
+          const ok = r.verification.checks.some((c) =>
+            check === 'quote-states-result'
+              ? isTwoRunPass(c, check)
+              : c.name === check && c.result === 'pass',
+          );
+          if (!ok) fail(`a verified ${r.route} result needs a passing ${check} check`);
+        }
       }
     }
   }

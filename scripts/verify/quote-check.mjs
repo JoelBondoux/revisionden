@@ -115,7 +115,7 @@ export function applyQuoteCheck(data, result) {
     copy = structuredClone(data);
     for (const leaf of leavesOf(copy)) leaf.citations = leaf.citations.map(hashed);
   } else {
-    copy = { ...data, citations: data.citations.map(hashed) };
+    copy = { ...data, citations: (data.citations ?? []).map(hashed) };
   }
   return withCheck(copy, result.check);
 }

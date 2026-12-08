@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanText, isTwoRunReviewPass, TWO_RUN_PASS, withCheck } from './record.mjs';
+import { cleanText, entriesOf, isTwoRunReviewPass, TWO_RUN_PASS, withCheck } from './record.mjs';
 
 const draft = { id: 'x', verification: { status: 'draft', version: 1, checks: [] } };
 
@@ -58,4 +58,79 @@ test('a single-run pass, a failed or unstable review, or another check is not a 
     false,
   );
   assert.equal(isTwoRunReviewPass(undefined), false);
+});
+
+test('entriesOf lists each standard result with its own citations, skipping citation-free results that need no quote (S4)', () => {
+  const cite = { source_type: 'dfe_subject_content', quote: 'q' };
+  const content = {
+    items: [{ file: 'items/a.json', data: { id: 'i1', citations: [] } }],
+    standardResults: [
+      {
+        file: 'standard-results/gcse-maths.json',
+        data: {
+          subject: 'gcse-maths',
+          results: [
+            { id: 'gcse-maths-result-a', route: 'quote', citations: [cite] },
+            { id: 'gcse-maths-result-b', route: 'quote' },
+            { id: 'gcse-maths-result-c', route: 'definition' },
+            { id: 'gcse-maths-result-d', route: 'engine', citations: [cite] },
+          ],
+        },
+      },
+    ],
+  };
+  const got = [...entriesOf(content)].map((e) => [e.kind, e.file, e.data.id, e.citations.length]);
+  assert.deepEqual(got, [
+    ['items', 'items/a.json', 'i1', 0],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-a', 1],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-b', 0],
+    ['standardResults', 'standard-results/gcse-maths.json', 'gcse-maths-result-d', 1],
+  ]);
+  assert.deepEqual(
+    [...entriesOf(content, { only: 'gcse-maths-result-b' })].map((e) => e.data.id),
+    ['gcse-maths-result-b'],
+  );
+});
+
+test('isTwoRunPass reads only the check name, a pass and the fixed two-run prefix', async () => {
+  const { isTwoRunPass } = await import('./record.mjs');
+  const c = { name: 'quote-states-result', result: 'pass', notes: '2 of 2 runs passed. | run 1' };
+  assert.equal(isTwoRunPass(c, 'quote-states-result'), true);
+  assert.equal(isTwoRunPass(c, 'adversarial-review'), false);
+  assert.equal(isTwoRunPass({ ...c, notes: 'one run' }, 'quote-states-result'), false);
+  assert.equal(isTwoRunPass({ ...c, result: 'fail' }, 'quote-states-result'), false);
+});
+
+test('combineRuns passes only when every run passes, and keeps each run with its response id', async () => {
+  const { combineRuns } = await import('./record.mjs');
+  const run = (passed, notes, responseId, version = 'v1') => ({
+    passed,
+    notes,
+    responseId,
+    version,
+  });
+  const both = combineRuns([run(true, 'ok', 'r1'), run(true, 'fine', 'r2', 'v2')], {
+    unstable: 'reviewer unstable — individual review',
+  });
+  assert.equal(both.result, 'pass');
+  assert.equal(both.notes, '2 of 2 runs passed. | run 1 (r1): ok | run 2 (r2): fine');
+  assert.equal(both.tool_version, 'v1 / v2');
+  const none = combineRuns([run(false, 'bad', 'r1'), run(false, 'bad', undefined)], {
+    unstable: 'x',
+  });
+  assert.equal(none.result, 'fail');
+  assert.equal(none.notes, '2 of 2 runs failed. | run 1 (r1): bad | run 2 (no response id): bad');
+  assert.equal(none.tool_version, 'v1');
+  const split = combineRuns([run(true, 'ok', 'r1'), run(false, 'bad', 'r2')], {
+    unstable: 'model unstable — not verified',
+  });
+  assert.equal(split.result, 'fail');
+  assert.match(split.notes, /^model unstable — not verified: 1 of 2 runs passed\. \| run 1/);
+});
+
+test('combineRuns refuses fewer than two runs, so one run is never a pass', async () => {
+  const { combineRuns } = await import('./record.mjs');
+  const one = { passed: true, notes: 'ok', responseId: 'r1', version: 'v1' };
+  assert.throws(() => combineRuns([], { unstable: 'x' }), /at least two runs/);
+  assert.throws(() => combineRuns([one], { unstable: 'x' }), /at least two runs/);
 });

@@ -154,6 +154,7 @@
                   "maths-engine",
                   "schema",
                   "human-approval",
+                  "quote-states-result",
                   "batch-sample",
                   "units",
                   "chemical-equation",
