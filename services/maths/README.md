@@ -143,6 +143,8 @@ worked maths with `method: "expression"`).
 
 - A matrix is written by rows: `[[1, 2], [3, 4]]`; a column vector is `[[5], [6]]`. Entries are
   ordinary expressions, read by the ordinary parser.
+- A leading `+` or `-` sign is read. An entry may use every character the ordinary reader takes
+  (so `|x|` is allowed inside an entry); bars outside an entry are refused: write `det(A)`.
 - `+ - *`, a number times a matrix, a matrix divided by a number, brackets, and two things written
   side by side to multiply. `^n` (whole-number power of a square matrix), `^-1` or `inv(M)`,
   `^T`, `det(M)` and `entry(M, row, column)` (counted from 1).

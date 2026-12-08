@@ -289,3 +289,35 @@ def test_the_live_answer_check_marks_a_matrix_answer_as_a_learner_s_would_be():
     number = {"id": "n#live", "kind": "working", "lines": ["10"], "live": {"mode": "matrix"},
               "expected": {"expression": "det([[3, 2], [1, 4]])", "mode": "matrix"}}
     assert run_check(number) == {"id": "n#live", "ok": True}
+
+
+@pytest.mark.parametrize("written,same", [
+    ("+[[1, 2], [3, 4]]", "[[1, 2], [3, 4]]"),
+    ("+ +[[1, 2], [3, 4]]", "[[1, 2], [3, 4]]"),
+    ("-+[[1, 2], [3, 4]]", "[[-1, -2], [-3, -4]]"),
+    ("+2[[1, 2], [3, 4]]", "[[2, 4], [6, 8]]"),
+    ("[[1, 2], [3, 4]] - +[[1, 0], [0, 1]]", "[[0, 2], [3, 3]]"),
+    ("+det([[1, 2], [3, 4]])", "-2"),
+])
+def test_a_leading_plus_sign_is_read_like_a_leading_minus_sign(written, same):
+    assert matrix_equal(written, same)
+    assert not matrix_equal(written, f"({same}) + ({same})")
+
+
+@pytest.mark.parametrize("written,same", [
+    ("[[|x|, 0], [0, 1]]", "[[abs(x), 0], [0, 1]]"),
+    ("[[|-3|, 0], [0, |2 - 5|]]", "[[3, 0], [0, 3]]"),
+    ("2[[|-1|], [|x|]]", "[[2], [2|x|]]"),
+])
+def test_an_entry_may_use_every_character_the_ordinary_reader_reads(written, same):
+    # A matrix entry goes through the ordinary reader, so the characters allowed are the ordinary
+    # reader's, plus the brackets and commas of a matrix.
+    assert matrix_equal(written, same)
+    assert not matrix_equal("[[|x|, 0], [0, 1]]", "[[x, 0], [0, 1]]")
+
+
+@pytest.mark.parametrize("text", ["|[[1, 2], [3, 4]]|", "|2| [[1, 2], [3, 4]]", "[[1, 2], [3, 4]] |x|", "[[3!, 0], [0, 1]]",
+                                  "[[x_1, 0], [0, 1]]"])
+def test_bars_outside_an_entry_and_characters_no_reader_takes_are_refused_not_guessed(text):
+    with pytest.raises(ValueError):
+        evaluate(text)

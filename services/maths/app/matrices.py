@@ -36,7 +36,9 @@ MAX_OPS = 3000          # the size of a matrix value: operations in all its entr
 MAX_WORK = 200_000      # the size of one multiplication, estimated before it is done
 MAX_LETTER_SIZE = 4     # a determinant or inverse of a matrix with letters: at most 4 by 4
 TOO_LARGE = "That is too large to work out: use smaller powers or fewer letters"
-ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().,\[\]\s]+$")
+# The characters of the ordinary reader (an entry is read by it, so |x| is allowed there), plus the
+# brackets and commas of a matrix.
+ALLOWED = re.compile(r"^[0-9a-zA-Z+\-*/^().|,\[\]\s]+$")
 FUNCTIONS = ("det", "inv", "entry")
 TOKEN = re.compile(r"\s*(@\d+|\d+(?:\.\d+)?|[A-Za-z]+|[-+*/^(),])")
 
@@ -169,6 +171,9 @@ class _Reader:
         if self.peek() == "-":
             self.take()
             return -self.signed()
+        if self.peek() == "+":
+            self.take()
+            return self.signed()
         return self.power()
 
     def power(self) -> Value:
@@ -300,6 +305,8 @@ def evaluate(text: str) -> Value:
     if not ALLOWED.match(text):
         raise ValueError(f"Unsupported characters in expression: {text!r}")
     lifted, matrices = _lift_literals(text)
+    if "|" in lifted:
+        raise ValueError("Bars are read only inside a matrix entry: write det(A) for a determinant")
     value = _Reader(lifted, matrices).read()
     return ImmutableMatrix(value.applyfunc(simplify)) if _is_matrix(value) else simplify(value)
 
