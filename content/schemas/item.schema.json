@@ -225,7 +225,8 @@
                   "circle_tangent",
                   "intersection",
                   "cartesian",
-                  "equation"
+                  "equation",
+                  "matrix_value"
                 ]
               }
             }
@@ -930,7 +931,7 @@
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
                 },
                 "mode": {
-                  "$ref": "#/$defs/maths_mode"
+                  "$ref": "#/$defs/complex_mode"
                 },
                 "form": {
                   "$ref": "#/$defs/complex_form"
@@ -959,23 +960,54 @@
                 }
               },
               "additionalProperties": false,
-              "if": {
-                "required": ["mode"]
-              },
-              "then": {
-                "properties": {
-                  "form": {
-                    "$ref": "#/$defs/complex_form"
+              "allOf": [
+                {
+                  "if": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "complex"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "$ref": "#/$defs/complex_form"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": ["mode"],
+                    "properties": {
+                      "mode": {
+                        "const": "matrix"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "required": ["form"]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "not": {
+                      "required": ["mode"]
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "form": {
+                        "enum": ["factorised", "expanded"]
+                      }
+                    }
                   }
                 }
-              },
-              "else": {
-                "properties": {
-                  "form": {
-                    "enum": ["factorised", "expanded"]
-                  }
-                }
-              }
+              ]
             },
             {
               "type": "object",
@@ -1642,8 +1674,12 @@
       "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
     },
     "maths_mode": {
+      "enum": ["complex", "matrix"],
+      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. matrix: square brackets are matrices written by rows, such as [[1, 2], [3, 4]], with det(...), inv(...), entry(M, row, column), ^n, ^-1 and ^T; the answer is a matrix or a number, with no form. A mode is never written in verify.domain, which is a set of values."
+    },
+    "complex_mode": {
       "const": "complex",
-      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. A mode is never written in verify.domain, which is a set of values."
+      "description": "Complex mode only (see maths_mode): for methods that have no matrix reading."
     },
     "complex_form": {
       "enum": ["cartesian", "modulus_argument", "exponential"],
