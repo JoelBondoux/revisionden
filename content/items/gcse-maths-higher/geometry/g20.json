@@ -460,6 +460,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0105",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
@@ -562,6 +563,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0106",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
@@ -665,6 +667,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0107",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -759,6 +762,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0108",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -854,6 +858,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0109",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -1053,6 +1058,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0111",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,
@@ -1146,6 +1152,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0112",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,
@@ -1239,6 +1246,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0113",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -1331,6 +1339,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0201",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 4,
@@ -1422,6 +1431,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0202",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 4,

@@ -29,6 +29,8 @@ export interface StudentStatsData {
   limitOn?: (day: string) => number;
   /** F36: subjects taken just for interest, kept out of grades and study effort figures. */
   interestSubjects?: ReadonlySet<string>;
+  /** F36: subjects taken for study now; only these count in grades and study effort figures. */
+  studySubjects?: ReadonlySet<string>;
 }
 
 export async function loadStatsData(
@@ -93,15 +95,18 @@ export async function loadStatsData(
     })),
   ];
 
-  const interest = await db
-    .select({ subjectId: enrolments.subjectId })
+  const enrolled = await db
+    .select({ subjectId: enrolments.subjectId, kind: enrolments.kind })
     .from(enrolments)
-    .where(and(eq(enrolments.studentId, studentId), eq(enrolments.kind, 'interest')));
+    .where(eq(enrolments.studentId, studentId));
+  const ofKind = (kind: 'study' | 'interest') =>
+    new Set(enrolled.filter((e) => e.kind === kind).map((e) => e.subjectId));
 
   return {
     answers,
     activity,
-    interestSubjects: new Set(interest.map((e) => e.subjectId)),
+    interestSubjects: ofKind('interest'),
+    studySubjects: ofKind('study'),
     days,
     streak: { current: streak.current, best: streak.best },
     topicTitles,

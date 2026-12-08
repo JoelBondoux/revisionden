@@ -47,8 +47,12 @@ const minutes = (ms: number) => Math.round(ms / MINUTE_MS);
  */
 function splitByKind(data: StudentStatsData) {
   const interest = (subjectId: string) => data.interestSubjects?.has(subjectId) ?? false;
+  // Only subjects taken for study now count as study, so a removed interest subject's answers
+  // never become study results (Codex on #626). Without the list, every non-interest subject does.
+  const study = (subjectId: string) =>
+    data.studySubjects ? data.studySubjects.has(subjectId) : !interest(subjectId);
   return {
-    study: data.answers.filter((a) => !interest(a.subjectId)),
+    study: data.answers.filter((a) => study(a.subjectId)),
     fun: data.answers.filter((a) => interest(a.subjectId)),
   };
 }

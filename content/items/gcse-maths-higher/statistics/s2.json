@@ -677,6 +677,7 @@
   },
   {
     "id": "gcse-maths-h-s2-0108",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -783,6 +784,7 @@
   },
   {
     "id": "gcse-maths-h-s2-0109",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "flashcard",
     "difficulty": 1,
@@ -872,6 +874,7 @@
   },
   {
     "id": "gcse-maths-h-s2-0110",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-s2",
     "type": "flashcard",
     "difficulty": 1,
