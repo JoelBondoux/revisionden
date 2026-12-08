@@ -185,3 +185,41 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
   }
   assert.deepEqual(lists, { a: 19, b: 9 });
 });
+
+// Chemistry calculations (S8, lead rulings 2026-12-08). The DfE document states no chemistry
+// formulas, so each formula is a definition for the owner's individual approval; the one number
+// the DfE does give (24 dm3) is a quote. Relative atomic masses are "taken as" values, rounded
+// by us, citing CIAAW by page only; the Avogadro constant cites BIPM. Nothing from iupac.org.
+test('the chemistry standard results: definitions, one DfE quote, and cited constants, all draft', () => {
+  const file = content.standardResults.find((r) => r.data.subject === 'gcse-chemistry');
+  assert.ok(file, 'content/standard-results/gcse-chemistry.json should exist');
+  const results = file.data.results;
+  const byRoute = (route) => results.filter((r) => r.route === route);
+  assert.equal(results.length, 22);
+  assert.equal(byRoute('quote').length, 1);
+  assert.equal(byRoute('definition').length, 21);
+  for (const r of results) {
+    assert.match(r.id, /^gcse-chemistry-result-[a-z0-9-]+$/);
+    assert.equal(r.verification.status, 'draft', r.id);
+    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    assert.ok(r.citations?.length >= 1, `${r.id} cites its source`);
+    assert.doesNotMatch(JSON.stringify(r.citations), /iupac\.org|aqa\.org\.uk/i, r.id);
+    if (r.route === 'definition') assert.equal(r.needs_human_approval, true, r.id);
+  }
+  const [quoted] = byRoute('quote');
+  assert.equal(quoted.id, 'gcse-chemistry-result-molar-gas-volume');
+  assert.equal(quoted.citations[0].url, DFE_SINGLE);
+
+  const masses = results.filter((r) => r.id.includes('-result-ar-'));
+  assert.equal(masses.length, 12);
+  for (const r of masses) {
+    const [c] = r.citations;
+    assert.equal(new URL(c.url).hostname, 'www.ciaaw.org', r.id);
+    assert.equal(c.quote, undefined, `${r.id}: CIAAW is cited, never quoted`);
+    assert.match(r.statement, /is taken as \d+(\.5)?[,.]/, r.id);
+    assert.match(r.statement, /rounded by RevisionDen/, r.id);
+  }
+  const avogadro = results.find((r) => r.id === 'gcse-chemistry-result-avogadro-constant');
+  assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
+  assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
+});
