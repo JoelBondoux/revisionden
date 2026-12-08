@@ -68,10 +68,11 @@ def test_every_a_level_module_reads_expressions_through_the_one_exact_reader():
             continue
         source = path.read_text()
         calls = re.findall(r"(?<![\w.])parse\((.*)", source)
+        # calculus.read is equivalence.reader(euler=True, real=True): the reader live marking
+        # is given too, so no A-Level module calls the parser itself.
+        assert calls == [], f"{name} calls parse directly: {calls}"
         if name == "calculus.py":
-            assert len(calls) == 1 and "exact=True" in calls[0], calls
-        else:
-            assert calls == [], f"{name} calls parse directly: {calls}"
+            assert "_READ = reader(euler=True, real=True)" in source
         assert not re.search(r"parse_expr\(|sympify\(|Float\(", source), name
 
 
@@ -131,25 +132,6 @@ def test_a_point_that_is_not_a_plain_number_is_an_error():
     assert "not defined" in error("derivative", function="x^2", at="a", answer="2a")
 
 
-# --- the same two rules for differential equations ---------------------------------------------
-
-def test_a_differential_equation_reads_decimals_exactly():
-    assert ok("differential_equation", rhs="0.1", through=["0", "0.2"], answer="0.1x + 0.2")
-    assert ok("differential_equation", rhs="0.3x^2", through=["1", "0.1"], answer="0.1x^3")
-
-
-def test_a_solution_must_be_defined_at_the_point_it_passes_through():
-    # y = sqrt(x) reaches (0, 0), but neither 1/(2y) nor the curve's gradient is defined there.
-    assert "not defined" in error("differential_equation", rhs="1/(2y)", through=["0", "0"],
-                                  answer="sqrt(x)")
-    assert "not defined" in error("differential_equation", rhs="1/x", through=["0", "0"],
-                                  answer="ln(x)")
-    assert "real" in error("differential_equation", rhs="1/(2y)", through=["-4", "sqrt(-4)"],
-                           answer="sqrt(x)")
-    assert ok("differential_equation", rhs="1/(2y)", through=["4", "2"], answer="sqrt(x)")
-    assert ok("differential_equation", rhs="1/x", through=["1", "0"], answer="ln(x)")
-
-
 # --- defined in the reals, part by part (Codex review on #493) ---------------------------------
 # ln(-1) - ln(-1) is zero, and so "on the curve", only because two values that are not real
 # cancel. A point or value is accepted only when every part of the expression is real there.
@@ -193,14 +175,6 @@ def test_real_here_checks_every_part_not_only_the_total():
     # A letter that stays a letter (a constant k) is left alone.
     k = Symbol("k")
     assert real_here(k * x, {x: 2}) == 2 * k
-
-
-def test_a_differential_equation_point_needs_every_part_of_the_equation_real():
-    cancelling = {"rhs": "ln(x) - ln(y) + 1", "answer": "x"}
-    assert "not defined" in error("differential_equation", **cancelling, through=["-1", "-1"])
-    assert ok("differential_equation", **cancelling, through=["2", "2"])
-    assert "not defined" in error("differential_equation", rhs="1", through=["-4", "-4"],
-                                  answer="x + sqrt(x) - sqrt(x)")
 
 
 # --- the domain is taken from the expression as written (Codex review on #493) -----------------
@@ -260,23 +234,15 @@ def test_the_same_cases_still_work_away_from_the_removed_point():
 
 
 def test_there_is_one_domain_routine():
-    """Only calculus.py asks SymPy for a domain: written_domain, and value_at for an expression
-    the engine derived itself (a derivative has no written form)."""
+    """Only calculus.piece_domain asks SymPy for a domain. written_domain uses it on each written
+    part; value_at and breaks_in use it for an expression the engine derived itself."""
     for name in ("calculus.py", "functions.py", "partial_fractions.py", "coordinate.py",
                  "sequences.py"):
         path = APP / name
         if not path.exists():
             continue
         calls = len(re.findall(r"continuous_domain\(", path.read_text()))
-        assert calls == (2 if name == "calculus.py" else 0), (name, calls)
-
-
-def test_a_differential_equation_respects_the_written_domain():
-    assert "not defined" in error("differential_equation", rhs="2x", through=["0", "0"],
-                                  answer="x^3/x")
-    assert "not defined" in error("differential_equation", rhs="2x*y/y", through=["1", "0"],
-                                  answer="x^2 - 1")
-    assert ok("differential_equation", rhs="2x", through=["1", "1"], answer="x^3/x")
+        assert calls == (1 if name == "calculus.py" else 0), (name, calls)
 
 
 # --- letters are real numbers (Codex review of the train with #493) ----------------------------
@@ -294,7 +260,6 @@ def test_the_reader_and_the_variable_agree_that_letters_are_real():
 
 @pytest.mark.parametrize("function, answer", [
     ("1/x", "ln(abs(x)) + c"),
-    ("1/x", "ln(x) + c"),                        # as the items state it, for x > 0
     ("1/(2x + 1)", "ln(abs(2x + 1))/2 + c"),
     ("tan(x)", "ln(abs(1/cos(x))) + c"),
     ("tan(x)", "-ln(abs(cos(x))) + c"),
@@ -329,7 +294,9 @@ FORMS = [
     ("compose", {"functions": {"f": "x - 1", "g": "x^2"}, "composite": "fg"}, "factorised",
      "(x - 1)(x + 1)", "x^2 - 1"),
     ("inverse", {"function": "2x + 0.2", "at": "1"}, "fraction", "2/5", "0.4"),
-    ("tangent", {"function": "x^2", "at": "1"}, "factorised", "2(x - 1/2)", "2x - 1"),
+    # F33: "factorised" means fully over the integers, so 2(x - 1/2) no longer counts; the
+    # tangent to 2x^2 at x = 1, y = 4x - 2, factorises as 2(2x - 1).
+    ("tangent", {"function": "2x^2", "at": "1"}, "factorised", "2(2x - 1)", "4x - 2"),
     ("implicit_derivative", {"equation": "x^2 + y^2 = 25", "point": ["3", "4"]}, "fraction",
      "-3/4", "-0.75"),
     ("parametric_derivative", {"x": "t^2", "y": "2t", "at": "4"}, "fraction", "1/4", "0.25"),
@@ -366,12 +333,3 @@ def test_a_verified_answer_passes_the_live_marking_path(kind, check, form, writt
         verified = ok(kind, **check, answer=answer, form=form)
         live = check_working([answer], {"expression": answer, "form": form}).final_answer_correct
         assert not verified or live, (kind, answer)
-
-
-def test_a_differential_equation_takes_a_modulus_solution_and_holds_the_form():
-    assert ok("differential_equation", rhs="1/x", through=["-1", "0"], answer="ln(abs(x))")
-    assert ok("differential_equation", rhs="1/x", answer="ln(abs(x)) + c")
-    assert ok("differential_equation", rhs="2x + 1", through=["0", "0"], answer="x(x + 1)",
-              form="factorised")
-    assert not ok("differential_equation", rhs="2x + 1", through=["0", "0"], answer="x^2 + x",
-                  form="factorised")

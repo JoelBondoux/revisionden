@@ -1,5 +1,6 @@
-"""A-Level Computer Science templates (OCR H446, board provisional). Strand 1: data
-representation, specification 1.4.1 (b) to (i).
+"""A-Level Computer Science templates (OCR H446). Strand 1: data
+representation, specification 1.4.1 (b) to (i). Strand 2 (Boolean algebra, 1.4.3) is in
+``alevel_cs_boolean`` and joins ``TEMPLATES`` at the end of this file.
 
 Answers are written with the CS engine (``app.cs.bases``, ``app.cs.floating``). Each template's
 ``recheck`` reads the question text back and recomputes the answer by a second method (place
@@ -16,7 +17,9 @@ from decimal import Decimal
 from fractions import Fraction
 
 from app.cs import bases, floating
+from app.templates import alevel_cs_boolean
 from app.templates import alevel_cs_tracing
+from app.templates import alevel_cs_programs
 from app.templates import alevel_cs_sources as sources
 from app.templates.core import IntParam, Rule, Template
 
@@ -34,6 +37,10 @@ def _topic(letter: str) -> str:
 def _short(prompt: str, accepted: list[str], hint: str, explanation: str) -> dict:
     return {"prompt": prompt, "answer": {"accepted": accepted}, "hint": hint,
             "explanation": explanation}
+
+
+def _facts(facts: list[dict]) -> dict:
+    return {"facts": [dict(f) for f in facts]} if facts else {}
 
 
 def _numeric(prompt: str, value: str, expression: str, hint: str, explanation: str) -> dict:
@@ -262,6 +269,48 @@ def _check_sub(p, item):
 
 # ---- 1.4.1 (e) and (f) hexadecimal ----
 
+# Decision 0009 and the lead's ruling (2026-12-01): the digit facts a hexadecimal item relies on
+# are declared, each with a cs_base engine proof (app/cs/facts.py), and wait for individual review.
+HEX_FOUR_BITS = {
+    "statement": "Each hexadecimal digit stands for exactly 4 bits: the largest digit, F, is 1111.",
+    "ask": "How many bits does one hexadecimal digit stand for?",
+    "engine": {"kind": "cs_base", "value": "F", "from_base": 16, "to_base": 2, "result": "1111"},
+}
+HEX_PLACES = {
+    "statement": "In hexadecimal the place values, from the right, are 1, 16 and 256: hexadecimal "
+                 "100 is 256 in denary.",
+    "ask": "What are the place values of the first three hexadecimal digits, from the right?",
+    "engine": {"kind": "cs_base", "value": "100", "from_base": 16, "to_base": 10, "result": "256"},
+}
+
+
+def _digit_bits(digit: str) -> dict:
+    bits = format(int(digit, 16), "04b")
+    return {
+        "statement": f"The hexadecimal digit {digit} is {bits} in 4-bit binary.",
+        "ask": f"What is the hexadecimal digit {digit} in 4-bit binary?",
+        "engine": {"kind": "cs_base", "value": digit, "from_base": 16, "to_base": 2,
+                   "result": bits},
+    }
+
+
+def _letter_value(digit: str) -> dict:
+    value = str(int(digit, 16))
+    return {
+        "statement": f"The hexadecimal digit {digit} stands for {value} in denary.",
+        "ask": f"What does the hexadecimal digit {digit} stand for in denary?",
+        "engine": {"kind": "cs_base", "value": digit, "from_base": 16, "to_base": 10,
+                   "result": value},
+    }
+
+
+def _letters(text: str) -> list[dict]:
+    return [_letter_value(d) for d in sorted(set(text) & set("ABCDEF"))]
+
+
+# A hint that says "A to F are 10 to 15" relies on all six (model check, 2026-12-01).
+ALL_LETTERS = [_letter_value(d) for d in "ABCDEF"]
+
 def _write_den_hex(p):
     n = p["n"]
     text = bases.to_hex(n)
@@ -273,7 +322,7 @@ def _write_den_hex(p):
         f"Write the denary number {n} in hexadecimal.",
         _hex_forms(text),
         "Divide by 16 and keep the remainders; 10 to 15 are written A to F.",
-        f"{steps}. Reading the digits from the last division: {text}.")
+        f"{steps}. Reading the digits from the last division: {text}.") | _facts(ALL_LETTERS)
 
 
 def _check_den_hex(p, item):
@@ -290,7 +339,8 @@ def _write_hex_bin(p):
         f"Write the hexadecimal number {text} as an 8-bit binary number.",
         [bits, _nibbles(bits)],
         "Each hexadecimal digit is exactly 4 bits.",
-        f"{parts}. Together: {bits}.")
+        f"{parts}. Together: {bits}.") | _facts(
+            [HEX_FOUR_BITS] + [_digit_bits(d) for d in sorted(set(text))])
 
 
 _NIBBLE = {d: format(i, "04b") for i, d in enumerate(_HEX)}
@@ -314,7 +364,8 @@ def _write_bin_hex(p):
         f"Write the 8-bit binary number {bits} in hexadecimal.",
         _hex_forms(text),
         "Split the bits into two groups of 4 and write each group as one hexadecimal digit.",
-        f"{digit(bits[:4])} and {digit(bits[4:])}, so the answer is {text}.")
+        f"{digit(bits[:4])} and {digit(bits[4:])}, so the answer is {text}.") | _facts(
+            [HEX_FOUR_BITS] + _letters(text))
 
 
 def _check_bin_hex(p, item):
@@ -333,7 +384,8 @@ def _write_hex_den(p):
         str(n), " + ".join(terms).replace("×", "*").replace("A", "10").replace("B", "11")
         .replace("C", "12").replace("D", "13").replace("E", "14").replace("F", "15"),
         "The place values in hexadecimal are 256, 16 and 1; A to F are 10 to 15.",
-        f"{' + '.join(terms)} = {' + '.join(values)} = {n}.")
+        f"{' + '.join(terms)} = {' + '.join(values)} = {n}.") | _facts(
+            [HEX_PLACES] + ALL_LETTERS)  # the hint states the place values and A to F
 
 
 def _check_hex_den(p, item):
@@ -372,10 +424,31 @@ def _write_fp_den(p):
         + f"{_decimal(mval)} × 2^{p['e']} = {_decimal(value)}.")
 
 
+def _num(text: str) -> Fraction:
+    return Fraction(Decimal(text))
+
+
+def _explained(item: dict, pattern: str):
+    """The numbers an explanation states, read back for the recheck (lead, 2026-12-01)."""
+    return re.search(pattern, item.get("explanation", ""))
+
+
 def _check_fp_den(p, item):
     m = _match(re.escape(FP_FORMAT) + r" What denary number does the mantissa ([01]{8}) with "
                r"exponent ([01]{4}) represent\?", item["prompt"])
-    return _answer_errors(item, _decimal(_fp_value(m.group(1), m.group(2))))
+    errors = _answer_errors(item, _decimal(_fp_value(m.group(1), m.group(2))))
+    said = _explained(item, r"The exponent ([01]{4}) is (-?\d+)\. The mantissa ([01]{8}) is "
+                            r"(-?[\d.]+) .*?(-?[\d.]+) × 2\^(-?\d+) = (-?[\d.]+)\.$")
+    if not said:
+        return errors + ["the explanation does not state the exponent, mantissa and product"]
+    e, mv = _signed_place_value(m.group(2)), _mantissa_value(m.group(1))
+    if (said.group(1), said.group(3)) != (m.group(2), m.group(1)) or int(said.group(2)) != e:
+        errors.append(f"the explanation's exponent {said.group(2)} is not {e}")
+    if _num(said.group(4)) != mv or _num(said.group(5)) != mv or int(said.group(6)) != e:
+        errors.append(f"the explanation's mantissa value {said.group(4)} is not {mv}")
+    if _num(said.group(7)) != mv * Fraction(2) ** e:
+        errors.append(f"the explanation's product {said.group(7)} is not {mv * Fraction(2) ** e}")
+    return errors
 
 
 def _write_den_fp(p):
@@ -411,7 +484,18 @@ def _check_den_fp(p, item):
     m = _match(re.escape(FP_FORMAT) + r" Write the denary number (-?\d+(?:\.\d+)?) as a "
                r"normalised floating point number\. Give the mantissa, then a space, then the "
                r"exponent\.", item["prompt"])
-    return _fp_answer_errors(item, Fraction(Decimal(m.group(1))))
+    errors = _fp_answer_errors(item, Fraction(Decimal(m.group(1))))
+    said = _explained(item, r"= (-?[\d.]+) × 2\^(-?\d+), so the mantissa is ([01]{8}) and the "
+                            r"exponent is (-?\d+), which is ([01]{4}) in")
+    if not said:
+        return errors + ["the explanation does not state the mantissa value and power of 2"]
+    mv, e = _num(said.group(1)), int(said.group(2))
+    if mv * Fraction(2) ** e != _num(m.group(1)) or mv != _mantissa_value(said.group(3)):
+        errors.append(f"the explanation's {said.group(1)} × 2^{e} is not {m.group(1)} with mantissa "
+                      f"{said.group(3)}")
+    if int(said.group(4)) != e or _signed_place_value(said.group(5)) != e:
+        errors.append(f"the explanation's exponent {said.group(4)} ({said.group(5)}) is not {e}")
+    return errors
 
 
 def _write_normalise(p):
@@ -436,7 +520,23 @@ def _check_normalise(p, item):
                item["prompt"])
     if m.group(1)[0] != m.group(1)[1]:
         return ["the question's mantissa is already normalised"]
-    return _fp_answer_errors(item, _fp_value(m.group(1), m.group(2)))
+    errors = _fp_answer_errors(item, _fp_value(m.group(1), m.group(2)))
+    said = _explained(item, r"Shift ([01]{8}) left (\d+) places? to get ([01]{8}), which starts "
+                            r"([01]{2})\. The exponent goes down by (\d+): (-?\d+) - (\d+) = "
+                            r"(-?\d+), which is ([01]{4})\. The value is unchanged: (-?[\d.]+)\.")
+    if not said:
+        return errors + ["the explanation does not state the shift, exponent and value"]
+    k = int(said.group(2))
+    before = _signed_place_value(m.group(2))
+    if said.group(1) != m.group(1) or said.group(3) != (m.group(1)[k:] + "0" * k)[:8] \
+            or said.group(4) != said.group(3)[:2]:
+        errors.append(f"shifting {m.group(1)} left {k} does not give {said.group(3)}")
+    if (int(said.group(5)), int(said.group(7))) != (k, k) or int(said.group(6)) != before \
+            or int(said.group(8)) != before - k or _signed_place_value(said.group(9)) != before - k:
+        errors.append("the explanation's exponent arithmetic is wrong")
+    if _num(said.group(10)) != _fp_value(m.group(1), m.group(2)):
+        errors.append(f"the explanation's value {said.group(10)} is not the question's value")
+    return errors
 
 
 def _write_fp_add(p):
@@ -458,8 +558,15 @@ def _check_fp_add(p, item):
                r"exponent ([01]{4}) and mantissa ([01]{8}), exponent ([01]{4})\. Give the "
                r"normalised answer: the mantissa, then a space, then the exponent\.",
                item["prompt"])
-    total = _fp_value(m.group(1), m.group(2)) + _fp_value(m.group(3), m.group(4))
-    return _fp_answer_errors(item, total)
+    va, vb = _fp_value(m.group(1), m.group(2)), _fp_value(m.group(3), m.group(4))
+    errors = _fp_answer_errors(item, va + vb)
+    said = _explained(item, r"The first number is (-?[\d.]+) and the second is (-?[\d.]+)\. Their "
+                            r"sum is (-?[\d.]+)\.")
+    if not said:
+        return errors + ["the explanation does not state the two values and their sum"]
+    if (_num(said.group(1)), _num(said.group(2)), _num(said.group(3))) != (va, vb, va + vb):
+        errors.append(f"the explanation's values are not {va}, {vb} and {va + vb}")
+    return errors
 
 
 def _encodable(value: Fraction) -> bool:
@@ -582,16 +689,39 @@ def _with_facts(write, facts):
     return wrapped
 
 
+# Lead ruling 2026-12-01: where the recheck proves more than the answer, the record says exactly
+# what (each statement is tied to its check by tests); those templates move to version 2.
+FP_ESTABLISHED = {
+    "floating-point-to-denary": "the answer is the value of the mantissa and exponent, and the "
+                                "exponent's value, the mantissa's value and the product the "
+                                "explanation states are right.",
+    "denary-to-floating-point": "the answer is normalised and worth the number, and the mantissa "
+                                "value, power of 2 and exponent bits the explanation states are "
+                                "right.",
+    "normalise-floating-point": "the answer is normalised and worth the same as the question's "
+                                "number, and the shifted mantissa, the exponent arithmetic and the "
+                                "value the explanation states are right.",
+    "floating-point-addition": "the answer is normalised and worth the sum, and the two values and "
+                               "their sum that the explanation states are right.",
+}
+
+
+def _note(slug: str) -> str:
+    if slug in FP_ESTABLISHED:
+        return ENGINE_NOTE + " The recheck established that " + FP_ESTABLISHED[slug]
+    return ENGINE_NOTE
+
+
 def _t(slug, letter, write, recheck, params, rules=(), difficulty=1, seconds=60, marks=1,
        facts=(), kind="short_answer"):
     topic = _topic(letter)
     write = _with_facts(write, facts)
     return Template(
-        id=f"{topic}-{slug}", version=1, topic=topic, learning_point=f"{topic}-lp-{slug}",
-        type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
+        id=f"{topic}-{slug}", version=2 if slug in FP_ESTABLISHED else 1, topic=topic,
+        learning_point=f"{topic}-lp-{slug}", type=kind, difficulty=difficulty, expected_seconds=seconds, marks=marks,
         source_ref=f"OCR H446 specification 1.4.1({letter})", citations=(sources.ocr_location(topic), dict(sources.NUMBER_REPRESENTATIONS)),
         params=tuple(params), rules=tuple(rules), write=write, recheck=recheck,
-        engine_tool="revisionden-cs-engine", engine_note=ENGINE_NOTE)
+        engine_tool="revisionden-cs-engine", engine_note=_note(slug))
 
 
 _N8 = IntParam("n", 1, 255)
@@ -662,5 +792,10 @@ TEMPLATES = [
        difficulty=2, seconds=90, facts=(MASK_RULES,)),
 ]
 
+# Strand 2: Boolean algebra (1.4.3), in its own module.
+TEMPLATES += alevel_cs_boolean.TEMPLATES
+
 # Strand 3: algorithm tracing (2.3.1 (e) and (f)), in its own module.
 TEMPLATES += alevel_cs_tracing.TEMPLATES
+# Strand 4: program tracing (2.2.1 (a) to (d), 1.2.4 (c)), in alevel_cs_programs.
+TEMPLATES += alevel_cs_programs.TEMPLATES

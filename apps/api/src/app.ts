@@ -213,7 +213,7 @@ export function createApp(deps: AppDeps) {
   parent.route('/students', parentDailyLimitRoutes(deps));
   parent.route('/students', parentTargetGradeRoutes(deps));
   parent.route('/onboarding', onboardingRoutes(deps));
-  parent.route('/', reportRoutes(deps.db, 'parent'));
+  parent.route('/', reportRoutes(deps.db, 'parent', deps.clock));
   parent.route('/', parentFeedbackRoutes(deps));
   parent.route('/students', parentBugHunterRoutes(deps));
   parent.route('/family', familyRoutes(deps));
@@ -261,7 +261,7 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/student', studentDailyRoutes(deps));
   app.route('/v1/student', studentRecallRoutes(deps));
   app.route('/v1/student', studentFriendRoutes(deps));
-  app.route('/v1/student', reportRoutes(deps.db, 'student'));
+  app.route('/v1/student', reportRoutes(deps.db, 'student', deps.clock));
   app.route('/v1/student/rewards', studentRewardRoutes(deps));
   app.route('/v1/student', studentFeedbackRoutes(deps));
   app.route('/v1/student', studentStatsRoutes(deps));
