@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { SubjectTarget, TargetGrades } from '@revisionden/core';
 import { Card } from '../../components/Card';
+import { ApiError } from '../../api/client';
 import { useApiResource } from '../../api/useApiResource';
 import { NotSetUp } from './Tile';
 import { useStatsApi } from './statsApi';
@@ -14,8 +15,15 @@ function useTargetSaver(save: (subjectId: string, grade: string | null) => Promi
     try {
       show(await save(s.subjectId, grade === '' ? null : grade));
       setMessage({ kind: 'saved', text: `${s.name} target ${grade === '' ? 'cleared' : 'saved'}` });
-    } catch {
-      setMessage({ kind: 'error', text: 'Could not save. Please try again.' });
+    } catch (err) {
+      // F36: the subject was made a subject for fun meanwhile, so it has no target any more.
+      const forFun = err instanceof ApiError && err.code === 'interest_subject';
+      setMessage({
+        kind: 'error',
+        text: forFun
+          ? `${s.name} is now a subject for fun, so it has no target grade.`
+          : 'Could not save. Please try again.',
+      });
     }
   };
   return { message, run };

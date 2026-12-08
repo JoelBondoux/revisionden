@@ -63,6 +63,22 @@ describe('target grades for the parent', () => {
     expect(await within(table).findByText('Target 7', {}, LOAD)).toBeVisible();
   });
 
+  it('says a subject for fun has no target grade when the server refuses one (F36)', async () => {
+    server.use(
+      http.put('*/v1/students/:id/target-grades/:subjectId', () =>
+        HttpResponse.json(
+          { error: { code: 'interest_subject', message: 'An interest subject has no target.' } },
+          { status: 422 },
+        ),
+      ),
+    );
+    const panel = await openPanel();
+    await userEvent.selectOptions(within(panel).getByLabelText('Maths: your target'), '7');
+    expect(await within(panel).findByRole('alert')).toHaveTextContent(
+      'Maths is now a subject for fun, so it has no target grade.',
+    );
+  });
+
   it('shows a friendly message when the target cannot be saved', async () => {
     server.use(
       http.put('*/v1/students/:id/target-grades/:subjectId', () =>

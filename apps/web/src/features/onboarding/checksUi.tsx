@@ -336,6 +336,18 @@ export function MySubjectsCard() {
   );
 }
 
+/** The student's subjects for fun (F36), for the "Interest" tag on the map. Empty until loaded. */
+export function useInterestSubjectIds(): ReadonlySet<string> {
+  const { subjects } = useMySubjects();
+  return useMemo(
+    () =>
+      new Set(
+        (subjects?.enrolments ?? []).filter((e) => e.kind === 'interest').map((e) => e.subjectId),
+      ),
+    [subjects],
+  );
+}
+
 /** Student home: a gentle nudge while any board or tier is still Not sure. */
 export function SubjectsNudge() {
   const { subjects } = useMySubjects();
