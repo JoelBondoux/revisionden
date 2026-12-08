@@ -97,3 +97,59 @@ def test_the_letter_e_is_an_unknown_unless_the_check_says_otherwise():
 def test_missing_fields_are_errors():
     result = run_check({"id": "e", "kind": "equation", "expected": "y = x"})
     assert not result["ok"] and result["error"].startswith("could not check")
+
+
+# --- standing rows: what bounds the work, and non-numbers (2026-12-01) --------------------------
+
+def test_an_equation_too_large_to_expand_is_refused_before_any_work():
+    import time
+    from app.content_check import run_check
+    from app.equation import same_equation
+    big = "(x + 1)^50*(y + 2)^50*(x - y)^40 = 1"
+    start = time.monotonic()
+    result = run_check({"id": "a", "kind": "equation", "expected": big, "given": big})
+    assert not result["ok"] and "too large" in result["error"]
+    assert same_equation(big, big) is False          # live marking: refused, not hung
+    assert time.monotonic() - start < 2
+    # Ordinary curves are far inside the limit.
+    assert same_equation("(x - 1)^2 + (y + 2)^2 = 25", "x^2 - 2x + y^2 + 4y = 20")
+    assert same_equation("y = x^40", "2y = 2x^40")
+
+
+def test_a_side_that_is_not_a_number_is_refused():
+    from app.content_check import run_check
+    for expected, given in [("y = 2x + 1", "y = 2x + 1 + 1/0"), ("y = 2x + 0/0", "y = 2x"),
+                            ("y = 1/0", "y = 1/0"), ("y = x/0", "y = x/0")]:
+        result = run_check({"id": "a", "kind": "equation", "expected": expected, "given": given})
+        assert not result["ok"] and result["error"].startswith("could not check"), result
+
+
+def test_the_size_guard_runs_before_any_expanding_inside_a_function_too():
+    """Codex P1 on #551: the argument of a function was expanded while collecting restrictions,
+    before the size guard ran. The guard now reads the trees as written, first."""
+    import multiprocessing
+    from app.content_check import run_check
+    from app.working import check_working
+
+    big = "w = sin((x + 1)^50*(y + 2)^50*(z + 3)^40)"
+
+    def work(queue):
+        result = run_check({"id": "a", "kind": "equation", "expected": big, "given": big})
+        live = check_working([big], {"equation": big}).final_answer_correct
+        queue.put((result, live))
+
+    queue = multiprocessing.Queue()
+    process = multiprocessing.Process(target=work, args=(queue,))
+    process.start()
+    process.join(10)
+    if process.is_alive():
+        process.terminate()
+        pytest.fail("the equation check ran for more than 10 seconds instead of refusing")
+    result, live = queue.get(timeout=5)
+    assert not result["ok"] and "too large" in result["error"]
+    assert live is False
+    # Roots and logarithms of large products are caught the same way.
+    for other in ("y = sqrt((x + 1)^50*(z + 2)^50*(x - z)^40)",
+                  "y = 1/((x + 1)^50*(z + 2)^50*(x - z)^40)"):
+        assert "too large" in run_check(
+            {"id": "a", "kind": "equation", "expected": other, "given": other})["error"]

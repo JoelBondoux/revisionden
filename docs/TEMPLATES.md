@@ -124,7 +124,7 @@ The recheck for N10 does long division of the answer; for N5 it counts the meals
 
 ## A-Level Computer Science, strand 1: data representation (S5, 2026-11-27)
 
-OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
+OCR H446 (board confirmed by the owner). `app/templates/alevel_cs.py`, built with
 `python -m app.templates.build --course alevel-cs` (part of `pnpm content:templates`) into
 `content/items/alevel-computer-science/templated/`, 7 items per template; preview for the owner:
 `docs/TEMPLATE_PREVIEW_CS.md`.
@@ -138,6 +138,8 @@ OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
   the tree word for word.
 - Every question states the conventions it depends on (8 bits, two's complement, the floating
   point format), and a guard test fails if one does not.
+- Hexadecimal items declare the digit facts they rely on (4 bits per digit, each digit's pattern,
+  A to F, place values), each with a `cs_base` engine proof (lead ruling 2026-12-01).
 - Hints and explanations that state a rule the specification does not state (two's complement
   place values, normalisation, shift and mask rules) list it in `facts` with a neutral `ask`, and
   the item sets `needs_human_approval: true` (decision 0009), until the fact-check stage can run.
@@ -166,6 +168,46 @@ OCR H446, board provisional. `app/templates/alevel_cs.py`, built with
 | `alevel-cs-ocr-1-4-1-i-masks`                       | 1-4-1-i | 7     | yes          |
 | `alevel-cs-ocr-1-4-1-i-shifts`                      | 1-4-1-i | 7     | yes          |
 
+## A-Level Computer Science, strand 2: Boolean algebra (S5, 2026-11-27)
+
+`app/templates/alevel_cs_boolean.py`, joined to `alevel_cs.TEMPLATES`, so the same build and
+preview make it. 9 templates, 7 items each, for 1.4.3 (a) to (e).
+
+- Answers come from the CS engine (`app/cs/logic.py`: truth tables, `simplify`, Karnaugh maps,
+  `full_adder`). Each `recheck` reads the question back and checks it without `app.cs.logic`:
+  its own evaluator built on Python's `ast` module (OCR's binding, NOT, AND, XOR, OR, is Python's
+  for `~ & ^ |`), the shapes of the two expressions for the named rules, binary arithmetic for the
+  full adder and an edge-by-edge simulation for the flip-flop.
+- A Boolean expression cannot be marked as text (one function has many right forms), so a
+  question asks for something with one right form: a column of bits, one bit, a count, or one of
+  four options (`multiple_choice`) where exactly one is equivalent to what the question
+  describes. Wrong options are near misses (a literal negated, a term dropped, AND and OR
+  swapped), each checked not to be equivalent.
+- Questions state what they depend on: truth table rows in counting order, top row first;
+  Karnaugh map rows and columns in the order 00, 01, 11, 10; when a D type flip-flop changes.
+- Citations: the leaf's location citation plus the DfE subject content line "Boolean algebra"
+  (`alevel_cs_sources.BOOLEAN_ALGEBRA`).
+- Engine record (version 2, lead ruling 2026-12-01): each template's `maths-engine` check notes
+  end "The recheck established that …" with exactly what its recheck proves (`ESTABLISHED`), for
+  example that the marked option, and no other, has the truth table the question describes. The
+  reviewer is shown these notes word for word, and a test breaks each item the way the statement
+  rules out and expects the recheck to fail.
+- `core.make_item` now copies `options`; the preview shows them with the right one in bold.
+- A Karnaugh map question asks for the simplest sum of products (a factored form can have fewer
+  letters). Every item that uses OCR's symbols lists what they mean as a fact (decision 0009).
+
+| Template                                           | Topic   | Type              | Facts (0009) |
+| -------------------------------------------------- | ------- | ----------------- | ------------ |
+| `alevel-cs-ocr-1-4-3-a-define-a-problem`           | 1-4-3-a | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-b-simplify-expression`        | 1-4-3-b | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-b-karnaugh-map-three-letters` | 1-4-3-b | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-b-karnaugh-map-four-letters`  | 1-4-3-b | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-c-de-morgan`                  | 1-4-3-c | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-c-name-the-rule`              | 1-4-3-c | `multiple_choice` | yes          |
+| `alevel-cs-ocr-1-4-3-d-truth-table`                | 1-4-3-d | `short_answer`    | yes          |
+| `alevel-cs-ocr-1-4-3-e-full-adder`                 | 1-4-3-e | `short_answer`    | yes          |
+| `alevel-cs-ocr-1-4-3-e-d-type-flip-flop`           | 1-4-3-e | `short_answer`    | yes          |
+
 ## A-Level Computer Science, strand 3: algorithm tracing (S5, 2026-12-01)
 
 `app/templates/alevel_cs_tracing.py`, joined to `alevel_cs.TEMPLATES`. 9 templates, 7 items each,
@@ -186,6 +228,33 @@ contents, circular queue pointers and binary search tree traversals.
   `alevel_cs_sources.FOLLOWING_ALGORITHMS`. The quote check skips the OCR location citation.
 - Every item lists the procedure it relies on in `facts` (decision 0009) and needs individual
   human approval.
+
+## A-Level Computer Science, strand 4: program tracing (S5, 2026-12-01)
+
+`app/templates/alevel_cs_programs.py`, joined to `alevel_cs.TEMPLATES`. 15 templates, 7 items
+each, for 2.2.1 (a) to (d) (OCR reference pseudocode: loops, selection, MOD and DIV, arrays,
+recursion, a parameter that hides a global, byRef and byVal, functions) and 1.2.4 (c) (Little Man
+Computer).
+
+- The program is in the item's `code` field (with `code_language`, `pseudocode` or `lmc`), shown
+  under a one-line question; one statement per line, blocks indented by four spaces. The CS engine
+  runs it (`app/cs/pseudocode.py`, `app/cs/lmc.py`) for the answer.
+- Each `recheck` first checks the question is exactly the one its parameters draw, then reads the
+  program back from the question and works it out with its own few lines of Python (closed forms,
+  ranges, digit lists; never the interpreter), and checks every value the explanation states and
+  its final "prints …" clause.
+- Engine record (lead ruling 2026-12-01): each template's `maths-engine` notes end "The recheck
+  established that …" with exactly what it proves (`ESTABLISHED`); tests break items the way each
+  statement rules out (a wrong output, a wrong stated value, a changed program number, an array
+  that does not match its declared size, an LMC question without its BRP rule) and expect the
+  recheck to fail.
+- Every question states what it depends on: how BRP branches (zero or more), that a parameter is
+  local, that array positions start at 0, that a list answer is separated by commas.
+- Every item declares how the language behaves in `facts` (decision 0009) and needs individual
+  approval. 2.2.1 items quote the DfE line "fundamentals of programming"; no DfE line covers
+  Little Man Computer, so 1.2.4 (c) items cite by location only.
+- Display: the app shows `code` as a code block (W29); this strand stays draft until that is on
+  dev.
 
 ## Later
 

@@ -1,0 +1,733 @@
+"""A-Level Computer Science templates (OCR H446). Strand 4: program tracing, specification
+2.2.1 (a) to (d) (OCR reference pseudocode) and 1.2.4 (c) (Little Man Computer).
+
+Each template writes a short program from its parameters, and the CS engine runs it
+(``app.cs.pseudocode`` or ``app.cs.lmc``) to give the answer. Each template's ``recheck`` reads
+the program back from the question text and works it out by a second method, its own few lines of
+Python for that program's steps (not the CS engine), so the two must agree. Explanations state
+only values the recheck also checks, and each template's engine record says exactly what its
+recheck established (lead ruling, 2026-12-01); tests tie each statement to its check.
+
+The program is shown in the item's ``code`` field under the question (lead ruling, 2026-12-01),
+one statement per line, indented by four spaces inside a block; ``code_language`` says which
+language it is. Every question states what it depends on (how BRP branches, that a
+parameter is local, that positions are numbered from 0), so no answer relies on a convention the
+specification leaves open.
+"""
+
+import re
+
+from app.cs import lmc, pseudocode
+from app.templates import alevel_cs_sources as sources
+from app.templates.core import IntParam, Rule, Template
+
+ENGINE = {"pseudocode": "services/maths/app/cs/pseudocode", "lmc": "services/maths/app/cs/lmc"}
+
+
+def _note(engine: str, established: str) -> str:
+    return (f"Template cross-check: the CS engine ({ENGINE[engine]}) ran the program and wrote "
+            "the answer, and the template's recheck read the program back from the question and "
+            "worked it out by a second method, its own Python version of the program's steps; "
+            f"the two agreed. The recheck established that {established}")
+
+
+def _program(item: dict) -> str:
+    if "code" not in item:
+        raise ValueError("the item has no program in code")
+    return item["code"]
+
+
+def _find(pattern: str, text: str) -> re.Match:
+    m = re.search(pattern, text, re.M)
+    if not m:
+        raise ValueError(f"the program does not match {pattern!r}")
+    return m
+
+
+def _ints(text: str) -> list[int]:
+    return [int(x) for x in re.findall(r"-?\d+", text)]
+
+
+def _commas(values) -> str:
+    return ", ".join(str(v) for v in values)
+
+
+def _times(n: int) -> str:
+    return f"{n} time" if n == 1 else f"{n} times"
+
+
+def _same(item: dict, expected: str) -> list[str]:
+    given = item["answer"]["accepted"][0]
+    return [] if given == expected else [f"answer {given!r}, recomputed {expected!r}"]
+
+
+def _listed(item: dict, pattern: str) -> list[int] | None:
+    """The values the explanation lists after ``pattern`` (a list of whole numbers)."""
+    m = re.search(pattern + r" ([-\d, ]+?)(?:[;.]| so)", item.get("explanation", ""))
+    return _ints(m.group(1)) if m else None
+
+
+def _check_listed(item: dict, pattern: str, values: list[int], what: str) -> list[str]:
+    said = _listed(item, pattern)
+    if said is None:
+        return [f"the explanation does not list {what}"]
+    return [] if said == values else [f"the explanation lists {what} {said}, not {values}"]
+
+
+def _short(prompt: str, answer: str, hint: str, explanation: str) -> dict:
+    """``prompt`` is the question, a blank line, then the program, which moves to ``code``."""
+    question, program = prompt.split("\n\n", 1)
+    language = "lmc" if re.search(r"^ *(INP|LDA|HLT)\b", program, re.M) else "pseudocode"
+    return {"prompt": question, "code": program, "code_language": language,
+            "answer": {"accepted": [answer]}, "hint": hint, "explanation": explanation}
+
+
+def _run(source: str) -> list[str]:
+    return pseudocode.run(source).output
+
+
+def _fact(statement: str, ask: str) -> dict:
+    return {"statement": statement, "ask": ask}
+
+
+# ---- facts (decision 0009): how OCR's pseudocode and LMC behave; the specification's appendix
+# is cited by location only, so each is declared and the item waits for individual approval ----
+
+FOR_FACT = _fact(
+    "In OCR's pseudocode, for i = a to b repeats the loop body with i taking each whole number "
+    "from a up to b, including both.",
+    "In OCR exam reference pseudocode, which values does i take in for i = a to b?")
+WHILE_FACT = _fact(
+    "A while loop checks its condition before each pass and stops as soon as the condition is "
+    "false.",
+    "When does a while loop check its condition, and when does it stop?")
+DO_FACT = _fact(
+    "A do ... until loop runs its body first, then checks its condition, and stops once the "
+    "condition is true.",
+    "When does a do ... until loop check its condition, and when does it stop?")
+IF_FACT = _fact(
+    "In an if ... elseif ... else statement only the first branch whose condition is true runs; "
+    "the else branch runs when none is true.",
+    "In an if ... elseif ... else statement, which branch runs?")
+MOD_FACT = _fact(
+    "For whole numbers, MOD gives the remainder of a division and DIV gives the whole-number "
+    "quotient.",
+    "In OCR pseudocode, what do MOD and DIV give for whole numbers?")
+ARRAY_FACT = _fact(
+    "In OCR's pseudocode, array nums[n] declares n elements, numbered from 0 to n - 1.",
+    "In OCR exam reference pseudocode, how are the elements of array nums[n] numbered?")
+RECURSION_FACT = _fact(
+    "A recursive subroutine calls itself on a smaller case until it reaches a base case, which "
+    "does not call itself.",
+    "What is a recursive subroutine, and what stops the recursion?")
+SCOPE_FACT = _fact(
+    "A parameter is local to its subroutine: changing it does not change a global variable with "
+    "the same name.",
+    "Does changing a subroutine's parameter change a global variable with the same name?")
+BYREF_FACT = _fact(
+    "A byRef parameter refers to the caller's variable, so changing it changes that variable; a "
+    "byVal parameter is a copy, so changing it does not.",
+    "What is the difference between passing a parameter byRef and byVal?")
+FUNCTION_FACT = _fact(
+    "A function returns a value to the place where it was called.",
+    "What does a function do with the value it returns?")
+LMC_FACT = _fact(
+    "In Little Man Computer, LDA copies a mailbox into the accumulator, STA copies the accumulator "
+    "into a mailbox, ADD and SUB add or subtract a mailbox's value, INP puts the next input in the "
+    "accumulator, OUT outputs the accumulator, HLT stops and DAT reserves a mailbox with a value.",
+    "In Little Man Computer, what do LDA, STA, ADD, SUB, INP, OUT, HLT and DAT do?")
+LMC_BRANCH_FACT = _fact(
+    "In Little Man Computer, BRA always branches to its label, BRZ branches when the accumulator is "
+    "zero and BRP branches when the accumulator is zero or more.",
+    "In Little Man Computer, when do BRA, BRZ and BRP branch?")
+
+
+# ---- 2.2.1 (a) sequence, iteration and branching ----
+
+def _write_for_total(p):
+    a, b, c = p["a"], p["a"] + p["n"] - 1, p["c"]
+    program = (f"total = 0\nfor i = {a} to {b}\n    total = total + i * {c}\nnext i\n"
+               "print(total)")
+    totals, t = [], 0
+    for i in range(a, b + 1):
+        t += i * c
+        totals.append(t)
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Write down total after each pass of the loop, with the value of i for that pass.",
+        f"total takes the values {_commas(totals)}, so the program prints {totals[-1]}.")
+
+
+def _check_for_total(p, item):
+    src = _program(item)
+    a, b = map(int, _find(r"^for i = (-?\d+) to (-?\d+)$", src).groups())
+    c = int(_find(r"^    total = total \+ i \* (-?\d+)$", src).group(1))
+    start = int(_find(r"^total = (-?\d+)$", src).group(1))
+    totals, t = [], start
+    for i in range(a, b + 1):
+        t += i * c
+        totals.append(t)
+    return (_same(item, str(t))
+            + _check_listed(item, "total takes the values", totals, "the totals"))
+
+
+def _write_while_double(p):
+    x, limit = p["x"], p["x"] * 2 ** p["k"] - p["under"]
+    program = (f"x = {x}\ncount = 0\nwhile x < {limit}\n    x = x * 2\n    count = count + 1\n"
+               "endwhile\nprint(count)")
+    xs = [x]
+    while xs[-1] < limit:
+        xs.append(xs[-1] * 2)
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Check the condition before every pass, and stop as soon as it is false.",
+        f"x starts at {x}. The loop body runs {_times(len(xs) - 1)}, and x becomes "
+        f"{_commas(xs[1:])}. Then {xs[-1]} < {limit} is false, so the loop stops and the program "
+        f"prints {len(xs) - 1}.")
+
+
+def _check_while_double(p, item):
+    src = _program(item)
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    limit = int(_find(r"^while x < (-?\d+)$", src).group(1))
+    xs = [x]
+    while xs[-1] < limit:
+        xs.append(xs[-1] * 2)
+    errors = _same(item, str(len(xs) - 1))
+    text = item.get("explanation", "")
+    said = re.search(r"The loop body runs (\d+) times?", text)
+    if not said or int(said.group(1)) != len(xs) - 1:
+        errors.append("the explanation's number of passes is wrong")
+    start = re.search(r"x starts at (-?\d+)\.", text)
+    if not start or int(start.group(1)) != x:
+        errors.append("the explanation's starting value of x is wrong")
+    stop = re.search(r"Then (-?\d+) < (-?\d+) is false", text)
+    if not stop or (int(stop.group(1)), int(stop.group(2))) != (xs[-1], limit):
+        errors.append("the explanation's stopping test is wrong")
+    printed = re.search(r"the program prints (-?\d+)\.$", text)
+    if not printed or int(printed.group(1)) != len(xs) - 1:
+        errors.append("the explanation's printed count is wrong")
+    return errors + _check_listed(item, "x becomes", xs[1:], "the values of x after each pass")
+
+
+_BANDS = ("high", "middle", "low")
+
+
+def _write_grade(p):
+    high, middle = p["middle"] + p["gap"], p["middle"]
+    score = {0: high + p["d"], 1: middle + p["d"] % p["gap"], 2: middle - 1 - p["d"]}[p["band"]]
+    program = (f"score = {score}\nif score >= {high} then\n    print(\"high\")\n"
+               f"elseif score >= {middle} then\n    print(\"middle\")\nelse\n    print(\"low\")\n"
+               "endif")
+    word = _BANDS[p["band"]]
+    test = (f"{score} >= {high}" if word == "high" else
+            f"{score} is less than {high} but {score} >= {middle}" if word == "middle" else
+            f"{score} is less than {middle}")
+    return _short(
+        f"What does this program print? Give the word without quotation marks.\n\n{program}",
+        _run(program)[-1],
+        "Test the conditions from the top and stop at the first one that is true.",
+        f"{test}, so the program prints {word}.")
+
+
+def _check_grade(p, item):
+    src = _program(item)
+    score = int(_find(r"^score = (-?\d+)$", src).group(1))
+    high = int(_find(r"^if score >= (-?\d+) then$", src).group(1))
+    middle = int(_find(r"^elseif score >= (-?\d+) then$", src).group(1))
+    word = "high" if score >= high else "middle" if score >= middle else "low"
+    errors = _same(item, word)
+    said = re.search(r"so the program prints (\w+)\.$", item.get("explanation", ""))
+    if not said or said.group(1) != word:
+        errors.append("the explanation does not end with the word the program prints")
+    return errors
+
+
+def _write_triangle(p):
+    s0, n = p["s"], p["n"]
+    program = (f"count = 0\nfor i = {s0} to {n}\n    for j = i to {n}\n        count = count + 1\n"
+               "    next j\nnext i\nprint(count)")
+    runs = [n - i + 1 for i in range(s0, n + 1)]
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Count how many times the inner loop runs for each value of i, then add them up.",
+        f"For i = {s0} to {n} the inner loop runs this many times: {_commas(runs)}; so the program "
+        f"prints {sum(runs)}.")
+
+
+def _check_triangle(p, item):
+    src = _program(item)
+    s0, n = map(int, _find(r"^for i = (\d+) to (\d+)$", src).groups())
+    if int(_find(r"^    for j = i to (\d+)$", src).group(1)) != n:
+        return ["the inner loop does not end at the same number"]
+    runs = [sum(1 for _ in range(i, n + 1)) for i in range(s0, n + 1)]
+    return (_same(item, str(sum(runs)))
+            + _check_listed(item, "the inner loop runs this many times:", runs,
+                            "the inner loop counts"))
+
+
+def _write_do_until(p):
+    n, step, stop = p["n"], p["step"], p["stop"]
+    program = f"n = {n}\ndo\n    n = n - {step}\nuntil n < {stop}\nprint(n)"
+    ns = [n - step]
+    while not ns[-1] < stop:
+        ns.append(ns[-1] - step)
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Run the body first, then check the condition; keep going until it is true.",
+        f"n takes the values {_commas(ns)}, so the program prints {ns[-1]}.")
+
+
+def _check_do_until(p, item):
+    src = _program(item)
+    n = int(_find(r"^n = (-?\d+)$", src).group(1))
+    step = int(_find(r"^    n = n - (\d+)$", src).group(1))
+    stop = int(_find(r"^until n < (-?\d+)$", src).group(1))
+    ns = [n - step]
+    while not ns[-1] < stop:
+        ns.append(ns[-1] - step)
+    return (_same(item, str(ns[-1]))
+            + _check_listed(item, "n takes the values", ns, "the values of n"))
+
+
+def _write_digit_sum(p):
+    n = p["n"]
+    program = ("n = %d\ntotal = 0\nwhile n > 0\n    total = total + n MOD 10\n    n = n DIV 10\n"
+               "endwhile\nprint(total)") % n
+    totals, t, m = [], 0, n
+    while m > 0:
+        t += m % 10
+        m //= 10
+        totals.append(t)
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "n MOD 10 is the last digit of n, and n DIV 10 drops that digit.",
+        f"total takes the values {_commas(totals)}, so the program prints {totals[-1]}.")
+
+
+def _check_digit_sum(p, item):
+    src = _program(item)
+    n = int(_find(r"^n = (\d+)$", src).group(1))
+    digits = [int(d) for d in reversed(str(n))]  # by the digits themselves, not MOD and DIV
+    totals = [sum(digits[:k + 1]) for k in range(len(digits))]
+    return (_same(item, str(totals[-1]))
+            + _check_listed(item, "total takes the values", totals, "the totals"))
+
+
+def _array_values(p) -> list[int]:
+    return [p[f"v{i}"] for i in range(p["n"])]
+
+
+def _write_array_max(p):
+    values = _array_values(p)
+    n = len(values)
+    lines = [f"array nums[{n}]"] + [f"nums[{i}] = {v}" for i, v in enumerate(values)]
+    program = "\n".join(lines + [
+        "biggest = nums[0]", f"for i = 1 to {n - 1}", "    if nums[i] > biggest then",
+        "        biggest = nums[i]", "    endif", "next i", "print(biggest)"])
+    seen, best = [], values[0]
+    for v in values[1:]:
+        best = max(best, v)
+        seen.append(best)
+    return _short(
+        "Array positions are numbered from 0. What does this program print?\n\n" + program,
+        _run(program)[-1],
+        "Keep track of biggest as i goes through the positions after the first.",
+        f"biggest starts as nums[0] = {values[0]}. After the pass for each i from 1 to {n - 1}, "
+        f"biggest is {_commas(seen)}, so the program prints {best}.")
+
+
+def _check_array_max(p, item):
+    src = _program(item)
+    size = int(_find(r"^array nums\[(\d+)\]$", src).group(1))
+    stored = {int(i): int(v) for i, v in re.findall(r"^nums\[(\d+)\] = (-?\d+)$", src, re.M)}
+    if sorted(stored) != list(range(size)):
+        return [f"the program declares {size} elements but stores positions {sorted(stored)}"]
+    if int(_find(r"^for i = 1 to (\d+)$", src).group(1)) != size - 1:
+        return ["the loop does not visit every position after the first"]
+    values = [stored[i] for i in range(size)]
+    seen = [max(values[:k + 1]) for k in range(1, size)]
+    text = item.get("explanation", "")
+    errors = _same(item, str(max(values)))
+    start = re.search(r"biggest starts as nums\[0\] = (-?\d+)\.", text)
+    if not start or int(start.group(1)) != values[0]:
+        errors.append("the explanation's starting value of biggest is wrong")
+    passes = re.search(r"for each i from 1 to (\d+),", text)
+    if not passes or int(passes.group(1)) != size - 1:
+        errors.append("the explanation's range of i is wrong")
+    printed = re.search(r"the program prints (-?\d+)\.$", text)
+    if not printed or int(printed.group(1)) != max(values):
+        errors.append("the explanation's printed number is wrong")
+    return errors + _check_listed(item, "biggest is", seen, "the values of biggest")
+
+
+# ---- 2.2.1 (b) recursion ----
+
+def _write_recursive_sum(p):
+    base, m, n = p["base"], p["m"], p["n"]
+    program = (f"function f(n)\n    if n <= 1 then\n        return {base}\n    else\n"
+               f"        return n * {m} + f(n - 1)\n    endif\nendfunction\nprint(f({n}))")
+    values = [base]
+    for k in range(2, n + 1):
+        values.append(k * m + values[-1])
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Work out f(1) first, then use it to work out f(2), and so on up to the call.",
+        f"f(1) to f({n}) are {_commas(values)}, so the program prints {values[-1]}.")
+
+
+def _check_recursive_sum(p, item):
+    src = _program(item)
+    base = int(_find(r"^        return (-?\d+)$", src).group(1))
+    m = int(_find(r"^        return n \* (-?\d+) \+ f\(n - 1\)$", src).group(1))
+    n = int(_find(r"^print\(f\((\d+)\)\)$", src).group(1))
+    # a closed form, not a loop or recursion: base + m * (2 + 3 + ... + k)
+    values = [base + m * (k * (k + 1) // 2 - 1) for k in range(1, n + 1)]
+    return (_same(item, str(values[-1]))
+            + _check_listed(item, rf"f\(1\) to f\({n}\) are", values, "f(1) to f(n)"))
+
+
+def _write_countdown(p):
+    n, step = p["n"], p["step"]
+    program = (f"procedure countdown(n)\n    if n > 0 then\n        print(n)\n"
+               f"        countdown(n - {step})\n    endif\nendprocedure\ncountdown({n})")
+    out = _run(program)
+    return _short(
+        "What does this program print? Give the numbers in order, separated by commas.\n\n"
+        + program,
+        ", ".join(out),
+        "Follow each call: it prints n, then calls countdown again with a smaller n, until n is "
+        "not more than 0.",
+        f"The calls print {', '.join(out)}; the next call has n = {int(out[-1]) - step}, "
+        "which is not more than 0, so it stops.")
+
+
+def _check_countdown(p, item):
+    src = _program(item)
+    step = int(_find(r"^        countdown\(n - (\d+)\)$", src).group(1))
+    n = int(_find(r"^countdown\((\d+)\)$", src).group(1))
+    printed = list(range(n, 0, -step))  # every value above 0, by a range
+    errors = _same(item, _commas(printed))
+    said = re.search(r"next call has n = (-?\d+)", item.get("explanation", ""))
+    if not said or int(said.group(1)) != printed[-1] - step:
+        errors.append("the explanation's stopping value is wrong")
+    return errors + _check_listed(item, "The calls print", printed, "the printed values")
+
+
+# ---- 2.2.1 (c) global and local variables ----
+
+def _write_shadow(p):
+    g, add, arg = p["g"], p["add"], p["arg"]
+    program = (f"global count = {g}\nprocedure bump(count)\n    count = count + {add}\n"
+               f"    print(count)\nendprocedure\nbump({arg})\nprint(count)")
+    out = _run(program)
+    return _short(
+        "In this program the parameter count is local to bump. What does the program print? "
+        "Give the two numbers in order, separated by commas.\n\n" + program,
+        ", ".join(out),
+        "Inside bump, count is the parameter, not the global variable.",
+        f"Inside bump the parameter count is {arg} + {add} = {arg + add}; the global count "
+        f"stays {g}, so the program prints {arg + add}, then {g}.")
+
+
+def _check_shadow(p, item):
+    src = _program(item)
+    g = int(_find(r"^global count = (-?\d+)$", src).group(1))
+    add = int(_find(r"^    count = count \+ (-?\d+)$", src).group(1))
+    arg = int(_find(r"^bump\((-?\d+)\)$", src).group(1))
+    errors = _same(item, f"{arg + add}, {g}")
+    said = re.search(r"count is (-?\d+) \+ (-?\d+) = (-?\d+); the global count stays (-?\d+)",
+                     item.get("explanation", ""))
+    if not said or _ints(said.group(0)) != [arg, add, arg + add, g]:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
+# ---- 2.2.1 (d) modularity and parameter passing ----
+
+def _write_by_ref(p):
+    x, y, k = p["x"], p["y"], p["k"]
+    program = (f"procedure change(a:byRef, b:byVal)\n    a = a + b\n    b = b * {k}\n"
+               f"endprocedure\nx = {x}\ny = {y}\nchange(x, y)\nprint(x)\nprint(y)")
+    out = _run(program)
+    return _short(
+        "What does this program print? Give the two numbers in order, separated by commas.\n\n"
+        + program,
+        ", ".join(out),
+        "a is the caller's x itself, but b is only a copy of y.",
+        f"a refers to x, so x becomes {x} + {y} = {x + y}; b is a copy, so y stays {y}. The "
+        f"program prints {x + y}, then {y}.")
+
+
+def _check_by_ref(p, item):
+    src = _program(item)
+    if not re.search(r"^procedure change\(a:byRef, b:byVal\)$", src, re.M):
+        return ["the parameters are not a:byRef, b:byVal"]
+    x = int(_find(r"^x = (-?\d+)$", src).group(1))
+    y = int(_find(r"^y = (-?\d+)$", src).group(1))
+    errors = _same(item, f"{x + y}, {y}")
+    said = re.search(r"x becomes (-?\d+) \+ (-?\d+) = (-?\d+); b is a copy, so y stays (-?\d+)",
+                     item.get("explanation", ""))
+    if not said or _ints(said.group(0)) != [x, y, x + y, y]:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
+def _write_functions(p):
+    a, b, c, d = p["a"], p["b"], p["c"], p["d"]
+    program = (f"function area(w, h)\n    return w * h\nendfunction\n"
+               f"print(area({a}, {b}) + area({c}, {d}))")
+    return _short(
+        f"What does this program print?\n\n{program}",
+        _run(program)[-1],
+        "Work out each call of area separately, then add the two results.",
+        f"area({a}, {b}) returns {a * b} and area({c}, {d}) returns {c * d}, so the program "
+        f"prints {a * b + c * d}.")
+
+
+def _check_functions(p, item):
+    src = _program(item)
+    a, b, c, d = map(int, _find(r"^print\(area\((\d+), (\d+)\) \+ area\((\d+), (\d+)\)\)$",
+                                src).groups())
+    errors = _same(item, str(a * b + c * d))
+    said = re.search(r"returns (\d+) and area\(\d+, \d+\) returns (\d+), so the program prints "
+                     r"(\d+)\.", item.get("explanation", ""))
+    if not said or [int(g) for g in said.group(1, 2, 3)] != [a * b, c * d, a * b + c * d]:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
+# ---- 1.2.4 (c) Little Man Computer ----
+
+BRP_RULE = "In this program BRP branches when the accumulator is zero or more."
+
+
+def _lmc_out(source: str, inputs: list[int]) -> list[int]:
+    return lmc.run(source, inputs).output
+
+
+def _write_lmc_arithmetic(p):
+    a, b, c = p["a"], p["b"], p["c"]
+    source = ("        INP\n        STA first\n        INP\n        ADD first\n"
+              "        SUB extra\n        OUT\n        HLT\nfirst   DAT\nextra   DAT %d") % c
+    out = _lmc_out(source, [a, b])
+    return _short(
+        f"This Little Man Computer program is given the inputs {a} then {b}. What does it "
+        f"output?\n\n{source}",
+        str(out[-1]),
+        "Track the accumulator line by line; first and extra are mailboxes.",
+        f"The accumulator holds {b} + {a} = {a + b}, then {a + b} - {c} = {a + b - c}, so it "
+        f"outputs {a + b - c}.")
+
+
+def _check_lmc_arithmetic(p, item):
+    a, b = map(int, _find(r"given the inputs (-?\d+) then (-?\d+)\.", item["prompt"]).groups())
+    src = _program(item)
+    c = int(_find(r"^extra   DAT (-?\d+)$", src).group(1))
+    errors = _same(item, str(a + b - c))
+    said = re.search(r"holds (-?\d+) \+ (-?\d+) = (-?\d+), then (-?\d+) - (-?\d+) = (-?\d+)",
+                     item.get("explanation", ""))
+    if not said or _ints(said.group(0)) != [b, a, a + b, a + b, c, a + b - c]:
+        errors.append("the explanation's values are wrong")
+    return errors
+
+
+def _write_lmc_countdown(p):
+    start, step = p["start"], p["step"]
+    source = ("        LDA start\nloop    OUT\n        SUB step\n        BRP loop\n        HLT\n"
+              f"start   DAT {start}\nstep    DAT {step}")
+    out = _lmc_out(source, [])
+    return _short(
+        f"{BRP_RULE} What does this Little Man Computer program output? Give the numbers in "
+        f"order, separated by commas.\n\n{source}",
+        _commas(out),
+        "After each OUT, take step away and check whether the accumulator is still zero or more.",
+        f"It outputs {_commas(out)}; the next value is {out[-1] - step}, which is below zero, so "
+        "BRP does not branch and the program halts.")
+
+
+def _check_lmc_countdown(p, item):
+    if BRP_RULE not in item["prompt"]:
+        return ["the question does not say how BRP branches"]
+    src = _program(item)
+    start = int(_find(r"^start   DAT (\d+)$", src).group(1))
+    step = int(_find(r"^step    DAT (\d+)$", src).group(1))
+    out = list(range(start, -1, -step))  # every value that is zero or more, by a range
+    errors = _same(item, _commas(out))
+    said = re.search(r"the next value is (-?\d+)", item.get("explanation", ""))
+    if not said or int(said.group(1)) != out[-1] - step:
+        errors.append("the explanation's next value is wrong")
+    return errors + _check_listed(item, "It outputs", out, "the outputs")
+
+
+def _write_lmc_bigger(p):
+    a, b = p["a"], p["b"]
+    source = ("        INP\n        STA first\n        INP\n        STA second\n"
+              "        SUB first\n        BRP showb\n        LDA first\n        OUT\n        HLT\n"
+              "showb   LDA second\n        OUT\n        HLT\nfirst   DAT\nsecond  DAT")
+    out = _lmc_out(source, [a, b])
+    branch = "branches to showb" if b - a >= 0 else "does not branch"
+    return _short(
+        f"{BRP_RULE} This Little Man Computer program is given the inputs {a} then {b}. What "
+        f"does it output?\n\n{source}",
+        str(out[-1]),
+        "After SUB first, the accumulator holds the second input minus the first.",
+        f"After SUB first the accumulator holds {b} - {a} = {b - a}, so BRP {branch} and the "
+        f"program outputs {out[-1]}.")
+
+
+def _check_lmc_bigger(p, item):
+    if BRP_RULE not in item["prompt"]:
+        return ["the question does not say how BRP branches"]
+    a, b = map(int, _find(r"given the inputs (-?\d+) then (-?\d+)\.", item["prompt"]).groups())
+    errors = _same(item, str(max(a, b)))
+    said = re.search(r"holds (-?\d+) - (-?\d+) = (-?\d+), so BRP (branches to showb|does not "
+                     r"branch)", item.get("explanation", ""))
+    want = "branches to showb" if b - a >= 0 else "does not branch"
+    if not said or [int(g) for g in said.group(1, 2, 3)] != [b, a, b - a] \
+            or said.group(4) != want:
+        errors.append("the explanation's subtraction or branch is wrong")
+    return errors
+
+
+# ---- the templates ----
+
+ESTABLISHED = {
+    "for-loop-total": "the program prints that number, and total takes the values the "
+                      "explanation lists.",
+    "while-loop-count": "the program prints that count, and the explanation's starting x, the "
+                        "values x takes after each pass and its stopping test are right.",
+    "if-elseif-branch": "the program prints that word, as the explanation says.",
+    "nested-loop-count": "the program prints that count, and the inner loop runs the numbers of "
+                         "times the explanation lists.",
+    "do-until-loop": "the program prints that number, and n takes the values the explanation "
+                     "lists.",
+    "digit-sum": "the program prints that number, and total takes the values the explanation "
+                 "lists.",
+    "array-maximum": "the program prints that number, and the explanation's starting value "
+                     "of biggest, its range of i and the values biggest takes are right.",
+    "recursive-function": "the program prints that number, and f(1) to f(n) are the values the "
+                          "explanation lists.",
+    "recursive-countdown": "the program prints those numbers in that order, and the call that "
+                           "stops has the n the explanation states.",
+    "local-and-global": "the program prints those two numbers, and the parameter's and the "
+                        "global's values the explanation states are right.",
+    "by-ref-and-by-val": "the program prints those two numbers, and the values the explanation "
+                         "states for x and y are right.",
+    "function-calls": "the program prints that number, and the two return values the "
+                      "explanation states are right.",
+    "lmc-arithmetic": "the program outputs that number, and the accumulator values the "
+                      "explanation states are right.",
+    "lmc-countdown": "the program outputs those numbers in that order, and the next value the "
+                     "explanation states is right.",
+    "lmc-bigger": "the program outputs the bigger input, and the subtraction and branch the "
+                  "explanation states are right.",
+}
+
+
+def _ending_errors(item: dict) -> list[str]:
+    """The explanation's last clause, "prints X" or "outputs X" (with ", then" between two
+    values), must be the answer."""
+    m = re.search(r"(?:prints|outputs) ([^;:]+?)\.$", item.get("explanation", ""))
+    if not m:
+        return []  # a template whose explanation ends otherwise checks its own wording
+    said = m.group(1).replace(", then ", ", ")
+    given = item["answer"]["accepted"][0]
+    return [] if said == given else [f"the explanation ends with {said!r}, not {given!r}"]
+
+
+def _checked(write, recheck):
+    def check(p, item):
+        drawn = write(p)
+        if any(item.get(k) != drawn[k] for k in ("prompt", "code", "code_language")):
+            return ["the question or program is not the one these parameters draw"]
+        return recheck(p, item) + _ending_errors(item)
+    return check
+
+
+# A template's version goes up whenever its items' wording changes (their checks start again).
+VERSION = {"while-loop-count": 2, "array-maximum": 2}
+
+
+def _t(slug, letter, section, write, recheck, params, rules=(), facts=(), engine="pseudocode",
+       difficulty=2, seconds=120):
+    topic = f"alevel-cs-ocr-{section}-{letter}"
+
+    def written(p):
+        return {**write(p), "facts": [dict(f) for f in facts]}
+    citations = ((sources.ocr_location(topic), dict(sources.FUNDAMENTALS_OF_PROGRAMMING))
+                 if section == "2-2-1" else (sources.ocr_location(topic),))
+    return Template(
+        id=f"{topic}-{slug}", version=VERSION.get(slug, 1), topic=topic, learning_point=f"{topic}-lp-{slug}",
+        type="short_answer", difficulty=difficulty, expected_seconds=seconds, marks=1,
+        source_ref=f"OCR H446 specification {section.replace('-', '.')}({letter})",
+        citations=citations, params=tuple(params), rules=tuple(rules), write=written,
+        recheck=_checked(write, recheck), engine_tool="revisionden-cs-engine",
+        engine_note=_note(engine, ESTABLISHED[slug]))
+
+
+def _p(name, low, high, **kw):
+    return IntParam(name, low, high, **kw)
+
+
+TEMPLATES = [
+    _t("for-loop-total", "a", "2-2-1", _write_for_total, _check_for_total,
+       [_p("a", 1, 4), _p("n", 3, 5), _p("c", 2, 6)], facts=(FOR_FACT,)),
+    _t("while-loop-count", "a", "2-2-1", _write_while_double, _check_while_double,
+       [_p("x", 2, 7), _p("k", 3, 5), _p("under", 1, 3)], facts=(WHILE_FACT,)),
+    _t("if-elseif-branch", "a", "2-2-1", _write_grade, _check_grade,
+       [_p("middle", 40, 60), _p("gap", 10, 25), _p("band", 0, 2), _p("d", 0, 8)],
+       facts=(IF_FACT,), difficulty=1, seconds=60),
+    _t("nested-loop-count", "a", "2-2-1", _write_triangle, _check_triangle,
+       [_p("s", 1, 3), _p("n", 4, 8)], [Rule("the outer loop runs at least 3 times",
+                                             lambda p: p["n"] - p["s"] >= 2)],
+       facts=(FOR_FACT,)),
+    _t("do-until-loop", "a", "2-2-1", _write_do_until, _check_do_until,
+       [_p("n", 20, 60), _p("step", 3, 9), _p("stop", 1, 8)],
+       [Rule("the loop runs at least three times",
+             lambda p: (p["n"] - p["stop"]) // p["step"] >= 2)], facts=(DO_FACT,)),
+    _t("digit-sum", "a", "2-2-1", _write_digit_sum, _check_digit_sum,
+       [_p("n", 102, 9879)], [Rule("no zero digits", lambda p: "0" not in str(p["n"])),
+                              # the hint names MOD 10, so 10 must not be the answer
+                              Rule("the digits do not add up to 10",
+                                   lambda p: sum(map(int, str(p["n"]))) != 10)],
+       facts=(WHILE_FACT, MOD_FACT), difficulty=3, seconds=150),
+    _t("array-maximum", "a", "2-2-1", _write_array_max, _check_array_max,
+       [_p("n", 4, 5)] + [_p(f"v{i}", 1, 40) for i in range(5)],
+       [Rule("the biggest value is not first or last, and is the only biggest",
+             lambda p: (lambda v: v.count(max(v)) == 1 and v.index(max(v)) not in
+                        (0, len(v) - 1))(_array_values(p)))],
+       facts=(ARRAY_FACT, FOR_FACT, IF_FACT)),
+    _t("recursive-function", "b", "2-2-1", _write_recursive_sum, _check_recursive_sum,
+       [_p("base", 1, 5), _p("m", 2, 5), _p("n", 3, 5)], facts=(RECURSION_FACT, FUNCTION_FACT),
+       difficulty=3, seconds=150),
+    _t("recursive-countdown", "b", "2-2-1", _write_countdown, _check_countdown,
+       [_p("n", 9, 20), _p("step", 2, 4)],
+       [Rule("it prints three to six numbers", lambda p: 3 <= -(-p["n"] // p["step"]) <= 6)],
+       facts=(RECURSION_FACT,)),
+    _t("local-and-global", "c", "2-2-1", _write_shadow, _check_shadow,
+       [_p("g", 2, 9), _p("add", 3, 12), _p("arg", 1, 9)],
+       [Rule("the global and the argument differ", lambda p: p["g"] != p["arg"])],
+       facts=(SCOPE_FACT,)),
+    _t("by-ref-and-by-val", "d", "2-2-1", _write_by_ref, _check_by_ref,
+       [_p("x", 2, 15), _p("y", 2, 9), _p("k", 2, 4)], facts=(BYREF_FACT,)),
+    _t("function-calls", "d", "2-2-1", _write_functions, _check_functions,
+       [_p("a", 2, 9), _p("b", 2, 9), _p("c", 2, 9), _p("d", 2, 9)], facts=(FUNCTION_FACT,),
+       difficulty=1, seconds=60),
+    _t("lmc-arithmetic", "c", "1-2-4", _write_lmc_arithmetic, _check_lmc_arithmetic,
+       [_p("a", 5, 60), _p("b", 5, 60), _p("c", 1, 20)], facts=(LMC_FACT,), engine="lmc"),
+    _t("lmc-countdown", "c", "1-2-4", _write_lmc_countdown, _check_lmc_countdown,
+       [_p("start", 7, 30), _p("step", 2, 6)],
+       [Rule("it outputs three to six numbers", lambda p: 3 <= p["start"] // p["step"] + 1 <= 6)],
+       facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+    _t("lmc-bigger", "c", "1-2-4", _write_lmc_bigger, _check_lmc_bigger,
+       [_p("a", 5, 90), _p("b", 5, 90)],
+       [Rule("the inputs differ", lambda p: p["a"] != p["b"])],
+       facts=(LMC_FACT, LMC_BRANCH_FACT), engine="lmc", difficulty=3, seconds=150),
+]

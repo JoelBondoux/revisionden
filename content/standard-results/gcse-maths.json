@@ -1,0 +1,262 @@
+{
+  "subject": "gcse-maths",
+  "results": [
+    {
+      "id": "gcse-maths-result-circle-circumference",
+      "statement": "The circumference of a circle is 2πr, which is also πd.",
+      "ask": "What is the formula for the circumference of a circle?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+          "quote": "circumference of a circle = 2 π r = π d",
+          "retrieved_at": "2026-12-01",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-01",
+            "at": "2026-12-01T13:00:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-01): the statement restates the DfE subject content statement G17, which states the result itself; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-01T12:42:58Z",
+            "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T13:12:12Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwPGomj7jHFrBRJ3Kj97e9CU6Mc): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.' No extra conditions, formulas, or conventions are added in the result. | run 2 (chatcmpl-EqHwReDeuxdFkM7SKCtr9ErPfv5qH): The quote explicitly states 'circumference of a circle = 2 π r = π d', which is exactly the same result as 'The circumference of a circle is 2πr, which is also πd.'"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-circle-radius-diameter",
+      "statement": "In circle formulas, r stands for the radius of the circle and d for its diameter.",
+      "ask": "In circle formulas such as C = 2πr = πd, what do r and d stand for?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true. This definition was on the list as needing individual approval; the owner's confirmation named all five results, this one included."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-circle-area",
+      "statement": "The area of a circle with radius r is πr².",
+      "ask": "What is the formula for the area of a circle?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Geometry and measures, statement 17 (page 10)",
+          "quote": "area of a circle = π r 2",
+          "retrieved_at": "2026-12-01",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-01",
+            "at": "2026-12-01T13:00:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-01): the statement restates the DfE subject content statement G17, which states the result itself; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-01T12:42:58Z",
+            "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T13:12:17Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwTpbCJojZUCUlRnMMCPCTlDUWh): The quote states 'area of a circle = π r 2', where the extracted text 'r 2' corresponds to r squared. This is the same result as 'The area of a circle with radius r is πr²', with only standard mathematical notation/restatement and nothing added. | run 2 (chatcmpl-EqHwVzt7rtB0yDyhhAmWJtehXF1gY): The quote states 'area of a circle = π r 2', where 'r 2' is standard extracted-PDF text for r squared. This matches 'The area of a circle with radius r is πr²' with no added conditions or content."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-pythagoras",
+      "statement": "In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².",
+      "ask": "What does Pythagoras' theorem say about the sides of a right-angled triangle?",
+      "route": "engine",
+      "engine": {
+        "kind": "identity",
+        "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2"
+      },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+          "quote": "Pythagoras’ theorem, a 2 + b 2 = c 2",
+          "retrieved_at": "2026-12-01",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-01",
+            "at": "2026-12-01T13:00:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-01): the statement restates the DfE subject content statement G20, which states the result itself; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-01T12:42:59Z",
+            "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-01T12:58:07Z",
+            "notes": "identity proved: (a - 0)**2 + (0 - b)**2 = a**2 + b**2"
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-isosceles-base-angles",
+      "statement": "The base angles of an isosceles triangle are equal.",
+      "ask": "What is true about the base angles of an isosceles triangle?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Geometry and measures, statement 6 (page 9)",
+          "quote": "the base angles of an isosceles triangle are equal",
+          "retrieved_at": "2026-12-01",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-01",
+            "at": "2026-12-01T13:00:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-01): the statement restates the DfE subject content statement G6, which states the result itself; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-01T12:43:00Z",
+            "notes": "citation 1: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-01T13:12:22Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EqHwXlVudcNiM8iEb5MbKWFgt9wFk): The quote exactly states: 'the base angles of an isosceles triangle are equal', which matches the result with nothing added or omitted. | run 2 (chatcmpl-EqHwadMLAlr4kcBC4QmMcwALwrgJD): The quote exactly matches the result: it states that the base angles of an isosceles triangle are equal, with no extra conditions or additions."
+          },
+          {
+            "name": "human-approval",
+            "result": "pass",
+            "tool": "human:owner",
+            "tool_version": "sign-off 2026-12-01",
+            "at": "2026-12-01T15:08:00Z",
+            "notes": "Owner sign-off of the standard-results list (docs/STANDARD_RESULTS_SIGNOFF.md) as one batch, 2026-12-01: the owner confirmed every result on the list is true."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -157,6 +157,14 @@
   gap: var(--space-2);
 }
 
+/* The chosen view is filled with the shared selected colours, so it stands out from the page in
+   every look, dark too (the dark main colours are too dim on a dark page; W31, decision 0012). */
+.feedback-filter .btn[aria-pressed='true'] {
+  border-color: var(--color-selected);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
 /* Workstream O: a reply from RevisionDen support under the sender's message. */
 .feedback__reply {
   border-left: 3px solid var(--color-primary);

@@ -38,6 +38,10 @@
       "minimum": 1,
       "maximum": 5
     },
+    "tier": {
+      "enum": ["higher"],
+      "description": "Narrows this item to Higher tier when its learning point is for both tiers (a split learning point). An item can never be less restrictive than its learning point."
+    },
     "learning_point": {
       "$ref": "#/$defs/id",
       "description": "Optional finer skill within the topic, e.g. gcse-maths-h-n7-lp-fractional-indices. After a wrong answer the app offers another item with the same learning point (at least 3 per learning point); without one it falls back to the topic."
@@ -212,6 +216,9 @@
                   "tangent",
                   "implicit_derivative",
                   "parametric_derivative",
+                  "complex_value",
+                  "complex_expression",
+                  "complex_solve",
                   "differential_equation",
                   "line",
                   "circle",
@@ -236,6 +243,15 @@
           }
         }
       }
+    },
+    "relies_on": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "description": "Ids of shared standard results (content/standard-results/) that the item relies on. A verified item may only rely on verified results, and stores each result's statement hash in verification.relies_on_hashes."
     },
     "code": {
       "type": "string",
@@ -536,6 +552,9 @@
                 "euler": {
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                },
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
                 }
               },
               "additionalProperties": false,
@@ -1132,9 +1151,18 @@
                 "euler": {
                   "type": "boolean",
                   "description": "True: the letter e is Euler's number (ln(e^3) is 3). By default e is an unknown."
+                },
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
+                },
+                "form": {
+                  "$ref": "#/$defs/complex_form"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "dependentRequired": {
+                "form": ["mode"]
+              }
             },
             {
               "type": "object",
@@ -1147,10 +1175,30 @@
                   "$ref": "#/$defs/maths"
                 },
                 "form": {
-                  "enum": ["factorised", "expanded"]
+                  "enum": ["factorised", "expanded", "cartesian", "modulus_argument", "exponential"]
+                },
+                "mode": {
+                  "$ref": "#/$defs/maths_mode"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "if": {
+                "required": ["mode"]
+              },
+              "then": {
+                "properties": {
+                  "form": {
+                    "$ref": "#/$defs/complex_form"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "form": {
+                    "enum": ["factorised", "expanded"]
+                  }
+                }
+              }
             },
             {
               "type": "object",
@@ -1192,6 +1240,22 @@
                 "constant": {
                   "type": "boolean",
                   "description": "False: the answer need not end in a constant of integration. Default true."
+                },
+                "domain": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/maths"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "description": "[lower, upper], null for no bound: the open interval the integral is meant on, for example [\"0\", null] for x > 0. Needed when the answer is not defined everywhere the function is (ln x for 1/x)."
                 }
               },
               "additionalProperties": false,
@@ -1731,6 +1795,26 @@
               "required": ["steps"]
             }
           }
+        },
+        {
+          "if": {
+            "required": ["verify"],
+            "properties": {
+              "verify": {
+                "required": ["mode"],
+                "properties": {
+                  "mode": {
+                    "const": "complex"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": ["steps"]
+            }
+          }
         }
       ]
     },
@@ -1888,6 +1972,14 @@
         }
       },
       "description": "Stretches as [lower, upper], null for no bound: [[\"0\", null]] is 0 and above."
+    },
+    "maths_mode": {
+      "const": "complex",
+      "description": "Opt in to a mode of the maths engine (S7). complex: the engine reads i as the imaginary unit and e as Euler's number, and allows abs, arg, re, im and conj; without it, i is an ordinary letter. A mode is never written in verify.domain, which is a set of values."
+    },
+    "complex_form": {
+      "enum": ["cartesian", "modulus_argument", "exponential"],
+      "description": "The form a complex answer must be written in: cartesian (a + bi), modulus_argument (r(cos t + i sin t)) or exponential (re^(it)); the last two with r > 0 and -pi < t <= pi. Needs verify.domain: complex."
     }
   }
 }

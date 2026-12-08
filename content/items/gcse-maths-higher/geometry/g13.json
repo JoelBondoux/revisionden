@@ -3,7 +3,7 @@
     "id": "gcse-maths-h-g13-0101",
     "topic": "gcse-maths-h-g13",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 25,
     "prompt": "A cylinder stands on one of its circular faces. What shape is its plan (the view from above)?",
@@ -89,7 +89,7 @@
     "id": "gcse-maths-h-g13-0102",
     "topic": "gcse-maths-h-g13",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 25,
     "prompt": "A cone stands on its circular base. What shape is its front elevation (the view from the side, at the height of the cone)?",
@@ -165,8 +165,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:29Z",
-          "notes": "unsupported_claim (explanation): The explanation states that a standing cone 'looks like a triangle: wide at the base and coming to a point.' The sources support interpreting elevations, and the declared definition covers what an elevation is, but no quoted source or declared fact supports this specific factual claim about the elevation of a cone.; unsupported_claim (hint): The hint adds the factual claim that the relevant view is 'from the side, at eye level.' While the declared definition supports 'front or side' for an elevation, no quoted source or declared fact supports the added description 'at eye level'.; confidence medium"
+          "at": "2026-12-08T02:51:21Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfaMerTfBvixdDA8UTkEVhNFjrNb): unsupported_claim (question): The question assumes the factual claim that the front elevation of a cone standing on its circular base is a triangle, but no quoted source states this specific elevation for a cone. The cited specification text only says students should construct and interpret plans and elevations of 3D shapes.; unsupported_claim (explanation): The explanation claims that from the front, a standing cone looks like a triangle. No quoted source states this specific fact about a cone's elevation.; unsupported_claim (explanation): The explanation adds the descriptive claim 'wide at the base and coming to a point', which is a factual description not stated in any quoted source. | run 2 (chatcmpl-EsfaQl2rJJKbTH7Op8qYN3qHApzmV): unsupported_claim (question): The question relies on the factual claim that the front elevation of a cone standing on its circular base is a triangle, but no quoted source states this specific elevation for a cone. The location-only source cannot support factual claims.; unsupported_claim (answer): The marked answer 'Triangle' makes a factual claim about the elevation of a cone that is not stated in any quoted source.; unsupported_claim (explanation): The explanation claims 'From the front, a standing cone looks like a triangle', but no quoted source provided states this fact.; unsupported_claim (explanation): The explanation adds the descriptive claim 'wide at the base and coming to a point', which is not supported by any quoted source."
         }
       ]
     }
@@ -175,7 +175,7 @@
     "id": "gcse-maths-h-g13-0103",
     "topic": "gcse-maths-h-g13",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 30,
     "prompt": "A square-based pyramid stands on its base. Its plan view shows every edge you can see from directly above. What does the plan view look like?",
@@ -266,7 +266,7 @@
     "id": "gcse-maths-h-g13-0104",
     "topic": "gcse-maths-h-g13",
     "type": "multiple_choice",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 30,
     "prompt": "A cuboid is 5 cm wide, 3 cm deep and 2 cm high. What is its front elevation?",
@@ -443,7 +443,7 @@
     "id": "gcse-maths-h-g13-0106",
     "topic": "gcse-maths-h-g13",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-g13-lp-plans",
     "expected_seconds": 30,
     "prompt": "A triangular prism lies on one of its rectangular faces. What shape do you see when you look at it straight on from one triangular end?",
@@ -781,8 +781,8 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-01T07:44:44Z",
-          "notes": "unsupported_claim (hint): The hint states 'All faces of a cube are the same shape.' This is a new factual claim about cubes. It is not supported by the quoted sources, and it is not covered by the declared standard definition, which only defines plan/elevation.; unsupported_claim (explanation): The explanation says 'From above, a cube shows one square face.' The 'from above' part matches the declared definition of a plan, but the claim that the visible face is square is a new factual claim about cubes and is not supported by the quoted sources or declared facts."
+          "at": "2026-12-08T02:51:26Z",
+          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfaTL324CcbW8K8zDf5sQGOlMVQ2): unsupported_claim (hint): The hint states that all faces of a cube are the same shape. This is a new factual claim, but no quoted source provided states this.; unsupported_claim (explanation): The explanation states that from above, a cube shows one square face. This factual claim is not stated in any quoted source or declared definition. | run 2 (chatcmpl-EsfaWWWEkzNLt5PVhlscmJ2foCc4o): unsupported_claim (hint): The hint makes a new factual claim: \"All faces of a cube are the same shape.\" No quoted source provided states this claim. The location-only source cannot support factual claims, and the quoted source only mentions constructing and interpreting plans and elevations of 3D shapes.; not counted: unsupported_claim (explanation) backed by definition: The explanation makes factual claims not supported by any quoted source: \"From above, a cube shows one square face.\" The quoted source does not state this, and the location-only source cannot support factual claims."
         }
       ]
     }

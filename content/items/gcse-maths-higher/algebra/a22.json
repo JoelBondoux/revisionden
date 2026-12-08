@@ -87,7 +87,7 @@
     "id": "gcse-maths-h-a22-0102",
     "topic": "gcse-maths-h-a22",
     "type": "short_answer",
-    "difficulty": 3,
+    "difficulty": 2,
     "learning_point": "gcse-maths-h-a22-lp-linear",
     "expected_seconds": 60,
     "prompt": "Solve 7 - 2x ≥ 1",
@@ -258,6 +258,7 @@
     "topic": "gcse-maths-h-a22",
     "type": "multiple_choice",
     "difficulty": 2,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a22-lp-linear",
     "expected_seconds": 25,
     "prompt": "Which shows the solution of 2x + 3 > 11 in set notation?",
@@ -363,7 +364,8 @@
     "id": "gcse-maths-h-a22-0105",
     "topic": "gcse-maths-h-a22",
     "type": "multiple_choice",
-    "difficulty": 3,
+    "difficulty": 2,
+    "tier": "higher",
     "learning_point": "gcse-maths-h-a22-lp-linear",
     "expected_seconds": 25,
     "prompt": "Which point lies in the region where y > 2x and x + y < 6?",
@@ -554,7 +556,7 @@
     "id": "gcse-maths-h-a22-0107",
     "topic": "gcse-maths-h-a22",
     "type": "multiple_choice",
-    "difficulty": 4,
+    "difficulty": 3,
     "learning_point": "gcse-maths-h-a22-lp-quadratic",
     "expected_seconds": 25,
     "prompt": "Solve x^2 - x - 6 ≥ 0",
@@ -923,7 +925,7 @@
     "id": "gcse-maths-h-a22-0111",
     "topic": "gcse-maths-h-a22",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a22-lp-inequality-cards",
     "expected_seconds": 15,
     "front": "The integer values of n such that 1 < n < 4",
@@ -1006,7 +1008,7 @@
     "id": "gcse-maths-h-a22-0112",
     "topic": "gcse-maths-h-a22",
     "type": "flashcard",
-    "difficulty": 2,
+    "difficulty": 1,
     "learning_point": "gcse-maths-h-a22-lp-inequality-cards",
     "expected_seconds": 15,
     "front": "When you divide both sides of an inequality by a negative number, should you keep or reverse the inequality sign? (answer keep or reverse)",
@@ -1101,6 +1103,92 @@
           "tool_version": "1.0.0",
           "at": "2026-12-01T02:48:17Z",
           "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-maths-h-a22-0201",
+    "topic": "gcse-maths-h-a22",
+    "type": "numeric",
+    "difficulty": 4,
+    "learning_point": "gcse-maths-h-a22-lp-quadratic",
+    "expected_seconds": 240,
+    "prompt": "How many integers satisfy both x^2 - 2x - 15 < 0 and 3x - 1 > 5?",
+    "answer": { "value": "2" },
+    "verify": { "expression": "4 - 3 + 1" },
+    "marks": 3,
+    "mark_scheme": ["M1 for -3 < x < 5", "M1 for x > 2", "A1 for 2 (the integers 3 and 4)"],
+    "explanation": "x^2 - 2x - 15 = (x - 5)(x + 3), which is negative between the roots: -3 < x < 5. 3x - 1 > 5 gives x > 2. Both hold when 2 < x < 5, so the integers are 3 and 4: there are 2.",
+    "hint": "Solve each inequality on its own, then find where the two solution sets overlap.",
+    "source_ref": "Pearson Edexcel GCSE Mathematics (1MA1) content reference A22",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "location",
+        "publisher": "Pearson Edexcel",
+        "title": "Pearson Edexcel Level 1/Level 2 GCSE (9–1) in Mathematics (1MA1) Specification",
+        "document_ref": "1MA1 Issue 2 (June 2015)",
+        "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/mathematics/2015/specification-and-sample-assesment/gcse-maths-2015-specification.pdf",
+        "location": "1MA1 A22",
+        "supports": ["question"]
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "DfE",
+        "title": "Mathematics: GCSE subject content and assessment objectives",
+        "document_ref": "DFE-00233-2013 (November 2013)",
+        "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+        "location": "Subject content, Algebra, statement 22 (page 7)",
+        "quote": "and quadratic inequalities in one variable",
+        "retrieved_at": "2026-12-01",
+        "supports": ["question"],
+        "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+      }
+    ],
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "tool": "anthropic:content-session",
+          "tool_version": "S4 2026-12-01",
+          "result": "pass",
+          "notes": "Written by this session (S4) for the hard-item floor (b) (lead ruling 2026-12-01: at least 2 items at level 4-5 in every topic with Higher-only content), from the DfE subject content statement A22; the question is original. Pitched with docs/DIFFICULTY.md at level 4: connects a quadratic inequality (deciding the region) with a linear one and combines the solution sets. Answer backed by the maths engine (verify). The hint is a method nudge and does not state the answer.",
+          "at": "2026-12-01T12:00:00Z"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-01T10:49:02Z",
+          "notes": "citation 1: location only, not fetched; citation 2: found on page 7 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+        },
+        {
+          "name": "blind-answer",
+          "result": "fail",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:16Z",
+          "notes": "model answered \"3\"; expected \"2\""
+        },
+        {
+          "name": "adversarial-review",
+          "result": "pass",
+          "tool": "openai:gpt-5.4-2026-03-05",
+          "tool_version": "gpt-5.4-2026-03-05",
+          "at": "2026-12-01T10:51:17Z",
+          "notes": "no problems found"
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-01T14:42:07Z",
+          "notes": "answer checked by the engine against verify expression 4 - 3 + 1"
         }
       ]
     }
