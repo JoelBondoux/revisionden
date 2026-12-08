@@ -251,6 +251,48 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
     expect(asked).toContain('gcse-chemistry');
   });
 
+  it('tags a subject for fun in Subject selection and invites trying one (F36)', async () => {
+    mapsBySubject({ default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects } });
+    server.use(
+      http.get('*/v1/student/subjects', () =>
+        HttpResponse.json({
+          enrolments: [
+            {
+              studentId: '11111111-1111-4111-8111-111111111111',
+              subjectId: 'gcse-maths',
+              board: 'AQA',
+              tier: 'higher',
+              kind: 'study',
+            },
+            {
+              studentId: '11111111-1111-4111-8111-111111111111',
+              subjectId: 'gcse-chemistry',
+              board: 'AQA',
+              tier: 'higher',
+              kind: 'interest',
+            },
+          ],
+          toCheckLater: 0,
+        }),
+      ),
+    );
+    renderRoute('/map');
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Maths · Higher, change subject' }),
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Your subjects' });
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Add or change subjects' }));
+    const picker = await screen.findByRole('region', { name: 'Pick a subject' });
+    const chemistry = await within(picker).findByRole('button', { name: /^Chemistry Interest/ });
+    expect(within(chemistry).getByText('Interest')).toBeInTheDocument();
+    expect(within(picker).getByRole('button', { name: 'Maths' })).not.toHaveTextContent('Interest');
+    expect(within(picker).getByRole('link', { name: 'Add one in My subjects' })).toHaveAttribute(
+      'href',
+      '/settings#my-subjects',
+    );
+    expect(picker).toHaveTextContent('Curious about another subject? Try one just for fun.');
+  });
+
   it('goes back from Subject selection without changing anything', async () => {
     mapsBySubject({ default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects } });
     renderRoute('/map');

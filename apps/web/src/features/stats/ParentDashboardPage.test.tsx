@@ -137,6 +137,38 @@ describe('Parent stats dashboard', () => {
     );
   });
 
+  it('shows subjects for fun in their own table with no grade columns (F36)', async () => {
+    await open();
+    const fun = screen.getByRole('region', { name: 'For fun' });
+    const table = within(fun).getByRole('table', { name: 'Subjects for fun' });
+    expect(
+      within(table)
+        .getAllByRole('columnheader')
+        .map((h) => h.textContent),
+    ).toEqual(['Subject', 'Mastery', 'Last 4 weeks']);
+    expect(within(table).getByRole('rowheader', { name: 'Drama' })).toBeInTheDocument();
+    expect(table).toHaveTextContent('22%');
+    expect(table).toHaveTextContent('+5');
+    expect(fun).toHaveTextContent('15 min this week · 67% accuracy');
+    expect(fun).toHaveTextContent('Not counted in grades or in the study figures above.');
+    expect(
+      within(screen.getByRole('region', { name: 'Subjects table' })).queryByText('Drama'),
+    ).toBeNull();
+  });
+
+  it('hides For fun when the child has no subjects for fun', async () => {
+    server.use(
+      http.get('*/v1/students/:id/dashboard', () =>
+        HttpResponse.json({
+          ...demoDashboard(),
+          forFun: { subjects: [], activeMinutes: 0, accuracy: null },
+        }),
+      ),
+    );
+    await open();
+    expect(screen.queryByRole('region', { name: 'For fun' })).toBeNull();
+  });
+
   it('saves as PDF in the browser', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     await open();
