@@ -131,7 +131,7 @@ test('an item cited only by location fails the quote check unless it is marked f
 });
 
 test('a source that cannot be downloaded fails the citation with the reason', async () => {
-  const c = quoted({ url: 'https://www.aqa.org.uk/missing.pdf', location: 'page 1' });
+  const c = quoted({ url: 'https://www.eduqas.co.uk/missing.pdf', location: 'page 1' });
   const r = await checkCitation(c, fakeStore());
   assert.equal(r.result, 'fail');
   assert.match(r.reason, /HTTP 404/);

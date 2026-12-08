@@ -143,10 +143,7 @@
       "statement": "In a right-angled triangle with hypotenuse c and shorter sides a and b, a² + b² = c².",
       "ask": "What does Pythagoras' theorem say about the sides of a right-angled triangle?",
       "route": "engine",
-      "engine": {
-        "kind": "identity",
-        "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2"
-      },
+      "engine": { "kind": "identity", "equation": "(a - 0)**2 + (0 - b)**2 = a**2 + b**2" },
       "citations": [
         {
           "source_type": "dfe_subject_content",
@@ -257,6 +254,316 @@
           }
         ]
       }
+    },
+    {
+      "id": "gcse-maths-result-trig-ratios",
+      "statement": "In a right-angled triangle, for an angle θ: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse and tan θ = opposite/adjacent.",
+      "ask": "In a right-angled triangle, what are sin θ, cos θ and tan θ?",
+      "route": "quote",
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Geometry and measures, statement 20 (page 10)",
+          "quote": "the trigonometric ratios, sin θ = opposite hypotenuse , cos θ = adjacent hypotenuse and tan θ = opposite adjacent ; apply them to find angles and lengths in right-angled triangles",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-08",
+            "at": "2026-12-08T03:30:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-08 on the review pilot): restates DfE G20, which states the three ratios for right-angled triangles; quote route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T02:59:41Z",
+            "notes": "citation 1: found on page 10 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "quote-states-result",
+            "result": "pass",
+            "tool": "openai:gpt-5.4-2026-03-05",
+            "tool_version": "gpt-5.4-2026-03-05",
+            "at": "2026-12-08T03:00:04Z",
+            "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EsfiqiayTvKYGDolnL0a6oFHD3EU7): The quote explicitly gives the three trigonometric ratios for angle θ in a right-angled triangle: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent. The result is just a rephrasing with standard fraction notation and the right-angled-triangle context already present in the quote. | run 2 (chatcmpl-Esfisc5i7fxYbCZPFlp12ylUK2xer): The quote explicitly states the three trigonometric ratios for angle θ in a right-angled triangle: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent. The result is just a standard notational rewording of the same content, with nothing extra added."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-index-multiply",
+      "statement": "When multiplying powers of the same base, add the indices: aᵐ × aⁿ = aᵐ⁺ⁿ.",
+      "ask": "What is aᵐ × aⁿ as a single power of a?",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "a**m * a**n = a**(m + n)" },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Algebra, statement 4 (page 6)",
+          "quote": "simplifying expressions involving sums, products and powers, including the laws of indices",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-08",
+            "at": "2026-12-08T03:30:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-08): a law of indices (DfE A4 names the laws of indices); engine route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T02:59:42Z",
+            "notes": "citation 1: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-08T02:59:51Z",
+            "notes": "identity proved: a**m * a**n = a**(m + n)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-index-divide",
+      "statement": "When dividing powers of the same base, subtract the indices: aᵐ ÷ aⁿ = aᵐ⁻ⁿ.",
+      "ask": "What is aᵐ ÷ aⁿ as a single power of a?",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "a**m / a**n = a**(m - n)" },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Algebra, statement 4 (page 6)",
+          "quote": "simplifying expressions involving sums, products and powers, including the laws of indices",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-08",
+            "at": "2026-12-08T03:30:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-08): a law of indices (DfE A4); engine route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T02:59:43Z",
+            "notes": "citation 1: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-08T02:59:52Z",
+            "notes": "identity proved: a**m / a**n = a**(m - n)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-expand-single-bracket",
+      "statement": "Multiplying a single term over a bracket: a(b + c) = ab + ac. Read the other way, this takes out a common factor.",
+      "ask": "What is a(b + c) when the bracket is multiplied out?",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "a*(b + c) = a*b + a*c" },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Algebra, statement 4 (page 6)",
+          "quote": "multiplying a single term over a bracket",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-08",
+            "at": "2026-12-08T03:30:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-08): DfE A4 multiplying a single term over a bracket; engine route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T02:59:44Z",
+            "notes": "citation 1: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-08T02:59:52Z",
+            "notes": "identity proved: a*(b + c) = a*b + a*c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-expand-two-brackets",
+      "statement": "(x + a)(x + b) = x² + (a + b)x + ab. Read the other way, this factorises a quadratic.",
+      "ask": "What is (x + a)(x + b) when it is multiplied out?",
+      "route": "engine",
+      "engine": { "kind": "identity", "equation": "(x + a)*(x + b) = x**2 + (a + b)*x + a*b" },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "location": "Subject content, Algebra, statement 4 (page 6)",
+          "quote": "expanding products of two or more binomials",
+          "retrieved_at": "2026-12-08",
+          "supports": ["answer"],
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-08",
+            "at": "2026-12-08T03:30:00Z",
+            "notes": "Declaration pass (S4, lead ruling 2026-12-08): DfE A4 expanding products of binomials and factorising quadratics; engine route."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-08T02:59:45Z",
+            "notes": "citation 1: found on page 6 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-08T02:59:53Z",
+            "notes": "identity proved: (x + a)*(x + b) = x**2 + (a + b)*x + a*b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-composite-function",
+      "statement": "gf(x) means g(f(x)): apply f first, then apply g to the result.",
+      "ask": "What does gf(x) mean?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-column-vector-directions",
+      "statement": "In a column vector with top number a and bottom number b, a is the movement in the x direction (positive to the right, negative to the left) and b is the movement in the y direction (positive up, negative down).",
+      "ask": "In a column vector, what do the top and bottom numbers mean?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-triangle-side-labels",
+      "statement": "In a triangle ABC, the side opposite angle A is labelled a (lower case), the side opposite angle B is b, and the side opposite angle C is c.",
+      "ask": "In a triangle ABC, how is the side opposite each angle labelled?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-bearings",
+      "statement": "A bearing is an angle measured clockwise from north, written with three figures (for example 045°).",
+      "ask": "How is a bearing measured and written?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-full-turn",
+      "statement": "A full turn is 360°, so the angles at the centre of a pie chart add up to 360°.",
+      "ask": "How many degrees are in a full turn, and what do the angles of a pie chart add up to?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-regular-polygon",
+      "statement": "A regular polygon has all its sides equal and all its angles equal; an equilateral triangle and a square are regular. A regular polygon with n sides has n lines of symmetry and rotational symmetry of order n.",
+      "ask": "What is a regular polygon, and what symmetry does one with n sides have?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
+    },
+    {
+      "id": "gcse-maths-result-cube",
+      "statement": "A cube has 6 faces, all identical squares, 12 edges and 8 vertices.",
+      "ask": "How many faces, edges and vertices does a cube have, and what shape are its faces?",
+      "route": "definition",
+      "needs_human_approval": true,
+      "verification": { "status": "draft", "version": 1, "checks": [] }
     }
   ]
 }

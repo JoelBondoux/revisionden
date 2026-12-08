@@ -223,6 +223,11 @@ function schemaErrors(content, validators) {
           errors.push({ file, id: data?.id, message: `${where} ${e.message} ${extra}`.trim() });
         }
       }
+      // Said here, with the schema errors, because validation stops at them: the schema refuses a
+      // mode in verify.domain, and this is the message that says what to write instead.
+      if (kind === 'items') {
+        for (const message of modeErrors(data ?? {})) errors.push({ file, id: data?.id, message });
+      }
     }
   }
   return errors;
@@ -418,6 +423,17 @@ function askedForm(prompt) {
   return ASKS_FOR_FORM.find(([, asks]) => asks.test(text))?.[0] ?? null;
 }
 
+/**
+ * One field, one meaning: verify.mode switches the maths engine's mode (complex); verify.domain is
+ * a set of values (the interval an inverse or an integral is meant on). A mode written in
+ * verify.domain is refused, with where it goes.
+ */
+export function modeErrors(item) {
+  const domain = item.verify?.domain;
+  if (typeof domain !== 'string') return [];
+  return [`verify.domain is a set of values, not a mode: write verify.mode: "${domain}"`];
+}
+
 /** A numeric answer in a form: the question asks for it, the answer says so, and is in it. */
 function formErrors(item) {
   const asked = askedForm(item.prompt);
@@ -463,12 +479,18 @@ const wordCount = (text) => text.trim().split(/\s+/).length;
 // Decision 0013: Pearson's terms reserve text and data mining and AI training, so a Pearson
 // document (by publisher or by web address) is cited by location only, never quoted. Lead ruling
 // 2026-12-01 (docs/research/ocr-terms-2026-11.md): OCR grants no permission to republish its
-// specifications, so OCR documents are cited the same way.
+// specifications, so OCR documents are cited the same way. Lead ruling 2026-12-08 (S8,
+// docs/research/aqa-terms-2026-12.md): AQA's terms forbid download or storage beyond personal use
+// and any AI-related use, so AQA documents are cited the same way too.
 const BOARD_PUBLISHER = /pearson|edexcel|\bocr\b/i;
 const BOARD_HOST = /(^|\.)(pearson\.com|ocr\.org\.uk)$/i;
+const AQA_PUBLISHER = /\baqa\b/i;
+const AQA_HOST = /(^|\.)aqa\.org\.uk$/i;
+const hostMatches = (c, pattern) => URL.canParse(c.url) && pattern.test(new URL(c.url).hostname);
+const isAqaCitation = (c) => AQA_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, AQA_HOST);
 export function isBoardOwnedCitation(c) {
-  if (BOARD_PUBLISHER.test(c.publisher ?? '')) return true;
-  return URL.canParse(c.url) && BOARD_HOST.test(new URL(c.url).hostname);
+  if (BOARD_PUBLISHER.test(c.publisher ?? '') || hostMatches(c, BOARD_HOST)) return true;
+  return isAqaCitation(c);
 }
 const isLocation = (c) => c.source_type === 'location';
 
@@ -561,7 +583,9 @@ function citationRuleErrors(c) {
   }
   if (isBoardOwnedCitation(c) && (!isLocation(c) || c.quote)) {
     errors.push(
-      'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
+      isAqaCitation(c)
+        ? 'AQA sources are cited by location only, with no quote (lead ruling 2026-12-08)'
+        : 'Pearson and OCR sources are cited by location only, with no quote (decision 0013)',
     );
   }
   if (c.quote && wordCount(c.quote) > MAX_QUOTE_WORDS) {
@@ -738,7 +762,7 @@ export function liveAnswerChecks(items) {
     const { verify, answer } = item;
     if (answer.expression === undefined || answer.expression.includes('=')) continue;
     // Complex mode (S7): the working check has no reader for that mode yet, so no live check.
-    if (verify.domain === 'complex') continue;
+    if (verify.mode === 'complex') continue;
     const form = answer.form ?? (verify.method === 'expression' ? verify.form : undefined);
     const expected = { expression: answer.expression };
     if (form) expected.form = form;
@@ -762,7 +786,7 @@ export function mathsChecks(items) {
   const checks = [];
   for (const item of items) {
     // Complex mode (S7): only items that opt in are read with i as the imaginary unit.
-    const complex = item.verify?.domain === 'complex';
+    const complex = item.verify?.mode === 'complex';
     if (item.type === 'numeric') {
       const { method, ...fields } = item.verify;
       const check = {
