@@ -2,7 +2,7 @@
 
 Opt-in, like complex mode: the ordinary parser (``app/equivalence.py``) refuses square brackets,
 and nothing here changes that. Only the ``matrix_value`` check kind and working with
-``domain: "matrix"`` read them.
+``mode: "matrix"`` read them.
 
 A matrix is written by rows: ``[[1, 2], [3, 4]]``; a column vector is ``[[5], [6]]``. Each entry
 is an ordinary expression, read by the ordinary parser with its safety limits. Around matrices
@@ -443,7 +443,7 @@ def matrix_equal(a: str, b: str) -> bool:
 
 
 def check_matrix_working(lines: list[str], expected: dict) -> tuple[int | None, bool | None, None]:
-    """Lines of working with ``domain: "matrix"``: each line must have the same value as the line
+    """Lines of working with ``mode: "matrix"``: each line must have the same value as the line
     before, and the last line the value of ``expected["expression"]`` (if given)."""
     if not lines:
         raise ValueError("Give at least one line of working")
