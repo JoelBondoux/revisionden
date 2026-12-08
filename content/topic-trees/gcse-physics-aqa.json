@@ -1,0 +1,2893 @@
+{
+  "id": "gcse-physics-aqa",
+  "subject": "gcse-physics",
+  "board": "aqa",
+  "tier_flags": "provisional",
+  "specification": {
+    "code": "DfE GCSE single science subject content",
+    "title": "Biology, Chemistry and Physics: GCSE subject content (Department for Education)",
+    "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+    "version": "June 2015 (file updated May 2019)"
+  },
+  "notes": "Target board AQA (8463). Built from the DfE subject content only (Open Government Licence v3.0), decision 0014: no AQA document was read, quoted or cited, and board_spec_ref stays empty until a person supplies AQA's section numbers. One leaf per DfE bullet, in document order; spec_ref is RevisionDen's own numbering of that order (DfE-P<topic>.<group>.<bullet>), not a board number. Titles are RevisionDen's own wording. higher_only and tier \"higher\" follow the DfE's underlining, read from the page images and provisional until a person has checked them (docs/SCIENCE_TIER_SIGNOFF.md). separate_only marks content that is not in the DfE combined-science document. One tree serves Foundation and Higher.",
+  "verification": {
+    "status": "draft",
+    "version": 1,
+    "checks": [
+      {
+        "name": "schema",
+        "result": "pass",
+        "tool": "revisionden-content-validate",
+        "tool_version": "00.01.002",
+        "notes": "pnpm content:validate: schema, ids and links valid",
+        "at": "2026-12-08T05:41:00Z"
+      },
+      {
+        "name": "quote-check",
+        "result": "pass",
+        "tool": "revisionden-quote-check",
+        "tool_version": "1.0.0",
+        "at": "2026-12-08T05:40:20Z",
+        "notes": "citation 1: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 3: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 4: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 5: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 6: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 7: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 8: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 9: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 10: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 11: found on page 34 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 12: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 13: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 14: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 15: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 16: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 17: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 18: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 19: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 20: found on page 35 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 21: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 22: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 23: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 24: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 25: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 26: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 27: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 28: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 29: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 30: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 31: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 32: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 33: found on page 36 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 34: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 35: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 36: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 37: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 38: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 39: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 40: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 41: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 42: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 43: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 44: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 45: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 46: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 47: found on page 37 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 48: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 49: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 50: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 51: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 52: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 53: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 54: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 55: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 56: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 57: found on page 38 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 58: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 59: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 60: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 61: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 62: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 63: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 64: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 65: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 66: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 67: found on page 39 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 68: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 69: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 70: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 71: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 72: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 73: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 74: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 75: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 76: found on page 40 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 77: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 78: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 79: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 80: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 81: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 82: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 83: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 84: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 85: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 86: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 87: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 88: found on page 41 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 89: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 90: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 91: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 92: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 93: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 94: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 95: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 96: found on page 42 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 97: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 98: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 99: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 100: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 101: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 102: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 103: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 104: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 105: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 106: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 107: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 108: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 109: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 110: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 111: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 112: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 113: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 114: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 115: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 116: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 117: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 118: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 119: found on page 44 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 120: found on page 45 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 121: found on page 45 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 122: found on page 45 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 123: found on page 45 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "gcse-physics-1",
+      "title": "Energy",
+      "children": [
+        {
+          "id": "gcse-physics-1-1",
+          "title": "Energy stores and changes",
+          "children": [
+            {
+              "id": "gcse-physics-1-1-1",
+              "title": "Kinetic, elastic and gravitational energy calculations",
+              "spec_ref": ["DfE-P1.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "calculate the amounts of energy associated with a moving body, a stretched spring, and an object raised above ground level",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-1-2",
+              "title": "Energy changes by heating, work and electric current",
+              "spec_ref": ["DfE-P1.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe and calculate the changes in energy involved when a system is changed by heating (in terms of temperature change and specific heat capacity), by work done by forces and by work done when a current flows",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-1-3",
+              "title": "Power as the rate of energy transfer",
+              "spec_ref": ["DfE-P1.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "explain, with reference to examples, the definition of power as the rate at which energy is transferred",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-1-4",
+              "title": "Describing energy store changes in everyday situations",
+              "spec_ref": ["DfE-P1.1.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe all the changes involved in the way energy is stored when a system changes, for common situations: appropriate examples might be an object projected upwards or up a slope, a moving object hitting an obstacle, an object being accelerated by a constant force, a vehicle slowing down",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-1-5",
+              "title": "Appliance power ratings and energy use",
+              "spec_ref": ["DfE-P1.1.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe, with examples, the relationship between the power ratings for domestic electrical appliances and the changes in stored energy when they are in use.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-1-2",
+          "title": "Conserving energy and energy resources",
+          "children": [
+            {
+              "id": "gcse-physics-1-2-1",
+              "title": "Conservation of energy in a closed system",
+              "spec_ref": ["DfE-P1.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe with examples where there are energy transfers in a system, that there is no net change to the total energy of a closed system (qualitative only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-2-2",
+              "title": "Dissipated energy and less useful stores",
+              "spec_ref": ["DfE-P1.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe, with examples, how in all system changes, energy is dissipated, so that it is stored in less useful ways",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-2-3",
+              "title": "Reducing unwanted energy transfers; insulating buildings",
+              "spec_ref": ["DfE-P1.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "explain ways of reducing unwanted energy transfer e.g. through lubrication, thermal insulation; describe the effects, on the rate of cooling of a building, of thickness and thermal conductivity of its walls (qualitative only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-2-4",
+              "title": "Efficiency calculations and improving efficiency",
+              "spec_ref": ["DfE-P1.2.4"],
+              "board_spec_ref": [],
+              "learning_points": [
+                {
+                  "id": "gcse-physics-1-2-4-lp-core"
+                },
+                {
+                  "id": "gcse-physics-1-2-4-lp-higher",
+                  "tier": "higher"
+                }
+              ],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "calculate energy efficiency for any energy transfer, and describe ways to increase efficiency",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-2-5",
+              "title": "Energy resources: renewable and non-renewable",
+              "spec_ref": ["DfE-P1.2.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "describe the main energy sources available for use on Earth (including fossil fuels, nuclear fuel, bio-fuel, wind, hydro-electricity, the tides and the Sun), compare the ways in which they are used and distinguish between renewable and non-renewable sources",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-1-2-6",
+              "title": "Patterns and trends in energy use",
+              "spec_ref": ["DfE-P1.2.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 34)",
+                  "quote": "explain patterns and trends in the use of energy resources.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-1-3",
+          "title": "Maths for energy",
+          "children": [
+            {
+              "id": "gcse-physics-1-3-1",
+              "title": "Choosing equations for energy change calculations",
+              "spec_ref": ["DfE-P1.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Energy (page 35)",
+                  "quote": "make calculations of the energy changes associated with changes in a system, recalling or selecting the relevant equations for mechanical, electrical, and thermal processes; thereby express in quantitative form and on a common scale the overall redistribution of energy in the system (1a, 1c, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-2",
+      "title": "Forces",
+      "children": [
+        {
+          "id": "gcse-physics-2-1",
+          "title": "Forces and how objects interact",
+          "children": [
+            {
+              "id": "gcse-physics-2-1-1",
+              "title": "Contact and non-contact forces as vectors",
+              "spec_ref": ["DfE-P2.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "recall examples of ways in which objects interact: by gravity, electrostatics, magnetism and by contact (including normal contact force and friction), and describe how such examples involve interactions between pairs of objects which produce a force on each object; represent such forces as vectors",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-1-2",
+              "title": "Weight and gravitational field strength",
+              "spec_ref": ["DfE-P2.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "define weight, describe how it is measured and describe the relationship between the weight of that body and the gravitational field strength",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-1-3",
+              "title": "Free body diagrams, resultant and balanced forces",
+              "spec_ref": ["DfE-P2.1.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "describe examples of the forces acting on an isolated solid object or system; describe, using free body diagrams, examples where several forces lead to a resultant force on an object and the special case of balanced forces when the resultant force is zero (qualitative only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-1-4",
+              "title": "Why stretching or bending needs more than one force",
+              "spec_ref": ["DfE-P2.1.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "explain, with examples, that to stretch, bend or compress an object, more than one force has to be applied",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-1-5",
+              "title": "Springs: force, extension, work done and spring constant",
+              "spec_ref": ["DfE-P2.1.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "describe the difference between elastic and inelastic distortions caused by stretching forces; calculate the work done in stretching; describe the relationship between force and extension for a spring and other simple systems; describe the difference between linear and non-linear relationships between force and extension",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-2-2",
+          "title": "Work done",
+          "children": [
+            {
+              "id": "gcse-physics-2-2-1",
+              "title": "Work done, force and distance",
+              "spec_ref": ["DfE-P2.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "use the relationship between work done, force, and distance moved along the line of action of the force and describe the energy transfer involved.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-2-3",
+          "title": "Pressure in fluids",
+          "children": [
+            {
+              "id": "gcse-physics-2-3-1",
+              "title": "Pressure, force and area in fluids",
+              "spec_ref": ["DfE-P2.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "recall that the pressure in fluids causes a force normal to any surface, and use the relationship between the force, the pressure, and the area in contact",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-3-2",
+              "title": "Atmospheric pressure and height",
+              "spec_ref": ["DfE-P2.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 35)",
+                  "quote": "describe a simple model of the Earth’s atmosphere and of atmospheric pressure, and explain why atmospheric pressure varies with height above the surface",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-3-3",
+              "title": "Pressure in liquids, upthrust, floating and sinking",
+              "spec_ref": ["DfE-P2.3.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "explain why pressure in a liquid varies with depth and density and how this leads to an upwards force on a partially submerged object; describe the factors which influence floating and sinking.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-2-4",
+          "title": "Moments, levers and gears",
+          "children": [
+            {
+              "id": "gcse-physics-2-4-1",
+              "title": "Moments: the turning effect of a force",
+              "spec_ref": ["DfE-P2.4.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "describe examples in which forces cause rotation; define and calculate the moment of the force in such examples.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-4-2",
+              "title": "How levers and gears pass on turning effects",
+              "spec_ref": ["DfE-P2.4.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "explain how levers and gears transmit the rotational effects of forces.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-2-5",
+          "title": "Maths for forces",
+          "children": [
+            {
+              "id": "gcse-physics-2-5-1",
+              "title": "Vector diagrams for resolving and combining forces",
+              "spec_ref": ["DfE-P2.5.1"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "use vector diagrams to illustrate resolution of forces, a net force, and equilibrium situations (scale drawings only) (4a, 5a, 5b)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-5-2",
+              "title": "Energy transfer values; newton-metres and joules",
+              "spec_ref": ["DfE-P2.5.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "calculate relevant values of stored energy and energy transfers; convert between newton-metres and joules (1c, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-2-5-3",
+              "title": "Pressure difference between depths in a liquid",
+              "spec_ref": ["DfE-P2.5.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces (page 36)",
+                  "quote": "calculate the differences in pressure at different depths in a liquid (1c, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-3",
+      "title": "Forces and motion",
+      "children": [
+        {
+          "id": "gcse-physics-3-1",
+          "title": "Speed, velocity, acceleration and motion graphs",
+          "children": [
+            {
+              "id": "gcse-physics-3-1-1",
+              "title": "Scalars and vectors: distance, displacement, speed, velocity",
+              "spec_ref": ["DfE-P3.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "explain the vector-scalar distinction as it applies to displacement, distance, velocity and speed",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-1-2",
+              "title": "Typical speeds and everyday accelerations",
+              "spec_ref": ["DfE-P3.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "recall typical speeds encountered in everyday experience for wind and sound, and for walking, running, cycling and other transportation systems; recall the acceleration in free fall and estimate the magnitudes of everyday accelerations",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-1-3",
+              "title": "Circular orbits: steady speed, changing velocity",
+              "spec_ref": ["DfE-P3.1.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "explain with examples that motion in a circular orbit involves constant speed but changing velocity (qualitative only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-1-4",
+              "title": "Measuring motion and using graphs for speed and acceleration",
+              "spec_ref": ["DfE-P3.1.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "make measurements of distances and times, calculate speeds, and make and use graphs of these to determine the speeds and accelerations involved.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-3-2",
+          "title": "Newton's laws",
+          "children": [
+            {
+              "id": "gcse-physics-3-2-1",
+              "title": "Newton's first law",
+              "spec_ref": ["DfE-P3.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "apply Newton’s First Law to explain the motion of objects moving with uniform velocity and also objects where the speed and/or direction change",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-2-2",
+              "title": "Newton's second law calculations",
+              "spec_ref": ["DfE-P3.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "apply Newton’s Second Law in calculations relating forces, masses and accelerations",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-2-3",
+              "title": "Inertial mass",
+              "spec_ref": ["DfE-P3.2.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 36)",
+                  "quote": "explain that inertial mass is a measure of how difficult it is to change the velocity of",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-2-4",
+              "title": "Newton's third law",
+              "spec_ref": ["DfE-P3.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "recall Newton’s Third Law and apply it to examples of equilibrium situations",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-2-5",
+              "title": "Momentum and collisions",
+              "spec_ref": ["DfE-P3.2.5"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "define momentum and describe examples of momentum in collisions.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-3-3",
+          "title": "Road safety",
+          "children": [
+            {
+              "id": "gcse-physics-3-3-1",
+              "title": "Measuring reaction time",
+              "spec_ref": ["DfE-P3.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "explain methods of measuring human reaction times and recall typical results",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-3-2",
+              "title": "Stopping distance and what affects it",
+              "spec_ref": ["DfE-P3.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "explain the factors which affect the distance required for road transport vehicles to come to rest in emergencies and the implications for safety",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-3-3",
+              "title": "Dangers of large decelerations; estimating the forces",
+              "spec_ref": ["DfE-P3.3.3"],
+              "board_spec_ref": [],
+              "learning_points": [
+                {
+                  "id": "gcse-physics-3-3-3-lp-core"
+                },
+                {
+                  "id": "gcse-physics-3-3-3-lp-higher",
+                  "tier": "higher",
+                  "separate_only": true
+                }
+              ],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "explain the dangers caused by large decelerations and estimate the forces involved in typical situations on a public road.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-3-4",
+          "title": "Maths for motion",
+          "children": [
+            {
+              "id": "gcse-physics-3-4-1",
+              "title": "Ratios and proportion for unit conversion and rates",
+              "spec_ref": ["DfE-P3.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "make calculations using ratios and proportional reasoning to convert units and to compute rates (1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-2",
+              "title": "Reading distance-time and velocity-time graphs",
+              "spec_ref": ["DfE-P3.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "relate changes and differences in motion to appropriate distance-time, and velocity-time graphs, and interpret lines and slopes (4a, 4b, 4c, 4d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-3",
+              "title": "Area under a velocity-time graph",
+              "spec_ref": ["DfE-P3.4.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "interpret enclosed areas in velocity-time graphs (4a, 4b, 4c, 4d, 4f)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-4",
+              "title": "Speed, distance, time and uniform acceleration formulae",
+              "spec_ref": ["DfE-P3.4.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "apply formulae relating distance, time and speed, for uniform motion, and for motion with uniform acceleration, and calculate average speed for non-uniform motion (1a, 1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-5",
+              "title": "Estimating stopping distances at different speeds",
+              "spec_ref": ["DfE-P3.4.5"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "estimate how the distances required for road vehicles to stop in an emergency, varies over a range of typical speeds (1c, 1d, 2c, 2h, 3b, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-6",
+              "title": "Force, mass and gravitational field strength formulae",
+              "spec_ref": ["DfE-P3.4.6"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "apply formulae relating force, mass and relevant physical constants, including gravitational field strength, to explore how changes in these are inter-related (1c, 3b, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-7",
+              "title": "Force, mass, velocity and acceleration formulae",
+              "spec_ref": ["DfE-P3.4.7"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "apply formulae relating force, mass, velocity and acceleration to explain how the changes involved are inter-related (3b, 3c, 3d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-3-4-8",
+              "title": "Estimating speeds and forces in rapid accelerations",
+              "spec_ref": ["DfE-P3.4.8"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Forces and motion (page 37)",
+                  "quote": "estimate, for everyday road transport, the speed, accelerations and forces involved in large accelerations (1d, 2b, 2h, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-4",
+      "title": "Waves in matter",
+      "children": [
+        {
+          "id": "gcse-physics-4-1",
+          "title": "Waves in air, liquids and solids",
+          "children": [
+            {
+              "id": "gcse-physics-4-1-1",
+              "title": "Wave properties and the wave speed relationship",
+              "spec_ref": ["DfE-P4.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 37)",
+                  "quote": "describe wave motion in terms of amplitude, wavelength, frequency and period;",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-4-1-2",
+              "title": "Transverse and longitudinal waves",
+              "spec_ref": ["DfE-P4.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "describe the difference between transverse and longitudinal waves",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-4-1-3",
+              "title": "Water ripples and sound waves; measuring their speeds",
+              "spec_ref": ["DfE-P4.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "describe how ripples on water surfaces are examples of transverse waves whilst sound waves in air are longitudinal waves, and how the speed of each may be measured; describe evidence that in both cases it is the wave and not the water or air itself that travels.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-4-2",
+          "title": "Waves at boundaries and exploring structures",
+          "children": [
+            {
+              "id": "gcse-physics-4-2-1",
+              "title": "Reflection, transmission and absorption at boundaries",
+              "spec_ref": ["DfE-P4.2.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "describe the effects of reflection, transmission, and absorption of waves at material interfaces",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-4-2-2",
+              "title": "Sound waves in solids and human hearing",
+              "spec_ref": ["DfE-P4.2.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "describe, with examples, processes which convert wave disturbances between sound waves and vibrations in solids, and explain why such processes only work over a limited frequency range, and the relevance of this to human audition",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-4-2-3",
+              "title": "Using waves to detect and explore hidden structures",
+              "spec_ref": ["DfE-P4.2.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "explain, in qualitative terms, how the differences in velocity, absorption and reflection between different types of waves in solids and liquids can be used both for detection and for exploration of structures which are hidden from direct observation, notably in our bodies, in the earth’s core and in deep water.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-4-3",
+          "title": "Maths for waves",
+          "children": [
+            {
+              "id": "gcse-physics-4-3-1",
+              "title": "Wave speed, frequency and wavelength formula",
+              "spec_ref": ["DfE-P4.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "apply formulae relating velocity, frequency and wavelength (1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-4-3-2",
+              "title": "Sound changing medium: speed, frequency and wavelength",
+              "spec_ref": ["DfE-P4.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Waves in matter (page 38)",
+                  "quote": "show how changes in velocity, frequency and wavelength, in transmission of sound waves from one medium to another, are inter-related (1c, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-5",
+      "title": "Light and electromagnetic waves",
+      "children": [
+        {
+          "id": "gcse-physics-5-1",
+          "title": "The electromagnetic spectrum",
+          "children": [
+            {
+              "id": "gcse-physics-5-1-1",
+              "title": "Light is an electromagnetic wave",
+              "spec_ref": ["DfE-P5.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 38)",
+                  "quote": "recall that light is an electromagnetic wave",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-1-2",
+              "title": "Properties shared by all electromagnetic waves",
+              "spec_ref": ["DfE-P5.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 38)",
+                  "quote": "recall that electromagnetic waves are transverse, are transmitted through space where all have the same velocity, and explain, with examples, that they transfer energy from source to absorber",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-1-3",
+              "title": "Groups of the electromagnetic spectrum in order",
+              "spec_ref": ["DfE-P5.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 38)",
+                  "quote": "describe the main groupings of the spectrum – radio, microwave, infra-red, visible (red to violet), ultra-violet, X-rays and gamma-rays, that these range from long to short wavelengths and from low to high frequencies, and that our eyes can only detect a limited range.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-5-2",
+          "title": "Electromagnetic waves and matter",
+          "children": [
+            {
+              "id": "gcse-physics-5-2-1",
+              "title": "Absorption, transmission, refraction and reflection by wavelength",
+              "spec_ref": ["DfE-P5.2.1"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "recall that different substances may absorb, transmit, refract, or reflect these waves in ways that vary with wavelength; explain how some effects are related to differences in the velocity of the waves in different substances",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-2-2",
+              "title": "Radio waves and oscillations in circuits",
+              "spec_ref": ["DfE-P5.2.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "recall that radio waves can be produced by or can themselves induce oscillations in electrical circuits",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-2-3",
+              "title": "Radiation from changes in atoms and nuclei",
+              "spec_ref": ["DfE-P5.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "recall that changes in atoms and nuclei can also generate and absorb radiations over a wide frequency range",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-2-4",
+              "title": "Uses and hazards of electromagnetic waves",
+              "spec_ref": ["DfE-P5.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "give examples of some practical uses of electromagnetic waves in the radio, micro-wave, infra-red, visible, ultra-violet, X-ray and gamma-ray regions and describe how ultra-violet waves, X-rays and gamma-rays can have hazardous effects, notably on human bodily tissues.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-5-3",
+          "title": "Lenses",
+          "children": [
+            {
+              "id": "gcse-physics-5-3-1",
+              "title": "Ray diagrams for reflection, refraction and lenses",
+              "spec_ref": ["DfE-P5.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "use ray diagrams to illustrate reflection, refraction and the similarities and differences between convex and concave lenses (qualitative only).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-5-4",
+          "title": "Colour",
+          "children": [
+            {
+              "id": "gcse-physics-5-4-1",
+              "title": "Colour: absorption, transmission, reflection and scattering",
+              "spec_ref": ["DfE-P5.4.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "explain how colour is related to differential absorption, transmission, specular reflection and scattering.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-5-5",
+          "title": "Black body radiation",
+          "children": [
+            {
+              "id": "gcse-physics-5-5-1",
+              "title": "Emission of radiation and temperature",
+              "spec_ref": ["DfE-P5.5.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "explain that all bodies emit radiation and that the intensity and wavelength distribution of any emission depends on their temperatures",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-5-2",
+              "title": "Balance of absorbed and emitted radiation; Earth's temperature",
+              "spec_ref": ["DfE-P5.5.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "explain how the temperature of a body is related to the balance between incoming radiation absorbed and radiation emitted; illustrate this balance using everyday examples and the example of the factors which determine the temperature of the earth.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-5-6",
+          "title": "Maths for electromagnetic waves",
+          "children": [
+            {
+              "id": "gcse-physics-5-6-1",
+              "title": "Frequency and wavelength across the spectrum",
+              "spec_ref": ["DfE-P5.6.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "apply the relationships between frequency and wavelength across the electromagnetic spectrum: (1a, 1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-5-6-2",
+              "title": "Drawing ray diagrams for reflection and refraction",
+              "spec_ref": ["DfE-P5.6.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Light and electromagnetic waves (page 39)",
+                  "quote": "construct two-dimensional ray diagrams to illustrate reflection and refraction (qualitative -equations not needed) (5a, 5b).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-6",
+      "title": "Electricity",
+      "children": [
+        {
+          "id": "gcse-physics-6-1",
+          "title": "Current, potential difference and resistance",
+          "children": [
+            {
+              "id": "gcse-physics-6-1-1",
+              "title": "Current, charge and time",
+              "spec_ref": ["DfE-P6.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "recall that current is a rate of flow of charge, that for a charge to flow, a source of potential difference and a closed circuit are needed and that a current has the same value at any point in a single closed loop",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-1-2",
+              "title": "Current, resistance and potential difference; component behaviour",
+              "spec_ref": ["DfE-P6.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "recall that current (I) depends on both resistance (R) and potential difference (V) and the units in which these are measured; recall and apply the relationship between I, R and V",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-6-2",
+          "title": "Series and parallel circuits",
+          "children": [
+            {
+              "id": "gcse-physics-6-2-1",
+              "title": "Resistors in series and in parallel",
+              "spec_ref": ["DfE-P6.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "describe the difference between series and parallel circuits, explain why, if two resistors are in series the net resistance is increased, whereas with two in parallel the net resistance is decreased (qualitative explanation only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-2-2",
+              "title": "Series circuit calculations and circuit symbols",
+              "spec_ref": ["DfE-P6.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "calculate the currents, potential differences and resistances in d.c. series circuits, and explain the design and use of such circuits for measurement and testing purposes; represent them with the conventions of positive and negative terminals, and the symbols that represent common circuit elements, including diodes, LDRs and thermistors.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-6-3",
+          "title": "Mains electricity and safety",
+          "children": [
+            {
+              "id": "gcse-physics-6-3-1",
+              "title": "UK mains supply; direct and alternating voltage",
+              "spec_ref": ["DfE-P6.3.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "recall that the domestic supply in the UK is a.c., at 50Hz and about 230 volts, explain the difference between direct and alternating voltage",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-3-2",
+              "title": "Live, neutral and earth wires and their dangers",
+              "spec_ref": ["DfE-P6.3.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "recall the differences in function between the live, neutral and earth mains wires, and the potential differences between these wires; hence explain that a live wire may be dangerous even when a switch in a mains circuit is open",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-6-4",
+          "title": "Energy transfers in circuits",
+          "children": [
+            {
+              "id": "gcse-physics-6-4-1",
+              "title": "Electrical power, potential difference, current and energy",
+              "spec_ref": ["DfE-P6.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "explain how the power transfer in any circuit device is related to the p.d. across it and the current, and to the energy changes over a given time",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-4-2",
+              "title": "Energy transfers in domestic devices",
+              "spec_ref": ["DfE-P6.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "describe how, in different domestic devices, energy is transferred from batteries and the a.c. mains to the energy of motors or of heating devices",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-4-3",
+              "title": "The national grid and efficient transmission",
+              "spec_ref": ["DfE-P6.4.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 40)",
+                  "quote": "recall that, in the national grid, electrical power is transferred at high voltages from power stations, and then transferred at lower voltages in each locality for domestic use, and explain how this system is an efficient way to transfer energy.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-6-5",
+          "title": "Static electricity and electric fields",
+          "children": [
+            {
+              "id": "gcse-physics-6-5-1",
+              "title": "Static charge, sparks and electron transfer",
+              "spec_ref": ["DfE-P6.5.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 41)",
+                  "quote": "describe the production of static electricity, and sparking, by rubbing surfaces, and evidence that charged objects exert forces of attraction or repulsion on one another when not in contact; explain how transfer of electrons between objects can explain the phenomena of static electricity",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-5-2",
+              "title": "Electric fields",
+              "spec_ref": ["DfE-P6.5.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 41)",
+                  "quote": "explain the concept of an electric field and how it helps to explain the phenomena of static electricity.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-6-6",
+          "title": "Maths for electricity",
+          "children": [
+            {
+              "id": "gcse-physics-6-6-1",
+              "title": "Circuit equations and equivalent resistance in series",
+              "spec_ref": ["DfE-P6.6.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 41)",
+                  "quote": "apply the equations relating p.d., current, quantity of charge, resistance, power, energy, and time, and solve problems for circuits which include resistors in series, using the concept of equivalent resistance (1c, 3b, 3c, 3d)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-6-6-2",
+              "title": "Graphs for linear and non-linear components",
+              "spec_ref": ["DfE-P6.6.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Electricity (page 41)",
+                  "quote": "use graphs to explore whether circuit elements are linear or non-linear and relate the curves produced to their function and properties (4c, 4d).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-7",
+      "title": "Magnetism and electromagnetism",
+      "children": [
+        {
+          "id": "gcse-physics-7-1",
+          "title": "Magnets and magnetic fields",
+          "children": [
+            {
+              "id": "gcse-physics-7-1-1",
+              "title": "Poles, attraction and repulsion; permanent and induced magnets",
+              "spec_ref": ["DfE-P7.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "describe the attraction and repulsion between unlike and like poles for permanent magnets and describe the difference between permanent and induced magnets",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-1-2",
+              "title": "Magnetic field strength and direction",
+              "spec_ref": ["DfE-P7.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "describe the characteristics of the magnetic field of a magnet, showing how strength and direction change from one point to another",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-1-3",
+              "title": "Compasses and the Earth's magnetic core",
+              "spec_ref": ["DfE-P7.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "explain how the behaviour of a magnetic compass is related to evidence that the core of the Earth must be magnetic.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-7-2",
+          "title": "Magnetic effect of a current and the motor effect",
+          "children": [
+            {
+              "id": "gcse-physics-7-2-1",
+              "title": "Magnetic field around a current-carrying wire",
+              "spec_ref": ["DfE-P7.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "describe how to show that a current can create a magnetic effect and describe the directions of the magnetic field around a conducting wire",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-2-2",
+              "title": "Field strength factors and solenoids",
+              "spec_ref": ["DfE-P7.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "recall that the strength of the field depends on the current and the distance from the conductor, and explain how solenoid arrangements can enhance the magnetic effect",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-2-3",
+              "title": "The motor effect and Fleming's left-hand rule",
+              "spec_ref": ["DfE-P7.2.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "describe how a magnet and a current-carrying conductor exert a force on one another and show that Fleming’s left-hand rule represents the relative orientations of the force, the conductor and the magnetic field",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-2-4",
+              "title": "Force on a conductor: flux density, current and length",
+              "spec_ref": ["DfE-P7.2.4"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "apply the equation that links the force on a conductor to the magnetic flux density, the current and the length of conductor to calculate the forces involved",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-2-5",
+              "title": "How electric motors turn",
+              "spec_ref": ["DfE-P7.2.5"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 41)",
+                  "quote": "explain how this force is used to cause rotation in electric motors.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-7-3",
+          "title": "Induced potential and transformers",
+          "children": [
+            {
+              "id": "gcse-physics-7-3-1",
+              "title": "Induced potential difference, alternators and dynamos",
+              "spec_ref": ["DfE-P7.3.1"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 42)",
+                  "quote": "recall that a change in the magnetic field around a conductor can give rise to an induced potential difference across its ends, which could drive a current, generating a magnetic field that would oppose the original change; hence explain how this effect is used in an alternator to generate a.c.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-7-3-2",
+              "title": "Transformers and the turns ratio",
+              "spec_ref": ["DfE-P7.3.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 42)",
+                  "quote": "explain how the effect of an alternating current in one circuit in inducing a current in another is used in transformers and how the ratio of the p.d.’s across the two depends on the ratio of the numbers of turns in each.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-7-4",
+          "title": "Microphones and loudspeakers",
+          "children": [
+            {
+              "id": "gcse-physics-7-4-1",
+              "title": "How microphones, loudspeakers and headphones work",
+              "spec_ref": ["DfE-P7.4.1"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 42)",
+                  "quote": "explain the action of the microphone in converting the pressure variations in sound waves into variations in current in electrical circuits, and the reverse effect as used in loudspeakers and headphones.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-7-5",
+          "title": "Maths for electromagnetism",
+          "children": [
+            {
+              "id": "gcse-physics-7-5-1",
+              "title": "Transformer equations and high-voltage transmission",
+              "spec_ref": ["DfE-P7.5.1"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Magnetism and electromagnetism (page 42)",
+                  "quote": "apply the equations linking the p.d.s and numbers of turns in the two coils of a transformer, to the currents and the power transfer involved, and relate these to the advantages of power transmission at high voltages (1c, 3b, 3c).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-8",
+      "title": "Particle model of matter",
+      "children": [
+        {
+          "id": "gcse-physics-8-1",
+          "title": "Changes of state and the particle model",
+          "children": [
+            {
+              "id": "gcse-physics-8-1-1",
+              "title": "Density and the states of matter",
+              "spec_ref": ["DfE-P8.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 42)",
+                  "quote": "define density and explain the differences in density between the different states of matter in terms of the arrangements of the atoms or molecules",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-1-2",
+              "title": "Changes of state conserve mass and are reversible",
+              "spec_ref": ["DfE-P8.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 42)",
+                  "quote": "describe how, when substances melt, freeze, evaporate, condense or sublimate, mass is conserved, but that these physical changes differ from chemical changes because the material recovers its original properties if the change is reversed.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-8-2",
+          "title": "Internal energy and particle motion",
+          "children": [
+            {
+              "id": "gcse-physics-8-2-1",
+              "title": "Heating: temperature rise or change of state",
+              "spec_ref": ["DfE-P8.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 42)",
+                  "quote": "describe how heating a system will change the energy stored within the system and raise its temperature or produce changes of state",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-2-2",
+              "title": "Specific heat capacity and specific latent heat",
+              "spec_ref": ["DfE-P8.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 42)",
+                  "quote": "define the term specific heat capacity and distinguish between it and and the term specific latent heat",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-2-3",
+              "title": "Gas temperature and pressure at constant volume",
+              "spec_ref": ["DfE-P8.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "explain how the motion of the molecules in a gas is related both to its temperature and its pressure: hence explain the relation between the temperature of a gas and its pressure at constant volume (qualitative only).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-8-3",
+          "title": "Gas pressure and volume",
+          "children": [
+            {
+              "id": "gcse-physics-8-3-1",
+              "title": "Compressing gases; pressure acts at right angles",
+              "spec_ref": ["DfE-P8.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "recall that gases can be compressed or expanded by pressure changes and that the pressure produces a net force at right angles to any surface",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-3-2",
+              "title": "Increasing gas volume lowers pressure",
+              "spec_ref": ["DfE-P8.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "explain how increasing the volume in which a gas is contained, at constant temperature can lead to a decrease in pressure",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-3-3",
+              "title": "Doing work on a gas raises its temperature",
+              "spec_ref": ["DfE-P8.3.3"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "explain how doing work on a gas can increase its temperature (e.g. bicycle pump).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-8-4",
+          "title": "Maths for the particle model",
+          "children": [
+            {
+              "id": "gcse-physics-8-4-1",
+              "title": "Density, mass and volume calculations",
+              "spec_ref": ["DfE-P8.4.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-8-4-2",
+              "title": "Specific heat capacity and latent heat calculations",
+              "spec_ref": ["DfE-P8.4.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Particle model of matter (page 43)",
+                  "quote": "apply the relationship between change in internal energy of a material and its mass, specific heat capacity and temperature change to calculate the energy change involved; apply the relationship between specific latent heat and mass to calculate the energy change involved in a change of state (1a, 3c, 3d).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-9",
+      "title": "Atomic structure",
+      "children": [
+        {
+          "id": "gcse-physics-9-1",
+          "title": "The nuclear atom and isotopes",
+          "children": [
+            {
+              "id": "gcse-physics-9-1-1",
+              "title": "The nuclear model of the atom",
+              "spec_ref": ["DfE-P9.1.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "describe the atom as a positively charged nucleus surrounded by negatively charged electrons, with the nuclear radius much smaller than that of the atom and with almost all of the mass in the nucleus",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-1-2",
+              "title": "Typical sizes of atoms and small molecules",
+              "spec_ref": ["DfE-P9.1.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "recall the typical size (order of magnitude) of atoms and small molecules",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-1-3",
+              "title": "How the atomic model changed over time",
+              "spec_ref": ["DfE-P9.1.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "describe how and why the atomic model has changed over time",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-1-4",
+              "title": "Protons, neutrons and isotopes",
+              "spec_ref": ["DfE-P9.1.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "recall that atomic nuclei are composed of both protons and neutrons, that the nucleus of each element has a characteristic positive charge, but that atoms of the same elements can differ in nuclear mass by having different numbers of neutrons",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-1-5",
+              "title": "Representing isotopes: charge and mass",
+              "spec_ref": ["DfE-P9.1.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "relate differences between isotopes to differences in conventional representations of their identities, charges and masses.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-9-2",
+          "title": "Ionising radiation and radioactive decay",
+          "children": [
+            {
+              "id": "gcse-physics-9-2-1",
+              "title": "Electron arrangements, radiation and ions",
+              "spec_ref": ["DfE-P9.2.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 43)",
+                  "quote": "recall that in each atom its electrons are arranged at different distances from the nucleus, that such arrangements may change with absorption or emission of",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-2-2",
+              "title": "Alpha, beta, gamma and neutron emission",
+              "spec_ref": ["DfE-P9.2.2"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "recall that some nuclei are unstable and may emit alpha particles, beta particles, or neutrons, and electromagnetic radiation as gamma rays; relate these emissions to possible changes in the mass or the charge of the nucleus, or both",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-2-3",
+              "title": "Writing balanced decay equations",
+              "spec_ref": ["DfE-P9.2.3"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "use names and symbols of common nuclei and particles to write balanced equations that represent radioactive decay",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-2-4",
+              "title": "Half-life and random decay",
+              "spec_ref": ["DfE-P9.2.4"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "explain the concept of half-life and how this is related to the random nature of radioactive decay",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-2-5",
+              "title": "Penetration of alpha, beta and gamma radiation",
+              "spec_ref": ["DfE-P9.2.5"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "recall the differences in the penetration properties of alpha-particles, beta-particles and gamma-rays",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-2-6",
+              "title": "Contamination and irradiation",
+              "spec_ref": ["DfE-P9.2.6"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "recall the differences between contamination and irradiation effects and compare the hazards associated with these two.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-9-3",
+          "title": "Hazards and uses of radiation",
+          "children": [
+            {
+              "id": "gcse-physics-9-3-1",
+              "title": "Half-life and the hazard of radioactive material",
+              "spec_ref": ["DfE-P9.3.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "explain why the hazards associated with radioactive material differ according to the half-life involved",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-3-2",
+              "title": "Medical uses of nuclear radiation",
+              "spec_ref": ["DfE-P9.3.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "describe the different uses of nuclear radiations for exploration of internal organs, and for control or destruction of unwanted tissue.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-9-4",
+          "title": "Nuclear fission and fusion",
+          "children": [
+            {
+              "id": "gcse-physics-9-4-1",
+              "title": "Nuclear fission and chain reactions",
+              "spec_ref": ["DfE-P9.4.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "recall that some nuclei are unstable and may split, and relate such effects to radiation which might emerge, to transfer of energy to other particles and to the possibility of chain reactions",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-4-2",
+              "title": "Nuclear fusion",
+              "spec_ref": ["DfE-P9.4.2"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "describe the process of nuclear fusion and recall that in this process some of the mass may be converted into the energy of radiation.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-9-5",
+          "title": "Maths for atomic structure",
+          "children": [
+            {
+              "id": "gcse-physics-9-5-1",
+              "title": "Balancing mass and charge in decay equations",
+              "spec_ref": ["DfE-P9.5.1"],
+              "board_spec_ref": [],
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "balance equations representing alpha-, beta- or gamma-radiations in terms of the masses, and charges of the atoms involved (1b, 1c, 3c)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-9-5-2",
+              "title": "Decline in emission after several half-lives",
+              "spec_ref": ["DfE-P9.5.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Atomic structure (page 44)",
+                  "quote": "calculate the net decline, expressed as a ratio, in a radioactive emission after a given number of half-lives (1c, 3d).",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcse-physics-10",
+      "title": "Space physics",
+      "children": [
+        {
+          "id": "gcse-physics-10-1",
+          "title": "The solar system and orbits",
+          "children": [
+            {
+              "id": "gcse-physics-10-1-1",
+              "title": "The solar system: planets, moons and artificial satellites",
+              "spec_ref": ["DfE-P10.1.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Space physics (page 45)",
+                  "quote": "recall the main features of our solar system, including the similarities and distinctions between the planets, their moons, and artificial satellites",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-10-1-2",
+              "title": "Gravity and circular orbits",
+              "spec_ref": ["DfE-P10.1.2"],
+              "board_spec_ref": [],
+              "higher_only": true,
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Space physics (page 45)",
+                  "quote": "explain for circular orbits how the force of gravity can lead to changing velocity of a planet but unchanged speed, and explain how, for a stable orbit, the radius must change if this speed changes (qualitative only)",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            },
+            {
+              "id": "gcse-physics-10-1-3",
+              "title": "How the Sun formed and stays stable",
+              "spec_ref": ["DfE-P10.1.3"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Space physics (page 45)",
+                  "quote": "recall that our sun was formed from dust and gas drawn together by gravity and explain how this caused fusion reactions, leading to equilibrium between gravitational collapse and expansion due to the fusion energy.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gcse-physics-10-2",
+          "title": "Red-shift and the Big Bang",
+          "children": [
+            {
+              "id": "gcse-physics-10-2-1",
+              "title": "Red-shift, the expanding universe and the Big Bang",
+              "spec_ref": ["DfE-P10.2.1"],
+              "board_spec_ref": [],
+              "separate_only": true,
+              "citations": [
+                {
+                  "source_type": "dfe_subject_content",
+                  "publisher": "Department for Education",
+                  "title": "Biology, Chemistry and Physics: GCSE subject content",
+                  "document_ref": "June 2015 (file updated May 2019)",
+                  "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+                  "location": "Physics: Space physics (page 45)",
+                  "quote": "explain the red-shift of light from galaxies which are receding (qualitative only), that the change with distance of each galaxy’s speed is evidence of an expanding universe and hence explain the link between this evidence and the Big-Bang model.",
+                  "retrieved_at": "2026-12-08",
+                  "supports": ["topic"],
+                  "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

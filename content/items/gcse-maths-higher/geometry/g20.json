@@ -460,6 +460,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0105",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
@@ -554,14 +555,15 @@
           "result": "fail",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:51:52Z",
-          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esfau1jURRnHI1CFb27gmjEz79Lu6): no problems found | run 2 (chatcmpl-EsfavAAZwxsKG5zEH5cpH6bC0CMnP): unsupported_claim (explanation): The explanation states the trigonometric relationship \"sin 35° = opposite/hypotenuse\". This is a factual claim about the sine ratio, but no quoted source states this; the available quoted source only says students should use angles and lengths in right-angled triangles.; not counted: computation (explanation): The numerical evaluation is slightly inaccurate: 12 × sin 35° ≈ 6.8829..., not 6.882.... The rounded answer 6.9 cm is still correct to 1 decimal place."
+          "at": "2026-12-08T06:31:48Z",
+          "notes": "reviewer unstable — individual review: 1 of 2 runs passed. | run 1 (chatcmpl-Esj1lbeB0ODSOGrlBWcwvyowD4Xpm): unsupported_claim (explanation): The explanation states that the computed value 12 × sin 35° is 6.882… , but this numerical claim is not backed by a quoted source, declared fact, definition, or engine record. The engine checked only the answer, not this intermediate value.; relied on standard result gcse-maths-result-trig-ratios (declared fact 1) | run 2 (chatcmpl-Esj1nmSndRK9NbHYZbPTTOPSXv5Fs): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1)"
         }
       ]
     }
   },
   {
     "id": "gcse-maths-h-g20-0106",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 3,
@@ -665,6 +667,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0107",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -759,6 +762,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0108",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 3,
@@ -854,6 +858,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0109",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -901,6 +906,9 @@
     ],
     "verification": {
       "status": "draft",
+      "relies_on_hashes": {
+        "gcse-maths-result-trig-ratios": "eb380d5ba5729bd619ad7c261fa36dc08408f89be6c708e88b1655f5ab8455f4"
+      },
       "version": 1,
       "checks": [
         {
@@ -937,11 +945,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T02:51:57Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-EsfazdqIMzfmhE3d9bqyshUGjiqkD): unsupported_claim (explanation): The explanation states 'sin θ = opposite/hypotenuse.' This is a factual claim, but no quoted source provided states this relationship. Location-only sources do not support factual claims.; unsupported_claim (hint): The hint says 'Think of SOH CAH TOA.' This introduces a factual mnemonic claim about trigonometric ratios, but no quoted source provided states or supports it. | run 2 (chatcmpl-Esfb1AW9DVfA6xkMiqJd8OH8X8E6w): unsupported_claim (explanation): The explanation states \"sin θ = opposite/hypotenuse.\" This is a factual claim, but none of the quoted sources provided state this relationship. Location-only sources do not support factual claims, and the quoted DfE source only mentions angles and lengths in right-angled triangles generally."
+          "at": "2026-12-08T06:31:50Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj1oDNBBmiz8BdaoEWVzY54FXzAh): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1) | run 2 (chatcmpl-Esj1pSEkOCjvDH1tlzBBvyYtyfxcN): no problems found; relied on standard result gcse-maths-result-trig-ratios (declared fact 1)"
         }
       ]
     }
@@ -1053,6 +1061,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0111",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,
@@ -1146,6 +1155,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0112",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "flashcard",
     "difficulty": 1,
@@ -1239,6 +1249,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0113",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -1331,6 +1342,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0201",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 4,
@@ -1422,6 +1434,7 @@
   },
   {
     "id": "gcse-maths-h-g20-0202",
+    "relies_on": ["gcse-maths-result-trig-ratios"],
     "topic": "gcse-maths-h-g20",
     "type": "numeric",
     "difficulty": 4,

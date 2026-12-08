@@ -1,21 +1,36 @@
 import { useEffect, useState } from 'react';
 import type { SubjectTarget, TargetGrades } from '@revisionden/core';
 import { Card } from '../../components/Card';
+import { ApiError } from '../../api/client';
 import { useApiResource } from '../../api/useApiResource';
 import { NotSetUp } from './Tile';
 import { useStatsApi } from './statsApi';
 
 type Message = { kind: 'saved' | 'error'; text: string } | null;
 
-/** Saves one target and reports it in plain words; the caller swaps in the returned view. */
-function useTargetSaver(save: (subjectId: string, grade: string | null) => Promise<TargetGrades>) {
+/**
+ * Saves one target and reports it in plain words; the caller swaps in the returned view. When the
+ * subject has meanwhile become a subject for fun (F36, 422 `interest_subject`), `onForFun` lets the
+ * caller take it off the list.
+ */
+function useTargetSaver(
+  save: (subjectId: string, grade: string | null) => Promise<TargetGrades>,
+  onForFun: (subject: SubjectTarget) => void | Promise<void>,
+) {
   const [message, setMessage] = useState<Message>(null);
   const run = async (s: SubjectTarget, grade: string, show: (next: TargetGrades) => void) => {
     try {
       show(await save(s.subjectId, grade === '' ? null : grade));
       setMessage({ kind: 'saved', text: `${s.name} target ${grade === '' ? 'cleared' : 'saved'}` });
-    } catch {
-      setMessage({ kind: 'error', text: 'Could not save. Please try again.' });
+    } catch (err) {
+      const forFun = err instanceof ApiError && err.code === 'interest_subject';
+      setMessage({
+        kind: 'error',
+        text: forFun
+          ? `${s.name} is now a subject for fun, so it has no target grade.`
+          : 'Could not save. Please try again.',
+      });
+      if (forFun) await Promise.resolve(onForFun(s)).catch(() => undefined);
     }
   };
   return { message, run };
@@ -69,8 +84,14 @@ export function TargetGradesPanel({
   const api = useStatsApi();
   const loaded = useApiResource(() => api.getTargetGrades(studentId), [api, studentId]);
   const [view, setView] = useState<TargetGrades | null>(null);
-  const { message, run } = useTargetSaver((subjectId, grade) =>
-    api.saveTargetGrade(studentId, subjectId, grade),
+  const { message, run } = useTargetSaver(
+    (subjectId, grade) => api.saveTargetGrade(studentId, subjectId, grade),
+    // Reload, so the subject for fun leaves the list and the dashboard table matches.
+    async () => {
+      const next = await api.getTargetGrades(studentId);
+      setView(next);
+      onSaved?.(next);
+    },
   );
 
   useEffect(() => {
@@ -131,8 +152,9 @@ export function TargetGradesPanel({
 export function MyTargetGrades({ targets }: { targets: SubjectTarget[] }) {
   const api = useStatsApi();
   const [view, setView] = useState<SubjectTarget[]>(targets);
-  const { message, run } = useTargetSaver((subjectId, grade) =>
-    api.saveMyTargetGrade(subjectId, grade),
+  const { message, run } = useTargetSaver(
+    (subjectId, grade) => api.saveMyTargetGrade(subjectId, grade),
+    (gone) => setView((all) => all.filter((t) => t.subjectId !== gone.subjectId)),
   );
   useEffect(() => setView(targets), [targets]);
 

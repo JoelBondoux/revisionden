@@ -1,0 +1,2 @@
+ALTER TABLE "enrolments" ADD COLUMN "kind" text DEFAULT 'study' NOT NULL;--> statement-breakpoint
+ALTER TABLE "enrolments" ADD CONSTRAINT "enrolments_kind_values" CHECK ("enrolments"."kind" in ('study', 'interest'));
