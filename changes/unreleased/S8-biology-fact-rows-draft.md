@@ -7,3 +7,5 @@
   fact-table route is go for GCSE Biology, at about 15 minutes per 53 rows.
 - A second draft batch of 57 fact rows, transport systems (`docs/drafts/biology-transport-fact-rows.md`),
   for the owner to read. Not content; 54 of the 57 still need a source.
+- A third draft batch of 66 fact rows, health and disease (`docs/drafts/biology-health-fact-rows.md`).
+  Not content; 5 restate a DfE line and 34 are marked as likely NHS or gov.uk candidates, unchecked.
