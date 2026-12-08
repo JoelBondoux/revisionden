@@ -656,8 +656,10 @@ Tags: #product #rules #limits #defaults
   drafts until it does. Complete, or not claimed (lead ruling, 2026-12-08): the engine says
   "these are all the roots" (`trig_solve`, `derivative_roots`) only where that is proved
   (polynomials, a polynomial in one wave, and what identities reduce to those); otherwise it
-  returns the outcome `completeness_not_proved`, never a pass, and the item needs a person's
-  approval for completeness. Details: `docs/VERIFICATION.md`.
+  returns the outcome `completeness_not_proved`, never a pass. Such items are not supported yet:
+  they fail content validation, and no approval route exists (if one is ever needed it will be a
+  named check in the verification record, owned by S5's reviewer tools; lead decision,
+  2026-12-08). Details: `docs/VERIFICATION.md`.
 - A-Level coordinate geometry methods (S6, 2026-12-01): `line` (through a point with a gradient,
   a second point, or parallel or perpendicular to another line; or a perpendicular bisector),
   `circle` (centre and radius, a diameter, three points, or an equation the engine completes the
@@ -687,7 +689,8 @@ Tags: #product #rules #limits #defaults
   implementation.
 - A-Level trigonometry methods, part B (S6, 2026-12-01): `trig_solve` (exactly the solutions of
   an equation in an interval, in degrees or radians; each must satisfy the equation as written;
-  the set is proved complete against a numeric scan of 3,600 steps, and a mismatch is an error;
+  the set passes only when it is proved complete (see "Complete, or not claimed" above); a
+  numeric scan of 3,600 steps can only show a set is wrong;
   ends are closed unless the item says otherwise; a rounded solution within rounding of an end
   needs the item to say), `harmonic_form` (a cos x + b sin x as R cos(x - α) and the three
   related forms, with α between 0 and a right angle) and `small_angle` (sin kx and tan kx become

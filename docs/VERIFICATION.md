@@ -235,8 +235,10 @@ sums, a sin x + b cos x as R sin(x + α)). For anything else (waves that stay mi
 the unknown beside it) each root given is still verified exactly and a numeric scan may still show
 the set is wrong, but the check returns the distinct outcome `completeness_not_proved`
 ("completeness not proved: ..."), which is never a pass: the item cannot be verified by the engine
-alone and needs a person's approval that the set is complete. The same holds for
-`derivative_roots`; an `inverse` whose turning points are not proved complete is an error.
+alone. Such items are not supported yet: nothing records a person's approval of completeness, so
+the item fails content validation. If a real item needs one, the approval will be a named check in
+the item's verification record (S5's reviewer tools), not an item field (lead decision,
+2026-12-08). The same holds for `derivative_roots`; an `inverse` whose turning points are not proved complete is an error.
 
 **The same equation** (`services/maths/app/equation.py`, check kind `equation`: `expected`, `given`,
 optional `euler`). Two equations are the same relation when one side minus the other, for one, is
