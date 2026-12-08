@@ -1,6 +1,6 @@
 // Model providers for the verification pipeline (blind answer, adversarial review, marking).
 // Each provider has the same shape:
-//   { provider, model, complete({ system, prompt, schema, schemaName }) => { output, modelVersion, responseId, usage } }
+//   { provider, model, complete({ system, prompt, schema, schemaName }) => { output, modelVersion, responseId } }
 // responseId is the provider's own id for the response (null if it gives none). No call pins its
 // sampling (temperature or seed): repeated runs must be separate draws (lead ruling 2026-12-01).
 // Output is always structured JSON, validated against the schema before it is used.
@@ -39,13 +39,6 @@ async function post(provider, fetch, url, headers, body) {
 }
 
 const trim = (url) => url.replace(/\/+$/, '');
-
-// The tokens a call used, as the provider reported them, for counting cost. null when the
-// response gives no usable figures: a count is never made up.
-function usageOf(inputTokens, outputTokens) {
-  const ok = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0;
-  return ok(inputTokens) && ok(outputTokens) ? { inputTokens, outputTokens } : null;
-}
 
 // Our Cloudflare AI Gateway is authenticated: with a token, send it and ask the gateway not to
 // keep prompts or answers in its logs (the same headers the API sends). The token is a Cloudflare
@@ -99,7 +92,6 @@ export function createAnthropicProvider({
         output: checked('anthropic', schemaName, schema, call.input),
         modelVersion: body.model ?? model,
         responseId: body.id ?? null,
-        usage: usageOf(body.usage?.input_tokens, body.usage?.output_tokens),
       };
     },
   };
@@ -138,7 +130,6 @@ export function createOpenAIProvider({
         output: checked('openai', schemaName, schema, output),
         modelVersion: body.model ?? model,
         responseId: body.id ?? null,
-        usage: usageOf(body.usage?.prompt_tokens, body.usage?.completion_tokens),
       };
     },
   };
@@ -172,12 +163,6 @@ export function createGeminiProvider({
         output: checked('gemini', schemaName, schema, output),
         modelVersion: body.modelVersion ?? model,
         responseId: body.responseId ?? null,
-        // Hidden reasoning tokens are billed as output, so they are counted as output.
-        usage: usageOf(
-          body.usageMetadata?.promptTokenCount,
-          (body.usageMetadata?.candidatesTokenCount ?? NaN) +
-            (body.usageMetadata?.thoughtsTokenCount ?? 0),
-        ),
       };
     },
   };

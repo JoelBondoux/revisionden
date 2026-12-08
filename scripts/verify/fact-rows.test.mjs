@@ -1,12 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   budgetedRun,
   checkFactRow,
   costOf,
   estimateRowCost,
   factRowPrompt,
+  meteredProviderFromEnv,
   rowsToCheck,
+  usageFromBody,
 } from './fact-rows.mjs';
 
 const ROW = {
@@ -203,4 +206,59 @@ test('a response with no usage figures stops the run, since its cost cannot be c
     spentBefore: 0,
   });
   await assert.rejects(run, /usage/);
+});
+
+const fixture = (name) =>
+  JSON.parse(readFileSync(new URL(`./fixtures/providers/${name}.json`, import.meta.url), 'utf8'));
+
+test("usage is read from each provider's own response body", () => {
+  const want = { inputTokens: 120, outputTokens: 40 };
+  assert.deepEqual(usageFromBody('anthropic', fixture('anthropic-tool-use')), want);
+  assert.deepEqual(usageFromBody('openai', fixture('openai-chat')), want);
+  assert.deepEqual(usageFromBody('gemini', fixture('gemini-generate')), want);
+});
+
+test('gemini hidden reasoning tokens count as output, since they are billed as output', () => {
+  const body = {
+    usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 30, thoughtsTokenCount: 70 },
+  };
+  assert.deepEqual(usageFromBody('gemini', body), { inputTokens: 100, outputTokens: 100 });
+});
+
+test('a body with no usable usage figures gives null, never a made-up count', () => {
+  assert.equal(usageFromBody('openai', {}), null);
+  assert.equal(
+    usageFromBody('openai', { usage: { prompt_tokens: 'x', completion_tokens: 1 } }),
+    null,
+  );
+  assert.equal(usageFromBody('gemini', { usageMetadata: { promptTokenCount: 5 } }), null);
+  assert.equal(usageFromBody('other', { usage: {} }), null);
+});
+
+test('a metered provider returns the usage of the call it just made', async () => {
+  const fetch = async () =>
+    new Response(JSON.stringify(fixture('openai-chat')), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  const env = { OPENAI_API_KEY: 'k', VERIFY_OPENAI_MODEL: 'm' };
+  const provider = meteredProviderFromEnv('openai', env, fetch);
+  const r = await provider.complete({
+    system: 's',
+    prompt: 'p',
+    schemaName: 'answer',
+    schema: {
+      type: 'object',
+      properties: {
+        option: { type: 'integer' },
+        confidence: { type: 'string' },
+        reasoning: { type: 'string' },
+      },
+      required: ['option', 'confidence', 'reasoning'],
+      additionalProperties: false,
+    },
+  });
+  assert.deepEqual(r.usage, { inputTokens: 120, outputTokens: 40 });
+  assert.equal(provider.provider, 'openai');
+  assert.equal(r.responseId, 'chatcmpl-fixture-0001');
 });

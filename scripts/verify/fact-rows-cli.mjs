@@ -9,8 +9,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import prettier from 'prettier';
-import { budgetedRun, CHECK_PREFIX, estimateRowCost, rowsToCheck } from './fact-rows.mjs';
-import { providerFromEnv } from './providers.mjs';
+import {
+  budgetedRun,
+  CHECK_PREFIX,
+  estimateRowCost,
+  meteredProviderFromEnv,
+  rowsToCheck,
+} from './fact-rows.mjs';
 import { stamp } from './record.mjs';
 
 export const APPROVED_CAP_USD = 5;
@@ -44,7 +49,7 @@ export async function run(argv, deps = {}) {
     out = console.log,
     err = console.error,
     now = () => new Date(),
-    providerFor = (n) => providerFromEnv(n),
+    providerFor = (n) => meteredProviderFromEnv(n),
   } = deps;
   let values;
   try {

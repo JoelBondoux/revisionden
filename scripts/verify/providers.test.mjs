@@ -231,32 +231,3 @@ test('a response without an id gives a null response id', async () => {
   const r = await createOpenAIProvider({ apiKey: 'k', model: 'm', fetch }).complete(REQUEST);
   assert.equal(r.responseId, null);
 });
-
-test('each provider reports the tokens the call used, for counting cost', async () => {
-  const cases = [
-    [createAnthropicProvider, 'anthropic-tool-use', { inputTokens: 120, outputTokens: 40 }],
-    [createOpenAIProvider, 'openai-chat', { inputTokens: 120, outputTokens: 40 }],
-    [createGeminiProvider, 'gemini-generate', { inputTokens: 120, outputTokens: 40 }],
-  ];
-  for (const [create, name, usage] of cases) {
-    const { fetch } = recorder(fixture(name));
-    const r = await create({ apiKey: 'k', model: 'm', fetch }).complete(REQUEST);
-    assert.deepEqual(r.usage, usage, name);
-  }
-});
-
-test('gemini counts hidden reasoning tokens as output, since they are billed as output', async () => {
-  const body = fixture('gemini-generate');
-  body.usageMetadata = { promptTokenCount: 100, candidatesTokenCount: 30, thoughtsTokenCount: 70 };
-  const { fetch } = recorder(body);
-  const r = await createGeminiProvider({ apiKey: 'k', model: 'm', fetch }).complete(REQUEST);
-  assert.deepEqual(r.usage, { inputTokens: 100, outputTokens: 100 });
-});
-
-test('a response with no usage figures gives usage null, not a made-up count', async () => {
-  const body = fixture('openai-chat');
-  delete body.usage;
-  const { fetch } = recorder(body);
-  const r = await createOpenAIProvider({ apiKey: 'k', model: 'm', fetch }).complete(REQUEST);
-  assert.equal(r.usage, null);
-});

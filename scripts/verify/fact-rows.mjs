@@ -5,6 +5,7 @@
 // under the quoted DfE statement. They are not told anyone has approved it. Any answer other than
 // "correct" and "in scope" from either sends the row back to the owner.
 // Calls cost money, so runs are counted against a budget and stop before it is reached.
+import { providerFromEnv } from './providers.mjs';
 import { stamp } from './record.mjs';
 
 export const CHECK_PREFIX = 'model-fact-check:';
@@ -183,4 +184,52 @@ export async function budgetedRun(
     await onRow({ ...result, cost }, spentBefore + spent);
   }
   return { results, spent, spentTotal: spentBefore + spent, stopped: 'done' };
+}
+
+const tokenCount = (n) => (typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null);
+
+/**
+ * The tokens a call used, read from the provider's own response body: { inputTokens,
+ * outputTokens }, or null when the body gives no usable figures (a count is never made up).
+ * Gemini's hidden reasoning tokens are billed as output, so they are counted as output.
+ */
+export function usageFromBody(provider, body) {
+  const pick = {
+    anthropic: () => [body?.usage?.input_tokens, body?.usage?.output_tokens],
+    openai: () => [body?.usage?.prompt_tokens, body?.usage?.completion_tokens],
+    gemini: () => [
+      body?.usageMetadata?.promptTokenCount,
+      (body?.usageMetadata?.candidatesTokenCount ?? NaN) +
+        (body?.usageMetadata?.thoughtsTokenCount ?? 0),
+    ],
+  }[provider];
+  if (!pick) return null;
+  const [inputTokens, outputTokens] = pick().map(tokenCount);
+  return inputTokens === null || outputTokens === null ? null : { inputTokens, outputTokens };
+}
+
+/**
+ * A provider from the environment whose complete() also returns usage. The shared provider code
+ * does not report token use, so this reads it from each response as it passes through fetch.
+ */
+export function meteredProviderFromEnv(name, env = process.env, fetch = globalThis.fetch) {
+  let last = null;
+  const metered = async (url, init) => {
+    const res = await fetch(url, init);
+    try {
+      last = usageFromBody(name, await res.clone().json());
+    } catch {
+      last = null;
+    }
+    return res;
+  };
+  const provider = providerFromEnv(name, env, metered);
+  return {
+    ...provider,
+    async complete(request) {
+      last = null;
+      const result = await provider.complete(request);
+      return { ...result, usage: last };
+    },
+  };
 }
