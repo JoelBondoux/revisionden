@@ -2,6 +2,7 @@
   "name": "@revisionden/db",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Drizzle schema, migrations and seed data for Neon Postgres.",
   "main": "src/index.ts",

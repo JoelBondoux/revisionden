@@ -2,6 +2,7 @@
   "name": "@revisionden/core",
   "version": "0.0.0",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "description": "Pure domain logic: feedback levels, streaks, mastery, study plans. No I/O.",
   "main": "src/index.ts",
