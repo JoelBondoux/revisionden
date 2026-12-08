@@ -148,13 +148,13 @@ Tags: #product #rules #limits #defaults
   Draft; tier flags provisional.
 - Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
   chemistry formulas, so each is a definition-route standard result for the owner's individual
-  approval. `content/standard-results/gcse-chemistry.json` holds 22 draft results: nine formula
+  approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
   and unit definitions (percentage yield, atom economy, concentration in g/dm³ and mol/dm³, gas
   volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass, the Avogadro
   constant), one DfE quote (molar gas volume at room temperature and pressure, 24 dm³) and
   twelve relative atomic masses "taken as" rounded values (H 1, C 12, N 14, O 16, Na 23, Mg 24,
-  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding; chlorine is an exact tie rounded
-  up). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
+  Al 27, S 32, Cl 35.5, K 39, Ca 40, Cu 63.5; our rounding, except chlorine, which carries the owner's wording: "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5."). Sources: BIPM is cited with Creative Commons Attribution 4.0 attribution; CIAAW is cited
   by page only (free for educational use with acknowledgement; commercial use needs CIAAW
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
