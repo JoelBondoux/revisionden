@@ -187,6 +187,12 @@ rate a batch of 50 rows is **about $0.16**, or under $0.25 allowing for re-runs 
 S8 then builds, test first: the generator (plain code, no model), the clash check, the sign-off
 page, and the first verified rows.
 
+> **Proposed change (2026-12-08, not in force):** the owner has decided that rows with no
+> stating source may cite the DfE subject content for scope and rest on the owner's approval
+> plus two model checks. The rule's wording is drafted for the owner in
+> `docs/design/biology-curriculum-cited-rows.md`. Until it is approved, everything in this note
+> stands as written, including "rows with no permitted source stay draft".
+
 ## 8. Settled by the lead, and what is next
 
 Settled on 2026-12-08: which sources are permitted (section 6); NHS pages may be read and quoted;
