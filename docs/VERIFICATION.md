@@ -237,8 +237,9 @@ written in the same way (the same denominators, roots and logarithms). So x + 2y
 2y = 12 - x and y = -x/2 + 6 are one relation; y = -x/2 + 7 is not; xy = x is not y = 1 (the
 multiple depends on a letter); and y = 1/x is not xy = 1 (only the first rules out x = 0).
 A side that is not a number (1/0) is an error. What bounds the work: the number of terms each
-side would have when multiplied out is counted from how it is written, and an equation above 500
-is refused before anything is expanded (live marking then marks it not correct rather than
+side would have when multiplied out is counted from how it is written, including what is inside
+every function, root and denominator, and an equation above 500 is refused first, before
+anything is expanded, factored or simplified (live marking then marks it not correct rather than
 hanging).
 
 Two rules hold for every one of these methods:
