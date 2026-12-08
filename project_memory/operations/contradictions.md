@@ -5,6 +5,15 @@
 
 ## Open
 
+- [ ] **Rights notice (L18): solicitor review.** The root `LICENSE`
+      and terms of use 1.1 section 8 (all rights reserved; no copying, AI training or text and
+      data mining without permission; gov.uk, open-source and exam board carve-outs) are drafts.
+      A solicitor should review the wording and whether the text and data mining reservation is
+      effective (written in plain words, no section numbers). The rights holder's
+      name is settled: the owner confirmed the trading name JoelBondoux.net in the lead session
+      (2026-12-08) and the lead wrote it into `LICENSE`; `docs/LEGAL.md` "No personal details"
+      now records it as the one approved name.
+
 - [ ] **Lead's triage (L14) sends feedback text to an AI session, but privacy notice 9.3 says
       feedback is never sent automatically to any other service.** `docs/legal/privacy-notice.md`
       9.3 (and the processors list) against `apps/api/src/feedback/triage.ts`. Not settled: the
