@@ -7,8 +7,9 @@
 
 - Target board: **AQA** for GCSE Biology, Chemistry, Physics and Combined Science
   (`project_memory/domain/product-facts.md`). All four are tiered (Foundation and Higher).
-- **Not yet known:** whether the family takes Combined Science (Trilogy) or the three separate
-  sciences. The lead is asking the owner. Until then the build serves both: the separate-science
+- **Combined and separate (owner, 2026-12-08, recorded by the lead):** "Offer combined and
+  separate." RevisionDen offers GCSE Combined Science and the three separate sciences. Proposal
+  for how: `docs/design/combined-science.md` (not built). The build serves both: the separate-science
   trees are the full set, and each learning point is flagged as in Combined, separate-only, and
   Higher-only where that applies.
 
@@ -123,11 +124,89 @@ How each tree is made (the same for all three sciences):
 - Draft. Tier flags provisional.
 
 The Combined Science subject (how it draws on the three
-trees) is not built yet either.
+trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
+
+## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
+
+- The 28 equations of DfE Appendix 1, "Equations in physics", as shared standard results on the
+  quote route: list (a), which students recall (19, page 46), and list (b), which they select
+  from a list (9, page 47). Each statement restates the DfE line in words and adds nothing (no
+  symbols, units or names the DfE line does not give), because the "quote states the result"
+  check fails a statement that says more than its quote.
+- Quote check, 2026-12-08: all 28 exact. Squared terms keep the extracted spacing, "(speed) 2".
+- Higher only (underlined): momentum, force on a conductor, transformer turns ratio, pressure
+  due to a column of liquid. Listed in `docs/SCIENCE_TIER_SIGNOFF.md`.
+- Not in the DfE combined-science appendix (so separate-only): moment of a force, pressure,
+  transformer turns ratio, gases (pressure x volume), pressure due to a column of liquid.
+- "Quote states the result" check (lead's go-ahead, run once, 2026-12-08): all 28 passed both
+  runs (56 calls, 16,038 input and 3,467 output tokens, about $0.09 at the list prices used in
+  `docs/VERIFICATION.md`). Each run is recorded on its result; none was re-run.
+- Owner's wording (relayed by the lead, 2026-12-08): three statements now say "gravitational
+  field strength (g)": "Weight equals mass multiplied by ..." (gravity force), "Gravitational
+  potential energy equals ..." and the pressure due to a column of liquid. The DfE quotes are
+  unchanged. Each was checked again against its quote and passed both runs. On the way,
+  potential energy passed only one run of two while its statement still began "In a gravity
+  field," (words the short quote does not contain); the lead ruled to drop them, and the
+  earlier failed record is in git history at commit 5b2085f. 8 more calls in all, about $0.02.
+- All draft. Still needed: the owner's sign-off, which only the lead records.
+- Not yet declared: symbols and SI units. These will be
+  definition results or DfE quotes (Appendix 2 lists the units) when the templates need them.
+
+## Physics calculation items (`content/items/gcse-physics/templated/`, 2026-12-08)
+
+- 195 draft template items from 39 templates (13 equations, each asked three ways). Batch 1:
+  force = mass × acceleration, momentum = mass × velocity (Higher only), distance travelled =
+  speed × time, wave speed = frequency × wavelength. Batch 2: work done = force × distance,
+  charge flow = current × time, potential difference = current × resistance, power = potential
+  difference × current, energy transferred = power × time. Batch 3 (the DfE's division forms):
+  power = work done ÷ time, acceleration = change in velocity ÷ time, density = mass ÷ volume,
+  pressure = force ÷ area (separate-only). `docs/TEMPLATES.md`, preview
+  `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
+- Each item cites its leaf's DfE bullet and the DfE Appendix 1 equation; quote check 2 of 2
+  exact on all 195. Engine check, recheck and units check pass on all 195.
+- Whole numbers in SI units only. No AQA document, no AQA wording, no constants.
+- Still to do before any can be released: the standard results' sign-off, the tier flags'
+  sign-off, the blind-answer and adversarial review model checks (paid, lead's say-so), the
+  owner's template approval.
+
+## Chemistry standard results (`content/standard-results/gcse-chemistry.json`, 2026-12-08)
+
+The DfE document states **no chemistry formulas** (physics has Appendix 1; chemistry has
+nothing like it), so each formula is a definition that rests on the DfE bullet naming it and
+needs the owner's individual approval (decision 0008). 22 results, all draft:
+
+- **Nine formula and unit definitions:** percentage yield, atom economy, concentration in
+  g/dm³, gas volume from moles, 1 dm³ = 1000 cm³, relative formula mass, moles from mass,
+  concentration in mol/dm³, and the Avogadro constant's value.
+- **One quote:** the molar gas volume at room temperature and pressure, "assumed to be 24dm 3"
+  in the DfE bullet DfE-C7.4.1 (quote check exact; the two-run "quote states the result" check
+  passed both runs, 2026-12-08, under a cent).
+- **Twelve "taken as" relative atomic masses** (H 1, C 12, N 14, O 16, Na 23, Mg 24, Al 27,
+  S 32, Cl 35.5, K 39, Ca 40, Cu 63.5). Each cites CIAAW's "Abridged Standard Atomic Weights
+  2024" by page and row only; the table is not copied and nothing fetches it automatically.
+  The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
+  Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 would be rounding half
+  up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
+  (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
+  owner signed off all 22 chemistry results the same day.
+- **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
+  Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
+  DfE and gov.uk documents.
+- Terms of BIPM, CIAAW and IUPAC: `docs/research/chemistry-constants-terms-2026-12.md`. Nothing
+  from iupac.org is used.
+- Still to do: owner sign-off (lead records it); CIAAW's acknowledgement on the credits page
+  (workstreams L and W); the commercial-use question before any paid tier. No chemistry items
+  exist yet.
 
 ## Open
 
-1. **Combined (Trilogy) or separate sciences?** With the owner.
+1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
+   for Combined are settled from two Ofqual documents on gov.uk (Open Government Licence, read
+   2026-12-08; quotes and citations in `docs/design/combined-science.md`): one tier for the whole
+   qualification, paired grades from 9-9 to 1-1. The AQA course is "Combined Science: Trilogy",
+   specification code 8464, supplied by the owner by hand on 2026-12-08 (no AQA document read).
 2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
 3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
 4. The app does not read `separate_only` yet.
@@ -138,7 +217,8 @@ Settled 2026-12-08 (S5, #636): the content validator now rejects a quoted AQA ci
 ## Planned order
 
 1. Topic trees: Physics, Chemistry and Biology (done, draft).
-2. Physics calculations from the DfE equation list: standard results, then engine-checked
-   template items, Foundation and Higher.
+2. Physics calculations from the DfE equation list: standard results (done, draft), then
+   engine-checked template items, Foundation and Higher (195 done, draft; the equations with
+   squares, constants or three factors, and decimals, unit conversions and rounding, to follow).
 3. Chemistry calculations. Recall and explain questions come last, to a plan agreed with the
    lead.

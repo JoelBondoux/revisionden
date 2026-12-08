@@ -1,0 +1,427 @@
+[
+  {
+    "id": "gcse-physics-8-4-1-t-density-find-mass-01",
+    "topic": "gcse-physics-8-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-1-lp-density-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A block has a density of 950 kg/m³ and a volume of 4 m³. Calculate the mass of the block. Give your answer in kilograms (kg).",
+    "answer": { "value": "3800", "unit": "kg" },
+    "verify": { "expression": "950 * 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 950 × 4", "A1 for 3800"],
+    "hint": "Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.",
+    "explanation": "Density = mass ÷ volume, so mass = density × volume = 950 × 4 = 3800 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-density"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-8-4-1-density-find-mass", "version": 1, "seed": 1 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-1-density-find-mass v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-8-4-1-density-find-mass (version 1, seed 1) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:04Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:05Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-1-t-density-find-mass-02",
+    "topic": "gcse-physics-8-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-1-lp-density-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A block has a density of 1000 kg/m³ and a volume of 2 m³. Calculate the mass of the block. Give your answer in kilograms (kg).",
+    "answer": { "value": "2000", "unit": "kg" },
+    "verify": { "expression": "1000 * 2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1000 × 2", "A1 for 2000"],
+    "hint": "Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.",
+    "explanation": "Density = mass ÷ volume, so mass = density × volume = 1000 × 2 = 2000 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-density"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-8-4-1-density-find-mass", "version": 1, "seed": 2 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-1-density-find-mass v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-8-4-1-density-find-mass (version 1, seed 2) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:05Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:06Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-1-t-density-find-mass-03",
+    "topic": "gcse-physics-8-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-1-lp-density-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A block has a density of 750 kg/m³ and a volume of 4 m³. Calculate the mass of the block. Give your answer in kilograms (kg).",
+    "answer": { "value": "3000", "unit": "kg" },
+    "verify": { "expression": "750 * 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 750 × 4", "A1 for 3000"],
+    "hint": "Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.",
+    "explanation": "Density = mass ÷ volume, so mass = density × volume = 750 × 4 = 3000 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-density"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-8-4-1-density-find-mass", "version": 1, "seed": 3 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-1-density-find-mass v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-8-4-1-density-find-mass (version 1, seed 3) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:06Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:07Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-1-t-density-find-mass-04",
+    "topic": "gcse-physics-8-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-1-lp-density-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A block has a density of 1100 kg/m³ and a volume of 4 m³. Calculate the mass of the block. Give your answer in kilograms (kg).",
+    "answer": { "value": "4400", "unit": "kg" },
+    "verify": { "expression": "1100 * 4" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 1100 × 4", "A1 for 4400"],
+    "hint": "Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.",
+    "explanation": "Density = mass ÷ volume, so mass = density × volume = 1100 × 4 = 4400 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-density"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-8-4-1-density-find-mass", "version": 1, "seed": 4 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-1-density-find-mass v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-8-4-1-density-find-mass (version 1, seed 4) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:07Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:08Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gcse-physics-8-4-1-t-density-find-mass-05",
+    "topic": "gcse-physics-8-4-1",
+    "type": "numeric",
+    "difficulty": 2,
+    "learning_point": "gcse-physics-8-4-1-lp-density-rearrange",
+    "expected_seconds": 90,
+    "prompt": "A block has a density of 750 kg/m³ and a volume of 2 m³. Calculate the mass of the block. Give your answer in kilograms (kg).",
+    "answer": { "value": "1500", "unit": "kg" },
+    "verify": { "expression": "750 * 2" },
+    "marks": 2,
+    "mark_scheme": ["M1 for 750 × 2", "A1 for 1500"],
+    "hint": "Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.",
+    "explanation": "Density = mass ÷ volume, so mass = density × volume = 750 × 2 = 1500 kg.",
+    "exact": { "quantity": "mass" },
+    "relies_on": ["gcse-physics-result-density"],
+    "tags": ["calculation", "rearrange"],
+    "source_ref": "DfE GCSE physics subject content DfE-P8.4.1",
+    "checked_by": ["maths-engine", "author"],
+    "citations": [
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Physics: Particle model of matter (page 43)",
+        "quote": "apply the relationship between density mass and volume to changes where mass is conserved (1a, 1b, 1c, 3c)",
+        "retrieved_at": "2026-12-08",
+        "supports": ["question"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      },
+      {
+        "source_type": "dfe_subject_content",
+        "publisher": "Department for Education",
+        "title": "Biology, Chemistry and Physics: GCSE subject content",
+        "document_ref": "June 2015 (file updated May 2019)",
+        "url": "https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf",
+        "location": "Appendix 1, Equations in physics, list (a) (page 46)",
+        "quote": "density = mass ÷ volume",
+        "retrieved_at": "2026-12-08",
+        "supports": ["answer"],
+        "sha256": "511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62"
+      }
+    ],
+    "template": { "id": "gcse-physics-8-4-1-density-find-mass", "version": 1, "seed": 5 },
+    "verification": {
+      "status": "draft",
+      "version": 1,
+      "checks": [
+        {
+          "name": "grounded-writing",
+          "result": "pass",
+          "tool": "revisionden-maths-templates",
+          "tool_version": "gcse-physics-8-4-1-density-find-mass v1",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Generated from template gcse-physics-8-4-1-density-find-mass (version 1, seed 5) written from the cited specification point. Question, answer, steps and explanation come from the same parameters."
+        },
+        {
+          "name": "maths-engine",
+          "result": "pass",
+          "tool": "revisionden-maths-engine",
+          "tool_version": "sympy 1.13.3",
+          "at": "2026-12-08T09:00:00Z",
+          "notes": "Template cross-check: the content checks re-verified the answer and every step, and the question text was read back and the answer recomputed by a second method."
+        },
+        {
+          "name": "units",
+          "result": "pass",
+          "tool": "revisionden-exact-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:08Z",
+          "notes": "kg is a unit of mass"
+        },
+        {
+          "name": "quote-check",
+          "result": "pass",
+          "tool": "revisionden-quote-check",
+          "tool_version": "1.0.0",
+          "at": "2026-12-08T07:08:09Z",
+          "notes": "citation 1: found on page 43 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62); citation 2: found on page 46 (sha256 511abad44dc6752a4d92bd8176e6a56e5eae3bd2f3159f10e18638c65039ad62)"
+        }
+      ]
+    }
+  }
+]
