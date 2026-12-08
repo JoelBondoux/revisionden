@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-a18-t-quadratic-factorising-01",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 3,
@@ -81,6 +82,7 @@
   },
   {
     "id": "gcse-maths-h-a18-t-quadratic-factorising-03",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 2,
@@ -161,6 +163,7 @@
   },
   {
     "id": "gcse-maths-h-a18-t-quadratic-factorising-04",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 2,
@@ -241,6 +244,7 @@
   },
   {
     "id": "gcse-maths-h-a18-t-quadratic-factorising-05",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 2,
@@ -321,6 +325,7 @@
   },
   {
     "id": "gcse-maths-h-a18-t-quadratic-factorising-06",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a18",
     "type": "worked_maths",
     "difficulty": 2,

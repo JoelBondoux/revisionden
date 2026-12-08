@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-a7-t-composite-function-01",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 3,
@@ -80,6 +81,7 @@
   },
   {
     "id": "gcse-maths-h-a7-t-composite-function-02",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 3,
@@ -159,6 +161,7 @@
   },
   {
     "id": "gcse-maths-h-a7-t-composite-function-03",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 3,
@@ -238,6 +241,7 @@
   },
   {
     "id": "gcse-maths-h-a7-t-composite-function-04",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 3,
@@ -317,6 +321,7 @@
   },
   {
     "id": "gcse-maths-h-a7-t-composite-function-05",
+    "relies_on": ["gcse-maths-result-composite-function"],
     "topic": "gcse-maths-h-a7",
     "type": "numeric",
     "difficulty": 3,

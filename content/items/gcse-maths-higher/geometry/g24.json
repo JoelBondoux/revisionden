@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g24-0101",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "short_answer",
     "difficulty": 1,
@@ -85,6 +86,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0102",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "short_answer",
     "difficulty": 1,
@@ -505,6 +507,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0107",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -595,6 +598,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0108",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,
@@ -678,6 +682,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0109",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,
@@ -761,6 +766,7 @@
   },
   {
     "id": "gcse-maths-h-g24-0110",
+    "relies_on": ["gcse-maths-result-column-vector-directions"],
     "topic": "gcse-maths-h-g24",
     "type": "flashcard",
     "difficulty": 1,

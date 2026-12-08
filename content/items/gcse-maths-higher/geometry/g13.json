@@ -705,6 +705,7 @@
   },
   {
     "id": "gcse-maths-h-g13-0109",
+    "relies_on": ["gcse-maths-result-cube"],
     "topic": "gcse-maths-h-g13",
     "type": "flashcard",
     "difficulty": 1,

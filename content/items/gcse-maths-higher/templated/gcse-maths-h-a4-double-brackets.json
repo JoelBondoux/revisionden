@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-a4-t-double-brackets-01",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 3,
@@ -99,6 +100,7 @@
   },
   {
     "id": "gcse-maths-h-a4-t-double-brackets-02",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 2,
@@ -197,6 +199,7 @@
   },
   {
     "id": "gcse-maths-h-a4-t-double-brackets-03",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 2,
@@ -295,6 +298,7 @@
   },
   {
     "id": "gcse-maths-h-a4-t-double-brackets-04",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 3,
@@ -393,6 +397,7 @@
   },
   {
     "id": "gcse-maths-h-a4-t-double-brackets-05",
+    "relies_on": ["gcse-maths-result-expand-two-brackets"],
     "topic": "gcse-maths-h-a4",
     "type": "worked_maths",
     "difficulty": 3,
