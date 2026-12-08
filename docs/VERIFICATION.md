@@ -491,7 +491,7 @@ non-string `rule` or `fact` is not blank. **The backing must state the claim** (
 pointer was checked): every problem copies into `backing_quote`, word for word, the words of its
 backing that state the claim, and the pointer resolves only if at least three of those words, as a
 run, are really in that declared fact, definition, passing engine record or quoted source
-(compared ignoring case, spacing and a final full stop). A strategy's fact is backed only by a
+(compared with the quote checker's normaliser, `normaliseText`: spacing, curly quotes, dashes and minus signs evened out; case and words exact). A strategy's fact is backed only by a
 verified standard result the item relies on: not the item's own declared fact, a definition, the
 engine record or a quoted source. The notes record the quote ("backed by declared_fact 2 (…)
 ("…")") for audit. Remaining limit: the code proves the words are in the backing, not that they

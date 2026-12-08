@@ -7,6 +7,7 @@ import {
   runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
+  MIN_BACKING_WORDS,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
 import { isTwoRunReviewPass } from './record.mjs';
@@ -496,7 +497,7 @@ test('a claim backed by something the item really has is not counted', async () 
   const cases = [
     [
       withFacts,
-      claim('declared_fact', 2, undefined, 'vertically opposite angles are equal'),
+      claim('declared_fact', 2, undefined, 'Vertically opposite angles are equal'),
       'declared_fact 2',
     ],
     [
@@ -1128,12 +1129,30 @@ test('a missing, empty, short or non-string backing quote leaves the claim unbac
   }
 });
 
-test('the backing quote is compared ignoring case, spacing and a final full stop', async () => {
-  const r = await verdict(
-    withFacts,
-    quoting('declared_fact', 2, '  VERTICALLY opposite\n angles   are equal. '),
-  );
-  assert.equal(r.result, 'pass', r.check.notes);
+// Lead, 2026-12-08: one normaliser, the quote checker's (normaliseText): spacing, curly quotes,
+// dashes, a minus sign, non-breaking spaces and ligatures are evened out; case and words are exact.
+test('the backing quote is compared with the quote checker normaliser', async () => {
+  const pass = async (target, ref, q) =>
+    (await verdict(target, quoting('declared_fact', ref, q))).result;
+  assert.equal(await pass(withFacts, 2, '  Vertically opposite\n angles   are equal. '), 'pass');
+  assert.equal(await pass(withFacts, 1, 'add\u00a0up to 180°'), 'pass', 'non-breaking space');
+  assert.equal(await pass(withFacts, 2, 'VERTICALLY opposite angles are equal'), 'fail', 'case');
+  const signed = {
+    ...item,
+    facts: [{ statement: 'The gradient is "rise" ÷ run, and -3 means downhill.', ask: 'Fixture?' }],
+  };
+  assert.equal(await pass(signed, 1, 'gradient is \u201crise\u201d ÷ run'), 'pass', 'curly quotes');
+  assert.equal(await pass(signed, 1, 'and \u22123 means downhill'), 'pass', 'minus sign');
+  assert.equal(await pass(signed, 1, 'and 3 means downhill'), 'fail', 'a dropped sign is a change');
+});
+
+test('a backing quote shorter than the minimum never resolves', async () => {
+  const statement = withFacts.facts[1].statement;
+  const words = statement.replace(/\.$/, '').split(' ');
+  for (let n = 1; n <= words.length; n += 1) {
+    const r = await verdict(withFacts, quoting('declared_fact', 2, words.slice(0, n).join(' ')));
+    assert.equal(r.result, n >= MIN_BACKING_WORDS ? 'pass' : 'fail', `${n} words`);
+  }
 });
 
 test('engine record, definition and quoted source backings need their own words too', async () => {

@@ -1,6 +1,7 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
 // Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
+import { normaliseText } from './normalise.mjs';
 import { combineRuns, stamp } from './record.mjs';
 
 export const PROBLEM_KINDS = [
@@ -323,21 +324,16 @@ function relied(item, numbers, standardResults) {
 }
 
 // Lead, 2026-12-08 (limit 4): the reviewer copies the words of the backing that state the claim
-// (backing_quote); the pointer resolves only if those words are really in it. Compared ignoring
-// case, spacing and a final full stop; at least MIN_BACKING_WORDS words, so one common word
-// cannot match anything.
+// (backing_quote); the pointer resolves only if those words are really in it. One normaliser, the
+// quote checker's (normaliseText: spacing, curly quotes, dashes and minus signs, ligatures); case
+// and words stay exact. At least MIN_BACKING_WORDS words, so a short common phrase cannot match.
 export const MIN_BACKING_WORDS = 3;
-const flat = (text) =>
-  text
-    .toLowerCase()
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/[.\s]+$/, '');
 function quotedIn(text, words) {
   if (typeof text !== 'string' || typeof words !== 'string') return false;
-  const wanted = flat(words);
+  const wanted = normaliseText(words).replace(/\.$/, '');
   return (
-    wanted.split(' ').filter(Boolean).length >= MIN_BACKING_WORDS && flat(text).includes(wanted)
+    wanted.split(' ').filter(Boolean).length >= MIN_BACKING_WORDS &&
+    normaliseText(text).includes(wanted)
   );
 }
 
