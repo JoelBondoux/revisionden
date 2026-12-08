@@ -2,7 +2,7 @@
 
 Complex mode is opt-in. The ordinary parser (``app/equivalence.py``) reads ``i`` and ``e`` as
 letters, and nothing here changes that: only the check kinds in ``KINDS`` below read ``i`` as the
-imaginary unit and ``e`` as Euler's number. An item asks for them with ``verify.domain: "complex"``.
+imaginary unit and ``e`` as Euler's number. An item asks for them with ``verify.mode: "complex"``.
 
 In complex mode an expression may also use ``abs(z)`` or ``|z|`` (modulus), ``arg(z)`` (the
 principal argument, -pi < arg z <= pi), ``re(z)``, ``im(z)`` and ``conj(z)``. Input goes through the

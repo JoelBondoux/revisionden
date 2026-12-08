@@ -412,6 +412,24 @@ test('an OCR citation that quotes OCR text fails (lead ruling 2026-12-01)', asyn
   assert.match(messages(errors), /Pearson and OCR sources are cited by location only/);
 });
 
+test('an AQA citation that quotes AQA text fails (lead ruling 2026-12-08)', async () => {
+  for (const c of [
+    quotedCitation({ publisher: 'AQA', url: 'https://www.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'Exam board', url: 'https://filestore.aqa.org.uk/spec.pdf' }),
+    quotedCitation({ publisher: 'AQA', url: 'https://example.org/copy.pdf' }),
+  ]) {
+    const errors = await check([{ ...numericItem, citations: [c] }]);
+    assert.match(messages(errors), /AQA sources are cited by location only/, c.url);
+  }
+});
+
+test('the word AQA inside another name does not make a citation AQA-owned', async () => {
+  const errors = await check([
+    { ...numericItem, citations: [quotedCitation({ publisher: 'Department for Education' })] },
+  ]);
+  assert.doesNotMatch(messages(errors), /AQA sources/);
+});
+
 test('a location citation may not carry a quote', async () => {
   const bad = citation({
     source_type: 'location',
@@ -1289,4 +1307,28 @@ test('a question with code keeps the program out of the prompt', async () => {
     await codeErrors({ prompt: 'What does this print?\n\nprint(1)' }),
     /the prompt has a line break; the program belongs in code/,
   );
+});
+
+test('an item that still gives the engine mode in verify.domain is told where it goes, through content validation', async () => {
+  // The schema refuses verify.domain here, and validation stops at schema errors, so the message
+  // that says what to write has to be among them (Codex on #602).
+  const old = {
+    ...numericItem,
+    id: 'old-mode',
+    verify: { ...numericItem.verify, domain: 'complex' },
+  };
+  const errors = await validateContent(content({ items: [at('items/b.json', old)] }), {
+    checkMaths: fakeEngine(),
+  });
+  const mine = errors.filter((e) => e.id === 'old-mode');
+  assert.ok(
+    mine.some(
+      (e) =>
+        e.file === 'items/b.json' &&
+        e.message === 'verify.domain is a set of values, not a mode: write verify.mode: "complex"',
+    ),
+    messages(errors),
+  );
+  // Said once, not twice.
+  assert.equal(mine.filter((e) => e.message.includes('write verify.mode')).length, 1);
 });
