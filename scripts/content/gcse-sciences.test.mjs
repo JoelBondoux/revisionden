@@ -48,6 +48,19 @@ const SCIENCES = [
     // 2.5.4: Combined stops at atoms; nanoparticles are separate-only.
     separatePoints: ['gcse-chemistry-2-5-4-lp-separate'],
   },
+  {
+    subject: 'gcse-biology',
+    name: 'Biology',
+    spec_code: '8461',
+    tree: 'gcse-biology-aqa',
+    letter: 'B',
+    topics: 7,
+    leaves: 143,
+    higher: 21,
+    partHigher: ['gcse-biology-4-3-2'],
+    separate: 36,
+    separatePoints: [],
+  },
 ];
 
 function leaves(nodes, depth = 1, found = []) {
