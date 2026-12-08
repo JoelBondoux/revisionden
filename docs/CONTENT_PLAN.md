@@ -247,7 +247,7 @@ Still `draft`.
 Items, strand B (complex numbers, B1 to B11): 132 draft items in
 `content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
 exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
-(`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+(`verify.mode: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
 diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)

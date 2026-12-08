@@ -14,7 +14,7 @@
       "method": "solve",
       "equation": "z^3 = 8",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "8 has modulus 8 and argument 0 (or 2π, or -2π). The cube roots have modulus 2 and arguments 0, 2π/3 and -2π/3: z = 2, and z = 2(cos(2π/3) ± i sin(2π/3)) = -1 ± √3 i.",
@@ -110,7 +110,7 @@
       "method": "solve",
       "equation": "z^4 = -16",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "-16 = 16e^(iπ). The fourth roots have modulus 2 and arguments π/4, 3π/4, -3π/4 and -π/4. Since 2cos(π/4) = 2sin(π/4) = √2, the roots are √2 ± √2 i and -√2 ± √2 i.",
@@ -201,7 +201,7 @@
       "method": "solve",
       "equation": "z^2 = 2i",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "2i = 2e^(iπ/2). The square roots have modulus √2 and arguments π/4 and π/4 + π. √2(cos(π/4) + i sin(π/4)) = 1 + i, and the other root is its negative, -1 - i. Check: (1 + i)^2 = 1 + 2i - 1 = 2i.",
@@ -292,7 +292,7 @@
       "method": "solve",
       "equation": "z^3 = 8i",
       "variable": "z",
-      "domain": "complex",
+      "mode": "complex",
       "form": "exponential"
     },
     "marks": 1,

@@ -14,7 +14,7 @@
       "method": "solve",
       "equation": "z^2 + 4z + 13 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "Complete the square: (z + 2)^2 + 9 = 0, so (z + 2)^2 = -9. The square roots of -9 are ±3i, so z + 2 = ±3i and z = -2 ± 3i.",
@@ -105,7 +105,7 @@
       "method": "solve",
       "equation": "z^2 - 6z + 25 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The discriminant is (-6)^2 - 4 × 25 = 36 - 100 = -64, and the square roots of -64 are ±8i. So z = (6 ± 8i)/2 = 3 ± 4i.",
@@ -196,7 +196,7 @@
       "method": "solve",
       "equation": "2z^2 + 2z + 5 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The discriminant is 2^2 - 4 × 2 × 5 = 4 - 40 = -36, and the square roots of -36 are ±6i. So z = (-2 ± 6i)/4 = -1/2 ± (3/2)i.",
@@ -380,7 +380,7 @@
       "method": "solve",
       "equation": "z^2 + 9 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "z^2 = -9. Since i^2 = -1, (3i)^2 = 9 × -1 = -9 and (-3i)^2 = -9 as well. So z = ±3i.",
@@ -471,7 +471,7 @@
       "method": "solve",
       "equation": "(z^3 - 4z^2 + 9z - 10)/(z - 2) = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "Dividing by (z - 2) gives z^3 - 4z^2 + 9z - 10 = (z - 2)(z^2 - 2z + 5). Solve z^2 - 2z + 5 = 0: (z - 1)^2 = -4, so z = 1 ± 2i.",
@@ -562,7 +562,7 @@
       "method": "solve",
       "equation": "(z^3 + 3z^2 + 12z + 10)/(z + 1) = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "z^3 + 3z^2 + 12z + 10 = (z + 1)(z^2 + 2z + 10). Solve z^2 + 2z + 10 = 0: (z + 1)^2 = -9, so z = -1 ± 3i.",
@@ -653,7 +653,7 @@
       "method": "solve",
       "equation": "(z^3 - 3z^2 + 4z - 12)/(z - 3) = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "z^3 - 3z^2 + 4z - 12 = z^2(z - 3) + 4(z - 3) = (z - 3)(z^2 + 4). Solve z^2 + 4 = 0: z^2 = -4, so z = ±2i.",
@@ -834,7 +834,7 @@
       "method": "solve",
       "equation": "z^4 - 2z^3 + 9z^2 - 8z + 20 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "z^4 - 2z^3 + 9z^2 - 8z + 20 = (z^2 + 4)(z^2 - 2z + 5). z^2 + 4 = 0 gives z = ±2i. z^2 - 2z + 5 = 0 gives (z - 1)^2 = -4, so z = 1 ± 2i.",
@@ -925,7 +925,7 @@
       "method": "solve",
       "equation": "z^4 - 2z^3 + 3z^2 - 2z + 2 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The coefficients are real, so 1 - i is also a root. (z - 1 - i)(z - 1 + i) = (z - 1)^2 + 1 = z^2 - 2z + 2. Dividing gives (z^2 - 2z + 2)(z^2 + 1), and z^2 + 1 = 0 gives z = ±i.",
@@ -1016,7 +1016,7 @@
       "method": "solve",
       "equation": "z^4 + 2z^3 + 6z^2 + 8z + 8 = 0",
       "variable": "z",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "The coefficients are real, so -2i is also a root, and (z - 2i)(z + 2i) = z^2 + 4. Dividing gives (z^2 + 4)(z^2 + 2z + 2). z^2 + 2z + 2 = 0 gives (z + 1)^2 = -1, so z = -1 ± i.",

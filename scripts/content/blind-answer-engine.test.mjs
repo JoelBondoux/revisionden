@@ -30,7 +30,7 @@ const cartesian = draftItem('fixture-complex-expr', undefined, {
   verify: {
     method: 'expression',
     expression: '(3 + 4i)/(1 - 2i)',
-    domain: 'complex',
+    mode: 'complex',
     form: 'cartesian',
   },
 });
@@ -38,13 +38,13 @@ const roots = draftItem('fixture-complex-solve', undefined, {
   type: 'worked_maths',
   prompt: 'Solve z^2 + 4z + 13 = 0.',
   answer: { solutions: ['-2 + 3i', '-2 - 3i'] },
-  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', domain: 'complex' },
+  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', mode: 'complex' },
 });
 const exponential = draftItem('fixture-complex-exp', undefined, {
   type: 'worked_maths',
   prompt: 'Write 1 + i in the form re^(iθ).',
   answer: { expression: 'sqrt(2)e^(i pi/4)' },
-  verify: { method: 'expression', expression: '1 + i', domain: 'complex', form: 'exponential' },
+  verify: { method: 'expression', expression: '1 + i', mode: 'complex', form: 'exponential' },
 });
 test('a complex answer written another way passes, and a different number fails', async () => {
   for (const answer of ['-1 + 2i', '2i - 1', '-1+2i', '−1 + 2i']) {
@@ -100,9 +100,11 @@ const optIn = readdirSync(BANK, { recursive: true })
     const data = JSON.parse(readFileSync(join(BANK, f), 'utf8'));
     return Array.isArray(data) ? data : [];
   })
-  .filter((i) => i.type === 'worked_maths' && i.verify?.domain === 'complex');
+  .filter((i) => i.type === 'worked_maths' && i.verify?.mode === 'complex');
 
 test('every opt-in bank item passes with its own key and fails with a wrong one, by the real engine', async () => {
+  // The sweep must cover the bank: an empty list would pass without checking anything.
+  assert.ok(optIn.length >= 60, `only ${optIn.length} opt-in items found`);
   const own = [];
   const wrong = [];
   for (const item of optIn) {

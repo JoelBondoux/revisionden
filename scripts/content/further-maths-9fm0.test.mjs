@@ -143,7 +143,7 @@ test('complex-number answers are engine-checked, and typed complex answers go th
     // A typed answer such as "7 - 2i" is never left to the text matcher.
     assert.notEqual(data.type, 'short_answer', data.id);
     // A complex answer or root set is worked maths in complex mode; a real value stays numeric.
-    if (data.type === 'worked_maths') assert.equal(data.verify.domain, 'complex', data.id);
+    if (data.type === 'worked_maths') assert.equal(data.verify.mode, 'complex', data.id);
     if (data.type !== 'multiple_choice') {
       assert.ok(data.checked_by.includes('maths-engine'), data.id);
     }
