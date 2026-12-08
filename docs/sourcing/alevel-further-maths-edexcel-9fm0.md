@@ -95,9 +95,9 @@ do not repeat it.
 
 The lead widened this workstream's lane to the engine on 2026-12-01. Built in `services/maths`
 (see its README): the modulus of a real expression; complex mode, opt-in per item
-(`verify.domain: "complex"`: a + bi equivalence, modulus, principal argument, real and imaginary
+(`verify.mode: "complex"`: a + bi equivalence, modulus, principal argument, real and imaginary
 parts, conjugate, complex root sets, Cartesian, modulus-argument and exponential forms, and lines
-of working); matrices, opt-in (`verify.domain: "matrix"`); and the names `sinh`, `cosh`, `tanh`,
+of working); matrices, opt-in (`verify.mode: "matrix"`); and the names `sinh`, `cosh`, `tanh`,
 `arsinh`, `arcosh`, `artanh`, `arcsin`, `arccos`, `arctan`.
 
 Still not checkable, so such items stay multiple choice and are reviewed individually:
@@ -152,7 +152,7 @@ of 215 citations exact, 0 near matches.
   stated accuracy, a real or imaginary part) and 60 worked-maths items with a one-line answer (a
   complex number or a set of roots). 65 of these were converted on 2026-12-01 from multiple
   choice or short answer once the engine gained complex mode: they opt in with
-  `verify.domain: "complex"`, and where the question asks for a form the engine checks it too
+  `verify.mode: "complex"`, and where the question asks for a form the engine checks it too
   (`verify.form`: `cartesian`, `modulus_argument` or `exponential`). The rule followed (marking
   lane, 2026-12-01): a real-valued answer stays numeric; a complex answer or root set is worked
   maths, so it reaches the engine when a student answers. Exact real answers such as √13 and π/4
@@ -263,7 +263,7 @@ Quote check, 2026-12-01: 115 of 115 citations exact, 0 near matches.
   multiple-choice item was checked to be wrong.
 - **Worked maths and numeric: 38.** 11 worked-maths items whose answer is a matrix (a sum, a
   multiple, a product, an inverse), typed by rows as `[[1, 2], [3, 4]]` and compared entry by
-  entry with `verify.domain: "matrix"`. 27 numeric items: 20 use matrix mode to work the number
+  entry with `verify.mode: "matrix"`. 27 numeric items: 20 use matrix mode to work the number
   out from the matrices in the question (a determinant with `det(...)`, one entry of a product or
   an inverse with `entry(...)`), and 7 are ordinary arithmetic (for example the k that makes a
   determinant zero). The same rule as strand B: a single number stays numeric; a matrix answer is

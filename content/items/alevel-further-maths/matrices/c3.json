@@ -15,7 +15,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[0, -1], [1, 0]]" },
       "options": [
         ["M = rotation(-90)"],
@@ -114,7 +114,7 @@
     ],
     "answer": { "option": 0 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "reflection(0)" },
       "options": [
         ["[[1, 0], [0, -1]] = M"],
@@ -213,7 +213,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[0, 1], [1, 0]]" },
       "options": [
         ["M = reflection(135)"],
@@ -312,7 +312,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "enlargement(3)" },
       "options": [
         ["[[3, 0], [0, 1]] = M"],
@@ -411,7 +411,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[2, 0], [0, 1]]" },
       "options": [
         ["M = stretch(1, 2)"],
@@ -510,7 +510,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "rotation(180)" },
       "options": [
         ["[[1, 0], [0, -1]] = M"],
@@ -602,7 +602,7 @@
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (2, 1) and (-1, 3). It maps the point (4, 5) to the point (a, b). Find the value of a.",
     "answer": { "value": "13", "subject": "a" },
-    "verify": { "expression": "entry([[2, 1], [-1, 3]] * [[4], [5]], 1, 1)", "domain": "matrix" },
+    "verify": { "expression": "entry([[2, 1], [-1, 3]] * [[4], [5]], 1, 1)", "mode": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (4, 5). The top entry is row 1 times the vector: 2 × 4 + 1 × 5 = 13. So a = 13.",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
@@ -698,7 +698,7 @@
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (0, -1) and (1, 0). Find the x-coordinate of the image of the point (3, 7).",
     "answer": { "value": "-7" },
-    "verify": { "expression": "entry([[0, -1], [1, 0]] * [[3], [7]], 1, 1)", "domain": "matrix" },
+    "verify": { "expression": "entry([[0, -1], [1, 0]] * [[3], [7]], 1, 1)", "mode": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (3, 7). The top entry is row 1 times the vector: 0 × 3 + (-1) × 7 = -7. (The image is (-7, 3).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The top entry of the answer is the new x-coordinate.",
@@ -801,7 +801,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "options": [
         [
           "[[2, 5], [-3, 4]] * [[1], [0]] = [[2], [5]]",
@@ -916,7 +916,7 @@
     "expected_seconds": 50,
     "prompt": "A transformation is represented by the 2 × 2 matrix with rows (1, 4) and (2, -3). Find the y-coordinate of the image of the point (-2, 1).",
     "answer": { "value": "-7" },
-    "verify": { "expression": "entry([[1, 4], [2, -3]] * [[-2], [1]], 2, 1)", "domain": "matrix" },
+    "verify": { "expression": "entry([[1, 4], [2, -3]] * [[-2], [1]], 2, 1)", "mode": "matrix" },
     "marks": 1,
     "explanation": "Multiply the matrix by the column vector (-2, 1). The bottom entry is row 2 times the vector: 2 × (-2) + (-3) × 1 = -4 - 3 = -7. (The image is (2, -7).)",
     "hint": "Write the point as a column vector and multiply it by the matrix. The bottom entry of the answer is the new y-coordinate.",
@@ -1014,7 +1014,7 @@
     "options": ["BA", "AB", "A + B", "B - A"],
     "answer": { "option": 0 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "A": "[[a, b], [c, d]]",
         "B": "[[p, q], [r, s]]",
@@ -1126,7 +1126,7 @@
     "verify": {
       "method": "expression",
       "expression": "[[0, -1], [1, 0]] * [[1, 0], [0, -1]]",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 2,
     "mark_scheme": ["M1 for choosing QP", "A1 for rows (0, 1) and (1, 0)"],
@@ -1231,7 +1231,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "Q": "[[0, -1], [1, 0]]" },
       "options": [
         ["Q^2 = rotation(-90)"],
@@ -1337,7 +1337,7 @@
     "answer": { "value": "3" },
     "verify": {
       "expression": "entry([[3, 0], [1, 1]] * [[1, 2], [0, 1]], 2, 2)",
-      "domain": "matrix"
+      "mode": "matrix"
     },
     "marks": 2,
     "mark_scheme": ["M1 for C = BA", "A1 for 3"],
@@ -1442,7 +1442,7 @@
     ],
     "answer": { "option": 0 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "mirrorx()" },
       "options": [
         ["[[-1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
@@ -1545,7 +1545,7 @@
     ],
     "answer": { "option": 3 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "mirrorz()" },
       "options": [
         ["[[-1, 0, 0], [0, 1, 0], [0, 0, 1]] = M"],
@@ -1648,7 +1648,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[1, 0, 0], [0, -1, 0], [0, 0, 1]]" },
       "options": [["M = mirrorx()"], ["M = mirrorz()"], ["M = mirrory()"], ["M = rotationy(180)"]]
     },
@@ -1746,7 +1746,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "R": "rotationz(90)" },
       "options": [
         ["[[0, 1, 0], [-1, 0, 0], [0, 0, 1]] = R"],

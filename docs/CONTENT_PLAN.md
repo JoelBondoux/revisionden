@@ -135,7 +135,7 @@ and `entry(M, row, column)`. A determinant or a single entry is a `numeric` item
 
 Matrix multiple choice (until the app has a matrix entry box, a matrix-valued answer stays
 multiple choice): give every option its claims in `verify.options`, with
-`verify.domain: "matrix"`, so the engine works the answer out. For "which matrix represents a
+`verify.mode: "matrix"`, so the engine works the answer out. For "which matrix represents a
 reflection in the x-axis?" option 1's claims are `["[[-1, 0], [0, 1]] = reflection(0)"]`, and so
 on. Validation fails unless the keyed option is proved and every other option is proved wrong. Wrong
 options should be mistakes a student could really make (the other axis, the opposite turn, the
@@ -260,14 +260,14 @@ Still `draft`.
 Items, strand B (complex numbers, B1 to B11): 132 draft items in
 `content/items/alevel-further-maths/complex-numbers/`, at least 3 per learning point, all quotes
 exact. 100 are engine-checked: 40 numeric items and 60 worked-maths items in complex mode
-(`verify.domain: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
+(`verify.mode: "complex"`). 32 multiple-choice items cannot be engine-checked (loci, reading a
 diagram, "in terms of" identities) and are listed in the sourcing record for individual review.
 
 Items, strand C (matrices, C1 to C8): 85 draft items in
 `content/items/alevel-further-maths/matrices/`, at least 3 per learning point, all quotes exact.
 79 are worked out by the maths engine: 11 worked-maths items with a matrix answer, 27 numeric
 items, and 41 multiple-choice items whose options carry engine claims
-(`verify.domain: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
+(`verify.mode: "matrix"`). 6 multiple-choice items ask what a fact means and are listed in the
 sourcing record for individual review.
 
 ## Citation conventions (settled while sourcing the pilot)

@@ -278,7 +278,7 @@
     "verify": {
       "method": "expression",
       "expression": "abs(2 - 3i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "|2 - 3i| = √(2^2 + (-3)^2) = √(4 + 9) = √13.",
@@ -368,7 +368,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(1 + i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "1 + i is at (1, 1), in the first quadrant. The angle with the positive real axis has tan θ = 1/1, so arg z = π/4.",
@@ -458,7 +458,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(-1 + sqrt(3)i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "-1 + √3 i is at (-1, √3), in the second quadrant. The acute angle with the negative real axis has tan = √3/1, so it is π/3. The argument is π - π/3 = 2π/3.",
@@ -548,7 +548,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(-2 - 2i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "-2 - 2i is at (-2, -2), in the third quadrant. The acute angle with the negative real axis is π/4. Measuring clockwise from the positive real axis gives -(π - π/4) = -3π/4. (5π/4 is the same direction but is outside the principal range.)",
@@ -638,7 +638,7 @@
     "verify": {
       "method": "expression",
       "expression": "arg(-5)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "-5 is on the negative real axis, half a turn from the positive real axis, so arg z = π. (-π points the same way but is not in the range -π < arg z ≤ π.)",
@@ -728,7 +728,7 @@
     },
     "verify": {
       "expression": "arg(3 + 4i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "3 + 4i is at (3, 4), in the first quadrant, so tan θ = 4/3 and θ = 0.92729... radians, which is 0.927 to 3 significant figures. (53.1 is the same angle in degrees.)",
@@ -818,7 +818,7 @@
     "verify": {
       "method": "expression",
       "expression": "sqrt(3) + i",
-      "domain": "complex",
+      "mode": "complex",
       "form": "modulus_argument"
     },
     "marks": 1,
@@ -909,7 +909,7 @@
     "verify": {
       "method": "expression",
       "expression": "-1 + i",
-      "domain": "complex",
+      "mode": "complex",
       "form": "modulus_argument"
     },
     "marks": 1,
@@ -1000,7 +1000,7 @@
     "verify": {
       "method": "expression",
       "expression": "-3i",
-      "domain": "complex",
+      "mode": "complex",
       "form": "modulus_argument"
     },
     "marks": 1,
@@ -1091,7 +1091,7 @@
     "verify": {
       "method": "expression",
       "expression": "4(cos(pi/2) + i sin(pi/2))",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,

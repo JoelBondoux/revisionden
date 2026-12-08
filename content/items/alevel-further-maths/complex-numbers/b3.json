@@ -13,7 +13,7 @@
     "verify": {
       "method": "expression",
       "expression": "conj(4 - 7i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -292,7 +292,7 @@
     "verify": {
       "method": "expression",
       "expression": "(1 - 3i) - conj(1 - 3i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -461,7 +461,7 @@
     "verify": {
       "method": "expression",
       "expression": "conj(3 - 2i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -732,7 +732,7 @@
     "verify": {
       "method": "expression",
       "expression": "conj(1 + 4i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,

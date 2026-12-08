@@ -177,7 +177,7 @@
     ],
     "answer": { "option": 2 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "M": "[[1, 1, 1], [1, 1, 1], [1, -1, 0]]",
         "u": "[[1], [2], [0]]",
@@ -280,7 +280,7 @@
     ],
     "answer": { "option": 0 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": {
         "M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]",
         "u": "[[3], [6], [0]]",
@@ -383,7 +383,7 @@
     ],
     "answer": { "option": 1 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [1]]" },
       "options": [
         ["det(M) != 0"],
@@ -480,7 +480,7 @@
     ],
     "answer": { "option": 0 },
     "verify": {
-      "domain": "matrix",
+      "mode": "matrix",
       "where": { "M": "[[1, 1, 0], [0, 1, 1], [1, 0, -1]]", "u": "[[1], [1], [0]]" },
       "options": [
         [

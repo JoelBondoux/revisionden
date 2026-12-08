@@ -154,10 +154,10 @@ test('answers are engine-worked, and typed complex or matrix answers go through 
     // A complex answer or root set, or a matrix, is worked maths in its own mode; a real value
     // stays numeric.
     if (data.type === 'worked_maths')
-      assert.equal(data.verify.domain, mode[strandOf(data.topic)], data.id);
+      assert.equal(data.verify.mode, mode[strandOf(data.topic)], data.id);
     if (data.type === 'multiple_choice' && data.verify) {
       // Every option carries its claims, so the engine proves the key and disproves the rest.
-      assert.equal(data.verify.domain, 'matrix', data.id);
+      assert.equal(data.verify.mode, 'matrix', data.id);
       assert.equal(data.verify.options.length, data.options.length, data.id);
     }
     if (engineWorked(data)) {

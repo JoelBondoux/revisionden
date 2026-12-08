@@ -32,7 +32,7 @@ const cartesian = draftItem('fixture-complex-expr', undefined, {
   verify: {
     method: 'expression',
     expression: '(3 + 4i)/(1 - 2i)',
-    domain: 'complex',
+    mode: 'complex',
     form: 'cartesian',
   },
 });
@@ -40,7 +40,7 @@ const roots = draftItem('fixture-complex-solve', undefined, {
   type: 'worked_maths',
   prompt: 'Solve z^2 + 4z + 13 = 0.',
   answer: { solutions: ['-2 + 3i', '-2 - 3i'] },
-  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', domain: 'complex' },
+  verify: { method: 'solve', equation: 'z^2 + 4z + 13 = 0', variable: 'z', mode: 'complex' },
 });
 
 test('an opt-in answer is sent to the engine as one line of working in that domain', async () => {
@@ -52,7 +52,7 @@ test('an opt-in answer is sent to the engine as one line of working in that doma
       id: 'fixture-complex-expr',
       kind: 'working',
       lines: ['2i - 1'],
-      expected: { domain: 'complex', expression: '(3 + 4i)/(1 - 2i)', form: 'cartesian' },
+      expected: { mode: 'complex', expression: '(3 + 4i)/(1 - 2i)', form: 'cartesian' },
     },
   ]);
   assert.match(r.check.notes, /maths engine \(complex\): same answer/);
@@ -67,7 +67,7 @@ test('roots are sent as one line stating each root for the unknown, however the 
     const { asked, maths } = engine(true);
     await runBlindAnswer(roots, says(answer), { now: AT, maths });
     assert.deepEqual(asked[0].lines, ['z = -2 + 3i or z = -2 - 3i'], answer);
-    assert.deepEqual(asked[0].expected, { domain: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] });
+    assert.deepEqual(asked[0].expected, { mode: 'complex', solutions: ['-2 + 3i', '-2 - 3i'] });
   }
 });
 
@@ -162,7 +162,7 @@ test('a matrix answer goes to the engine in the matrix domain, and the prompt sa
     verify: {
       method: 'expression',
       expression: '[[1, 2], [3, 4]] * [[0, 1], [5, -1]]',
-      domain: 'matrix',
+      mode: 'matrix',
     },
   });
   const { asked, maths } = engine(true);
@@ -170,7 +170,7 @@ test('a matrix answer goes to the engine in the matrix domain, and the prompt sa
   assert.equal(r.result, 'pass');
   assert.equal(asked.length, 1);
   assert.equal(asked[0].kind, 'working');
-  assert.equal(asked[0].expected.domain, 'matrix');
+  assert.equal(asked[0].expected.mode, 'matrix');
   assert.deepEqual(asked[0].lines, ['[[10, -1], [20, -1]]']);
   const refused = engine(false);
   assert.equal(

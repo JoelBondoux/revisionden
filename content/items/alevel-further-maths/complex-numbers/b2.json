@@ -13,7 +13,7 @@
     "verify": {
       "method": "expression",
       "expression": "(3 + 4i) + (2 - 7i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -104,7 +104,7 @@
     "verify": {
       "method": "expression",
       "expression": "(5 - 2i) - (-1 + 6i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -195,7 +195,7 @@
     "verify": {
       "method": "expression",
       "expression": "2(-4 + i) + (3 - 5i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -286,7 +286,7 @@
     "verify": {
       "method": "expression",
       "expression": "(2 + 3i)(1 - 4i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -377,7 +377,7 @@
     "verify": {
       "method": "expression",
       "expression": "(3 - i)^2",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -468,7 +468,7 @@
     "verify": {
       "method": "expression",
       "expression": "(1 + 2i)(3 + i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -559,7 +559,7 @@
     "verify": {
       "method": "expression",
       "expression": "i^7",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -650,7 +650,7 @@
     "verify": {
       "method": "expression",
       "expression": "(3 + 4i)/(1 - 2i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 3,
@@ -746,7 +746,7 @@
     "verify": {
       "method": "expression",
       "expression": "(5 + 5i)/(2 + i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 3,
@@ -842,7 +842,7 @@
     "verify": {
       "method": "expression",
       "expression": "(4 + 2i)/(1 + i)",
-      "domain": "complex",
+      "mode": "complex",
       "form": "cartesian"
     },
     "marks": 1,
@@ -1026,7 +1026,7 @@
     },
     "verify": {
       "expression": "im(5 - 2i)",
-      "domain": "complex"
+      "mode": "complex"
     },
     "marks": 1,
     "explanation": "5 - 2i is x + iy with x = 5 and y = -2. The imaginary part is y, the real number multiplying i, so it is -2 (not -2i).",
