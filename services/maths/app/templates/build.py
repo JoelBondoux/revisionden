@@ -14,11 +14,12 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from app.templates import alevel_cs, gcse_maths_higher
+from app.templates import alevel_cs, gcse_maths_higher, gcse_physics
 from app.templates.core import GenerationError, generate
 
 REPO = Path(__file__).resolve().parents[4]
 REVIEW_KEYS = ("verification", "checked_by")
+CURRENCY = ("£", "$", "€")
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,9 @@ COURSES = {
     "alevel-cs": Course("alevel-cs", tuple(alevel_cs.TEMPLATES),
                         Path("content/items/alevel-computer-science/templated"), 7,
                         "A-Level Computer Science (OCR H446)"),
+    "gcse-physics": Course("gcse-physics", tuple(gcse_physics.TEMPLATES),
+                           Path("content/items/gcse-physics/templated"), 5,
+                           "GCSE Physics"),
 }
 DEFAULT = COURSES["gcse-maths-higher"]
 TEMPLATES = DEFAULT.templates
@@ -114,7 +118,9 @@ def _answer(item: dict) -> str:
                           for i, o in enumerate(item["options"]))
     if "accepted" in answer:
         return answer["accepted"][0]
-    return f"{answer.get('unit', '')}{answer['value']}"
+    unit = answer.get("unit", "")
+    # A currency sign goes before the number (£126); any other unit after it (128 N).
+    return f"{unit}{answer['value']}" if unit in CURRENCY else f"{answer['value']} {unit}".strip()
 
 
 def preview(out_dir: Path, course: Course = DEFAULT) -> str:
