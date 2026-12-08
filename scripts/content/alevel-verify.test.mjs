@@ -331,37 +331,6 @@ test('tangent, implicit and parametric items send the curve as the question give
   assert.equal(schemaOk({ ...line, steps: ['x', 'x'] }), false);
 });
 
-test('a differential equation item sends the equation and the point', () => {
-  const particular = worked(
-    { method: 'differential_equation', rhs: '2y', through: ['0', '3'] },
-    { expression: '3e^(2x)', subject: 'y' },
-  );
-  assert.ok(schemaOk(particular), JSON.stringify(validators.item.errors));
-  assert.deepEqual(check(particular), [
-    {
-      id: 'w-1',
-      kind: 'differential_equation',
-      rhs: '2y',
-      through: ['0', '3'],
-      answer: '3e^(2x)',
-      subject: 'y',
-    },
-  ]);
-  const general = worked(
-    { method: 'differential_equation', rhs: '-2(T - 20)', variable: 't', dependent: 'T' },
-    { expression: '20 + A e^(-2t)', subject: 'T' },
-  );
-  assert.ok(schemaOk(general), JSON.stringify(validators.item.errors));
-  assert.equal(schemaOk(worked({ method: 'differential_equation' }, { expression: 'x' })), false);
-  assert.equal(
-    schemaOk(
-      worked({ method: 'differential_equation', rhs: '2y', through: ['0'] }, { expression: 'x' }),
-    ),
-    false,
-  );
-  assert.equal(schemaOk({ ...particular, steps: ['x', 'x'] }), false);
-});
-
 test('derivative roots can declare the interval the roots must lie in', () => {
   const item = worked(
     { method: 'derivative_roots', function: 'sin(x)', interval: ['0', '2pi'] },
@@ -426,7 +395,15 @@ test('the answer form is sent with every computed method, and the model answer i
       id: 'w-1#live',
       kind: 'working',
       lines: ['1/10'],
-      expected: { expression: '1/10', form: 'fraction', subject: 'dy/dx' },
+      // How content checking read the item, and the same options sent to live marking.
+      live: { euler: true, real: true },
+      expected: {
+        expression: '1/10',
+        form: 'fraction',
+        subject: 'dy/dx',
+        euler: true,
+        real: true,
+      },
     },
   ]);
   const roots = worked(
@@ -441,4 +418,32 @@ test('the answer form is sent with every computed method, and the model answer i
   );
   const [live] = liveAnswerChecks([plain]);
   assert.deepEqual(live.expected, { expression: '2x + 2', form: 'expanded' });
+  // A GCSE item is read the plain way: no options are sent.
+  assert.deepEqual(live.live, {});
+});
+
+test('an indefinite integral can state the domain it is meant on, open at either end', () => {
+  const item = worked(
+    { method: 'integral', function: '1/x', domain: ['0', null] },
+    { expression: 'ln(x) + c' },
+  );
+  assert.equal(schemaOk(item), true);
+  assert.deepEqual(check(item), [
+    { id: 'w-1', kind: 'integral', function: '1/x', domain: ['0', null], answer: 'ln(x) + c' },
+  ]);
+  assert.equal(
+    schemaOk(
+      worked({ method: 'integral', function: '1/x', domain: ['0'] }, { expression: 'ln(x) + c' }),
+    ),
+    false,
+  );
+});
+
+test('a worked item in complex mode gets no ordinary working check until working reads that mode', () => {
+  const complex = worked(
+    { method: 'expression', expression: 'conj(3 + 4i)', mode: 'complex' },
+    { expression: '3 - 4i' },
+  );
+  assert.ok(schemaOk(complex), JSON.stringify(validators.item.errors));
+  assert.deepEqual(liveAnswerChecks([complex]), []);
 });

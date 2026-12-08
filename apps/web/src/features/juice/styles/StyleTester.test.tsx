@@ -99,4 +99,28 @@ describe('the dev style tester', () => {
     await screen.findByRole('radio', { name: /^Doodle Diary/, checked: true });
     expect(root.dataset.effectStyle).toBe('doodle-diary');
   });
+
+  // J20: dev no longer sends the list, so a device that tried a style before keeps its own.
+  it('gives way to the style the pupil earned and chose, even one they never earned', async () => {
+    localStorage.setItem('revisionden.effectStyle', 'pop-burst');
+    localStorage.setItem('revisionden.effectStyleTester', 'pixel-arcade');
+    renderCard({ unlocked: ['pop-burst'] });
+    await screen.findByRole('radio', { name: /^Pop Burst/, checked: true });
+    expect(root.dataset.effectStyle).toBe('pop-burst');
+    expect(screen.queryByRole('group', { name: /Tester/ })).not.toBeInTheDocument();
+  });
+
+  it('never shows the tried style, not even while the unlocked styles are still loading', () => {
+    localStorage.setItem('revisionden.effectStyleTester', 'pixel-arcade');
+    render(
+      <AppearanceProvider matchMedia={null}>
+        <StudentProvider storage={childOnDevice}>
+          <EffectStyleProvider loadUnlocked={() => new Promise(() => undefined)}>
+            <EffectStyleCard />
+          </EffectStyleProvider>
+        </StudentProvider>
+      </AppearanceProvider>,
+    );
+    expect(root.dataset.effectStyle).toBe('doodle-diary');
+  });
 });
