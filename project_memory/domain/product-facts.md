@@ -162,6 +162,10 @@ Tags: #product #rules #limits #defaults
   `gcse-chemistry` (AQA 8462, both tiers, one tree): 9 topics, 161 leaves, 23 Higher only, 3 part
   Higher, 43 separate-only (plus one separate-only learning point); all 161 DfE quotes exact.
   Draft; tier flags provisional.
+- Units checker (`scripts/verify/exact/units.mjs`, S8 2026-12-08): it also knows the quantities
+  `moment` (N m; the same dimension as energy, so a unit that does not fit is still named an
+  energy unit) and `spring_constant` (N/m). Unknown units and unknown quantities are still
+  refused.
 - Chemistry constants and formulas (S8, lead rulings 2026-12-08): the DfE document states no
   chemistry formulas, so each is a definition-route standard result for the owner's individual
   approval. `content/standard-results/gcse-chemistry.json` holds 22 results, all signed off by the owner on 2026-12-08 and verified: nine formula
