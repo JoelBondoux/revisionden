@@ -437,3 +437,52 @@ test('a two-run pass replaces stale hashes with exactly the current ones', async
     'fixture-result-a': statementHash({ statement: RULE }),
   });
 });
+
+// Lead, 2026-12-08 (proposal to the owner, not yet approved): --claim-scope answer-path asks for
+// a quote only on the answer path. Without the flag the review stays strict.
+const unquotedExplanation = {
+  problems: [
+    {
+      kind: 'unsupported_claim',
+      part: 'explanation',
+      description: 'Fixture unquoted fact.',
+      backed_by: 'nothing',
+      backed_ref: 0,
+      rule: '',
+      content: 'fact',
+      fact: '',
+    },
+  ],
+  confidence: 'high',
+};
+
+test('--claim-scope answer-path accepts an unquoted explanation fact; the default does not', async () => {
+  for (const [args, expected] of [
+    [[], 'fail'],
+    [['--claim-scope', 'strict'], 'fail'],
+    [['--claim-scope', 'answer-path'], 'pass'],
+  ]) {
+    const root = await contentDir([item]);
+    const reviewer = fake('gemini', unquotedExplanation);
+    await run(['--content', root, '--review', 'gemini', '--write', ...args], {
+      ...io(),
+      providerFor: () => reviewer,
+    });
+    const [saved] = JSON.parse(await readFile(join(root, 'items/f.json'), 'utf8'));
+    const review = saved.verification.checks.find((c) => c.name === 'adversarial-review');
+    assert.equal(review.result, expected, args.join(' ') || 'default');
+    if (expected === 'pass') assert.match(review.notes, /claim scope answer-path/);
+  }
+});
+
+test('--claim-scope takes only a known scope and needs --review', async () => {
+  for (const args of [
+    ['--review', 'gemini', '--claim-scope', 'loose'],
+    ['--blind', 'openai', '--claim-scope', 'answer-path'],
+  ]) {
+    const out = io();
+    const code = await run(args, { ...out, providerFor: () => null });
+    assert.equal(code, 2, args.join(' '));
+    assert.match(out.lines.join('\n'), /--claim-scope/);
+  }
+});

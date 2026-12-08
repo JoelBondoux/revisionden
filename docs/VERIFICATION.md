@@ -503,6 +503,19 @@ call pins temperature or seed. A review with no
 counted problems passes whatever confidence it states; a confidence other than high is recorded
 in the notes for the person who approves the item. Tests use recorded fixtures only.
 
+**Claim scope (a proposal to the owner, not yet approved; off by default).** `--claim-scope
+answer-path` (`claimScope` in `scripts/verify/adversarial-review.mjs`) asks for a quote only on
+the answer path: the question, the answer, the mark scheme and the worked steps. In the hint and
+the explanation a fact needs no quote, but the prompt asks both runs to check every fact there for
+truth and to report any false or doubtful one as `factual_error`, which counts. Only the sourcing
+kinds are let through there (`unsupported_claim`, and a `computation` that names a rule); a
+factual error, wrong answer, wording or ambiguity problem in a hint still counts, and either run
+reporting one fails the two-run review. Each accepted fact is recorded in the notes ("accepted
+without a quote (explanation): …") so a person can sample them, and the notes say "claim scope
+answer-path". Without the flag (`strict`, the default) every claim needs a quote, as above. S4's
+second pilot (#648), re-read offline: 16 pass, 15 fail, 9 unstable in strict mode; 38, 0 and 2
+under answer-path, a best case, because those runs were not yet asked to flag doubtful facts.
+
 **The review runs twice (lead ruling, 2026-12-01).** `--review` runs the review as two separate
 calls and passes only if both runs pass. If they disagree, the check fails with the notes
 "reviewer unstable — individual review: 1 of 2 runs passed", so a person decides. The check keeps
