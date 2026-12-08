@@ -1144,7 +1144,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so work done = power × time = 70 × 9 = 630 J.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make work done the subject.
 - **Marks (2):** M1 for 70 × 9; A1 for 630
-- Seed 1, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A motor has a power of 35 W. Calculate the work done by the motor in 30 s. Give your answer in joules (J).
 
@@ -1152,7 +1152,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so work done = power × time = 35 × 30 = 1050 J.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make work done the subject.
 - **Marks (2):** M1 for 35 × 30; A1 for 1050
-- Seed 2, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A motor has a power of 75 W. Calculate the work done by the motor in 13 s. Give your answer in joules (J).
 
@@ -1160,7 +1160,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so work done = power × time = 75 × 13 = 975 J.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make work done the subject.
 - **Marks (2):** M1 for 75 × 13; A1 for 975
-- Seed 3, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A motor has a power of 50 W. Calculate the work done by the motor in 19 s. Give your answer in joules (J).
 
@@ -1168,7 +1168,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so work done = power × time = 50 × 19 = 950 J.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make work done the subject.
 - **Marks (2):** M1 for 50 × 19; A1 for 950
-- Seed 4, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A motor has a power of 20 W. Calculate the work done by the motor in 20 s. Give your answer in joules (J).
 
@@ -1176,7 +1176,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so work done = power × time = 20 × 20 = 400 J.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make work done the subject.
 - **Marks (2):** M1 for 20 × 20; A1 for 400
-- Seed 5, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-1-1-3-t-power-find-work-done-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-1-1-3-power-find-power (gcse-physics-1-1-3, 5 questions)
 
@@ -1186,7 +1186,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time = 660 ÷ 22 = 30 W.
 - **Hint:** Use the equation power = work done ÷ time.
 - **Marks (2):** M1 for 660 ÷ 22; A1 for 30
-- Seed 1, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A motor does 1040 J of work in 26 s. Calculate the power of the motor. Give your answer in watts (W).
 
@@ -1194,7 +1194,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time = 1040 ÷ 26 = 40 W.
 - **Hint:** Use the equation power = work done ÷ time.
 - **Marks (2):** M1 for 1040 ÷ 26; A1 for 40
-- Seed 2, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A motor does 910 J of work in 26 s. Calculate the power of the motor. Give your answer in watts (W).
 
@@ -1202,7 +1202,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time = 910 ÷ 26 = 35 W.
 - **Hint:** Use the equation power = work done ÷ time.
 - **Marks (2):** M1 for 910 ÷ 26; A1 for 35
-- Seed 3, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A motor does 270 J of work in 27 s. Calculate the power of the motor. Give your answer in watts (W).
 
@@ -1210,7 +1210,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time = 270 ÷ 27 = 10 W.
 - **Hint:** Use the equation power = work done ÷ time.
 - **Marks (2):** M1 for 270 ÷ 27; A1 for 10
-- Seed 4, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A motor does 1680 J of work in 21 s. Calculate the power of the motor. Give your answer in watts (W).
 
@@ -1218,7 +1218,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time = 1680 ÷ 21 = 80 W.
 - **Hint:** Use the equation power = work done ÷ time.
 - **Marks (2):** M1 for 1680 ÷ 21; A1 for 80
-- Seed 5, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 1, `gcse-physics-1-1-3-t-power-find-power-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-1-1-3-power-find-time (gcse-physics-1-1-3, 5 questions)
 
@@ -1228,7 +1228,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so time = work done ÷ power = 120 ÷ 30 = 4 s.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 120 ÷ 30; A1 for 4
-- Seed 1, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A motor with a power of 85 W does 1530 J of work. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1236,7 +1236,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so time = work done ÷ power = 1530 ÷ 85 = 18 s.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 1530 ÷ 85; A1 for 18
-- Seed 2, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A motor with a power of 90 W does 720 J of work. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1244,7 +1244,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so time = work done ÷ power = 720 ÷ 90 = 8 s.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 720 ÷ 90; A1 for 8
-- Seed 3, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A motor with a power of 100 W does 2500 J of work. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1252,7 +1252,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so time = work done ÷ power = 2500 ÷ 100 = 25 s.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 2500 ÷ 100; A1 for 25
-- Seed 4, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A motor with a power of 95 W does 2375 J of work. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1260,7 +1260,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Power = work done ÷ time, so time = work done ÷ power = 2375 ÷ 95 = 25 s.
 - **Hint:** Use the equation power = work done ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 2375 ÷ 95; A1 for 25
-- Seed 5, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-1-1-3-t-power-find-time-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-3-4-4-acceleration-find-change-in-velocity (gcse-physics-3-4-4, 5 questions)
 
@@ -1270,7 +1270,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so change in velocity = acceleration × time = 3 × 18 = 54 m/s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make change in velocity the subject.
 - **Marks (2):** M1 for 3 × 18; A1 for 54
-- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A car accelerates at 6 m/s² for 5 s. Calculate the change in velocity of the car. Give your answer in metres per second (m/s).
 
@@ -1278,7 +1278,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so change in velocity = acceleration × time = 6 × 5 = 30 m/s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make change in velocity the subject.
 - **Marks (2):** M1 for 6 × 5; A1 for 30
-- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A car accelerates at 2 m/s² for 20 s. Calculate the change in velocity of the car. Give your answer in metres per second (m/s).
 
@@ -1286,7 +1286,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so change in velocity = acceleration × time = 2 × 20 = 40 m/s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make change in velocity the subject.
 - **Marks (2):** M1 for 2 × 20; A1 for 40
-- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A car accelerates at 5 m/s² for 17 s. Calculate the change in velocity of the car. Give your answer in metres per second (m/s).
 
@@ -1294,7 +1294,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so change in velocity = acceleration × time = 5 × 17 = 85 m/s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make change in velocity the subject.
 - **Marks (2):** M1 for 5 × 17; A1 for 85
-- Seed 4, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A car accelerates at 4 m/s² for 6 s. Calculate the change in velocity of the car. Give your answer in metres per second (m/s).
 
@@ -1302,7 +1302,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so change in velocity = acceleration × time = 4 × 6 = 24 m/s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make change in velocity the subject.
 - **Marks (2):** M1 for 4 × 6; A1 for 24
-- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-change-in-velocity-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-3-4-4-acceleration-find-acceleration (gcse-physics-3-4-4, 5 questions)
 
@@ -1312,7 +1312,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time = 30 ÷ 6 = 5 m/s².
 - **Hint:** Use the equation acceleration = change in velocity ÷ time.
 - **Marks (2):** M1 for 30 ÷ 6; A1 for 5
-- Seed 1, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. The velocity of a car changes by 96 m/s in 16 s. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -1320,7 +1320,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time = 96 ÷ 16 = 6 m/s².
 - **Hint:** Use the equation acceleration = change in velocity ÷ time.
 - **Marks (2):** M1 for 96 ÷ 16; A1 for 6
-- Seed 2, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. The velocity of a car changes by 25 m/s in 5 s. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -1328,7 +1328,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time = 25 ÷ 5 = 5 m/s².
 - **Hint:** Use the equation acceleration = change in velocity ÷ time.
 - **Marks (2):** M1 for 25 ÷ 5; A1 for 5
-- Seed 3, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. The velocity of a car changes by 33 m/s in 11 s. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -1336,7 +1336,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time = 33 ÷ 11 = 3 m/s².
 - **Hint:** Use the equation acceleration = change in velocity ÷ time.
 - **Marks (2):** M1 for 33 ÷ 11; A1 for 3
-- Seed 4, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. The velocity of a car changes by 48 m/s in 12 s. Calculate the acceleration of the car. Give your answer in metres per second squared (m/s²).
 
@@ -1344,7 +1344,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time = 48 ÷ 12 = 4 m/s².
 - **Hint:** Use the equation acceleration = change in velocity ÷ time.
 - **Marks (2):** M1 for 48 ÷ 12; A1 for 4
-- Seed 5, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 1, `gcse-physics-3-4-4-t-acceleration-find-acceleration-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-3-4-4-acceleration-find-time (gcse-physics-3-4-4, 5 questions)
 
@@ -1354,7 +1354,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so time = change in velocity ÷ acceleration = 28 ÷ 2 = 14 s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 28 ÷ 2; A1 for 14
-- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A car accelerates at 8 m/s². Its velocity changes by 88 m/s. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1362,7 +1362,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so time = change in velocity ÷ acceleration = 88 ÷ 8 = 11 s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 88 ÷ 8; A1 for 11
-- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A car accelerates at 9 m/s². Its velocity changes by 144 m/s. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1370,7 +1370,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so time = change in velocity ÷ acceleration = 144 ÷ 9 = 16 s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 144 ÷ 9; A1 for 16
-- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A car accelerates at 8 m/s². Its velocity changes by 80 m/s. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1378,7 +1378,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so time = change in velocity ÷ acceleration = 80 ÷ 8 = 10 s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 80 ÷ 8; A1 for 10
-- Seed 4, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A car accelerates at 8 m/s². Its velocity changes by 24 m/s. Calculate the time taken. Give your answer in seconds (s).
 
@@ -1386,7 +1386,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Acceleration = change in velocity ÷ time, so time = change in velocity ÷ acceleration = 24 ÷ 8 = 3 s.
 - **Hint:** Use the equation acceleration = change in velocity ÷ time, then rearrange it to make time the subject.
 - **Marks (2):** M1 for 24 ÷ 8; A1 for 3
-- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-3-4-4-t-acceleration-find-time-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-8-4-1-density-find-mass (gcse-physics-8-4-1, 5 questions)
 
@@ -1396,7 +1396,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so mass = density × volume = 950 × 4 = 3800 kg.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.
 - **Marks (2):** M1 for 950 × 4; A1 for 3800
-- Seed 1, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A block has a density of 1000 kg/m³ and a volume of 2 m³. Calculate the mass of the block. Give your answer in kilograms (kg).
 
@@ -1404,7 +1404,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so mass = density × volume = 1000 × 2 = 2000 kg.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.
 - **Marks (2):** M1 for 1000 × 2; A1 for 2000
-- Seed 2, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A block has a density of 750 kg/m³ and a volume of 4 m³. Calculate the mass of the block. Give your answer in kilograms (kg).
 
@@ -1412,7 +1412,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so mass = density × volume = 750 × 4 = 3000 kg.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.
 - **Marks (2):** M1 for 750 × 4; A1 for 3000
-- Seed 3, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A block has a density of 1100 kg/m³ and a volume of 4 m³. Calculate the mass of the block. Give your answer in kilograms (kg).
 
@@ -1420,7 +1420,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so mass = density × volume = 1100 × 4 = 4400 kg.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.
 - **Marks (2):** M1 for 1100 × 4; A1 for 4400
-- Seed 4, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A block has a density of 750 kg/m³ and a volume of 2 m³. Calculate the mass of the block. Give your answer in kilograms (kg).
 
@@ -1428,7 +1428,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so mass = density × volume = 750 × 2 = 1500 kg.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make mass the subject.
 - **Marks (2):** M1 for 750 × 2; A1 for 1500
-- Seed 5, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-8-4-1-t-density-find-mass-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-8-4-1-density-find-density (gcse-physics-8-4-1, 5 questions)
 
@@ -1438,7 +1438,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume = 2600 ÷ 4 = 650 kg/m³.
 - **Hint:** Use the equation density = mass ÷ volume.
 - **Marks (2):** M1 for 2600 ÷ 4; A1 for 650
-- Seed 1, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A block has a mass of 1800 kg and a volume of 2 m³. Calculate the density of the block. Give your answer in kilograms per cubic metre (kg/m³).
 
@@ -1446,7 +1446,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume = 1800 ÷ 2 = 900 kg/m³.
 - **Hint:** Use the equation density = mass ÷ volume.
 - **Marks (2):** M1 for 1800 ÷ 2; A1 for 900
-- Seed 2, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A block has a mass of 1400 kg and a volume of 2 m³. Calculate the density of the block. Give your answer in kilograms per cubic metre (kg/m³).
 
@@ -1454,7 +1454,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume = 1400 ÷ 2 = 700 kg/m³.
 - **Hint:** Use the equation density = mass ÷ volume.
 - **Marks (2):** M1 for 1400 ÷ 2; A1 for 700
-- Seed 3, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A block has a mass of 2400 kg and a volume of 3 m³. Calculate the density of the block. Give your answer in kilograms per cubic metre (kg/m³).
 
@@ -1462,7 +1462,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume = 2400 ÷ 3 = 800 kg/m³.
 - **Hint:** Use the equation density = mass ÷ volume.
 - **Marks (2):** M1 for 2400 ÷ 3; A1 for 800
-- Seed 4, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A block has a mass of 1500 kg and a volume of 3 m³. Calculate the density of the block. Give your answer in kilograms per cubic metre (kg/m³).
 
@@ -1470,7 +1470,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume = 1500 ÷ 3 = 500 kg/m³.
 - **Hint:** Use the equation density = mass ÷ volume.
 - **Marks (2):** M1 for 1500 ÷ 3; A1 for 500
-- Seed 5, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 1, `gcse-physics-8-4-1-t-density-find-density-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-8-4-1-density-find-volume (gcse-physics-8-4-1, 5 questions)
 
@@ -1480,7 +1480,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so volume = mass ÷ density = 3150 ÷ 1050 = 3 m³.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make volume the subject.
 - **Marks (2):** M1 for 3150 ÷ 1050; A1 for 3
-- Seed 1, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A block has a density of 850 kg/m³ and a mass of 3400 kg. Calculate the volume of the block. Give your answer in cubic metres (m³).
 
@@ -1488,7 +1488,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so volume = mass ÷ density = 3400 ÷ 850 = 4 m³.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make volume the subject.
 - **Marks (2):** M1 for 3400 ÷ 850; A1 for 4
-- Seed 2, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A block has a density of 950 kg/m³ and a mass of 2850 kg. Calculate the volume of the block. Give your answer in cubic metres (m³).
 
@@ -1496,7 +1496,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so volume = mass ÷ density = 2850 ÷ 950 = 3 m³.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make volume the subject.
 - **Marks (2):** M1 for 2850 ÷ 950; A1 for 3
-- Seed 3, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A block has a density of 900 kg/m³ and a mass of 1800 kg. Calculate the volume of the block. Give your answer in cubic metres (m³).
 
@@ -1504,7 +1504,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so volume = mass ÷ density = 1800 ÷ 900 = 2 m³.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make volume the subject.
 - **Marks (2):** M1 for 1800 ÷ 900; A1 for 2
-- Seed 4, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A block has a density of 950 kg/m³ and a mass of 1900 kg. Calculate the volume of the block. Give your answer in cubic metres (m³).
 
@@ -1512,7 +1512,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Density = mass ÷ volume, so volume = mass ÷ density = 1900 ÷ 950 = 2 m³.
 - **Hint:** Use the equation density = mass ÷ volume, then rearrange it to make volume the subject.
 - **Marks (2):** M1 for 1900 ÷ 950; A1 for 2
-- Seed 5, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-8-4-1-t-density-find-volume-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-2-3-1-pressure-find-force (gcse-physics-2-3-1, 5 questions)
 
@@ -1522,7 +1522,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so force = pressure × area = 185 × 3 = 555 N.
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make force the subject.
 - **Marks (2):** M1 for 185 × 3; A1 for 555
-- Seed 1, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. The pressure on a surface of area 20 m² is 60 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).
 
@@ -1530,7 +1530,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so force = pressure × area = 60 × 20 = 1200 N.
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make force the subject.
 - **Marks (2):** M1 for 60 × 20; A1 for 1200
-- Seed 2, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. The pressure on a surface of area 18 m² is 75 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).
 
@@ -1538,7 +1538,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so force = pressure × area = 75 × 18 = 1350 N.
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make force the subject.
 - **Marks (2):** M1 for 75 × 18; A1 for 1350
-- Seed 3, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. The pressure on a surface of area 6 m² is 45 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).
 
@@ -1546,7 +1546,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so force = pressure × area = 45 × 6 = 270 N.
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make force the subject.
 - **Marks (2):** M1 for 45 × 6; A1 for 270
-- Seed 4, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. The pressure on a surface of area 4 m² is 170 Pa. Calculate the force acting at right angles to the surface. Give your answer in newtons (N).
 
@@ -1554,7 +1554,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so force = pressure × area = 170 × 4 = 680 N.
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make force the subject.
 - **Marks (2):** M1 for 170 × 4; A1 for 680
-- Seed 5, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-force-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-2-3-1-pressure-find-pressure (gcse-physics-2-3-1, 5 questions)
 
@@ -1564,7 +1564,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area = 480 ÷ 4 = 120 Pa.
 - **Hint:** Use the equation pressure = force ÷ area.
 - **Marks (2):** M1 for 480 ÷ 4; A1 for 120
-- Seed 1, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A force of 2640 N acts at right angles to a surface of area 16 m². Calculate the pressure on the surface. Give your answer in pascals (Pa).
 
@@ -1572,7 +1572,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area = 2640 ÷ 16 = 165 Pa.
 - **Hint:** Use the equation pressure = force ÷ area.
 - **Marks (2):** M1 for 2640 ÷ 16; A1 for 165
-- Seed 2, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A force of 440 N acts at right angles to a surface of area 8 m². Calculate the pressure on the surface. Give your answer in pascals (Pa).
 
@@ -1580,7 +1580,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area = 440 ÷ 8 = 55 Pa.
 - **Hint:** Use the equation pressure = force ÷ area.
 - **Marks (2):** M1 for 440 ÷ 8; A1 for 55
-- Seed 3, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A force of 1430 N acts at right angles to a surface of area 11 m². Calculate the pressure on the surface. Give your answer in pascals (Pa).
 
@@ -1588,7 +1588,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area = 1430 ÷ 11 = 130 Pa.
 - **Hint:** Use the equation pressure = force ÷ area.
 - **Marks (2):** M1 for 1430 ÷ 11; A1 for 130
-- Seed 4, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A force of 1125 N acts at right angles to a surface of area 15 m². Calculate the pressure on the surface. Give your answer in pascals (Pa).
 
@@ -1596,7 +1596,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area = 1125 ÷ 15 = 75 Pa.
 - **Hint:** Use the equation pressure = force ÷ area.
 - **Marks (2):** M1 for 1125 ÷ 15; A1 for 75
-- Seed 5, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 1, `gcse-physics-2-3-1-t-pressure-find-pressure-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ## gcse-physics-2-3-1-pressure-find-area (gcse-physics-2-3-1, 5 questions)
 
@@ -1606,7 +1606,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so area = force ÷ pressure = 1105 ÷ 65 = 17 m².
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make area the subject.
 - **Marks (2):** M1 for 1105 ÷ 65; A1 for 17
-- Seed 1, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-01`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 1, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-01`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 2. A force of 1150 N acts at right angles to a surface. The pressure on the surface is 115 Pa. Calculate the area of the surface. Give your answer in square metres (m²).
 
@@ -1614,7 +1614,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so area = force ÷ pressure = 1150 ÷ 115 = 10 m².
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make area the subject.
 - **Marks (2):** M1 for 1150 ÷ 115; A1 for 10
-- Seed 2, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-02`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 2, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-02`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 3. A force of 450 N acts at right angles to a surface. The pressure on the surface is 50 Pa. Calculate the area of the surface. Give your answer in square metres (m²).
 
@@ -1622,7 +1622,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so area = force ÷ pressure = 450 ÷ 50 = 9 m².
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make area the subject.
 - **Marks (2):** M1 for 450 ÷ 50; A1 for 9
-- Seed 3, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-03`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 3, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-03`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 4. A force of 520 N acts at right angles to a surface. The pressure on the surface is 130 Pa. Calculate the area of the surface. Give your answer in square metres (m²).
 
@@ -1630,7 +1630,7 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so area = force ÷ pressure = 520 ÷ 130 = 4 m².
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make area the subject.
 - **Marks (2):** M1 for 520 ÷ 130; A1 for 4
-- Seed 4, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-04`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 4, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-04`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
 
 ### 5. A force of 525 N acts at right angles to a surface. The pressure on the surface is 175 Pa. Calculate the area of the surface. Give your answer in square metres (m²).
 
@@ -1638,4 +1638,130 @@ Made by `pnpm content:templates` from the files in `content/items/gcse-physics/t
 - **Explanation:** Pressure = force ÷ area, so area = force ÷ pressure = 525 ÷ 175 = 3 m².
 - **Hint:** Use the equation pressure = force ÷ area, then rearrange it to make area the subject.
 - **Marks (2):** M1 for 525 ÷ 175; A1 for 3
-- Seed 5, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-05`. Checks: grounded-writing pass, maths-engine pass.
+- Seed 5, difficulty 2, `gcse-physics-2-3-1-t-pressure-find-area-05`. Checks: grounded-writing pass, maths-engine pass, units pass, quote-check pass.
+
+## gcse-physics-6-6-1-energy-charge-pd-find-energy-transferred (gcse-physics-6-6-1, 5 questions)
+
+### 1. A charge of 50 C flows through a lamp. The potential difference across the lamp is 14 V. Calculate the energy transferred. Give your answer in joules (J).
+
+- **Answer:** 700 J
+- **Explanation:** Energy transferred = charge flow × potential difference = 50 × 14 = 700 J.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference.
+- **Marks (2):** M1 for 50 × 14; A1 for 700
+- Seed 1, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A charge of 12 C flows through a lamp. The potential difference across the lamp is 7 V. Calculate the energy transferred. Give your answer in joules (J).
+
+- **Answer:** 84 J
+- **Explanation:** Energy transferred = charge flow × potential difference = 12 × 7 = 84 J.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference.
+- **Marks (2):** M1 for 12 × 7; A1 for 84
+- Seed 2, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A charge of 47 C flows through a lamp. The potential difference across the lamp is 2 V. Calculate the energy transferred. Give your answer in joules (J).
+
+- **Answer:** 94 J
+- **Explanation:** Energy transferred = charge flow × potential difference = 47 × 2 = 94 J.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference.
+- **Marks (2):** M1 for 47 × 2; A1 for 94
+- Seed 3, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A charge of 33 C flows through a lamp. The potential difference across the lamp is 6 V. Calculate the energy transferred. Give your answer in joules (J).
+
+- **Answer:** 198 J
+- **Explanation:** Energy transferred = charge flow × potential difference = 33 × 6 = 198 J.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference.
+- **Marks (2):** M1 for 33 × 6; A1 for 198
+- Seed 4, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A charge of 13 C flows through a lamp. The potential difference across the lamp is 13 V. Calculate the energy transferred. Give your answer in joules (J).
+
+- **Answer:** 169 J
+- **Explanation:** Energy transferred = charge flow × potential difference = 13 × 13 = 169 J.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference.
+- **Marks (2):** M1 for 13 × 13; A1 for 169
+- Seed 5, difficulty 1, `gcse-physics-6-6-1-t-energy-charge-pd-find-energy-transferred-05`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-6-1-energy-charge-pd-find-charge-flow (gcse-physics-6-6-1, 5 questions)
+
+### 1. A lamp transfers 1056 J of energy. The potential difference across the lamp is 24 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
+
+- **Answer:** 44 C
+- **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 1056 ÷ 24 = 44 C.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
+- **Marks (2):** M1 for 1056 ÷ 24; A1 for 44
+- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A lamp transfers 210 J of energy. The potential difference across the lamp is 21 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
+
+- **Answer:** 10 C
+- **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 210 ÷ 21 = 10 C.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
+- **Marks (2):** M1 for 210 ÷ 21; A1 for 10
+- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A lamp transfers 85 J of energy. The potential difference across the lamp is 17 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
+
+- **Answer:** 5 C
+- **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 85 ÷ 17 = 5 C.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
+- **Marks (2):** M1 for 85 ÷ 17; A1 for 5
+- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A lamp transfers 520 J of energy. The potential difference across the lamp is 13 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
+
+- **Answer:** 40 C
+- **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 520 ÷ 13 = 40 C.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
+- **Marks (2):** M1 for 520 ÷ 13; A1 for 40
+- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-05`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A lamp transfers 80 J of energy. The potential difference across the lamp is 20 V. Calculate the charge flow through the lamp. Give your answer in coulombs (C).
+
+- **Answer:** 4 C
+- **Explanation:** Energy transferred = charge flow × potential difference, so charge flow = energy transferred ÷ potential difference = 80 ÷ 20 = 4 C.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make charge flow the subject.
+- **Marks (2):** M1 for 80 ÷ 20; A1 for 4
+- Seed 6, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-charge-flow-06`. Checks: grounded-writing pass, maths-engine pass.
+
+## gcse-physics-6-6-1-energy-charge-pd-find-potential-difference (gcse-physics-6-6-1, 5 questions)
+
+### 1. A lamp transfers 14 J of energy when a charge of 2 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
+
+- **Answer:** 7 V
+- **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 14 ÷ 2 = 7 V.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
+- **Marks (2):** M1 for 14 ÷ 2; A1 for 7
+- Seed 1, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-01`. Checks: grounded-writing pass, maths-engine pass.
+
+### 2. A lamp transfers 444 J of energy when a charge of 37 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
+
+- **Answer:** 12 V
+- **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 444 ÷ 37 = 12 V.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
+- **Marks (2):** M1 for 444 ÷ 37; A1 for 12
+- Seed 2, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-02`. Checks: grounded-writing pass, maths-engine pass.
+
+### 3. A lamp transfers 132 J of energy when a charge of 6 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
+
+- **Answer:** 22 V
+- **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 132 ÷ 6 = 22 V.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
+- **Marks (2):** M1 for 132 ÷ 6; A1 for 22
+- Seed 3, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-03`. Checks: grounded-writing pass, maths-engine pass.
+
+### 4. A lamp transfers 810 J of energy when a charge of 45 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
+
+- **Answer:** 18 V
+- **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 810 ÷ 45 = 18 V.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
+- **Marks (2):** M1 for 810 ÷ 45; A1 for 18
+- Seed 4, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-04`. Checks: grounded-writing pass, maths-engine pass.
+
+### 5. A lamp transfers 504 J of energy when a charge of 21 C flows through it. Calculate the potential difference across the lamp. Give your answer in volts (V).
+
+- **Answer:** 24 V
+- **Explanation:** Energy transferred = charge flow × potential difference, so potential difference = energy transferred ÷ charge flow = 504 ÷ 21 = 24 V.
+- **Hint:** Use the equation energy transferred = charge flow × potential difference, then rearrange it to make potential difference the subject.
+- **Marks (2):** M1 for 504 ÷ 21; A1 for 24
+- Seed 5, difficulty 2, `gcse-physics-6-6-1-t-energy-charge-pd-find-potential-difference-05`. Checks: grounded-writing pass, maths-engine pass.

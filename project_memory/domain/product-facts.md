@@ -214,16 +214,20 @@ Tags: #product #rules #limits #defaults
   gravitational potential energy, liquid column pressure); each was re-checked against its
   unchanged DfE quote and passed both runs. The owner signed off all 28 on 2026-12-08 (recorded
   by the lead as a `human-approval` check on each); all 28 are verified.
-- GCSE Physics calculation items (S8, 2026-12-08): 195 draft template items in
-  `content/items/gcse-physics/templated/` from 39 templates (`services/maths/app/templates/gcse_physics.py`,
-  course `gcse-physics`, 5 per template): thirteen DfE equations of the form y = a × b or
+- Physics questions that use g state its value in the question ("Use g = 10 N/kg"), never as a
+  stored fact; the value is a template parameter so 9.8 can be a data change later (lead ruling
+  2026-12-08; not built yet).
+- GCSE Physics calculation items (S8, 2026-12-08): 210 draft template items in
+  `content/items/gcse-physics/templated/` from 42 templates (`services/maths/app/templates/gcse_physics.py`,
+  course `gcse-physics`, 5 per template): fourteen DfE equations of the form y = a × b or
   a = y ÷ b (force, momentum (Higher only), distance travelled, wave speed, work done, charge
   flow, potential difference, electrical power, energy transferred, power from work done,
-  acceleration, density, pressure (separate-only)), each asked three ways (substitute, and
+  acceleration, density, pressure (separate-only), energy from charge flow), each asked three
+  ways (substitute, and
   rearrange for either factor). Whole numbers in SI units, exact answers, no rounding. Each
   item cites its leaf's DfE bullet and the DfE Appendix 1 equation, names the equation's
   standard result in `relies_on` and its answer's quantity in `exact.quantity`; engine check,
-  independent recheck, units check and quote check pass on all 195. Template items can now carry
+  independent recheck, units check and quote check pass on all 210. Template items can now carry
   `relies_on` and `exact` (`core.make_item`). Preview: `docs/TEMPLATE_PREVIEW_PHYSICS.md`.
 - AQA documents (lead ruling 2026-12-08, S8, `docs/research/aqa-terms-2026-12.md`): AQA's terms
   forbid download or storage beyond personal use and any AI-related use, so AQA documents are cited
