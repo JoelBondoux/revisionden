@@ -74,27 +74,73 @@ Proposed `content/subjects/gcse-combined-science.json`:
   "name": "Combined Science",
   "level": "GCSE",
   "draws_on": ["gcse-biology", "gcse-chemistry", "gcse-physics"],
-  "boards": [{ "board": "aqa", "spec_code": "TO CONFIRM", "tiers": ["foundation", "higher"] }]
+  "boards": [{ "board": "aqa", "spec_code": "8464", "tiers": ["foundation", "higher"] }]
 }
 ```
 
 - `draws_on` is new. It says "this subject has no tree of its own; build its view from these
   subjects' trees with the rule above".
-- **The specification code is not filled in.** The schema needs one, and the only place it is
-  stated is AQA's own material, which no session reads. The owner (or the lead, from the owner)
-  supplies it by hand, the same way AQA section numbers are handled. The owner should also say
-  which AQA combined course is meant, since the earlier notes say "Trilogy".
+- **The specification code is 8464 and the AQA course is "Combined Science: Trilogy".** Both were
+  supplied by the owner by hand on 2026-12-08 ("Combined Science: Trilogy, 8464 is correct", given
+  to the lead). No AQA document was read by any session to get them, the same way AQA section
+  numbers are handled. The subject keeps the plain name "Combined Science" in the product; the
+  course name is recorded here so it is clear which AQA combined course is meant.
 - Tiers: Foundation and Higher, as onboarding already says.
 
-### 4. Not decided here (needs a source or the owner)
+### 4. Grades and tiers: what Ofqual says
 
-- **Grades.** Combined Science is graded differently from a single GCSE. The two DfE documents do
-  not say how. Target grades for Combined need an Ofqual document on gov.uk (readable, not yet
-  read) before `packages/core/src/target-grades.ts` gets a Combined scale. Until then, no target
-  grade for Combined.
-- **Tier per science.** Whether a Combined pupil takes one tier across all three sciences is a
-  board rule. Proposal: one tier for the whole subject, as onboarding does now; the owner confirms.
-- **The specification code** and course name, as above.
+Read on gov.uk on 2026-12-08 (Open Government Licence v3.0). These are Ofqual's rules for every
+exam board, so they hold whatever AQA's own document says.
+
+**One tier for the whole qualification.** A Combined Science pupil sits Foundation or Higher
+across all of it, never a mix:
+
+> "An awarding organisation must ensure that each Learner is permitted to take assessments in
+> either the foundation tier or the higher tier only."
+
+**Paired grades, different ranges by tier.**
+
+> "A Learner who takes foundation tier assessments must be awarded a grade within the range of
+> 1-1 to 5-5, or be unclassified."
+>
+> "A Learner who takes higher tier assessments must be awarded a grade within the range of 4-4
+> to 9-9, or be unclassified. However, if the mark achieved by such a Learner is a small number
+> of marks below the lower 4-4 grade boundary, that Learner may be awarded a grade 4-3."
+
+Source for the three quotes: Ofqual, "GCSE Subject Level Conditions and Requirements for
+Combined Science", Ofqual/15/5685, July 2015, "Tiering requirements – GCSE Qualifications in
+Combined Science", paragraphs 3, 6 and 7 (printed page 18; PDF page 19).
+<https://assets.publishing.service.gov.uk/media/5d35b71aed915d0d083f29b7/gcse-subject-level-conditions-and-requirements-for-combined-science.pdf>
+(SHA-256 `ff58cd4e87e3501baf741f8467caa345993d01d0afc2a219c96c0ced105880bd`).
+
+**The full scale has 17 grades.**
+
+> "9-9, 9-8, 8-8, 8-7, 7-7, 7-6, 6-6, 6-5, 5-5, 5-4, 4-4, 4-3, 3-3, 3-2, 2-2, 2-1, 1-1"
+
+Source: Ofqual, "GCSE (9 to 1) Qualification Level Conditions and Requirements" (web page,
+updated 14 July 2026), "Specified levels of attainment for GCSE double award qualifications".
+<https://www.gov.uk/government/publications/gcse-9-to-1-qualification-level-conditions/gcse-9-to-1-qualification-level-conditions-and-requirements>
+That section is about "GCSE double award qualifications". The Combined Science document does
+not use the words "double award", but it gives Combined Science grades in exactly this paired
+form, so this is the scale they come from.
+
+What follows for RevisionDen:
+
+| Tier       | Grades a pupil can get (highest first)                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| Foundation | 5-5, 5-4, 4-4, 4-3, 3-3, 3-2, 2-2, 2-1, 1-1, or unclassified                                              |
+| Higher     | 9-9, 9-8, 8-8, 8-7, 7-7, 7-6, 6-6, 6-5, 5-5, 5-4, 4-4, or unclassified; 4-3 only as the allowed near miss |
+
+- Onboarding's single tier for Combined Science is right; no per-science tier is needed.
+- Target grades for Combined need the paired scale above, not the 9 to 1 scale. The Foundation
+  and Higher lists in the table are read off Ofqual's ranges and its 17-grade list.
+- Higher-tier questions are aimed at grades 4 to 9 and Foundation at grades 1 to 5 (paragraphs 4
+  and 5 of the same tiering requirements).
+
+### 5. Still not known
+
+- Nothing about the course name or code: the owner supplied both by hand (section 3).
+- **AQA section numbers** stay empty until the owner supplies them by hand (decision 0014).
 
 ## What others would need to change (not done here)
 
@@ -107,7 +153,7 @@ Listed for the lead to route. None of this is in S8's lane.
 | API enrolment (F)                                             | Map the onboarding id `combined-science` to `gcse-combined-science`; refuse Combined together with a separate science for the same child.                      |
 | Web onboarding and subject picker (W)                         | Show the "pick one or the other" line; grey out the clashing choices.                                                                                          |
 | Web map, practice, equation sheet (W)                         | Group a Combined pupil's map as Biology, Chemistry, Physics; hide separate-only topics, learning points, items and equations.                                  |
-| Target grades (owner of `packages/core/src/target-grades.ts`) | Add a Combined scale once the Ofqual source is read and cited.                                                                                                 |
+| Target grades (owner of `packages/core/src/target-grades.ts`) | Add the Combined paired scale by tier (section 4), cited to the two Ofqual documents.                                                                          |
 | S8 (after the above is agreed)                                | Add the subject entry, the one Combined-only biology leaf, and tests that the Combined view has 312 leaves plus that one and never shows a separate-only item. |
 
 ## Checks to add when it is built
