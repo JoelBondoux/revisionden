@@ -1,6 +1,7 @@
 [
   {
     "id": "gcse-maths-h-g1-0101",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -87,6 +88,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0102",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -173,6 +175,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0103",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "numeric",
     "difficulty": 1,
@@ -267,6 +270,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0104",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "multiple_choice",
     "difficulty": 1,
@@ -460,6 +464,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0106",
+    "relies_on": ["gcse-maths-result-triangle-side-labels"],
     "topic": "gcse-maths-h-g1",
     "type": "short_answer",
     "difficulty": 1,
@@ -652,6 +657,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0108",
+    "relies_on": ["gcse-maths-result-full-turn"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -736,6 +742,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0109",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
@@ -820,6 +827,7 @@
   },
   {
     "id": "gcse-maths-h-g1-0110",
+    "relies_on": ["gcse-maths-result-regular-polygon"],
     "topic": "gcse-maths-h-g1",
     "type": "flashcard",
     "difficulty": 1,
