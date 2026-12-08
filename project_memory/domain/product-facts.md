@@ -1102,9 +1102,10 @@ Tags: #product #rules #limits #defaults
   a strategy or mnemonic that encodes no fact is not counted, and a strategy's encoded fact needs
   a resolving backing (normally a relied-on standard result); a missing or unknown content counts
   as a fact. A bare computation or strategy names no rule and no fact, and a strategy is only
-  possible in the hint or explanation. Known limit: a resolving backing is only a pointer that
-  exists (a declared fact at that number, a passing engine record); nothing checks that it states
-  the fact needed. A review
+  possible in the hint or explanation. A backing resolves only when the reviewer's
+  `backing_quote` (at least three words, compared with the quote checker's normaliser, whole words and whole numbers only) is really in it, and a
+  strategy's fact only through a verified relied-on standard result (lead, 2026-12-08). Remaining
+  limit: the words are proved present, not proved to mean the claim. A review
   with no counted problems passes at any stated confidence (recorded in the notes). The review
   runs twice (lead ruling 2026-12-01, variance study: one run flipped 10 of 40 verdicts): it passes
   only if both separate runs pass; runs that disagree fail as "reviewer unstable — individual
