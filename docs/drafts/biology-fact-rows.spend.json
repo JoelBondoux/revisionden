@@ -1,0 +1,1747 @@
+{
+  "spent_usd": 0.8645285,
+  "runs": [
+    {
+      "at": "2026-12-09T13:22:19Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 1,
+      "cost_usd": 0.006235
+    },
+    {
+      "at": "2026-12-09T13:22:44Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 19,
+      "cost_usd": 0.12843199999999996
+    },
+    {
+      "at": "2026-12-09T13:29:00Z",
+      "tools": ["openai:gpt-5.4-2026-03-05", "gemini:gemini-3.1-pro-preview"],
+      "rows": 103,
+      "cost_usd": 0.7298615
+    }
+  ],
+  "charges": [
+    {
+      "row": "gcse-biology-draft-row-004",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:22:19Z",
+      "state": "settled",
+      "usd": 0.001745
+    },
+    {
+      "row": "gcse-biology-draft-row-004",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:22:22Z",
+      "state": "settled",
+      "usd": 0.00449
+    },
+    {
+      "row": "gcse-biology-draft-row-016",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:22:44Z",
+      "state": "settled",
+      "usd": 0.0019125
+    },
+    {
+      "row": "gcse-biology-draft-row-016",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:22:47Z",
+      "state": "settled",
+      "usd": 0.004446
+    },
+    {
+      "row": "gcse-biology-draft-row-030",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:22:52Z",
+      "state": "settled",
+      "usd": 0.0018875
+    },
+    {
+      "row": "gcse-biology-draft-row-030",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:22:54Z",
+      "state": "settled",
+      "usd": 0.007906
+    },
+    {
+      "row": "gcse-biology-draft-row-041",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:00Z",
+      "state": "settled",
+      "usd": 0.001705
+    },
+    {
+      "row": "gcse-biology-draft-row-041",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:02Z",
+      "state": "settled",
+      "usd": 0.004066
+    },
+    {
+      "row": "gcse-biology-draft-row-047",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:06Z",
+      "state": "settled",
+      "usd": 0.00156
+    },
+    {
+      "row": "gcse-biology-draft-row-047",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:08Z",
+      "state": "settled",
+      "usd": 0.0022
+    },
+    {
+      "row": "gcse-biology-draft-row-057",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:12Z",
+      "state": "settled",
+      "usd": 0.0015925
+    },
+    {
+      "row": "gcse-biology-draft-row-057",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:14Z",
+      "state": "settled",
+      "usd": 0.004176
+    },
+    {
+      "row": "gcse-biology-draft-row-062",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:18Z",
+      "state": "settled",
+      "usd": 0.001565
+    },
+    {
+      "row": "gcse-biology-draft-row-062",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:20Z",
+      "state": "settled",
+      "usd": 0.002466
+    },
+    {
+      "row": "gcse-biology-draft-row-070",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:24Z",
+      "state": "settled",
+      "usd": 0.002015
+    },
+    {
+      "row": "gcse-biology-draft-row-070",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:27Z",
+      "state": "settled",
+      "usd": 0.00428
+    },
+    {
+      "row": "gcse-biology-draft-row-077",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:32Z",
+      "state": "settled",
+      "usd": 0.0018375
+    },
+    {
+      "row": "gcse-biology-draft-row-077",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:34Z",
+      "state": "settled",
+      "usd": 0.003348
+    },
+    {
+      "row": "gcse-biology-draft-row-095",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:37Z",
+      "state": "settled",
+      "usd": 0.00184
+    },
+    {
+      "row": "gcse-biology-draft-row-095",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:41Z",
+      "state": "settled",
+      "usd": 0.009064
+    },
+    {
+      "row": "gcse-biology-draft-row-096",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:48Z",
+      "state": "settled",
+      "usd": 0.00178
+    },
+    {
+      "row": "gcse-biology-draft-row-096",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:51Z",
+      "state": "settled",
+      "usd": 0.004858
+    },
+    {
+      "row": "gcse-biology-draft-row-104",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:23:56Z",
+      "state": "settled",
+      "usd": 0.0016775
+    },
+    {
+      "row": "gcse-biology-draft-row-104",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:23:58Z",
+      "state": "settled",
+      "usd": 0.007644
+    },
+    {
+      "row": "gcse-biology-draft-row-107",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:05Z",
+      "state": "settled",
+      "usd": 0.0018
+    },
+    {
+      "row": "gcse-biology-draft-row-107",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:07Z",
+      "state": "settled",
+      "usd": 0.003276
+    },
+    {
+      "row": "gcse-biology-draft-row-110",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:12Z",
+      "state": "settled",
+      "usd": 0.001615
+    },
+    {
+      "row": "gcse-biology-draft-row-110",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:14Z",
+      "state": "settled",
+      "usd": 0.00822
+    },
+    {
+      "row": "gcse-biology-draft-row-113",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:20Z",
+      "state": "settled",
+      "usd": 0.0016475
+    },
+    {
+      "row": "gcse-biology-draft-row-113",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:23Z",
+      "state": "settled",
+      "usd": 0.00239
+    },
+    {
+      "row": "gcse-biology-draft-row-121",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:26Z",
+      "state": "settled",
+      "usd": 0.001715
+    },
+    {
+      "row": "gcse-biology-draft-row-121",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:29Z",
+      "state": "settled",
+      "usd": 0.008044
+    },
+    {
+      "row": "gcse-biology-draft-row-126",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:36Z",
+      "state": "settled",
+      "usd": 0.0017325
+    },
+    {
+      "row": "gcse-biology-draft-row-126",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:37Z",
+      "state": "settled",
+      "usd": 0.003168
+    },
+    {
+      "row": "gcse-biology-draft-row-133",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:41Z",
+      "state": "settled",
+      "usd": 0.00165
+    },
+    {
+      "row": "gcse-biology-draft-row-133",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:43Z",
+      "state": "settled",
+      "usd": 0.008156
+    },
+    {
+      "row": "gcse-biology-draft-row-142",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:49Z",
+      "state": "settled",
+      "usd": 0.0017875
+    },
+    {
+      "row": "gcse-biology-draft-row-142",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:51Z",
+      "state": "settled",
+      "usd": 0.003064
+    },
+    {
+      "row": "gcse-biology-draft-row-150",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:24:55Z",
+      "state": "settled",
+      "usd": 0.00148
+    },
+    {
+      "row": "gcse-biology-draft-row-150",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:24:56Z",
+      "state": "settled",
+      "usd": 0.00486
+    },
+    {
+      "row": "gcse-biology-draft-row-002",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:00Z",
+      "state": "settled",
+      "usd": 0.0017225
+    },
+    {
+      "row": "gcse-biology-draft-row-002",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:03Z",
+      "state": "settled",
+      "usd": 0.00471
+    },
+    {
+      "row": "gcse-biology-draft-row-005",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:08Z",
+      "state": "settled",
+      "usd": 0.0017525
+    },
+    {
+      "row": "gcse-biology-draft-row-005",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:10Z",
+      "state": "settled",
+      "usd": 0.004074
+    },
+    {
+      "row": "gcse-biology-draft-row-008",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:15Z",
+      "state": "settled",
+      "usd": 0.001845
+    },
+    {
+      "row": "gcse-biology-draft-row-008",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:17Z",
+      "state": "settled",
+      "usd": 0.010422
+    },
+    {
+      "row": "gcse-biology-draft-row-009",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:28Z",
+      "state": "settled",
+      "usd": 0.001985
+    },
+    {
+      "row": "gcse-biology-draft-row-009",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:30Z",
+      "state": "settled",
+      "usd": 0.010096
+    },
+    {
+      "row": "gcse-biology-draft-row-010",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:38Z",
+      "state": "settled",
+      "usd": 0.0016375
+    },
+    {
+      "row": "gcse-biology-draft-row-010",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:40Z",
+      "state": "settled",
+      "usd": 0.00292
+    },
+    {
+      "row": "gcse-biology-draft-row-011",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:44Z",
+      "state": "settled",
+      "usd": 0.001765
+    },
+    {
+      "row": "gcse-biology-draft-row-011",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:46Z",
+      "state": "settled",
+      "usd": 0.0039
+    },
+    {
+      "row": "gcse-biology-draft-row-012",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:50Z",
+      "state": "settled",
+      "usd": 0.0015475
+    },
+    {
+      "row": "gcse-biology-draft-row-012",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:29:51Z",
+      "state": "settled",
+      "usd": 0.007626
+    },
+    {
+      "row": "gcse-biology-draft-row-013",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:29:58Z",
+      "state": "settled",
+      "usd": 0.0016
+    },
+    {
+      "row": "gcse-biology-draft-row-013",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:00Z",
+      "state": "settled",
+      "usd": 0.006154
+    },
+    {
+      "row": "gcse-biology-draft-row-014",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:05Z",
+      "state": "settled",
+      "usd": 0.0015525
+    },
+    {
+      "row": "gcse-biology-draft-row-014",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:07Z",
+      "state": "settled",
+      "usd": 0.00266
+    },
+    {
+      "row": "gcse-biology-draft-row-015",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:11Z",
+      "state": "settled",
+      "usd": 0.0016825
+    },
+    {
+      "row": "gcse-biology-draft-row-015",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:13Z",
+      "state": "settled",
+      "usd": 0.003976
+    },
+    {
+      "row": "gcse-biology-draft-row-017",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:17Z",
+      "state": "settled",
+      "usd": 0.00181
+    },
+    {
+      "row": "gcse-biology-draft-row-017",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:19Z",
+      "state": "settled",
+      "usd": 0.009816
+    },
+    {
+      "row": "gcse-biology-draft-row-021",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:27Z",
+      "state": "settled",
+      "usd": 0.0016425
+    },
+    {
+      "row": "gcse-biology-draft-row-021",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:29Z",
+      "state": "settled",
+      "usd": 0.002528
+    },
+    {
+      "row": "gcse-biology-draft-row-022",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:33Z",
+      "state": "settled",
+      "usd": 0.0015725
+    },
+    {
+      "row": "gcse-biology-draft-row-022",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:37Z",
+      "state": "settled",
+      "usd": 0.003518
+    },
+    {
+      "row": "gcse-biology-draft-row-023",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:41Z",
+      "state": "settled",
+      "usd": 0.0015175
+    },
+    {
+      "row": "gcse-biology-draft-row-023",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:43Z",
+      "state": "settled",
+      "usd": 0.002982
+    },
+    {
+      "row": "gcse-biology-draft-row-024",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:30:47Z",
+      "state": "settled",
+      "usd": 0.00165
+    },
+    {
+      "row": "gcse-biology-draft-row-024",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:30:51Z",
+      "state": "settled",
+      "usd": 0.011018
+    },
+    {
+      "row": "gcse-biology-draft-row-029",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:00Z",
+      "state": "settled",
+      "usd": 0.00157
+    },
+    {
+      "row": "gcse-biology-draft-row-029",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:01Z",
+      "state": "settled",
+      "usd": 0.003036
+    },
+    {
+      "row": "gcse-biology-draft-row-031",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:05Z",
+      "state": "settled",
+      "usd": 0.0017
+    },
+    {
+      "row": "gcse-biology-draft-row-031",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:07Z",
+      "state": "settled",
+      "usd": 0.006872
+    },
+    {
+      "row": "gcse-biology-draft-row-032",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:13Z",
+      "state": "settled",
+      "usd": 0.0018075
+    },
+    {
+      "row": "gcse-biology-draft-row-032",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:15Z",
+      "state": "settled",
+      "usd": 0.007498
+    },
+    {
+      "row": "gcse-biology-draft-row-033",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:20Z",
+      "state": "settled",
+      "usd": 0.0018975
+    },
+    {
+      "row": "gcse-biology-draft-row-033",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:22Z",
+      "state": "settled",
+      "usd": 0.00269
+    },
+    {
+      "row": "gcse-biology-draft-row-034",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:26Z",
+      "state": "settled",
+      "usd": 0.00167
+    },
+    {
+      "row": "gcse-biology-draft-row-034",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:27Z",
+      "state": "settled",
+      "usd": 0.00825
+    },
+    {
+      "row": "gcse-biology-draft-row-037",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:33Z",
+      "state": "settled",
+      "usd": 0.00164
+    },
+    {
+      "row": "gcse-biology-draft-row-037",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:35Z",
+      "state": "settled",
+      "usd": 0.005564
+    },
+    {
+      "row": "gcse-biology-draft-row-040",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:39Z",
+      "state": "settled",
+      "usd": 0.00172
+    },
+    {
+      "row": "gcse-biology-draft-row-040",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:41Z",
+      "state": "settled",
+      "usd": 0.002962
+    },
+    {
+      "row": "gcse-biology-draft-row-042",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:44Z",
+      "state": "settled",
+      "usd": 0.0016275
+    },
+    {
+      "row": "gcse-biology-draft-row-042",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:46Z",
+      "state": "settled",
+      "usd": 0.006152
+    },
+    {
+      "row": "gcse-biology-draft-row-043",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:31:51Z",
+      "state": "settled",
+      "usd": 0.0017925
+    },
+    {
+      "row": "gcse-biology-draft-row-043",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:31:53Z",
+      "state": "settled",
+      "usd": 0.011248
+    },
+    {
+      "row": "gcse-biology-draft-row-045",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:00Z",
+      "state": "settled",
+      "usd": 0.0015425
+    },
+    {
+      "row": "gcse-biology-draft-row-045",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:02Z",
+      "state": "settled",
+      "usd": 0.006696
+    },
+    {
+      "row": "gcse-biology-draft-row-046",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:08Z",
+      "state": "settled",
+      "usd": 0.0015075
+    },
+    {
+      "row": "gcse-biology-draft-row-046",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:09Z",
+      "state": "settled",
+      "usd": 0.002036
+    },
+    {
+      "row": "gcse-biology-draft-row-048",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:12Z",
+      "state": "settled",
+      "usd": 0.0015475
+    },
+    {
+      "row": "gcse-biology-draft-row-048",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:13Z",
+      "state": "settled",
+      "usd": 0.004718
+    },
+    {
+      "row": "gcse-biology-draft-row-049",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:17Z",
+      "state": "settled",
+      "usd": 0.001585
+    },
+    {
+      "row": "gcse-biology-draft-row-049",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:19Z",
+      "state": "settled",
+      "usd": 0.002554
+    },
+    {
+      "row": "gcse-biology-draft-row-050",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:22Z",
+      "state": "settled",
+      "usd": 0.0015175
+    },
+    {
+      "row": "gcse-biology-draft-row-050",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:24Z",
+      "state": "settled",
+      "usd": 0.002382
+    },
+    {
+      "row": "gcse-biology-draft-row-051",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:26Z",
+      "state": "settled",
+      "usd": 0.0016975
+    },
+    {
+      "row": "gcse-biology-draft-row-051",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:27Z",
+      "state": "settled",
+      "usd": 0.004406
+    },
+    {
+      "row": "gcse-biology-draft-row-053",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:30Z",
+      "state": "settled",
+      "usd": 0.00179
+    },
+    {
+      "row": "gcse-biology-draft-row-053",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:32Z",
+      "state": "settled",
+      "usd": 0.003758
+    },
+    {
+      "row": "gcse-biology-draft-row-055",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:35Z",
+      "state": "settled",
+      "usd": 0.00157
+    },
+    {
+      "row": "gcse-biology-draft-row-055",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:37Z",
+      "state": "settled",
+      "usd": 0.00866
+    },
+    {
+      "row": "gcse-biology-draft-row-056",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:42Z",
+      "state": "settled",
+      "usd": 0.001615
+    },
+    {
+      "row": "gcse-biology-draft-row-056",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:44Z",
+      "state": "settled",
+      "usd": 0.007088
+    },
+    {
+      "row": "gcse-biology-draft-row-058",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:48Z",
+      "state": "settled",
+      "usd": 0.0017475
+    },
+    {
+      "row": "gcse-biology-draft-row-058",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:50Z",
+      "state": "settled",
+      "usd": 0.007988
+    },
+    {
+      "row": "gcse-biology-draft-row-059",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:32:54Z",
+      "state": "settled",
+      "usd": 0.001595
+    },
+    {
+      "row": "gcse-biology-draft-row-059",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:32:56Z",
+      "state": "settled",
+      "usd": 0.007374
+    },
+    {
+      "row": "gcse-biology-draft-row-060",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:00Z",
+      "state": "settled",
+      "usd": 0.00174
+    },
+    {
+      "row": "gcse-biology-draft-row-060",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:02Z",
+      "state": "settled",
+      "usd": 0.005856
+    },
+    {
+      "row": "gcse-biology-draft-row-061",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:06Z",
+      "state": "settled",
+      "usd": 0.0018675
+    },
+    {
+      "row": "gcse-biology-draft-row-061",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:08Z",
+      "state": "settled",
+      "usd": 0.005458
+    },
+    {
+      "row": "gcse-biology-draft-row-063",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:12Z",
+      "state": "settled",
+      "usd": 0.0018275
+    },
+    {
+      "row": "gcse-biology-draft-row-063",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:14Z",
+      "state": "settled",
+      "usd": 0.007224
+    },
+    {
+      "row": "gcse-biology-draft-row-064",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:18Z",
+      "state": "settled",
+      "usd": 0.0017325
+    },
+    {
+      "row": "gcse-biology-draft-row-064",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:20Z",
+      "state": "settled",
+      "usd": 0.01034
+    },
+    {
+      "row": "gcse-biology-draft-row-065",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:26Z",
+      "state": "settled",
+      "usd": 0.0017275
+    },
+    {
+      "row": "gcse-biology-draft-row-065",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:28Z",
+      "state": "settled",
+      "usd": 0.018988
+    },
+    {
+      "row": "gcse-biology-draft-row-067",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:40Z",
+      "state": "settled",
+      "usd": 0.001705
+    },
+    {
+      "row": "gcse-biology-draft-row-067",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:41Z",
+      "state": "settled",
+      "usd": 0.013976
+    },
+    {
+      "row": "gcse-biology-draft-row-069",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:51Z",
+      "state": "settled",
+      "usd": 0.0017375
+    },
+    {
+      "row": "gcse-biology-draft-row-069",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:53Z",
+      "state": "settled",
+      "usd": 0.00516
+    },
+    {
+      "row": "gcse-biology-draft-row-071",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:33:56Z",
+      "state": "settled",
+      "usd": 0.001805
+    },
+    {
+      "row": "gcse-biology-draft-row-071",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:33:59Z",
+      "state": "settled",
+      "usd": 0.00417
+    },
+    {
+      "row": "gcse-biology-draft-row-072",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:02Z",
+      "state": "settled",
+      "usd": 0.0017075
+    },
+    {
+      "row": "gcse-biology-draft-row-072",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:04Z",
+      "state": "settled",
+      "usd": 0.00347
+    },
+    {
+      "row": "gcse-biology-draft-row-073",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:07Z",
+      "state": "settled",
+      "usd": 0.00194
+    },
+    {
+      "row": "gcse-biology-draft-row-073",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:08Z",
+      "state": "settled",
+      "usd": 0.00665
+    },
+    {
+      "row": "gcse-biology-draft-row-080",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:14Z",
+      "state": "settled",
+      "usd": 0.0018025
+    },
+    {
+      "row": "gcse-biology-draft-row-080",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:15Z",
+      "state": "settled",
+      "usd": 0.003136
+    },
+    {
+      "row": "gcse-biology-draft-row-082",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:18Z",
+      "state": "settled",
+      "usd": 0.0018025
+    },
+    {
+      "row": "gcse-biology-draft-row-082",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:19Z",
+      "state": "settled",
+      "usd": 0.004676
+    },
+    {
+      "row": "gcse-biology-draft-row-086",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:23Z",
+      "state": "settled",
+      "usd": 0.0016325
+    },
+    {
+      "row": "gcse-biology-draft-row-086",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:25Z",
+      "state": "settled",
+      "usd": 0.002736
+    },
+    {
+      "row": "gcse-biology-draft-row-087",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:28Z",
+      "state": "settled",
+      "usd": 0.0016875
+    },
+    {
+      "row": "gcse-biology-draft-row-087",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:30Z",
+      "state": "settled",
+      "usd": 0.010364
+    },
+    {
+      "row": "gcse-biology-draft-row-088",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:36Z",
+      "state": "settled",
+      "usd": 0.0017725
+    },
+    {
+      "row": "gcse-biology-draft-row-088",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:38Z",
+      "state": "settled",
+      "usd": 0.002846
+    },
+    {
+      "row": "gcse-biology-draft-row-090",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:41Z",
+      "state": "settled",
+      "usd": 0.0017025
+    },
+    {
+      "row": "gcse-biology-draft-row-090",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:43Z",
+      "state": "settled",
+      "usd": 0.007628
+    },
+    {
+      "row": "gcse-biology-draft-row-091",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:48Z",
+      "state": "settled",
+      "usd": 0.001785
+    },
+    {
+      "row": "gcse-biology-draft-row-091",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:50Z",
+      "state": "settled",
+      "usd": 0.004388
+    },
+    {
+      "row": "gcse-biology-draft-row-092",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:53Z",
+      "state": "settled",
+      "usd": 0.001715
+    },
+    {
+      "row": "gcse-biology-draft-row-092",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:34:56Z",
+      "state": "settled",
+      "usd": 0.002844
+    },
+    {
+      "row": "gcse-biology-draft-row-093",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:34:59Z",
+      "state": "settled",
+      "usd": 0.0019075
+    },
+    {
+      "row": "gcse-biology-draft-row-093",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:01Z",
+      "state": "settled",
+      "usd": 0.004978
+    },
+    {
+      "row": "gcse-biology-draft-row-094",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:04Z",
+      "state": "settled",
+      "usd": 0.0018725
+    },
+    {
+      "row": "gcse-biology-draft-row-094",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:09Z",
+      "state": "settled",
+      "usd": 0.004552
+    },
+    {
+      "row": "gcse-biology-draft-row-097",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:13Z",
+      "state": "settled",
+      "usd": 0.0017525
+    },
+    {
+      "row": "gcse-biology-draft-row-097",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:15Z",
+      "state": "settled",
+      "usd": 0.004286
+    },
+    {
+      "row": "gcse-biology-draft-row-098",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:19Z",
+      "state": "settled",
+      "usd": 0.00171
+    },
+    {
+      "row": "gcse-biology-draft-row-098",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:21Z",
+      "state": "settled",
+      "usd": 0.005008
+    },
+    {
+      "row": "gcse-biology-draft-row-099",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:27Z",
+      "state": "settled",
+      "usd": 0.0017825
+    },
+    {
+      "row": "gcse-biology-draft-row-099",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:30Z",
+      "state": "settled",
+      "usd": 0.0102
+    },
+    {
+      "row": "gcse-biology-draft-row-101",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:38Z",
+      "state": "settled",
+      "usd": 0.00162
+    },
+    {
+      "row": "gcse-biology-draft-row-101",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:40Z",
+      "state": "settled",
+      "usd": 0.00248
+    },
+    {
+      "row": "gcse-biology-draft-row-102",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:43Z",
+      "state": "settled",
+      "usd": 0.0017775
+    },
+    {
+      "row": "gcse-biology-draft-row-102",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:45Z",
+      "state": "settled",
+      "usd": 0.002394
+    },
+    {
+      "row": "gcse-biology-draft-row-103",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:48Z",
+      "state": "settled",
+      "usd": 0.001725
+    },
+    {
+      "row": "gcse-biology-draft-row-103",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:51Z",
+      "state": "settled",
+      "usd": 0.004716
+    },
+    {
+      "row": "gcse-biology-draft-row-106",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:35:55Z",
+      "state": "settled",
+      "usd": 0.0017475
+    },
+    {
+      "row": "gcse-biology-draft-row-106",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:35:57Z",
+      "state": "settled",
+      "usd": 0.0047
+    },
+    {
+      "row": "gcse-biology-draft-row-111",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:02Z",
+      "state": "settled",
+      "usd": 0.001485
+    },
+    {
+      "row": "gcse-biology-draft-row-111",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:04Z",
+      "state": "settled",
+      "usd": 0.003294
+    },
+    {
+      "row": "gcse-biology-draft-row-112",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:08Z",
+      "state": "settled",
+      "usd": 0.001655
+    },
+    {
+      "row": "gcse-biology-draft-row-112",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:10Z",
+      "state": "settled",
+      "usd": 0.003778
+    },
+    {
+      "row": "gcse-biology-draft-row-114",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:14Z",
+      "state": "settled",
+      "usd": 0.001655
+    },
+    {
+      "row": "gcse-biology-draft-row-114",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:15Z",
+      "state": "settled",
+      "usd": 0.004266
+    },
+    {
+      "row": "gcse-biology-draft-row-115",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:19Z",
+      "state": "settled",
+      "usd": 0.00144
+    },
+    {
+      "row": "gcse-biology-draft-row-115",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:21Z",
+      "state": "settled",
+      "usd": 0.01522
+    },
+    {
+      "row": "gcse-biology-draft-row-117",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:31Z",
+      "state": "settled",
+      "usd": 0.001515
+    },
+    {
+      "row": "gcse-biology-draft-row-117",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:33Z",
+      "state": "settled",
+      "usd": 0.004446
+    },
+    {
+      "row": "gcse-biology-draft-row-119",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:38Z",
+      "state": "settled",
+      "usd": 0.001555
+    },
+    {
+      "row": "gcse-biology-draft-row-119",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:40Z",
+      "state": "settled",
+      "usd": 0.003132
+    },
+    {
+      "row": "gcse-biology-draft-row-120",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:43Z",
+      "state": "settled",
+      "usd": 0.0015425
+    },
+    {
+      "row": "gcse-biology-draft-row-120",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:45Z",
+      "state": "settled",
+      "usd": 0.003804
+    },
+    {
+      "row": "gcse-biology-draft-row-122",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:48Z",
+      "state": "settled",
+      "usd": 0.00181
+    },
+    {
+      "row": "gcse-biology-draft-row-122",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:36:50Z",
+      "state": "settled",
+      "usd": 0.010702
+    },
+    {
+      "row": "gcse-biology-draft-row-123",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:36:58Z",
+      "state": "settled",
+      "usd": 0.0016675
+    },
+    {
+      "row": "gcse-biology-draft-row-123",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:00Z",
+      "state": "settled",
+      "usd": 0.004828
+    },
+    {
+      "row": "gcse-biology-draft-row-124",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:04Z",
+      "state": "settled",
+      "usd": 0.001605
+    },
+    {
+      "row": "gcse-biology-draft-row-124",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:05Z",
+      "state": "settled",
+      "usd": 0.003402
+    },
+    {
+      "row": "gcse-biology-draft-row-125",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:09Z",
+      "state": "settled",
+      "usd": 0.0015575
+    },
+    {
+      "row": "gcse-biology-draft-row-125",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:11Z",
+      "state": "settled",
+      "usd": 0.00328
+    },
+    {
+      "row": "gcse-biology-draft-row-130",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:14Z",
+      "state": "settled",
+      "usd": 0.0016025
+    },
+    {
+      "row": "gcse-biology-draft-row-130",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:15Z",
+      "state": "settled",
+      "usd": 0.007564
+    },
+    {
+      "row": "gcse-biology-draft-row-131",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:20Z",
+      "state": "settled",
+      "usd": 0.0015575
+    },
+    {
+      "row": "gcse-biology-draft-row-131",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:22Z",
+      "state": "settled",
+      "usd": 0.00513
+    },
+    {
+      "row": "gcse-biology-draft-row-132",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:25Z",
+      "state": "settled",
+      "usd": 0.00178
+    },
+    {
+      "row": "gcse-biology-draft-row-132",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:27Z",
+      "state": "settled",
+      "usd": 0.003766
+    },
+    {
+      "row": "gcse-biology-draft-row-134",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:31Z",
+      "state": "settled",
+      "usd": 0.00168
+    },
+    {
+      "row": "gcse-biology-draft-row-134",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:32Z",
+      "state": "settled",
+      "usd": 0.007304
+    },
+    {
+      "row": "gcse-biology-draft-row-135",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:38Z",
+      "state": "settled",
+      "usd": 0.0016375
+    },
+    {
+      "row": "gcse-biology-draft-row-135",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:39Z",
+      "state": "settled",
+      "usd": 0.00461
+    },
+    {
+      "row": "gcse-biology-draft-row-136",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:43Z",
+      "state": "settled",
+      "usd": 0.0016775
+    },
+    {
+      "row": "gcse-biology-draft-row-136",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:45Z",
+      "state": "settled",
+      "usd": 0.002692
+    },
+    {
+      "row": "gcse-biology-draft-row-137",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:48Z",
+      "state": "settled",
+      "usd": 0.00179
+    },
+    {
+      "row": "gcse-biology-draft-row-137",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:50Z",
+      "state": "settled",
+      "usd": 0.002716
+    },
+    {
+      "row": "gcse-biology-draft-row-138",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:52Z",
+      "state": "settled",
+      "usd": 0.0018525
+    },
+    {
+      "row": "gcse-biology-draft-row-138",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:55Z",
+      "state": "settled",
+      "usd": 0.002686
+    },
+    {
+      "row": "gcse-biology-draft-row-139",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:37:58Z",
+      "state": "settled",
+      "usd": 0.0017025
+    },
+    {
+      "row": "gcse-biology-draft-row-139",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:37:59Z",
+      "state": "settled",
+      "usd": 0.002674
+    },
+    {
+      "row": "gcse-biology-draft-row-140",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:02Z",
+      "state": "settled",
+      "usd": 0.0015425
+    },
+    {
+      "row": "gcse-biology-draft-row-140",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:04Z",
+      "state": "settled",
+      "usd": 0.003368
+    },
+    {
+      "row": "gcse-biology-draft-row-141",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:07Z",
+      "state": "settled",
+      "usd": 0.001695
+    },
+    {
+      "row": "gcse-biology-draft-row-141",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:09Z",
+      "state": "settled",
+      "usd": 0.002252
+    },
+    {
+      "row": "gcse-biology-draft-row-143",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:11Z",
+      "state": "settled",
+      "usd": 0.001665
+    },
+    {
+      "row": "gcse-biology-draft-row-143",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:13Z",
+      "state": "settled",
+      "usd": 0.002794
+    },
+    {
+      "row": "gcse-biology-draft-row-144",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:17Z",
+      "state": "settled",
+      "usd": 0.001815
+    },
+    {
+      "row": "gcse-biology-draft-row-144",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:20Z",
+      "state": "settled",
+      "usd": 0.002866
+    },
+    {
+      "row": "gcse-biology-draft-row-145",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:23Z",
+      "state": "settled",
+      "usd": 0.0017175
+    },
+    {
+      "row": "gcse-biology-draft-row-145",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:24Z",
+      "state": "settled",
+      "usd": 0.006544
+    },
+    {
+      "row": "gcse-biology-draft-row-147",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:29Z",
+      "state": "settled",
+      "usd": 0.001935
+    },
+    {
+      "row": "gcse-biology-draft-row-147",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:32Z",
+      "state": "settled",
+      "usd": 0.003724
+    },
+    {
+      "row": "gcse-biology-draft-row-149",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:35Z",
+      "state": "settled",
+      "usd": 0.0014775
+    },
+    {
+      "row": "gcse-biology-draft-row-149",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:37Z",
+      "state": "settled",
+      "usd": 0.010258
+    },
+    {
+      "row": "gcse-biology-draft-row-151",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:43Z",
+      "state": "settled",
+      "usd": 0.00191
+    },
+    {
+      "row": "gcse-biology-draft-row-151",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:46Z",
+      "state": "settled",
+      "usd": 0.003414
+    },
+    {
+      "row": "gcse-biology-draft-row-152",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:49Z",
+      "state": "settled",
+      "usd": 0.0016225
+    },
+    {
+      "row": "gcse-biology-draft-row-152",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:51Z",
+      "state": "settled",
+      "usd": 0.003078
+    },
+    {
+      "row": "gcse-biology-draft-row-153",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:38:55Z",
+      "state": "settled",
+      "usd": 0.001665
+    },
+    {
+      "row": "gcse-biology-draft-row-153",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:38:57Z",
+      "state": "settled",
+      "usd": 0.009664
+    },
+    {
+      "row": "gcse-biology-draft-row-156",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:03Z",
+      "state": "settled",
+      "usd": 0.0016075
+    },
+    {
+      "row": "gcse-biology-draft-row-156",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:05Z",
+      "state": "settled",
+      "usd": 0.007276
+    },
+    {
+      "row": "gcse-biology-draft-row-157",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:10Z",
+      "state": "settled",
+      "usd": 0.0015125
+    },
+    {
+      "row": "gcse-biology-draft-row-157",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:13Z",
+      "state": "settled",
+      "usd": 0.004958
+    },
+    {
+      "row": "gcse-biology-draft-row-159",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:17Z",
+      "state": "settled",
+      "usd": 0.0017825
+    },
+    {
+      "row": "gcse-biology-draft-row-159",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:19Z",
+      "state": "settled",
+      "usd": 0.00239
+    },
+    {
+      "row": "gcse-biology-draft-row-161",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:23Z",
+      "state": "settled",
+      "usd": 0.0017575
+    },
+    {
+      "row": "gcse-biology-draft-row-161",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:25Z",
+      "state": "settled",
+      "usd": 0.002574
+    },
+    {
+      "row": "gcse-biology-draft-row-164",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:28Z",
+      "state": "settled",
+      "usd": 0.0018
+    },
+    {
+      "row": "gcse-biology-draft-row-164",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:30Z",
+      "state": "settled",
+      "usd": 0.004998
+    },
+    {
+      "row": "gcse-biology-draft-row-165",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:35Z",
+      "state": "settled",
+      "usd": 0.00164
+    },
+    {
+      "row": "gcse-biology-draft-row-165",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:37Z",
+      "state": "settled",
+      "usd": 0.002926
+    },
+    {
+      "row": "gcse-biology-draft-row-168",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:40Z",
+      "state": "settled",
+      "usd": 0.001755
+    },
+    {
+      "row": "gcse-biology-draft-row-168",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:42Z",
+      "state": "settled",
+      "usd": 0.004226
+    },
+    {
+      "row": "gcse-biology-draft-row-170",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:46Z",
+      "state": "settled",
+      "usd": 0.001765
+    },
+    {
+      "row": "gcse-biology-draft-row-170",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:48Z",
+      "state": "settled",
+      "usd": 0.004594
+    },
+    {
+      "row": "gcse-biology-draft-row-171",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:51Z",
+      "state": "settled",
+      "usd": 0.0018125
+    },
+    {
+      "row": "gcse-biology-draft-row-171",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:53Z",
+      "state": "settled",
+      "usd": 0.00378
+    },
+    {
+      "row": "gcse-biology-draft-row-175",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:39:56Z",
+      "state": "settled",
+      "usd": 0.00151
+    },
+    {
+      "row": "gcse-biology-draft-row-175",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:39:58Z",
+      "state": "settled",
+      "usd": 0.001814
+    },
+    {
+      "row": "gcse-biology-draft-row-176",
+      "tool": "openai:gpt-5.4-2026-03-05",
+      "at": "2026-12-09T13:40:00Z",
+      "state": "settled",
+      "usd": 0.001545
+    },
+    {
+      "row": "gcse-biology-draft-row-176",
+      "tool": "gemini:gemini-3.1-pro-preview",
+      "at": "2026-12-09T13:40:03Z",
+      "state": "settled",
+      "usd": 0.007206
+    }
+  ]
+}
