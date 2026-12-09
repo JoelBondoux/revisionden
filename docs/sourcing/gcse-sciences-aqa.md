@@ -7,8 +7,9 @@
 
 - Target board: **AQA** for GCSE Biology, Chemistry, Physics and Combined Science
   (`project_memory/domain/product-facts.md`). All four are tiered (Foundation and Higher).
-- **Not yet known:** whether the family takes Combined Science (Trilogy) or the three separate
-  sciences. The lead is asking the owner. Until then the build serves both: the separate-science
+- **Combined and separate (owner, 2026-12-08, recorded by the lead):** "Offer combined and
+  separate." RevisionDen offers GCSE Combined Science and the three separate sciences. Proposal
+  for how: `docs/design/combined-science.md` (not built). The build serves both: the separate-science
   trees are the full set, and each learning point is flagged as in Combined, separate-only, and
   Higher-only where that applies.
 
@@ -106,7 +107,9 @@ How each tree is made (the same for all three sciences):
 
 ### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
 
-- 7 topics, 33 groups, 143 leaves (DfE pages 10 to 19).
+- 7 topics, 33 groups, 144 leaves: 143 from the single-science document (DfE pages 10 to 19) and
+  one Combined-only leaf from the combined-science document (DfE-B6.6.7, percentiles under
+  Ecosystems, page 15; added 2026-12-09).
 - 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
 - 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
   matched word for word.
@@ -118,12 +121,12 @@ How each tree is made (the same for all three sciences):
 - Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
   text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
   topics).
-- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-08: pass; all 143
-  quotes exact on their stated page.
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-09: pass; all 144
+  quotes exact on their stated page (143 in the single-science document, 1 in the combined one).
 - Draft. Tier flags provisional.
 
 The Combined Science subject (how it draws on the three
-trees) is not built yet either.
+trees) is not built yet either; the proposal is `docs/design/combined-science.md`.
 
 ## Physics equations (`content/standard-results/gcse-physics.json`, 2026-12-08)
 
@@ -189,8 +192,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
   2024" by page and row only; the table is not copied and nothing fetches it automatically.
   The rounding is ours: nearest whole number, with chlorine and copper to one decimal place.
   Checked by reading the twelve rows on 2026-12-08: eleven round without doubt; **chlorine's
-  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 is rounding half
-  up, and the result says so.
+  CIAAW value sits exactly halfway between two one-decimal values**, so 35.5 would be rounding half
+  up. At sign-off (2026-12-08) the owner replaced that result's wording with "For GCSE
+  calculations, chlorine's relative atomic mass is taken as 35.5.", which makes no rounding claim
+  (chlorine's standard atomic weight is an interval reflecting natural isotopic variation). The
+  owner signed off all 22 chemistry results the same day.
 - **The Avogadro constant** cites BIPM's "SI defining constants" page (Creative Commons
   Attribution 4.0). It is a definition, not a quote, because the content tools only quote-check
   DfE and gov.uk documents.
@@ -205,7 +211,11 @@ needs the owner's individual approval (decision 0008). 22 results, all draft:
 
 ## Open
 
-1. **Combined (Trilogy) or separate sciences?** With the owner.
+1. **Combined or separate sciences:** answered 2026-12-08, both are offered. Grading and tiers
+   for Combined are settled from two Ofqual documents on gov.uk (Open Government Licence, read
+   2026-12-08; quotes and citations in `docs/design/combined-science.md`): one tier for the whole
+   qualification, paired grades from 9-9 to 1-1. The AQA course is "Combined Science: Trilogy",
+   specification code 8464, supplied by the owner by hand on 2026-12-08 (no AQA document read).
 2. **AQA section numbers:** empty until the owner asks AQA or supplies them by hand.
 3. **Higher-only flags:** need a person's check (`docs/SCIENCE_TIER_SIGNOFF.md`).
 4. The app does not read `separate_only` yet.

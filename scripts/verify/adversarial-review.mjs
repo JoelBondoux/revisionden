@@ -1,6 +1,7 @@
 // Pipeline step 4 (docs/VERIFICATION.md): a reviewer model is told to find errors, ambiguity, a
 // second correct option, content outside the specification or claims the sources do not support.
 // Any problem it counts fails the step; the verdict comes from structured fields (lead ruling 2026-12-01).
+import { normaliseText } from './normalise.mjs';
 import { combineRuns, stamp } from './record.mjs';
 
 export const PROBLEM_KINDS = [
@@ -20,6 +21,25 @@ export const BACKING = ['nothing', 'declared_fact', 'definition', 'engine_record
 
 /** What an unsupported_claim is about (lead ruling 2026-12-08): a fact, a bare computation, or a strategy. */
 export const CONTENT = ['fact', 'computation', 'strategy'];
+
+/**
+ * Which parts a claim needs a quote in (lead, 2026-12-08: a proposal to the owner, not yet
+ * approved; S4 pilot 2, #648). "strict" (the default) asks for a quote for every claim.
+ * "answer-path" asks for one only in the question, the answer, the mark scheme and the worked
+ * steps; in the hint and the explanation a fact needs no quote but both runs check it for truth,
+ * and a false or doubtful one is a factual_error.
+ */
+export const CLAIM_SCOPES = ['strict', 'answer-path'];
+function claimScopeOf(claimScope = 'strict') {
+  if (!CLAIM_SCOPES.includes(claimScope)) {
+    throw new Error(`unknown claim scope ${claimScope} (use ${CLAIM_SCOPES.join(' or ')})`);
+  }
+  return claimScope;
+}
+const STRICT_CLAIMS =
+  'Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing.';
+const ANSWER_PATH_CLAIMS =
+  'Report unsupported_claim only for the question, the answer, the mark scheme and the worked steps: there, report every claim that no quoted source states, even one you think something else in the item backs, and say what backs it in backed_by. A fact in the hint or the explanation needs no quoted source, but check every fact in the hint and the explanation for truth: report any you believe false or doubtful as factual_error, and say why.';
 
 export const REVIEW_SCHEMA = {
   type: 'object',
@@ -57,6 +77,11 @@ export const REVIEW_SCHEMA = {
             description:
               'For a strategy: the mathematical fact it relies on, in words; empty if it relies on none. Empty otherwise.',
           },
+          backing_quote: {
+            type: 'string',
+            description:
+              'The words of the backing (the declared fact, definition, engine record or quoted source) that state the claim, copied word for word; empty when backed_by is nothing.',
+          },
           backed_ref: {
             type: 'integer',
             description:
@@ -69,6 +94,7 @@ export const REVIEW_SCHEMA = {
           'description',
           'backed_by',
           'backed_ref',
+          'backing_quote',
           'rule',
           'content',
           'fact',
@@ -87,7 +113,7 @@ export const REVIEW_SCHEMA = {
   additionalProperties: false,
 };
 
-const SYSTEM = [
+const SYSTEM_LINES = [
   'You are an exacting examiner reviewing a GCSE or A-Level revision item before students see it.',
   'Your job is to find problems, not to approve. Check every part against the quoted official sources.',
   'Report each problem with one of these kinds:',
@@ -99,11 +125,15 @@ const SYSTEM = [
   '- unsupported_claim: a claim that the quoted sources do not back up;',
   '- wording: unclear, misleading or unsuitable wording for the age group;',
   "- computation: a step that only computes with this item's own numbers or expressions (arithmetic, substitution, rearranging). It is checked for correctness (a wrong value is a factual_error), not for a source. For a computation, name in rule the rule, definition or convention it uses (a formula, what a notation means, a convention such as how bearings are written), or leave rule empty if it uses none; the pipeline decides whether it needs a source. Substituting this item's own numbers into its own expression is computation with an empty rule, not a rule. Leave rule empty for every other kind.",
+  'A statement you believe false is always a factual_error, never an unsupported_claim, whatever the claim scope and whether or not it has a source.',
   "For the hint, explanation and model solution steps: Carry out each step it gives literally on this question's numbers. If doing exactly what it says gives a wrong value or does not lead to the marked answer, report factual_error.",
-  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only. When a declared fact is a standard result the item relies on, point at that standard result\'s number.',
+  'For every problem, set backed_by to what in this item backs the claim it is about: "declared_fact", "definition", "engine_record" (what the engine established), "quoted_source", or "nothing". Report every claim that no quoted source states as unsupported_claim, even one you think something else in the item backs: say what backs it in backed_by and the pipeline checks the backing. A backed claim that is false or misapplied is a factual_error. Set backed_ref to the number of the declared fact or official source you mean (0 otherwise); a quoted source must have quoted text, never a source cited by location only. When a declared fact is a standard result the item relies on, point at that standard result\'s number. In backing_quote, copy, word for word, the words of that backing that state the claim (at least three words); the pipeline checks they are really there, and a backing that does not state the claim does not count. A strategy\'s fact counts as backed only by a standard result the item relies on.',
   'For every unsupported_claim, set content to what the text is. A step that only computes with this item\'s own numbers (such as 3 × 50 = 150) is "computation", never a fact: name any rule it uses in rule. A method, picture or mnemonic in the hint or the explanation is not itself a claim: set content to "strategy". Most strategies rely on a fact (a "C shape" relies on co-interior angles adding up to 180°; "look at the first number" relies on what the top number of a column vector means): put that fact in fact and give its backing in backed_by and backed_ref (normally the declared standard result). Leave fact empty only if the strategy relies on no mathematical fact at all. Leave rule empty for a strategy. Anything that states a fact, rule or definition, and anything in the question or answer, is "fact".',
   'Return an empty list only if you find nothing. Say "low" or "medium" confidence if unsure; your confidence is recorded for a person to see.',
-].join('\n');
+];
+const SYSTEM = SYSTEM_LINES.join('\n');
+const systemFor = (claimScope) =>
+  claimScope === 'answer-path' ? SYSTEM.replace(STRICT_CLAIMS, ANSWER_PATH_CLAIMS) : SYSTEM;
 
 const PARTS = [
   'type',
@@ -148,7 +178,9 @@ export function declaredFacts(item, standardResults = new Map()) {
   return [...own, ...results];
 }
 
-export function reviewPrompt(item, { standardResults } = {}) {
+export function reviewPrompt(item, { standardResults, claimScope } = {}) {
+  const scope = claimScopeOf(claimScope);
+  const answerPath = scope === 'answer-path';
   const shown = Object.fromEntries(
     PARTS.filter((k) => item[k] !== undefined).map((k) => [k, item[k]]),
   );
@@ -210,7 +242,13 @@ export function reviewPrompt(item, { standardResults } = {}) {
     typeof item.hint === 'string' && item.hint.trim() !== ''
       ? [
           '',
-          `The hint is a method nudge, not a statement of the specification. ${engine} Judge the hint against ${checked ?? 'the quoted sources'}${checked ? ' and the quoted sources' : ''}. Report a problem only if the hint reveals the answer (wording), is not consistent with ${checked ?? 'the item'} (factual_error), is not mathematically correct and suitable for the age group (factual_error or wording), or makes a new factual claim that ${checked ? 'the checked work does not show' : 'the quoted sources do not support'}; a new factual claim needs a quoted source like any other (unsupported_claim), even if the explanation repeats it. Do not report a hint as outside_specification or unsupported_claim only because its method is not described in the quoted sources. A method, picture or mnemonic in it is a strategy, not a claim, but most rely on a fact: if you list it, set content to "strategy" and put the fact it relies on in fact, leaving fact empty only if it relies on none.`,
+          `The hint is a method nudge, not a statement of the specification. ${engine} Judge the hint against ${checked ?? 'the quoted sources'}${checked ? ' and the quoted sources' : ''}. ${
+            answerPath
+              ? 'Report a problem only if the hint reveals the answer (wording), is not consistent with ' +
+                (checked ?? 'the item') +
+                ' (factual_error), or is not mathematically correct and suitable for the age group (factual_error or wording). A fact in the hint needs no quoted source, but check every fact in it for truth: report any you believe false or doubtful as factual_error. Do not report a hint as outside_specification only because its method is not described in the quoted sources.'
+              : `Report a problem only if the hint reveals the answer (wording), is not consistent with ${checked ?? 'the item'} (factual_error), is not mathematically correct and suitable for the age group (factual_error or wording), or makes a new factual claim that ${checked ? 'the checked work does not show' : 'the quoted sources do not support'}; a new factual claim needs a quoted source like any other (unsupported_claim), even if the explanation repeats it. Do not report a hint as outside_specification or unsupported_claim only because its method is not described in the quoted sources.`
+          } A method, picture or mnemonic in it is a strategy, not a claim, but most rely on a fact: if you list it, set content to "strategy" and put the fact it relies on in fact, leaving fact empty only if it relies on none.`,
         ]
       : [];
   // The explanation is never engine-checked: the reviewer checks it independently (Codex on #262).
@@ -218,7 +256,9 @@ export function reviewPrompt(item, { standardResults } = {}) {
     typeof item.explanation === 'string' && item.explanation.trim() !== ''
       ? [
           '',
-          'The explanation has not been checked by the maths engine. Check it yourself, step by step, as independently as the rest of the item: any factual claim in it needs a quoted source (unsupported_claim), and any step that gives a wrong value is a factual_error.',
+          answerPath
+            ? 'The explanation has not been checked by the maths engine. Check it yourself, step by step, as independently as the rest of the item: a fact in it needs no quoted source, but check every fact in it for truth and report any you believe false or doubtful as factual_error; any step that gives a wrong value is a factual_error.'
+            : 'The explanation has not been checked by the maths engine. Check it yourself, step by step, as independently as the rest of the item: any factual claim in it needs a quoted source (unsupported_claim), and any step that gives a wrong value is a factual_error.',
         ]
       : [];
   // any_order (#133): marking accepts reordered answers, so the reviewer must not ask for them.
@@ -285,7 +325,7 @@ export function reviewPrompt(item, { standardResults } = {}) {
         : `   "${c.quote ?? '(no quote yet)'}"`),
   );
   return {
-    system: SYSTEM,
+    system: systemFor(scope),
     prompt: [
       `Item:\n${JSON.stringify(shown, null, 2)}`,
       ...numbering,
@@ -316,28 +356,69 @@ function relied(item, numbers, standardResults) {
     });
 }
 
+// Lead, 2026-12-08 (limit 4): the reviewer copies the words of the backing that state the claim
+// (backing_quote); the pointer resolves only if those words are really in it. One normaliser, the
+// quote checker's (normaliseText: spacing, curly quotes, dashes and minus signs, ligatures); case
+// and words stay exact. At least MIN_BACKING_WORDS words, so a short common phrase cannot match.
+export const MIN_BACKING_WORDS = 3;
+const WORD_CHAR = /[\p{L}\p{N}_]/u;
+const DIGIT = /\p{N}/u;
+
+/** True if the copy of `wanted` at `at` in `source` starts and ends on whole words and numbers. */
+function wholeAt(source, wanted, at) {
+  const before = source[at - 1] ?? '';
+  const after = source[at + wanted.length] ?? '';
+  const afterNext = source[at + wanted.length + 1] ?? '';
+  const first = wanted[0];
+  const last = wanted[wanted.length - 1];
+  if (WORD_CHAR.test(first) && WORD_CHAR.test(before)) return false;
+  // A number starts at its sign, decimal point or thousands separator: "3" is not "-3" or "1.3".
+  if (DIGIT.test(first) && /[-.,]/.test(before)) return false;
+  if (WORD_CHAR.test(last) && WORD_CHAR.test(after)) return false;
+  // "1" does not end "1.5" or "1,500"; a full stop after a number still ends the sentence.
+  if (DIGIT.test(last) && /[.,]/.test(after) && DIGIT.test(afterNext)) return false;
+  return true;
+}
+
+function quotedIn(text, words) {
+  if (typeof text !== 'string' || typeof words !== 'string') return false;
+  const wanted = normaliseText(words).replace(/\.$/, '');
+  if (wanted.split(' ').filter(Boolean).length < MIN_BACKING_WORDS) return false;
+  const source = normaliseText(text);
+  for (let at = source.indexOf(wanted); at !== -1; at = source.indexOf(wanted, at + 1)) {
+    if (wholeAt(source, wanted, at)) return true;
+  }
+  return false;
+}
+
 /**
  * What a problem's backed_by points at on this item, as an audit label ("declared_fact 2"), or
- * null if the pointer is missing or does not resolve. A quoted source needs quoted text: a
- * citation by location only never backs a claim.
+ * null if the pointer is missing, does not resolve, or does not contain the problem's
+ * backing_quote. A quoted source needs quoted text: a citation by location only never backs a
+ * claim. With `strategy`, only a verified standard result the item relies on can back it.
  */
-export function backing(item, problem, { standardResults } = {}) {
+export function backing(item, problem, { standardResults, strategy = false } = {}) {
   const ref = problem.backed_ref;
+  const words = problem.backing_quote;
   const inRange = (list) => Number.isInteger(ref) && ref >= 1 && ref <= list.length;
+  if (strategy && problem.backed_by !== 'declared_fact') return null;
   switch (problem.backed_by) {
     case 'declared_fact': {
       const facts = declaredFacts(item, standardResults);
       if (!inRange(facts)) return null;
       const f = facts[ref - 1];
+      if ((strategy && !f.resultId) || !quotedIn(f.statement, words)) return null;
       return f.resultId
         ? `declared_fact ${ref} (standard result ${f.resultId})`
         : `declared_fact ${ref}`;
     }
-    case 'definition':
-      return item.needs_human_approval && definitionOf(item) ? 'definition' : null;
+    case 'definition': {
+      const definition = item.needs_human_approval ? definitionOf(item) : null;
+      return definition && quotedIn(definition, words) ? 'definition' : null;
+    }
     case 'engine_record':
       return (item.verification?.checks ?? []).some(
-        (c) => c.name === 'maths-engine' && c.result === 'pass',
+        (c) => c.name === 'maths-engine' && c.result === 'pass' && quotedIn(c.notes, words),
       )
         ? 'engine_record'
         : null;
@@ -345,8 +426,8 @@ export function backing(item, problem, { standardResults } = {}) {
       const citations = item.citations ?? [];
       if (!inRange(citations)) return null;
       const c = citations[ref - 1];
-      const quote = typeof c.quote === 'string' ? c.quote.trim() : '';
-      return c.source_type !== 'location' && quote !== '' ? `quoted_source ${ref}` : null;
+      if (c.source_type === 'location') return null;
+      return quotedIn(c.quote, words) ? `quoted_source ${ref}` : null;
     }
     default:
       return null;
@@ -357,14 +438,15 @@ export function backing(item, problem, { standardResults } = {}) {
 export async function runAdversarialReview(
   item,
   provider,
-  { now = () => new Date(), standardResults } = {},
+  { now = () => new Date(), standardResults, claimScope } = {},
 ) {
+  const scope = claimScopeOf(claimScope);
   const {
     output,
     modelVersion,
     responseId = null,
   } = await provider.complete({
-    ...reviewPrompt(item, { standardResults }),
+    ...reviewPrompt(item, { standardResults, claimScope: scope }),
     schema: REVIEW_SCHEMA,
     schemaName: 'adversarial_review',
   });
@@ -397,8 +479,14 @@ export async function runAdversarialReview(
   const needsSource = (p) =>
     (p.kind === 'unsupported_claim' && !pureComputation(p) && !bareStrategy(p)) ||
     (p.kind === 'computation' && !pureComputation(p));
-  const backed = (p) => needsSource(p) && backing(item, p, { standardResults }) !== null;
-  const exempt = (p) => pureComputation(p) || bareStrategy(p) || backed(p);
+  const backs = (p) => backing(item, p, { standardResults, strategy: content(p) === 'strategy' });
+  const backed = (p) => needsSource(p) && backs(p) !== null;
+  // Answer-path mode (owner approved 2026-12-08): in the hint and the explanation a claim needs
+  // no quote. Only the sourcing kinds are let through; a false, doubtful, wrong or badly worded
+  // hint still counts.
+  const acceptedUnquoted = (p) =>
+    scope === 'answer-path' && needsSource(p) && strategyPart(p) && !backed(p);
+  const exempt = (p) => pureComputation(p) || bareStrategy(p) || backed(p) || acceptedUnquoted(p);
   const problems = listed.filter((p) => !exempt(p));
   const label = (p) => (content(p) === 'fact' ? p.kind : content(p));
   const notCounted = listed.filter(exempt).map((p) => {
@@ -407,7 +495,8 @@ export async function runAdversarialReview(
     if (pureComputation(p))
       return `not counted: ${p.kind} (${p.part}) computation: ${p.description}`;
     if (bareStrategy(p)) return `not counted: strategy (${p.part}): ${p.description}`;
-    return `not counted: ${label(p)} (${p.part})${encodes(p)} backed by ${backing(item, p, { standardResults })}: ${p.description}`;
+    if (acceptedUnquoted(p)) return `accepted without a quote (${p.part}): ${p.description}`;
+    return `not counted: ${label(p)} (${p.part})${encodes(p)} backed by ${backs(p)} ("${p.backing_quote.replace(/\s+/g, ' ').trim()}"): ${p.description}`;
   });
   // A review with no counted problems passes whatever its stated confidence (lead ruling
   // 2026-12-01); the confidence is recorded for the person who approves the item.
@@ -444,6 +533,7 @@ export async function runAdversarialReview(
         ...notCounted,
         ...relied(item, reliedOn, standardResults),
         ...(confidence === 'high' ? [] : [`confidence ${confidence}`]),
+        ...(scope === 'strict' ? [] : [`claim scope ${scope}`]),
       ].join('; '),
     },
   };
@@ -458,11 +548,11 @@ export async function runAdversarialReview(
 export async function runReviewTwice(
   item,
   provider,
-  { now = () => new Date(), standardResults } = {},
+  { now = () => new Date(), standardResults, claimScope } = {},
 ) {
   const runs = [];
   for (let i = 0; i < 2; i += 1)
-    runs.push(await runAdversarialReview(item, provider, { now, standardResults }));
+    runs.push(await runAdversarialReview(item, provider, { now, standardResults, claimScope }));
   const { result, notes, tool_version } = combineRuns(
     runs.map((r) => ({
       passed: r.result === 'pass',

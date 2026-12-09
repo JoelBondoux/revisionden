@@ -1,6 +1,7 @@
 {
   "name": "revisionden",
   "private": true,
+  "license": "UNLICENSED",
   "version": "0.1.0",
   "description": "RevisionDen: a family revision tutor for GCSE and A-Level.",
   "packageManager": "pnpm@10.28.0",
@@ -30,6 +31,8 @@
     "content:exact-check": "node scripts/verify/exact/exact-check.mjs",
     "content:audit": "node scripts/verify/audit.mjs",
     "content:results": "node scripts/verify/results-cli.mjs",
+    "content:fact-rows": "node scripts/verify/fact-rows-cli.mjs",
+    "content:fact-quote-check": "node scripts/verify/fact-quote-check-cli.mjs",
     "evals": "node evals/run.mjs"
   },
   "devDependencies": {

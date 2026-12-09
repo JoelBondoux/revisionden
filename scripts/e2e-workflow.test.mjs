@@ -156,7 +156,7 @@ const allWorkflows = () => {
     .map((f) => ({ name: f, text: readFileSync(new URL(f, dir), 'utf8') }));
 };
 
-test('every Playwright system install in every workflow is retried, so a flaky apt mirror does not fail the run (G15)', () => {
+test('every Playwright system install in every workflow is retried with a time limit per attempt, so a flaky or stalled apt mirror does not fail the run (G15, G17)', () => {
   // security.ubuntu.com sometimes drops the connection mid-download ("Could not wait for server
   // fd", apt exit 100), failing `playwright install --with-deps` (staging release #588, train #601).
   let installs = 0;
@@ -165,7 +165,7 @@ test('every Playwright system install in every workflow is retried, so a flaky a
       installs += 1;
       assert.match(
         line,
-        /run: bash scripts\/retry\.sh 3 20 pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
+        /run: bash scripts\/retry\.sh 3 20 --timeout 240 --before-retry 'bash scripts\/apt-unstick\.sh' pnpm --filter @revisionden\/e2e exec playwright install --with-deps chromium$/,
         `${name}: ${line.trim()}`,
       );
     }
@@ -203,6 +203,107 @@ test('before every Playwright system install, apt fetches from the runner Azure 
       assert.match(before, /- name: Fetch Ubuntu packages from the runner mirror/, name);
       assert.match(before, /security\\?\.ubuntu\\?\.com.*azure\.archive\.ubuntu\.com/, name);
       assert.match(before, /Acquire::Retries "5"/, name);
+      // A stalled connection hangs apt instead of failing it; make apt give up after 30s (G17).
+      assert.match(before, /Acquire::http::Timeout "30"/, name);
+      // A stopped attempt can leave root's apt-get running (timeout's signal may not reach it
+      // through sudo); the retry waits up to 120s for the dpkg lock instead of failing on it (G17).
+      assert.match(before, /DPkg::Lock::Timeout "120"/, name);
+      // AWS-hosted runners list a per-region EC2 mirror in /etc/apt/apt-mirrors.txt that ran at
+      // 24 kB/s on #691 (contrast shard 3/4); the Azure mirror ran at 1.6 MB/s there (G18).
+      assert.match(
+        before,
+        /ec2\\?\.archive\\?\.ubuntu\\?\.com#http:\/\/azure\.archive\.ubuntu\.com/,
+        name,
+      );
+      assert.match(before, /\/etc\/apt\/apt-mirrors\.txt/, name);
     });
   }
+});
+
+test('the retry helper ends an attempt that runs past --timeout and retries it, so a stalled download cannot hang the job (G17)', () => {
+  // 2026-12-08: shards were cancelled at the 15-minute job limit with apt stuck mid-download
+  // ("Get: ... libasound2t64"); a hang is not a failure, so retry.sh never retried.
+  const dir = mkdtempSync(join(tmpdir(), 'retry-timeout-'));
+  const script = new URL('./retry.sh', import.meta.url).pathname;
+  const counter = join(dir, 'n');
+  // Hangs on the first run, passes on the second.
+  const stallsOnce = `n=$(cat ${counter} 2>/dev/null || echo 0); n=$((n+1)); echo $n > ${counter}; [ $n -ge 2 ] || sleep 30`;
+  const started = Date.now();
+  execFileSync('bash', [script, '2', '0', '--timeout', '1', 'bash', '-c', stallsOnce], {
+    stdio: 'pipe',
+  });
+  assert.equal(readFileSync(counter, 'utf8').trim(), '2');
+  assert.ok(Date.now() - started < 15000, 'the stalled attempt was cut off');
+
+  writeFileSync(counter, '0');
+  const alwaysStalls = `n=$(cat ${counter}); echo $((n+1)) > ${counter}; sleep 30`;
+  assert.throws(
+    () =>
+      execFileSync('bash', [script, '2', '0', '--timeout', '1', 'bash', '-c', alwaysStalls], {
+        stdio: 'pipe',
+      }),
+    (error) => error.status === 124,
+  );
+  assert.equal(readFileSync(counter, 'utf8').trim(), '2');
+});
+
+test('the retry helper runs --before-retry between attempts only, so a stopped attempt can be cleared up first (G18)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'retry-before-'));
+  const script = new URL('./retry.sh', import.meta.url).pathname;
+  const counter = join(dir, 'n');
+  const log = join(dir, 'log');
+  const failsTwice = `n=$(cat ${counter} 2>/dev/null || echo 0); n=$((n+1)); echo $n > ${counter}; echo try$n >> ${log}; [ $n -ge 3 ]`;
+  execFileSync(
+    'bash',
+    [
+      script,
+      '3',
+      '0',
+      '--timeout',
+      '5',
+      '--before-retry',
+      `echo clean >> ${log}`,
+      'bash',
+      '-c',
+      failsTwice,
+    ],
+    { stdio: 'pipe' },
+  );
+  assert.deepEqual(readFileSync(log, 'utf8').trim().split('\n'), [
+    'try1',
+    'clean',
+    'try2',
+    'clean',
+    'try3',
+  ]);
+});
+
+test('apt-unstick kills a leftover apt, repairs dpkg and moves apt (sources and mirror list) to another Ubuntu mirror (G18)', () => {
+  // Merge batch #690: a stopped attempt left root's apt-get (pid 2656) stuck on a stalled
+  // us-east-1.ec2.archive.ubuntu.com download, holding the dpkg lock, so both retries failed.
+  const dir = mkdtempSync(join(tmpdir(), 'unstick-'));
+  const script = new URL('./apt-unstick.sh', import.meta.url).pathname;
+  writeFileSync(join(dir, 'ubuntu.sources'), 'URIs: mirror+file:/etc/apt/apt-mirrors.txt\n');
+  const mirrors = join(dir, 'apt-mirrors.txt');
+  writeFileSync(mirrors, 'http://us-east-1.ec2.archive.ubuntu.com/ubuntu/\tpriority:1\n');
+  const calls = join(dir, 'calls');
+  const fake = join(dir, 'fake-sudo');
+  // Logs every command; runs sed for real so the mirror rewrite can be checked.
+  writeFileSync(
+    fake,
+    `#!/usr/bin/env bash\necho "$*" >> ${calls}\n[ "$1" = sed ] && "$@"\nexit 0\n`,
+  );
+  execFileSync('chmod', ['+x', fake]);
+  execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
+  const ran = readFileSync(calls, 'utf8');
+  assert.match(ran, /pkill -9 -x apt-get/);
+  // The pattern must not match pkill's own command line, or pkill kills itself (#691 log).
+  assert.match(ran, /pkill -9 -f \/usr\/lib\/apt\/method\[s\]\//);
+  assert.match(ran, /dpkg --configure -a/);
+  const after = readFileSync(mirrors, 'utf8');
+  assert.doesNotMatch(after, /ec2\.archive/);
+  assert.match(after, /http:\/\/azure\.archive\.ubuntu\.com\/ubuntu\//);
+  // A second stall, now on the Azure mirror, moves on to the main archive.
+  execFileSync('bash', [script, dir], { env: { ...process.env, SUDO: fake } });
+  assert.match(readFileSync(mirrors, 'utf8'), /http:\/\/archive\.ubuntu\.com\/ubuntu\//);
 });

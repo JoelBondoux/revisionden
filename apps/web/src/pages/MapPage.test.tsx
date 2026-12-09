@@ -228,6 +228,20 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
     expect(screen.queryByRole('button', { name: /meanwhile/ })).not.toBeInTheDocument();
   });
 
+  // W35 (lead ruling): a coming-soon subject may already have its topic tree (every topic locked,
+  // no questions yet). Show the notice only; drawing a map of locked topics helps no one.
+  it('shows only the notice, not a map of locked topics, while the subject is coming soon', async () => {
+    mapsBySubject({ default: { ...comingSoon, units: topicMap.units, subjects } });
+    const { container } = renderRoute('/map');
+    expect(
+      await screen.findByText('Questions for Chemistry are on their way.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Number' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Your path' })).not.toBeInTheDocument();
+    expect(container.querySelector('.wiggly-map')).toBeNull();
+    expect(screen.getByRole('button', { name: /, change subject$/ })).toBeInTheDocument();
+  });
+
   it('changes subject from the subject button, through Your subjects to Subject selection', async () => {
     const asked = mapsBySubject({
       default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects },
@@ -291,6 +305,30 @@ describe('Topic map for subjects with no questions yet (RD-MBXKTC)', () => {
       '/settings#my-subjects',
     );
     expect(picker).toHaveTextContent('Curious about another subject? Try one just for fun.');
+  });
+
+  it('labels a science reached through Combined Science in Subject selection (W36)', async () => {
+    const combined = [
+      { subjectId: 'gcse-maths', subject: 'Maths', hasContent: true },
+      {
+        subjectId: 'gcse-physics',
+        subject: 'Physics',
+        hasContent: true,
+        course: 'gcse-combined-science',
+      },
+    ];
+    mapsBySubject({
+      default: { ...topicMap, subjectId: 'gcse-maths', status: 'ready', subjects: combined },
+    });
+    renderRoute('/map');
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Maths · Higher, change subject' }),
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Your subjects' });
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Add or change subjects' }));
+    const picker = await screen.findByRole('region', { name: 'Pick a subject' });
+    expect(within(picker).getByRole('button', { name: 'Physics Combined Science' })).toBeVisible();
+    expect(within(picker).getByRole('button', { name: 'Maths' })).toBeVisible();
   });
 
   it('goes back from Subject selection without changing anything', async () => {

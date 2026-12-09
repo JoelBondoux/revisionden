@@ -12,10 +12,13 @@ const content = await loadContent(CONTENT);
 
 const DFE_SINGLE =
   'https://assets.publishing.service.gov.uk/media/5cd2b951ed915d50c208b4d5/GCSE_single_science_updated_May_2019.pdf';
+const DFE_COMBINED =
+  'https://assets.publishing.service.gov.uk/media/5cd2b8b4ed915d50b6c44ffa/Combined_science_GCSE_updated_May_2019.pdf';
 
 // Counted from the DfE single-science document: one leaf per bullet under "GCSE <subject>
 // specifications should require students to". higher = wholly underlined bullets; split = partly
-// underlined bullets; separate = bullets that are not in the DfE combined-science document.
+// underlined bullets; separate = bullets that are not in the DfE combined-science document;
+// combinedOnly = leaves for a bullet that is only in the DfE combined-science document.
 const SCIENCES = [
   {
     subject: 'gcse-physics',
@@ -31,6 +34,7 @@ const SCIENCES = [
     separate: 36,
     // 3.3.3: Combined has only the first half; the Higher half is separate-only.
     separatePoints: ['gcse-physics-3-3-3-lp-higher'],
+    combinedOnly: [],
   },
   {
     subject: 'gcse-chemistry',
@@ -47,6 +51,7 @@ const SCIENCES = [
     separate: 43,
     // 2.5.4: Combined stops at atoms; nanoparticles are separate-only.
     separatePoints: ['gcse-chemistry-2-5-4-lp-separate'],
+    combinedOnly: [],
   },
   {
     subject: 'gcse-biology',
@@ -55,11 +60,14 @@ const SCIENCES = [
     tree: 'gcse-biology-aqa',
     letter: 'B',
     topics: 7,
-    leaves: 143,
+    // 143 bullets of the single-science document, and one that is only in the combined one.
+    leaves: 144,
     higher: 21,
     partHigher: ['gcse-biology-4-3-2'],
     separate: 36,
     separatePoints: [],
+    // 6.6.7: "understand and use percentiles" is under Ecosystems only in the combined document.
+    combinedOnly: ['gcse-biology-6-6-7'],
   },
 ];
 
@@ -119,7 +127,8 @@ for (const s of SCIENCES) {
       const [c] = node.citations;
       assert.equal(c.source_type, 'dfe_subject_content', node.id);
       assert.equal(c.publisher, 'Department for Education', node.id);
-      assert.equal(c.url, DFE_SINGLE, node.id);
+      // A Combined-only leaf quotes the combined-science document, the only one that has it.
+      assert.equal(c.url, node.combined_only ? DFE_COMBINED : DFE_SINGLE, node.id);
       assert.ok(c.quote && c.quote.length > 10, `${node.id} needs its DfE quote`);
       assert.match(c.location, /\(pages? \d+/, node.id);
       assert.deepEqual(c.supports, ['topic'], node.id);
@@ -153,8 +162,63 @@ for (const s of SCIENCES) {
       points.filter((p) => p.separate_only).map((p) => p.id),
       s.separatePoints,
     );
+    assert.deepEqual(
+      nodes.filter((n) => n.combined_only).map((n) => n.id),
+      s.combinedOnly,
+    );
+    assert.equal(
+      tree.data.combined_specification?.url,
+      s.combinedOnly.length ? DFE_COMBINED : undefined,
+      'only a tree with a Combined-only leaf names the combined document',
+    );
   });
 }
+
+// Combined Science (S8; schema by S5, #712). The owner supplied the course by hand: AQA "Combined
+// Science: Trilogy", code 8464. It has no tree of its own: its view is the three science trees
+// without their separate-only leaves, plus the one Combined-only leaf.
+test('Combined Science is a double award for AQA 8464 that draws on the three sciences', () => {
+  const subject = content.subjects.find((x) => x.data.id === 'gcse-combined-science');
+  assert.ok(subject, 'content/subjects should hold gcse-combined-science');
+  assert.deepEqual(subject.data, {
+    id: 'gcse-combined-science',
+    name: 'Combined Science',
+    level: 'GCSE',
+    award: 'double',
+    draws_on: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+    boards: [{ board: 'aqa', spec_code: '8464', tiers: ['foundation', 'higher'] }],
+  });
+  assert.equal(
+    content.topicTrees.some((t) => t.data.subject === 'gcse-combined-science'),
+    false,
+    'Combined Science has no tree of its own',
+  );
+});
+
+test('the Combined view has 313 leaves: 312 shared with the separate sciences and one of its own', () => {
+  const inCombined = { 'gcse-biology': 108, 'gcse-chemistry': 118, 'gcse-physics': 87 };
+  let total = 0;
+  for (const s of SCIENCES) {
+    const tree = content.topicTrees.find((t) => t.data.id === s.tree);
+    const kept = leaves(tree.data.topics).filter(({ node }) => !node.separate_only);
+    assert.equal(kept.length, inCombined[s.subject], s.name);
+    total += kept.length;
+  }
+  assert.equal(total, 313);
+});
+
+test('the separate view of each science never shows a Combined-only leaf, and no leaf is both', () => {
+  for (const s of SCIENCES) {
+    const tree = content.topicTrees.find((t) => t.data.id === s.tree);
+    const all = leaves(tree.data.topics).map(({ node }) => node);
+    assert.equal(
+      all.filter((n) => n.combined_only && n.separate_only).length,
+      0,
+      `${s.name}: a leaf cannot be both Combined-only and separate-only`,
+    );
+    assert.equal(all.filter((n) => !n.combined_only).length, s.leaves - s.combinedOnly.length);
+  }
+});
 
 // Physics equations (S8): DfE Appendix 1, "Equations in physics", as shared standard results on
 // the quote route. List (a) is recalled (19 equations), list (b) is selected from a list (9).
@@ -194,7 +258,8 @@ test('the physics standard results are the 28 DfE Appendix 1 equations, quoted a
 // formulas, so each formula is a definition for the owner's individual approval; the one number
 // the DfE does give (24 dm3) is a quote. Relative atomic masses are "taken as" values, rounded
 // by us, citing CIAAW by page only; the Avogadro constant cites BIPM. Nothing from iupac.org.
-test('the chemistry standard results: definitions, one DfE quote, and cited constants, all draft', () => {
+// The owner signed off all 22 on 2026-12-08 and gave the chlorine wording; the lead recorded it.
+test('the chemistry standard results: definitions, one DfE quote, and cited constants, signed off by the owner', () => {
   const file = content.standardResults.find((r) => r.data.subject === 'gcse-chemistry');
   assert.ok(file, 'content/standard-results/gcse-chemistry.json should exist');
   const results = file.data.results;
@@ -204,8 +269,11 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
   assert.equal(byRoute('definition').length, 21);
   for (const r of results) {
     assert.match(r.id, /^gcse-chemistry-result-[a-z0-9-]+$/);
-    assert.equal(r.verification.status, 'draft', r.id);
-    assert.ok(!r.verification.checks.some((c) => c.name === 'human-approval'), r.id);
+    assert.equal(r.verification.status, 'verified', r.id);
+    const approvals = r.verification.checks.filter((c) => c.name === 'human-approval');
+    assert.equal(approvals.length, 1, r.id);
+    assert.equal(approvals[0].tool, 'human:owner', r.id);
+    assert.equal(approvals[0].result, 'pass', r.id);
     assert.ok(r.citations?.length >= 1, `${r.id} cites its source`);
     assert.doesNotMatch(JSON.stringify(r.citations), /iupac\.org|aqa\.org\.uk/i, r.id);
     if (r.route === 'definition') assert.equal(r.needs_human_approval, true, r.id);
@@ -221,8 +289,15 @@ test('the chemistry standard results: definitions, one DfE quote, and cited cons
     assert.equal(new URL(c.url).hostname, 'www.ciaaw.org', r.id);
     assert.equal(c.quote, undefined, `${r.id}: CIAAW is cited, never quoted`);
     assert.match(r.statement, /is taken as \d+(\.5)?[,.]/, r.id);
-    assert.match(r.statement, /rounded by RevisionDen/, r.id);
+    // Chlorine carries the owner's own wording, which makes no rounding claim.
+    if (r.id !== 'gcse-chemistry-result-ar-chlorine')
+      assert.match(r.statement, /rounded by RevisionDen/, r.id);
   }
+  const chlorine = results.find((r) => r.id === 'gcse-chemistry-result-ar-chlorine');
+  assert.equal(
+    chlorine.statement,
+    "For GCSE calculations, chlorine's relative atomic mass is taken as 35.5.",
+  );
   const avogadro = results.find((r) => r.id === 'gcse-chemistry-result-avogadro-constant');
   assert.equal(new URL(avogadro.citations[0].url).hostname, 'www.bipm.org');
   assert.match(avogadro.statement, /6\.02214076 × 10\^23/);
