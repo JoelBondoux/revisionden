@@ -1,6 +1,6 @@
 # Design note: content schema for Combined Science
 
-Status: **agreed design, docs only** (S5, 2026-12-08; lead rulings 2026-12-08 in section 6). Nothing here is built yet; the schema and validator change is S5's next piece. It answers the S5 row of
+Status: **agreed design, docs only** (S5, 2026-12-08; lead rulings 2026-12-08 in section 6). Sections 1 and 2 (schema and validator rules) are built in #712 (`content/schemas`, `scripts/content/validate.mjs`); the views (section 3) and sections 4 and 5 are for F, W and S8. It answers the S5 row of
 "What others would need to change" in `docs/design/combined-science.md` (S8, #678 and #681), which
 this note assumes: one Combined view drawn from the three science trees, Trilogy 8464 shown as
 "Combined Science", one tier for the whole qualification, paired grades 1-1 to 9-9, and Combined
