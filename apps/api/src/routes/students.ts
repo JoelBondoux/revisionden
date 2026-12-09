@@ -12,6 +12,7 @@ import type { AppEnv } from '../context';
 import { ApiError } from '../errors';
 import { requireFamilyStudent } from '../families';
 import { isUniqueViolation, readJson } from '../http';
+import { refuseStudyClash } from '../learning/course-view';
 
 type StudentRow = typeof students.$inferSelect;
 type EnrolmentRow = typeof enrolments.$inferSelect;
@@ -108,6 +109,13 @@ export function studentRoutes(db: Database) {
       tier: input.tier,
       specVersion: input.specVersion ?? null,
     };
+    // F40: only a new enrolment (a study subject by default) can clash; a replaced one keeps
+    // its kind, and an existing pair is left working.
+    const [existing] = await db
+      .select({ subjectId: enrolments.subjectId })
+      .from(enrolments)
+      .where(and(eq(enrolments.studentId, student.id), eq(enrolments.subjectId, input.subjectId)));
+    if (!existing) await refuseStudyClash(db, student.id, input.subjectId);
     const [row] = await db
       .insert(enrolments)
       .values({ studentId: student.id, subjectId: input.subjectId, ...values })

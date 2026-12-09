@@ -14,6 +14,7 @@ export function fakeOnboardingApi(overrides: Partial<OnboardingApi> = {}): Onboa
     verifyLink: vi.fn(),
     updateChildSubject: vi.fn(),
     getChildSubjects: vi.fn(async () => []),
+    getSubjectViews: vi.fn(async () => []),
     addChildSubject: vi.fn(),
     removeChildSubject: vi.fn(async () => undefined),
     getMySubjects: vi.fn(async () => ({ enrolments: [], toCheckLater: 0 })),

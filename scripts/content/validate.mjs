@@ -5,6 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -22,6 +23,7 @@ const FOLDERS = {
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
   standardResults: 'standard-results',
+  factTables: 'fact-tables',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -31,6 +33,7 @@ const SCHEMA_FOR = {
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
   standardResults: 'standardResults',
+  factTables: 'factTable',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
@@ -76,6 +79,7 @@ export async function loadContent(root) {
     diagrams: [],
     learnLinks: [],
     standardResults: [],
+    factTables: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -801,6 +805,10 @@ function versioned(content) {
   for (const { file, data } of content.standardResults ?? []) {
     for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
   }
+  // So is each fact row, by its row id.
+  for (const { file, data } of content.factTables ?? []) {
+    for (const r of data.rows ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -1099,6 +1107,7 @@ export async function validateContent(content, { checkMaths, validators = create
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
+    ...factTableErrors(content, { citationRuleErrors }),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);

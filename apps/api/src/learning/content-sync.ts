@@ -41,6 +41,8 @@ export interface ContentSubject {
   id: string;
   /** Subjects whose topic trees make up this subject's view, in display order. */
   draws_on?: string[];
+  /** F40: `double` for a double-award qualification (GCSE Combined Science). */
+  award?: string;
   [key: string]: unknown;
 }
 
@@ -357,10 +359,15 @@ async function syncSubjectViews(db: Database, subjects: readonly ContentSubject[
     .delete(subjectViews)
     .where(kept.length > 0 ? notInArray(subjectViews.subjectId, kept) : undefined);
   for (const view of views) {
+    // F40: only a double award is stored; any other value is no award (single).
+    const award = view.award === 'double' ? 'double' : null;
     await db
       .insert(subjectViews)
-      .values({ subjectId: view.id, drawsOn: view.draws_on })
-      .onConflictDoUpdate({ target: subjectViews.subjectId, set: { drawsOn: view.draws_on } });
+      .values({ subjectId: view.id, drawsOn: view.draws_on, award })
+      .onConflictDoUpdate({
+        target: subjectViews.subjectId,
+        set: { drawsOn: view.draws_on, award },
+      });
   }
 }
 
