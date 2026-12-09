@@ -1258,7 +1258,7 @@ Tags: #product #rules #limits #defaults
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet).
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Nineteen from 2026-12-09: two draft engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°), both citing DfE G3 page 9, quote-checked and engine-proved, waiting for the owner's sign-off, and relied on by g3-0105 and g3-0112.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
