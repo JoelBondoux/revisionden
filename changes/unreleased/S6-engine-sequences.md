@@ -5,3 +5,4 @@
 ### Fixed
 
 - S6 (maths engine, sequences and series): work that grows without limit is refused at once instead of running for minutes (a rule that squares a fraction, a sum of thousands of roots, exact values past 2000 digits), and "increasing" or "decreasing" is no longer attempted for terms with sin, cos or tan, where it cannot be proved.
+- S6 (maths engine, sequences and series): three wrong passes closed by reading what is written, not what it simplifies to. A binomial expression must have the form (a + bx)^n as written ((1 + 2x^2/x)^3 is refused); a binomial answer must be defined wherever the expansion is used (8x^4/x is not 8x^3); and a formula answer in n must be defined at every term ((4n - 1)(n - 2)/(n - 2) fails).

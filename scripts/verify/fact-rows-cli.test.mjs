@@ -1,0 +1,143 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { run } from './fact-rows-cli.mjs';
+
+const row = (id, extra = {}) => ({
+  id,
+  statement: `Statement ${id}.`,
+  tier: 'foundation',
+  source_route: 'curriculum',
+  status: 'draft',
+  citations: [{ role: 'scope', quote: 'a line from the subject content' }],
+  checks: [],
+  ...extra,
+});
+const PRICES = {
+  'openai:m-o': { input_per_million: 1, output_per_million: 4 },
+  'gemini:m-g': { input_per_million: 2, output_per_million: 8 },
+};
+const NOW = () => new Date('2026-12-08T17:00:00Z');
+
+async function setup(rows, { prices = PRICES, ledger } = {}) {
+  const dir = await mkdtemp(join(tmpdir(), 'fact-rows-'));
+  const files = {
+    rows: join(dir, 'rows.json'),
+    prices: join(dir, 'prices.json'),
+    ledger: join(dir, 'spend.json'),
+  };
+  await writeFile(files.rows, JSON.stringify({ rows }));
+  if (prices) await writeFile(files.prices, JSON.stringify(prices));
+  if (ledger) await writeFile(files.ledger, JSON.stringify(ledger));
+  const lines = [];
+  const calls = [];
+  const providerFor = (name) => ({
+    provider: name,
+    model: name === 'openai' ? 'm-o' : 'm-g',
+    async complete() {
+      calls.push(name);
+      return {
+        output: { verdict: 'correct', in_scope: true, reason: 'Fine.' },
+        modelVersion: 'v1',
+        responseId: `${name}-1`,
+        usage: { inputTokens: 200, outputTokens: 50 },
+      };
+    },
+  });
+  const deps = { out: (l) => lines.push(l), err: (l) => lines.push(l), now: NOW, providerFor };
+  const args = ['--rows', files.rows, '--prices', files.prices, '--ledger', files.ledger];
+  return { files, lines, calls, deps, args };
+}
+const json = async (p) => JSON.parse(await readFile(p, 'utf8'));
+
+test('without --paid it only reports: row count, estimate and spend so far, and calls no model', async () => {
+  const s = await setup([row('a'), row('b'), row('c', { source_route: 'official' })]);
+  const code = await run(s.args, s.deps);
+  assert.equal(code, 0);
+  const text = s.lines.join('\n');
+  assert.match(text, /Dry run/);
+  assert.match(text, /2 rows to check/);
+  assert.match(text, /Estimated cost: \$0\.0\d+/);
+  assert.match(text, /Spent so far: \$0\.00 of \$5\.00/);
+  assert.equal(s.calls.length, 0);
+  assert.deepEqual((await json(s.files.rows)).rows[0].checks, []);
+  await assert.rejects(readFile(s.files.ledger));
+});
+
+test('with --paid it writes both checks onto each row and records the spend', async () => {
+  const s = await setup([row('a'), row('b')]);
+  const code = await run([...s.args, '--paid'], s.deps);
+  assert.equal(code, 0);
+  const { rows } = await json(s.files.rows);
+  assert.deepEqual(
+    rows[0].checks.map((c) => `${c.name} ${c.result}`),
+    ['model-fact-check:openai pass', 'model-fact-check:gemini pass'],
+  );
+  const ledger = await json(s.files.ledger);
+  assert.ok(Math.abs(ledger.spent_usd - 0.0024) < 1e-9);
+  assert.equal(ledger.runs.length, 1);
+  assert.equal(ledger.runs[0].rows, 2);
+  assert.equal(ledger.runs[0].at, '2026-12-08T17:00:00Z');
+  assert.match(s.lines.join('\n'), /Spent this run: \$0\.0024/);
+  assert.equal(s.calls.length, 4);
+});
+
+test('a paid run is refused without prices, before any call', async () => {
+  const s = await setup([row('a')], { prices: null });
+  const code = await run([...s.args, '--paid'], s.deps);
+  assert.equal(code, 2);
+  assert.match(s.lines.join('\n'), /prices/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a paid run starts no row once the recorded spend has reached the budget', async () => {
+  const s = await setup([row('a')], { ledger: { spent_usd: 5, runs: [] } });
+  const code = await run([...s.args, '--paid'], s.deps);
+  assert.equal(code, 1);
+  assert.match(s.lines.join('\n'), /Stopped: the budget/);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a budget above the approved five dollars is refused', async () => {
+  const s = await setup([row('a')]);
+  assert.equal(await run([...s.args, '--paid', '--budget', '6'], s.deps), 2);
+  assert.equal(await run([...s.args, '--paid', '--budget', 'nan'], s.deps), 2);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a spend record that is not a number is refused rather than read as zero', async () => {
+  const s = await setup([row('a')], { ledger: { spent_usd: 'lots', runs: [] } });
+  assert.equal(await run([...s.args, '--paid'], s.deps), 2);
+  assert.equal(s.calls.length, 0);
+});
+
+test('a row sent back to the owner is reported and makes the exit code 1', async () => {
+  const s = await setup([row('a')]);
+  const base = s.deps.providerFor;
+  s.deps.providerFor = (name) => {
+    const p = base(name);
+    if (name !== 'gemini') return p;
+    return {
+      ...p,
+      complete: async () => ({
+        output: { verdict: 'check', in_scope: true, reason: 'Not sure.' },
+        modelVersion: 'v1',
+        responseId: 'g-1',
+        usage: { inputTokens: 200, outputTokens: 50 },
+      }),
+    };
+  };
+  const code = await run([...s.args, '--paid'], s.deps);
+  assert.equal(code, 1);
+  assert.match(s.lines.join('\n'), /BACK TO OWNER {2}a/);
+  const { rows } = await json(s.files.rows);
+  assert.equal(rows[0].checks[1].result, 'fail');
+});
+
+test('--limit checks only the first rows', async () => {
+  const s = await setup([row('a'), row('b'), row('c')]);
+  await run([...s.args, '--paid', '--limit', '1'], s.deps);
+  assert.equal(s.calls.length, 2);
+});

@@ -1,3 +1,7 @@
 ### Added
 
 - S6 (maths engine, A-Level): trigonometry verify methods, part A: `triangle` (the engine solves the triangle, choosing the sine rule, cosine rule or area formula itself; the ambiguous case must say which triangle), `sector` (arc length, sector area, perimeter and segment area in radians or degrees) and `trig_graph` (period, amplitude, greatest and least value of one sine, cosine or tangent wave). In `services/maths/app/trigonometry.py`; schema, validator and `docs/VERIFICATION.md` updated.
+
+### Fixed
+
+- S6 (maths engine, trigonometry): a graph function must be one plain wave as written. 3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) read as 3 + 2sin(x) but are not defined everywhere, and are now refused instead of being answered as if they were.

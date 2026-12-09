@@ -277,3 +277,24 @@ def test_the_work_is_closed_form_so_awkward_numbers_stay_quick():
                             "significant_figures": 3})
         assert not result["ok"] and not result["error"].startswith("could not check"), result
     assert time.monotonic() - start < 5
+
+
+# --- self-review for wrong passes (2026-12-09): what is written, not what it simplifies to -----
+
+@pytest.mark.parametrize("function", [
+    "3 + 2sin(x)*x/x", "3 + 2sin(x) + 0*tan(x)", "3 + 2sin(x)^2/sin(x)", "3 + 2sin(x) + 0/x",
+    "3 + 2sin(x)*sqrt(x)^2/x", "3 + 2sin(x) + 0*ln(x)", "3 + 2sin(x^2/x)",
+])
+def test_a_graph_must_be_one_plain_wave_as_written(function):
+    """Each of these reads as 3 + 2 sin(x), but as written is not defined everywhere, so its
+    greatest value is not simply 5: the check must refuse it, not answer for another function."""
+    message = error("trig_graph", function=function, unit="degrees", find="maximum", answer="5")
+    assert "as written" in message, message
+
+
+def test_plain_waves_written_in_ordinary_ways_still_pass():
+    assert ok("trig_graph", function="3 + 2sin(x)", unit="degrees", find="maximum", answer="5")
+    assert ok("trig_graph", function="sin(x)/2 - 1", unit="degrees", find="minimum", answer="-3/2")
+    assert ok("trig_graph", function="5cos((x + 30)/2)", unit="degrees", find="period",
+              answer="720")
+    assert ok("trig_graph", function="tan(2x)", unit="degrees", find="period", answer="90")
