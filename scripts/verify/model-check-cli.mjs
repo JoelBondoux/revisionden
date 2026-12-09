@@ -10,12 +10,14 @@
 // The review runs twice and passes only if both runs pass (lead ruling 2026-12-01, see
 // docs/VERIFICATION.md). --single-run runs it once for cheap exploration: that run is printed,
 // never recorded, so it can never mark an item as passed review.
+// --claim-scope answer-path (owner approved 2026-12-08; default strict) asks for
+// a quote only on the answer path: facts in the hint and explanation are checked for truth, unquoted.
 // This calls real models and costs money: it never runs in CI.
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { loadContent, loadStandardResults, statementHash } from '../content/validate.mjs';
-import { runAdversarialReview, runReviewTwice } from './adversarial-review.mjs';
+import { CLAIM_SCOPES, runAdversarialReview, runReviewTwice } from './adversarial-review.mjs';
 import { runBlindAnswer } from './blind-answer.mjs';
 import { runBlindMarking } from './blind-marking.mjs';
 import { runFactCheck } from './fact-check.mjs';
@@ -63,6 +65,7 @@ export async function run(argv, deps = {}) {
         review: { type: 'string' },
         write: { type: 'boolean' },
         'single-run': { type: 'boolean' },
+        'claim-scope': { type: 'string' },
         'fact-check': { type: 'string' },
         'fact-judge': { type: 'string' },
       },
@@ -78,6 +81,12 @@ export async function run(argv, deps = {}) {
     return 2;
   }
   const single = Boolean(values['single-run']);
+  // Lead, 2026-12-08 (owner approved 2026-12-08): which parts need a quote. Default strict.
+  const claimScope = values['claim-scope'] ?? 'strict';
+  if (!CLAIM_SCOPES.includes(claimScope) || (values['claim-scope'] && !values.review)) {
+    err(`--claim-scope takes ${CLAIM_SCOPES.join(' or ')} and needs --review <provider>.`);
+    return 2;
+  }
   if (single && !values.review) {
     err('--single-run needs --review <provider>.');
     return 2;
@@ -90,7 +99,11 @@ export async function run(argv, deps = {}) {
       ? [
           {
             name: 'adversarial-review',
-            run: single ? runAdversarialReview : runReviewTwice,
+            run: (item, provider, opts) =>
+              (single ? runAdversarialReview : runReviewTwice)(item, provider, {
+                ...opts,
+                claimScope,
+              }),
             explore: single,
             provider: providerFor(values.review),
           },
