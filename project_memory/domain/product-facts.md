@@ -142,6 +142,26 @@ Tags: #product #rules #limits #defaults
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
   in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
+- A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
+  `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
+  once, 1 to 79. Part A (1 to 16): relationships the DfE A-level document writes out, quote
+  route. Part B (17 to 33): signed-off GCSE equations an A-Level bullet needs; the DfE GCSE
+  equation list is the stating citation and the A-level document's "build on" paragraph the
+  scope citation (lead, 2026-12-09). Part C (34 to 39): constants from the BIPM SI Brochure
+  (c, h, e, k, standard gravity, 273.15 K): the exact value is kept and questions state a
+  three-figure value in their text; the owner approves both. Part D (40 to 79): equations the
+  DfE names by topic only, written by the build session, definition route, the owner approves
+  each. Part E (F1 to F57): A-Level-only flags for a person's check. Five equations not clearly
+  named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
+  masses and the molar gas constant have no permitted source: questions state the value in
+  their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
+  `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
+  y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
+  acceleration; three factors (mcΔθ); squares (circular motion, simple harmonic motion);
+  standard form with constants (pV = NkT, E = mc²); exponentials and cosine. From the standard
+  form batch on, a rounding and marking-tolerance rule is needed first. Nothing starts before
+  the equation list is signed off and standard results exist.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
