@@ -59,3 +59,21 @@ export function itemShownInCourse(
   const shownCombined = route.combined && !item.separateOnly;
   return shownSeparately || shownCombined;
 }
+
+/**
+ * Lead ruling (F40): a pupil takes Combined Science or the separate sciences, never both as study
+ * subjects. Returns the subjects in `others` that clash with `subjectId`: a combined subject and
+ * any subject it draws on clash, either way round. Callers pass study subjects only; interest is
+ * unaffected.
+ */
+export function courseClashes(
+  subjectId: string,
+  others: readonly string[],
+  views: SubjectViews,
+): string[] {
+  return others.filter(
+    (other) =>
+      other !== subjectId &&
+      (views.get(subjectId)?.includes(other) || views.get(other)?.includes(subjectId)),
+  );
+}

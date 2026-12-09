@@ -584,6 +584,8 @@ export const topics = pgTable(
 export const subjectViews = pgTable('subject_views', {
   subjectId: text('subject_id').primaryKey(),
   drawsOn: jsonb('draws_on').$type<string[]>().notNull(),
+  /** F40: the subject's award from content (`double` for GCSE Combined Science), else null. */
+  award: text('award'),
 });
 
 export const items = pgTable(
