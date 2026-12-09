@@ -187,7 +187,6 @@ def claim(text, **where):
     ("not parallel(row(M, 1)^T, row(M, 3)^T)", {"M": "[[1, 1, 1], [2, 2, 2], [1, -1, 0]]"}),
     ("1 = 2 or 2 = 2", {}),                      # either part proved is enough
     ("det(M) = 0 or det(M) = -2", {"M": "[[1, 2], [3, 4]]"}),
-    ("zero(2, 3) * zero(2, 3) != zero(2)", {}),  # something that is not defined equals nothing
 ])
 def test_a_true_claim_is_proved(text, where):
     assert claim(text, **where) is True
@@ -403,7 +402,7 @@ def test_a_value_that_is_not_a_number_is_not_defined_in_any_claim(text):
     assert decide(f"defined({text})") is False
     assert decide(f"not defined({text})") is True
     assert decide(f"{text} = {text}") is False
-    assert decide(f"{text} != {text}") is True
+    assert decide(f"{text} != {text}") is None
     for claim in [f"consistent({text}, [[1]])", f"parallel({text}, [[1]])", f"parallel([[1]], {text})"]:
         with pytest.raises(ValueError):
             decide(claim)
@@ -441,3 +440,22 @@ def test_every_letter_is_tried_with_a_value_of_its_own_however_many_letters_ther
         assert len(values) == count
         assert len(set(values)) == count
         assert all(value != 0 and value.is_rational for value in values)
+
+
+@pytest.mark.parametrize("claim", [
+    "inv([[1, 2], [2, 4]]) != [[1]]", "[[1]] != inv([[1, 2], [2, 4]])", "[[1/0]] != [[1]]",
+    "[[1, 2]] [[1, 2]] != [[1]]", "[[a - a]]^-1 != [[1]]", "det([[1, 2]]) != 3", "inv([[0]]) != inv([[0]])",
+    "zero(2, 3) * zero(2, 3) != zero(2)",
+])
+def test_not_equal_is_not_decided_when_a_side_does_not_exist(claim):
+    # "X is not Y" about an X that does not exist proves nothing: it cannot make the keyed option
+    # right, and it cannot make another option wrong. Say it with: not defined(X).
+    assert decide(claim) is None
+    keyed = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [[claim], ["1 = 2"]]}
+    other = {"id": "x", "kind": "matrix_choice", "answer": 0, "options": [["1 = 1"], [claim]]}
+    assert run_check(keyed)["ok"] is False and run_check(other)["ok"] is False
+
+
+@pytest.mark.parametrize("claim", ["inv([[1, 2], [2, 4]]) = [[1]]", "inv([[0]]) = inv([[0]])", "[[1/0]] = [[1/0]]"])
+def test_equal_is_false_when_a_side_does_not_exist(claim):
+    assert decide(claim) is False
