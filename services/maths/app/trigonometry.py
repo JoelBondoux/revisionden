@@ -13,7 +13,8 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
   or ``obtuse``.
 - ``trig_graph``: ``function`` of the form a + b sin(cx + d) (or cos or tan) in x, and the ``unit``
   x is measured in. ``find``: ``period``, ``amplitude``, ``maximum`` or ``minimum`` (the last three
-  not for tan). Anything that is not one plain wave is an error.
+  not for tan). Anything that is not one plain wave is an error, and it must be one as written:
+  3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) are errors.
 - ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
   of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
   must be more than zero and at most a full turn.
@@ -23,7 +24,7 @@ from sympy import Abs, Expr, Poly, Symbol, acos, asin, cos, pi, simplify, sin, s
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import letter, read, real_here, written_here
-from app.equivalence import same_value
+from app.equivalence import restricted_parts, same_value
 
 SIDES, ANGLES = ("a", "b", "c"), ("A", "B", "C")
 UNITS = ("degrees", "radians")
@@ -225,6 +226,22 @@ def sector(check: dict) -> str | None:
 
 # --- graphs of sine, cosine and tangent ---------------------------------------------------------
 
+def _plain_as_written(text: str, what: str, form: str, waves: int | None = None) -> None:
+    """The expression AS WRITTEN is nothing but the plain form: no letter in a denominator, root
+    or other function, and (for a graph) one wave written once.
+
+    3 + 2sin(x)*x/x and 3 + 2sin(x) + 0*tan(x) both read as 3 + 2sin(x), but as written neither
+    is defined everywhere, so the engine would be answering for a different function."""
+    written = read(text, evaluate=False)
+    hidden = [part for part in restricted_parts(written)
+              if part.free_symbols and not isinstance(part, (sin, cos, tan))]
+    inside = [part for wave in written.atoms(sin, cos, tan)
+              for part in restricted_parts(wave.args[0]) if part.free_symbols]
+    count = sum(1 for part in restricted_parts(written) if isinstance(part, (sin, cos, tan)))
+    if hidden or inside or (waves is not None and count != waves):
+        raise ValueError(f"{what} must have the form {form} as written")
+
+
 def trig_graph_value(check: dict) -> Expr:
     """Period, amplitude, greatest or least value of a + b f(cx + d), f one of sin, cos, tan."""
     unit = _unit(check)
@@ -238,6 +255,7 @@ def trig_graph_value(check: dict) -> Expr:
     waves = function.atoms(sin, cos, tan)
     if len(waves) != 1:
         raise ValueError("the function must have exactly one sin, cos or tan in it")
+    _plain_as_written(check["function"], "the function", "a + b sin(cx + d)", waves=1)
     [wave] = waves
     stand_in = Symbol("w_")
     try:
