@@ -9,7 +9,7 @@
 // only if the worst case of both its calls fits in what is left of the budget (US$5, the owner's
 // cap for biology; --budget can only lower it), so the cap is a hard stop.
 // It calls real models and costs money: it never runs in CI.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import prettier from 'prettier';
@@ -41,8 +41,19 @@ async function readJson(path, fallback) {
   return JSON.parse(text);
 }
 
-async function saveJson(path, data) {
-  await writeFile(path, await prettier.format(JSON.stringify(data), { parser: 'json' }));
+// Write to a temporary file beside the target, then rename it into place. A crash part-way
+// through leaves the old file whole, never a half-written ledger.
+export async function saveJson(path, data, fs = {}) {
+  const write = fs.writeFile ?? writeFile;
+  const text = await prettier.format(JSON.stringify(data), { parser: 'json' });
+  const temp = `${path}.${process.pid}.tmp`;
+  try {
+    await write(temp, text);
+    await rename(temp, path);
+  } catch (error) {
+    await rm(temp, { force: true });
+    throw error;
+  }
 }
 
 // New checks replace earlier ones of the same name (kept elsewhere, under "superseded", by hand).

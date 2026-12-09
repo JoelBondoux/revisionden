@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { run } from './fact-rows-cli.mjs';
+import { run, saveJson } from './fact-rows-cli.mjs';
 
 const row = (id, extra = {}) => ({
   id,
@@ -209,4 +209,25 @@ test('a dry run without --ledger says the spend so far is not known, and writes 
   assert.equal(await run(['--rows', s.files.rows, '--prices', s.files.prices], s.deps), 0);
   assert.match(s.lines.join('\n'), /Spent so far: not known \(give --ledger <file>\)/);
   await assert.rejects(readFile(s.files.rows.replace(/\.json$/, '.spend.json')));
+});
+
+test('a crash while saving leaves the old ledger whole and readable', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'fact-rows-save-'));
+  const path = join(dir, 'spend.json');
+  await writeFile(path, '{"spent_usd":1}\n');
+  const crash = async (target, text) => {
+    await writeFile(target, text.slice(0, 5));
+    throw new Error('power cut');
+  };
+  await assert.rejects(saveJson(path, { spent_usd: 2 }, { writeFile: crash }), /power cut/);
+  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { spent_usd: 1 });
+});
+
+test('a normal save replaces the file and leaves no temporary file behind', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'fact-rows-save-'));
+  const path = join(dir, 'spend.json');
+  await writeFile(path, '{"spent_usd":1}\n');
+  await saveJson(path, { spent_usd: 2 });
+  assert.deepEqual(JSON.parse(await readFile(path, 'utf8')), { spent_usd: 2 });
+  assert.deepEqual(await readdir(dir), ['spend.json']);
 });

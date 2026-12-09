@@ -8,3 +8,5 @@
 
 - The fact-row model-check tool reads and writes the fact-table shape, ties each check to the
   exact wording it was run on, skips held rows, and refuses a paid run without `--ledger` (S8).
+- The model-check tool saves its spend ledger and rows file by writing a temporary file and
+  renaming it, so a crash mid-save cannot leave a half-written ledger (S8).
