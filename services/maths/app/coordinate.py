@@ -30,8 +30,8 @@ is Euler's number.
   tan of the parameter) and the answer must be that curve: a zero multiple, an extra factor or a
   different curve fails. Optional ``parameter_range`` ([lower, upper]). When either coordinate
   has trigonometry both are written in tan(t/2), so a bare parameter beside it (x = t,
-  y = sin(t)) is an error. The answer as written must be defined wherever the curve is, bar a
-  few single points: y = sqrt(x)^4 for the whole of y = x^2 fails.
+  y = sin(t)) is an error. The answer as written must be defined wherever the curve is:
+  y = sqrt(x)^4 for the whole of y = x^2 fails, and so does y = x^3/x.
 
   A parametrisation may trace only part of its curve (x = t^2, y = t^4 gives y = x^2 only for
   x >= 0). The check decides this, and where only part is traced it is an error unless the check
@@ -500,8 +500,9 @@ def _lost_by_answer(check: dict, sides: tuple[str, str], t: Symbol) -> str | Non
     """The reason the answer AS WRITTEN leaves out part of the curve, or None when it does not.
 
     y = sqrt(x)^4 simplifies to y = x^2 but is only there for x >= 0. Where the written answer
-    is not defined (for x, then for y) is compared with the values the parametrisation reaches;
-    a few single points (a hole) do not count. Anything that cannot be decided is an error."""
+    is not defined (for x, then for y) is compared with the values the parametrisation reaches:
+    even one point lost fails, the engine's rule everywhere (2x^2/x is not 2x). Anything that
+    cannot be decided is an error."""
     domain = _parameter_domain(check)
     for text in (check["x"], check["y"]):
         domain = written_domain(text, t, domain)
@@ -510,13 +511,13 @@ def _lost_by_answer(check: dict, sides: tuple[str, str], t: Symbol) -> str | Non
         for side in sides:
             allowed = written_domain(side, symbol, allowed)
         gap = S.Reals - allowed
-        if gap.is_empty or gap.is_FiniteSet:
+        if gap.is_empty:
             continue
         reach = function_range(read(check[name]), t, domain)
         if not _plain(reach) or not _plain(gap):
             raise ValueError(f"could not tell whether the answer covers every value {name} takes")
         missed = reach.intersect(gap)
-        if not (missed.is_empty or missed.is_FiniteSet):
+        if not missed.is_empty:
             return (f"{check['answer']} is only part of the curve: as written it is not defined "
                     f"for {name} in {missed}")
     return None
