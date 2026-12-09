@@ -123,6 +123,25 @@ Tags: #product #rules #limits #defaults
   allow downloading only for personal non-commercial or school use. No text and data mining
   wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
   yet. `docs/research/aqa-terms-2026-12.md`.
+- A-Level Physics sourcing (S9, 2026-12-09; groundwork, nothing shipped): the primary quoted
+  source is the DfE "GCE AS and A level subject content for biology, chemistry, physics and
+  psychology" (April 2014; physics is Appendix 3, practical skills Appendix 5, maths skills
+  Appendix 6c). The file names the Open Government Licence v2.0 and its GOV.UK page v3.0. It
+  covers about 60 per cent of a specification, names no optional topics, has no equation list
+  and no constants list; AS content is normal type and A-Level-only content bold. BIPM (SI
+  Brochure and "SI defining constants" page, Creative Commons Attribution 4.0) is cited for
+  units, prefixes and the seven defining constants. No AQA, Pearson or OCR document is read.
+  Open questions (licence version, board options, constants BIPM does not state) and the
+  wording: `docs/research/alevel-physics-sources-terms-2026-12.md`.
+- A-Level Physics topic map (S9, 2026-12-09, draft): `content/subjects/alevel-physics.json` (AQA
+  7408, a label; no tiers) and `content/topic-trees/alevel-physics-aqa.json`: 11 topics, 135
+  leaves, one per DfE bullet (68 physics content from Appendix 3, 32 practical skills from
+  Appendix 5a, 5b and 5c, 35 maths skills from Appendix 6c). This is the DfE common core only;
+  the board's additions, optional topics and required practicals are not in it (open question).
+  `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
+  A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
+  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
