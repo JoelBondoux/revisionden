@@ -90,12 +90,11 @@ export function AddChildForm({
   const levelSubjects = useMemo(() => (level ? subjectsForLevel(level) : []), [level]);
   // W36: Combined Science or the separate sciences, never both.
   const chosenIds = subjects.map((s) => s.subjectId);
-  const clashing = clashingChoices(subjectViews, chosenIds);
+  // Only choices on offer are greyed out, and the line shows only when one of them is.
+  const clashAll = clashingChoices(subjectViews, chosenIds);
+  const clashing = new Set(levelSubjects.map((s) => s.id).filter((id) => clashAll.has(id)));
   const clashCourse = subjectViews.find(
-    (v) =>
-      v.drawsOn.length > 0 &&
-      [v.subjectId, ...v.drawsOn].some((id) => chosenIds.includes(id)) &&
-      [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
+    (v) => v.drawsOn.length > 0 && [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
   );
 
   const chooseYear = (year: number) => {

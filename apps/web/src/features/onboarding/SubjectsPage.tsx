@@ -234,11 +234,6 @@ function AddSubject({
   const [choice, setChoice] = useState<AddSubjectRequest>();
   const [saving, setSaving] = useState(false);
   const clashId = useId();
-  // W36: for study only, Combined Science or the separate sciences, never both.
-  const clashing = kind === 'study' ? clashingChoices(views, studyTaken) : new Set<string>();
-  const clashCourse = views.find(
-    (v) => v.drawsOn.length > 0 && [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
-  );
   // A study subject fits the school year; an interest subject can be any subject (F36).
   const offered = useMemo(
     () =>
@@ -246,6 +241,16 @@ function AddSubject({
         (s) => !taken.includes(s.id),
       ),
     [child.level, kind, taken],
+  );
+  // W36: for study only, Combined Science or the separate sciences, never both. Only choices
+  // on offer are greyed out, and the line shows only when one of them is.
+  const clashing = new Set(
+    kind === 'study'
+      ? offered.map((s) => s.id).filter((id) => clashingChoices(views, studyTaken).has(id))
+      : [],
+  );
+  const clashCourse = views.find(
+    (v) => v.drawsOn.length > 0 && [v.subjectId, ...v.drawsOn].some((id) => clashing.has(id)),
   );
   const picked = choice ? findSubject(choice.subjectId) : undefined;
   const pick = (subjectId: string) => setChoice({ ...newChoice(subjectId), kind });

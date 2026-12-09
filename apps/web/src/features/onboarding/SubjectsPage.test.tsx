@@ -303,6 +303,22 @@ describe('SubjectsPage (parent)', () => {
       expect(within(picker).getByRole('button', { name: 'History' })).toBeEnabled();
     });
 
+    it('shows no clash line when none of the offered subjects clash (A-Level child)', async () => {
+      const aLevel: OnboardedChild = {
+        ...child,
+        student: { ...child.student, yearGroup: 12 },
+        level: 'a_level',
+      };
+      setup([subject('gcse-biology', 'AQA', 'higher')], [aLevel], VIEWS);
+      await screen.findByRole('region', { name: 'Biology' });
+      const picker = screen.getByRole('group', { name: 'Add a subject' });
+      await within(picker).findByRole('button', { name: 'Physics' });
+      // Let the subject views load before asserting the line stays away.
+      await new Promise((r) => setTimeout(r, 0));
+      expect(screen.queryByText(LINE)).toBeNull();
+      for (const chip of within(picker).getAllByRole('button')) expect(chip).toBeEnabled();
+    });
+
     it('still offers a separate science just for fun', async () => {
       const { user } = setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
       await screen.findByRole('region', { name: 'Combined Science' });
