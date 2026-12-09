@@ -163,8 +163,12 @@ Tags: #product #rules #limits #defaults
   "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
   sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
   loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
-  exempt. A child who already has both for study keeps them (the "Pick one" notice, from the
-  API's `clashesWith`, follows in W36 part 2).
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
+  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
+  (paired grade)" row shows the pair's grade (target empty until a Combined scale exists). The
+  map's Subject selection labels a science reached through Combined Science.
 - Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
   rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
   in display order; it then has no topic tree of its own; one level only, same level, every

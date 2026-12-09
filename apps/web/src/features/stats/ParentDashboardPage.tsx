@@ -101,6 +101,10 @@ function minutesNote(current: number, previous: number): string {
     : `${formatMinutes(-diff)} less than last week`;
 }
 
+/** The name of the combined subject a science row is reached through, e.g. "Combined Science". */
+const pairedName = (data: ParentDashboard, course: string) =>
+  data.pairedGrades?.find((p) => p.subjectId === course)?.name ?? 'combined';
+
 function grade(predicted: string | null, target: string | null): string {
   // Predicted grades wait for verified grade boundaries; a target can already be set (K8).
   if (predicted === null) return target === null ? 'Not set up yet' : `Target ${target}`;
@@ -217,14 +221,25 @@ function DashboardView({
                     <th scope="row">{s.name}</th>
                     <td>{s.mastery}%</td>
                     <td>
-                      {grade(
-                        s.predictedGrade,
-                        savedTargets.has(s.subjectId)
-                          ? (savedTargets.get(s.subjectId) ?? null)
-                          : s.targetGrade,
-                      )}
+                      {s.course
+                        ? `In the ${pairedName(data, s.course)} grade`
+                        : grade(
+                            s.predictedGrade,
+                            savedTargets.has(s.subjectId)
+                              ? (savedTargets.get(s.subjectId) ?? null)
+                              : s.targetGrade,
+                          )}
                     </td>
                     <td>{s.change > 0 ? `+${s.change}` : String(s.change)}</td>
+                  </tr>
+                ))}
+                {/* W36 (owner 2026-12-09): the paired grade, shown once beside its science rows. */}
+                {(data.pairedGrades ?? []).map((p) => (
+                  <tr key={p.subjectId}>
+                    <th scope="row">{`${p.name} (paired grade)`}</th>
+                    <td>–</td>
+                    <td>{grade(p.predictedGrade, p.targetGrade)}</td>
+                    <td>–</td>
                   </tr>
                 ))}
               </tbody>
