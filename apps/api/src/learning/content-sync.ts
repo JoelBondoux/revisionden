@@ -3,9 +3,9 @@
  * status: what students may see is decided when items are served (see `servableItem`), so a
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
-import { inArray, sql } from 'drizzle-orm';
+import { inArray, notInArray, sql } from 'drizzle-orm';
 import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
-import { items, topics, type Database } from '@revisionden/db';
+import { items, subjectViews, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
 
 export interface ContentTopic {
@@ -16,7 +16,10 @@ export interface ContentTopic {
   /** S4: the whole topic is assessed only at Higher tier. */
   higher_only?: boolean;
   /** S4: finer skills; a point with tier "higher" is Higher tier only. */
-  learning_points?: { id: string; tier?: string }[];
+  learning_points?: { id: string; tier?: string; separate_only?: boolean }[];
+  /** S8/S5 (F39): in the separate science only, or in Combined Science only (and all below). */
+  separate_only?: boolean;
+  combined_only?: boolean;
   [key: string]: unknown;
 }
 
@@ -25,6 +28,14 @@ export interface ContentTopicTree {
   subject: string;
   board: string;
   topics: ContentTopic[];
+  [key: string]: unknown;
+}
+
+/** A subject from content/subjects (F39 reads `draws_on`; other fields are not synced). */
+export interface ContentSubject {
+  id: string;
+  /** Subjects whose topic trees make up this subject's view, in display order. */
+  draws_on?: string[];
   [key: string]: unknown;
 }
 
@@ -132,8 +143,17 @@ export function itemAnswer(item: ContentItem): ItemAnswer {
 
 function flattenTopics(tree: ContentTopicTree) {
   const rows: (typeof topics.$inferInsert)[] = [];
-  const walk = (nodes: ContentTopic[], parentTopicId: string | null) => {
+  const walk = (
+    nodes: ContentTopic[],
+    parentTopicId: string | null,
+    parent: { separateOnly: boolean; combinedOnly: boolean },
+  ) => {
     for (const node of nodes) {
+      // F39: a course mark on a topic applies to every topic below it.
+      const marks = {
+        separateOnly: parent.separateOnly || node.separate_only === true,
+        combinedOnly: parent.combinedOnly || node.combined_only === true,
+      };
       rows.push({
         id: node.id,
         subjectId: tree.subject,
@@ -142,11 +162,12 @@ function flattenTopics(tree: ContentTopicTree) {
         specRef: node.spec_ref?.join(', ') ?? null,
         parentTopicId,
         position: rows.length,
+        ...marks,
       });
-      walk(node.children ?? [], node.id);
+      walk(node.children ?? [], node.id, marks);
     }
   };
-  walk(tree.topics, null);
+  walk(tree.topics, null, { separateOnly: false, combinedOnly: false });
   return rows;
 }
 
@@ -177,6 +198,40 @@ export function tierMarks(trees: readonly ContentTopicTree[]) {
   };
 }
 
+/**
+ * Course marks (F39, Combined Science): an item is separate only when its topic (or one above
+ * it) or its learning point is, and combined only when its topic (or one above it) is.
+ */
+export function courseMarks(trees: readonly ContentTopicTree[]) {
+  const topicMarks = new Map<string, { separateOnly: boolean; combinedOnly: boolean }>();
+  const separatePoints = new Set<string>();
+  for (const tree of trees) {
+    for (const row of flattenTopics(tree)) {
+      topicMarks.set(row.id, {
+        separateOnly: row.separateOnly === true,
+        combinedOnly: row.combinedOnly === true,
+      });
+    }
+    const walk = (nodes: ContentTopic[]) => {
+      for (const node of nodes) {
+        for (const point of node.learning_points ?? [])
+          if (point.separate_only) separatePoints.add(point.id);
+        walk(node.children ?? []);
+      }
+    };
+    walk(tree.topics);
+  }
+  return (item: ContentItem) => {
+    const topic = topicMarks.get(item.topic);
+    return {
+      separateOnly:
+        (topic?.separateOnly ?? false) ||
+        (item.learning_point !== undefined && separatePoints.has(item.learning_point)),
+      combinedOnly: topic?.combinedOnly ?? false,
+    };
+  };
+}
+
 const excluded = (column: string) => sql.raw(`excluded.${column}`);
 
 /** A mark scheme from content/mark-schemes/ (points or levels). */
@@ -204,11 +259,14 @@ export async function syncContent(
     topicTrees: ContentTopicTree[];
     items: ContentItem[];
     markSchemes?: ContentMarkScheme[];
+    /** content/subjects (F39); when left out, the stored subject views are kept as they are. */
+    subjects?: ContentSubject[];
   },
 ): Promise<{ topics: number; items: number }> {
   const schemes = new Map((content.markSchemes ?? []).map((m) => [m.id, m]));
   const topicRows = content.topicTrees.flatMap(flattenTopics);
   const tiers = tierMarks(content.topicTrees);
+  const course = courseMarks(content.topicTrees);
   // Parents come before children in the flattened list, so foreign keys hold row by row.
   for (const row of topicRows) {
     await db
@@ -223,6 +281,8 @@ export async function syncContent(
           specRef: excluded('spec_ref'),
           parentTopicId: excluded('parent_topic_id'),
           position: excluded('position'),
+          separateOnly: excluded('separate_only'),
+          combinedOnly: excluded('combined_only'),
         },
       });
   }
@@ -244,6 +304,7 @@ export async function syncContent(
     expectedSeconds: item.expected_seconds ?? null,
     reviewSnapshot: reviewSnapshot(item, schemes),
     higherOnly: tiers.higherOnly(item),
+    ...course(item),
   }));
   if (itemRows.length > 0) {
     await db
@@ -266,14 +327,38 @@ export async function syncContent(
           expectedSeconds: excluded('expected_seconds'),
           reviewSnapshot: excluded('review_snapshot'),
           higherOnly: excluded('higher_only'),
+          separateOnly: excluded('separate_only'),
+          combinedOnly: excluded('combined_only'),
         },
       });
   }
+  if (content.subjects) await syncSubjectViews(db, content.subjects);
   // Reports and confirmed errors (workstream V) outrank the status copied from content/.
   await reapplyQuarantine(db);
   // Fail closed (F32): never leave a Higher-only item marked as for both tiers.
   await assertTierFlags(db, content);
   return { topics: topicRows.length, items: itemRows.length };
+}
+
+/**
+ * F39: stores each subject with `draws_on` and the subjects it draws on, and drops views that
+ * content no longer has. Single statements (no transactions on the production driver).
+ */
+async function syncSubjectViews(db: Database, subjects: readonly ContentSubject[]) {
+  const views = subjects.filter(
+    (s): s is ContentSubject & { draws_on: string[] } =>
+      Array.isArray(s.draws_on) && s.draws_on.length > 0,
+  );
+  const kept = views.map((v) => v.id);
+  await db
+    .delete(subjectViews)
+    .where(kept.length > 0 ? notInArray(subjectViews.subjectId, kept) : undefined);
+  for (const view of views) {
+    await db
+      .insert(subjectViews)
+      .values({ subjectId: view.id, drawsOn: view.draws_on })
+      .onConflictDoUpdate({ target: subjectViews.subjectId, set: { drawsOn: view.draws_on } });
+  }
 }
 
 type SyncedContent = { topicTrees: ContentTopicTree[]; items: ContentItem[] };
