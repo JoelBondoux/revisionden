@@ -76,9 +76,10 @@ export function selectDailySet(input: SelectDailySetInput): Candidate[] {
   const cards = byKind.filter((c) => c.kind === 'flashcard');
   const rest = byKind.filter((c) => c.kind === 'question');
   const recent = picked.map(groupOf);
+  const spreadCards = spreadLookAlikes(cards, groupOf, recent);
   const topUp = [
-    ...spreadLookAlikes(cards, groupOf, recent),
-    ...spreadLookAlikes(rest, groupOf, [...recent, ...cards.map(groupOf)]),
+    ...spreadCards,
+    ...spreadLookAlikes(rest, groupOf, [...recent, ...spreadCards.map(groupOf)]),
   ];
   return [...picked, ...topUp.slice(0, count - picked.length)];
 }

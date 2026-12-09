@@ -48,10 +48,35 @@ function canStayApart<T>(items: readonly T[], groupOf: (item: T) => string, last
   return true;
 }
 
+/** Whether `rest`, taken in its order (skipping ahead only when needed), all fits after `placed`. */
+function completes<T>(
+  placed: readonly T[],
+  rest: readonly T[],
+  fits: (item: T, placed: readonly T[], rest: readonly T[]) => boolean,
+): boolean {
+  const done = [...placed];
+  const left = [...rest];
+  while (left.length > 0) {
+    const index = left.findIndex((item, i) =>
+      fits(
+        item,
+        done,
+        left.filter((_, j) => j !== i),
+      ),
+    );
+    if (index === -1) return false;
+    done.push(...left.splice(index, 1));
+  }
+  return true;
+}
+
 /**
  * Keeps `items` in their order, except that an item which would follow one of its own kind (or
- * leave look-alikes with nothing to go between them later) waits for a later place. `fits` lets
- * a caller add a rule of its own (the topic run rule); it wins over keeping kinds apart.
+ * leave look-alikes with nothing to go between them later) waits for a later place. `fits` is a
+ * caller's own rule (the topic run rule), given the item, what is placed and what would be left;
+ * it always wins: kinds are kept apart only where `fits` also holds, and otherwise the next item
+ * in the given order that fits goes next, so the caller's rule is never made worse than the
+ * given order had it.
  */
 export function arrangeApart<T>(
   items: readonly T[],
@@ -59,22 +84,25 @@ export function arrangeApart<T>(
   {
     lastGroup,
     fits = () => true,
-  }: { lastGroup?: string; fits?: (item: T, placed: readonly T[]) => boolean } = {},
+  }: {
+    lastGroup?: string;
+    fits?: (item: T, placed: readonly T[], rest: readonly T[]) => boolean;
+  } = {},
 ): T[] {
   const result: T[] = [];
   const left = [...items];
   let last = lastGroup;
   while (left.length > 0) {
-    const ok = (item: T) => fits(item, result);
+    const without = (index: number) => left.filter((_, i) => i !== index);
+    const ok = (item: T, index: number) => fits(item, result, without(index));
+    // Moving an item earlier is allowed only if the rest can still all be placed by `fits`.
+    const safe = (item: T, index: number) =>
+      ok(item, index) && completes([...result, item], without(index), fits);
     const keepsApart = (item: T, index: number) =>
-      groupOf(item) !== last &&
-      canStayApart(
-        left.filter((_, i) => i !== index),
-        groupOf,
-        groupOf(item),
-      );
-    let index = left.findIndex((item, i) => ok(item) && keepsApart(item, i));
-    if (index === -1) index = left.findIndex((item) => ok(item) && groupOf(item) !== last);
+      groupOf(item) !== last && canStayApart(without(index), groupOf, groupOf(item));
+    let index = left.findIndex((item, i) => safe(item, i) && keepsApart(item, i));
+    if (index === -1) index = left.findIndex((item, i) => safe(item, i) && groupOf(item) !== last);
+    if (index === -1) index = left.findIndex(safe);
     if (index === -1) index = left.findIndex(ok);
     if (index === -1) index = 0;
     const [next] = left.splice(index, 1);

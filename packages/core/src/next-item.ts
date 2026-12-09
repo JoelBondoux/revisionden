@@ -16,7 +16,8 @@
  * 7. Look-alikes (F42). Items in one `group` (one template or learning point) are look-alikes: a
  *    topic gets one slot per kind before a second of any kind while other topics can fill the
  *    batch, and within a topic each kind comes once before any repeat, never back to back
- *    while another kind is left (`spreadLookAlikes`).
+ *    while another kind is left (`spreadLookAlikes`). Rule 5 always wins over this, and to keep
+ *    two look-alike cards apart a question may go between them (otherwise rule 6 holds).
  */
 import { arrangeApart, spreadLookAlikes } from './look-alikes';
 import { isWeakSpot } from './mastery';
@@ -159,9 +160,10 @@ function poolsByTopic(topics: readonly TopicState[], candidates: readonly Candid
   for (const [topicId, pool] of pools) {
     const cards = pool.filter((c) => c.kind === 'flashcard');
     const questions = pool.filter((c) => c.kind === 'question');
+    const spreadCards = spreadLookAlikes(cards, groupOf);
     pools.set(topicId, [
-      ...spreadLookAlikes(cards, groupOf),
-      ...spreadLookAlikes(questions, groupOf, cards.map(groupOf).slice(-1)),
+      ...spreadCards,
+      ...spreadLookAlikes(questions, groupOf, spreadCards.map(groupOf).slice(-1)),
     ]);
   }
   return pools;
@@ -235,15 +237,25 @@ export function selectNextItems(input: SelectNextItemsInput): Candidate[] {
  * order is kept.
  */
 function keepLookAlikesApart(picked: readonly Candidate[], startRun: Run): Candidate[] {
-  const runOf = (placed: readonly Candidate[]) =>
-    trailingRun([
-      ...(startRun.topicId ? Array(startRun.length).fill(startRun.topicId) : []),
-      ...placed.map((c) => c.topicId),
+  const runAfter = (placed: readonly Candidate[], c: Candidate): Run => {
+    const before = trailingRun([
+      ...(startRun.topicId ? Array<string>(startRun.length).fill(startRun.topicId) : []),
+      ...placed.map((p) => p.topicId),
     ]);
+    return c.topicId === before.topicId
+      ? { topicId: c.topicId, length: before.length + 1 }
+      : { topicId: c.topicId, length: 1 };
+  };
+  const topicCounts = (list: readonly Candidate[]) => {
+    const counts = new Map<string, number>();
+    for (const c of list) counts.set(c.topicId, (counts.get(c.topicId) ?? 0) + 1);
+    return counts;
+  };
+  // The topic run rule wins: an item goes next only if the rest can still keep it.
   return arrangeApart(picked, groupOf, {
-    fits: (c, placed) => {
-      const run = runOf(placed);
-      return (c.topicId === run.topicId ? run.length + 1 : 1) <= MAX_IN_A_ROW;
+    fits: (c, placed, rest) => {
+      const run = runAfter(placed, c);
+      return run.length <= MAX_IN_A_ROW && canArrange(topicCounts(rest), run);
     },
   });
 }

@@ -92,7 +92,10 @@
     their numbers), are look-alikes. Topic, unit and subject lessons, the starting test, the
     5-a-day and recall give one of each kind before any repeat, and never two look-alikes back
     to back while another kind is left. A repeat comes only when nothing else is, so no item is
-    dropped (`spreadLookAlikes`, `lookAlikeGroup` in `packages/core/src/look-alikes.ts`).
+    dropped (`spreadLookAlikes`, `lookAlikeGroup` in `packages/core/src/look-alikes.ts`). The
+    3-in-a-row topic rule always wins over keeping kinds apart, and is never made worse than the
+    order before. To keep two look-alike cards apart, a question can go between them; otherwise
+    due cards still come first.
   - Tier first: a Foundation pupil never gets a Higher-only question, in any lesson, test, set
     or follow-up question, and a Higher-only topic stays locked on their map. A pupil whose tier
     is Not sure is treated as Foundation until a tier is chosen (F30, `packages/core/src/tier.ts`).

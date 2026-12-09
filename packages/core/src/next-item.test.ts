@@ -283,4 +283,29 @@ describe('look-alike items (F42, owner bug report)', () => {
         expect(groups[i], `seed ${seed}`).not.toBe(groups[i - 1]);
     }
   });
+
+  it('keeps two look-alike cards apart by putting a question between them, else cards come first', () => {
+    const card = (itemId: string, group: string): Candidate => ({
+      itemId,
+      topicId: 'cs',
+      kind: 'flashcard',
+      due: true,
+      group,
+    });
+    const topicsCs = [{ topicId: 'cs', subjectId: 'cs', mastery: 30 }];
+    const apart = selectNextItems({
+      topics: topicsCs,
+      candidates: [card('c1', 'G1'), card('c2', 'G1'), q('q1', 'cs', 'G2')],
+      count: 3,
+      rng: createRng(1),
+    });
+    expect(apart.map((c) => c.itemId)).toEqual(['c1', 'q1', 'c2']);
+    const cardsFirst = selectNextItems({
+      topics: topicsCs,
+      candidates: [card('c1', 'G1'), card('c2', 'G2'), q('q1', 'cs', 'G3')],
+      count: 3,
+      rng: createRng(1),
+    });
+    expect(cardsFirst.map((c) => c.itemId)).toEqual(['c1', 'c2', 'q1']);
+  });
 });
