@@ -172,11 +172,13 @@ Tags: #product #rules #limits #defaults
   view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
   no copied items). Combined Science grading and
   separate sciences. The content subject exists (S8, 2026-12-09):
+  separate sciences. The app's foundations were built in F39 (see the Combined Science entry
+  below). The content subject exists (S8, 2026-12-09):
   `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
   draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
   view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
   one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
-  copied items. The app's views of it are not built here (`docs/design/combined-science.md`,
+  copied items (`docs/design/combined-science.md`,
   `docs/design/combined-science-schema.md`). Combined Science grading and
   tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
   paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
