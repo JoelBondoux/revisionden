@@ -178,7 +178,7 @@ Tags: #product #rules #limits #defaults
   Every call in such a run carries the output limit and is held at its worst case before it is
   sent; an item starts only if the worst case of all its review calls fits in what is left of the
   budget (including spend already in the ledger); charges go to the ledger as held, settled or
-  unresolved; an unresolved charge or a refused call ends the run, and a budget stop lists the
+  unresolved; an unresolved charge, a refused call or a failed ledger write ends the run (writes are one at a time, to a temporary file then renamed; the budget counts the charges in memory), and a budget stop lists the
   items not started. All input is priced at the full rate (cached input over-counted). Blind-answer
   or fact-check runs without `--review` are not capped yet.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government

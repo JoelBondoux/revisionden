@@ -465,7 +465,7 @@ and a margin) before it is sent. An item starts only if the worst case of all it
 fits in what is left of the budget, counting the spend the ledger already records; a call that
 would not fit is never sent. Each charge goes to the ledger as `held`, then `settled` at the usage
 the provider reported, or `unresolved` (counted at its worst case) if it reported none; an
-unresolved charge or a refused call ends the run. When the budget stops a run, the items not
+unresolved charge, a refused call or a ledger write that fails ends the run. Calls and ledger writes run one at a time; the ledger is written to a temporary file and renamed over the old one, and the budget check counts the charges held in memory, so a failed write can never lower the spend it counts; no call is sent until its held charge is written. When the budget stops a run, the items not
 started are listed. All input is priced at the full input rate, so cached input is over-counted,
 never under. A blind-answer or fact-check run without `--review` is not capped yet.
 

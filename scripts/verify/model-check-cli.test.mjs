@@ -689,3 +689,88 @@ for (const [flag, value] of [
     assert.match(out.lines.join('\n'), new RegExp(flag));
   });
 }
+
+// Lead review of #731: the two review calls for an item, and every ledger write, run one after
+// another, never at the same time; a ledger write that fails stops the run.
+test('the review calls and ledger writes of a capped run never overlap', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  let inFlight = 0;
+  let most = 0;
+  const track = async (fn) => {
+    inFlight += 1;
+    most = Math.max(most, inFlight);
+    await new Promise((r) => setTimeout(r, 5));
+    try {
+      return await fn();
+    } finally {
+      inFlight -= 1;
+    }
+  };
+  const base = fake('gemini', { problems: [], confidence: 'high' });
+  const reviewer = { ...base, complete: () => track(() => base.complete()) };
+  const writes = [];
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...io(),
+    providerFor: () => reviewer,
+    saveLedgerFile: (path, data) => track(async () => writes.push(data.spent_usd)),
+  });
+  assert.equal(code, 0);
+  assert.equal(most, 1, 'nothing ran at the same time as anything else');
+  assert.ok(writes.length >= 8);
+  for (let i = 1; i < writes.length; i += 1) assert.ok(writes[i] >= 0, 'spend is always written');
+});
+
+test('a ledger write that fails stops the run before another call is sent', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  let n = 0;
+  const out = io();
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...out,
+    providerFor: () => reviewer,
+    saveLedgerFile: async () => {
+      n += 1;
+      if (n === 2) throw new Error('disk full');
+    },
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 1, 'the first call was sent; nothing after the failed write');
+  assert.match(out.lines.join('\n'), /Stopped on an error: .*disk full/);
+});
+
+test('the ledger is written whole: to a temporary file, then renamed over the old one', async () => {
+  const root = await contentDir([item]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  const args = await cap();
+  await run(['--content', root, '--review', 'gemini', ...args], {
+    ...io(),
+    providerFor: () => reviewer,
+  });
+  const { readdir } = await import('node:fs/promises');
+  const { dirname } = await import('node:path');
+  const left = await readdir(dirname(args.at(-1)));
+  assert.deepEqual(left.sort(), ['prices.json', 'spend.json']);
+  assert.equal(JSON.parse(await readFile(args.at(-1), 'utf8')).charges.length, 2);
+});
+
+test('a ledger write that fails after an item stops the run before the next item', async () => {
+  const root = await contentDir([item, draftItem('fixture-b')]);
+  const reviewer = fake('gemini', { problems: [], confidence: 'high' });
+  let n = 0;
+  const out = io();
+  // Writes 1 to 4 are the first item's two calls (held, settled); write 5 closes the item.
+  const code = await run(['--content', root, '--review', 'gemini', ...(await cap())], {
+    ...out,
+    providerFor: () => reviewer,
+    saveLedgerFile: async () => {
+      n += 1;
+      if (n === 5) throw new Error('disk full');
+    },
+  });
+  assert.equal(code, 1);
+  assert.equal(reviewer.calls, 2);
+  assert.match(
+    out.lines.join('\n'),
+    /Stopped on an error: the ledger could not be written \(disk full\)/,
+  );
+});

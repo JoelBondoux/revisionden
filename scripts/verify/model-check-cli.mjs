@@ -18,7 +18,7 @@
 // only if the worst case of all its review calls fits in what is left of the budget, counting what
 // the ledger already records; every charge is written to the ledger as it happens.
 // This calls real models and costs money: it never runs in CI.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -76,8 +76,12 @@ async function readJson(path, fallback) {
   return JSON.parse(text);
 }
 
-async function saveJson(path, data) {
-  await writeFile(path, await prettier.format(JSON.stringify(data), { parser: 'json' }));
+// The ledger is written whole: to a temporary file beside it, then renamed over it, so a crash
+// mid-write never leaves a half-written record (lead review of #731).
+async function saveJsonAtomic(path, data) {
+  const temp = `${path}.${process.pid}.tmp`;
+  await writeFile(temp, await prettier.format(JSON.stringify(data), { parser: 'json' }));
+  await rename(temp, path);
 }
 
 /** The cap for a run with --review, read from its arguments: { budget, limit, prices, ledger }. */
@@ -122,6 +126,7 @@ export async function run(argv, deps = {}) {
     providerFor = (n, opts) =>
       opts ? meteredProviderFromEnv(n, process.env, globalThis.fetch, opts) : providerFromEnv(n),
     maths = createPythonChecker({ python: process.env.MATHS_PYTHON ?? 'python3' }),
+    saveLedgerFile = saveJsonAtomic,
   } = deps;
   let values;
   try {
@@ -211,15 +216,24 @@ export async function run(argv, deps = {}) {
     items: 0,
     cost_usd: 0,
   };
+  // Every write is awaited before anything else happens, and the review's calls run one after
+  // another, so writes never overlap. The budget check reads the charges in memory, never the
+  // file, so a failed or late write cannot lower the spend it counts; a failed write stops the run.
   async function saveLedger() {
     if (!settings) return;
     entry.cost_usd = cap.spent();
-    await saveJson(settings.ledgerPath, {
-      ...settings.ledger,
-      spent_usd: cap.total(),
-      runs: [...settings.ledger.runs, entry],
-      charges: [...settings.ledger.charges, ...cap.charges],
-    });
+    try {
+      await saveLedgerFile(settings.ledgerPath, {
+        ...settings.ledger,
+        spent_usd: cap.total(),
+        runs: [...settings.ledger.runs, entry],
+        charges: [...settings.ledger.charges, ...cap.charges],
+      });
+    } catch (e) {
+      const failed = new Error(`the ledger could not be written (${e.message})`);
+      failed.stop = true;
+      throw failed;
+    }
   }
   const steps = [
     ...(values.blind
@@ -337,7 +351,13 @@ export async function run(argv, deps = {}) {
     if (stopped) break;
     if (entry) {
       entry.items += 1;
-      await saveLedger();
+      try {
+        await saveLedger();
+      } catch (e) {
+        stopped = `Stopped on an error: ${e.message}`;
+        ok = false;
+        break;
+      }
     }
   }
   if (cap) {
