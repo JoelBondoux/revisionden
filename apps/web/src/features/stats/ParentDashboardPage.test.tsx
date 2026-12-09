@@ -217,6 +217,42 @@ describe('Parent stats dashboard', () => {
     expect(within(table).getAllByText(/Combined Science \(paired grade\)/)).toHaveLength(1);
   });
 
+  it('updates the paired grade row as soon as its target is saved (W36)', async () => {
+    const paired = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      drawsOn: ['gcse-biology', 'gcse-chemistry', 'gcse-physics'],
+      predictedGrade: null,
+      targetGrade: null,
+    };
+    const target = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      parentTarget: null as string | null,
+      studentTarget: null,
+      grades: ['9-9', '7-6', 'U'],
+    };
+    server.use(
+      http.get('*/v1/students/:id/dashboard', () =>
+        HttpResponse.json({ ...demoDashboard(), pairedGrades: [paired] }),
+      ),
+      http.get('*/v1/students/:id/target-grades', () => HttpResponse.json({ subjects: [target] })),
+      http.put('*/v1/students/:id/target-grades/:subjectId', () =>
+        HttpResponse.json({ subjects: [{ ...target, parentTarget: '7-6' }] }),
+      ),
+    );
+    await open();
+    const panel = await screen.findByRole('region', { name: 'Target grades' }, LOAD);
+    await userEvent.selectOptions(
+      within(panel).getByLabelText('Combined Science: your target'),
+      '7-6',
+    );
+    const row = within(screen.getByRole('table', { name: 'Subjects' }))
+      .getByRole('rowheader', { name: 'Combined Science (paired grade)' })
+      .closest('tr')!;
+    await vi.waitFor(() => expect(row).toHaveTextContent('Target 7-6'));
+  });
+
   it('saves as PDF in the browser', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     await open();

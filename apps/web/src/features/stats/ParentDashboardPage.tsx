@@ -238,7 +238,14 @@ function DashboardView({
                   <tr key={p.subjectId}>
                     <th scope="row">{`${p.name} (paired grade)`}</th>
                     <td>–</td>
-                    <td>{grade(p.predictedGrade, p.targetGrade)}</td>
+                    <td>
+                      {grade(
+                        p.predictedGrade,
+                        savedTargets.has(p.subjectId)
+                          ? (savedTargets.get(p.subjectId) ?? null)
+                          : p.targetGrade,
+                      )}
+                    </td>
                     <td>–</td>
                   </tr>
                 ))}
