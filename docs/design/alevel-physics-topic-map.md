@@ -76,9 +76,21 @@ and **need a person's check against the page**, like the GCSE Higher-only flags.
 skills are bold in part: C.0.5 ("exponential and logarithmic functions") and C.3.12 (the
 exponential and squared sine and cosine graphs).
 
-The tree schema has no field for this flag, and the schema is outside S9's paths, so the flags
-live in this document for now. Proposed for the schema's owner: an `a_level_only` flag on a
-leaf and on a learning point, with the same "provisional until checked" rule as `tier_flags`.
+The tree schema now has fields for this flag (S5, #754): `a_level_only: true` on a leaf or on a
+learning point, and a tree-level `level_flags` block (`status`: `provisional` or `checked`, and
+`source`: where and how the flags were read). While `level_flags.status` is `provisional`, no
+item in the tree can be verified, the same rule as `tier_flags` for Higher-only. Items carry no
+flag of their own; they inherit their leaf's.
+
+The tree file does not set these fields yet, so the tables below are still the record. Moving
+them into the tree is a small follow-up for the lead to call:
+
+- the 55 "A-Level only" leaves would each get `a_level_only: true`;
+- `level_flags` would be `status: provisional`, with `source` saying the flags are the DfE's bold
+  type, read from the PDF's font data on 2026-12-09;
+- the 2 leaves that are bold in part (C.0.5 and C.3.12) cannot be flagged exactly yet: the flag
+  sits on a whole leaf or on a learning point, and this tree has no learning points. They stay
+  unflagged, and listed here, until those leaves have learning points.
 
 ### Foundations of physics
 

@@ -140,7 +140,9 @@ Tags: #product #rules #limits #defaults
   the board's additions, optional topics and required practicals are not in it (open question).
   `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
-  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  in `docs/design/alevel-physics-topic-map.md`. The schema has `a_level_only` and `level_flags`
+  for them (S5, #754), but the tree does not set them yet; the 2 part-flagged leaves need learning
+  points first.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
 - A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
   `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
