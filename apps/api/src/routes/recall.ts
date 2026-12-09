@@ -10,12 +10,13 @@ import { Hono } from 'hono';
 import { and, eq, inArray, ne } from 'drizzle-orm';
 import { z } from 'zod';
 import { createRng, selectRecallItems, type Candidate } from '@revisionden/core';
-import { attempts, enrolments, items, mastery, topics } from '@revisionden/db';
+import { attempts, items, mastery, topics } from '@revisionden/db';
 import type { AppEnv } from '../context';
 import { selectableItem, toLearnItem } from '../learning/items';
 import { topicAndDescendants } from '../learning/topic-tree';
 import type { LearnDeps } from './learn';
 import { pickableFor } from '../learning/tier-filter';
+import { studentCourse } from '../learning/course-view';
 
 const RecallQuerySchema = z.object({ topicId: z.string().min(1) });
 
@@ -29,11 +30,8 @@ export function studentRecallRoutes({ db, clock, config, mathsEngine }: LearnDep
     const studentId = c.var.student.studentId;
     const lessonTopicIds = await topicAndDescendants(db, topicId);
 
-    const enrolled = await db
-      .select({ subjectId: enrolments.subjectId })
-      .from(enrolments)
-      .where(eq(enrolments.studentId, studentId));
-    const subjectIds = enrolled.map((e) => e.subjectId);
+    // F40: the content subjects the pupil takes (a Combined pupil's sciences).
+    const { subjectIds } = await studentCourse(db, studentId);
     // Questions answered before, in enrolled subjects (no flashcards, no unmarked long answers).
     const seen =
       subjectIds.length === 0

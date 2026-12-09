@@ -1283,6 +1283,16 @@ test('a template item may show its program in code, with its language', async ()
   );
 });
 
+test('an SQL query may be shown in code with code_language sql (lead ruling 2026-12-09)', async () => {
+  assert.equal(
+    await codeErrors({
+      code_language: 'sql',
+      code: "SELECT Name\nFROM Pupil\nWHERE Year = 10 AND Name LIKE 'A%';",
+    }),
+    '',
+  );
+});
+
 test('code must stay within 30 lines of 60 characters, with spaces and no trailing newline', async () => {
   const lines = (n) => Array.from({ length: n }, (_, i) => `x = ${i}`).join('\n');
   assert.equal(await codeErrors({ code: lines(30) }), '');

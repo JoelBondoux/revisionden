@@ -315,6 +315,66 @@ Product owner decision, 2026-11-25: **parent view only**.
 /v1/students/:id/link-tokens/:tokenId`, `POST /v1/device/link` with `{ code }`,
   `GET /v1/students/:id/devices` (with `deviceType`).
 
+## Combined Science (F39, F40; owner 2026-12-08 and 2026-12-09)
+
+The owner decided to offer GCSE Combined Science and the three separate sciences. The design is
+in `docs/design/combined-science.md` and the content schema in
+`docs/design/combined-science-schema.md`.
+
+**One set of content.** Combined Science has no topic tree of its own: its subject entry lists
+`draws_on` (Biology, Chemistry, Physics, in display order), and its pupils use those subjects'
+topics and items. There is no fourth tree and no copied item.
+
+- **Separate only.** A topic or learning point marked `separate_only` is in the separate science
+  but not in Combined Science. A Combined pupil never gets an item on it.
+- **Combined only.** A topic marked `combined_only` is in Combined Science but in no separate
+  science. A separate-science pupil never gets an item on it.
+- A mark on a topic applies to every topic below it. Content sync stores the marks on topics
+  and items, and stores each subject's `draws_on` (F39).
+- A pupil who has both courses (an older pair) gets what either shows.
+
+**Choosing (lead rulings, 2026-12-08).**
+
+- A pupil takes Combined Science or separate sciences, never both, as **study** subjects. A new
+  study add that would make a pair is refused. An existing pair keeps working, and the parent is
+  asked to pick one: nothing is moved or deleted.
+- The rule is for study subjects only. Interest subjects (F36) are unaffected.
+- Combined Science has one tier for the whole qualification. Its enrolment's tier applies to all
+  three sciences.
+
+**Progress (owner, 2026-12-09).** A Combined pupil's progress shows three rows (Biology,
+Chemistry, Physics), not one "Combined Science" row, with the paired Combined Science grade shown
+once alongside them. No answer is dropped from the stats. The grouping is a display choice.
+
+**Built so far.** F39 adds the marks, the stored views and the rules (`courseRoutes`,
+`itemShownInCourse` in `packages/core/src/course-view.ts`; `courseAllowedItem` in
+`apps/api/src/learning/course-view.ts`). F40 wires them in on the server:
+
+- Every path that reads a pupil's subjects goes through `studentCourse`: the map, lessons,
+  starting tests, recall, Today's plan, the flashcard deck and its interest limit, and the stats.
+  A Combined pupil sees Biology, Chemistry and Physics as their own subjects, never a
+  separate-only topic or item.
+- One tier: each science reached through Combined Science takes the Combined enrolment's tier
+  (Foundation hides Higher-only items in all three).
+- Stats: each science is its own mastery row and every answer counts. A science reached through
+  Combined Science is study or interest as the Combined enrolment is.
+- "Never both": a new study add that would pair Combined Science with a separate science it draws
+  on is refused with 409 `combined_clash`, on every parent add path (Add a subject, the Add a
+  child form, switching an interest subject to study, and the older enrolments route). Adding
+  for interest is always allowed. An existing pair keeps working, and
+  `GET /v1/students/:id/subjects` gives each of its subjects `clashesWith` so the parent can be
+  asked to pick one.
+- For the web: `GET /v1/subjects` (public, no personal data) lists every subject with `drawsOn`
+  (from `subject_views`; `[]` for an ordinary subject), so pickers can grey out a clashing study
+  choice without keying off a subject id. The map lists the sciences flat, each reached through
+  Combined Science carrying `course`. The parent dashboard has one row per science (with
+  `course`, and no grade of its own) and `pairedGrades`, the Combined grade shown once.
+- Target grades: a subject whose content entry says `award: "double"` (synced to
+  `subject_views.award`, migration 0040) takes the GCSE double-award scale, on any board (see
+  Target grades below). Nothing keys off the subject id.
+- Still to come (web): the three science rows with the paired grade shown once, the "pick one"
+  line, and greying out a clashing choice in the picker.
+
 ## Interest subjects (F36, owner approved 2026-12-08; lead rulings on #622)
 
 A pupil may take any GCSE or A-Level subject just for interest, outside their normal study. This
@@ -905,6 +965,12 @@ On a phone the panel scrolls into view above the bottom bar when it opens and on
     1 and U while the tier is not chosen (Ofqual GCSE qualification-level conditions, Condition
     GCSE3.1; GCSE maths subject-level conditions, tiering paragraphs 4 and 5). Other subjects and boards, and every A-Level,
     say "not available yet" until their scale is cited.
+  - A double-award subject (GCSE Combined Science; content `award: "double"`, lead ruling
+    2026-12-09) takes the paired scale on every board (`AWARD_GRADE_SCALES`): all 17 grades from
+    9-9 to 1-1 and U while the tier is not chosen, foundation 5-5 to 1-1 and U, higher 9-9 to
+    4-4, 4-3 and U. Cited to Ofqual's qualification-level conditions ("Specified levels of
+    attainment for GCSE double award qualifications") and its Combined Science subject-level
+    conditions (awarding of grades in each tier, paragraphs 6 and 7), read on gov.uk 2026-12-09.
   - Changing a subject's board or tier (parent in Parent home, or the child turning Not sure into
     a value in Settings > My subjects) clears either target that is not on the new scale, for
     example a 9 when the tier becomes foundation; a target still on the scale is kept.
@@ -1596,7 +1662,8 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   only online voices exist the setting explains that the device's speech service may process the
   text, and it stays off by default. Speed control. Maths is read sensibly (for example "x squared").
   A program in a question (W29) is announced with its language and length ("Program (OCR
-  pseudocode), 6 lines" or "Little Man Computer program, 6 lines") and read line
+  pseudocode), 6 lines", "Little Man Computer program, 6 lines" or, for an SQL question (F41),
+  "SQL query, 3 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
   What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used

@@ -123,6 +123,48 @@ describe('target grades for the parent', () => {
     expect(within(card).getByRole('alert')).toHaveTextContent('Maths is now a subject for fun');
   });
 
+  it('offers Combined Science its paired grades and saves one (W36)', async () => {
+    const combined = {
+      subjectId: 'gcse-combined-science',
+      name: 'Combined Science',
+      parentTarget: null as string | null,
+      studentTarget: null,
+      grades: [
+        '9-9',
+        '9-8',
+        '8-8',
+        '8-7',
+        '7-7',
+        '7-6',
+        '6-6',
+        '6-5',
+        '5-5',
+        '5-4',
+        '4-4',
+        '4-3',
+        'U',
+      ],
+    };
+    let saved: unknown;
+    server.use(
+      http.get('*/v1/students/:id/target-grades', () =>
+        HttpResponse.json({ subjects: [combined] }),
+      ),
+      http.put('*/v1/students/:id/target-grades/:subjectId', async ({ request }) => {
+        saved = await request.json();
+        return HttpResponse.json({ subjects: [{ ...combined, parentTarget: '7-6' }] });
+      }),
+    );
+    const panel = await openPanel();
+    const select = within(panel).getByLabelText('Combined Science: your target');
+    expect(within(select).getByRole('option', { name: '7-6' })).toBeInTheDocument();
+    await userEvent.selectOptions(select, '7-6');
+    expect(await within(panel).findByRole('status')).toHaveTextContent(
+      'Combined Science target saved',
+    );
+    expect(saved).toEqual({ targetGrade: '7-6' });
+  });
+
   it('shows a friendly message when the target cannot be saved', async () => {
     server.use(
       http.put('*/v1/students/:id/target-grades/:subjectId', () =>

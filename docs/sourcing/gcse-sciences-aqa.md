@@ -107,7 +107,9 @@ How each tree is made (the same for all three sciences):
 
 ### Biology (`content/topic-trees/gcse-biology-aqa.json`, 2026-12-08)
 
-- 7 topics, 33 groups, 143 leaves (DfE pages 10 to 19).
+- 7 topics, 33 groups, 144 leaves: 143 from the single-science document (DfE pages 10 to 19) and
+  one Combined-only leaf from the combined-science document (DfE-B6.6.7, percentiles under
+  Ecosystems, page 15; added 2026-12-09).
 - 21 leaves are Higher only; 1 is part Higher (DfE-B4.3.2: gibberellins and ethene).
 - 36 leaves are separate-only. 106 of the 107 biology bullets of the combined document are
   matched word for word.
@@ -119,8 +121,8 @@ How each tree is made (the same for all three sciences):
 - Two quotes are a clean part of the bullet because the superscript in "πr²" does not survive
   text extraction (DfE-B1.4.5 and B3.5.5, which are the same DfE bullet printed under two
   topics).
-- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-08: pass; all 143
-  quotes exact on their stated page.
+- Quote check (`pnpm content:quote-check --only gcse-biology-aqa`), 2026-12-09: pass; all 144
+  quotes exact on their stated page (143 in the single-science document, 1 in the combined one).
 - Draft. Tier flags provisional.
 
 The Combined Science subject (how it draws on the three

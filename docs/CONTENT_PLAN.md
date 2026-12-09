@@ -172,8 +172,9 @@ Shared definitions live in `content/schemas/common.schema.json`.
 - **Programs** (`code`, `code_language`; lead ruling 2026-12-01): a program-tracing item shows its
   program in `code` under the prompt, never in the prompt. Plain text with real newlines, spaces
   for indentation (no tabs), at most 30 lines of at most 60 characters, no trailing newline;
-  `code_language` is `pseudocode` (OCR reference pseudocode) or `lmc` (Little Man Computer) and is
-  the block's caption. Only template items may carry it, the two fields always come together, and
+  `code_language` is `pseudocode` (OCR reference pseudocode), `lmc` (Little Man Computer) or `sql`
+  (an SQL query, lead ruling 2026-12-09; the table it runs on is one prompt sentence) and is the
+  block's caption. Only template items may carry it, the two fields always come together, and
   the prompt has no line break. The app shows it as a code block (W29); the adversarial review sees
   it. An explanation that refers to the program names its line numbers (counted from 1).
 

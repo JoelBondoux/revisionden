@@ -7,6 +7,7 @@ import {
   runReviewTwice,
   PROBLEM_KINDS,
   REVIEW_SCHEMA,
+  CLAIM_SCOPES,
   MIN_BACKING_WORDS,
 } from './adversarial-review.mjs';
 import { draftItem, quoted } from './test-content.mjs';
@@ -1092,6 +1093,127 @@ test('the reviewer is told most strategies carry a fact and to put it in fact', 
   assert.doesNotMatch(system, /"look at the first number", "a C shape"\) is not itself a claim/);
   const { prompt } = reviewPrompt({ ...item, hint: 'Look at the first number.' });
   assert.match(prompt, /most rely on a fact/);
+});
+
+// Lead, 2026-12-08 (owner approved 2026-12-08; S4 pilot 2, #648): an explicit mode
+// that scopes unsupported_claim to the answer path. In the hint and the explanation a fact is
+// checked for truth by both runs but needs no quote. Default stays today's strict behaviour.
+const inHint = (part, kind = 'unsupported_claim', extra = {}) => ({
+  ...said('fact', { part, description: `Fixture ${kind} in ${part}.` }),
+  kind,
+  ...extra,
+});
+const scoped = async (problems, mode, target = item) =>
+  runAdversarialReview(target, fake({ problems, confidence: 'high' }), {
+    now: AT,
+    claimScope: mode,
+  });
+
+test('the claim scope is strict unless the answer-path mode is asked for', async () => {
+  assert.deepEqual(CLAIM_SCOPES, ['strict', 'answer-path']);
+  for (const mode of [undefined, 'strict']) {
+    const r = await scoped([inHint('explanation')], mode);
+    assert.equal(r.result, 'fail', String(mode));
+  }
+  await assert.rejects(() => scoped([], 'loose'), /claim scope/);
+});
+
+test('in answer-path mode an unquoted fact in the hint or explanation is accepted and recorded', async () => {
+  for (const part of ['hint', 'explanation', 'Explanation, step 2']) {
+    const r = await scoped([inHint(part)], 'answer-path');
+    assert.equal(r.result, 'pass', part);
+    assert.match(
+      r.check.notes,
+      new RegExp(`accepted without a quote \\(${part.replace(/[(),]/g, '.')}\\): Fixture`),
+    );
+  }
+});
+
+test('in answer-path mode the answer path still needs a quote', async () => {
+  for (const part of [
+    'question',
+    'prompt',
+    'answer',
+    'mark_scheme',
+    'steps',
+    'option 1',
+    '',
+    undefined,
+  ]) {
+    const r = await scoped([inHint(part)], 'answer-path');
+    assert.equal(r.result, 'fail', String(part));
+  }
+});
+
+test('in answer-path mode a false, doubtful or wrong hint is still a fail', async () => {
+  for (const kind of ['factual_error', 'wrong_answer', 'wording', 'ambiguity']) {
+    const r = await scoped([inHint('hint', kind)], 'answer-path');
+    assert.equal(r.result, 'fail', kind);
+  }
+});
+
+test('in answer-path mode a named-rule computation in the explanation is accepted, in the steps it is not', async () => {
+  const step = (part) => ({ ...computation('sin = opposite ÷ hypotenuse'), part });
+  assert.equal((await scoped([step('explanation')], 'answer-path')).result, 'pass');
+  assert.equal((await scoped([step('steps')], 'answer-path')).result, 'fail');
+});
+
+test('in answer-path mode either run reporting a false hint fails the two-run review', async () => {
+  const bad = { problems: [inHint('hint', 'factual_error')], confidence: 'high' };
+  const accepted = { problems: [inHint('explanation')], confidence: 'high' };
+  const r = await runReviewTwice(item, draws(accepted, bad), {
+    now: AT,
+    claimScope: 'answer-path',
+  });
+  assert.equal(r.result, 'fail');
+  const both = await runReviewTwice(item, draws(accepted, accepted), {
+    now: AT,
+    claimScope: 'answer-path',
+  });
+  assert.equal(both.result, 'pass');
+  assert.match(both.check.notes, /^2 of 2 runs passed\./);
+  assert.match(both.check.notes, /claim scope answer-path/);
+});
+
+// Lead, 2026-12-08 (stand-in review of #649): in answer-path mode the hint text must not also
+// say a new fact needs a quote (unsupported_claim), or a false hint could be reported as
+// unsupported and then let through. A false statement is a factual_error in every scope.
+test('in answer-path mode the hint prompt never asks for a quote, and a false statement is always factual_error', () => {
+  const withHint = { ...item, hint: 'Fixture hint.' };
+  const strict = reviewPrompt(withHint);
+  const scopedPrompt = reviewPrompt(withHint, { claimScope: 'answer-path' });
+  const hintText = (p) => p.prompt.split('\n').find((line) => line.startsWith('The hint is'));
+  assert.match(hintText(strict), /needs a quoted source like any other \(unsupported_claim\)/);
+  assert.doesNotMatch(hintText(scopedPrompt), /needs a quoted source/);
+  assert.doesNotMatch(hintText(scopedPrompt), /unsupported_claim/);
+  assert.match(
+    hintText(scopedPrompt),
+    /needs no quoted source, but check every fact in it for truth/,
+  );
+  for (const { system } of [strict, scopedPrompt]) {
+    assert.match(
+      system,
+      /A statement you believe false is always a factual_error, never an unsupported_claim, whatever the claim scope and whether or not it has a source\./,
+    );
+  }
+});
+
+test('in answer-path mode the prompt asks for every hint and explanation fact to be checked for truth', () => {
+  const withHint = { ...item, hint: 'Fixture hint.' };
+  const strict = reviewPrompt(withHint);
+  const scopedPrompt = reviewPrompt(withHint, { claimScope: 'answer-path' });
+  assert.match(
+    strict.system,
+    /Report every claim that no quoted source states as unsupported_claim/,
+  );
+  assert.doesNotMatch(scopedPrompt.system, /Report every claim that no quoted source states/);
+  assert.match(
+    scopedPrompt.system,
+    /only for the question, the answer, the mark scheme and the worked steps/,
+  );
+  assert.match(scopedPrompt.system, /check every fact in the hint and the explanation for truth/);
+  assert.match(scopedPrompt.system, /false or doubtful.*factual_error/);
+  assert.match(scopedPrompt.prompt, /check every fact in it for truth/);
 });
 
 // Lead, 2026-12-08 (limit 4): a backing resolves only when the words the reviewer copies from it
