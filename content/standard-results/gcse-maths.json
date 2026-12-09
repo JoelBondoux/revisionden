@@ -747,20 +747,20 @@
             "notes": "Declaration pass (S4, lead's go-ahead 2026-12-09): DfE G3 alternate and corresponding angles on parallel lines; engine route. A co-interior angle is the angle on a straight line beside the corresponding angle a, so it is 180 - a, and the two add to 180."
           },
           {
-            "name": "maths-engine",
-            "result": "pass",
-            "tool": "revisionden-maths-engine",
-            "tool_version": "sympy 1.13.3",
-            "at": "2026-12-09T16:59:36Z",
-            "notes": "identity proved: a + (180 - a) = 180"
-          },
-          {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-quote-check",
             "tool_version": "1.0.0",
             "at": "2026-12-09T17:00:09Z",
             "notes": "citation 1: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-09T17:14:15Z",
+            "notes": "identity proved: a + (180 - a) = 180"
           }
         ]
       }
@@ -801,20 +801,74 @@
             "notes": "Declaration pass (S4, lead's go-ahead 2026-12-09): DfE G3 angle sum in any polygon; engine route. Each interior and exterior angle pair lies on a straight line, so the n pairs total n*180; the interior angles total (n - 2)*180, which leaves 360 for the exterior angles."
           },
           {
-            "name": "maths-engine",
-            "result": "pass",
-            "tool": "revisionden-maths-engine",
-            "tool_version": "sympy 1.13.3",
-            "at": "2026-12-09T16:59:36Z",
-            "notes": "identity proved: n*180 - (n - 2)*180 = 360"
-          },
-          {
             "name": "quote-check",
             "result": "pass",
             "tool": "revisionden-quote-check",
             "tool_version": "1.0.0",
             "at": "2026-12-09T17:00:10Z",
             "notes": "citation 1: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-09T17:14:16Z",
+            "notes": "identity proved: n*180 - (n - 2)*180 = 360"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gcse-maths-result-triangle-exterior-angle",
+      "statement": "An exterior angle of a triangle equals the sum of the two interior angles opposite it.",
+      "ask": "How is an exterior angle of a triangle related to the two interior angles opposite it?",
+      "route": "engine",
+      "engine": {
+        "kind": "identity",
+        "equation": "180 - (180 - a - b) = a + b"
+      },
+      "citations": [
+        {
+          "source_type": "dfe_subject_content",
+          "publisher": "DfE",
+          "title": "Mathematics: GCSE subject content and assessment objectives",
+          "document_ref": "DFE-00233-2013 (November 2013)",
+          "url": "https://assets.publishing.service.gov.uk/media/5a7cb5b040f0b6629523b52c/GCSE_mathematics_subject_content_and_assessment_objectives.pdf",
+          "retrieved_at": "2026-12-09",
+          "supports": ["answer"],
+          "location": "Subject content, Geometry and measures, statement 3 (page 9)",
+          "quote": "derive and use the sum of angles in a triangle (e.g. to deduce and use the angle sum in any polygon, and to derive properties of regular polygons)",
+          "sha256": "647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6"
+        }
+      ],
+      "verification": {
+        "status": "draft",
+        "version": 1,
+        "checks": [
+          {
+            "name": "grounded-writing",
+            "result": "pass",
+            "tool": "anthropic:content-session",
+            "tool_version": "S4 2026-12-09",
+            "at": "2026-12-09T17:20:00Z",
+            "notes": "Declaration pass (S4, lead's go-ahead 2026-12-09): DfE G3 angle sum in a triangle; engine route. With interior angles a and b, the third angle is 180 - a - b, and the exterior angle beside it on a straight line is 180 - (180 - a - b), which is a + b."
+          },
+          {
+            "name": "quote-check",
+            "result": "pass",
+            "tool": "revisionden-quote-check",
+            "tool_version": "1.0.0",
+            "at": "2026-12-09T17:14:14Z",
+            "notes": "citation 1: found on page 9 (sha256 647a751b51c71d9ced1c9356aa70b15ceb1a4acb2fd5bc9af49619ead06d0ee6)"
+          },
+          {
+            "name": "maths-engine",
+            "result": "pass",
+            "tool": "revisionden-maths-engine",
+            "tool_version": "sympy 1.13.3",
+            "at": "2026-12-09T17:14:16Z",
+            "notes": "identity proved: 180 - (180 - a - b) = a + b"
           }
         ]
       }
