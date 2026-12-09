@@ -150,6 +150,13 @@ Tags: #product #rules #limits #defaults
   values with our proposed three-figure rounding. Part D: 45 equations the DfE names by topic
   only, written by the build session and quoted from no source (definition route, if allowed).
   No permitted source yet for G, the permittivity of free space or particle masses.
+- A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
+  `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
+  y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
+  acceleration; three factors (mcΔθ); squares (circular motion, simple harmonic motion);
+  standard form with constants (pV = NkT, E = mc²); exponentials and cosine. From the standard
+  form batch on, a rounding and marking-tolerance rule is needed first. Nothing starts before
+  the equation list is signed off and standard results exist.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
