@@ -142,6 +142,14 @@ Tags: #product #rules #limits #defaults
   A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
   in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
   Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
+- A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
+  `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**. Part A:
+  16 relationships the DfE A-level document writes out. Part B: 17 of the 28 signed-off GCSE
+  equations that an A-Level bullet needs (awaiting the lead's ruling on the GCSE citation).
+  Part C: 6 constants from the BIPM SI Brochure (c, h, e, k, standard gravity, 273.15 K), exact
+  values with our proposed three-figure rounding. Part D: 45 equations the DfE names by topic
+  only, written by the build session and quoted from no source (definition route, if allowed).
+  No permitted source yet for G, the permittivity of free space or particle masses.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
