@@ -18,7 +18,7 @@ const ROW = {
   statement: 'Xylem carries water and mineral ions from the roots to the stem and leaves.',
   tier: 'foundation',
   source_route: 'curriculum',
-  status: 'draft',
+  verification: { status: 'draft', version: 1, checks: [] },
   citations: [
     { role: 'scope', quote: 'explain how water and mineral ions are taken up by plants' },
   ],
