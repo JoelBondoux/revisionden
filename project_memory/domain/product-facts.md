@@ -123,6 +123,45 @@ Tags: #product #rules #limits #defaults
   allow downloading only for personal non-commercial or school use. No text and data mining
   wording; `robots.txt` blocks no AI crawlers. Permission route: `copyright@aqa.org.uk`. No ruling
   yet. `docs/research/aqa-terms-2026-12.md`.
+- A-Level Physics sourcing (S9, 2026-12-09; groundwork, nothing shipped): the primary quoted
+  source is the DfE "GCE AS and A level subject content for biology, chemistry, physics and
+  psychology" (April 2014; physics is Appendix 3, practical skills Appendix 5, maths skills
+  Appendix 6c). The file names the Open Government Licence v2.0 and its GOV.UK page v3.0. It
+  covers about 60 per cent of a specification, names no optional topics, has no equation list
+  and no constants list; AS content is normal type and A-Level-only content bold. BIPM (SI
+  Brochure and "SI defining constants" page, Creative Commons Attribution 4.0) is cited for
+  units, prefixes and the seven defining constants. No AQA, Pearson or OCR document is read.
+  Open questions (licence version, board options, constants BIPM does not state) and the
+  wording: `docs/research/alevel-physics-sources-terms-2026-12.md`.
+- A-Level Physics topic map (S9, 2026-12-09, draft): `content/subjects/alevel-physics.json` (AQA
+  7408, a label; no tiers) and `content/topic-trees/alevel-physics-aqa.json`: 11 topics, 135
+  leaves, one per DfE bullet (68 physics content from Appendix 3, 32 practical skills from
+  Appendix 5a, 5b and 5c, 35 maths skills from Appendix 6c). This is the DfE common core only;
+  the board's additions, optional topics and required practicals are not in it (open question).
+  `spec_ref` is our numbering (`DfE-A3.39.2.1`); `board_spec_ref` is empty. 55 leaves are
+  A-Level only and 2 partly (bold type, read from font data, provisional); the flags are listed
+  in `docs/design/alevel-physics-topic-map.md` because the tree schema has no field for them.
+  Quote check 135 of 135 exact. Test: `scripts/content/alevel-physics.test.mjs`.
+- A-Level Physics equations and constants (S9, 2026-12-09): a draft list for the owner,
+  `docs/drafts/alevel-physics-equations-constants.md`, **unapproved and not content**, numbered
+  once, 1 to 79. Part A (1 to 16): relationships the DfE A-level document writes out, quote
+  route. Part B (17 to 33): signed-off GCSE equations an A-Level bullet needs; the DfE GCSE
+  equation list is the stating citation and the A-level document's "build on" paragraph the
+  scope citation (lead, 2026-12-09). Part C (34 to 39): constants from the BIPM SI Brochure
+  (c, h, e, k, standard gravity, 273.15 K): the exact value is kept and questions state a
+  three-figure value in their text; the owner approves both. Part D (40 to 79): equations the
+  DfE names by topic only, written by the build session, definition route, the owner approves
+  each. Part E (F1 to F57): A-Level-only flags for a person's check. Five equations not clearly
+  named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
+  masses and the molar gas constant have no permitted source: questions state the value in
+  their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+- A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
+  `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
+  y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
+  acceleration; three factors (mcΔθ); squares (circular motion, simple harmonic motion);
+  standard form with constants (pV = NkT, E = mc²); exponentials and cosine. From the standard
+  form batch on, a rounding and marking-tolerance rule is needed first. Nothing starts before
+  the equation list is signed off and standard results exist.
 - GCSE sciences sourcing (S8, 2026-12-08): the only quoted sources are the two DfE subject
   content documents under the Open Government Licence v3.0: "Biology, Chemistry and Physics"
   (52 pages) and "Combined science" (43 pages), both © Crown copyright 2015, files updated May 2019. Appendix 1 of each lists the physics equations; Higher-only content and equations are
@@ -132,6 +171,13 @@ Tags: #product #rules #limits #defaults
   separate sciences. Foundations built in F39 (see the Combined Science entry below); the proposal is `docs/design/combined-science.md` (the Combined
   view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
   no copied items). Combined Science grading and
+  separate sciences. The content subject exists (S8, 2026-12-09):
+  `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
+  draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
+  view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
+  one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
+  copied items. The app's views of it are not built here (`docs/design/combined-science.md`,
+  `docs/design/combined-science-schema.md`). Combined Science grading and
   tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
   paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
   9-9 (4-3 allowed as a near miss). Quotes and citations in `docs/design/combined-science.md`.
@@ -192,6 +238,22 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
+  in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). No table exists yet. A
+  row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
+  `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
+  citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`
+  needs any citation that states it; `curriculum` needs the DfE line it falls under (role
+  `scope`, with quote and file hash) and is refused if a stating citation is attached; a
+  `partial` quote never counts as stating. A verified row needs a passing quote-check and
+  human-approval; on the curriculum route also passing model checks from two different
+  providers, neither the drafting provider. Approvals and model checks store the SHA-256 of the
+  statement they were run on (model checks also of the DfE quote), so a reworded or re-cited row
+  cannot be verified on stale checks. A `held` row cannot be verified and is never among the
+  rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
+  version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
+  most.
 - Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
 <file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
   rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
@@ -207,6 +269,15 @@ Tags: #product #rules #limits #defaults
   ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
   without usage figures); a provider that reports more output than the limit stops the run.
   No paid run has been made.
+- Spending cap on the adversarial review (S4, lead ruling 2026-12-09): `pnpm content:model-check`
+  with `--review` refuses to run without `--budget <usd>`, `--max-output-tokens <n>`, `--prices
+<file>` and `--ledger <file>` (`scripts/verify/spend-cap.mjs`, reusing the fact-row pieces).
+  Every call in such a run carries the output limit and is held at its worst case before it is
+  sent; an item starts only if the worst case of all its review calls fits in what is left of the
+  budget (including spend already in the ledger); charges go to the ledger as held, settled or
+  unresolved; an unresolved charge, a refused call or a failed ledger write ends the run (writes are one at a time, to a temporary file then renamed; the budget counts the charges in memory), and a budget stop lists the
+  items not started. All input is priced at the full rate (cached input over-counted). Blind-answer
+  or fact-check runs without `--review` are not capped yet.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
@@ -250,10 +321,13 @@ Tags: #product #rules #limits #defaults
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
-  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
-  Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
-  combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
-  the single-science document; its content is covered by another leaf, so no leaf was added.
+  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
+  Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
+  provisional. The DfE combined document has one biology maths bullet (percentiles, under
+  Ecosystems) with no twin under Ecosystems in the single-science document. Since 2026-12-09 it
+  is leaf `gcse-biology-6-6-7`, marked `combined_only` and quoted from the combined document
+  (page 15), which the tree names as `combined_specification`; the separate Biology view does
+  not show it.
   Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
 - GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
   28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
@@ -1140,9 +1214,12 @@ Tags: #product #rules #limits #defaults
   and a claim it covers is not `unsupported_claim`. Each template writes that record, and maths
   engine tests tie every statement in it to the check that backs it. `docs/VERIFICATION.md`.
 - Programs in items (lead ruling 2026-12-01): an optional `code` field (with `code_language`:
-  `pseudocode` or `lmc`) holds a program shown under the prompt as a code block: plain text,
+  `pseudocode`, `lmc` or `sql`; `sql` added by lead ruling 2026-12-09 for SQL questions, whose
+  table is one prompt sentence) holds a program shown under the prompt as a code block: plain text,
   spaces not tabs, at most 30 lines of at most 60 characters, no trailing newline, template items
-  only, and the prompt has no line break. Schema and validator: S5; display: W (W29).
+  only, and the prompt has no line break. Schema and validator: S5; display: W (W29). The app does not handle `sql` yet: `packages/core`
+  `ProgramLanguageSchema` and `programTitle`, the API's content sync and the flashcards route still
+  list only `pseudocode` and `lmc`, so no SQL item ships until they do.
 - No AI-generated images for teaching; diagrams are code-drawn from verified data.
 - Reports quarantine an item immediately; `pnpm content:audit` reports the evidence for any item.
 - Essay and homework marking: two independent AI markings citing mark-scheme criteria; a gap of
