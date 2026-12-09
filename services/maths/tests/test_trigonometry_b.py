@@ -369,3 +369,44 @@ def test_an_inverse_needs_its_turning_points_proved_complete():
     # One to one on the branch cannot rest on an unproved set of turning points.
     result = _outcome("inverse", function="e^x - 2x", domain=["1", "3"], answer="x")
     assert not result["ok"] and "completeness not proved" in result["error"]
+
+
+# --- self-review for wrong passes (2026-12-09): what is written, not what it simplifies to -----
+
+HARMONIC = {"target": "cos_minus", "unit": "degrees", "find": "maximum", "answer": "5"}
+
+
+@pytest.mark.parametrize("expression", [
+    "3cos(x) + 4sin(x) + 0/x", "(3cos(x) + 4sin(x))*x/x", "3cos(x) + 4sin(x)^2/sin(x)",
+    "3cos(x) + 4sin(x) + 0*ln(x)", "3cos(x) + 4sin(x) + 0*tan(x)", "3cos(x^2/x) + 4sin(x)",
+])
+def test_a_harmonic_expression_must_have_its_form_as_written(expression):
+    """Each reads as 3 cos x + 4 sin x, but as written is not defined everywhere, so 5 is not
+    simply its greatest value."""
+    assert "as written" in error("harmonic_form", expression=expression, **HARMONIC)
+
+
+def test_a_plain_harmonic_expression_still_passes():
+    assert ok("harmonic_form", expression="3cos(x) + 4sin(x)", **HARMONIC)
+    assert ok("harmonic_form", expression="4sin(x) + 3cos(x) + 1", **{**HARMONIC, "answer": "6"})
+    assert ok("harmonic_form", expression="cos(x)/2 + sin(x)/2", target="cos_minus",
+              unit="degrees", find="alpha", answer="45")
+
+
+def test_a_small_angle_answer_must_be_defined_wherever_the_expression_is():
+    plain = {"expression": "1 - cos(2x)"}
+    assert ok("small_angle", **plain, answer="2x^2")
+    for answer in ("2x^3/x", "2sqrt(x)^4", "2x^2*ln(x)/ln(x)"):
+        result = run_check({"id": "t", "kind": "small_angle", **plain, "answer": answer})
+        assert not result["ok"] and "not defined everywhere" in result["error"], result
+    # Where the expression itself is not defined (here at 0), the answer need not be either.
+    assert ok("small_angle", expression="sin(3x)/x", answer="3")
+    assert ok("small_angle", expression="sin(3x)/x", answer="3x/x")
+    assert ok("small_angle", expression="1/cos(x)", answer="1/(1 - x^2/2)")
+    assert ok("small_angle", expression="(1 - cos(4x))/(x sin(3x))", answer="8/3")
+
+
+def test_a_small_angle_must_be_a_multiple_of_the_letter_as_written():
+    for expression in ("sin(sqrt(x)^2)", "sin(x^2/x)", "cos(2x*ln(x)/ln(x))"):
+        assert "as written" in error("small_angle", expression=expression, answer="x")
+    assert ok("small_angle", expression="sin(x/2)", answer="x/2")

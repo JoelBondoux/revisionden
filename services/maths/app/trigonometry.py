@@ -24,21 +24,25 @@ involved. Everything is read by ``calculus.read`` (decimals are exact fractions)
 - ``harmonic_form``: ``expression`` a cos x + b sin x (plus a constant), the ``target`` form
   (``cos_minus`` for R cos(x - alpha), ``cos_plus``, ``sin_plus``, ``sin_minus``) and ``unit``.
   ``find``: ``R``, ``alpha`` (between 0 and a right angle, else an error), ``maximum``, ``minimum``.
+  The expression must have that form as written: 3cos(x) + 4sin(x) + 0/x is an error.
 - ``small_angle``: ``expression`` in sin, cos and tan of multiples of x. The engine replaces
-  sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; the answer is the result.
+  sin kx and tan kx by kx and cos kx by 1 - (kx)^2/2; the answer is the result. Each angle must
+  be a multiple of x as written, and the answer as written must be defined wherever the
+  expression is for small angles (within 0.1 of zero): 2x^3/x is not 2x^2.
 - ``sector``: exactly two of ``radius``, ``angle``, ``arc_length`` and ``area``, with the ``unit``
   of the angle. ``find`` is one of the other two, or ``perimeter`` or ``segment_area``. The angle
   must be more than zero and at most a full turn.
 """
 
 from sympy import (
-    Abs, Expr, Interval, Poly, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi, simplify, sin,
-    sqrt, tan, together, zoo,
+    Abs, Expr, Interval, Poly, Rational, Symbol, acos, asin, atan, cancel, cos, nan, oo, pi,
+    simplify, sin, sqrt, tan, together, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 
 from app.calculus import (
-    SCAN, CompletenessNotProved, highest_power, letter, read, real_here, restricted_parts, roots_in, scanned_roots, written_here,
+    SCAN, CompletenessNotProved, defined_wherever, highest_power, letter, read, real_here,
+    restricted_parts, roots_in, scanned_roots, written_domain, written_here,
 )
 from app.equivalence import same_value
 
@@ -460,6 +464,10 @@ def harmonic_form_value(check: dict) -> Expr:
     expression = read(check["expression"])
     if not expression.atoms(*TRIG) == {cos(x), sin(x)}:
         raise ValueError(f"expression must have the form a cos({x}) + b sin({x})")
+    written = read(check["expression"], evaluate=False)
+    if written.atoms(*TRIG) != {cos(x), sin(x)}:           # 0*tan(x) is still written there
+        raise ValueError(f"expression must have the form a cos({x}) + b sin({x}) as written")
+    _plain_as_written(check["expression"], "expression", f"a cos({x}) + b sin({x})")
     c, s_ = Symbol("c_"), Symbol("s_")
     try:
         poly = Poly(expression.subs({cos(x): c, sin(x): s_}), c, s_)
@@ -492,6 +500,10 @@ def small_angle_approximation(check: dict) -> Expr:
     waves = expression.atoms(*TRIG)
     if not expression.free_symbols <= {x} or not waves:
         raise ValueError(f"expression must contain sin, cos or tan of a multiple of {x}")
+    # Each angle a multiple of the letter as written: sin(x^2/x) reads as sin(x) but is not it.
+    for wave in read(check["expression"], evaluate=False).atoms(*TRIG):
+        if any(part.free_symbols for part in restricted_parts(wave.args[0])):
+            raise ValueError(f"each angle must be a multiple of {x} as written")
     swaps = {}
     for wave in waves:
         angle = wave.args[0]
@@ -512,8 +524,21 @@ def small_angle_value(check: dict) -> Expr:
     return value
 
 
+SMALL = Interval.open(-Rational(1, 10), Rational(1, 10))     # "small": within 0.1 of zero
+
+
 def small_angle(check: dict) -> str | None:
-    return _compare(check, small_angle_approximation(check), "the small-angle approximation")
+    wrong = _compare(check, small_angle_approximation(check), "the small-angle approximation")
+    if wrong is not None:
+        return wrong
+    # The answer as written is defined wherever the expression is, for small angles: 2x^3/x is
+    # not 2x^2. Where the expression itself is not defined (sin(3x)/x at 0) nothing is asked.
+    x = _letter(check)
+    if not defined_wherever(
+            check["answer"], x,
+            lambda window: written_domain(check["expression"], x, SMALL.intersect(window))):
+        return f"{check['answer']} is not defined everywhere the expression is"
+    return None
 
 
 KINDS = {
