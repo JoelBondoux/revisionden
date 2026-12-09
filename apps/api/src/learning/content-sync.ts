@@ -4,7 +4,12 @@
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
 import { inArray, notInArray, sql } from 'drizzle-orm';
-import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
+import {
+  ItemTypeSchema,
+  itemIsHigherOnly,
+  ProgramLanguageSchema,
+  type ProgramLanguage,
+} from '@revisionden/core';
 import { items, subjectViews, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
 
@@ -94,7 +99,7 @@ export interface ItemBody {
   /** W29: a program to trace, shown under the prompt (newlines and indentation kept). */
   code?: string;
   /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
-  codeLanguage?: 'pseudocode' | 'lmc';
+  codeLanguage?: ProgramLanguage;
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -125,10 +130,8 @@ export function itemBody(item: ContentItem): ItemBody {
     quadratic: item.type === 'area_model' ? (item.quadratic as ItemBody['quadratic']) : undefined,
     askHelped: item.type === 'area_model' && item.ask_helped === true ? true : undefined,
     code: item.code,
-    codeLanguage:
-      item.code_language === 'pseudocode' || item.code_language === 'lmc'
-        ? item.code_language
-        : undefined,
+    // Only a language the app can caption and read aloud is kept (ProgramLanguageSchema).
+    codeLanguage: ProgramLanguageSchema.safeParse(item.code_language).data,
   });
 }
 

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { PROGRAM_LIMITS, ProgramSchema, programLines, programProblems } from './program';
+import {
+  PROGRAM_LIMITS,
+  ProgramLanguageSchema,
+  ProgramSchema,
+  programLines,
+  programProblems,
+  programTitle,
+} from './program';
 
 const program = [
   'total = 0',
@@ -43,5 +50,19 @@ describe('programs shown with a question (W29)', () => {
     expect(programProblems('print(1)\n')).toEqual(['ends with a blank line']);
     expect(programProblems('')).toEqual(['is empty']);
     expect(ProgramSchema.safeParse('if x:\n\tprint(x)').success).toBe(false);
+  });
+});
+
+describe('program languages and captions', () => {
+  it('names each language on screen and when read aloud', () => {
+    expect(programTitle('pseudocode')).toBe('Program (OCR pseudocode)');
+    expect(programTitle('lmc')).toBe('Little Man Computer program');
+    expect(programTitle()).toBe('Program');
+  });
+
+  it('takes SQL (S5 #729: A-Level Computer Science SQL questions), captioned as a query', () => {
+    expect(ProgramLanguageSchema.parse('sql')).toBe('sql');
+    expect(programTitle('sql')).toBe('SQL query');
+    expect(ProgramLanguageSchema.safeParse('python').success).toBe(false);
   });
 });

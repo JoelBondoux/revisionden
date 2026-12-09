@@ -1662,7 +1662,8 @@ From `docs/research/competitors-2026-11.md`. Workstream Q.
   only online voices exist the setting explains that the device's speech service may process the
   text, and it stays off by default. Speed control. Maths is read sensibly (for example "x squared").
   A program in a question (W29) is announced with its language and length ("Program (OCR
-  pseudocode), 6 lines" or "Little Man Computer program, 6 lines") and read line
+  pseudocode), 6 lines", "Little Man Computer program, 6 lines" or, for an SQL question (F41),
+  "SQL query, 3 lines") and read line
   by line in words, with each line's indentation ("Line 3, indented: …"); symbols are read as
   words (`!=` "is not equal to", `←` "becomes") and brackets, quotes and colons are not read.
   What is shown and what is read come from one place each (`ShownProgram`, `programSpeech`), used
