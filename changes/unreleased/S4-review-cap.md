@@ -1,0 +1,3 @@
+### Added
+
+- S4 (verification, lead ruling 2026-12-09): `pnpm content:model-check --review` now has a hard spending cap, built from the same pieces as the fact-row cap (#710). A run with `--review` needs `--budget`, `--max-output-tokens`, `--prices` and `--ledger`. Every call carries the output limit and is held at its worst case before it is sent, an item starts only if all its review calls fit in what is left, and every charge is written to the ledger as held, settled or unresolved. New `scripts/verify/spend-cap.mjs`. Tests: `spend-cap.test.mjs`, `model-check-cli.test.mjs`. Docs: `docs/VERIFICATION.md` section 9, `docs/CONTENT_RUN_1MA1.md`, product facts.

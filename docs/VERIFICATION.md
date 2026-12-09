@@ -444,15 +444,30 @@ The tools live in `scripts/verify/` (offline, run by content sessions), the revi
 quarantine in `apps/api` and `apps/web/src/features/review/`, and the marking rules in
 `packages/core`. Commands:
 
-| Command                                                | Step | What it does                                                                                                                                               |
-| ------------------------------------------------------ | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                          |
-| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money |
-| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                            |
-| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                       |
-| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                  |
+| Command                                                | Step | What it does                                                                                                                                                                                           |
+| ------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm content:quote-check [--only <id>] [--write]`     | 2    | Fetches each cited source, finds the quote at its location, records the result and source SHA-256                                                                                                      |
+| `pnpm content:model-check --blind <p> --review <p>`    | 3, 4 | Blind answer and adversarial review, run twice (providers: `anthropic`, `openai`, `gemini`; `--single-run` explores once and records nothing); costs money, so a run with `--review` is capped (below) |
+| `pnpm content:exact-check [--only <id>] [--write]`     | 5    | Units, chemical equations and equation-sheet lookups (maths stays with `pnpm content:validate`)                                                                                                        |
+| `pnpm content:audit <item, topic, tree or subject id>` | 6    | Markdown audit report (`--reports <file>` adds reports exported from the review API)                                                                                                                   |
+| `pnpm evals essay --golden <file> --live`              | 7    | Double-marking accuracy against a golden set; never in CI                                                                                                                                              |
 
 `--write` only changes draft content: verified versions are immutable.
+
+**The spending cap on the review** (S4, lead ruling 2026-12-09, the same pieces as the fact-row
+cap in #710). A run with `--review` needs four arguments: `--budget <usd>` (the approved cap),
+`--max-output-tokens <n>`, `--prices <file>` (US dollars per million input and output tokens for
+each `provider:model`, as `{"openai:<model>": {"input_per_million": 2.5, "output_per_million": 15}}`)
+and `--ledger <file>`. Every call in the run (blind answer and fact-check too) carries the output
+limit (`max_completion_tokens` for OpenAI, `maxOutputTokens` for Gemini; hidden reasoning bills as
+output) and is held at its worst case (the whole output limit plus one input token per byte sent
+and a margin) before it is sent. An item starts only if the worst case of all its review calls
+fits in what is left of the budget, counting the spend the ledger already records; a call that
+would not fit is never sent. Each charge goes to the ledger as `held`, then `settled` at the usage
+the provider reported, or `unresolved` (counted at its worst case) if it reported none; an
+unresolved charge or a refused call ends the run. When the budget stops a run, the items not
+started are listed. All input is priced at the full input rate, so cached input is over-counted,
+never under. A blind-answer or fact-check run without `--review` is not capped yet.
 
 **Unit words (step 5).** The unit check (`scripts/verify/exact/units.mjs`) reads units written in
 symbols ("min", "km/h") and the words the app spells them with (`unitSpellings` in
