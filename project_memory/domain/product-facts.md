@@ -138,6 +138,17 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`; no content uses these fields yet, and the app does not read
+  them yet.
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
@@ -153,8 +164,14 @@ Tags: #product #rules #limits #defaults
   its quoted DfE line, without mentioning any approval; writes one `model-fact-check:<provider>`
   check per provider on the row; anything other than "correct" and "in scope" from either sends
   the row back to the owner. Spend is counted from the tokens each provider reports, against
-  prices given in a file, recorded in a ledger after every row, and stops before US$5 (the
-  owner's cap for biology; `--budget` can only lower it). No paid run has been made.
+  prices given in a file. The US$5 cap (the owner's cap for biology; `--budget` can only lower
+  it) is a hard stop: every call carries an output limit (6,000 tokens, answer plus hidden
+  reasoning); a row starts only if the worst case of both its calls (the whole output limit, and
+  one input token per byte sent plus a margin) fits in what is left; each call is written to the
+  ledger as a charge before it is sent ("held" at its worst case) and again when it returns
+  ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
+  without usage figures); a provider that reports more output than the limit stops the run.
+  No paid run has been made.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
