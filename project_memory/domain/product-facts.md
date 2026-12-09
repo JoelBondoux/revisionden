@@ -164,6 +164,14 @@ Tags: #product #rules #limits #defaults
   official body). No ruling on NDLA or ZPE. If a non-English source is ever used, two independent
   translations must agree and a doubtful row stays draft. Details and terms read:
   `docs/research/biology-sources-terms-2026-12.md`, `docs/design/biology-fact-tables.md`.
+- Two-model check, first run (S8, 2026-12-09): all 123 curriculum-route draft biology rows were
+  checked with `gpt-5.4-2026-03-05` and `gemini-3.1-pro-preview` (`gemini-2.5-pro` has no listed
+  price, so it is not used; lead ruling). 115 rows passed both checks; 8 go back to the owner
+  (rows 9, 12, 64, 67, 117, 122, 138, and 121, which was dropped because no DfE line covers it, so
+  175 draft rows remain). Spend: US$0.86 of the US$5 cap. Record, prices with their sources, and
+  ledger: `docs/drafts/biology-fact-rows-model-check.md`, `biology-fact-rows.prices.json`,
+  `biology-fact-rows.spend.json`. Model checks only: no row is verified until the lead records the
+  owner's approval.
 - Biology rows with no stating source (owner, 2026-12-08, recorded by the lead: "go with 1 and
   2", then "Yes to both. But use 'curriculum-cited, human-approved'"): approved. Such a row cites
   the DfE subject content for scope, with the owner's recorded approval and two model checks

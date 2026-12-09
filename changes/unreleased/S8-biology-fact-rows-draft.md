@@ -17,3 +17,6 @@
   half stated (`docs/drafts/biology-us-federal-check.md`). Checking work only (S8).
 - The 176 draft rows as a data file (`docs/drafts/biology-fact-rows.json`) for the two-model check:
   53 with a stating source, 123 on the curriculum-cited route. Draft only (S8).
+- The two-model check was run on all 123 curriculum-route draft biology rows: 115 passed both
+  checks, 8 go back to the owner, row 121 was dropped. Cost US$0.86 of the US$5 cap. Record:
+  `docs/drafts/biology-fact-rows-model-check.md`. Draft only; nothing is verified (S8).
