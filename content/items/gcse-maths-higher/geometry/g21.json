@@ -314,13 +314,16 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T06:31:54Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1rA3OHduLds9yc82YxlviFQTZY): unsupported_claim (explanation): The explanation claims that in a right-angled isosceles triangle the opposite and adjacent sides are equal, but no quoted source or declared fact provided states this triangle property.; relied on declared fact 1 (tan 45° = 1); relied on standard result gcse-maths-result-trig-ratios (declared fact 2) | run 2 (chatcmpl-Esj1t73pygWS7XXz4Lf1LDBcQhoeE): unsupported_claim (explanation): The explanation states that in a right-angled isosceles triangle the opposite and adjacent sides are equal, but no quoted source or declared fact given in the item states this triangle property.; relied on declared fact 1 (tan 45° = 1); relied on standard result gcse-maths-result-trig-ratios (declared fact 2)"
+          "at": "2026-12-09T16:41:17Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF19YQ4BbRAYQjsaIoSyGttpOhXS): no problems found; relied on declared fact 1 (tan 45° = 1); relied on standard result gcse-maths-result-trig-ratios (declared fact 2); claim scope answer-path | run 2 (chatcmpl-EtF1A3PybZqGMVj7oaO10yoIG7bLC): no problems found; relied on declared fact 1 (tan 45° = 1); relied on standard result gcse-maths-result-trig-ratios (declared fact 2); claim scope answer-path"
         }
-      ]
+      ],
+      "relies_on_hashes": {
+        "gcse-maths-result-trig-ratios": "eb380d5ba5729bd619ad7c261fa36dc08408f89be6c708e88b1655f5ab8455f4"
+      }
     }
   },
   {

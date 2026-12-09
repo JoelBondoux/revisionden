@@ -217,8 +217,8 @@
           "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T06:31:40Z",
-          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-Esj1et42IjEVqwgglLOeAovuwTRpO): no problems found | run 2 (chatcmpl-Esj1fSbymy4pQTqlVxt5uVd8WOWZc): no problems found"
+          "at": "2026-12-09T16:41:06Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF0yUuBvhICq40OlmbKup7YC9G3E): no problems found; claim scope answer-path | run 2 (chatcmpl-EtF0zT1UPRlxzvlTUC5RAtdBa9ctj): no problems found; claim scope answer-path"
         }
       ]
     }
@@ -326,11 +326,11 @@
         },
         {
           "name": "adversarial-review",
-          "result": "fail",
+          "result": "pass",
           "tool": "openai:gpt-5.4-2026-03-05",
           "tool_version": "gpt-5.4-2026-03-05",
-          "at": "2026-12-08T06:31:44Z",
-          "notes": "2 of 2 runs failed. | run 1 (chatcmpl-Esj1hLcNuzr6UG3F3N6v4zlSlNOAl): unsupported_claim (explanation): The explanation states that points on the bisector of the angle between two lines are the same distance from each line, but no quoted source states this locus property. (claimed backing declared_fact 8 does not resolve) | run 2 (chatcmpl-Esj1jbO7NWduqPpedEv1t8VNvh3a3): unsupported_claim (explanation): The explanation states that points on the angle bisector are the same distance from each line, but no quoted source states this locus property. (claimed backing declared_fact 8 does not resolve)"
+          "at": "2026-12-09T16:41:09Z",
+          "notes": "2 of 2 runs passed. | run 1 (chatcmpl-EtF10rvv3Vg5839S0GUqmOiC1GAsE): no problems found; claim scope answer-path | run 2 (chatcmpl-EtF125QamO8LyPwQzB43DColXFyHv): no problems found; claim scope answer-path"
         }
       ]
     }
