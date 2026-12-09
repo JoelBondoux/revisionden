@@ -390,3 +390,39 @@ def test_an_equation_is_right_only_as_a_number_times_the_expected_one(answer):
         assert check_working([answer], {"mode": "roots", "expression": equation}).final_answer_correct is False
     except ValueError:
         assert "/0" in answer      # a line that is not a number is an error, never a pass
+
+
+@pytest.mark.parametrize("text", [
+    # x^2 - x has the roots 0 and 1: dividing by a root is not defined, however it cancels.
+    "roots(x^2 - x, x, (1/alpha)(alpha))",
+    "roots(x^2 - x, x, alpha/alpha + beta/beta)",
+    "roots(x^2 - x, x, alpha^-1 beta^-1 alpha beta)",
+    "roots(x^2 - x, x, (alpha beta)/(alpha beta))",
+    "roots(x^2 - x, x, (alpha + beta)/(alpha beta) - (alpha + beta)/(alpha beta))",
+    "roots(x^2 - x, x, 0/(alpha beta))",
+    "roots(x^3 - x, x, alpha beta gamma/(alpha beta gamma))",
+    # x^2 - 3x + 2 has alpha + beta = 3.
+    "roots(x^2 - 3x + 2, x, (alpha + beta - 3)/(alpha + beta - 3))",
+    "roots(x^2 - 3x + 2, x, 1/(alpha + beta - 3) - 1/(alpha + beta - 3))",
+    "roots(x^2 - 3x + 2, x, (alpha - 1)(beta - 1)/((alpha - 1)(beta - 1)))",
+    "2 + roots(x^2 - x, x, (1/alpha)(alpha))",
+])
+def test_an_expression_that_divides_by_zero_at_the_roots_has_no_value_even_when_it_cancels(text):
+    # Whether the expression is defined is decided from it AS WRITTEN: every written denominator
+    # must be non-zero for the roots, whichever root each name stands for.
+    with pytest.raises(ValueError, match="not defined for these roots"):
+        parse_roots(text)
+
+
+@pytest.mark.parametrize("text,value", [
+    ("roots(x^2 - 3x + 2, x, (1/alpha)(alpha))", "1"),
+    ("roots(x^2 - 3x + 2, x, 1/alpha + 1/beta)", "3/2"),
+    ("roots(x^2 - 3x + 2, x, alpha/beta + beta/alpha)", "5/2"),
+    ("roots(x^2 - 3x + 2, x, (alpha + beta)/(alpha beta))", "3/2"),
+    ("roots(x^2 - 3x + 2, x, 1/(alpha + beta))", "1/3"),
+    ("roots(x^3 - 6x^2 + 11x - 6, x, 1/alpha + 1/beta + 1/gamma)", "11/6"),
+    ("roots(a x^2 + b x + c, x, 1/alpha + 1/beta)", "-b/c"),
+    ("roots(x^2 - 3x + 2, x, (alpha + beta)/2)", "3/2"),
+])
+def test_a_quotient_that_is_defined_at_the_roots_is_still_worked_out(text, value):
+    assert roots_equal(text, value)
