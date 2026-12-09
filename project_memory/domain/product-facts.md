@@ -155,6 +155,8 @@ Tags: #product #rules #limits #defaults
   named by a DfE bullet are parked, unnumbered. G, the permittivity of free space, particle
   masses and the molar gas constant have no permitted source: questions state the value in
   their text; NIST is deferred. The DfE A-level document is attributed under OGL v3.0 (lead).
+  Conditions and equivalent forms from the owner's review were added to lines 50, 53, 62,
+  71, 73 to 77 and 79 (2026-12-09; ours, equations unchanged).
 - A-Level Physics calculation plan (S9, 2026-12-09; plan only, nothing built):
   `docs/design/alevel-physics-calculation-plan.md`. Order: unit prefix conversions; then
   y = a × b relations (F = ma, p = mv, I = Δq/Δt) on the GCSE `Relation` pattern; constant
@@ -172,11 +174,13 @@ Tags: #product #rules #limits #defaults
   view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
   no copied items). Combined Science grading and
   separate sciences. The content subject exists (S8, 2026-12-09):
+  separate sciences. The app's foundations were built in F39 (see the Combined Science entry
+  below). The content subject exists (S8, 2026-12-09):
   `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
   draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
   view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
   one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
-  copied items. The app's views of it are not built here (`docs/design/combined-science.md`,
+  copied items (`docs/design/combined-science.md`,
   `docs/design/combined-science-schema.md`). Combined Science grading and
   tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
   paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
@@ -184,18 +188,7 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
-- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
-  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
-  in display order; it then has no topic tree of its own; one level only, same level, every
-  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
-  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
-  at any level may set `combined_only` (in Combined Science but in no separate science; covers
-  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
-  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
-  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
-  `scripts/content/validate.mjs`; no content uses these fields yet, and the app does not read
-  them yet.
-- Combined Science in the app (F39 foundations; F40 to follow; lead rulings and owner decision
+- Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
   2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
   - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
     and `combined_only` marks, inherited from the topics above and, for separate only, from the
@@ -208,6 +201,46 @@ Tags: #product #rules #limits #defaults
   - Lead: one tier, from the Combined enrolment, for all three sciences. Only new study adds of
     Combined with a separate science are refused; an existing pair keeps working and the parent
     is asked to pick one. The rule is for study subjects only; interest subjects are unaffected.
+  - F40: every reader (map, lessons, starting test, recall, Today's plan, deck, stats) uses
+    `studentCourse`. A new clashing study add gets 409 `combined_clash` on every parent add path;
+    an existing pair gets `clashesWith` on `GET /v1/students/:id/subjects`. `GET /v1/subjects`
+    (public) lists every subject with `drawsOn`; map subjects and dashboard rows reached through
+    Combined carry `course`; the dashboard's `pairedGrades` gives the Combined grade once.
+  - Target grades for a content subject with `award: "double"` (synced to `subject_views.award`)
+    use the double-award scale on any board: 9-9 to 1-1 (17 grades) and U; foundation 5-5 to
+    1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
+    qualification-level conditions, double award section, and Combined Science subject-level
+    conditions, read on gov.uk 2026-12-09). Web screens to follow.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
+  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
+  (paired grade)" row shows the pair's grade, with its target from the paired scale. The
+  map's Subject selection labels a science reached through Combined Science.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see "Combined Science in the app" above).
+- A-Level-only flags (S5, lead 2026-12-09, for S9's A-Level Physics tree): a topic leaf or a
+  learning point may set `a_level_only: true` (assessed only in the full A-Level, not at AS), only in
+  a tree whose subject is A-Level; every learning point of an A-Level-only leaf is A-Level only too
+  (as with `higher_only`). A tree with any such flag carries `level_flags` (`status`: `provisional`
+  or `checked`, and `source`: where and how the flags were read); while provisional, no item in the
+  tree can be verified. Items carry no flag (they inherit their leaf's). Checked by
+  `scripts/content/validate.mjs`; the app does not read it yet (no AS enrolment exists).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own
@@ -216,6 +249,38 @@ Tags: #product #rules #limits #defaults
   in the DfE combined-science document. Higher-only flags come from the DfE's underlining and
   are provisional (`tier_flags: "provisional"` on the tree) until a person has checked
   `docs/SCIENCE_TIER_SIGNOFF.md`; the validator refuses a verified item in a provisional tree.
+- Fact tables (S8, 2026-12-09; lead's ruling that S8 builds the schema and rules): fact rows live
+  in `content/fact-tables/<subject>.json` (schema `content/schemas/fact-table.schema.json`, rules
+  in `scripts/content/fact-tables.mjs`, run by `pnpm content:validate`). The first table is
+  `content/fact-tables/gcse-biology.json`: 171 rows, all draft (12 on the dfe route, 41 official,
+  118 curriculum; 14 NHS-cited rows are `held: true` and can never be used until the solicitor
+  has looked at the NHS terms). The 118 curriculum rows carry both model checks, tied to the
+  row's wording. Every row has a quote-check record: 167 pass; the four rows citing a USGS page
+  (draft rows 100, 107, 108, 109) fail because that page refuses the tool's fetch (HTTP 403).
+  No row has an approval yet, so none is verified. Each
+  row keeps its number from the draft list as `draft_row`. The model-check spend record
+  (US$0.8874 of the US$5 cap) is `docs/drafts/biology-fact-rows.spend.json`; a paid run of
+  `scripts/verify/fact-rows-cli.mjs` now refuses to start without `--ledger <file>`. A
+  row has an id `<subject>-fact-...`, a `topic` that is a leaf of that subject's tree, a
+  `statement`, a `tier` (a Foundation row is refused on a Higher-only leaf), a `source_route` and
+  citations with a `role`. Routes: `dfe` needs a DfE citation that states the fact; `official`
+  needs any citation that states it; `curriculum` needs the DfE line it falls under (role
+  `scope`, with quote and file hash) and is refused if a stating citation is attached; a
+  `partial` quote never counts as stating. A verified row needs a passing quote-check and
+  human-approval; on the curriculum route also passing model checks from two different
+  providers, neither the drafting provider. Approvals and model checks store the SHA-256 of the
+  statement they were run on (model checks also of the DfE quote), so a reworded or re-cited row
+  cannot be verified on stale checks. The quote check for fact tables is `pnpm
+content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`, S8,
+  2026-12-09; free, no model): every quote on a row, whatever its role, must be found word for
+  word (a PDF quote on its stated page; a web page is cited whole). Its record stores a hash of
+  the row's quotes, addresses, locations and recorded file hashes, and a verified row's quote check must match the
+  current ones. It may read, besides the item checker's hosts, only `FACT_TABLE_HOSTS`
+  (nhs.uk, genome.gov, cancer.gov, training.seer.cancer.gov, medlineplus.gov, nhlbi.nih.gov,
+  niddk.nih.gov, usgs.gov), a list the item quote checker never uses. A `held` row cannot be verified and is never among the
+  rows a generator may use (`usableFactRows`). A verified row is immutable: an edit needs a new
+  version. No two rows share an id or a statement. No board is quoted; quotes are 50 words at
+  most.
 - Two-model check for curriculum-cited fact rows (S8, 2026-12-08): `pnpm content:fact-rows --rows
 <file>` (`scripts/verify/fact-rows.mjs`, `fact-rows-cli.mjs`). A dry run by default: it counts
   rows, estimates cost and calls no model. With `--paid` it asks OpenAI and Google (never the
@@ -231,6 +296,15 @@ Tags: #product #rules #limits #defaults
   ("settled" at the real cost, or "unresolved" and still counted at its worst case if it failed
   without usage figures); a provider that reports more output than the limit stops the run.
   No paid run has been made.
+- Spending cap on the adversarial review (S4, lead ruling 2026-12-09): `pnpm content:model-check`
+  with `--review` refuses to run without `--budget <usd>`, `--max-output-tokens <n>`, `--prices
+<file>` and `--ledger <file>` (`scripts/verify/spend-cap.mjs`, reusing the fact-row pieces).
+  Every call in such a run carries the output limit and is held at its worst case before it is
+  sent; an item starts only if the worst case of all its review calls fits in what is left of the
+  budget (including spend already in the ledger); charges go to the ledger as held, settled or
+  unresolved; an unresolved charge, a refused call or a failed ledger write ends the run (writes are one at a time, to a temporary file then renamed; the budget counts the charges in memory), and a budget stop lists the
+  items not started. All input is priced at the full rate (cached input over-counted). Blind-answer
+  or fact-check runs without `--review` are not capped yet.
 - Biology fact-row sources (lead's rulings, 2026-12-08): permitted are gov.uk (Open Government
   Licence), the NHS website (draft and checking only until the solicitor has looked at its clause
   3.6), genome.gov, cancer.gov and medlineplus.gov (text only, with conditions), ECDC (text
@@ -1014,12 +1088,14 @@ Tags: #product #rules #limits #defaults
 - Programs in questions (W29, 2026-12-01): an item (and a card made from it) may carry `code`, a
   program to trace: plain text, real newlines, spaces for indentation (no tabs), at most 30 lines
   of 60 characters, no trailing blank line (`packages/core/src/program.ts`, `PROGRAM_LIMITS`;
-  the content schema is S5's), with `codeLanguage` `pseudocode` or `lmc` (content
-  `code_language`, required with code). The app shows it under the prompt as a numbered
-  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)" or
-  "Little Man Computer program" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
+  the content schema is S5's), with `codeLanguage` `pseudocode`, `lmc` or `sql` (content
+  `code_language`, required with code; `sql` added in F41 for S5's SQL questions, #729; content
+  sync drops any other language). The app shows it under the prompt as a numbered
+  monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)",
+  "Little Man Computer program" or "SQL query" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
   tokens); read aloud says the caption and line count, then reads it line by line in words (no
-  indentation for Little Man Computer, whose label column is padding).
+  indentation for Little Man Computer, whose label column is padding, or for SQL, whose clause
+  layout is only formatting; in SQL `*` is read "star" and `%` "wildcard", W37).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
@@ -1233,7 +1309,7 @@ Tags: #product #rules #limits #defaults
   Seventeen results now (2026-12-08): the five above, verified, plus twelve shared basics added after the
   review pilot (trig ratios by quote; two index laws and two bracket expansions by engine identity; seven
   definitions: gf(x), column-vector directions, triangle side labels, bearings, full turn and pie charts,
-  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet).
+  regular polygons, the cube), signed off by the owner on 2026-12-08 and verified; 127 items name them in `relies_on` (template items not yet). Twenty from 2026-12-09: three draft engine-route basics for the third pilot's gaps (co-interior angles add up to 180°; the exterior angles of a convex polygon add up to 360°; an exterior angle of a triangle equals the sum of the two opposite interior angles). All cite DfE G3 page 9, are quote-checked and engine-proved, wait for the owner's sign-off, and are relied on by g3-0105, g3-0112 and g6-0107.
 - Maths flashcards with `back_formula` are blind-answered by formula: the maths engine compares
   the formula (any equivalent form) and every listed condition (e.g. `a ≠ 0`) must be stated.
 - Blind answer: an exact numeric answer (a surd such as `2 + sqrt(3)`) is compared as written,
@@ -1269,7 +1345,7 @@ Tags: #product #rules #limits #defaults
   two-run pilot on the 40-item control sample (S4, 2026-12-08): 17 pass, 16 fail, 7 unstable;
   about $0.0105 an item (gpt-5.4, about 2,950 input and 210 output tokens an item); 22 of 23 non-passes
   are `unsupported_claim` on basic facts in hints and explanations (`docs/VERIFICATION.md`). A second pilot after the twelve shared basics and S5's fix (#629): 16 pass, 15 fail, 9 unstable; the reviewer moved to
-  the next unbacked claim, so more results alone do not shorten the queue. Real
+  the next unbacked claim, so more results alone do not shorten the queue. A third pilot under `--claim-scope answer-path` and the US$0.50 cap (2026-12-09) stopped after 28 items (the output limit's worst case no longer fitted): 25 pass, 2 fail, 1 unstable on those 28 (pilot 2: 9, 11, 8), $0.334 on the ledger; one failure is a reviewer false alarm (rhombus symmetry), the others are question-part sourcing gaps. The lead ran 10 of the remaining 12 (pilot 3b, $0.20 cap, 1,000-token limit, stopped by the cap): 8 pass, 1 fail, 1 unstable. All 38 run: 33 pass, 3 fail, 2 unstable (pilot 2 on the same 38: 14, 15, 9), $0.458 in total. A wrong option (distractor) flagged as an unsupported claim is a false alarm. Real
   models never run in tests or CI. The blind prompt asks for plain calculator notation, never LaTeX; LaTeX in an
   answer is read into plain notation (`scripts/verify/plain-notation.mjs`, every converted group
   bracketed, joins written as `*`) and then compared only by the maths engine, never as text;

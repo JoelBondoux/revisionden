@@ -53,4 +53,17 @@ describe('course marks and subject views (F39)', () => {
       },
     ]);
   });
+
+  it("keeps a subject's award (F40: double for Combined Science), empty unless set", async () => {
+    await client.query(
+      `insert into subject_views (subject_id, draws_on, award) values ('cm-double', '["a","b"]', 'double')`,
+    );
+    const rows = await client.query<{ subject_id: string; award: string | null }>(
+      `select subject_id, award from subject_views order by subject_id`,
+    );
+    expect(rows.rows).toEqual([
+      { subject_id: 'cm-double', award: 'double' },
+      { subject_id: 'gcse-combined-science', award: null },
+    ]);
+  });
 });

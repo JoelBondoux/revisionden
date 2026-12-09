@@ -5,6 +5,7 @@ import { join, relative } from 'node:path';
 import { createValidators } from './schemas.mjs';
 import { learnLinkErrors } from './learn-links.mjs';
 import { hintErrors } from './hint-check.mjs';
+import { factTableErrors } from './fact-tables.mjs';
 import { controlCharacters, isTwoRunPass, isTwoRunReviewPass } from '../verify/record.mjs';
 import {
   roundingOf,
@@ -22,6 +23,7 @@ const FOLDERS = {
   diagrams: 'diagrams',
   learnLinks: 'learn-links',
   standardResults: 'standard-results',
+  factTables: 'fact-tables',
 };
 const SCHEMA_FOR = {
   subjects: 'subject',
@@ -31,6 +33,7 @@ const SCHEMA_FOR = {
   diagrams: 'diagram',
   learnLinks: 'learnLinks',
   standardResults: 'standardResults',
+  factTables: 'factTable',
 };
 const MAX_QUOTE_WORDS = 50;
 const FORBIDDEN_FILES = /\.(pdf|png|jpe?g|gif|webp|bmp|tiff?|heic|docx?)$/i;
@@ -76,6 +79,7 @@ export async function loadContent(root) {
     diagrams: [],
     learnLinks: [],
     standardResults: [],
+    factTables: [],
     loadErrors: [],
   };
   for (const path of (await filesUnder(root)).filter((f) => FORBIDDEN_FILES.test(f))) {
@@ -256,6 +260,43 @@ function learningPoints(node, file, errors) {
   return map;
 }
 
+/**
+ * A-Level-only flags (lead, 2026-12-09, for S9's A-Level Physics tree): a leaf or learning point may
+ * be a_level_only only in an A-Level subject's tree; every learning point of an A-Level-only leaf is
+ * A-Level only too (as with higher_only); and a tree with any such flag records where the flags
+ * came from and whether a person has checked them in level_flags.
+ */
+function levelErrors(content) {
+  const errors = [];
+  const levels = new Map(content.subjects.map(({ data }) => [data.id, data.level]));
+  for (const { file, data: tree } of content.topicTrees) {
+    const level = levels.get(tree.subject);
+    const fail = (id, message) => errors.push({ file, id, message });
+    let flagged = false;
+    for (const node of walkTopics(tree.topics)) {
+      const points = node.learning_points ?? [];
+      const marked = [node.a_level_only ? node.id : null]
+        .concat(points.filter((p) => p.a_level_only).map((p) => p.id))
+        .filter(Boolean);
+      if (marked.length) flagged = true;
+      if (marked.length && level !== 'A-Level') {
+        for (const id of marked) {
+          fail(id, `${id} is A-Level only, but ${tree.subject} is a ${level} subject`);
+        }
+      }
+      if (node.a_level_only) {
+        for (const p of points.filter((p) => !p.a_level_only)) {
+          fail(node.id, `${node.id} is A-Level only, so learning point ${p.id} needs a_level_only`);
+        }
+      }
+    }
+    if (flagged && !tree.level_flags) {
+      fail(tree.id, `${tree.id} has A-Level-only topics, so it needs level_flags`);
+    }
+  }
+  return errors;
+}
+
 /** Every topic node with whether it, or an ancestor, is combined only or separate only. */
 function* walkWithFlags(nodes, inherited = { combined: false, separate: false }) {
   for (const node of nodes) {
@@ -393,6 +434,14 @@ function linkErrors(content) {
     // a person has checked them, and until then nothing in that tree is released.
     if (topic?.tree.tier_flags === 'provisional' && item.verification?.status === 'verified') {
       fail(`the tier flags of ${topic.tree.id} are provisional, so its items stay draft`);
+    }
+    // Lead, 2026-12-09 (S9): A-Level-only flags read from bold text wait for a person's check the
+    // same way.
+    if (
+      topic?.tree.level_flags?.status === 'provisional' &&
+      item.verification?.status === 'verified'
+    ) {
+      fail(`the level flags of ${topic.tree.id} are provisional, so its items stay draft`);
     }
     // Once a topic declares its learning points, every item names one of them (S4 tiers).
     const declared = points.get(item.topic);
@@ -801,6 +850,10 @@ function versioned(content) {
   for (const { file, data } of content.standardResults ?? []) {
     for (const r of data.results ?? []) byId.set(r.id, { file, data: r });
   }
+  // So is each fact row, by its row id.
+  for (const { file, data } of content.factTables ?? []) {
+    for (const r of data.rows ?? []) byId.set(r.id, { file, data: r });
+  }
   return byId;
 }
 
@@ -1096,9 +1149,11 @@ export async function validateContent(content, { checkMaths, validators = create
   errors.push(
     ...linkErrors(content),
     ...combinedErrors(content),
+    ...levelErrors(content),
     ...citationErrors(content),
     ...learnLinkErrors(content),
     ...standardResultErrors(content),
+    ...factTableErrors(content, { citationRuleErrors }),
   );
   if (errors.length || !checkMaths) return errors;
   return mathsErrors(content, checkMaths);

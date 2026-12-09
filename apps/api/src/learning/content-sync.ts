@@ -4,7 +4,12 @@
  * draft or quarantined item can sit in the database without ever reaching a student.
  */
 import { inArray, notInArray, sql } from 'drizzle-orm';
-import { ItemTypeSchema, itemIsHigherOnly } from '@revisionden/core';
+import {
+  ItemTypeSchema,
+  itemIsHigherOnly,
+  ProgramLanguageSchema,
+  type ProgramLanguage,
+} from '@revisionden/core';
 import { items, subjectViews, topics, type Database } from '@revisionden/db';
 import { reapplyQuarantine } from '../routes/quarantine';
 
@@ -36,6 +41,8 @@ export interface ContentSubject {
   id: string;
   /** Subjects whose topic trees make up this subject's view, in display order. */
   draws_on?: string[];
+  /** F40: `double` for a double-award qualification (GCSE Combined Science). */
+  award?: string;
   [key: string]: unknown;
 }
 
@@ -92,7 +99,7 @@ export interface ItemBody {
   /** W29: a program to trace, shown under the prompt (newlines and indentation kept). */
   code?: string;
   /** The program's language: OCR pseudocode or Little Man Computer (S5, content `code_language`). */
-  codeLanguage?: 'pseudocode' | 'lmc';
+  codeLanguage?: ProgramLanguage;
 }
 
 /** answer: kept on the server. key is the content item's answer; markScheme its mark points. */
@@ -123,10 +130,8 @@ export function itemBody(item: ContentItem): ItemBody {
     quadratic: item.type === 'area_model' ? (item.quadratic as ItemBody['quadratic']) : undefined,
     askHelped: item.type === 'area_model' && item.ask_helped === true ? true : undefined,
     code: item.code,
-    codeLanguage:
-      item.code_language === 'pseudocode' || item.code_language === 'lmc'
-        ? item.code_language
-        : undefined,
+    // Only a language the app can caption and read aloud is kept (ProgramLanguageSchema).
+    codeLanguage: ProgramLanguageSchema.safeParse(item.code_language).data,
   });
 }
 
@@ -354,10 +359,15 @@ async function syncSubjectViews(db: Database, subjects: readonly ContentSubject[
     .delete(subjectViews)
     .where(kept.length > 0 ? notInArray(subjectViews.subjectId, kept) : undefined);
   for (const view of views) {
+    // F40: only a double award is stored; any other value is no award (single).
+    const award = view.award === 'double' ? 'double' : null;
     await db
       .insert(subjectViews)
-      .values({ subjectId: view.id, drawsOn: view.draws_on })
-      .onConflictDoUpdate({ target: subjectViews.subjectId, set: { drawsOn: view.draws_on } });
+      .values({ subjectId: view.id, drawsOn: view.draws_on, award })
+      .onConflictDoUpdate({
+        target: subjectViews.subjectId,
+        set: { drawsOn: view.draws_on, award },
+      });
   }
 }
 
