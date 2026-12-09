@@ -129,9 +129,13 @@ Tags: #product #rules #limits #defaults
   shown only by underlining, which text extraction loses, so Higher-only flags need a person's
   check. Combined or separate sciences: the owner said "Offer combined and separate"
   (2026-12-08, recorded by the lead), so RevisionDen offers GCSE Combined Science and the three
-  separate sciences. Not built: the proposal is `docs/design/combined-science.md` (the Combined
-  view is the three trees without `separate_only` leaves and learning points: 312 of 427 leaves;
-  no copied items). Combined Science grading and
+  separate sciences. The content subject exists (S8, 2026-12-09):
+  `content/subjects/gcse-combined-science.json`, a double award for AQA 8464 at both tiers that
+  draws on `gcse-biology`, `gcse-chemistry` and `gcse-physics` and has no tree of its own. Its
+  view is the three trees without `separate_only` leaves and learning points, 312 leaves, plus
+  one `combined_only` biology leaf (`gcse-biology-6-6-7`, percentiles), so 313 of 428 leaves; no
+  copied items. The app's views of it are not built here (`docs/design/combined-science.md`,
+  `docs/design/combined-science-schema.md`). Combined Science grading and
   tiers (Ofqual, read on gov.uk 2026-12-08): one tier for the whole qualification, no mixing;
   paired grades on a 17-grade scale from 9-9 down to 1-1; Foundation 1-1 to 5-5, Higher 4-4 to
   9-9 (4-3 allowed as a near miss). Quotes and citations in `docs/design/combined-science.md`.
@@ -215,10 +219,13 @@ Tags: #product #rules #limits #defaults
   contacted first), its table never copied or fetched automatically; nothing from iupac.org is
   used. `docs/research/chemistry-constants-terms-2026-12.md`.
 - GCSE Biology tree (S8, 2026-12-08): `content/topic-trees/gcse-biology-aqa.json`, subject
-  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 143 leaves, 21 Higher only, 1 part
-  Higher, 36 separate-only; all 143 DfE quotes exact. Draft; tier flags provisional. The DfE
-  combined document has one biology maths bullet (percentiles, under Ecosystems) with no twin in
-  the single-science document; its content is covered by another leaf, so no leaf was added.
+  `gcse-biology` (AQA 8461, both tiers, one tree): 7 topics, 144 leaves, 21 Higher only, 1 part
+  Higher, 36 separate-only, 1 Combined-only; all 144 DfE quotes exact. Draft; tier flags
+  provisional. The DfE combined document has one biology maths bullet (percentiles, under
+  Ecosystems) with no twin under Ecosystems in the single-science document. Since 2026-12-09 it
+  is leaf `gcse-biology-6-6-7`, marked `combined_only` and quoted from the combined document
+  (page 15), which the tree names as `combined_specification`; the separate Biology view does
+  not show it.
   Across the three trees: 427 leaves, 67 Higher only, 6 part Higher, 115 separate-only.
 - GCSE Physics equations (S8, 2026-12-08): `content/standard-results/gcse-physics.json` holds the
   28 equations of DfE Appendix 1 as quote-route standard results (19 recalled, 9 selected from a
