@@ -10,6 +10,7 @@ import {
   meteredProviderFromEnv,
   rowsToCheck,
   usageFromBody,
+  worstCaseCallCost,
 } from './fact-rows.mjs';
 
 const ROW = {
@@ -37,6 +38,7 @@ function fake(provider, model, output, usage = { inputTokens: 200, outputTokens:
   return {
     provider,
     model,
+    maxOutputTokens: 1200,
     calls,
     async complete(request) {
       calls.push(request);
@@ -150,14 +152,17 @@ test('a budgeted run stops before the cap and reports what it spent', async () =
   const rows = [1, 2, 3, 4, 5].map((n) => ({ ...ROW, id: `r${n}` }));
   const a = fake('openai', 'm-o', yes);
   const b = fake('gemini', 'm-g', yes);
+  // Held back before each row: the worst case of both its calls.
+  const worst =
+    worstCaseCallCost(ROW, 'openai:m-o', 1200, PRICES) +
+    worstCaseCallCost(ROW, 'gemini:m-g', 1200, PRICES);
   const run = await budgetedRun(rows, [a, b], {
     now: NOW,
     prices: PRICES,
-    budget: 0.0185,
+    budget: 0.001 + 0.0012 + worst + 0.0005,
     spentBefore: 0.001,
   });
-  // The reserve kept back before each row is the estimate, about 0.0156 at these prices.
-  // After two rows 0.0034 is spent; 0.0034 + 0.0156 is over 0.0185, so the third is not started.
+  // After two rows 0.0034 is spent; a third row's worst case no longer fits.
   assert.deepEqual(
     run.results.map((r) => r.id),
     ['r1', 'r2'],

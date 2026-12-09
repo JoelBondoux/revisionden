@@ -36,6 +36,7 @@ async function setup(rows, { prices = PRICES, ledger } = {}) {
   const providerFor = (name) => ({
     provider: name,
     model: name === 'openai' ? 'm-o' : 'm-g',
+    maxOutputTokens: 1200,
     async complete() {
       calls.push(name);
       return {
@@ -80,6 +81,15 @@ test('with --paid it writes both checks onto each row and records the spend', as
   assert.equal(ledger.runs.length, 1);
   assert.equal(ledger.runs[0].rows, 2);
   assert.equal(ledger.runs[0].at, '2026-12-08T17:00:00Z');
+  assert.deepEqual(
+    ledger.charges.map((c) => `${c.row} ${c.tool} ${c.state}`),
+    [
+      'a openai:m-o settled',
+      'a gemini:m-g settled',
+      'b openai:m-o settled',
+      'b gemini:m-g settled',
+    ],
+  );
   assert.match(s.lines.join('\n'), /Spent this run: \$0\.0024/);
   assert.equal(s.calls.length, 4);
 });
@@ -140,4 +150,49 @@ test('--limit checks only the first rows', async () => {
   const s = await setup([row('a'), row('b'), row('c')]);
   await run([...s.args, '--paid', '--limit', '1'], s.deps);
   assert.equal(s.calls.length, 2);
+});
+
+test('when the second call fails, the first call is in the spend record and a re-run counts it', async () => {
+  const s = await setup([row('a')]);
+  const base = s.deps.providerFor;
+  s.deps.providerFor = (name) => {
+    const p = base(name);
+    if (name !== 'gemini') return p;
+    return {
+      ...p,
+      complete: async () => {
+        throw new Error('gemini returned HTTP 500');
+      },
+    };
+  };
+  assert.equal(await run([...s.args, '--paid'], s.deps), 1);
+  const ledger = await json(s.files.ledger);
+  assert.deepEqual(
+    ledger.charges.map((c) => `${c.tool} ${c.state}`),
+    ['openai:m-o settled', 'gemini:m-g unresolved'],
+  );
+  const first = (200 * 1 + 50 * 4) / 1_000_000;
+  assert.ok(ledger.spent_usd > first, 'the unresolved call is counted at its worst case');
+  assert.ok(Math.abs(ledger.spent_usd - ledger.charges.reduce((sum, c) => sum + c.usd, 0)) < 1e-12);
+  assert.equal(ledger.runs.length, 1);
+  assert.match(s.lines.join('\n'), /1 charge is unresolved/);
+  assert.deepEqual((await json(s.files.rows)).rows[0].checks, []);
+
+  s.deps.providerFor = base;
+  assert.equal(await run([...s.args, '--paid'], s.deps), 0);
+  const after = await json(s.files.ledger);
+  assert.equal(after.charges.length, 4);
+  assert.ok(Math.abs(after.spent_usd - (ledger.spent_usd + 0.0012)) < 1e-9);
+});
+
+test('a spend record whose charges are not a list is refused', async () => {
+  const s = await setup([row('a')], { ledger: { spent_usd: 0, runs: [], charges: 'none' } });
+  assert.equal(await run([...s.args, '--paid'], s.deps), 2);
+  assert.equal(s.calls.length, 0);
+});
+
+test('the dry run also says the most a row can cost', async () => {
+  const s = await setup([row('a')]);
+  await run(s.args, s.deps);
+  assert.match(s.lines.join('\n'), /Most one row can cost: \$0\.\d+ \(held back before each row/);
 });
