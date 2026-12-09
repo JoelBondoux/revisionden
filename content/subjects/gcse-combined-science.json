@@ -1,0 +1,14 @@
+{
+  "id": "gcse-combined-science",
+  "name": "Combined Science",
+  "level": "GCSE",
+  "award": "double",
+  "draws_on": ["gcse-biology", "gcse-chemistry", "gcse-physics"],
+  "boards": [
+    {
+      "board": "aqa",
+      "spec_code": "8464",
+      "tiers": ["foundation", "higher"]
+    }
+  ]
+}
