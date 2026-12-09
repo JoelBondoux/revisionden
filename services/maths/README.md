@@ -19,6 +19,10 @@ first line that does not follow from the line before (`null` when every step is 
   joined by `or` or commas) with exactly these values.
 - `{"expression": "(x+2)(x+3)", "form": "factorised"}` for expressions; `form` is optional and
   can be `factorised` or `expanded`.
+- `{"equation": "y = 2x + 1"}` for an answer that is itself an equation, right in any form
+  (`2y = 4x + 2`): only the last line is marked, as the same relation (`app/equation.py`).
+
+Exactly one of the three is given.
 
 `expected` can also say how the item reads what is typed, both false by default: `euler: true`
 (the letter e is Euler's number) and `real: true` (every letter is a real number). A-Level items
@@ -233,10 +237,15 @@ coefficients, which is what the topic is.
 
 A-Level kinds (`app/calculus.py`, `app/functions.py`, `app/partial_fractions.py`): `derivative`,
 `integral`, `derivative_roots`, `tangent`, `implicit_derivative`, `parametric_derivative`,
+`differential_equation`,
 `compose`, `inverse` and `partial_fractions`. The engine works the
 answer out from the function it is given; the letter e is Euler's number in them. `solve` takes
 `real` (real roots only) and `solve` and `value` take `euler`; both are off by default. Fields and
 rules: `docs/VERIFICATION.md`, "A-Level verify methods".
+
+`equation` (`app/equation.py`): two equations define the same relation (one is a non-zero constant
+multiple of the other, and both are restricted as written in the same way). `same_equation(a, b)`
+is the same decision in Python.
 
 ## Question templates
 

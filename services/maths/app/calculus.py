@@ -24,6 +24,11 @@ Bad input raises ``ValueError``. No AI involved.
 - ``parametric_derivative``: ``x`` and ``y`` in a ``parameter`` (default t), ``answer``; optional
   ``at`` (the answer is then dy/dx at that parameter value).
 
+- ``differential_equation``: ``rhs`` (the equation is dy/dx = rhs, in both letters), ``answer``
+  (y in terms of x); optional ``variable``, ``dependent``, ``subject`` and ``through`` (a point:
+  the particular solution through it). Without ``through`` the answer is the general solution
+  and must hold exactly one arbitrary constant.
+
 In these checks the letter e is Euler's number.
 """
 
@@ -32,13 +37,13 @@ import string
 
 from sympy import (
     Abs, acos, asin, atan, atan2, ceiling, cos, diff, expand, expand_trig, Expr, factor_list,
-    FiniteSet, floor, fraction, Function, idiff, ilcm, Integral, integrate, Interval, lambdify,
-    log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, rem, S, sign, simplify, sin,
-    solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
+    FiniteSet, floor, fraction, Function, idiff, ilcm, Integer, Integral, integrate, Interval,
+    lambdify, log, Max, Min, nan, nsimplify, oo, pi, Poly, preorder_traversal, Rational, rem, S,
+    sign, simplify, sin, solve, solveset, sqrt, Symbol, tan, together, Union, zoo,
 )
 from sympy.polys.polyerrors import BasePolynomialError
 from sympy.simplify.fu import TR8
-from sympy.calculus.util import continuous_domain, periodicity
+from sympy.calculus.util import continuous_domain, function_range, periodicity
 
 from app.equivalence import is_zero, reader, REAL_LETTERS, restricted_parts, same_value
 
@@ -800,7 +805,112 @@ def parametric_derivative(check: dict) -> str | None:
         (read(check["x"]), read(check["y"]), answer), "dy/dx")
 
 
+MAX_SUBSTITUTED_DEGREE = 50      # the reader's own limit on an exponent
+
+
+def written_degree(expr: Expr) -> int:
+    """An upper bound on the degree an expression would have if multiplied out, read from how it
+    is written (nothing is expanded): powers multiply, products add, sums take the larger."""
+    if expr.is_Symbol:
+        return 1
+    if not expr.args:
+        return 0
+    inside = [written_degree(arg) for arg in expr.args]
+    if expr.is_Mul:
+        return sum(inside)
+    if expr.is_Pow and expr.exp.is_Integer:
+        return inside[0] * abs(int(expr.exp))
+    return max(inside)
+
+
+def differential_equation(check: dict) -> str | None:
+    """The answer y(x) solves dy/dx = ``rhs``: through a point, or with one arbitrary constant."""
+    x = variable_of(check)
+    y = _letter(check, "dependent", "y")
+    if y == x:
+        raise ValueError("dependent must be a different letter from the variable")
+    rhs = read(check["rhs"])
+    answer = answer_of(check)
+    if y in answer.free_symbols:
+        raise ValueError(f"the answer must give {y} in terms of {x} only")
+    equation = f"d{y}/d{x} = {check['rhs']}"
+    # What bounds the work: putting the answer into the equation multiplies their powers. The
+    # degree that gives is read from how they are written and capped before anything is compared.
+    if written_degree(rhs.subs(y, answer)) > MAX_SUBSTITUTED_DEGREE:
+        raise ValueError(f"{check['answer']} in {equation} is too large to check: degree above "
+                         f"{MAX_SUBSTITUTED_DEGREE} once the answer is put in")
+    if not same(differentiate(answer, x), rhs.subs(y, answer)):
+        return f"{check['answer']} does not satisfy {equation}"
+    if "through" in check:
+        x0, y0 = (read(v) for v in check["through"])
+        if not (x0.is_real and y0.is_real):
+            raise ValueError("through must be a point with two real coordinates")
+        # The solution, its gradient and the equation must all be defined at the point.
+        typed = check["answer"].partition("=")[2] if check.get("subject") and "=" in check[
+            "answer"] else check["answer"]
+        height = value_at(answer, x, x0, "the answer", written=typed)
+        value_at(differentiate(answer, x), x, x0, "the answer's gradient")
+        written_here(check["rhs"], {x: x0, y: y0}, equation)
+        real_here(rhs, {x: x0, y: y0}, equation)
+        if same(height, y0):
+            return None
+        return f"{check['answer']} does not pass through {tuple(check['through'])}"
+    arbitrary = answer.free_symbols - rhs.free_symbols - {x}
+    general = f"{check['answer']} is a general solution only with one arbitrary constant"
+    if len(arbitrary) != 1 or diff(answer, next(iter(arbitrary))) == 0:
+        return general
+    typed = check["answer"].partition("=")[2] if check.get("subject") and "=" in check[
+        "answer"] else check["answer"]
+    if _reaches_every_value(typed, answer, check["rhs"], x, y, next(iter(arbitrary))):
+        return None
+    return general + " that can give every solution (c^2 and e^c cannot be negative)"
+
+
+def _allowed(text: str, at: dict, letter: Symbol):
+    """The real values of one letter where the written expression is defined, the others fixed.
+
+    None when some part without that letter is not a real number at the fixed values.
+    """
+    parts = [piece.subs(at) for piece in restricted_parts(read(text, evaluate=False))]
+    if any(letter not in piece.free_symbols and piece.free_symbols for piece in parts):
+        return None
+    try:
+        return parts_domain(parts, letter, S.Reals, text)
+    except ValueError:
+        return None
+
+
+def _reaches_every_value(typed: str, answer: Expr, rhs: str, x: Symbol, y: Symbol,
+                         constant: Symbol) -> bool:
+    """At one x, the family reaches every y the equation allows, except a few single values.
+
+    Decided exactly at the first x where it can be: the values the answer takes as the constant
+    runs over the real numbers (its range) against the y for which the equation is defined. A
+    whole stretch of values missed (y < 0 for e^(x + c)) means solutions are lost. Single values
+    missed (y = 0 for -1/(x + c)) are the usual separate solutions and are allowed. This shows
+    the family is real and loses no stretch of solutions at that x; it is not a proof for every
+    x, which is recorded as a limit of the check. If it cannot be decided at any x, an error.
+    """
+    for x0 in (Integer(1), Integer(2), Rational(1, 2), Integer(3), Integer(-1), Integer(0)):
+        try:
+            constants = _allowed(typed, {x: x0}, constant)
+            allowed = _allowed(rhs, {x: x0}, y)
+            if constants is None or allowed is None or constants is S.EmptySet:
+                continue
+            reached = function_range(answer.subs(x, x0), constant, constants)
+            missed = allowed - reached
+        except (NotImplementedError, ValueError, TypeError):
+            continue
+        if missed is S.EmptySet or missed.is_FiniteSet:
+            return True
+        if isinstance(missed, (Interval, Union)):
+            return False
+    raise ValueError("could not show that the answer is real and reaches every solution: give "
+                     "the point the curve passes through (through)")
+
+
 KINDS = {
+    "differential_equation": differential_equation,
     "derivative": derivative,
     "integral": integral,
     "derivative_roots": derivative_roots,

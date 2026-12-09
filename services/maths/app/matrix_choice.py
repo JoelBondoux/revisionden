@@ -30,11 +30,10 @@ Each claim is decided as proved, proved false, or not decided; equality is the e
 rule (``is_zero``), and a difference is proved only by numbers that are clearly apart.
 """
 
-import itertools
 import re
-from typing import Callable
+from typing import Callable, Iterator
 
-from sympy import ImmutableMatrix, Rational, nan, oo, zoo
+from sympy import ImmutableMatrix, Integer, Rational, nan, oo, prime, zoo
 
 from app.equivalence import clearly_different, is_zero
 from app.matrices import NotDefined, Value, _is_matrix, evaluate, same_value
@@ -44,8 +43,17 @@ MAX_OPTIONS = 6
 MAX_CLAIMS = 8
 MAX_NAMES = 10
 PREDICATE = re.compile(r"^(defined|parallel|consistent)\s*\((.*)\)$", re.DOTALL)
-# Values tried for the letters when showing two expressions are not always equal.
-SAMPLES = [(2, 3, 5, 7, 11, 13, 17, 19), (-3, 5, -7, 2, 13, -11, 23, 29), (Rational(1, 2), -2, 3, Rational(5, 3), 7, -1, 4, 9)]
+
+
+def samples(count: int) -> Iterator[list[Rational]]:
+    """Values tried for ``count`` letters when showing two expressions are not always equal: three
+    lists, each giving every letter a different non-zero number. A value is never reused, however
+    many letters there are, so a difference such as a - i cannot vanish by accident."""
+    primes = [Integer(prime(position)) for position in range(1, count + 3)]
+    yield primes[:count]
+    yield [(-1) ** (position + 1) * primes[position + 1] for position in range(count)]
+    yield [(-1) ** position * primes[position + 2] / primes[position] for position in range(count)]
+
 
 Names = dict[str, Value]
 
@@ -81,8 +89,8 @@ def _proved_different(a: Value, b: Value) -> bool:
     letters = sorted(set().union(*(d.free_symbols for d in differences)), key=str)
     if not letters:
         return any(clearly_different(d, 0) for d in differences)
-    for sample in SAMPLES:
-        values = dict(zip(letters, itertools.cycle(sample)))
+    for sample in samples(len(letters)):
+        values = dict(zip(letters, sample))
         for difference in differences:
             at = difference.subs(values)
             if not at.has(nan, zoo) and not at.free_symbols and clearly_different(at, 0):

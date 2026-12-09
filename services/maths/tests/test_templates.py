@@ -503,3 +503,26 @@ def test_items_with_the_same_question_but_different_programs_are_different():
         recheck=lambda p, item: [])
     items = generate(template, 3, NOW)
     assert len({i["code"] for i in items}) == 3
+
+
+def test_an_item_names_the_standard_results_its_template_says_it_relies_on():
+    # S8: physics items rely on the DfE equation they use (content/standard-results/).
+    template = TEMPLATES[0]
+
+    def write(params):
+        return {**template.write(params), "relies_on": ["gcse-maths-result-example"]}
+
+    item = make_item(replace(template, write=write), 1, NOW)
+    assert item["relies_on"] == ["gcse-maths-result-example"]
+    assert "relies_on" not in make_item(template, 1, NOW)
+
+
+def test_an_item_carries_the_exact_facts_its_template_gives():
+    # S8: physics items name the quantity their answer measures, for the units check.
+    template = TEMPLATES[0]
+
+    def write(params):
+        return {**template.write(params), "exact": {"quantity": "force"}}
+
+    assert make_item(replace(template, write=write), 1, NOW)["exact"] == {"quantity": "force"}
+    assert "exact" not in make_item(template, 1, NOW)
