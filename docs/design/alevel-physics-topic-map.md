@@ -82,15 +82,17 @@ learning point, and a tree-level `level_flags` block (`status`: `provisional` or
 item in the tree can be verified, the same rule as `tier_flags` for Higher-only. Items carry no
 flag of their own; they inherit their leaf's.
 
-The tree file does not set these fields yet, so the tables below are still the record. Moving
-them into the tree is a small follow-up for the lead to call:
+The tree now sets them (lead, 2026-12-09):
 
-- the 55 "A-Level only" leaves would each get `a_level_only: true`;
-- `level_flags` would be `status: provisional`, with `source` saying the flags are the DfE's bold
-  type, read from the PDF's font data on 2026-12-09;
-- the 2 leaves that are bold in part (C.0.5 and C.3.12) cannot be flagged exactly yet: the flag
-  sits on a whole leaf or on a learning point, and this tree has no learning points. They stay
-  unflagged, and listed here, until those leaves have learning points.
+- the 55 "A-Level only" leaves below each carry `a_level_only: true`;
+- `level_flags` is `status: provisional`, and its `source` says the flags are the DfE's bold
+  type, read from the PDF's font data on 2026-12-09 and not yet checked by a person;
+- the 2 leaves that are bold in part (C.0.5 and C.3.12) are **not** flagged: the flag sits on a
+  whole leaf or on a learning point, and this tree has no learning points. They are listed
+  here only, until those leaves have learning points.
+
+The tables below are the list for the person's check; `scripts/content/alevel-physics.test.mjs`
+holds the tree to it.
 
 ### Foundations of physics
 

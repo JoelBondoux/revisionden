@@ -63,7 +63,7 @@ the rounding rule.
    specific heat capacity and a few others. That file is outside S9's paths; it is a request to
    its owner when batch 3 is planned in detail.
 4. **AS or A-Level only.** Items inherit their leaf's level from the tree's `a_level_only`
-   flag (S5, #754). The tree does not set it yet, and a person must check the flags first
+   flag (S5, #754). The tree sets it provisionally; a person must check the flags first
    (`docs/design/alevel-physics-topic-map.md`).
 
 ## Not in the first batches

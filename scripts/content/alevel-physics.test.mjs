@@ -119,3 +119,27 @@ test('titles are our own wording, not the DfE bullet', () => {
     assert.notEqual(node.title.toLowerCase(), node.citations[0].quote.toLowerCase(), node.id);
   }
 });
+
+// A-Level-only flags (lead, 2026-12-09). The DfE prints A-Level-only content in bold: circular
+// motion and simple harmonic motion (39.5, 39.6), capacitance (41.5), all of 43 and 45, 44.2 and
+// 44.3, practical lists 5b and 5c, and maths skills C.2.5, C.3.10 and C.3.11. Two maths skills
+// (C.0.5, C.3.12) are bold only in part, and this tree has no learning points to carry a part
+// flag, so they stay unflagged and are listed in docs/design/alevel-physics-topic-map.md.
+const A_LEVEL_ONLY =
+  /^DfE-(A3\.(39\.[56]|41\.5|43\.\d|44\.[23]|45\.\d)\.\d+|A5[bc]\.\d+|A6c\.C\.(2\.5|3\.10|3\.11))$/;
+
+test('the 55 leaves the DfE prints in bold are flagged A-Level only, provisionally', () => {
+  const flagged = all().filter(({ node }) => node.a_level_only);
+  assert.equal(flagged.length, 55);
+  for (const { node } of all()) {
+    assert.equal(node.a_level_only === true, A_LEVEL_ONLY.test(node.spec_ref[0]), node.id);
+    assert.ok(
+      node.a_level_only === true || !('a_level_only' in node),
+      `${node.id}: true or absent`,
+    );
+  }
+  assert.equal(tree.data.level_flags?.status, 'provisional');
+  assert.match(tree.data.level_flags.source, /bold/);
+  assert.match(tree.data.level_flags.source, /font data/);
+  assert.match(tree.data.level_flags.source, /2026-12-09/);
+});
