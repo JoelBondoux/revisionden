@@ -20,6 +20,8 @@ import { BoardAndTier, newChoice } from './BoardAndTier';
 import { OnboardingApiError } from './api';
 import { ChoiceGroup } from './ChoiceGroup';
 import {
+  listNames,
+  reportedClash,
   COMBINED_CLASH,
   refusalLine,
   clashLine,
@@ -341,6 +343,8 @@ export function SubjectsPage() {
   const [subjects, setSubjects] = useState<ParentSubject[]>([]);
   const [error, setError] = useState<string>();
   const views = useSubjectViews();
+  // W36 part 2: an existing study pair, as the server reports it (`clashesWith`).
+  const clash = reportedClash(subjects);
   const studyIds = subjects.filter((s) => enrolmentKind(s) === 'study').map((s) => s.subjectId);
 
   const reload = useCallback(
@@ -406,6 +410,17 @@ export function SubjectsPage() {
         <p role="alert" className="field__error">
           {error}
         </p>
+      )}
+      {child && clash && (
+        <Card title="Pick one" className="subject-choice">
+          <p>
+            {child.student.nickname} has {listNames([clash.course, ...clash.subjects])} as study
+            subjects. {refusalLine(views.filter((v) => v.subjectId === clash.course))}
+          </p>
+          <p className="secondary-text">
+            Remove the one {child.student.nickname} is not taking. Their progress is kept.
+          </p>
+        </Card>
       )}
       {child && (
         <>

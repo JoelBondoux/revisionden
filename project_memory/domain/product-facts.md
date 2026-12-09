@@ -188,25 +188,6 @@ Tags: #product #rules #limits #defaults
   The AQA course is "Combined Science: Trilogy", specification code 8464: supplied by the owner
   by hand on 2026-12-08; no AQA document was read.
   `docs/sourcing/gcse-sciences-aqa.md`.
-- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
-  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
-  Combined Science is chosen, and Combined Science once a separate science is, with the line
-  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
-  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
-  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
-  exempt. A child who already has both for study keeps them (the "Pick one" notice, from the
-  API's `clashesWith`, follows in W36 part 2).
-- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
-  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
-  in display order; it then has no topic tree of its own; one level only, same level, every
-  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
-  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
-  at any level may set `combined_only` (in Combined Science but in no separate science; covers
-  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
-  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
-  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
-  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
-  F40; see the entry below).
 - Combined Science in the app (F39 foundations, F40 server readers; lead rulings and owner decision
   2026-12-09; rules in `docs/PRODUCT_RULES.md`, "Combined Science"):
   - A subject's `draws_on` is synced to `subject_views`. Topics and items carry `separate_only`
@@ -230,6 +211,29 @@ Tags: #product #rules #limits #defaults
     1-1 and U; higher 9-9 to 4-4, 4-3 and U (`AWARD_GRADE_SCALES` in core target-grades; Ofqual
     qualification-level conditions, double award section, and Combined Science subject-level
     conditions, read on gov.uk 2026-12-09). Web screens to follow.
+- Combined Science pickers (W36, owner decision and lead rulings 2026-12-09): the onboarding
+  subject picker and the parent's Add a subject form (Study) grey out the separate sciences once
+  Combined Science is chosen, and Combined Science once a separate science is, with the line
+  "Combined Science already covers Biology, Chemistry and Physics. Pick it, or pick the separate
+  sciences." The relation comes from GET /v1/subjects (`drawsOn`, from subject_views); until it
+  loads, nothing is greyed out and the server's refusal stops a clash. Interest subjects are
+  exempt. A child who already has both for study keeps them; the parent's Subjects page shows a
+  "Pick one" notice from the API's `clashesWith` (W36 part 2), asking them to remove the one the
+  child is not taking. On the parent dashboard (and its PDF) a Combined pupil's Biology,
+  Chemistry and Physics rows say "In the Combined Science grade", and one "Combined Science
+  (paired grade)" row shows the pair's grade, with its target from the paired scale. The
+  map's Subject selection labels a science reached through Combined Science.
+- Combined Science content schema (S5, design `docs/design/combined-science-schema.md`, lead
+  rulings 2026-12-08): a subject may set `draws_on` (the subjects whose trees make up its view,
+  in display order; it then has no topic tree of its own; one level only, same level, every
+  drawn-on subject has a tree for each of its boards and offers each of its tiers) and `award`
+  (`"double"` for the paired grade scale; code reads `award`, never a subject id). A topic node
+  at any level may set `combined_only` (in Combined Science but in no separate science; covers
+  every topic below it; never together with `separate_only` on the topic or an ancestor; not on
+  learning points). A tree with a `combined_only` topic must name a drawn-on subject, carry
+  `combined_specification`, and each `combined_only` leaf cites that document's url. Checked by
+  `scripts/content/validate.mjs`. The app reads `draws_on`, `combined_only` and `award` (F39,
+  F40; see "Combined Science in the app" above).
 - GCSE sciences are DfE-first (decision 0014, lead ruling 2026-12-08): no session reads, quotes,
   stores or machine-processes any AQA specification, paper or mark scheme. Topic trees have one
   leaf per DfE bullet with our own titles and the DfE bullet quoted; `spec_ref` is our own

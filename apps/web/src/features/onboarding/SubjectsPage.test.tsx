@@ -319,6 +319,32 @@ describe('SubjectsPage (parent)', () => {
       for (const chip of within(picker).getAllByRole('button')) expect(chip).toBeEnabled();
     });
 
+    it('asks the parent to pick one when the server says a pair clashes', async () => {
+      setup([
+        {
+          ...subject('gcse-combined-science', 'AQA', 'higher'),
+          clashesWith: ['gcse-biology', 'gcse-physics'],
+        },
+        { ...subject('gcse-biology', 'AQA', 'higher'), clashesWith: ['gcse-combined-science'] },
+        { ...subject('gcse-physics', 'AQA', 'higher'), clashesWith: ['gcse-combined-science'] },
+        subject('gcse-maths', 'AQA', 'higher'),
+      ]);
+      const notice = await screen.findByRole('region', { name: 'Pick one' });
+      expect(notice).toHaveTextContent(
+        'Comet_7 has Combined Science, Biology and Physics as study subjects.',
+      );
+      expect(notice).toHaveTextContent(LINE);
+      expect(notice).toHaveTextContent(
+        'Remove the one Comet_7 is not taking. Their progress is kept.',
+      );
+    });
+
+    it('shows no Pick one notice when nothing clashes', async () => {
+      setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
+      await screen.findByRole('region', { name: 'Combined Science' });
+      expect(screen.queryByRole('region', { name: 'Pick one' })).toBeNull();
+    });
+
     it('still offers a separate science just for fun', async () => {
       const { user } = setup([subject('gcse-combined-science', 'AQA', 'higher')], [child], VIEWS);
       await screen.findByRole('region', { name: 'Combined Science' });
