@@ -295,3 +295,14 @@ human-approved" (DfE scope citation, the owner's approval and two model checks;
 `docs/VERIFICATION.md` section 3). Until those are recorded a row stays draft and is excluded
 from question generation. Rows 16 and 17 of the first batch (Petri dish taping; incubating at 25 °C) are in this
 state.
+
+### A web research tool as a finding aid (owner's test, 2026-12-09, as relayed by the lead)
+
+The owner ran a web research tool (Google Deep Research) over the first 25 curriculum-route
+biology rows, asking for official pages that state each fact word for word. Result: 0 complete
+matches; 14 partial (genome.gov glossary entries, one NHS trust leaflet, the DfE line already
+cited, and journal articles hosted on PubMed Central, which are publishers' papers and not a
+public body's own statement); 11 not found, including all five microbiology practical rows, the
+magnification formula and the cell-size and microscope comparisons. A partial match never counts
+as stating, so no row changes route and no dropped row returns. The tool's output is a finding
+aid only, never a source. The other batches are not being run. S8 did not see the tool's output.
