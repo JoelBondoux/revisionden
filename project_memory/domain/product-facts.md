@@ -1079,7 +1079,8 @@ content:fact-quote-check --table <file>` (`scripts/verify/fact-quote-check.mjs`,
   monospace code block that scrolls inside itself, captioned "Program (OCR pseudocode)",
   "Little Man Computer program" or "SQL query" (`apps/web/src/components/ProgramBlock.tsx`, arena colour
   tokens); read aloud says the caption and line count, then reads it line by line in words (no
-  indentation for Little Man Computer, whose label column is padding).
+  indentation for Little Man Computer, whose label column is padding, or for SQL, whose clause
+  layout is only formatting; in SQL `*` is read "star" and `%` "wildcard", W37).
 - Computer Science engine (S5, 2026-11-27): `services/maths/app/cs/` (`bases`, `floating`,
   `logic`), no AI. Binary answers must show every bit (spaces ignored); hexadecimal is read by
   value. Floating point is a two's complement mantissa and exponent with the binary point after
